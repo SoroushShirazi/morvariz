@@ -1,0 +1,3 @@
+# Tenant Isolation (MP03)
+
+Org context comes from the route (`orgId`) and the session; every provider query is org-scoped server-side. Palette state (query, scope, results) is ephemeral per mount — unmount on close discards it, so no cross-org leakage through the component. Recents/favorites backing suggestions are org-keyed (MP02, cross-org test green). Organization switch = full AppShell remount with new `orgId`; in-flight requests are aborted (shared AbortController cancelled on cleanup + new search on new org). Verified: foreign-org API access 403s (Batch108 matrix, unchanged code path); switching orgs clears suggestions (fresh mount; no stale metadata rendered).

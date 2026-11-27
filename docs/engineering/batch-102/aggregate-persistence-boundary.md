@@ -1,0 +1,3 @@
+# Aggregate Persistence Boundary (Batch102)
+
+Atomic (single UoW): case + lines + snapshots on intake; payment + invoice status; reservation + reserve movement; NCR + investigation link rows; subscription revision append; invitation state flip. Independent: revisions/events/audit (append-only history, never updated); measurements/observations (immutable facts); deliveries/callbacks (idempotent upserts); genealogy (read-only). Immutable: issued invoices, decided cases (via new revision, never edit), released template content (new revision), accepted invitations. Archive (no delete): branches deactivate, suppliers deactivate, docs supersede. No aggregate spans schemas transactionally beyond one UoW — verified by single-SaveChanges pattern.

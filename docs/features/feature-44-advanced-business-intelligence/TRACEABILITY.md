@@ -1,0 +1,20 @@
+# Feature 44 — Complete Traceability Matrix
+
+Every authoritative requirement → what exists → what Feature 44 delivers →
+executable evidence. Sources: **AUD** (audit §Feature 44), **BL** (backlog
+P1-08 reporting half), **B94** (`docs/product/batch-94/*`), **GL**
+(domain docs). Feature 45 items are excluded by boundary.
+
+| # | Source | Requirement | Previous state | Feature 44 delivery | Evidence | Status |
+|---|---|---|---|---|---|---|
+| 1 | AUD §A/H | Report execution from saved definitions | Metadata-only rows; nothing executes them | `ReportExecutionService`: parses saved filters, dispatches per report type to the existing analytics services, returns a structured executed result (rows/sections, generated-at, metric version, note) | Integration executes all 8 report types through their real sections; unit covers filter parsing/CSV; E2E runs production | Complete |
+| 2 | AUD §H / BL P1-08 | Scheduled reports; acceptance "scheduled report artifact" | `reports.schedule` unused | `ReportSchedule` (daily/weekly + next-run, recipient memberships) + `ReportScheduleMonitor` (BackgroundService, enqueues due runs) + `ReportRunJobHandler` job producing stored `ReportRun` artifacts + notification delivery | Integration (schedule → due → artifact + notification); E2E screenshot | Complete |
+| 3 | AUD §H / BL P1-08 | Server-side export (`reports.export` unused; client CSV only) | Client CSV from visible JSON | `GET /analytics/reports/{id}/export?format=csv`: server executes with the saved filters + caller scope and streams formula-guarded CSV; same data as visible result | Integration (export bytes match execution; formula-injection test; permission test) | Complete |
+| 4 | AUD §H ("no report sharing/publication") | Report sharing | Owner-private only | `IsShared` on `SavedReport`: shared reports visible to org members with `reports.view`; audit `analytics.report.shared/unshared` | Integration (visibility matrix) | Complete |
+| 5 | AUD §H ("no long-range history store") | Long-range store / warehouse | No store of any kind | `ReportRun` JSON artifacts with bounded 50/report history are retrievable; **no warehouse or reconstructed history** was invented | Integration (artifact → history → cap → retrieval) + documented bound | Partially Complete |
+| 6 | AUD §G ("metric catalog endpoint has no specific permission beyond auth") | Catalog permission | Auth-only | `/analytics/metrics` requires `reports.view` (definitions only; no frontend consumer exists — grep) | Shared authorization policy on the route; no consumer to regress | Complete |
+| 7 | AUD §G/§D ("KPI semantics can confuse: Active cases NoData vs Open cases 30") | Metric consistency | `activeCases` (snapshot) vs `casesInWindow` shown under identical wording | Explicit labels ("Active cases (now)" / "Cases in the last 30 days") + metric-dictionary entries; formula unchanged | E2E screenshot `analytics-customers-labels-en.png`; i18n in four locales | Complete |
+| 8 | B94 | Currency separation, caps, denominator honesty, permission gates | Already enforced per section | Execution inherits the same services (same formulas, no duplication); scope filters flow into execution | Regression: full analytics suites | Complete |
+| 9 | Boundaries | No duplication of Feature 42/43/45 | — | Execution reuses Feature 42/43-aware services as-is; branch scope resolves from the caller's membership (Feature 43 policy); no billing engine | Regression: CommercialTests, CustomerSuccessTests, Finance suites | Complete |
+| 10 | Master prompt §13/§16/§23 | Data-quality honesty; freshness; export safety | Data-quality endpoint exists | Executed results carry `generatedAtUtc`, `metricVersion`, source notes, caps; CSV formula-guarded; empty/timeout errors honest | Unit + integration | Complete |
+| 11 | AUD §H ("scheduled alerting") | Threshold alerts on analytics | Nothing exists | **Not implemented.** No threshold/recipient model exists; alerting is owned by Feature 49. No invented engine. | Boundary statement + FINAL-REPORT | Not Started |

@@ -1,0 +1,4 @@
+# Typography Specification (As-Built, Verified)
+
+Fonts (index.css @font-face): Persian Gulf/Vazirmatn (fa), Noto Sans Arabic (ar), Inter (en), Manrope (display accents); applied per `lang`/`dir` on `<html>`. Scale (observed, consistent): page titles via `Page` (title + eyebrow + description), section titles (`Section`), card/body `text-sm`, supporting `text-xs st-mute/st-faint`, form labels `text-[0.8125rem] font-semibold` (`Field`), table headers `text-sm font-semibold` + body `text-sm`, metadata/tnum numerals (`.tnum`, tabular, `dir=ltr` where needed), status labels via `Pill` (`text-xs font-semibold`) + `StatusText` code mapping.
+Rules honored: no arbitrary per-page font-size overrides found in audited pages; numeric alignment via `tnum`; line-height from Tailwind defaults + `leading` utilities where needed; 4px rhythm tokens (`--sp-*` per index.css header). No changes made (system is consistent; no new type ramp introduced).

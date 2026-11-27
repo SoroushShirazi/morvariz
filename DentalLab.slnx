@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DentalLab.Api/DentalLab.Api.csproj" />
+    <Project Path="src/DentalLab.Application/DentalLab.Application.csproj" />
+    <Project Path="src/DentalLab.Domain/DentalLab.Domain.csproj" />
+    <Project Path="src/DentalLab.Infrastructure/DentalLab.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DentalLab.ArchitectureTests/DentalLab.ArchitectureTests.csproj" />
+    <Project Path="tests/DentalLab.IntegrationTests/DentalLab.IntegrationTests.csproj" />
+    <Project Path="tests/DentalLab.UnitTests/DentalLab.UnitTests.csproj" />
+  </Folder>
+</Solution>

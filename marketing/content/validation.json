@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2026-11-24T09:09:33.656Z",
+  "files": [
+    {
+      "file": "ar-instagram-01.md",
+      "lang": "ar",
+      "entries": 50,
+      "missing": [],
+      "duplicateIds": [],
+      "duplicateTitles": [],
+      "bannedHits": [],
+      "chars": 57525
+    },
+    {
+      "file": "ar-linkedin-01.md",
+      "lang": "ar",
+      "entries": 50,
+      "missing": [],
+      "duplicateIds": [],
+      "duplicateTitles": [],
+      "bannedHits": [],
+      "chars": 62436
+    },
+    {
+      "file": "de-instagram-01.md",
+      "lang": "de",
+      "entries": 50,
+      "missing": [],
+      "duplicateIds": [],
+      "duplicateTitles": [],
+      "bannedHits": [],
+      "chars": 62131
+    },
+    {
+      "file": "de-linkedin-01.md",
+      "lang": "de",
+      "entries": 50,
+      "missing": [],
+      "duplicateIds": [],
+      "duplicateTitles": [],
+      "bannedHits": [],
+      "chars": 61755
+    },
+    {
+      "file": "en-instagram-01.md",
+      "lang": "en",
+      "entries": 50,
+      "missing": [],
+      "duplicateIds": [],
+      "duplicateTitles": [],
+      "bannedHits": [],
+      "chars": 67854
+    },
+    {
+      "file": "en-linkedin-01.md",
+      "lang": "en",
+      "entries": 50,
+      "missing": [],
+      "duplicateIds": [],
+      "duplicateTitles": [],
+      "bannedHits": [],
+      "chars": 76202
+    },
+    {
+      "file": "fa-instagram-01.md",
+      "lang": "fa",
+      "entries": 50,
+      "missing": [],
+      "duplicateIds": [],
+      "duplicateTitles": [],
+      "bannedHits": [],
+      "chars": 57486
+    },
+    {
+      "file": "fa-linkedin-01.md",
+      "lang": "fa",
+      "entries": 50,
+      "missing": [],
+      "duplicateIds": [],
+      "duplicateTitles": [],
+      "bannedHits": [],
+      "chars": 65422
+    },
+    {
+      "file": "mixed-carousels-reels-01.md",
+      "lang": "fa",
+      "entries": 50,
+      "missing": [],
+      "duplicateIds": [],
+      "duplicateTitles": [],
+      "bannedHits": [],
+      "chars": 87569
+    },
+    {
+      "file": "mixed-carousels-reels-02.md",
+      "lang": "ar",
+      "entries": 50,
+      "missing": [],
+      "duplicateIds": [],
+      "duplicateTitles": [],
+      "bannedHits": [],
+      "chars": 82806
+    }
+  ],
+  "totals": {
+    "entries": 500
+  },
+  "problems": []
+}

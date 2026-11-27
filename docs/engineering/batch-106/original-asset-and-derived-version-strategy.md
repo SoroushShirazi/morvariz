@@ -1,0 +1,3 @@
+# Original Asset & Derived Version Strategy (Batch106 — unchanged, re-verified)
+
+Originals immutable: versions chain via `SupersedesAssetId` (single-successor unique rule), identical-SHA re-upload rejected, no auto-attach of new versions (explicit attach only), soft-delete keeps history resolvable, bytes removed only when unlinked. Derived scene state (transforms/visibility/materials) is browser-local snapshots, never a new asset. Scan roles are link metadata — they version with neither asset nor file bytes ( role changes don't fork the chain). Verified by M07 suites + new role tests (original preserved across role edits).

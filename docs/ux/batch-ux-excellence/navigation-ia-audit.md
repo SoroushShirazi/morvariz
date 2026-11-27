@@ -1,0 +1,5 @@
+# Navigation & Information Architecture Audit
+
+Desktop sidebar: grouped sections (Workspace/Commercial/Digital per layout) + command palette (Ctrl/⌘+K, real destinations only, keyboard navigable). Mobile: topbar + bottom nav + drawer with focus-return + Escape. No duplicate destinations; labels map 1:1 to routes; portal has no org switcher by design (server-side clinic scope). Back navigation: browser-native + explicit Back buttons in wizards/detail flows (now save-aware in PortalOrder).
+Depth: max 2 levels (`/org/:id/cases/:caseId`, `/portal/cases/:caseId`); no inaccessible nested menus. Breadcrumbs: implicit via anchored section nav (CaseDetail) and step indicators (PortalOrder, auth resend flows); no site-wide breadcrumb component — acceptable given shallow depth.
+Contextual actions: primary CTA per screen (New Case, Apply filters, Continue/Submit, Register equipment, Mark Ready), destructive actions behind Confirm/ReasonDialogs. No route exists only visually; no dead links (`href="#"`/`to="#"` zero hits). No changes made in this batch (structure verified sound).

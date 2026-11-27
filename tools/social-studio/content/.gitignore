@@ -1,0 +1,35 @@
+# رسانهٔ سنگین در assets/ کامیت نمی‌شود.
+# نام‌گذاری و نسبت‌ها در assets/README.md توضیح داده شده است.
+
+# ویدئو
+assets/**/*.mp4
+assets/**/*.mov
+assets/**/*.m4v
+assets/**/*.webm
+assets/**/*.avi
+
+# تصاویر نهایی (حجم بالا یا دادهٔ واقعی)
+assets/**/*.png
+assets/**/*.jpg
+assets/**/*.jpeg
+assets/**/*.webp
+assets/**/*.tif
+assets/**/*.tiff
+assets/**/*.psd
+assets/**/*.ai
+
+# فایل‌های سه‌بعدی و آرشیو
+assets/**/*.stl
+assets/**/*.obj
+assets/**/*.ply
+assets/**/*.zip
+assets/**/*.7z
+assets/**/*.rar
+
+# فایل‌های موقت ابزارهای طراحی
+assets/**/.DS_Store
+assets/**/Thumbs.db
+assets/**/*.tmp
+
+# استثنا: مستندات پوشه همیشه می‌ماند.
+!assets/README.md

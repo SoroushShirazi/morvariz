@@ -1,0 +1,3 @@
+# Keyboard Accessibility (MP03)
+
+Unchanged inherited behavior, re-verified with new sections: Ctrl+K toggles (no input-focus conflicts — global keydown), autofocused input, arrows/Home/End move real DOM focus across ALL option types (nav, exact, commands, suggestions, records), Enter activates focused result natively or jumps to first match (exact-first, scope-aware), Escape closes via Dialog (focus returns to invoker). Every option is a native button/link (no div-buttons). Screen-reader structure: dialog labelled by title, sections labelled by category, `role=status` for loading/partial/empty states, `aria-pressed` on scope chips. Reduced motion respected via Dialog transitions. No keyboard traps; Tab order = visual order.

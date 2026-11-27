@@ -1,0 +1,3 @@
+# Permission Regression Test Matrix (Batch104)
+
+`PermissionCatalog` normative strings; RoleService rejects unknown (tested). Matrix (owner/member/no-perm/branch/clinic/dentist/tech/operator/inspector/inventory/procurement/finance/shipper/partner): endpoint `perm:*` + service `ctx.Has` + resource checks — denial paths asserted (403, never UI-only: direct-API tests prove enforcement). Portal ceiling (`portal.read` + `portal.orders.create` only) enforced server-side incl. role-growth re-check at accept. `platform.admin` grants nothing (no test grants cross-org reads; string-only). No global admin invented.

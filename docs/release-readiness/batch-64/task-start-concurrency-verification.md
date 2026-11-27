@@ -1,0 +1,16 @@
+# Task Start Concurrency Verification (Fresh Runtime, Current Tree)
+
+## Complete path traced (current source)
+Endpoint `POST /api/v1/tasks/{taskId}/start` (`CaseEndpoints.cs:632`): `Ctx(http)` null → 401; `perm:tasks.update` policy. Service `StartTaskAsync` (`ProductionService.cs:449-479`): `tasks.update` check → `EnsureWritableAsync` (suspension) → `LoadTaskAsync` (blind 404) → Open-only guard (409 `Only open tasks can start`) → assignee-required gate (409) → assignee-or-dispatcher (403) → skill/dependency gates → `Status=InProgress` → `SaveTaskAsync`: `UpdateAsync` + `case.task-started` history event → `SaveChangesAsync` → `catch (ConcurrencyConflictException)` → 409 `Task changed concurrently; refresh and retry.` → audit row (success path only; loser writes nothing). Entity `ProductionTask.RowVersion` (`Production.cs:110`) mapped `.IsRowVersion()` (`CaseConfigurations.cs:145`). HTTP: `Fail(error)` → `ProblemFactory` `"conflict" => 409` (`Errors/ProblemFactory.cs:21`) — mapping source-verified (no endpoint-level HTTP conflict test exists; stated, not claimed).
+
+## Existing coverage (all `StartTaskAsync` call sites inspected)
+`ProductionTests` (sequential guard incl. `Concurrent_Start_Of_Started_Task_Conflicts` — name notwithstanding, body is 3 sequential calls), `TaskBulk/Dependency/SkillGuard` (lifecycle/dependency/skill paths), `ExceptionTests:256` (single start + direct DB read). Zero WhenAll+StartTaskAsync tests existed → new test-only file necessary (authorized §3.3; no product/test edits otherwise).
+
+## Test added: `tests/DentalLab.IntegrationTests/TaskStartConcurrencyTests.cs` (new file only)
+Harness: `[Collection("database")]` + `IClassFixture<TestDatabase>` + `ResetAsync`, synthetic fixtures, unique `race*` names. Design: explicit `Barrier(2)` — both racers released BEFORE either touches the service — separate `root.CreateScope()` per racer, `Task.WhenAll(Task.Run × 2)`. Contract asserted from code before running: exactly one `ok`; loser `conflict` with either `Only open tasks can start` (guard, Path 1) or `changed concurrently` (rowversion, Path 2); persisted `InProgress` + `StartedAtUtc` via `IgnoreQueryFilters` read (mirrors `ExceptionTests` pattern).
+
+## Execution (isolated `DentalLabOs_Test`: env override empty → harness default; zero dotnet processes before run; no Dev writes; no manual cleanup)
+`dotnet test --filter FullyQualifiedName~TaskStartConcurrencyTests` → **Passed! 0 failed, 2 passed, 0 skipped, 2s** (.NET 10, current tree).
+- `Concurrent_Task_Start_Allows_Exactly_One_Winner`: 1 ok / 1 `conflict`; loser-path=**rowversion** (`Task changed concurrently; refresh and retry.`); persisted `InProgress` + timestamp. ✔ concurrent invocation ✔ exactly-one-wins ✔ rowversion branch DYNAMICALLY verified ✔ persisted-state ✔ (HTTP 409 mapping: source-verified via ProblemFactory, not wire-executed — stated separately).
+- `Concurrent_Task_Start_Repeated_Races_Stay_Exactly_One_Wins` (10 fresh-task races): 10/10 exactly-one-wins; loser distribution **guard-path=0, rowversion-path=10** (test-output captured). The barrier reliably forces the stale-version branch: both racers load Open before either saves.
+No production hook was needed; no production code changed. RowVersion-conflict → user-facing 409 is now runtime-proven for task start, closing the Batch62/63 gap.

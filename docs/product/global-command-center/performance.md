@@ -1,0 +1,3 @@
+# Performance (MP03)
+
+No lab measurements with tracing; honest bounds instead: +1 re-render per keystroke already existed; added work per render is array scans over ≤5-item provider arrays + one JSON parse of ≤24-row prefs (sub-millisecond). Network unchanged in count (same 12 endpoints, same pageSize 5, same 250ms debounce, same abort path); payload unchanged. `Dialog wide` adds no JS. Vitest unit suite: 8 tests, 234ms. Mocked E2E: 4 command-center specs ~13s total (dominated by fixture seeding, not the palette). Full mocked suite green with no timing delta vs baseline (~4min). No new dependencies, no new lazy boundaries needed (palette was already eagerly mounted on demand).

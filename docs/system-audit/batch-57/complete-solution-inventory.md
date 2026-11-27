@@ -1,0 +1,18 @@
+# Complete Solution Inventory (Repository-Relative Paths)
+
+Classification: VERIFIED (all paths globbed in-batch)
+
+## Backend (`src/`, `DentalLab.slnx`, net10.0, compat 150)
+- `DentalLab.Domain/` — entities, enums, `Common/` (Result, Error, IClock), `Organization/`, `Identity/` (incl. `IranianIdentity.cs`), per-module folders; no behavioral transition logic (verified: zero `CanTransition|Transition` hits).
+- `DentalLab.Application/` — 38 `*Service.cs` + `AiAutomationAdvisor`; `Audit/`, `Events/` (`IntegrationEvents`), `Outbox/` (`IOutboxWriter`), `Queue/` (`IJobQueue`), `Tenancy/` (`ITenantScope`), `Files/` (`IFileStore`, `DigitalAssetService`), `Identity/` + `Identity/Ports/` (`IOrganizationStore`, `IUnitOfWork`, stores), `Cases/` + `Cases/Ports/`, `Catalog/`, `Crm/`, `Dispatch/`, `Equipment/`, `Feedback/`, `Finance/` (+`IInvoicePdfRenderer`), `Import/`, `Inventory/`, `Ops/` (+`Ports/IOpsStore`), `Portal/`, `Procurement/`, `Studio/` (+`Ports/`), `Exceptions/`. Depends ONLY on Domain (+ `Microsoft.Extensions.Options`).
+- `DentalLab.Infrastructure/` — `DependencyInjection.cs` (composition root: 93 AddScoped, 18 AddSingleton, 2 AddTransient, 1 AddDbContext, 2 hosted workers); `Persistence/` (OperationsDbContext + 53 query filters + `Configurations/` + `Entities/` + `Migrations/` 38 + snapshot + `EfDatabaseMigrator`); `Processing/` (`JobRunner`, `OutboxRelay`, `Registries`); `Audit/` (`AuditPipeline`, `AuditReader`); `Identity/` (Jwt, LabIdentity, Senders, Stores incl. `EfUnitOfWork`); `Files/` (`LocalFileStore`, `FileStorageOptions`); `Finance/` (`InvoicePdfRenderer`); `Cases|Catalog|Crm|Dispatch|Equipment|Feedback|Import|Inventory|Procurement|Studio|Ops/` stores; `Health/`; `Diagnostics/`; `Tenancy/` (`AsyncLocalTenantScope`); `AI/` (`AiOptions`, `LocalDeterministicAiProvider`); `Outbox/` (`OutboxOptions`, `OutboxWriter`).
+- `DentalLab.Api/` — `Program.cs` (middleware order, JWT, Kestrel caps, health, `--migrate`, SPA fallback), `Endpoints/` ×18 files, `Authorization/` (`PermissionAuthorization`), `Middleware/` (CorrelationId, MembershipScope, NotFoundProblem, SecurityHeaders), `Errors/` (GlobalExceptionHandler, ProblemFactory), `Identity/` (AuthCookies, ValidationFilter, Validators, Dtos), `Localization/` (ApiLocales, ErrorTitles), `Query/` (BoolQuery), `RateLimiting/`, `Cases|Crm|Dispatch|Equipment|Feedback|Finance|Inventory|Procurement/` DTO+Validator slices. No EF types (only `DatabaseFailureClassifier` usage).
+
+## Frontend (`frontend/`)
+- `src/pages/*.tsx` ×35 (30 routes in `App.tsx`, incl. lazy Studio three.js route; `Odontogram`/`MobileLinkCard` are used components, not routes); `src/components/` ×4 (`useApi`, `ui`, `layout`, `AuthFrame`); providers (`auth/session`, `i18n/lang`, `theme/theme`, `theme/display`); `api/client.ts` (memory token, CSRF); `studio/` (three.js viewport/formats); `i18n/strings.ts` (4 langs, compile-gated); `e2e/` ~66 specs. No `hooks/` or `contexts/` dirs. Zero `dangerouslySetInnerHTML`.
+
+## Database
+- SQL Server 2019, compat 150; schemas per module; tables per §9 domain list; UQ/filtered indexes per §11; `__EFMigrationsHistory` 54 applied (Test). No stored procedures (zero evidence). No seed data in migrations (verified pattern: schema only).
+
+## Tests + docs
+- `tests/DentalLab.UnitTests/` (77), `tests/DentalLab.IntegrationTests/` (366 incl. `StabilizationRegressionTests` 4, `SecurityAssuranceTests` 6, `ScaleMeasurementTests` 4, `AiCopilotTests` 6, `EnterpriseTenantIsolationTests` 5), `tests/DentalLab.ArchitectureTests/` (8). Frontend `e2e/` (~66). Docs: `docs/{ai,enterprise,launch,product-evolution,product-stabilization,release,scale-up,security,system-audit,domain,architecture,...}`.

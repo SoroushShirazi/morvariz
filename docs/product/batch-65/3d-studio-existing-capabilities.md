@@ -1,0 +1,7 @@
+# 3D Studio — Existing Capabilities (Pre-Batch65 Baseline)
+
+Verified from `frontend/src/pages/Studio.tsx` (835 lines) + `frontend/src/studio/ModelViewport.tsx` + `formats.ts` before this batch. Only genuinely present behavior is listed; deferred Batch63 items noted.
+
+Present: single-model viewport (replace-on-load); in-browser STL/OBJ/PLY/GLB parsing (GLTFLoader for self-contained GLB; external buffers fail loudly); case-asset download via authorized `/files/{id}/content`; sample (`bodyParts3D-teeth.stl`) + local-file preview (never uploaded); camera presets iso/front/left/right/back/top (NO bottom; `side` in type but unwired); fit-on-load; wireframe toggle; annotations show/hide; 2-point distance measure with server recompute + mm assertion; saved measurement rename/delete/focus; case-attachment list with versions + supersede chain; geometry stats (tri/vert/dims); section view (horizontal clip + slider); reduced-motion RAF gate + keyboard center-measure (Batch63); shared format registry (Batch63); per-model color/material/opacity/grid/axes/lighting/bbox/gizmo/undo/compare/screenshot/pins/angles/chain/drag-drop/multi-model/prefs — ALL ABSENT (this batch's scope).
+Case integration: case banner, case-asset measurement binding, "open in Studio" link from CaseDetail (pre-existing).
+Explicitly absent by design (unchanged): server-side mesh storage/computation; notifications; AI 3D features.

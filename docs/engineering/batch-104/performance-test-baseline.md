@@ -1,0 +1,3 @@
+# Performance Test Baseline (Batch104 — measured, not targeted)
+
+Env: net10 Debug API (Test/Test_E2E, localhost), system Chrome, vite dev. Backend suite 2 m 27 s–3 m 23 s (dominated by 559 DB round-trips); unit 0.1 s; arch 2–4 s; mocked 97 in 3.3–4.9 m; real batch97 4 in ~6 s, saas 2 in ~4 s, portal 8 + billing 2 + chart 2 similar. API: info ~39 ms, live ~34 ms, ready ~42 ms (single samples). Build ~3–5 s; main chunk 1636.80 kB / ModelViewport 690.47 kB (lazy). Dataset sizes: synthetic fixtures (single orgs/cases). Limitations: no load test, no prod hardware, no targets. No optimization from these numbers (correctly — none demonstrated).

@@ -1,0 +1,32 @@
+# Acceptance Test Matrix — Morvariz
+
+REQ → proving test. **Have** = green in repo (name) · **Todo** = specified, not built (slice owns it).
+Nothing is marked Have without an executed test (M03 evidence: 57/57).
+
+| REQ | Test (Have) | Todo (owning slice) |
+|---|---|---|
+| REQ-CSE-01/04, REQ-PRC-02 | price-window overlap → 409 + effective-price basis (M05: M05ApiTests, M05CrmCatalogTests); missing shade → 422 + retired-item block + accept snapshots + post-accept immunity (M06: M06CaseTests Intake_Validation_Rejects_Bad_Input, Retired_Catalog_Item_Blocked_At_Intake, Accept_Snapshot_Survives_Catalog_Changes; M06ApiTests Http_Invalid_Intake_Is_422) | discount-approval routing (M15) |
+| REQ-CSE-09, REQ-SEC-01..03 | tenant-filter isolate+fail-closed, traversal/foreign-tenant denials (M03); cross-org/anonymous/suspended-token HTTP denials + revocation effect on identity resources (M04: M04ApiTests); cross-org blind-404 on clinics/dentists/catalog/pricing + role-less 403s (M05: M05ApiTests); cross-org blind-404 + anonymous 401 + role-less 403 on cases (M06: M06CaseTests Tenant_Isolation_Is_Blind, Member_Without_Case_Permission_Is_Denied; M06ApiTests Http_Anonymous_CrossOrg_And_Roleless_Are_Denied) | IDOR on files/reports/exports/jobs in their slices (M07+) |
+| REQ-WKF-02/08, REQ-SEC-02/04 | explicit case transitions with invalid-path 409s + concurrent-submit race 409 (M06: M06CaseTests Invalid_Transitions_Are_Rejected, Concurrent_Submit_Second_Writer_Loses) | forged-transition 403s, duplicate-event single-exit (M08) |
+| REQ-DSN-01..03 | — | vague-approval 422, partition blindness, resubmit-versioning (M10) |
+| REQ-QLT-01..04 | — | evidence-required, block-without-override, immutable-inspection, remake-link (M12) |
+| REQ-INV-01/02, REQ-FIN-02, REQ-SHP-02 | ledger race single-winner pattern proven via job/outbox idempotency tests (M03, analog) | stock-race, duplicate-webhook single-allocation/POD (M13/M15/M16) |
+| REQ-FIN-01, REQ-PRC-04 | catalog retire-not-delete with history intact (M05: M05ApiTests, M05CrmCatalogTests) | invoice reprint-identity (M15) |
+| REQ-FLE-01..04, REQ-SEC-10 | round-trip/hash, traversal, type/size rejects, idempotent delete (M03); **M07 now proves it end to end**: real bytes round-trip + SHA-256 equality + magic-byte sniffing (spoofed PNG refused) + allowlist rejection + tenant-prefixed generated keys + idempotent delete + cross-org blind 404 + anonymous 401 (M07AssetTests, files.spec.ts) | scan-gate 403, grant TTL, retention/purge policy (D10 retention), asset versioning |
+| REQ-NTF-02/03, REQ-AUT-01/02 | honest-state + retry→DL patterns via relay/runner tests (M03, analog) | provider-outage honesty, gate enforcement (M17/M18) |
+| REQ-AI-01..04 | — | leakage/injection/hallucination evals + budget caps (M20) |
+| REQ-REP-01..03, REQ-QLT-05 | — | formula reconciliation, budget-degrade, export-denied audit (M19) |
+| REQ-PLT-04/05, REQ-SEC-09/12 | options-validation fail-fast, secret scan clean (M03); audit pipeline (same-UoW outbox + relay consumer + scoped reads) with trail test (M04) | tamper-attempt, restore drill, dry-run purge (M23/M25) |
+| REQ-CSE-02/03/05/06/07/08 | multi-line intake + duplicate warn-never-merge + revision-with-reason + per-line cancel preview + due-date-as-revision + rush-first queue + draft correction until submit (M06: M06CaseTests Duplicate_Suspicion_Warns_Without_Merging, Revision_Requires_Reason_And_Returns_To_Submitted, Cancel_Line_Gives_Compensation_Preview, Draft_Can_Be_Corrected_Until_Submitted; cases.spec.ts journey) | rush pricing weight waits on OQ-B03; ledger release pair waits on M15 finance |
+| REQ-ORG-02/03, REQ-CRM-04 | last-owner race guard + transfer + self-remove/self-suspend blocks + exit-reassign model (M04: Owner_Protection, Branch_Lifecycle; S4 handover flow ready); clinic deactivate/reactivate with reason + audit (M05); clinic deactivate blocked while open cases exist (M06: M06CaseTests Clinic_With_Open_Cases_Cannot_Deactivate) | parallel-transfer race test (rowversion path covered by pattern) |
+| AUD-007 rate limiting | auth-login/auth-register fixed-window policies per IP + 429 problem+json with Retry-After + correlation (M06: RateLimitTests vs shipped defaults; live burst check; E2E suite green unmodified) | per-endpoint budgets for expensive reads; distributed-DoS posture (app-level only, documented) |
+| REQ-SEC-07 | rowversion conflict throws (M03); transfer/accept races mapped to 409 + covered (M04) | per-aggregate race suite (slices) |
+| REQ-SEC-04 (canceled-request semantics) | canceled/aborted requests are no longer reported as 503 outages — classifier separates cancellation / conflict / outage / unknown (M07: FailureHandlingTests 8/8; live abort storm → zero new unhandled exceptions) | distributed-DoS posture remains app-level rate limiting only |
+| REQ-ORG-04/05, REQ-WKF-03..07 | — | SLA-holiday math, skill-gated assign, reroute, estimate tracking (M08/M11) |
+| REQ-CRM-01/02, REQ-PRC-01 | clinic/dentist CRUD + roster + consent/preferences, catalog items + effective price with basis (M05: M05ApiTests, M05CrmCatalogTests, crm.spec.ts) | clinic scorecard, support tickets, discount-approval routing (M06/M15) |
+
+M01 §16 twenty acceptance scenarios map 1:1 onto S1–S10 (`end-to-end-scenarios.md`); each gains
+executable tests in its slice. The matrix is updated per slice — never backwards-filled.
+| REQ-3D-01/02 (Studio inspection) | real case asset is downloaded through the authorized API, parsed in-browser, and its stats come from that mesh (M10: studio.spec.ts, M10StudioTests); two surface clicks raycast the real triangles and the saved distance is recomputed server-side from the stored points | D11 large-mesh-perf, comparison, load-progress, full mesh-checks; segmentation/CAD slices |
+| REQ-3D-03 (units) | STL/OBJ distances render as model units unless the operator asserts millimetres, and the assertion is stored per measurement (M10: M10StudioTests roundtrip asserts scaleIsMillimetres + distance 5.0) | unit calibration from a known reference, per-asset unit metadata |
+| REQ-FLE-05 (mesh intake) | model/stl + model/obj accepted only after structural sniffing (binary STL header/facet length or ASCII solid+facet; OBJ must declare v/f); spoofed text refused (M10: M10StudioTests Stl_Upload_Is_Sniffed_Not_Extension_Trusted, studio.spec.ts uploads a real STL) | malware scanning / INV-008 scan gate; PLY upload (parse-only today) |

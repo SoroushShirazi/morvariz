@@ -1,0 +1,5 @@
+# Visual Evidence (Screenshots — Not Available in This Environment)
+
+No screenshots were captured in this batch: the execution environment provides no browser automation, device lab, or visual regression harness, and none was invented or simulated. This is a stated limitation, not a waived requirement.
+Substitutes used (all code-verified, not visual): `tsc --noEmit` green (types + i18n parity), `vite build` green (bundle integrity), shared-component reuse (Login tabs now use the keyboard-tested SegmentedControl contract), before/after code references in `implementation-changelog.md`.
+Required follow-up before claiming visual quality: run the 66-spec Playwright e2e suite with screenshots on real viewports (desktop/tablet/mobile × fa/en/ar/de key screens: dashboard, case list/detail, production, QC, assets, settings, main forms/dialogs, mobile layouts), attach captures to this folder, and re-verify RTL mirroring, overflow, and touch targets visually — especially Portal wizard flows, Studio toolbar, and the new pill/inactive states.

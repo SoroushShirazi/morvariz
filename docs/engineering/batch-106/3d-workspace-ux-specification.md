@@ -1,0 +1,3 @@
+# 3D Workspace UX Specification (Batch106)
+
+Viewport central + maximal; top bar: presets + fit/frame/capture/fullscreen; left: scene tree (collections + role evidence on cards); right: Models / Case models (grouped by role, assignable) / Sources / measurements / pins / handoff / review panels; collapsible tool drawer on phones; fullscreen with denial fallback. Every control acts or is hidden/disabled with reason (no decorative buttons — role selects, presets, isolate, measure, section, compare all functional and tested). Empty/loading/error states per panel; failed sections never blank the app (§18).

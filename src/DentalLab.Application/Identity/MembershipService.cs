@@ -1,0 +1,615 @@
+// M04: membership lifecycle with SoD guards. Every sensitive change is audited with actor + reason.
+// Removed memberships never reactivate (re-invite instead); suspend/remove bump TokenVersion (kills tokens).
+
+using DentalLab.Application.Audit;
+using DentalLab.Application.Branding.Ports;
+using DentalLab.Application.Crm.Ports;
+using DentalLab.Application.Delivery;
+using DentalLab.Application.Identity.Ports;
+using DentalLab.Domain.Common;
+using DentalLab.Domain.Identity;
+using DentalLab.Domain.Organization;
+using Microsoft.Extensions.Options;
+
+namespace DentalLab.Application.Identity;
+
+public sealed class MembershipService(
+    IMembershipStore memberships,
+    IOrganizationStore orgs,
+    IRoleStore roles,
+    IInvitationStore invitations,
+    IDentistPortalScopeStore scopes,
+    IClinicStore clinics,
+    IDentistStore dentists,
+    IUserAccounts users,
+    IDeliveryQueue deliveries,
+    IDeliveryGate gate,
+    IOrganizationBrandingStore brands,
+    DentalLab.Application.Saas.SaasQuotaService quotas,
+    IOptions<MembershipOptions> membershipOptions,
+    IAuditWriter audit,
+    IUnitOfWork uow,
+    IClock clock)
+{
+    public async Task<Result<Guid>> InviteAsync(
+        MembershipContext ctx, string email, IReadOnlyList<Guid> roleIds, Guid? clinicId = null,
+        CancellationToken ct = default)
+    {
+        if (!ctx.Has("users.invite")) return Result<Guid>.Fail(Errors.Forbidden());
+        var writable = await EnsureWritableAsync(ctx.OrgId, ct);
+        if (writable.IsFailure) return Result<Guid>.Fail(writable.Error);
+        if (!IsEmail(email)) return Result<Guid>.Fail(Errors.Validation("A valid email is required."));
+        // Fail closed BEFORE any business row (or staged role repair) is written:
+        // an invitation that can never be delivered would be a half-write.
+        if (!gate.CanDeliver(DeliveryChannel.Email, out _))
+            return Result<Guid>.Fail(DeliveryErrors.EmailUnavailable());
+        await EnsureMemberNotificationAccessAsync(ctx.OrgId, ct);
+        var existing = await memberships.ListByOrgAsync(ctx.OrgId, ct);
+        // Existing ACTIVE membership for that email (resolve user first) → conflict.
+        var user = await users.FindByEmailAsync(email, ct);
+        if (user is not null && existing.Any(m => m.UserId == user.UserId && m.Status == MembershipStatus.Active))
+            return Result<Guid>.Fail(Errors.Conflict("This person is already an active member."));
+        // B71: no duplicate pending invitations (token pileup + mail spam). Revoke
+        // the pending invitation first, then re-invite for a fresh token.
+        var normalizedEmail = email.Trim().ToLowerInvariant();
+        var pending = await invitations.ListPendingByOrgAsync(ctx.OrgId, ct);
+        if (pending.Any(i => string.Equals(i.Email, normalizedEmail, StringComparison.OrdinalIgnoreCase)))
+            return Result<Guid>.Fail(Errors.Conflict("An invitation is already pending for this email; revoke it before re-inviting."));
+
+        var orgRoles = await roles.ListByOrgAsync(ctx.OrgId, ct);
+        if (roleIds.Any(id => orgRoles.All(r => r.RoleId != id)))
+            return Result<Guid>.Fail(Errors.Validation("Unknown role for this organization."));
+
+        // Same anti-escalation invariant as SetRolesAsync: an inviter cannot mint
+        // a member (or later accept an invite) carrying permissions they do not
+        // hold themselves. Without this, `users.invite` was equivalent to full
+        // administrator because the seeded Administrator role could be attached.
+        if (!ctx.IsOwner)
+        {
+            var grantedPerms = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var id in roleIds)
+                foreach (var p in await roles.GetPermissionsAsync(id, ct))
+                    grantedPerms.Add(p);
+            var missing = grantedPerms.Where(p => !ctx.Has(p)).ToList();
+            if (missing.Count > 0)
+                return Result<Guid>.Fail(Errors.Forbidden("You cannot grant permissions you do not hold: " + string.Join(",", missing)));
+        }
+
+        // G06-S1 clinic binding: the invitation carries a forced clinic scope.
+        // The invitee must be an active roster dentist of that clinic (clinic-
+        // verified onboarding, OQ-1 conservative default) and every granted role
+        // must sit inside the portal ceiling.
+        Guid? boundClinicId = null;
+        IReadOnlyList<Guid> effectiveRoleIds = roleIds;
+        if (clinicId.HasValue)
+        {
+            var clinic = await clinics.GetAsync(clinicId.Value, ct);
+            if (clinic is null || clinic.OrgId != ctx.OrgId)
+                return Result<Guid>.Fail(Errors.NotFound("clinic", clinicId.Value.ToString()));
+            if (!clinic.IsActive)
+                return Result<Guid>.Fail(Errors.Validation("Clinic-bound invitations require an active clinic."));
+            var rosterCheck = await CheckRosterMatchAsync(ctx.OrgId, clinic.ClinicId, email, ct);
+            if (rosterCheck.IsFailure) return Result<Guid>.Fail(rosterCheck.Error);
+            if (roleIds.Count == 0)
+            {
+                var dentistRole = await EnsureDentistRoleAsync(ctx.OrgId, ct);
+                effectiveRoleIds = [dentistRole];
+            }
+            foreach (var id in effectiveRoleIds)
+            {
+                var perms = await roles.GetPermissionsAsync(id, ct);
+                if (perms.Any(p => !PermissionCatalog.PortalCeiling.Contains(p)))
+                    return Result<Guid>.Fail(Errors.Validation("Clinic-bound invitations are limited to portal roles."));
+                if (!PermissionCatalog.IsValidPortalGrantSet(perms))
+                    return Result<Guid>.Fail(Errors.Validation("Clinic-bound invitations carrying portal.approve must also carry portal.read."));
+            }
+            boundClinicId = clinic.ClinicId;
+        }
+
+        var rawToken = ToBase64Url(System.Security.Cryptography.RandomNumberGenerator.GetBytes(32));
+        var org = await orgs.GetAsync(ctx.OrgId, ct);
+        var orgName = org?.LegalName ?? "?";
+        try
+        {
+            // Feature 40: branded invite display name (published only).
+            var latest = await brands.GetLatestPublicationAsync(ctx.OrgId, ct);
+            if (!string.IsNullOrWhiteSpace(latest?.DisplayName))
+                orgName = latest.DisplayName;
+        }
+        catch (Exception)
+        {
+            // Branding must never block invitations.
+        }
+        var guarded = await quotas.GuardAsync(ctx.OrgId,
+            DentalLab.Application.Saas.SaasQuotaService.MeterMembers, 1, async () =>
+            {
+                var invitation = new Invitation
+                {
+                    OrgId = ctx.OrgId,
+                    Email = email.Trim().ToLowerInvariant(),
+                    TokenHash = Sha256Of(rawToken),
+                    ExpiresAtUtc = clock.UtcNow.AddDays(membershipOptions.Value.InvitationTtlDays),
+                    State = InvitationState.Pending,
+                    CreatedByMembershipId = ctx.MembershipId,
+                    CreatedAtUtc = clock.UtcNow,
+                    InvitedRoleIds = System.Text.Json.JsonSerializer.Serialize(effectiveRoleIds),
+                    ClinicId = boundClinicId
+                };
+                await invitations.AddAsync(invitation, ct);
+                // Transactional outbox: invitation row + delivery job commit
+                // together — "invited but never emailed" is impossible.
+                var messageId = Guid.NewGuid();
+                var queued = await deliveries.EnqueueAsync(new DeliveryRequest(
+                    messageId,
+                    DeliveryChannel.Email,
+                    DeliveryPriority.Normal,
+                    DeliveryTemplate.Invite,
+                    "fa",
+                    invitation.Email,
+                    System.Text.Json.JsonSerializer.Serialize(new
+                    {
+                        to = invitation.Email,
+                        orgName,
+                        invitationId = invitation.InvitationId.ToString("N"),
+                        token = rawToken
+                    }),
+                    invitation.ExpiresAtUtc), ctx.OrgId, messageId.ToString("N"), ct);
+                if (queued.IsFailure) return Result<Invitation>.Fail(queued.Error!);
+                await uow.SaveChangesAsync(ct);
+                return Result<Invitation>.Ok(invitation);
+            }, ct);
+        if (guarded.IsFailure) return Result<Guid>.Fail(guarded.Error);
+        var invitation = guarded.Value;
+
+        await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "invitation.created",
+            "invitation", invitation.InvitationId.ToString(), "success",
+            detail: email, reason: string.Join(",", roleIds), ct: ct);
+        await uow.SaveChangesAsync(ct);
+        return Result<Guid>.Ok(invitation.InvitationId);
+    }
+
+    public async Task<Result<Guid>> AcceptAsync(
+        string token, string userName, string password, CancellationToken ct = default)
+    {
+        var invitation = await invitations.GetByHashAsync(Sha256Of(token), ct);
+        if (invitation is null || invitation.State != InvitationState.Pending || invitation.ExpiresAtUtc <= clock.UtcNow)
+            return Result<Guid>.Fail(Errors.Validation("This invitation is invalid or expired."));
+
+        var user = await users.FindByEmailAsync(invitation.Email, ct);
+        Guid userId;
+        if (user is null)
+        {
+            var created = await users.CreateAsync(userName, invitation.Email, password, emailConfirmed: true, ct);
+            if (created.IsFailure) return created;
+            userId = created.Value;
+        }
+        else userId = user.UserId;
+
+        if (await memberships.FindActiveAsync(userId, invitation.OrgId, ct) is not null)
+        {
+            invitation.State = InvitationState.Accepted;
+            await invitations.UpdateAsync(invitation, ct);
+            await uow.SaveChangesAsync(ct);
+            return Result<Guid>.Fail(Errors.Conflict("Already an active member."));
+        }
+
+        var orgRoles = await roles.ListByOrgAsync(invitation.OrgId, ct);
+        var membership = new Membership
+        {
+            UserId = userId, OrgId = invitation.OrgId, Status = MembershipStatus.Active,
+            CreatedAtUtc = clock.UtcNow
+        };
+
+        // G06-S1: re-validate the clinic binding at accept time (fail-closed:
+        // nothing is created when the clinic or roster match is gone).
+        if (invitation.ClinicId.HasValue)
+        {
+            var clinic = await clinics.GetAsync(invitation.ClinicId.Value, ct);
+            if (clinic is null || clinic.OrgId != invitation.OrgId)
+                return Result<Guid>.Fail(Errors.NotFound("clinic", invitation.ClinicId.Value.ToString()));
+            if (!clinic.IsActive)
+                return Result<Guid>.Fail(Errors.Validation("Clinic-bound invitations require an active clinic."));
+            var rosterCheck = await CheckRosterMatchAsync(invitation.OrgId, clinic.ClinicId, invitation.Email, ct);
+            if (rosterCheck.IsFailure) return Result<Guid>.Fail(rosterCheck.Error);
+        }
+
+        // Quota re-check at acceptance (no increment: the pending invitation
+        // already counted as a seat). Blocks acceptance after a downgrade.
+        var seat = await quotas.DecideAsync(invitation.OrgId, DentalLab.Application.Saas.SaasQuotaService.MeterMembers, 0, ct);
+        if (seat.IsFailure) return Result<Guid>.Fail(seat.Error);
+        if (!seat.Value.Allowed) return Result<Guid>.Fail(Errors.Conflict(seat.Value.Reason));
+
+        await memberships.AddAsync(membership, ct);
+        // Attach surviving roles (roles may have been deleted since the invite; the granted set is audited).
+        List<Guid> requested;
+        try { requested = System.Text.Json.JsonSerializer.Deserialize<List<Guid>>(invitation.InvitedRoleIds) ?? []; }
+        catch (System.Text.Json.JsonException) { requested = []; }
+        var surviving = requested.Where(id => orgRoles.Any(r => r.RoleId == id)).ToList();
+        if (invitation.ClinicId.HasValue)
+        {
+            // Ceiling re-check: role permissions may have grown since invite time.
+            foreach (var id in surviving)
+            {
+                var perms = await roles.GetPermissionsAsync(id, ct);
+                if (perms.Any(p => !PermissionCatalog.PortalCeiling.Contains(p)))
+                    return Result<Guid>.Fail(Errors.Validation("Clinic-bound invitations are limited to portal roles."));
+                if (!PermissionCatalog.IsValidPortalGrantSet(perms))
+                    return Result<Guid>.Fail(Errors.Validation("Clinic-bound invitations carrying portal.approve must also carry portal.read."));
+            }
+        }
+        await roles.SetMemberRolesAsync(membership.MembershipId, surviving, ct);
+        if (invitation.ClinicId.HasValue)
+        {
+            await scopes.AddAsync(new DentistPortalScope
+            {
+                MembershipId = membership.MembershipId,
+                OrgId = invitation.OrgId,
+                ClinicId = invitation.ClinicId.Value,
+                CreatedByMembershipId = invitation.CreatedByMembershipId,
+                CreatedAtUtc = clock.UtcNow
+            }, ct);
+        }
+        invitation.State = InvitationState.Accepted;
+        await invitations.UpdateAsync(invitation, ct);
+        try { await uow.SaveChangesAsync(ct); }
+        catch (Domain.Common.ConcurrencyConflictException)
+        {
+            // Parallel accept race: unique active-membership (or invitation) write lost.
+            // Never 500 here — the invitation is simply already used.
+            return Result<Guid>.Fail(Errors.Conflict("This invitation was already used."));
+        }
+
+        await audit.WriteAsync(invitation.OrgId, "user", userId.ToString(), "invitation.accepted",
+            "membership", membership.MembershipId.ToString(), "success",
+            detail: string.Join(",", surviving), ct: ct);
+        if (invitation.ClinicId.HasValue)
+            await audit.WriteAsync(invitation.OrgId, "user", userId.ToString(), "portal-scope.created",
+                "membership", membership.MembershipId.ToString(), "success",
+                detail: invitation.ClinicId.Value.ToString(), ct: ct);
+        // Phase 3 producer: tell the inviter their invitation was accepted.
+        // Same SaveChanges commits the audits above plus the job row (which
+        // also flushes the previously-uncommitted accept audits). Best-effort
+        // identity: an unresolvable inviter skips silently, never fails accept.
+        var inviter = await memberships.GetAsync(invitation.CreatedByMembershipId, ct);
+        if (inviter is not null && inviter.UserId != userId)
+        {
+            var noticeId = Guid.NewGuid();
+            await deliveries.EnqueueAsync(new DeliveryRequest(
+                noticeId,
+                DeliveryChannel.InApp,
+                DeliveryPriority.Normal,
+                DeliveryTemplate.InAppNotice,
+                "fa",
+                $"{invitation.OrgId:N}:{inviter.UserId:N}",
+                System.Text.Json.JsonSerializer.Serialize(new
+                {
+                    inapp = new
+                    {
+                        orgId = invitation.OrgId,
+                        recipientUserId = inviter.UserId,
+                        eventType = DentalLab.Application.Notifications.NotificationEvents.MemberJoined,
+                        category = "workforce",
+                        resourceType = "membership",
+                        resourceId = membership.MembershipId,
+                        caseId = (Guid?)null,
+                        actorMembershipId = membership.MembershipId,
+                        dedupeKey = $"member-joined:membership:{membership.MembershipId:N}:{inviter.UserId:N}"
+                    }
+                }),
+                null), invitation.OrgId, noticeId.ToString("N"), ct);
+        }
+        await uow.SaveChangesAsync(ct);
+        return Result<Guid>.Ok(membership.MembershipId);
+    }
+
+    public async Task<Result> RevokeAsync(MembershipContext ctx, Guid invitationId, CancellationToken ct = default)
+    {
+        if (!ctx.Has("users.invite")) return Result.Fail(Errors.Forbidden());
+        var writable = await EnsureWritableAsync(ctx.OrgId, ct);
+        if (writable.IsFailure) return writable;
+        var invitation = await invitations.GetAsync(invitationId, ct);
+        if (invitation is null || invitation.OrgId != ctx.OrgId) return Result.Fail(Errors.NotFound("invitation", invitationId.ToString()));
+        if (invitation.State != InvitationState.Pending) return Result.Fail(Errors.Conflict("Only pending invitations can be revoked."));
+        invitation.State = InvitationState.Revoked;
+        await invitations.UpdateAsync(invitation, ct);
+        await uow.SaveChangesAsync(ct);
+        await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "invitation.revoked",
+            "invitation", invitationId.ToString(), "success", ct: ct);
+        return Result.Ok();
+    }
+
+    public async Task<Result> SuspendAsync(MembershipContext ctx, Guid membershipId, string reason, CancellationToken ct = default) =>
+        await SetStatusAsync(ctx, membershipId, MembershipStatus.Suspended, reason, "membership.suspended", ct);
+
+    public async Task<Result> RemoveAsync(MembershipContext ctx, Guid membershipId, string reason, CancellationToken ct = default) =>
+        await SetStatusAsync(ctx, membershipId, MembershipStatus.Removed, reason, "membership.removed", ct);
+
+    public async Task<Result> ReactivateAsync(MembershipContext ctx, Guid membershipId, CancellationToken ct = default)
+    {
+        if (!ctx.Has("users.manage")) return Result.Fail(Errors.Forbidden());
+        var writable = await EnsureWritableAsync(ctx.OrgId, ct);
+        if (writable.IsFailure) return writable;
+        var target = await memberships.GetAsync(membershipId, ct);
+        if (target is null || target.OrgId != ctx.OrgId) return Result.Fail(Errors.NotFound("membership", membershipId.ToString()));
+        if (target.Status != MembershipStatus.Suspended)
+            return Result.Fail(Errors.Conflict("Only suspended memberships reactivate; removed members must be re-invited."));
+        var guarded = await quotas.GuardAsync(ctx.OrgId, DentalLab.Application.Saas.SaasQuotaService.MeterMembers, 1, async () =>
+        {
+            target.Status = MembershipStatus.Active;
+            await memberships.UpdateAsync(target, ct);
+            await uow.SaveChangesAsync(ct);
+            return Result.Ok();
+        }, ct);
+        if (guarded.IsFailure) return guarded;
+        await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "membership.reactivated",
+            "membership", membershipId.ToString(), "success", ct: ct);
+        return Result.Ok();
+    }
+
+    public async Task<Result> SetBranchAsync(
+        MembershipContext ctx, Guid membershipId, Guid? branchId, CancellationToken ct = default)
+    {
+        if (!ctx.Has("users.manage")) return Result.Fail(Errors.Forbidden());
+        var writable = await EnsureWritableAsync(ctx.OrgId, ct);
+        if (writable.IsFailure) return writable;
+        var target = await memberships.GetAsync(membershipId, ct);
+        if (target is null || target.OrgId != ctx.OrgId) return Result.Fail(Errors.NotFound("membership", membershipId.ToString()));
+        if (branchId.HasValue)
+        {
+            var branch = await orgs.GetBranchAsync(branchId.Value, ct);
+            if (branch is null || branch.OrgId != ctx.OrgId || !branch.IsActive)
+                return Result.Fail(Errors.Validation("Branch does not exist or is inactive in this organization."));
+        }
+        target.BranchId = branchId;
+        target.TokenVersion++;
+        await memberships.UpdateAsync(target, ct);
+        await uow.SaveChangesAsync(ct);
+        await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "membership.branch-changed",
+            "membership", membershipId.ToString(), "success", detail: branchId?.ToString(), ct: ct);
+        return Result.Ok();
+    }
+
+    public async Task<Result> SetRolesAsync(
+        MembershipContext ctx, Guid membershipId, IReadOnlyList<Guid> roleIds, CancellationToken ct = default)    {
+        if (!ctx.Has("roles.manage")) return Result.Fail(Errors.Forbidden());
+        var writable = await EnsureWritableAsync(ctx.OrgId, ct);
+        if (writable.IsFailure) return writable;
+        var target = await memberships.GetAsync(membershipId, ct);
+        if (target is null || target.OrgId != ctx.OrgId) return Result.Fail(Errors.NotFound("membership", membershipId.ToString()));
+        if (target.MembershipId == ctx.MembershipId && !ctx.IsOwner)
+            return Result.Fail(Errors.Forbidden("You cannot change your own roles; ask another administrator."));
+        if (await memberships.IsOwnerAsync(target.MembershipId, ct) && !ctx.IsOwner)
+            return Result.Fail(Errors.Forbidden("Only the owner can change the owner's roles."));
+
+        var orgRoles = await roles.ListByOrgAsync(ctx.OrgId, ct);
+        if (roleIds.Any(id => orgRoles.All(r => r.RoleId != id)))
+            return Result.Fail(Errors.Validation("Unknown role for this organization."));
+
+        if (!ctx.IsOwner)
+        {
+            var grantedPerms = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var id in roleIds)
+                foreach (var p in await roles.GetPermissionsAsync(id, ct))
+                    grantedPerms.Add(p);
+            var missing = grantedPerms.Where(p => !ctx.Has(p)).ToList();
+            if (missing.Count > 0)
+                return Result.Fail(Errors.Forbidden("You cannot grant permissions you do not hold: " + string.Join(",", missing)));
+        }
+
+        // G06-S1 ceiling: a clinic-scoped membership may only ever hold
+        // portal roles. roles.manage holders cannot lift a portal principal
+        // above the ceiling (threat-model privilege creep). Coherence:
+        // portal.approve requires portal.read, so an approve-without-read
+        // grant is rejected even though both are inside the ceiling.
+        if (await scopes.GetByMembershipAsync(target.MembershipId, ct) is not null)
+        {
+            foreach (var id in roleIds)
+            {
+                var perms = await roles.GetPermissionsAsync(id, ct);
+                if (perms.Any(p => !PermissionCatalog.PortalCeiling.Contains(p)))
+                    return Result.Fail(Errors.Forbidden("Clinic-scoped memberships are limited to portal roles."));
+                if (!PermissionCatalog.IsValidPortalGrantSet(perms))
+                    return Result.Fail(Errors.Forbidden("Clinic grants carrying portal.approve must also carry portal.read."));
+            }
+        }
+
+        await roles.SetMemberRolesAsync(target.MembershipId, roleIds, ct);
+        target.TokenVersion++;
+        await memberships.UpdateAsync(target, ct);
+        await uow.SaveChangesAsync(ct);
+        await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "role.changed",
+            "membership", membershipId.ToString(), "success", detail: string.Join(",", roleIds), ct: ct);
+        return Result.Ok();
+    }
+
+    private async Task<Result> SetStatusAsync(
+        MembershipContext ctx, Guid membershipId, MembershipStatus status, string reason,
+        string action, CancellationToken ct)
+    {
+        if (!ctx.Has("users.manage")) return Result.Fail(Errors.Forbidden());
+        var writable = await EnsureWritableAsync(ctx.OrgId, ct);
+        if (writable.IsFailure) return writable;
+        if (string.IsNullOrWhiteSpace(reason)) return Result.Fail(Errors.Validation("A reason is required."));
+        if (membershipId == ctx.MembershipId) return Result.Fail(Errors.Forbidden("You cannot change your own membership."));
+        var target = await memberships.GetAsync(membershipId, ct);
+        if (target is null || target.OrgId != ctx.OrgId) return Result.Fail(Errors.NotFound("membership", membershipId.ToString()));
+        if (await memberships.IsOwnerAsync(target.MembershipId, ct))
+            return Result.Fail(Errors.Conflict("Transfer ownership first; the owner cannot be suspended or removed."));
+        if (target.Status == status) return Result.Ok();
+
+        target.Status = status;
+        target.TokenVersion++;
+        await memberships.UpdateAsync(target, ct);
+        await uow.SaveChangesAsync(ct);
+        await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), action,
+            "membership", membershipId.ToString(), "success", reason: reason, ct: ct);
+        return Result.Ok();
+    }
+
+    private static bool IsEmail(string value) =>
+        value.Contains('@') && value.Length is >= 5 and <= 320;
+
+    /// <summary>G06-S1 clinic-verified onboarding (OQ-1 conservative default):
+    /// the invitee email must match an active roster dentist of the clinic.</summary>
+    private async Task<Result> CheckRosterMatchAsync(Guid orgId, Guid clinicId, string email, CancellationToken ct)
+    {
+        var roster = await dentists.ListByClinicAsync(orgId, clinicId, includeInactive: false, ct);
+        if (roster.All(d => !string.Equals(d.Email?.Trim(), email.Trim(), StringComparison.OrdinalIgnoreCase)))
+            return Result.Fail(Errors.Validation("No active dentist record for this email at the clinic; add the dentist to the clinic roster first."));
+        return Result.Ok();
+    }
+
+    /// <summary>B68 backfill for orgs created before the inbox permission existed.
+    /// Runs on the privileged invite path (inviter holds users.invite — never a
+    /// self-grant). Additive only: grants notifications.read to the staff roles
+    /// when missing; never removes, never creates roles, never touches Dentist.</summary>
+    private async Task EnsureMemberNotificationAccessAsync(Guid orgId, CancellationToken ct)
+    {
+        foreach (var name in new[] { OrganizationService.AdministratorRoleName, OrganizationService.MemberRoleName })
+        {
+            var role = (await roles.ListByOrgAsync(orgId, ct)).FirstOrDefault(r => r.Name == name);
+            if (role is null) continue;
+            var current = new HashSet<string>(await roles.GetPermissionsAsync(role.RoleId, ct), StringComparer.Ordinal);
+            if (current.Add("notifications.read"))
+                await roles.SetPermissionsAsync(role.RoleId, current, ct);
+        }
+    }
+
+    private async Task<Result> EnsureWritableAsync(Guid orgId, CancellationToken ct)
+    {
+        var org = await orgs.GetAsync(orgId, ct);
+        return org is null
+            ? Result.Fail(Errors.NotFound("organization", orgId.ToString()))
+            : org.Status != OrgStatus.Active
+                ? Result.Fail(Errors.Forbidden("This organization is suspended; writes are blocked."))
+                : Result.Ok();
+    }
+
+    /// <summary>G06-S1 backfill for orgs created before the Dentist role existed.
+    /// Phase 71 also tops up an existing role to the current ceiling (additive
+    /// only: never removes grants, never adds staff permissions), mirroring
+    /// <see cref="OrganizationService.EnsureDentistRoleAsync"/>. The one-time
+    /// portal-approve data migration repairs deployed data; this lazy path keeps
+    /// a manually recreated/renamed Dentist role from regressing future invites.</summary>
+    private async Task<Guid> EnsureDentistRoleAsync(Guid orgId, CancellationToken ct)
+    {
+        var existing = (await roles.ListByOrgAsync(orgId, ct))
+            .FirstOrDefault(r => r.Name == OrganizationService.DentistRoleName);
+        if (existing is not null)
+        {
+            var current = new HashSet<string>(await roles.GetPermissionsAsync(existing.RoleId, ct), StringComparer.Ordinal);
+            // Only a genuine portal role is topped up: a repurposed/staff role
+            // named "Dentist" must not gain portal capabilities. The invite's
+            // ceiling check below rejects assigning such a role to a clinic user.
+            if (PermissionCatalog.IsPortalRole(current)
+                && !PermissionCatalog.PortalCeiling.IsSubsetOf(current))
+            {
+                current.UnionWith(PermissionCatalog.PortalCeiling);
+                await roles.SetPermissionsAsync(existing.RoleId, current, ct);
+                // Save immediately: SetPermissionsAsync deletes the old rows before
+                // the new ones are tracked, and a later invitation failure must not
+                // leave the role without its permissions.
+                await uow.SaveChangesAsync(ct);
+            }
+            return existing.RoleId;
+        }
+        var dentist = new OrgRole { OrgId = orgId, Name = OrganizationService.DentistRoleName, CreatedAtUtc = clock.UtcNow };
+        await roles.AddAsync(dentist, ct);
+        await roles.SetPermissionsAsync(dentist.RoleId, PermissionCatalog.PortalCeiling, ct);
+        return dentist.RoleId;
+    }
+
+    // Effective-permissions attribution (read-only): for the target member,
+    // every effective permission with the roles that grant it, plus whether
+    // ownership alone grants it. Mirrors MembershipContext.Has exactly:
+    // non-owners get the union of their role grants; the owner gets the full
+    // catalog via the IsOwner bypass. Tenant-blind 404, users.read gated.
+    public async Task<Result<EffectivePermissionsDetails>> GetEffectivePermissionsAsync(
+        MembershipContext ctx, Guid membershipId, CancellationToken ct = default)
+    {
+        if (!ctx.Has("users.read"))
+            return Result<EffectivePermissionsDetails>.Fail(Errors.Forbidden());
+        var target = await memberships.GetAsync(membershipId, ct);
+        if (target is null || target.OrgId != ctx.OrgId)
+            return Result<EffectivePermissionsDetails>.Fail(Errors.NotFound("membership", membershipId.ToString()));
+        var roleIds = await roles.GetMemberRoleIdsAsync(target.MembershipId, ct);
+        var orgRoles = await roles.ListByOrgAsync(ctx.OrgId, ct);
+        var held = orgRoles.Where(r => roleIds.Contains(r.RoleId)).ToList();
+        var isOwner = await memberships.IsOwnerAsync(target.MembershipId, ct);
+        var grants = new Dictionary<string, List<EffectivePermissionGrant>>(StringComparer.Ordinal);
+        foreach (var role in held)
+            foreach (var p in await roles.GetPermissionsAsync(role.RoleId, ct))
+            {
+                if (!grants.TryGetValue(p, out var list)) grants[p] = list = new();
+                list.Add(new EffectivePermissionGrant(role.RoleId, role.Name));
+            }
+        IEnumerable<string> scope = isOwner ? PermissionCatalog.All : grants.Keys;
+        var entries = scope.OrderBy(p => p).Select(p =>
+            new EffectivePermissionEntry(p,
+                grants.TryGetValue(p, out var list)
+                    ? list.OrderBy(g => g.RoleName, StringComparer.Ordinal).ToList()
+                    : new List<EffectivePermissionGrant>(),
+                isOwner)).ToList();
+        return Result<EffectivePermissionsDetails>.Ok(
+            new EffectivePermissionsDetails(target.MembershipId, isOwner, entries));
+    }
+
+    public async Task<Result<IReadOnlyList<MemberDetails>>> ListMembersAsync(
+        MembershipContext ctx, CancellationToken ct = default)
+        => await ListMembersAsync(ctx, null, null, ct);
+
+    /// <summary>B72: org-scoped member search (name/email substring + status).
+    /// Unfiltered callers keep the legacy full-roster behavior.</summary>
+    public async Task<Result<IReadOnlyList<MemberDetails>>> ListMembersAsync(
+        MembershipContext ctx, string? query, string? status, CancellationToken ct = default)
+    {
+        if (!ctx.Has("users.read")) return Result<IReadOnlyList<MemberDetails>>.Fail(Errors.Forbidden());
+        MembershipStatus? parsed = null;
+        if (!string.IsNullOrWhiteSpace(status))
+        {
+            if (!Enum.TryParse<MembershipStatus>(status, ignoreCase: true, out var s))
+                return Result<IReadOnlyList<MemberDetails>>.Fail(Errors.Validation("Unknown membership status."));
+            parsed = s;
+        }
+        var q = (query ?? string.Empty).Trim();
+        if (q.Length > 100)
+            return Result<IReadOnlyList<MemberDetails>>.Fail(Errors.Validation("Search text must be 100 characters or fewer."));
+        var members = string.IsNullOrEmpty(q) && parsed is null
+            ? await memberships.ListByOrgAsync(ctx.OrgId, ct)
+            : await memberships.SearchAsync(ctx.OrgId, q, parsed, ct);
+        var result = new List<MemberDetails>();
+        foreach (var m in members)
+        {
+            var user = await users.FindByIdAsync(m.UserId, ct);
+            var roleIds = await roles.GetMemberRoleIdsAsync(m.MembershipId, ct);
+            var all = await roles.ListByOrgAsync(ctx.OrgId, ct);
+            result.Add(new MemberDetails(m.MembershipId, m.UserId, user?.UserName ?? "?",
+                user?.Email ?? "?", m.Status.ToString(), m.BranchId,
+                all.Where(r => roleIds.Contains(r.RoleId)).Select(r => r.Name).ToList()));
+        }
+        return Result<IReadOnlyList<MemberDetails>>.Ok(result);
+    }
+
+    public async Task<Result<IReadOnlyList<InvitationDetails>>> ListPendingInvitationsAsync(
+        MembershipContext ctx, CancellationToken ct = default)
+    {
+        if (!ctx.Has("users.invite")) return Result<IReadOnlyList<InvitationDetails>>.Fail(Errors.Forbidden());
+        var pending = await invitations.ListPendingByOrgAsync(ctx.OrgId, ct);
+        return Result<IReadOnlyList<InvitationDetails>>.Ok(pending
+            .Select(i => new InvitationDetails(i.InvitationId, i.Email, i.State.ToString(),
+                i.ExpiresAtUtc, i.CreatedAtUtc, i.ClinicId)).ToList());
+    }
+
+    private static string Sha256Of(string value) =>
+        Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(value)));
+
+    private static string ToBase64Url(byte[] bytes) =>
+        Convert.ToBase64String(bytes).Replace('+', '-').Replace('/', '_').TrimEnd('=');
+}
+
+/// <summary>Membership-adjacent knobs (validated at startup where bound).</summary>
+public sealed class MembershipOptions
+{
+    public const string SectionName = "Membership";
+    [System.ComponentModel.DataAnnotations.Range(1, 30)] public int InvitationTtlDays { get; set; } = 7;
+}

@@ -1,0 +1,3 @@
+# Component Responsibility Catalog (Batch103)
+
+AppShell: nav + palette + shell chrome (no business rules). Pages: one domain surface each (e.g., PartnersPage 3 tabs; SaasPage 4 tabs; CaseDetailBody detail orchestration; CaseChartPage deep-link). Odontogram: pure derived view (props chart/selected/onSelect; zero fetching). ModelViewport: WebGL lifecycle owner (mount/teardown/dispose). FilterViews: validated localStorage views. AuthFrame: session-gated chrome. Dialogs: ReasonDialog (audited actions), ConfirmDialog (destructive intent). No component does two unrelated workflows; no network logic outside data-ownership strategy (useApi per view + api() mutations + refresh); no untestable giants (mocked specs cover tabs/forms/dialogs).

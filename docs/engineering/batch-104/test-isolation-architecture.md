@@ -1,0 +1,3 @@
+# Test Isolation Architecture (Batch104)
+
+Integration: `[Collection("database")]` + `DisableParallelization = true`; per-test `Respawn.ResetAsync()` over 20 schemas (history table in dbo untouched); `TestScope` pins tenant per arrange/act; sequential by design (contention-prone race tests share the DB). Browser mocked: per-test route interception + real auth/org seeding on Test `:5199` (PID-verified). Browser real: isolated Test_E2E `:5299/:5290`, run-tagged synthetics (`E2E_RUN_TAG`), seedOrg per spec. No per-test database (SQL Server provisioning cost unjustified); no containers (no runtime assumed); no parallel browser workers (workers:1). No isolation defect found.

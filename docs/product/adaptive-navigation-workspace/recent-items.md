@@ -1,0 +1,3 @@
+# Recent Items (MP02)
+
+Destinations only (records deferred with favorites). Recording: AppShell location effect → org-scoped route key → permitted-only → cap; one post-write re-render tick so the section appears without waiting for the next navigation. Render: sidebar Recent section (above Pinned, hidden in rail, current route excluded, clear button with `aria-label`) + identical list in the mobile/tablet drawer + Home "Continue working" strip (max 4, excludes Home itself). History controls: per-org clear; switching orgs shows an empty trail (verified: no cross-org leak). No timestamps displayed (avoid fake precision); order = recency. No per-tool usage tracking, no analytics.

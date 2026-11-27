@@ -1,0 +1,2033 @@
+Using launch settings from src\DentalLab.Api\Properties\launchSettings.json...
+Building...
+[23:45:38 INF] File store root: C:\Users\sydev01\.local\share\opencode\worktree\897258\proud-wolf\src\DentalLab.Api\bin\Debug\net10.0\filestore (max 209715200 bytes).
+[23:45:38 WRN] Development tools enabled: GET /api/v1/dev/confirmation/{userId} exposes local confirmation tokens. Development environment only — never map this in production.
+[23:45:38 INF] Now listening on: http://127.0.0.1:5199
+[23:45:38 INF] Application started. Press Ctrl+C to shut down.
+[23:45:38 INF] Hosting environment: Development
+[23:45:38 INF] Content root path: C:\Users\sydev01\.local\share\opencode\worktree\897258\proud-wolf\src\DentalLab.Api
+Activity.TraceId:            3f7c80b7538e1dbac57e6cde5b5943b8
+Activity.SpanId:             3d3d097d5799a70a
+Activity.TraceFlags:         Recorded
+Activity.DisplayName:        GET /api/v1/info
+Activity.Kind:               Server
+Activity.StartTime:          2026-11-03T20:15:45.6370138Z
+Activity.Duration:           00:00:00.8184285
+Activity.Tags:
+    http.request.method: GET
+    server.address: 127.0.0.1
+    server.port: 5199
+    user_agent.original: Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.33648
+    url.scheme: http
+    url.path: /api/v1/info
+    network.protocol.version: 1.1
+    http.route: /api/v1/info
+    http.response.status_code: 200
+Instrumentation scope (ActivitySource):
+    Name: Microsoft.AspNetCore
+Resource associated with Activity:
+    telemetry.sdk.name: opentelemetry
+    telemetry.sdk.language: dotnet
+    telemetry.sdk.version: 1.20.0
+    service.name: unknown_service:DentalLab.Api
+    Schema URL: https://opentelemetry.io/schemas/1.44.0
+
+Resource associated with Metrics:
+	telemetry.sdk.name: opentelemetry
+	telemetry.sdk.language: dotnet
+	telemetry.sdk.version: 1.20.0
+	service.name: unknown_service:DentalLab.Api
+	Schema URL: https://opentelemetry.io/schemas/1.44.0
+
+Metric Name: aspnetcore.memory_pool.pooled, Description: Number of bytes currently pooled and available for reuse., Unit: By, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5634590Z, 2026-11-03T20:15:48.5285528Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 8192
+
+Metric Name: aspnetcore.memory_pool.allocated, Description: Total number of bytes allocated by the memory pool. Allocation occurs when a memory rental request exceeds the available pooled memory., Unit: By, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5656943Z, 2026-11-03T20:15:48.5286559Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 8192
+
+Metric Name: aspnetcore.memory_pool.rented, Description: Total number of bytes rented from the memory pool., Unit: By, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5657260Z, 2026-11-03T20:15:48.5286576Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 16384
+
+Metric Name: kestrel.active_connections, Description: Number of connections that are currently active on the server., Unit: {connection}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Server.Kestrel
+(2026-11-03T20:15:38.5657378Z, 2026-11-03T20:15:48.5286582Z] network.transport: tcp network.type: ipv4 server.address: 127.0.0.1 server.port: 5199 
+Value: 0
+
+Metric Name: kestrel.connection.duration, Description: The duration of connections on the server., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Server.Kestrel
+(2026-11-03T20:15:38.5665227Z, 2026-11-03T20:15:48.5288436Z] network.protocol.name: http network.protocol.version: 1.1 network.transport: tcp network.type: ipv4 server.address: 127.0.0.1 server.port: 5199 
+Value: Sum: 0.885131 Count: 1 Min: 0.885131 Max: 0.885131 
+(-Infinity,0.01]:0
+(0.01,0.02]:0
+(0.02,0.05]:0
+(0.05,0.1]:0
+(0.1,0.2]:0
+(0.2,0.5]:0
+(0.5,1]:1
+(1,2]:0
+(2,5]:0
+(5,10]:0
+(10,30]:0
+(30,60]:0
+(60,120]:0
+(120,300]:0
+(300,+Infinity]:0
+
+
+Metric Name: kestrel.queued_connections, Description: Number of connections that are currently queued and are waiting to start., Unit: {connection}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Server.Kestrel
+(2026-11-03T20:15:38.5665638Z, 2026-11-03T20:15:48.5288453Z] network.transport: tcp network.type: ipv4 server.address: 127.0.0.1 server.port: 5199 
+Value: 0
+
+Metric Name: http.server.active_requests, Description: Number of active HTTP server requests., Unit: {request}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Hosting
+(2026-11-03T20:15:38.5666305Z, 2026-11-03T20:15:48.5288495Z] http.request.method: GET url.scheme: http 
+Value: 0
+
+Metric Name: http.server.request.duration, Description: Duration of HTTP server requests., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Hosting
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:15:48.5288508Z] http.request.method: GET http.response.status_code: 200 http.route: /api/v1/info network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.8208336 Count: 1 Min: 0.8208336 Max: 0.8208336 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:1
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: aspnetcore.routing.match_attempts, Description: Number of requests that were attempted to be matched to an endpoint., Unit: {match_attempt}, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Routing
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:15:48.5288580Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/info 
+Value: 1
+
+Metric Name: aspnetcore.authentication.authenticate.duration, Description: The authentication duration for a request., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Authentication
+(2026-11-03T20:15:46.4112557Z, 2026-11-03T20:15:48.5288602Z] aspnetcore.authentication.result: none aspnetcore.authentication.scheme: Bearer 
+Value: Sum: 0.0212842 Count: 1 Min: 0.0212842 Max: 0.0212842 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:1
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+Resource associated with Metrics:
+	telemetry.sdk.name: opentelemetry
+	telemetry.sdk.language: dotnet
+	telemetry.sdk.version: 1.20.0
+	service.name: unknown_service:DentalLab.Api
+	Schema URL: https://opentelemetry.io/schemas/1.44.0
+
+Metric Name: aspnetcore.memory_pool.pooled, Description: Number of bytes currently pooled and available for reuse., Unit: By, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5634590Z, 2026-11-03T20:15:58.5255001Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 8192
+
+Metric Name: aspnetcore.memory_pool.allocated, Description: Total number of bytes allocated by the memory pool. Allocation occurs when a memory rental request exceeds the available pooled memory., Unit: By, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5656943Z, 2026-11-03T20:15:58.5255020Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 8192
+
+Metric Name: aspnetcore.memory_pool.rented, Description: Total number of bytes rented from the memory pool., Unit: By, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5657260Z, 2026-11-03T20:15:58.5255031Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 16384
+
+Metric Name: kestrel.active_connections, Description: Number of connections that are currently active on the server., Unit: {connection}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Server.Kestrel
+(2026-11-03T20:15:38.5657378Z, 2026-11-03T20:15:58.5255039Z] network.transport: tcp network.type: ipv4 server.address: 127.0.0.1 server.port: 5199 
+Value: 0
+
+Metric Name: kestrel.connection.duration, Description: The duration of connections on the server., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Server.Kestrel
+(2026-11-03T20:15:38.5665227Z, 2026-11-03T20:15:58.5255056Z] network.protocol.name: http network.protocol.version: 1.1 network.transport: tcp network.type: ipv4 server.address: 127.0.0.1 server.port: 5199 
+Value: Sum: 0.885131 Count: 1 Min: 0.885131 Max: 0.885131 
+(-Infinity,0.01]:0
+(0.01,0.02]:0
+(0.02,0.05]:0
+(0.05,0.1]:0
+(0.1,0.2]:0
+(0.2,0.5]:0
+(0.5,1]:1
+(1,2]:0
+(2,5]:0
+(5,10]:0
+(10,30]:0
+(30,60]:0
+(60,120]:0
+(120,300]:0
+(300,+Infinity]:0
+
+
+Metric Name: kestrel.queued_connections, Description: Number of connections that are currently queued and are waiting to start., Unit: {connection}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Server.Kestrel
+(2026-11-03T20:15:38.5665638Z, 2026-11-03T20:15:58.5255065Z] network.transport: tcp network.type: ipv4 server.address: 127.0.0.1 server.port: 5199 
+Value: 0
+
+Metric Name: http.server.active_requests, Description: Number of active HTTP server requests., Unit: {request}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Hosting
+(2026-11-03T20:15:38.5666305Z, 2026-11-03T20:15:58.5255121Z] http.request.method: GET url.scheme: http 
+Value: 0
+
+Metric Name: http.server.request.duration, Description: Duration of HTTP server requests., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Hosting
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:15:58.5255128Z] http.request.method: GET http.response.status_code: 200 http.route: /api/v1/info network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.8208336 Count: 1 Min: 0.8208336 Max: 0.8208336 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:1
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: aspnetcore.routing.match_attempts, Description: Number of requests that were attempted to be matched to an endpoint., Unit: {match_attempt}, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Routing
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:15:58.5255185Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/info 
+Value: 1
+
+Metric Name: aspnetcore.authentication.authenticate.duration, Description: The authentication duration for a request., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Authentication
+(2026-11-03T20:15:46.4112557Z, 2026-11-03T20:15:58.5255197Z] aspnetcore.authentication.result: none aspnetcore.authentication.scheme: Bearer 
+Value: Sum: 0.0212842 Count: 1 Min: 0.0212842 Max: 0.0212842 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:1
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+[23:46:03 INF] Dev inbox: email-confirmation for k63-k63smoke@lab.test written locally (delivery=manual).
+Activity.TraceId:            350f8bcd8610ba5bc0b3269723cc4050
+Activity.SpanId:             6b10aabc209f9b4f
+Activity.TraceFlags:         Recorded
+Activity.DisplayName:        POST /api/v1/auth/register
+Activity.Kind:               Server
+Activity.StartTime:          2026-11-03T20:16:03.5630018Z
+Activity.Duration:           00:00:00.3711415
+Activity.Tags:
+    http.request.method: POST
+    server.address: 127.0.0.1
+    server.port: 5199
+    user_agent.original: Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.33648
+    url.scheme: http
+    url.path: /api/v1/auth/register
+    network.protocol.version: 1.1
+    http.route: /api/v1/auth/register
+    http.response.status_code: 201
+Instrumentation scope (ActivitySource):
+    Name: Microsoft.AspNetCore
+Resource associated with Activity:
+    telemetry.sdk.name: opentelemetry
+    telemetry.sdk.language: dotnet
+    telemetry.sdk.version: 1.20.0
+    service.name: unknown_service:DentalLab.Api
+    Schema URL: https://opentelemetry.io/schemas/1.44.0
+
+Activity.TraceId:            6958104ca8c28e3967cabd919c692a7a
+Activity.SpanId:             a26610d0f81c6a07
+Activity.TraceFlags:         Recorded
+Activity.DisplayName:        GET /api/v1/dev/confirmation/{userId:guid}
+Activity.Kind:               Server
+Activity.StartTime:          2026-11-03T20:16:03.9599454Z
+Activity.Duration:           00:00:00.0438569
+Activity.Tags:
+    http.request.method: GET
+    server.address: 127.0.0.1
+    server.port: 5199
+    user_agent.original: Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.33648
+    url.scheme: http
+    url.path: /api/v1/dev/confirmation/5d7d0986-cad6-48dc-7473-08df39e74923
+    network.protocol.version: 1.1
+    http.route: /api/v1/dev/confirmation/{userId:guid}
+    http.response.status_code: 200
+Instrumentation scope (ActivitySource):
+    Name: Microsoft.AspNetCore
+Resource associated with Activity:
+    telemetry.sdk.name: opentelemetry
+    telemetry.sdk.language: dotnet
+    telemetry.sdk.version: 1.20.0
+    service.name: unknown_service:DentalLab.Api
+    Schema URL: https://opentelemetry.io/schemas/1.44.0
+
+[23:46:07 INF] Dev inbox: email-confirmation for k63-k63smoke2@lab.test written locally (delivery=manual).
+Activity.TraceId:            85dcd4133513df9ea8c852ea72fbf63b
+Activity.SpanId:             7bf7eaa8f6017d78
+Activity.TraceFlags:         Recorded
+Activity.DisplayName:        POST /api/v1/auth/register
+Activity.Kind:               Server
+Activity.StartTime:          2026-11-03T20:16:07.2159805Z
+Activity.Duration:           00:00:00.0744205
+Activity.Tags:
+    http.request.method: POST
+    server.address: 127.0.0.1
+    server.port: 5199
+    user_agent.original: Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.33648
+    url.scheme: http
+    url.path: /api/v1/auth/register
+    network.protocol.version: 1.1
+    http.route: /api/v1/auth/register
+    http.response.status_code: 201
+Instrumentation scope (ActivitySource):
+    Name: Microsoft.AspNetCore
+Resource associated with Activity:
+    telemetry.sdk.name: opentelemetry
+    telemetry.sdk.language: dotnet
+    telemetry.sdk.version: 1.20.0
+    service.name: unknown_service:DentalLab.Api
+    Schema URL: https://opentelemetry.io/schemas/1.44.0
+
+Activity.TraceId:            8d3c07a3f9d3e0b2c5fbbf91a42a143e
+Activity.SpanId:             4559a67ade6b23a8
+Activity.TraceFlags:         Recorded
+Activity.DisplayName:        GET /api/v1/dev/confirmation/{userId:guid}
+Activity.Kind:               Server
+Activity.StartTime:          2026-11-03T20:16:07.3269196Z
+Activity.Duration:           00:00:00.0048623
+Activity.Tags:
+    http.request.method: GET
+    server.address: 127.0.0.1
+    server.port: 5199
+    user_agent.original: Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.33648
+    url.scheme: http
+    url.path: /api/v1/dev/confirmation/3ceace31-2a1e-42e8-7474-08df39e74923
+    network.protocol.version: 1.1
+    http.route: /api/v1/dev/confirmation/{userId:guid}
+    http.response.status_code: 200
+Instrumentation scope (ActivitySource):
+    Name: Microsoft.AspNetCore
+Resource associated with Activity:
+    telemetry.sdk.name: opentelemetry
+    telemetry.sdk.language: dotnet
+    telemetry.sdk.version: 1.20.0
+    service.name: unknown_service:DentalLab.Api
+    Schema URL: https://opentelemetry.io/schemas/1.44.0
+
+Activity.TraceId:            30dd2426441e925814eb0437ff6c7b76
+Activity.SpanId:             bd80873ca33b3022
+Activity.TraceFlags:         Recorded
+Activity.DisplayName:        POST /api/v1/auth/email/confirm
+Activity.Kind:               Server
+Activity.StartTime:          2026-11-03T20:16:07.3685357Z
+Activity.Duration:           00:00:00.0518404
+Activity.Tags:
+    http.request.method: POST
+    server.address: 127.0.0.1
+    server.port: 5199
+    user_agent.original: Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.33648
+    url.scheme: http
+    url.path: /api/v1/auth/email/confirm
+    network.protocol.version: 1.1
+    http.route: /api/v1/auth/email/confirm
+    http.response.status_code: 200
+Instrumentation scope (ActivitySource):
+    Name: Microsoft.AspNetCore
+Resource associated with Activity:
+    telemetry.sdk.name: opentelemetry
+    telemetry.sdk.language: dotnet
+    telemetry.sdk.version: 1.20.0
+    service.name: unknown_service:DentalLab.Api
+    Schema URL: https://opentelemetry.io/schemas/1.44.0
+
+Resource associated with Metrics:
+	telemetry.sdk.name: opentelemetry
+	telemetry.sdk.language: dotnet
+	telemetry.sdk.version: 1.20.0
+	service.name: unknown_service:DentalLab.Api
+	Schema URL: https://opentelemetry.io/schemas/1.44.0
+
+Metric Name: aspnetcore.memory_pool.pooled, Description: Number of bytes currently pooled and available for reuse., Unit: By, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5634590Z, 2026-11-03T20:16:08.5253160Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 16384
+
+Metric Name: aspnetcore.memory_pool.allocated, Description: Total number of bytes allocated by the memory pool. Allocation occurs when a memory rental request exceeds the available pooled memory., Unit: By, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5656943Z, 2026-11-03T20:16:08.5253190Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 24576
+
+Metric Name: aspnetcore.memory_pool.evicted, Description: Total number of bytes evicted from the memory pool. Eviction occurs when idle pooled memory is reclaimed. Evicted memory is available for garbage collection., Unit: By, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5657164Z, 2026-11-03T20:16:08.5253198Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 8192
+
+Metric Name: aspnetcore.memory_pool.rented, Description: Total number of bytes rented from the memory pool., Unit: By, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5657260Z, 2026-11-03T20:16:08.5253231Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 106496
+
+Metric Name: kestrel.active_connections, Description: Number of connections that are currently active on the server., Unit: {connection}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Server.Kestrel
+(2026-11-03T20:15:38.5657378Z, 2026-11-03T20:16:08.5253241Z] network.transport: tcp network.type: ipv4 server.address: 127.0.0.1 server.port: 5199 
+Value: 0
+
+Metric Name: kestrel.connection.duration, Description: The duration of connections on the server., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Server.Kestrel
+(2026-11-03T20:15:38.5665227Z, 2026-11-03T20:16:08.5253274Z] network.protocol.name: http network.protocol.version: 1.1 network.transport: tcp network.type: ipv4 server.address: 127.0.0.1 server.port: 5199 
+Value: Sum: 1.5843307 Count: 3 Min: 0.243654 Max: 0.885131 
+(-Infinity,0.01]:0
+(0.01,0.02]:0
+(0.02,0.05]:0
+(0.05,0.1]:0
+(0.1,0.2]:0
+(0.2,0.5]:2
+(0.5,1]:1
+(1,2]:0
+(2,5]:0
+(5,10]:0
+(10,30]:0
+(30,60]:0
+(60,120]:0
+(120,300]:0
+(300,+Infinity]:0
+
+
+Metric Name: kestrel.queued_connections, Description: Number of connections that are currently queued and are waiting to start., Unit: {connection}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Server.Kestrel
+(2026-11-03T20:15:38.5665638Z, 2026-11-03T20:16:08.5253287Z] network.transport: tcp network.type: ipv4 server.address: 127.0.0.1 server.port: 5199 
+Value: 0
+
+Metric Name: http.server.active_requests, Description: Number of active HTTP server requests., Unit: {request}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Hosting
+(2026-11-03T20:15:38.5666305Z, 2026-11-03T20:16:08.5253343Z] http.request.method: GET url.scheme: http 
+Value: 0
+(2026-11-03T20:15:38.5666305Z, 2026-11-03T20:16:08.5253343Z] http.request.method: POST url.scheme: http 
+Value: 0
+
+Metric Name: http.server.request.duration, Description: Duration of HTTP server requests., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Hosting
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:08.5253420Z] http.request.method: GET http.response.status_code: 200 http.route: /api/v1/info network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.8208336 Count: 1 Min: 0.8208336 Max: 0.8208336 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:1
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:08.5253420Z] http.request.method: POST http.response.status_code: 201 http.route: /api/v1/auth/register network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.4455489 Count: 2 Min: 0.0744251 Max: 0.3711238 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:1
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:1
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:08.5253420Z] http.request.method: GET http.response.status_code: 200 http.route: /api/v1/dev/confirmation/{userId:guid} network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.048700299999999995 Count: 2 Min: 0.0048702 Max: 0.0438301 
+(-Infinity,0.005]:1
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:1
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:08.5253420Z] http.request.method: POST http.response.status_code: 200 http.route: /api/v1/auth/email/confirm network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.0518134 Count: 1 Min: 0.0518134 Max: 0.0518134 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:1
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: dentalab.outbox.dispatched, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: DentalLab
+(2026-11-03T20:15:38.6008164Z, 2026-11-03T20:16:08.5253438Z] 
+Value: 1
+
+Metric Name: aspnetcore.rate_limiting.active_request_leases, Description: Number of HTTP requests that are currently active on the server that hold a rate limiting lease., Unit: {request}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.RateLimiting
+(2026-11-03T20:15:38.6251972Z, 2026-11-03T20:16:08.5253486Z] aspnetcore.rate_limiting.policy: auth-register 
+Value: 0
+
+Metric Name: aspnetcore.rate_limiting.request_lease.duration, Description: The duration of rate limiting leases held by HTTP requests on the server., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.RateLimiting
+(2026-11-03T20:15:38.6256320Z, 2026-11-03T20:16:08.5253502Z] aspnetcore.rate_limiting.policy: auth-register 
+Value: Sum: 0.5304539 Count: 5 Min: 0.0045457 Max: 0.3584743 
+(-Infinity,0.005]:1
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:1
+(0.05,0.075]:2
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:1
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: aspnetcore.rate_limiting.requests, Description: Number of requests that tried to acquire a rate limiting lease. Requests could be rejected by global or endpoint rate limiting policies. Or the request could be canceled while waiting for the lease., Unit: {request}, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.RateLimiting
+(2026-11-03T20:15:38.6408870Z, 2026-11-03T20:16:08.5253523Z] aspnetcore.rate_limiting.policy: auth-register aspnetcore.rate_limiting.result: acquired 
+Value: 5
+
+Metric Name: aspnetcore.routing.match_attempts, Description: Number of requests that were attempted to be matched to an endpoint., Unit: {match_attempt}, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Routing
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:08.5253571Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/info 
+Value: 1
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:08.5253571Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/auth/register 
+Value: 2
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:08.5253571Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/dev/confirmation/{userId:guid} 
+Value: 2
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:08.5253571Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/auth/email/confirm 
+Value: 1
+
+Metric Name: aspnetcore.authentication.authenticate.duration, Description: The authentication duration for a request., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Authentication
+(2026-11-03T20:15:46.4112557Z, 2026-11-03T20:16:08.5253590Z] aspnetcore.authentication.result: none aspnetcore.authentication.scheme: Bearer 
+Value: Sum: 0.0221899 Count: 6 Min: 1.74E-05 Max: 0.0212842 
+(-Infinity,0.005]:5
+(0.005,0.01]:0
+(0.01,0.025]:1
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: aspnetcore.identity.user.create.duration, Description: The duration of user creation operations., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Identity
+(2026-11-03T20:16:03.5856093Z, 2026-11-03T20:16:08.5253683Z] aspnetcore.identity.result: success aspnetcore.identity.user_type: DentalLab.Infrastructure.Identity.LabUser 
+Value: Sum: 0.1491884 Count: 2 Min: 0.0036024 Max: 0.145586 
+(-Infinity,0.005]:1
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:1
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: aspnetcore.identity.user.update.duration, Description: The duration of user update operations., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Identity
+(2026-11-03T20:16:03.5856573Z, 2026-11-03T20:16:08.5253703Z] aspnetcore.identity.result: success aspnetcore.identity.user.update_type: update aspnetcore.identity.user_type: DentalLab.Infrastructure.Identity.LabUser 
+Value: Sum: 0.0136424 Count: 1 Min: 0.0136424 Max: 0.0136424 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:1
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+Activity.TraceId:            04945fcc27a2fe3e5fbd758a25d39449
+Activity.SpanId:             b2a76e6047023306
+Activity.TraceFlags:         Recorded
+Activity.DisplayName:        POST /api/v1/auth/login
+Activity.Kind:               Server
+Activity.StartTime:          2026-11-03T20:16:11.3239670Z
+Activity.Duration:           00:00:00.0945966
+Activity.Tags:
+    http.request.method: POST
+    server.address: 127.0.0.1
+    server.port: 5199
+    user_agent.original: Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.33648
+    url.scheme: http
+    url.path: /api/v1/auth/login
+    network.protocol.version: 1.1
+    http.route: /api/v1/auth/login
+    http.response.status_code: 200
+Instrumentation scope (ActivitySource):
+    Name: Microsoft.AspNetCore
+Resource associated with Activity:
+    telemetry.sdk.name: opentelemetry
+    telemetry.sdk.language: dotnet
+    telemetry.sdk.version: 1.20.0
+    service.name: unknown_service:DentalLab.Api
+    Schema URL: https://opentelemetry.io/schemas/1.44.0
+
+Activity.TraceId:            288646e992a87363f4dc99b71d50594c
+Activity.SpanId:             6d619796ec02d1bb
+Activity.TraceFlags:         Recorded
+Activity.DisplayName:        POST /api/v1/orgs/
+Activity.Kind:               Server
+Activity.StartTime:          2026-11-03T20:16:11.4580221Z
+Activity.Duration:           00:00:00.1698183
+Activity.Tags:
+    http.request.method: POST
+    server.address: 127.0.0.1
+    server.port: 5199
+    user_agent.original: Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.33648
+    url.scheme: http
+    url.path: /api/v1/orgs
+    network.protocol.version: 1.1
+    http.route: /api/v1/orgs/
+    http.response.status_code: 201
+Instrumentation scope (ActivitySource):
+    Name: Microsoft.AspNetCore
+Resource associated with Activity:
+    telemetry.sdk.name: opentelemetry
+    telemetry.sdk.language: dotnet
+    telemetry.sdk.version: 1.20.0
+    service.name: unknown_service:DentalLab.Api
+    Schema URL: https://opentelemetry.io/schemas/1.44.0
+
+Activity.TraceId:            a9e29e29ff19e64f6d531e0886d25900
+Activity.SpanId:             814e50b20f025a36
+Activity.TraceFlags:         Recorded
+Activity.DisplayName:        GET /api/v1/orgs/{orgId:guid}
+Activity.Kind:               Server
+Activity.StartTime:          2026-11-03T20:16:11.6666385Z
+Activity.Duration:           00:00:00.0065022
+Activity.Tags:
+    http.request.method: GET
+    server.address: 127.0.0.1
+    server.port: 5199
+    user_agent.original: Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.33648
+    url.scheme: http
+    url.path: /api/v1/orgs/08f24b72-3af1-449c-16f2-08df39e74dc9
+    network.protocol.version: 1.1
+    http.route: /api/v1/orgs/{orgId:guid}
+    http.response.status_code: 401
+Instrumentation scope (ActivitySource):
+    Name: Microsoft.AspNetCore
+Resource associated with Activity:
+    telemetry.sdk.name: opentelemetry
+    telemetry.sdk.language: dotnet
+    telemetry.sdk.version: 1.20.0
+    service.name: unknown_service:DentalLab.Api
+    Schema URL: https://opentelemetry.io/schemas/1.44.0
+
+Resource associated with Metrics:
+	telemetry.sdk.name: opentelemetry
+	telemetry.sdk.language: dotnet
+	telemetry.sdk.version: 1.20.0
+	service.name: unknown_service:DentalLab.Api
+	Schema URL: https://opentelemetry.io/schemas/1.44.0
+
+Metric Name: aspnetcore.memory_pool.pooled, Description: Number of bytes currently pooled and available for reuse., Unit: By, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5634590Z, 2026-11-03T20:16:18.5247227Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 24576
+
+Metric Name: aspnetcore.memory_pool.allocated, Description: Total number of bytes allocated by the memory pool. Allocation occurs when a memory rental request exceeds the available pooled memory., Unit: By, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5656943Z, 2026-11-03T20:16:18.5247239Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 32768
+
+Metric Name: aspnetcore.memory_pool.evicted, Description: Total number of bytes evicted from the memory pool. Eviction occurs when idle pooled memory is reclaimed. Evicted memory is available for garbage collection., Unit: By, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5657164Z, 2026-11-03T20:16:18.5247242Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 8192
+
+Metric Name: aspnetcore.memory_pool.rented, Description: Total number of bytes rented from the memory pool., Unit: By, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5657260Z, 2026-11-03T20:16:18.5247246Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 167936
+
+Metric Name: kestrel.active_connections, Description: Number of connections that are currently active on the server., Unit: {connection}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Server.Kestrel
+(2026-11-03T20:15:38.5657378Z, 2026-11-03T20:16:18.5247251Z] network.transport: tcp network.type: ipv4 server.address: 127.0.0.1 server.port: 5199 
+Value: 0
+
+Metric Name: kestrel.connection.duration, Description: The duration of connections on the server., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Server.Kestrel
+(2026-11-03T20:15:38.5665227Z, 2026-11-03T20:16:18.5247268Z] network.protocol.name: http network.protocol.version: 1.1 network.transport: tcp network.type: ipv4 server.address: 127.0.0.1 server.port: 5199 
+Value: Sum: 1.9731528 Count: 4 Min: 0.243654 Max: 0.885131 
+(-Infinity,0.01]:0
+(0.01,0.02]:0
+(0.02,0.05]:0
+(0.05,0.1]:0
+(0.1,0.2]:0
+(0.2,0.5]:3
+(0.5,1]:1
+(1,2]:0
+(2,5]:0
+(5,10]:0
+(10,30]:0
+(30,60]:0
+(60,120]:0
+(120,300]:0
+(300,+Infinity]:0
+
+
+Metric Name: kestrel.queued_connections, Description: Number of connections that are currently queued and are waiting to start., Unit: {connection}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Server.Kestrel
+(2026-11-03T20:15:38.5665638Z, 2026-11-03T20:16:18.5247275Z] network.transport: tcp network.type: ipv4 server.address: 127.0.0.1 server.port: 5199 
+Value: 0
+
+Metric Name: http.server.active_requests, Description: Number of active HTTP server requests., Unit: {request}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Hosting
+(2026-11-03T20:15:38.5666305Z, 2026-11-03T20:16:18.5247297Z] http.request.method: GET url.scheme: http 
+Value: 0
+(2026-11-03T20:15:38.5666305Z, 2026-11-03T20:16:18.5247297Z] http.request.method: POST url.scheme: http 
+Value: 0
+
+Metric Name: http.server.request.duration, Description: Duration of HTTP server requests., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Hosting
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:18.5247320Z] http.request.method: GET http.response.status_code: 200 http.route: /api/v1/info network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.8208336 Count: 1 Min: 0.8208336 Max: 0.8208336 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:1
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:18.5247320Z] http.request.method: POST http.response.status_code: 201 http.route: /api/v1/auth/register network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.4455489 Count: 2 Min: 0.0744251 Max: 0.3711238 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:1
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:1
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:18.5247320Z] http.request.method: GET http.response.status_code: 200 http.route: /api/v1/dev/confirmation/{userId:guid} network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.048700299999999995 Count: 2 Min: 0.0048702 Max: 0.0438301 
+(-Infinity,0.005]:1
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:1
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:18.5247320Z] http.request.method: POST http.response.status_code: 200 http.route: /api/v1/auth/email/confirm network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.0518134 Count: 1 Min: 0.0518134 Max: 0.0518134 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:1
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:18.5247320Z] http.request.method: POST http.response.status_code: 200 http.route: /api/v1/auth/login network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.094593 Count: 1 Min: 0.094593 Max: 0.094593 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:1
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:18.5247320Z] http.request.method: POST http.response.status_code: 201 http.route: /api/v1/orgs/ network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.169811 Count: 1 Min: 0.169811 Max: 0.169811 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:1
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:18.5247320Z] http.request.method: GET http.response.status_code: 401 http.route: /api/v1/orgs/{orgId:guid} network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.0062908 Count: 1 Min: 0.0062908 Max: 0.0062908 
+(-Infinity,0.005]:0
+(0.005,0.01]:1
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: dentalab.outbox.dispatched, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: DentalLab
+(2026-11-03T20:15:38.6008164Z, 2026-11-03T20:16:18.5247324Z] 
+Value: 5
+
+Metric Name: aspnetcore.rate_limiting.active_request_leases, Description: Number of HTTP requests that are currently active on the server that hold a rate limiting lease., Unit: {request}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.RateLimiting
+(2026-11-03T20:15:38.6251972Z, 2026-11-03T20:16:18.5247340Z] aspnetcore.rate_limiting.policy: auth-register 
+Value: 0
+(2026-11-03T20:15:38.6251972Z, 2026-11-03T20:16:18.5247340Z] aspnetcore.rate_limiting.policy: auth-login 
+Value: 0
+
+Metric Name: aspnetcore.rate_limiting.request_lease.duration, Description: The duration of rate limiting leases held by HTTP requests on the server., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.RateLimiting
+(2026-11-03T20:15:38.6256320Z, 2026-11-03T20:16:18.5247349Z] aspnetcore.rate_limiting.policy: auth-register 
+Value: Sum: 0.5304539 Count: 5 Min: 0.0045457 Max: 0.3584743 
+(-Infinity,0.005]:1
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:1
+(0.05,0.075]:2
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:1
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.6256320Z, 2026-11-03T20:16:18.5247349Z] aspnetcore.rate_limiting.policy: auth-login 
+Value: Sum: 0.0940274 Count: 1 Min: 0.0940274 Max: 0.0940274 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:1
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: aspnetcore.rate_limiting.requests, Description: Number of requests that tried to acquire a rate limiting lease. Requests could be rejected by global or endpoint rate limiting policies. Or the request could be canceled while waiting for the lease., Unit: {request}, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.RateLimiting
+(2026-11-03T20:15:38.6408870Z, 2026-11-03T20:16:18.5247365Z] aspnetcore.rate_limiting.policy: auth-register aspnetcore.rate_limiting.result: acquired 
+Value: 5
+(2026-11-03T20:15:38.6408870Z, 2026-11-03T20:16:18.5247365Z] aspnetcore.rate_limiting.policy: auth-login aspnetcore.rate_limiting.result: acquired 
+Value: 1
+
+Metric Name: aspnetcore.routing.match_attempts, Description: Number of requests that were attempted to be matched to an endpoint., Unit: {match_attempt}, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Routing
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:18.5247455Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/info 
+Value: 1
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:18.5247455Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/auth/register 
+Value: 2
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:18.5247455Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/dev/confirmation/{userId:guid} 
+Value: 2
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:18.5247455Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/auth/email/confirm 
+Value: 1
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:18.5247455Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/auth/login 
+Value: 1
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:18.5247455Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/orgs/ 
+Value: 1
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:18.5247455Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/orgs/{orgId:guid} 
+Value: 1
+
+Metric Name: aspnetcore.authentication.authenticate.duration, Description: The authentication duration for a request., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Authentication
+(2026-11-03T20:15:46.4112557Z, 2026-11-03T20:16:18.5247469Z] aspnetcore.authentication.result: none aspnetcore.authentication.scheme: Bearer 
+Value: Sum: 0.022210399999999998 Count: 7 Min: 1.74E-05 Max: 0.0212842 
+(-Infinity,0.005]:6
+(0.005,0.01]:0
+(0.01,0.025]:1
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:46.4112557Z, 2026-11-03T20:16:18.5247469Z] aspnetcore.authentication.result: success aspnetcore.authentication.scheme: Bearer 
+Value: Sum: 0.0298233 Count: 2 Min: 0.0005727 Max: 0.0292506 
+(-Infinity,0.005]:1
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:1
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: aspnetcore.identity.user.create.duration, Description: The duration of user creation operations., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Identity
+(2026-11-03T20:16:03.5856093Z, 2026-11-03T20:16:18.5247489Z] aspnetcore.identity.result: success aspnetcore.identity.user_type: DentalLab.Infrastructure.Identity.LabUser 
+Value: Sum: 0.1491884 Count: 2 Min: 0.0036024 Max: 0.145586 
+(-Infinity,0.005]:1
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:1
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: aspnetcore.identity.user.update.duration, Description: The duration of user update operations., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Identity
+(2026-11-03T20:16:03.5856573Z, 2026-11-03T20:16:18.5247499Z] aspnetcore.identity.result: success aspnetcore.identity.user.update_type: update aspnetcore.identity.user_type: DentalLab.Infrastructure.Identity.LabUser 
+Value: Sum: 0.0136424 Count: 1 Min: 0.0136424 Max: 0.0136424 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:1
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: aspnetcore.identity.user.check_password_attempts, Description: The total number of check password attempts. Only checks whether the password is valid and not whether the user account is in a state that can log in., Unit: {attempt}, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Identity
+(2026-11-03T20:16:03.5856923Z, 2026-11-03T20:16:18.5247507Z] aspnetcore.identity.password_check_result: success aspnetcore.identity.user_type: DentalLab.Infrastructure.Identity.LabUser 
+Value: 1
+
+Metric Name: aspnetcore.authorization.attempts, Description: The total number of authorization attempts., Unit: {attempt}, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Authorization
+(2026-11-03T20:16:11.4890380Z, 2026-11-03T20:16:18.5247519Z] aspnetcore.authorization.result: success aspnetcore.user.is_authenticated: true 
+Value: 1
+Activity.TraceId:            af1bfffcc089eb459ff1b6dcc198bfb2
+Activity.SpanId:             4048b890c34ff744
+Activity.TraceFlags:         Recorded
+Activity.DisplayName:        POST /api/v1/auth/login
+Activity.Kind:               Server
+Activity.StartTime:          2026-11-03T20:16:19.1583427Z
+Activity.Duration:           00:00:00.1523520
+Activity.Tags:
+    http.request.method: POST
+    server.address: 127.0.0.1
+    server.port: 5199
+    user_agent.original: Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.33648
+    url.scheme: http
+    url.path: /api/v1/auth/login
+    network.protocol.version: 1.1
+    http.route: /api/v1/auth/login
+    http.response.status_code: 200
+Instrumentation scope (ActivitySource):
+    Name: Microsoft.AspNetCore
+Resource associated with Activity:
+    telemetry.sdk.name: opentelemetry
+    telemetry.sdk.language: dotnet
+    telemetry.sdk.version: 1.20.0
+    service.name: unknown_service:DentalLab.Api
+    Schema URL: https://opentelemetry.io/schemas/1.44.0
+
+Activity.TraceId:            46243b1742a73bbcafb0dfb2a5f6c890
+Activity.SpanId:             56f9d52a68e3037c
+Activity.TraceFlags:         Recorded
+Activity.DisplayName:        GET
+Activity.Kind:               Server
+Activity.StartTime:          2026-11-03T20:16:19.3408020Z
+Activity.Duration:           00:00:00.0240362
+Activity.Tags:
+    http.request.method: GET
+    server.address: 127.0.0.1
+    server.port: 5199
+    user_agent.original: Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.33648
+    url.scheme: http
+    url.path: /api/v1/auth/me
+    network.protocol.version: 1.1
+    http.response.status_code: 404
+Instrumentation scope (ActivitySource):
+    Name: Microsoft.AspNetCore
+Resource associated with Activity:
+    telemetry.sdk.name: opentelemetry
+    telemetry.sdk.language: dotnet
+    telemetry.sdk.version: 1.20.0
+    service.name: unknown_service:DentalLab.Api
+    Schema URL: https://opentelemetry.io/schemas/1.44.0
+
+Resource associated with Metrics:
+	telemetry.sdk.name: opentelemetry
+	telemetry.sdk.language: dotnet
+	telemetry.sdk.version: 1.20.0
+	service.name: unknown_service:DentalLab.Api
+	Schema URL: https://opentelemetry.io/schemas/1.44.0
+
+Metric Name: aspnetcore.memory_pool.pooled, Description: Number of bytes currently pooled and available for reuse., Unit: By, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5634590Z, 2026-11-03T20:16:28.5262261Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 16384
+
+Metric Name: aspnetcore.memory_pool.allocated, Description: Total number of bytes allocated by the memory pool. Allocation occurs when a memory rental request exceeds the available pooled memory., Unit: By, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5656943Z, 2026-11-03T20:16:28.5262322Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 40960
+
+Metric Name: aspnetcore.memory_pool.evicted, Description: Total number of bytes evicted from the memory pool. Eviction occurs when idle pooled memory is reclaimed. Evicted memory is available for garbage collection., Unit: By, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5657164Z, 2026-11-03T20:16:28.5262332Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 24576
+
+Metric Name: aspnetcore.memory_pool.rented, Description: Total number of bytes rented from the memory pool., Unit: By, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5657260Z, 2026-11-03T20:16:28.5262340Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 200704
+
+Metric Name: kestrel.active_connections, Description: Number of connections that are currently active on the server., Unit: {connection}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Server.Kestrel
+(2026-11-03T20:15:38.5657378Z, 2026-11-03T20:16:28.5262353Z] network.transport: tcp network.type: ipv4 server.address: 127.0.0.1 server.port: 5199 
+Value: 0
+
+Metric Name: kestrel.connection.duration, Description: The duration of connections on the server., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Server.Kestrel
+(2026-11-03T20:15:38.5665227Z, 2026-11-03T20:16:28.5262378Z] network.protocol.name: http network.protocol.version: 1.1 network.transport: tcp network.type: ipv4 server.address: 127.0.0.1 server.port: 5199 
+Value: Sum: 2.2693724 Count: 5 Min: 0.243654 Max: 0.885131 
+(-Infinity,0.01]:0
+(0.01,0.02]:0
+(0.02,0.05]:0
+(0.05,0.1]:0
+(0.1,0.2]:0
+(0.2,0.5]:4
+(0.5,1]:1
+(1,2]:0
+(2,5]:0
+(5,10]:0
+(10,30]:0
+(30,60]:0
+(60,120]:0
+(120,300]:0
+(300,+Infinity]:0
+
+
+Metric Name: kestrel.queued_connections, Description: Number of connections that are currently queued and are waiting to start., Unit: {connection}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Server.Kestrel
+(2026-11-03T20:15:38.5665638Z, 2026-11-03T20:16:28.5262409Z] network.transport: tcp network.type: ipv4 server.address: 127.0.0.1 server.port: 5199 
+Value: 0
+
+Metric Name: http.server.active_requests, Description: Number of active HTTP server requests., Unit: {request}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Hosting
+(2026-11-03T20:15:38.5666305Z, 2026-11-03T20:16:28.5262449Z] http.request.method: GET url.scheme: http 
+Value: 0
+(2026-11-03T20:15:38.5666305Z, 2026-11-03T20:16:28.5262449Z] http.request.method: POST url.scheme: http 
+Value: 0
+
+Metric Name: http.server.request.duration, Description: Duration of HTTP server requests., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Hosting
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:28.5262513Z] http.request.method: GET http.response.status_code: 200 http.route: /api/v1/info network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.8208336 Count: 1 Min: 0.8208336 Max: 0.8208336 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:1
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:28.5262513Z] http.request.method: POST http.response.status_code: 201 http.route: /api/v1/auth/register network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.4455489 Count: 2 Min: 0.0744251 Max: 0.3711238 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:1
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:1
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:28.5262513Z] http.request.method: GET http.response.status_code: 200 http.route: /api/v1/dev/confirmation/{userId:guid} network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.048700299999999995 Count: 2 Min: 0.0048702 Max: 0.0438301 
+(-Infinity,0.005]:1
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:1
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:28.5262513Z] http.request.method: POST http.response.status_code: 200 http.route: /api/v1/auth/email/confirm network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.0518134 Count: 1 Min: 0.0518134 Max: 0.0518134 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:1
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:28.5262513Z] http.request.method: POST http.response.status_code: 200 http.route: /api/v1/auth/login network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.24695089999999997 Count: 2 Min: 0.094593 Max: 0.1523579 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:1
+(0.1,0.25]:1
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:28.5262513Z] http.request.method: POST http.response.status_code: 201 http.route: /api/v1/orgs/ network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.169811 Count: 1 Min: 0.169811 Max: 0.169811 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:1
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:28.5262513Z] http.request.method: GET http.response.status_code: 401 http.route: /api/v1/orgs/{orgId:guid} network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.0062908 Count: 1 Min: 0.0062908 Max: 0.0062908 
+(-Infinity,0.005]:0
+(0.005,0.01]:1
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:28.5262513Z] aspnetcore.request.is_unhandled: true http.request.method: GET http.response.status_code: 404 network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.023001 Count: 1 Min: 0.023001 Max: 0.023001 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:1
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: dentalab.outbox.dispatched, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: DentalLab
+(2026-11-03T20:15:38.6008164Z, 2026-11-03T20:16:28.5262524Z] 
+Value: 6
+
+Metric Name: aspnetcore.rate_limiting.active_request_leases, Description: Number of HTTP requests that are currently active on the server that hold a rate limiting lease., Unit: {request}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.RateLimiting
+(2026-11-03T20:15:38.6251972Z, 2026-11-03T20:16:28.5262582Z] aspnetcore.rate_limiting.policy: auth-register 
+Value: 0
+(2026-11-03T20:15:38.6251972Z, 2026-11-03T20:16:28.5262582Z] aspnetcore.rate_limiting.policy: auth-login 
+Value: 0
+
+Metric Name: aspnetcore.rate_limiting.request_lease.duration, Description: The duration of rate limiting leases held by HTTP requests on the server., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.RateLimiting
+(2026-11-03T20:15:38.6256320Z, 2026-11-03T20:16:28.5262591Z] aspnetcore.rate_limiting.policy: auth-register 
+Value: Sum: 0.5304539 Count: 5 Min: 0.0045457 Max: 0.3584743 
+(-Infinity,0.005]:1
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:1
+(0.05,0.075]:2
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:1
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.6256320Z, 2026-11-03T20:16:28.5262591Z] aspnetcore.rate_limiting.policy: auth-login 
+Value: Sum: 0.24614950000000002 Count: 2 Min: 0.0940274 Max: 0.1521221 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:1
+(0.1,0.25]:1
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: aspnetcore.rate_limiting.requests, Description: Number of requests that tried to acquire a rate limiting lease. Requests could be rejected by global or endpoint rate limiting policies. Or the request could be canceled while waiting for the lease., Unit: {request}, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.RateLimiting
+(2026-11-03T20:15:38.6408870Z, 2026-11-03T20:16:28.5262607Z] aspnetcore.rate_limiting.policy: auth-register aspnetcore.rate_limiting.result: acquired 
+Value: 5
+(2026-11-03T20:15:38.6408870Z, 2026-11-03T20:16:28.5262607Z] aspnetcore.rate_limiting.policy: auth-login aspnetcore.rate_limiting.result: acquired 
+Value: 2
+
+Metric Name: aspnetcore.routing.match_attempts, Description: Number of requests that were attempted to be matched to an endpoint., Unit: {match_attempt}, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Routing
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:28.5262613Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/info 
+Value: 1
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:28.5262613Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/auth/register 
+Value: 2
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:28.5262613Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/dev/confirmation/{userId:guid} 
+Value: 2
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:28.5262613Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/auth/email/confirm 
+Value: 1
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:28.5262613Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/auth/login 
+Value: 2
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:28.5262613Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/orgs/ 
+Value: 1
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:28.5262613Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/orgs/{orgId:guid} 
+Value: 1
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:28.5262613Z] aspnetcore.routing.match_status: failure 
+Value: 1
+
+Metric Name: aspnetcore.authentication.authenticate.duration, Description: The authentication duration for a request., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Authentication
+(2026-11-03T20:15:46.4112557Z, 2026-11-03T20:16:28.5262630Z] aspnetcore.authentication.result: none aspnetcore.authentication.scheme: Bearer 
+Value: Sum: 0.0222296 Count: 8 Min: 1.74E-05 Max: 0.0212842 
+(-Infinity,0.005]:7
+(0.005,0.01]:0
+(0.01,0.025]:1
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:46.4112557Z, 2026-11-03T20:16:28.5262630Z] aspnetcore.authentication.result: success aspnetcore.authentication.scheme: Bearer 
+Value: Sum: 0.0309349 Count: 3 Min: 0.0005727 Max: 0.0292506 
+(-Infinity,0.005]:2
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:1
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: aspnetcore.identity.user.create.duration, Description: The duration of user creation operations., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Identity
+(2026-11-03T20:16:03.5856093Z, 2026-11-03T20:16:28.5262671Z] aspnetcore.identity.result: success aspnetcore.identity.user_type: DentalLab.Infrastructure.Identity.LabUser 
+Value: Sum: 0.1491884 Count: 2 Min: 0.0036024 Max: 0.145586 
+(-Infinity,0.005]:1
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:1
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: aspnetcore.identity.user.update.duration, Description: The duration of user update operations., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Identity
+(2026-11-03T20:16:03.5856573Z, 2026-11-03T20:16:28.5262680Z] aspnetcore.identity.result: success aspnetcore.identity.user.update_type: update aspnetcore.identity.user_type: DentalLab.Infrastructure.Identity.LabUser 
+Value: Sum: 0.0136424 Count: 1 Min: 0.0136424 Max: 0.0136424 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:1
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: aspnetcore.identity.user.check_password_attempts, Description: The total number of check password attempts. Only checks whether the password is valid and not whether the user account is in a state that can log in., Unit: {attempt}, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Identity
+(2026-11-03T20:16:03.5856923Z, 2026-11-03T20:16:28.5262688Z] aspnetcore.identity.password_check_result: success aspnetcore.identity.user_type: DentalLab.Infrastructure.Identity.LabUser 
+Value: 2
+
+Metric Name: aspnetcore.authorization.attempts, Description: The total number of authorization attempts., Unit: {attempt}, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Authorization
+(2026-11-03T20:16:11.4890380Z, 2026-11-03T20:16:28.5262701Z] aspnetcore.authorization.result: success aspnetcore.user.is_authenticated: true 
+Value: 1
+Activity.TraceId:            29bb794f8dcffb2899ef0b4c922919e0
+Activity.SpanId:             f7a72f2e69bf6f8a
+Activity.TraceFlags:         Recorded
+Activity.DisplayName:        POST /api/v1/auth/login
+Activity.Kind:               Server
+Activity.StartTime:          2026-11-03T20:16:28.9769967Z
+Activity.Duration:           00:00:00.1025678
+Activity.Tags:
+    http.request.method: POST
+    server.address: 127.0.0.1
+    server.port: 5199
+    user_agent.original: Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.33648
+    url.scheme: http
+    url.path: /api/v1/auth/login
+    network.protocol.version: 1.1
+    http.route: /api/v1/auth/login
+    http.response.status_code: 200
+Instrumentation scope (ActivitySource):
+    Name: Microsoft.AspNetCore
+Resource associated with Activity:
+    telemetry.sdk.name: opentelemetry
+    telemetry.sdk.language: dotnet
+    telemetry.sdk.version: 1.20.0
+    service.name: unknown_service:DentalLab.Api
+    Schema URL: https://opentelemetry.io/schemas/1.44.0
+
+Activity.TraceId:            bac6bd6dde648c32cea23a8e2333bbdc
+Activity.SpanId:             44e7a152ecd959a0
+Activity.TraceFlags:         Recorded
+Activity.DisplayName:        GET /api/v1/orgs/{orgId:guid}
+Activity.Kind:               Server
+Activity.StartTime:          2026-11-03T20:16:29.1110979Z
+Activity.Duration:           00:00:00.0294257
+Activity.Tags:
+    http.request.method: GET
+    server.address: 127.0.0.1
+    server.port: 5199
+    user_agent.original: Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.33648
+    url.scheme: http
+    url.path: /api/v1/orgs/08F24B72-3AF1-449C-16F2-08DF39E74DC9
+    network.protocol.version: 1.1
+    http.route: /api/v1/orgs/{orgId:guid}
+    http.response.status_code: 200
+Instrumentation scope (ActivitySource):
+    Name: Microsoft.AspNetCore
+Resource associated with Activity:
+    telemetry.sdk.name: opentelemetry
+    telemetry.sdk.language: dotnet
+    telemetry.sdk.version: 1.20.0
+    service.name: unknown_service:DentalLab.Api
+    Schema URL: https://opentelemetry.io/schemas/1.44.0
+
+Resource associated with Metrics:
+	telemetry.sdk.name: opentelemetry
+	telemetry.sdk.language: dotnet
+	telemetry.sdk.version: 1.20.0
+	service.name: unknown_service:DentalLab.Api
+	Schema URL: https://opentelemetry.io/schemas/1.44.0
+
+Metric Name: aspnetcore.memory_pool.pooled, Description: Number of bytes currently pooled and available for reuse., Unit: By, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5634590Z, 2026-11-03T20:16:38.5244441Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 8192
+
+Metric Name: aspnetcore.memory_pool.allocated, Description: Total number of bytes allocated by the memory pool. Allocation occurs when a memory rental request exceeds the available pooled memory., Unit: By, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5656943Z, 2026-11-03T20:16:38.5244457Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 49152
+
+Metric Name: aspnetcore.memory_pool.evicted, Description: Total number of bytes evicted from the memory pool. Eviction occurs when idle pooled memory is reclaimed. Evicted memory is available for garbage collection., Unit: By, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5657164Z, 2026-11-03T20:16:38.5244460Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 40960
+
+Metric Name: aspnetcore.memory_pool.rented, Description: Total number of bytes rented from the memory pool., Unit: By, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.MemoryPool
+(2026-11-03T20:15:38.5657260Z, 2026-11-03T20:16:38.5244464Z] aspnetcore.memory_pool.owner: kestrel 
+Value: 237568
+
+Metric Name: kestrel.active_connections, Description: Number of connections that are currently active on the server., Unit: {connection}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Server.Kestrel
+(2026-11-03T20:15:38.5657378Z, 2026-11-03T20:16:38.5244468Z] network.transport: tcp network.type: ipv4 server.address: 127.0.0.1 server.port: 5199 
+Value: 0
+
+Metric Name: kestrel.connection.duration, Description: The duration of connections on the server., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Server.Kestrel
+(2026-11-03T20:15:38.5665227Z, 2026-11-03T20:16:38.5244476Z] network.protocol.name: http network.protocol.version: 1.1 network.transport: tcp network.type: ipv4 server.address: 127.0.0.1 server.port: 5199 
+Value: Sum: 2.4548828 Count: 6 Min: 0.1855104 Max: 0.885131 
+(-Infinity,0.01]:0
+(0.01,0.02]:0
+(0.02,0.05]:0
+(0.05,0.1]:0
+(0.1,0.2]:1
+(0.2,0.5]:4
+(0.5,1]:1
+(1,2]:0
+(2,5]:0
+(5,10]:0
+(10,30]:0
+(30,60]:0
+(60,120]:0
+(120,300]:0
+(300,+Infinity]:0
+
+
+Metric Name: kestrel.queued_connections, Description: Number of connections that are currently queued and are waiting to start., Unit: {connection}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Server.Kestrel
+(2026-11-03T20:15:38.5665638Z, 2026-11-03T20:16:38.5244484Z] network.transport: tcp network.type: ipv4 server.address: 127.0.0.1 server.port: 5199 
+Value: 0
+
+Metric Name: http.server.active_requests, Description: Number of active HTTP server requests., Unit: {request}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Hosting
+(2026-11-03T20:15:38.5666305Z, 2026-11-03T20:16:38.5244503Z] http.request.method: GET url.scheme: http 
+Value: 0
+(2026-11-03T20:15:38.5666305Z, 2026-11-03T20:16:38.5244503Z] http.request.method: POST url.scheme: http 
+Value: 0
+
+Metric Name: http.server.request.duration, Description: Duration of HTTP server requests., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Hosting
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:38.5244527Z] http.request.method: GET http.response.status_code: 200 http.route: /api/v1/info network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.8208336 Count: 1 Min: 0.8208336 Max: 0.8208336 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:1
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:38.5244527Z] http.request.method: POST http.response.status_code: 201 http.route: /api/v1/auth/register network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.4455489 Count: 2 Min: 0.0744251 Max: 0.3711238 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:1
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:1
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:38.5244527Z] http.request.method: GET http.response.status_code: 200 http.route: /api/v1/dev/confirmation/{userId:guid} network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.048700299999999995 Count: 2 Min: 0.0048702 Max: 0.0438301 
+(-Infinity,0.005]:1
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:1
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:38.5244527Z] http.request.method: POST http.response.status_code: 200 http.route: /api/v1/auth/email/confirm network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.0518134 Count: 1 Min: 0.0518134 Max: 0.0518134 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:1
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:38.5244527Z] http.request.method: POST http.response.status_code: 200 http.route: /api/v1/auth/login network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.3495275 Count: 3 Min: 0.094593 Max: 0.1523579 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:1
+(0.1,0.25]:2
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:38.5244527Z] http.request.method: POST http.response.status_code: 201 http.route: /api/v1/orgs/ network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.169811 Count: 1 Min: 0.169811 Max: 0.169811 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:1
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:38.5244527Z] http.request.method: GET http.response.status_code: 401 http.route: /api/v1/orgs/{orgId:guid} network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.0062908 Count: 1 Min: 0.0062908 Max: 0.0062908 
+(-Infinity,0.005]:0
+(0.005,0.01]:1
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:38.5244527Z] aspnetcore.request.is_unhandled: true http.request.method: GET http.response.status_code: 404 network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.023001 Count: 1 Min: 0.023001 Max: 0.023001 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:1
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.5666418Z, 2026-11-03T20:16:38.5244527Z] http.request.method: GET http.response.status_code: 200 http.route: /api/v1/orgs/{orgId:guid} network.protocol.version: 1.1 url.scheme: http 
+Value: Sum: 0.0294154 Count: 1 Min: 0.0294154 Max: 0.0294154 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:1
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: dentalab.outbox.dispatched, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: DentalLab
+(2026-11-03T20:15:38.6008164Z, 2026-11-03T20:16:38.5244532Z] 
+Value: 7
+
+Metric Name: aspnetcore.rate_limiting.active_request_leases, Description: Number of HTTP requests that are currently active on the server that hold a rate limiting lease., Unit: {request}, Metric Type: LongSumNonMonotonic
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.RateLimiting
+(2026-11-03T20:15:38.6251972Z, 2026-11-03T20:16:38.5244552Z] aspnetcore.rate_limiting.policy: auth-register 
+Value: 0
+(2026-11-03T20:15:38.6251972Z, 2026-11-03T20:16:38.5244552Z] aspnetcore.rate_limiting.policy: auth-login 
+Value: 0
+
+Metric Name: aspnetcore.rate_limiting.request_lease.duration, Description: The duration of rate limiting leases held by HTTP requests on the server., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.RateLimiting
+(2026-11-03T20:15:38.6256320Z, 2026-11-03T20:16:38.5244559Z] aspnetcore.rate_limiting.policy: auth-register 
+Value: Sum: 0.5304539 Count: 5 Min: 0.0045457 Max: 0.3584743 
+(-Infinity,0.005]:1
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:1
+(0.05,0.075]:2
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:1
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:38.6256320Z, 2026-11-03T20:16:38.5244559Z] aspnetcore.rate_limiting.policy: auth-login 
+Value: Sum: 0.34846370000000004 Count: 3 Min: 0.0940274 Max: 0.1521221 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:1
+(0.1,0.25]:2
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: aspnetcore.rate_limiting.requests, Description: Number of requests that tried to acquire a rate limiting lease. Requests could be rejected by global or endpoint rate limiting policies. Or the request could be canceled while waiting for the lease., Unit: {request}, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.RateLimiting
+(2026-11-03T20:15:38.6408870Z, 2026-11-03T20:16:38.5244570Z] aspnetcore.rate_limiting.policy: auth-register aspnetcore.rate_limiting.result: acquired 
+Value: 5
+(2026-11-03T20:15:38.6408870Z, 2026-11-03T20:16:38.5244570Z] aspnetcore.rate_limiting.policy: auth-login aspnetcore.rate_limiting.result: acquired 
+Value: 3
+
+Metric Name: aspnetcore.routing.match_attempts, Description: Number of requests that were attempted to be matched to an endpoint., Unit: {match_attempt}, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Routing
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:38.5244575Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/info 
+Value: 1
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:38.5244575Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/auth/register 
+Value: 2
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:38.5244575Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/dev/confirmation/{userId:guid} 
+Value: 2
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:38.5244575Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/auth/email/confirm 
+Value: 1
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:38.5244575Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/auth/login 
+Value: 3
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:38.5244575Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/orgs/ 
+Value: 1
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:38.5244575Z] aspnetcore.routing.is_fallback: false aspnetcore.routing.match_status: success http.route: /api/v1/orgs/{orgId:guid} 
+Value: 2
+(2026-11-03T20:15:38.6475353Z, 2026-11-03T20:16:38.5244575Z] aspnetcore.routing.match_status: failure 
+Value: 1
+
+Metric Name: aspnetcore.authentication.authenticate.duration, Description: The authentication duration for a request., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Authentication
+(2026-11-03T20:15:46.4112557Z, 2026-11-03T20:16:38.5244583Z] aspnetcore.authentication.result: none aspnetcore.authentication.scheme: Bearer 
+Value: Sum: 0.022250899999999997 Count: 9 Min: 1.74E-05 Max: 0.0212842 
+(-Infinity,0.005]:8
+(0.005,0.01]:0
+(0.01,0.025]:1
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+(2026-11-03T20:15:46.4112557Z, 2026-11-03T20:16:38.5244583Z] aspnetcore.authentication.result: success aspnetcore.authentication.scheme: Bearer 
+Value: Sum: 0.0317884 Count: 4 Min: 0.0005727 Max: 0.0292506 
+(-Infinity,0.005]:3
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:1
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: aspnetcore.identity.user.create.duration, Description: The duration of user creation operations., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Identity
+(2026-11-03T20:16:03.5856093Z, 2026-11-03T20:16:38.5244617Z] aspnetcore.identity.result: success aspnetcore.identity.user_type: DentalLab.Infrastructure.Identity.LabUser 
+Value: Sum: 0.1491884 Count: 2 Min: 0.0036024 Max: 0.145586 
+(-Infinity,0.005]:1
+(0.005,0.01]:0
+(0.01,0.025]:0
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:1
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: aspnetcore.identity.user.update.duration, Description: The duration of user update operations., Unit: s, Metric Type: Histogram
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Identity
+(2026-11-03T20:16:03.5856573Z, 2026-11-03T20:16:38.5244628Z] aspnetcore.identity.result: success aspnetcore.identity.user.update_type: update aspnetcore.identity.user_type: DentalLab.Infrastructure.Identity.LabUser 
+Value: Sum: 0.0136424 Count: 1 Min: 0.0136424 Max: 0.0136424 
+(-Infinity,0.005]:0
+(0.005,0.01]:0
+(0.01,0.025]:1
+(0.025,0.05]:0
+(0.05,0.075]:0
+(0.075,0.1]:0
+(0.1,0.25]:0
+(0.25,0.5]:0
+(0.5,0.75]:0
+(0.75,1]:0
+(1,2.5]:0
+(2.5,5]:0
+(5,7.5]:0
+(7.5,10]:0
+(10,+Infinity]:0
+
+
+Metric Name: aspnetcore.identity.user.check_password_attempts, Description: The total number of check password attempts. Only checks whether the password is valid and not whether the user account is in a state that can log in., Unit: {attempt}, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Identity
+(2026-11-03T20:16:03.5856923Z, 2026-11-03T20:16:38.5244634Z] aspnetcore.identity.password_check_result: success aspnetcore.identity.user_type: DentalLab.Infrastructure.Identity.LabUser 
+Value: 3
+
+Metric Name: aspnetcore.authorization.attempts, Description: The total number of authorization attempts., Unit: {attempt}, Metric Type: LongSum
+Instrumentation scope (Meter):
+	Name: Microsoft.AspNetCore.Authorization
+(2026-11-03T20:16:11.4890380Z, 2026-11-03T20:16:38.5244643Z] aspnetcore.authorization.result: success aspnetcore.user.is_authenticated: true 
+Value: 2

@@ -1,0 +1,5 @@
+# Remaining Blockers & Limitations
+
+Introduced by this batch: none. The batch changed only presentational copy, navigation persistence behavior, and keyboard contracts; backend, API, database, auth, and tenant isolation are byte-identical to the pre-batch tree.
+Pre-existing program blockers (unchanged): witnessed backup/restore drill sign-off (P1-01); standalone-Kestrel authed-call 401 follow-up; commercial/legal/data-handling/provider decisions; monitoring ownership; AV scanner; CSP/HSTS rollout.
+Batch-specific limitations: no browser-run e2e or screenshots in this environment (Playwright suite is the documented gate); no touch-device verification for the unchanged `w-8` odontogram targets; Studio reduced-motion RAF and keyboard measurement paths intentionally untouched pending visual verification; CatalogItemDetail form-scope vs header comment mismatch left as-is (comment-only fix deferred to avoid scope creep — flagged in deferred-improvements); Portal 200-cap metrics undercount for very large clinics left as-is (requires either cap note strings or paged aggregation — deferred with reasoning).

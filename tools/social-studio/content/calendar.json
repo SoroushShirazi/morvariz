@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "noteFa": "تقویم تنها جای پست‌هاست. هر پست از حالت idea شروع می‌شود و فقط با تأیید مالک جلو می‌رود. briefFa یک ایدهٔ خام است، نه متن آماده؛ عدد، قیمت، گواهی و آمار در آن نیست.",
+  "updatedAt": "2026-11-25T09:00:00+03:30",
+  "posts": [
+    {
+      "id": "2026-12-01-case-story",
+      "briefFa": "پرونده‌ای که سه هفته بعد برگشت، و نقطهٔ شروعش یک تصمیم ثبت‌نشده بود. روایت کوتاه مسیر پرونده از پذیرش تا تحویل، با تمرکز روی دلیل هر تغییر. محدودیت صادقانه: تاریخچه فقط چیزی را نشان می‌دهد که در سیستم ثبت شده است.",
+      "contentType": "case-story",
+      "targets": ["linkedin-personal", "linkedin-company", "instagram", "telegram-channel"],
+      "locales": ["fa", "en", "ar", "de"],
+      "scheduledAt": "2026-12-01T10:00:00+03:30",
+      "state": "idea",
+      "assets": [],
+      "createdAt": "2026-11-25T09:00:00+03:30"
+    },
+    {
+      "id": "2026-12-02-technician-spotlight",
+      "briefFa": "یک روز از کار تکنسین سرامیک: از تحویل نسخه تا بازرسی. تمرکز روی مهارت‌هایی که در فهرست اعضا ثبت می‌شوند، و اینکه ثبت مهارت جای قضاوت دربارهٔ کیفیت کار را نمی‌گیرد.",
+      "contentType": "technician-spotlight",
+      "targets": ["linkedin-personal", "instagram", "telegram-channel"],
+      "locales": ["fa", "en", "ar", "de"],
+      "scheduledAt": "2026-12-02T11:00:00+03:30",
+      "state": "idea",
+      "assets": [],
+      "createdAt": "2026-11-25T09:00:00+03:30"
+    },
+    {
+      "id": "2026-12-03-clinic-education",
+      "briefFa": "چرا نسخهٔ ناقص به تولید نمی‌رسد: سه فیلدی که فرم پذیرش بدون آن‌ها جلو نمی‌رود. آموزش کوتاه برای کلینیک‌ها، بدون وعدهٔ نتیجهٔ درمانی و بدون قیمت.",
+      "contentType": "clinic-education",
+      "targets": ["linkedin-company", "x", "telegram-channel"],
+      "locales": ["fa", "en", "ar", "de"],
+      "scheduledAt": "2026-12-03T09:30:00+03:30",
+      "state": "idea",
+      "assets": [],
+      "createdAt": "2026-11-25T09:00:00+03:30"
+    },
+    {
+      "id": "2026-12-05-hiring",
+      "briefFa": "ایدهٔ پست همکاری: نقش تکنسین با تجربهٔ دیجیتال. شرح کار روزانه، مهارت‌های لازم و مسیر شروع. بدون عدد، بدون وعده و بدون شرایط تجاری.",
+      "contentType": "hiring",
+      "targets": ["linkedin-personal", "linkedin-company", "telegram-channel"],
+      "locales": ["fa", "en", "ar", "de"],
+      "scheduledAt": "2026-12-05T10:00:00+03:30",
+      "state": "idea",
+      "assets": [],
+      "createdAt": "2026-11-25T09:00:00+03:30"
+    },
+    {
+      "id": "2026-12-06-behind-the-scenes",
+      "briefFa": "صبح یک لابراتوار: صف کار، بلاکرها و اولین تصمیم روز. یک برش واقعی از عملیات، بدون صحنه‌سازی و بدون دادهٔ بیمار.",
+      "contentType": "behind-the-scenes",
+      "targets": ["instagram", "threads", "telegram-channel"],
+      "locales": ["fa", "en", "ar", "de"],
+      "scheduledAt": "2026-12-06T19:00:00+03:30",
+      "state": "idea",
+      "assets": [],
+      "createdAt": "2026-11-25T09:00:00+03:30"
+    },
+    {
+      "id": "2026-12-07-product-highlight",
+      "briefFa": "استودیو پرونده: مدل سه‌بعدی از فایل همان پرونده باز می‌شود، نه از یک نمونهٔ تبلیغاتی. نمایش اندازه‌گیری با برچسب «واحد مدل» تا وقتی کسی مقیاس را تأیید کند.",
+      "contentType": "product-highlight",
+      "targets": ["linkedin-company", "facebook-page", "pinterest"],
+      "locales": ["fa", "en", "ar", "de"],
+      "scheduledAt": "2026-12-07T09:00:00+03:30",
+      "state": "idea",
+      "assets": [],
+      "createdAt": "2026-11-25T09:00:00+03:30"
+    },
+    {
+      "id": "2026-12-08-event",
+      "briefFa": "ایدهٔ رویداد: کارگاه کوتاه داخلی دربارهٔ کنترل کیفیت، با تمرکز روی بازرسی‌های ثبت‌شده و گزارش‌های عدم‌انطباق. این ایده است و تا تأیید مالک تاریخ قطعی ندارد؛ بدون ثبت‌نام بیرونی و بدون قیمت.",
+      "contentType": "event",
+      "targets": ["linkedin-company", "x", "telegram-channel"],
+      "locales": ["fa", "en", "ar", "de"],
+      "scheduledAt": "2026-12-08T12:00:00+03:30",
+      "state": "idea",
+      "assets": [],
+      "createdAt": "2026-11-25T09:00:00+03:30"
+    },
+    {
+      "id": "2026-12-09-faq",
+      "briefFa": "پرسش پرتکرار: «چارت دندانی یعنی پروندهٔ بالینی بیمار؟» جواب کوتاه: نه. چارت فهرست کارهای همین پرونده است و دندان خالی یعنی هیچ چیزی برای آن دندان ثبت نشده، نه اینکه سالم است.",
+      "contentType": "faq",
+      "targets": ["instagram", "threads", "linkedin-personal"],
+      "locales": ["fa", "en", "ar", "de"],
+      "scheduledAt": "2026-12-09T10:00:00+03:30",
+      "state": "idea",
+      "assets": [],
+      "createdAt": "2026-11-25T09:00:00+03:30"
+    }
+  ]
+}

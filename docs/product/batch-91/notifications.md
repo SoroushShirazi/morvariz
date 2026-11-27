@@ -1,0 +1,1 @@
+# Notifications (Batch91 — actual)\n\n- New event types `training-enrolled`, `assessment-assigned/decided`, `authorization-decided`, `acknowledgment-required` (category `workforce`) reuse the Outbox + dedupe-key architecture.\n- Only meaningful recipients (enrolled member, assessed member, authorized member); no org-wide broadcasts, no email/SMS providers.\n

@@ -1,0 +1,3 @@
+# User Experience Evidence (No-Change Verification)
+
+No user-visible change in-batch (zero `frontend/` modifications; `tsc --noEmit` exit 0 re-verified). Navigation, loading/empty/error/success states, validation copy, accessibility (focus, roles, reduced-motion), responsive behavior, RTL/LTR, 4-locale parity, and 3+3 appearance model all preserved byte-for-byte. No E2E re-run (no UI deltas to cover; prior axe/i18n/display suites stand). Had the Digital Department scope qualified, its UX bar would have been: version-history clarity without touching geometry semantics, loading/empty/error states per new view, 4-locale strings via the compile-gated dictionary, keyboard + screen-reader parity, reduced-motion preserved. It did not qualify.

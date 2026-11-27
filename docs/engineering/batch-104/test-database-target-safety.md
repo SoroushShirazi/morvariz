@@ -1,0 +1,3 @@
+# Test Database Target Safety (Batch104)
+
+Targets verified live: unit/arch — no DB; integration — `DentalLabOs_Test` (TestServices.TestConnectionString, localhost, Windows auth); mocked browser — same Test DB via `:5199` PID-verified API; real browser — `DentalLabOs_Test_E2E` via `:5299` PID-verified API (stack launcher pins `ConnectionStrings__Default`). Fail-closed: harness throws when `ConnectionStrings:Default` missing; setup scripts refuse non-Test names by construction (`ensure-database` + explicit names); no `Test`-name heuristic relied upon. Scratch pairs (`B95_*`) preserved, never reset by suites. Dev/Production: zero connections, zero commands — verified by absence in all configs + this batch's port/process audit. No unknown cleanup scripts exist.

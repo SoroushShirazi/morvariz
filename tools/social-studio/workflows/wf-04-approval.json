@@ -1,0 +1,561 @@
+{
+  "name": "Social Studio 04 — Approval | تأیید مالک",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 04 — تأیید مالک (Approval)\n\n**هدف:** برای هر پست `validated` یک پیام تلگرام با تصویر (اگر دارایی تصویری دارد) و چهار دکمه می‌فرستد: **تأیید / ویرایش / رد / تعویق ۱ ساعت**.\n\n- **تأیید:** `sha256` محتوای متعارف (چهار زبان + هشتگ + دارایی + مقصد + زمان) محاسبه و `{approver, at, hash}` ذخیره می‌شود؛ وضعیت `approved` می‌شود.\n- **ویرایش:** پست به `validated` برمی‌گردد و علامت `needsEdit` می‌گیرد؛ پس از اصلاح فایل، پیام تازه می‌آید.\n- **رد:** وضعیت `archived` با دلیل `rejected-by-owner`.\n- **تعویق:** `snoozeUntil` یک ساعت جلو می‌رود.\n\n**زمان‌بندی:** هر ۵ دقیقه (اسکن صف) + Telegram Trigger برای کلیک دکمه‌ها.\n**متغیرها:** `TELEGRAM_OWNER_CHAT_ID`، `TELEGRAM_OWNER_ID` (برای مجوز کلیک)، `TELEGRAM_CHANNEL_CHAT_ID` (اختیاری)، `APPROVAL_MAX_PER_RUN`، `APPROVAL_REMIND_HOURS`، `APPROVAL_SNOOZE_HOURS`.\n\n**تست دستی:** `TELEGRAM_OWNER_CHAT_ID` را ست کنید، یک پست validated بسازید و اجرا کنید. پیام باید بیاید. روی «تأیید» بزنید و در `runtime/audit.jsonl` رکورد `approval.approved` را ببینید.",
+        "height": 540,
+        "width": 640,
+        "color": 4
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000028",
+      "name": "راهنما | Approval",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## اتصال ربات تلگرام (فقط یک‌بار)\n\n1. در تلگرام به `@BotFather` بروید، `/newbot` بزنید و توکن را بگیرید.\n2. در n8n: **Credentials → New → Telegram API**. نام را دقیقاً `<<TELEGRAM_BOT_TOKEN>>` بگذارید و توکن را در فیلد Access Token بریزید.\n3. در نودهای تلگرام این ورک‌فلو همان credential را انتخاب کنید.\n4. شناسهٔ چت خودتان را از `@userinfobot` بگیرید و در `TELEGRAM_OWNER_CHAT_ID` بگذارید.\n5. شناسهٔ عددی خودتان را در `TELEGRAM_OWNER_ID` بگذارید. اگر خالی باشد، تأیید به‌عمد بسته است و هیچ کلیکی پذیرفته نمی‌شود.\n6. برای انتشار در کانال: ربات را ادمین کانال کنید و `TELEGRAM_CHANNEL_CHAT_ID` را روی `@channel` یا `-100...` بگذارید.\n\n**محدودیت واقعی:** Telegram Trigger از webhook استفاده می‌کند. اگر n8n فقط روی `localhost` است، برای دریافت کلیک‌ها باید `n8n start --tunnel` را اجرا کنید یا دامنهٔ HTTPS بدهید. برای هر ربات فقط **یک** Telegram Trigger مجاز است.\n\n**نکتهٔ امنیتی:** توکن را هرگز داخل JSON ورک‌فلو نگذارید. فقط credential n8n.",
+        "height": 420,
+        "width": 600,
+        "color": 5
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000029",
+      "name": "اتصال ربات تلگرام",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        570
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000030",
+      "name": "هر ۵ دقیقه",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        720,
+        80
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "9f3c1a2b-0000-4000-8000-000000000031",
+      "name": "اجرای دستی صف تأیید",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        720,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "/* ═══════════════════════════════════════════════════════════════════\n * Social Studio — Morvariz\n * کد مشترک درون‌خطی: بدون وابستگی خارجی، فقط ماژول‌های داخلی Node.\n * EN: Inline shared helpers. Node built-ins only.\n *\n * پیش‌نیاز اجرا:\n *   NODE_FUNCTION_ALLOW_BUILTIN=fs,path,crypto\n *   SOCIAL_STUDIO_ROOT=E:/Dental Lab Management/tools/social-studio\n * ═══════════════════════════════════════════════════════════════════ */\n\nfunction need(name) {\n  try {\n    return require(name);\n  } catch (e) {\n    throw new Error(\n      'ماژول داخلی «' + name + '» در Code node مجاز نیست. ' +\n      'مقدار محیطی NODE_FUNCTION_ALLOW_BUILTIN=fs,path,crypto را تنظیم و n8n را ری‌استارت کنید. ' +\n      'جزئیات: ' + e.message\n    );\n  }\n}\n\nconst fs = need('fs');\nconst path = need('path');\nconst crypto = need('crypto');\n\nfunction env(name, fallback) {\n  try {\n    if (\n      typeof $env !== 'undefined' &&\n      $env &&\n      $env[name] !== undefined &&\n      $env[name] !== null &&\n      String($env[name]) !== ''\n    ) {\n      return String($env[name]);\n    }\n  } catch (e) {\n    /* دسترسی به متغیرهای محیطی در این نمونه بسته است */\n  }\n  return fallback;\n}\n\nfunction envAccessBlocked() {\n  try {\n    if (typeof $env === 'undefined' || !$env) return false;\n    /* خواندن یک کلید تزئینی، خطای «access to env vars denied» را آشکار می‌کند */\n    void $env.__SOCIAL_STUDIO_ENV_PROBE__;\n    return false;\n  } catch (e) {\n    return /access to env vars denied/i.test(String((e && e.message) || ''));\n  }\n}\n\nconst ROOT = env('SOCIAL_STUDIO_ROOT', 'E:/Dental Lab Management/tools/social-studio');\nconst TZ = env('SOCIAL_STUDIO_TZ', 'Asia/Tehran');\nconst NOW = new Date();\nconst RUN_ID = NOW.toISOString().replace(/[:.]/g, '-') + '-' + Math.random().toString(36).slice(2, 8);\nconst LOCALES = ['fa', 'en', 'ar', 'de'];\n\nfunction pth() {\n  return path.join.apply(path, [ROOT].concat(Array.prototype.slice.call(arguments)));\n}\n\nfunction localDate(value) {\n  const d = value instanceof Date ? value : new Date(value);\n  if (isNaN(d.getTime())) return '';\n  return new Intl.DateTimeFormat('en-CA', {\n    timeZone: TZ,\n    year: 'numeric',\n    month: '2-digit',\n    day: '2-digit'\n  }).format(d);\n}\n\nfunction readJson(file) {\n  if (!fs.existsSync(file)) throw new Error('فایل پیدا نشد: ' + file);\n  const txt = fs.readFileSync(file, 'utf8');\n  try {\n    return JSON.parse(txt);\n  } catch (e) {\n    throw new Error('JSON نامعتبر در ' + file + ' → ' + e.message);\n  }\n}\n\nfunction readJsonIfExists(file, fallback) {\n  try {\n    return readJson(file);\n  } catch (e) {\n    return fallback;\n  }\n}\n\nfunction writeJsonAtomic(file, data) {\n  fs.mkdirSync(path.dirname(file), { recursive: true });\n  const tmp = file + '.' + Date.now() + '.' + Math.floor(Math.random() * 1000000) + '.tmp';\n  fs.writeFileSync(tmp, JSON.stringify(data, null, 2) + '\\n', 'utf8');\n  try {\n    fs.renameSync(tmp, file);\n  } catch (e) {\n    fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\\n', 'utf8');\n    try { fs.unlinkSync(tmp); } catch (ignored) { /* پاک‌سازی اختیاری */ }\n  }\n}\n\nfunction audit(event) {\n  const rec = Object.assign({ at: NOW.toISOString(), runId: RUN_ID }, event || {});\n  fs.mkdirSync(pth('runtime'), { recursive: true });\n  fs.appendFileSync(pth('runtime/audit.jsonl'), JSON.stringify(rec) + '\\n', 'utf8');\n}\n\nfunction loadCalendar() {\n  const file = pth('content/calendar.json');\n  const raw = readJson(file);\n  let posts;\n  let shape;\n  if (Array.isArray(raw)) {\n    posts = raw;\n    shape = 'array';\n  } else if (Array.isArray(raw.posts)) {\n    posts = raw.posts;\n    shape = 'object';\n  } else {\n    throw new Error('content/calendar.json باید آرایه باشد یا کلید posts داشته باشد.');\n  }\n  return { file: file, raw: raw, posts: posts, shape: shape };\n}\n\nfunction saveCalendar(cal) {\n  if (cal.shape === 'array') {\n    writeJsonAtomic(cal.file, cal.posts);\n  } else {\n    cal.raw.posts = cal.posts;\n    cal.raw.updatedAt = NOW.toISOString();\n    writeJsonAtomic(cal.file, cal.raw);\n  }\n}\n\nfunction normalizePlatformList(raw) {\n  let list;\n  if (Array.isArray(raw)) list = raw;\n  else if (Array.isArray(raw.platforms)) list = raw.platforms;\n  else if (raw.platforms && typeof raw.platforms === 'object') list = Object.values(raw.platforms);\n  else list = Object.keys(raw)\n    .filter(function (k) { return raw[k] && typeof raw[k] === 'object'; })\n    .map(function (k) { return Object.assign({ id: k }, raw[k]); });\n  return list\n    .filter(function (p) { return p && p.id; })\n    .map(function (p) {\n      return Object.assign({}, p, { caps: p.caps || {}, limits: p.limits || {} });\n    });\n}\n\nfunction loadPlatforms() {\n  const file = pth('config/platforms.json');\n  const raw = readJson(file);\n  const list = normalizePlatformList(raw);\n  if (!list.length) throw new Error('config/platforms.json هیچ پلتفرم معتبری ندارد.');\n  return list;\n}\n\nconst FALLBACK_PATTERNS = [\n  {\n    id: 'F_METRIC_PERCENT',\n    pattern: '(?:[0-9۰-۹٠-٩]{1,3}(?:[.,][0-9۰-۹٠-٩]+)?\\\\s?(?:%|٪|درصد|percent|prozent))',\n    flags: 'gi',\n    reason: 'هیچ درصد یا آمار ساختگی مجاز نیست.'\n  },\n  {\n    id: 'F_CERTIFICATION',\n    pattern: '(ISO\\\\s?[0-9]{3,5}|CE\\\\s?mark|FDA\\\\s?(?:approved|cleared)|گواهی[‌ ]?نامه|استاندارد\\\\s?ISO)',\n    flags: 'gi',\n    reason: 'گواهینامه یا استاندارد فقط با سند واقعی قابل ذکر است.'\n  },\n  {\n    id: 'F_AWARD',\n    pattern: '(جایزه|award[- ]winning|top\\\\s+[0-9۰-۹]+\\\\s+(?:dental\\\\s+)?labs?|best\\\\s+(?:dental\\\\s+)?lab)',\n    flags: 'gi',\n    reason: 'جایزه یا رتبه ساختگی ممنوع است.'\n  },\n  {\n    id: 'F_GUARANTEE',\n    pattern: '(تضمین|ضمانت|guarantee|garantie|money[- ]back)',\n    flags: 'gi',\n    reason: 'هیچ تضمین یا ضمانتی داده نمی‌شود.'\n  },\n  {\n    id: 'F_PRICE',\n    pattern: '(?:[0-9۰-۹٠-٩][0-9۰-۹٠-٩.,]{2,}\\\\s?(?:تومان|ریال|€|EUR|\\\\$|USD|dollar|euro)|€\\\\s?[0-9۰-۹٠-٩]|\\\\$\\\\s?[0-9۰-۹٠-٩])',\n    flags: 'gi',\n    reason: 'قیمت فقط از کاتالوگ محصول و با تأیید مالک مجاز است.'\n  },\n  {\n    id: 'F_MEDICAL_OUTCOME',\n    pattern: '(درمان\\\\s?قطعی|نتیجه\\\\s?قطع|بدون\\\\s?درد|۱۰۰٪\\\\s?موفق|100%\\\\s?(?:success|erfolg)|guaranteed\\\\s+cure|cura\\\\s?garantizada)',\n    flags: 'gi',\n    reason: 'ادعای نتیجه درمانی یا بالینی ممنوع است.'\n  }\n];\n\nfunction loadGuardrails() {\n  const out = FALLBACK_PATTERNS.slice();\n  const file = pth('config/guardrails.json');\n  if (!fs.existsSync(file)) {\n    return { patterns: out, source: 'fallback-only', configError: 'config/guardrails.json وجود ندارد.' };\n  }\n  let raw;\n  try {\n    raw = readJson(file);\n  } catch (e) {\n    return { patterns: out, source: 'fallback-only', configError: e.message };\n  }\n  let list = raw.forbiddenClaims || raw.forbidden || raw.claims || raw.patterns || [];\n  if (!Array.isArray(list) && list && typeof list === 'object') {\n    list = Object.keys(list).map(function (k) {\n      return typeof list[k] === 'string' ? { id: k, pattern: list[k] } : Object.assign({ id: k }, list[k]);\n    });\n  }\n  if (!Array.isArray(list)) list = [];\n  list.forEach(function (entry, i) {\n    if (!entry) return;\n    const pattern = typeof entry === 'string' ? entry : (entry.pattern || entry.regex);\n    if (!pattern) return;\n    out.push({\n      id: (entry && entry.id) || ('CFG_' + i),\n      pattern: String(pattern),\n      flags: (entry && entry.flags) || 'gi',\n      reason: (entry && entry.reason) || ''\n    });\n  });\n  return { patterns: out, source: file, configError: null };\n}\n\nfunction tierOf(p) {\n  if (p.tier) return String(p.tier);\n  const id = String(p.id || '');\n  const kind = String(p.kind || '');\n  if (kind === 'telegram' || id.indexOf('telegram') === 0) return 'telegram';\n  const head = id.split('-')[0];\n  if (head === 'aparat' || head === 'bale' || head === 'eitaa') return 'persian';\n  if (kind === 'persian') return 'persian';\n  return 'api';\n}\n\nfunction targetIds(post) {\n  const raw = post.platforms || post.targets || [];\n  const arr = Array.isArray(raw) ? raw : Object.keys(raw || {});\n  const out = [];\n  arr.forEach(function (t) {\n    const id = typeof t === 'string' ? t : (t && (t.platform || t.id)) || '';\n    if (id && out.indexOf(id) === -1) out.push(String(id));\n  });\n  return out;\n}\n\nfunction assetList(post) {\n  const raw = post.assets;\n  if (!raw) return [];\n  return Array.isArray(raw) ? raw : [raw];\n}\n\nfunction assetPath(a) {\n  if (!a) return '';\n  if (typeof a === 'string') return a;\n  return String(a.path || a.file || a.src || '');\n}\n\nfunction hashtagsArray(post) {\n  const h = post.hashtags;\n  if (Array.isArray(h)) return h.map(String);\n  if (typeof h === 'string') return h.split(/\\s+/).filter(Boolean);\n  if (h && typeof h === 'object') {\n    const out = [];\n    Object.keys(h).forEach(function (k) {\n      const v = h[k];\n      if (Array.isArray(v)) v.forEach(function (x) { out.push(String(x)); });\n      else if (v) out.push(String(v));\n    });\n    return out;\n  }\n  return [];\n}\n\nfunction sha256(text) {\n  return crypto.createHash('sha256').update(String(text), 'utf8').digest('hex');\n}\n\nfunction stableStringify(value) {\n  if (value === null || value === undefined) return 'null';\n  if (typeof value !== 'object') return JSON.stringify(value);\n  if (Array.isArray(value)) return '[' + value.map(stableStringify).join(',') + ']';\n  const keys = Object.keys(value).sort();\n  return '{' + keys.map(function (k) {\n    return JSON.stringify(k) + ':' + stableStringify(value[k]);\n  }).join(',') + '}';\n}\n\nfunction canonicalPayload(post, platformIds) {\n  const text = post.text && typeof post.text === 'object' ? post.text : {};\n  return stableStringify({\n    postId: String(post.id),\n    platforms: (platformIds || targetIds(post)).slice().sort(),\n    text: {\n      fa: String(text.fa || ''),\n      en: String(text.en || ''),\n      ar: String(text.ar || ''),\n      de: String(text.de || '')\n    },\n    hashtags: hashtagsArray(post),\n    altText: post.altText || '',\n    assets: assetList(post).map(assetPath).filter(Boolean),\n    scheduleAt: String(post.scheduleAt || post.dueAt || '')\n  });\n}\n\nfunction payloadHash(post, platformIds) {\n  return sha256(canonicalPayload(post, platformIds));\n}\n\nfunction safeId(value) {\n  return String(value || 'unknown').replace(/[^A-Za-z0-9._-]+/g, '_').slice(0, 80);\n}\n\n\n/* ────────────────────────────────────────────────────────────────\n * هدر: تأیید — ساخت پیام تلگرام برای هر پست معتبرشده\n * EN: Approval — build one Telegram review message per validated post.\n * هیچ چیزی بدون کلیک صریح مالک منتشر نمی‌شود.\n * ──────────────────────────────────────────────────────────────── */\n\nif (fs.existsSync(pth('runtime/PAUSED'))) {\n  audit({ event: 'approval.halted', reason: 'PAUSED' });\n  return [{ json: { empty: true, halted: true, message: 'PAUSED فعال است؛ ارسال درخواست تأیید متوقف شد.' } }];\n}\n\nif (envAccessBlocked()) {\n  throw new Error(\n    'دسترسی به متغیرهای محیطی بسته است؛ TELEGRAM_OWNER_CHAT_ID خوانده نمی‌شود. ' +\n    'N8N_BLOCK_ENV_ACCESS_IN_NODE=false را ست و n8n را ری‌استارت کنید.'\n  );\n}\n\nconst chatId = env('TELEGRAM_OWNER_CHAT_ID', env('TELEGRAM_CHAT_ID', ''));\nconst maxPerRun = Number(env('APPROVAL_MAX_PER_RUN', '5'));\nconst remindHours = Number(env('APPROVAL_REMIND_HOURS', '12'));\n\nconst cal = loadCalendar();\nconst pending = [];\n\ncal.posts.forEach(function (post) {\n  if (post.state !== 'validated') return;\n  if (post.approval && post.approval.snoozeUntil) {\n    const until = new Date(post.approval.snoozeUntil);\n    if (!isNaN(until.getTime()) && until.getTime() > NOW.getTime()) return;\n  }\n\n  const ids = targetIds(post);\n  const hash = payloadHash(post, ids);\n\n  if (post.approval && post.approval.needsEdit) {\n    const expected = post.approval.editRequestedHash;\n    if (!expected || expected === hash) return;\n  }\n\n  const notifiedAt = post.approval && post.approval.notifiedAt ? new Date(post.approval.notifiedAt) : null;\n  const notifiedHash = post.approval && post.approval.notifiedHash ? post.approval.notifiedHash : null;\n  if (notifiedHash === hash && notifiedAt && !isNaN(notifiedAt.getTime())) {\n    const ageHours = (NOW.getTime() - notifiedAt.getTime()) / 3600000;\n    if (ageHours < (isFinite(remindHours) ? remindHours : 12)) return;\n  }\n\n  pending.push({ post: post, ids: ids, hash: hash });\n});\n\npending.sort(function (a, b) {\n  const ad = new Date(a.post.validatedAt || 0).getTime();\n  const bd = new Date(b.post.validatedAt || 0).getTime();\n  if (ad !== bd) return ad - bd;\n  return String(a.post.id).localeCompare(String(b.post.id));\n});\n\nconst batch = pending.slice(0, isFinite(maxPerRun) && maxPerRun > 0 ? maxPerRun : 5);\n\nif (!batch.length) {\n  return [{ json: { empty: true, halted: false, message: 'پستی در انتظار تأیید نیست.' } }];\n}\n\nif (!chatId) {\n  throw new Error(\n    'TELEGRAM_OWNER_CHAT_ID تنظیم نشده است. شناسهٔ چت مالک را در متغیرهای محیطی n8n بگذارید تا تأیید تلگرامی کار کند.'\n  );\n}\n\nfunction clip(value, max) {\n  const s = String(value || '').replace(/\\r/g, '').trim();\n  if (s.length <= max) return s;\n  return s.slice(0, Math.max(0, max - 1)).trimEnd() + '…';\n}\n\nreturn batch.map(function (entry) {\n  const post = entry.post;\n  const text = post.text && typeof post.text === 'object' ? post.text : {};\n  const assets = assetList(post);\n  const firstAsset = assets.length ? assetPath(assets[0]) : '';\n  const candidatePath = firstAsset ? (path.isAbsolute(firstAsset) ? firstAsset : pth(firstAsset)) : '';\n  const hasImage = Boolean(candidatePath && /\\.(jpe?g|png|webp)$/i.test(candidatePath) && fs.existsSync(candidatePath));\n  const imagePath = hasImage ? candidatePath : '';\n  const due = post.dueAt || post.scheduleAt || '';\n  const edited = post.approval && post.approval.needsEdit ? '✏️ نسخهٔ اصلاح‌شده\\n' : '';\n\n  const caption = [\n    '🗂 درخواست تأیید انتشار',\n    edited + 'شناسه: ' + post.id,\n    'هش: ' + entry.hash.slice(0, 12),\n    'پلتفرم‌ها: ' + entry.ids.join(', '),\n    due ? 'زمان: ' + due : 'زمان: تعیین نشده',\n    '',\n    '🇮🇷 فارسی',\n    clip(text.fa, 300),\n    '',\n    '🇬🇧 English',\n    clip(text.en, 180),\n    '',\n    firstAsset ? '📎 فایل: ' + path.basename(firstAsset) : '📎 بدون فایل',\n    '',\n    'با دکمه‌های زیر تصمیم بگیرید. بدون تأیید شما چیزی منتشر نمی‌شود.'\n  ].join('\\n');\n\n  return {\n    json: {\n      empty: false,\n      halted: false,\n      postId: post.id,\n      chatId: chatId,\n      caption: clip(caption, 1000),\n      text: clip(caption, 3900),\n      imagePath: imagePath,\n      hasImage: hasImage,\n      hash: entry.hash,\n      platformIds: entry.ids,\n      dueAt: due || null\n    }\n  };\n});\n"
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000032",
+      "name": "آماده‌سازی پیام تأیید (Prepare approval)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "hasMessage",
+              "leftValue": "={{ $json.empty }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000033",
+      "name": "پیامی هست؟",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "hasImage",
+              "leftValue": "={{ $json.hasImage }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000034",
+      "name": "تصویر دارد؟",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1640,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "={{ $json.imagePath }}",
+        "options": {
+          "dataPropertyName": "data"
+        }
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000035",
+      "name": "خواندن تصویر",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        1960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendPhoto",
+        "chatId": "={{ $('تصویر دارد؟').item.json.chatId }}",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "caption": "={{ $('تصویر دارد؟').item.json.caption }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "✅ تأیید",
+                    "additionalFields": {
+                      "callback_data": "={{ 'approve:' + $('تصویر دارد؟').item.json.postId }}"
+                    }
+                  },
+                  {
+                    "text": "✏️ ویرایش",
+                    "additionalFields": {
+                      "callback_data": "={{ 'edit:' + $('تصویر دارد؟').item.json.postId }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "🗄 رد",
+                    "additionalFields": {
+                      "callback_data": "={{ 'reject:' + $('تصویر دارد؟').item.json.postId }}"
+                    }
+                  },
+                  {
+                    "text": "⏰ تعویق ۱ ساعت",
+                    "additionalFields": {
+                      "callback_data": "={{ 'snooze:' + $('تصویر دارد؟').item.json.postId }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000036",
+      "name": "ارسال با تصویر",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2260,
+        0
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID",
+          "name": "<<TELEGRAM_BOT_TOKEN>>"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "disable_web_page_preview": true
+        },
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "✅ تأیید",
+                    "additionalFields": {
+                      "callback_data": "={{ 'approve:' + $json.postId }}"
+                    }
+                  },
+                  {
+                    "text": "✏️ ویرایش",
+                    "additionalFields": {
+                      "callback_data": "={{ 'edit:' + $json.postId }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "🗄 رد",
+                    "additionalFields": {
+                      "callback_data": "={{ 'reject:' + $json.postId }}"
+                    }
+                  },
+                  {
+                    "text": "⏰ تعویق ۱ ساعت",
+                    "additionalFields": {
+                      "callback_data": "={{ 'snooze:' + $json.postId }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000037",
+      "name": "ارسال متنی",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1960,
+        200
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID",
+          "name": "<<TELEGRAM_BOT_TOKEN>>"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "/* ═══════════════════════════════════════════════════════════════════\n * Social Studio — Morvariz\n * کد مشترک درون‌خطی: بدون وابستگی خارجی، فقط ماژول‌های داخلی Node.\n * EN: Inline shared helpers. Node built-ins only.\n *\n * پیش‌نیاز اجرا:\n *   NODE_FUNCTION_ALLOW_BUILTIN=fs,path,crypto\n *   SOCIAL_STUDIO_ROOT=E:/Dental Lab Management/tools/social-studio\n * ═══════════════════════════════════════════════════════════════════ */\n\nfunction need(name) {\n  try {\n    return require(name);\n  } catch (e) {\n    throw new Error(\n      'ماژول داخلی «' + name + '» در Code node مجاز نیست. ' +\n      'مقدار محیطی NODE_FUNCTION_ALLOW_BUILTIN=fs,path,crypto را تنظیم و n8n را ری‌استارت کنید. ' +\n      'جزئیات: ' + e.message\n    );\n  }\n}\n\nconst fs = need('fs');\nconst path = need('path');\nconst crypto = need('crypto');\n\nfunction env(name, fallback) {\n  try {\n    if (\n      typeof $env !== 'undefined' &&\n      $env &&\n      $env[name] !== undefined &&\n      $env[name] !== null &&\n      String($env[name]) !== ''\n    ) {\n      return String($env[name]);\n    }\n  } catch (e) {\n    /* دسترسی به متغیرهای محیطی در این نمونه بسته است */\n  }\n  return fallback;\n}\n\nfunction envAccessBlocked() {\n  try {\n    if (typeof $env === 'undefined' || !$env) return false;\n    /* خواندن یک کلید تزئینی، خطای «access to env vars denied» را آشکار می‌کند */\n    void $env.__SOCIAL_STUDIO_ENV_PROBE__;\n    return false;\n  } catch (e) {\n    return /access to env vars denied/i.test(String((e && e.message) || ''));\n  }\n}\n\nconst ROOT = env('SOCIAL_STUDIO_ROOT', 'E:/Dental Lab Management/tools/social-studio');\nconst TZ = env('SOCIAL_STUDIO_TZ', 'Asia/Tehran');\nconst NOW = new Date();\nconst RUN_ID = NOW.toISOString().replace(/[:.]/g, '-') + '-' + Math.random().toString(36).slice(2, 8);\nconst LOCALES = ['fa', 'en', 'ar', 'de'];\n\nfunction pth() {\n  return path.join.apply(path, [ROOT].concat(Array.prototype.slice.call(arguments)));\n}\n\nfunction localDate(value) {\n  const d = value instanceof Date ? value : new Date(value);\n  if (isNaN(d.getTime())) return '';\n  return new Intl.DateTimeFormat('en-CA', {\n    timeZone: TZ,\n    year: 'numeric',\n    month: '2-digit',\n    day: '2-digit'\n  }).format(d);\n}\n\nfunction readJson(file) {\n  if (!fs.existsSync(file)) throw new Error('فایل پیدا نشد: ' + file);\n  const txt = fs.readFileSync(file, 'utf8');\n  try {\n    return JSON.parse(txt);\n  } catch (e) {\n    throw new Error('JSON نامعتبر در ' + file + ' → ' + e.message);\n  }\n}\n\nfunction readJsonIfExists(file, fallback) {\n  try {\n    return readJson(file);\n  } catch (e) {\n    return fallback;\n  }\n}\n\nfunction writeJsonAtomic(file, data) {\n  fs.mkdirSync(path.dirname(file), { recursive: true });\n  const tmp = file + '.' + Date.now() + '.' + Math.floor(Math.random() * 1000000) + '.tmp';\n  fs.writeFileSync(tmp, JSON.stringify(data, null, 2) + '\\n', 'utf8');\n  try {\n    fs.renameSync(tmp, file);\n  } catch (e) {\n    fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\\n', 'utf8');\n    try { fs.unlinkSync(tmp); } catch (ignored) { /* پاک‌سازی اختیاری */ }\n  }\n}\n\nfunction audit(event) {\n  const rec = Object.assign({ at: NOW.toISOString(), runId: RUN_ID }, event || {});\n  fs.mkdirSync(pth('runtime'), { recursive: true });\n  fs.appendFileSync(pth('runtime/audit.jsonl'), JSON.stringify(rec) + '\\n', 'utf8');\n}\n\nfunction loadCalendar() {\n  const file = pth('content/calendar.json');\n  const raw = readJson(file);\n  let posts;\n  let shape;\n  if (Array.isArray(raw)) {\n    posts = raw;\n    shape = 'array';\n  } else if (Array.isArray(raw.posts)) {\n    posts = raw.posts;\n    shape = 'object';\n  } else {\n    throw new Error('content/calendar.json باید آرایه باشد یا کلید posts داشته باشد.');\n  }\n  return { file: file, raw: raw, posts: posts, shape: shape };\n}\n\nfunction saveCalendar(cal) {\n  if (cal.shape === 'array') {\n    writeJsonAtomic(cal.file, cal.posts);\n  } else {\n    cal.raw.posts = cal.posts;\n    cal.raw.updatedAt = NOW.toISOString();\n    writeJsonAtomic(cal.file, cal.raw);\n  }\n}\n\nfunction normalizePlatformList(raw) {\n  let list;\n  if (Array.isArray(raw)) list = raw;\n  else if (Array.isArray(raw.platforms)) list = raw.platforms;\n  else if (raw.platforms && typeof raw.platforms === 'object') list = Object.values(raw.platforms);\n  else list = Object.keys(raw)\n    .filter(function (k) { return raw[k] && typeof raw[k] === 'object'; })\n    .map(function (k) { return Object.assign({ id: k }, raw[k]); });\n  return list\n    .filter(function (p) { return p && p.id; })\n    .map(function (p) {\n      return Object.assign({}, p, { caps: p.caps || {}, limits: p.limits || {} });\n    });\n}\n\nfunction loadPlatforms() {\n  const file = pth('config/platforms.json');\n  const raw = readJson(file);\n  const list = normalizePlatformList(raw);\n  if (!list.length) throw new Error('config/platforms.json هیچ پلتفرم معتبری ندارد.');\n  return list;\n}\n\nconst FALLBACK_PATTERNS = [\n  {\n    id: 'F_METRIC_PERCENT',\n    pattern: '(?:[0-9۰-۹٠-٩]{1,3}(?:[.,][0-9۰-۹٠-٩]+)?\\\\s?(?:%|٪|درصد|percent|prozent))',\n    flags: 'gi',\n    reason: 'هیچ درصد یا آمار ساختگی مجاز نیست.'\n  },\n  {\n    id: 'F_CERTIFICATION',\n    pattern: '(ISO\\\\s?[0-9]{3,5}|CE\\\\s?mark|FDA\\\\s?(?:approved|cleared)|گواهی[‌ ]?نامه|استاندارد\\\\s?ISO)',\n    flags: 'gi',\n    reason: 'گواهینامه یا استاندارد فقط با سند واقعی قابل ذکر است.'\n  },\n  {\n    id: 'F_AWARD',\n    pattern: '(جایزه|award[- ]winning|top\\\\s+[0-9۰-۹]+\\\\s+(?:dental\\\\s+)?labs?|best\\\\s+(?:dental\\\\s+)?lab)',\n    flags: 'gi',\n    reason: 'جایزه یا رتبه ساختگی ممنوع است.'\n  },\n  {\n    id: 'F_GUARANTEE',\n    pattern: '(تضمین|ضمانت|guarantee|garantie|money[- ]back)',\n    flags: 'gi',\n    reason: 'هیچ تضمین یا ضمانتی داده نمی‌شود.'\n  },\n  {\n    id: 'F_PRICE',\n    pattern: '(?:[0-9۰-۹٠-٩][0-9۰-۹٠-٩.,]{2,}\\\\s?(?:تومان|ریال|€|EUR|\\\\$|USD|dollar|euro)|€\\\\s?[0-9۰-۹٠-٩]|\\\\$\\\\s?[0-9۰-۹٠-٩])',\n    flags: 'gi',\n    reason: 'قیمت فقط از کاتالوگ محصول و با تأیید مالک مجاز است.'\n  },\n  {\n    id: 'F_MEDICAL_OUTCOME',\n    pattern: '(درمان\\\\s?قطعی|نتیجه\\\\s?قطع|بدون\\\\s?درد|۱۰۰٪\\\\s?موفق|100%\\\\s?(?:success|erfolg)|guaranteed\\\\s+cure|cura\\\\s?garantizada)',\n    flags: 'gi',\n    reason: 'ادعای نتیجه درمانی یا بالینی ممنوع است.'\n  }\n];\n\nfunction loadGuardrails() {\n  const out = FALLBACK_PATTERNS.slice();\n  const file = pth('config/guardrails.json');\n  if (!fs.existsSync(file)) {\n    return { patterns: out, source: 'fallback-only', configError: 'config/guardrails.json وجود ندارد.' };\n  }\n  let raw;\n  try {\n    raw = readJson(file);\n  } catch (e) {\n    return { patterns: out, source: 'fallback-only', configError: e.message };\n  }\n  let list = raw.forbiddenClaims || raw.forbidden || raw.claims || raw.patterns || [];\n  if (!Array.isArray(list) && list && typeof list === 'object') {\n    list = Object.keys(list).map(function (k) {\n      return typeof list[k] === 'string' ? { id: k, pattern: list[k] } : Object.assign({ id: k }, list[k]);\n    });\n  }\n  if (!Array.isArray(list)) list = [];\n  list.forEach(function (entry, i) {\n    if (!entry) return;\n    const pattern = typeof entry === 'string' ? entry : (entry.pattern || entry.regex);\n    if (!pattern) return;\n    out.push({\n      id: (entry && entry.id) || ('CFG_' + i),\n      pattern: String(pattern),\n      flags: (entry && entry.flags) || 'gi',\n      reason: (entry && entry.reason) || ''\n    });\n  });\n  return { patterns: out, source: file, configError: null };\n}\n\nfunction tierOf(p) {\n  if (p.tier) return String(p.tier);\n  const id = String(p.id || '');\n  const kind = String(p.kind || '');\n  if (kind === 'telegram' || id.indexOf('telegram') === 0) return 'telegram';\n  const head = id.split('-')[0];\n  if (head === 'aparat' || head === 'bale' || head === 'eitaa') return 'persian';\n  if (kind === 'persian') return 'persian';\n  return 'api';\n}\n\nfunction targetIds(post) {\n  const raw = post.platforms || post.targets || [];\n  const arr = Array.isArray(raw) ? raw : Object.keys(raw || {});\n  const out = [];\n  arr.forEach(function (t) {\n    const id = typeof t === 'string' ? t : (t && (t.platform || t.id)) || '';\n    if (id && out.indexOf(id) === -1) out.push(String(id));\n  });\n  return out;\n}\n\nfunction assetList(post) {\n  const raw = post.assets;\n  if (!raw) return [];\n  return Array.isArray(raw) ? raw : [raw];\n}\n\nfunction assetPath(a) {\n  if (!a) return '';\n  if (typeof a === 'string') return a;\n  return String(a.path || a.file || a.src || '');\n}\n\nfunction hashtagsArray(post) {\n  const h = post.hashtags;\n  if (Array.isArray(h)) return h.map(String);\n  if (typeof h === 'string') return h.split(/\\s+/).filter(Boolean);\n  if (h && typeof h === 'object') {\n    const out = [];\n    Object.keys(h).forEach(function (k) {\n      const v = h[k];\n      if (Array.isArray(v)) v.forEach(function (x) { out.push(String(x)); });\n      else if (v) out.push(String(v));\n    });\n    return out;\n  }\n  return [];\n}\n\nfunction sha256(text) {\n  return crypto.createHash('sha256').update(String(text), 'utf8').digest('hex');\n}\n\nfunction stableStringify(value) {\n  if (value === null || value === undefined) return 'null';\n  if (typeof value !== 'object') return JSON.stringify(value);\n  if (Array.isArray(value)) return '[' + value.map(stableStringify).join(',') + ']';\n  const keys = Object.keys(value).sort();\n  return '{' + keys.map(function (k) {\n    return JSON.stringify(k) + ':' + stableStringify(value[k]);\n  }).join(',') + '}';\n}\n\nfunction canonicalPayload(post, platformIds) {\n  const text = post.text && typeof post.text === 'object' ? post.text : {};\n  return stableStringify({\n    postId: String(post.id),\n    platforms: (platformIds || targetIds(post)).slice().sort(),\n    text: {\n      fa: String(text.fa || ''),\n      en: String(text.en || ''),\n      ar: String(text.ar || ''),\n      de: String(text.de || '')\n    },\n    hashtags: hashtagsArray(post),\n    altText: post.altText || '',\n    assets: assetList(post).map(assetPath).filter(Boolean),\n    scheduleAt: String(post.scheduleAt || post.dueAt || '')\n  });\n}\n\nfunction payloadHash(post, platformIds) {\n  return sha256(canonicalPayload(post, platformIds));\n}\n\nfunction safeId(value) {\n  return String(value || 'unknown').replace(/[^A-Za-z0-9._-]+/g, '_').slice(0, 80);\n}\n\n\n/* ────────────────────────────────────────────────────────────────\n * هدر: تأیید — ثبت این‌که پیام تأیید واقعاً ارسال شد (فقط پس از موفقیت)\n * EN: Approval — record that the review message was delivered.\n * ──────────────────────────────────────────────────────────────── */\n\nconst ctx = $('تصویر دارد؟').item.json;\nconst resp = $json || {};\nconst result = resp.result || resp;\nconst messageId = String(result.message_id || resp.message_id || '');\n\nif (!ctx.postId) {\n  return { json: { ok: false, reason: 'NO_CONTEXT' } };\n}\nif (!messageId) {\n  audit({ event: 'approval.send_failed', postId: ctx.postId, response: JSON.stringify(resp).slice(0, 400) });\n  throw new Error('تلگرام پاسخ بدون message_id داد؛ پیام تأیید برای ' + ctx.postId + ' ارسال نشده است.');\n}\n\nconst cal = loadCalendar();\nconst post = cal.posts.filter(function (p) { return String(p.id) === String(ctx.postId); })[0];\nif (!post) {\n  throw new Error('پست ' + ctx.postId + ' در calendar.json پیدا نشد.');\n}\n\npost.approval = Object.assign({}, post.approval || {}, {\n  notifiedAt: NOW.toISOString(),\n  notifiedHash: ctx.hash,\n  messageId: messageId,\n  chatId: String(ctx.chatId),\n  channel: 'telegram',\n  needsEdit: false\n});\nif (post.state !== 'validated') {\n  post.approval.staleNotice = 'state-changed-after-send:' + post.state;\n}\nsaveCalendar(cal);\n\naudit({\n  event: 'approval.requested',\n  postId: ctx.postId,\n  messageId: messageId,\n  hash: ctx.hash,\n  platforms: ctx.platformIds\n});\n\nreturn { json: { ok: true, postId: ctx.postId, messageId: messageId } };\n"
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000038",
+      "name": "ثبت ارسال پیام",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2560,
+        100
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "9f3c1a2b-0000-4000-8000-000000000039",
+      "name": "صف خالی",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1640,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "updates": [
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000040",
+      "name": "دریافت کلیک دکمه",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        720,
+        560
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID",
+          "name": "<<TELEGRAM_BOT_TOKEN>>"
+        }
+      },
+      "webhookId": "6f1d9c2a-4b7e-4c1a-9e2d-8a3b5c7d1f20"
+    },
+    {
+      "parameters": {
+        "resource": "callback",
+        "operation": "answerQuery",
+        "queryId": "={{ $json.callback_query.id }}",
+        "additionalFields": {
+          "text": "در حال پردازش…"
+        }
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000041",
+      "name": "پاسخ به کلیک",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1000,
+        560
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID",
+          "name": "<<TELEGRAM_BOT_TOKEN>>"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "/* ═══════════════════════════════════════════════════════════════════\n * Social Studio — Morvariz\n * کد مشترک درون‌خطی: بدون وابستگی خارجی، فقط ماژول‌های داخلی Node.\n * EN: Inline shared helpers. Node built-ins only.\n *\n * پیش‌نیاز اجرا:\n *   NODE_FUNCTION_ALLOW_BUILTIN=fs,path,crypto\n *   SOCIAL_STUDIO_ROOT=E:/Dental Lab Management/tools/social-studio\n * ═══════════════════════════════════════════════════════════════════ */\n\nfunction need(name) {\n  try {\n    return require(name);\n  } catch (e) {\n    throw new Error(\n      'ماژول داخلی «' + name + '» در Code node مجاز نیست. ' +\n      'مقدار محیطی NODE_FUNCTION_ALLOW_BUILTIN=fs,path,crypto را تنظیم و n8n را ری‌استارت کنید. ' +\n      'جزئیات: ' + e.message\n    );\n  }\n}\n\nconst fs = need('fs');\nconst path = need('path');\nconst crypto = need('crypto');\n\nfunction env(name, fallback) {\n  try {\n    if (\n      typeof $env !== 'undefined' &&\n      $env &&\n      $env[name] !== undefined &&\n      $env[name] !== null &&\n      String($env[name]) !== ''\n    ) {\n      return String($env[name]);\n    }\n  } catch (e) {\n    /* دسترسی به متغیرهای محیطی در این نمونه بسته است */\n  }\n  return fallback;\n}\n\nfunction envAccessBlocked() {\n  try {\n    if (typeof $env === 'undefined' || !$env) return false;\n    /* خواندن یک کلید تزئینی، خطای «access to env vars denied» را آشکار می‌کند */\n    void $env.__SOCIAL_STUDIO_ENV_PROBE__;\n    return false;\n  } catch (e) {\n    return /access to env vars denied/i.test(String((e && e.message) || ''));\n  }\n}\n\nconst ROOT = env('SOCIAL_STUDIO_ROOT', 'E:/Dental Lab Management/tools/social-studio');\nconst TZ = env('SOCIAL_STUDIO_TZ', 'Asia/Tehran');\nconst NOW = new Date();\nconst RUN_ID = NOW.toISOString().replace(/[:.]/g, '-') + '-' + Math.random().toString(36).slice(2, 8);\nconst LOCALES = ['fa', 'en', 'ar', 'de'];\n\nfunction pth() {\n  return path.join.apply(path, [ROOT].concat(Array.prototype.slice.call(arguments)));\n}\n\nfunction localDate(value) {\n  const d = value instanceof Date ? value : new Date(value);\n  if (isNaN(d.getTime())) return '';\n  return new Intl.DateTimeFormat('en-CA', {\n    timeZone: TZ,\n    year: 'numeric',\n    month: '2-digit',\n    day: '2-digit'\n  }).format(d);\n}\n\nfunction readJson(file) {\n  if (!fs.existsSync(file)) throw new Error('فایل پیدا نشد: ' + file);\n  const txt = fs.readFileSync(file, 'utf8');\n  try {\n    return JSON.parse(txt);\n  } catch (e) {\n    throw new Error('JSON نامعتبر در ' + file + ' → ' + e.message);\n  }\n}\n\nfunction readJsonIfExists(file, fallback) {\n  try {\n    return readJson(file);\n  } catch (e) {\n    return fallback;\n  }\n}\n\nfunction writeJsonAtomic(file, data) {\n  fs.mkdirSync(path.dirname(file), { recursive: true });\n  const tmp = file + '.' + Date.now() + '.' + Math.floor(Math.random() * 1000000) + '.tmp';\n  fs.writeFileSync(tmp, JSON.stringify(data, null, 2) + '\\n', 'utf8');\n  try {\n    fs.renameSync(tmp, file);\n  } catch (e) {\n    fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\\n', 'utf8');\n    try { fs.unlinkSync(tmp); } catch (ignored) { /* پاک‌سازی اختیاری */ }\n  }\n}\n\nfunction audit(event) {\n  const rec = Object.assign({ at: NOW.toISOString(), runId: RUN_ID }, event || {});\n  fs.mkdirSync(pth('runtime'), { recursive: true });\n  fs.appendFileSync(pth('runtime/audit.jsonl'), JSON.stringify(rec) + '\\n', 'utf8');\n}\n\nfunction loadCalendar() {\n  const file = pth('content/calendar.json');\n  const raw = readJson(file);\n  let posts;\n  let shape;\n  if (Array.isArray(raw)) {\n    posts = raw;\n    shape = 'array';\n  } else if (Array.isArray(raw.posts)) {\n    posts = raw.posts;\n    shape = 'object';\n  } else {\n    throw new Error('content/calendar.json باید آرایه باشد یا کلید posts داشته باشد.');\n  }\n  return { file: file, raw: raw, posts: posts, shape: shape };\n}\n\nfunction saveCalendar(cal) {\n  if (cal.shape === 'array') {\n    writeJsonAtomic(cal.file, cal.posts);\n  } else {\n    cal.raw.posts = cal.posts;\n    cal.raw.updatedAt = NOW.toISOString();\n    writeJsonAtomic(cal.file, cal.raw);\n  }\n}\n\nfunction normalizePlatformList(raw) {\n  let list;\n  if (Array.isArray(raw)) list = raw;\n  else if (Array.isArray(raw.platforms)) list = raw.platforms;\n  else if (raw.platforms && typeof raw.platforms === 'object') list = Object.values(raw.platforms);\n  else list = Object.keys(raw)\n    .filter(function (k) { return raw[k] && typeof raw[k] === 'object'; })\n    .map(function (k) { return Object.assign({ id: k }, raw[k]); });\n  return list\n    .filter(function (p) { return p && p.id; })\n    .map(function (p) {\n      return Object.assign({}, p, { caps: p.caps || {}, limits: p.limits || {} });\n    });\n}\n\nfunction loadPlatforms() {\n  const file = pth('config/platforms.json');\n  const raw = readJson(file);\n  const list = normalizePlatformList(raw);\n  if (!list.length) throw new Error('config/platforms.json هیچ پلتفرم معتبری ندارد.');\n  return list;\n}\n\nconst FALLBACK_PATTERNS = [\n  {\n    id: 'F_METRIC_PERCENT',\n    pattern: '(?:[0-9۰-۹٠-٩]{1,3}(?:[.,][0-9۰-۹٠-٩]+)?\\\\s?(?:%|٪|درصد|percent|prozent))',\n    flags: 'gi',\n    reason: 'هیچ درصد یا آمار ساختگی مجاز نیست.'\n  },\n  {\n    id: 'F_CERTIFICATION',\n    pattern: '(ISO\\\\s?[0-9]{3,5}|CE\\\\s?mark|FDA\\\\s?(?:approved|cleared)|گواهی[‌ ]?نامه|استاندارد\\\\s?ISO)',\n    flags: 'gi',\n    reason: 'گواهینامه یا استاندارد فقط با سند واقعی قابل ذکر است.'\n  },\n  {\n    id: 'F_AWARD',\n    pattern: '(جایزه|award[- ]winning|top\\\\s+[0-9۰-۹]+\\\\s+(?:dental\\\\s+)?labs?|best\\\\s+(?:dental\\\\s+)?lab)',\n    flags: 'gi',\n    reason: 'جایزه یا رتبه ساختگی ممنوع است.'\n  },\n  {\n    id: 'F_GUARANTEE',\n    pattern: '(تضمین|ضمانت|guarantee|garantie|money[- ]back)',\n    flags: 'gi',\n    reason: 'هیچ تضمین یا ضمانتی داده نمی‌شود.'\n  },\n  {\n    id: 'F_PRICE',\n    pattern: '(?:[0-9۰-۹٠-٩][0-9۰-۹٠-٩.,]{2,}\\\\s?(?:تومان|ریال|€|EUR|\\\\$|USD|dollar|euro)|€\\\\s?[0-9۰-۹٠-٩]|\\\\$\\\\s?[0-9۰-۹٠-٩])',\n    flags: 'gi',\n    reason: 'قیمت فقط از کاتالوگ محصول و با تأیید مالک مجاز است.'\n  },\n  {\n    id: 'F_MEDICAL_OUTCOME',\n    pattern: '(درمان\\\\s?قطعی|نتیجه\\\\s?قطع|بدون\\\\s?درد|۱۰۰٪\\\\s?موفق|100%\\\\s?(?:success|erfolg)|guaranteed\\\\s+cure|cura\\\\s?garantizada)',\n    flags: 'gi',\n    reason: 'ادعای نتیجه درمانی یا بالینی ممنوع است.'\n  }\n];\n\nfunction loadGuardrails() {\n  const out = FALLBACK_PATTERNS.slice();\n  const file = pth('config/guardrails.json');\n  if (!fs.existsSync(file)) {\n    return { patterns: out, source: 'fallback-only', configError: 'config/guardrails.json وجود ندارد.' };\n  }\n  let raw;\n  try {\n    raw = readJson(file);\n  } catch (e) {\n    return { patterns: out, source: 'fallback-only', configError: e.message };\n  }\n  let list = raw.forbiddenClaims || raw.forbidden || raw.claims || raw.patterns || [];\n  if (!Array.isArray(list) && list && typeof list === 'object') {\n    list = Object.keys(list).map(function (k) {\n      return typeof list[k] === 'string' ? { id: k, pattern: list[k] } : Object.assign({ id: k }, list[k]);\n    });\n  }\n  if (!Array.isArray(list)) list = [];\n  list.forEach(function (entry, i) {\n    if (!entry) return;\n    const pattern = typeof entry === 'string' ? entry : (entry.pattern || entry.regex);\n    if (!pattern) return;\n    out.push({\n      id: (entry && entry.id) || ('CFG_' + i),\n      pattern: String(pattern),\n      flags: (entry && entry.flags) || 'gi',\n      reason: (entry && entry.reason) || ''\n    });\n  });\n  return { patterns: out, source: file, configError: null };\n}\n\nfunction tierOf(p) {\n  if (p.tier) return String(p.tier);\n  const id = String(p.id || '');\n  const kind = String(p.kind || '');\n  if (kind === 'telegram' || id.indexOf('telegram') === 0) return 'telegram';\n  const head = id.split('-')[0];\n  if (head === 'aparat' || head === 'bale' || head === 'eitaa') return 'persian';\n  if (kind === 'persian') return 'persian';\n  return 'api';\n}\n\nfunction targetIds(post) {\n  const raw = post.platforms || post.targets || [];\n  const arr = Array.isArray(raw) ? raw : Object.keys(raw || {});\n  const out = [];\n  arr.forEach(function (t) {\n    const id = typeof t === 'string' ? t : (t && (t.platform || t.id)) || '';\n    if (id && out.indexOf(id) === -1) out.push(String(id));\n  });\n  return out;\n}\n\nfunction assetList(post) {\n  const raw = post.assets;\n  if (!raw) return [];\n  return Array.isArray(raw) ? raw : [raw];\n}\n\nfunction assetPath(a) {\n  if (!a) return '';\n  if (typeof a === 'string') return a;\n  return String(a.path || a.file || a.src || '');\n}\n\nfunction hashtagsArray(post) {\n  const h = post.hashtags;\n  if (Array.isArray(h)) return h.map(String);\n  if (typeof h === 'string') return h.split(/\\s+/).filter(Boolean);\n  if (h && typeof h === 'object') {\n    const out = [];\n    Object.keys(h).forEach(function (k) {\n      const v = h[k];\n      if (Array.isArray(v)) v.forEach(function (x) { out.push(String(x)); });\n      else if (v) out.push(String(v));\n    });\n    return out;\n  }\n  return [];\n}\n\nfunction sha256(text) {\n  return crypto.createHash('sha256').update(String(text), 'utf8').digest('hex');\n}\n\nfunction stableStringify(value) {\n  if (value === null || value === undefined) return 'null';\n  if (typeof value !== 'object') return JSON.stringify(value);\n  if (Array.isArray(value)) return '[' + value.map(stableStringify).join(',') + ']';\n  const keys = Object.keys(value).sort();\n  return '{' + keys.map(function (k) {\n    return JSON.stringify(k) + ':' + stableStringify(value[k]);\n  }).join(',') + '}';\n}\n\nfunction canonicalPayload(post, platformIds) {\n  const text = post.text && typeof post.text === 'object' ? post.text : {};\n  return stableStringify({\n    postId: String(post.id),\n    platforms: (platformIds || targetIds(post)).slice().sort(),\n    text: {\n      fa: String(text.fa || ''),\n      en: String(text.en || ''),\n      ar: String(text.ar || ''),\n      de: String(text.de || '')\n    },\n    hashtags: hashtagsArray(post),\n    altText: post.altText || '',\n    assets: assetList(post).map(assetPath).filter(Boolean),\n    scheduleAt: String(post.scheduleAt || post.dueAt || '')\n  });\n}\n\nfunction payloadHash(post, platformIds) {\n  return sha256(canonicalPayload(post, platformIds));\n}\n\nfunction safeId(value) {\n  return String(value || 'unknown').replace(/[^A-Za-z0-9._-]+/g, '_').slice(0, 80);\n}\n\n\n/* ────────────────────────────────────────────────────────────────\n * هدر: تأیید — پردازش کلیک مالک روی دکمه‌های تلگرام\n * EN: Approval — handle owner callback: approve / edit / reject / snooze.\n * تأیید فقط با هش دقیق همان محتوایی ثبت می‌شود که به مالک نشان داده شد.\n * ──────────────────────────────────────────────────────────────── */\n\nconst cq = $json.callback_query;\nif (!cq) {\n  return { json: { ok: false, action: 'none', chatId: '', messageId: '', text: 'این رویداد، کلیک دکمهٔ تأیید نیست.' } };\n}\n\nconst chatId = String((cq.message && cq.message.chat && cq.message.chat.id) || '');\nconst messageId = String((cq.message && cq.message.message_id) || '');\nconst fromId = String((cq.from && cq.from.id) || '');\nconst fromName = [cq.from && cq.from.first_name, cq.from && cq.from.last_name].filter(Boolean).join(' ');\nconst raw = String(cq.data || '');\n\nfunction reply(text, extra) {\n  return { json: Object.assign({ ok: true, chatId: chatId, messageId: messageId, text: String(text).slice(0, 4000) }, extra || {}) };\n}\n\nconst owners = [env('TELEGRAM_OWNER_ID', ''), env('TELEGRAM_OWNER_CHAT_ID', '')]\n  .filter(Boolean)\n  .map(String);\n\nif (!owners.length) {\n  audit({ event: 'approval.auth_misconfigured', fromId: fromId });\n  throw new Error(\n    'هیچ مالکی تعریف نشده است. TELEGRAM_OWNER_ID یا TELEGRAM_OWNER_CHAT_ID را تنظیم کنید. ' +\n    'برای امنیت، تأیید بدون فهرست مالک کار نمی‌کند.'\n  );\n}\nif (owners.indexOf(fromId) === -1 && owners.indexOf(chatId) === -1) {\n  audit({ event: 'approval.denied', fromId: fromId, chatId: chatId });\n  return reply('⛔ شما اجازهٔ تأیید این پست را ندارید.');\n}\n\nconst parts = raw.split(':');\nconst action = String(parts.shift() || '').toLowerCase();\nconst postId = parts.join(':');\nif (!postId || !/^[A-Za-z0-9._-]{1,80}$/.test(postId)) {\n  return reply('⚠️ شناسهٔ پست در دکمه معتبر نیست.');\n}\n\nconst cal = loadCalendar();\nconst post = cal.posts.filter(function (p) { return String(p.id) === postId; })[0];\nif (!post) {\n  return reply('⚠️ پست ' + postId + ' در calendar.json پیدا نشد.');\n}\n\nconst at = NOW.toISOString();\nconst ids = targetIds(post);\n\nfunction saveAndAudit(event, extra) {\n  saveCalendar(cal);\n  audit(Object.assign({ event: event, postId: postId, approver: fromId, approverName: fromName }, extra || {}));\n}\n\nif (action === 'approve') {\n  if (post.state === 'approved') {\n    return reply('ℹ️ این پست قبلاً تأیید شده است. هش: ' + String(post.approval && post.approval.hash || '').slice(0, 12));\n  }\n  if (post.state !== 'validated') {\n    return reply('⛔ پست در وضعیت «' + post.state + '» است و قابل تأیید نیست.');\n  }\n  if (!ids.length) {\n    return reply('⛔ این پست هیچ پلتفرم مقصدی ندارد.');\n  }\n\n  const hash = payloadHash(post, ids);\n  const notifiedHash = post.approval && post.approval.notifiedHash;\n  if (notifiedHash && notifiedHash !== hash) {\n    post.approval = Object.assign({}, post.approval || {}, {\n      notifiedAt: null,\n      notifiedHash: null,\n      payloadChangedAt: at\n    });\n    saveAndAudit('approval.payload_changed', { oldHash: notifiedHash, newHash: hash });\n    return reply(\n      '⚠️ محتوای این پست بعد از ارسال پیام تغییر کرده است. ' +\n      'تأیید انجام نشد؛ پیام تازه‌ای با نسخهٔ فعلی ارسال می‌شود.'\n    );\n  }\n\n  if (post.approval && post.approval.hash && post.approval.hash !== hash) {\n    post.approvalHistory = (post.approvalHistory || []).concat([\n      Object.assign({}, post.approval, { supersededAt: at, supersededReason: 'reapproved-with-different-payload' })\n    ]);\n  }\n\n  post.approval = {\n    approver: fromId,\n    approverName: fromName || null,\n    at: at,\n    hash: hash,\n    targets: ids,\n    channel: 'telegram',\n    messageId: messageId,\n    chatId: chatId,\n    notifiedAt: (post.approval && post.approval.notifiedAt) || at,\n    notifiedHash: hash\n  };\n  post.state = 'approved';\n  post.approvedAt = at;\n  saveAndAudit('approval.approved', { hash: hash, targets: ids });\n\n  return reply(\n    '✅ تأیید شد\\n' +\n    'شناسه: ' + postId + '\\n' +\n    'هش: ' + hash.slice(0, 12) + '\\n' +\n    'مقصد: ' + ids.join(', ') + '\\n' +\n    'منتشرکننده فقط با همین هش اقدام می‌کند.'\n  , { action: action, postId: postId, hash: hash, targets: ids });\n}\n\nif (action === 'edit') {\n  if (post.approval && post.approval.hash) {\n    post.approvalHistory = (post.approvalHistory || []).concat([\n      Object.assign({}, post.approval, { supersededAt: at, supersededReason: 'edit-requested' })\n    ]);\n    delete post.approval;\n  }\n  post.state = 'validated';\n  post.editRequestedAt = at;\n  post.approval = {\n    needsEdit: true,\n    requestedAt: at,\n    requestedBy: fromId,\n    editRequestedHash: payloadHash(post, ids),\n    notifiedAt: null,\n    notifiedHash: null\n  };\n  saveAndAudit('approval.edit_requested', { draftPath: post.draftPath || null });\n\n  return reply(\n    '✏️ درخواست ویرایش ثبت شد.\\n' +\n    'شناسه: ' + postId + '\\n' +\n    (post.draftPath ? 'فایل: ' + post.draftPath + '\\n' : '') +\n    'فایل پیش‌نویس را اصلاح کنید؛ سپس نسخهٔ تازه برای تأیید ارسال می‌شود.'\n  , { action: action, postId: postId });\n}\n\nif (action === 'reject') {\n  if (post.approval && post.approval.hash) {\n    post.approvalHistory = (post.approvalHistory || []).concat([\n      Object.assign({}, post.approval, { supersededAt: at, supersededReason: 'rejected' })\n    ]);\n  }\n  post.state = 'archived';\n  post.archivedAt = at;\n  post.archiveReason = 'rejected-by-owner';\n  post.rejectedBy = fromId;\n  post.rejectedAt = at;\n  saveAndAudit('approval.rejected', {});\n\n  return reply('🗄 رد شد و بایگانی گردید.\\nشناسه: ' + postId, { action: action, postId: postId });\n}\n\nif (action === 'snooze') {\n  if (post.state !== 'validated' && post.state !== 'approved') {\n    return reply('⛔ این پست در وضعیت «' + post.state + '» قابل تعویق نیست.');\n  }\n  const hours = Number(env('APPROVAL_SNOOZE_HOURS', '1'));\n  const amount = isFinite(hours) && hours > 0 ? hours : 1;\n  const until = new Date(NOW.getTime() + amount * 3600000).toISOString();\n  post.approval = Object.assign({}, post.approval || {}, {\n    snoozeUntil: until,\n    snoozedAt: at,\n    snoozedBy: fromId,\n    notifiedAt: null,\n    notifiedHash: null\n  });\n  if (post.state === 'approved') {\n    post.state = 'validated';\n    post.approvalHistory = (post.approvalHistory || []).concat([\n      Object.assign({}, post.approval, { supersededAt: at, supersededReason: 'snoozed-after-approval' })\n    ]);\n    delete post.approval.hash;\n  }\n  saveAndAudit('approval.snoozed', { until: until, hours: amount });\n\n  return reply(\n    '⏰ به مدت ' + amount + ' ساعت به تعویق افتاد.\\nشناسه: ' + postId + '\\nبازگشت: ' + until,\n    { action: action, postId: postId, until: until }\n  );\n}\n\nreturn reply('⚠️ دستور ناشناخته: ' + action);\n"
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000042",
+      "name": "اجرای تصمیم",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1280,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "editMessageText",
+        "messageType": "message",
+        "chatId": "={{ $json.chatId }}",
+        "messageId": "={{ $json.messageId }}",
+        "text": "={{ $json.text }}",
+        "replyMarkup": "none",
+        "additionalFields": {}
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000043",
+      "name": "به‌روزرسانی پیام",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1600,
+        560
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID",
+          "name": "<<TELEGRAM_BOT_TOKEN>>"
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "هر ۵ دقیقه": {
+      "main": [
+        [
+          {
+            "node": "آماده‌سازی پیام تأیید (Prepare approval)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "اجرای دستی صف تأیید": {
+      "main": [
+        [
+          {
+            "node": "آماده‌سازی پیام تأیید (Prepare approval)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "آماده‌سازی پیام تأیید (Prepare approval)": {
+      "main": [
+        [
+          {
+            "node": "پیامی هست؟",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "پیامی هست؟": {
+      "main": [
+        [
+          {
+            "node": "تصویر دارد؟",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "صف خالی",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تصویر دارد؟": {
+      "main": [
+        [
+          {
+            "node": "خواندن تصویر",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ارسال متنی",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "خواندن تصویر": {
+      "main": [
+        [
+          {
+            "node": "ارسال با تصویر",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ارسال با تصویر": {
+      "main": [
+        [
+          {
+            "node": "ثبت ارسال پیام",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ارسال متنی": {
+      "main": [
+        [
+          {
+            "node": "ثبت ارسال پیام",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "دریافت کلیک دکمه": {
+      "main": [
+        [
+          {
+            "node": "پاسخ به کلیک",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "پاسخ به کلیک": {
+      "main": [
+        [
+          {
+            "node": "اجرای تصمیم",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "اجرای تصمیم": {
+      "main": [
+        [
+          {
+            "node": "به‌روزرسانی پیام",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Tehran"
+  },
+  "active": false,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

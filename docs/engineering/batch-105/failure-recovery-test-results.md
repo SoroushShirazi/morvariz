@@ -1,0 +1,3 @@
+# Failure Recovery Test Results (Batch105 — safe scenarios only, isolated Test/Test_E2E)
+
+Relay poison → dead-letter + visible reason + replay (existing suites, green). Concurrency losses → 409 + refresh guidance (race suites green). Invitation double-accept → single membership + Conflict (M04 race suite; B97-FLAKE-01 watch, no recurrence this batch). Payment double-submit → idempotent replay. File partial upload → rejected, no orphan bytes. Auth expiry → silent refresh → retry once → clean logout. Client-cancel → no 500 (GlobalExceptionHandler). No destructive failure tests (never against Dev/Prod); no false successes observed; no silent data loss; no duplicate business operations in evidence.

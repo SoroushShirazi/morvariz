@@ -1,0 +1,24 @@
+# Feature 46 — Traceability Matrix
+
+Sources: **AUD** = audit §Feature 46 (current state + §G problems + §H remaining work);
+**MP** = master prompt canonical components 1–14. Status values: Complete (verified
+behavior + tests + docs), Partially Complete, Not Applicable (with evidence).
+
+| # | Canonical component | Previous state | Feature 46 delivery | Evidence | Status |
+|---|---|---|---|---|---|
+| 1 | Versioned API | `/api/v1/partner/v1`, no version contract docs | Version strategy doc, per-route scopes/errors documented, OpenAPI descriptions on all partner routes, contract tests (routes, auth, scopes, isolation, OpenAPI consistency) | `API-VERSIONING.md`, contract tests, `/openapi/v1.json` (dev) | Complete |
+| 2 | API Keys | Hash-only `dlp_` keys, prefix index, expiry, revoke; `LastUsedAtUtc` never written | `TouchAsync` last-used on successful auth; atomic `RotateAsync` (new key + revoke old in one UoW, secret once); all abuse cases tested | Unit + integration + E2E Scenario C/D | Complete |
+| 3 | OAuth (if present) | No OAuth/OIDC partner code; user JWT bearer + opaque refresh only | Investigated: not present, not required (API keys cover M2M; no delegated-user flow exists); documented boundary + enablement path; NOT claimed | `OAUTH-STATUS.md` + repo grep evidence | Not Applicable |
+| 4 | Partner Registry | Register→review→approve/suspend/revoke; blind-404 isolation | Kept; added per-tenant operator detail endpoint; suspension blocks auth + fan-out immediately (tested) | Integration + E2E Scenario A/K | Complete |
+| 5 | Access Scopes | 7 scopes enforced per call; Orders scopes dead | Catalog documented per scope; dead order scopes marked reserved (no order domain exists); handoff dual-scope documented | `ACCESS-SCOPES.md`; scope tests (incl. insufficient scope) | Complete |
+| 6 | Webhooks | Subscriptions + SSRF validation; delivery simulated | Real durable delivery: `IWebhookDispatcher` (HttpClient, timeouts, payload cap, HMAC-SHA256 + timestamp + key id, constant-time verify docs), per-subscription secret (hash-only, rotated), test-only stays simulated (no network) | Unit + integration (loopback) + E2E Scenario E | Complete |
+| 7 | Webhook Retry | Backoff math, no worker, manual process only | `WebhookDeliveryWorker` (BackgroundService, jittered interval, claim via Processing + RowVersion), bounded attempts (8), backoff capped 30m, DeadLetter, manual replay stays idempotent | Worker test, retry/backoff tests, E2E Scenario F | Complete |
+| 8 | Delivery History | Status/attempt-count/last-error only | `WebhookDeliveryAttempt` rows (per-attempt outcome, HTTP status, duration, category, safe error); detail + attempt timeline UI; server paging | Integration + UI + E2E Scenario E/F | Complete |
+| 9 | Rate Limiting | 300/min fixed window per credential prefix, in-memory, 429+Retry-After | Kept + documented (single-instance scope; no fake global claim); 429 contract test; entitlement/quota distinction doc | Contract test (301 rapid → ≥1 429), `RATE-LIMITING.md` | Complete |
+| 10 | API Documentation | Dev-only OpenAPI JSON, no descriptions | Descriptions on all partner + management routes; accuracy contract test vs live routes; safe fake examples; error catalog from real contract | `API-DOCUMENTATION.md`, OpenAPI test | Complete |
+| 11 | Developer Experience | Registry/credentials/subs UI, no guide | Developer tab: onboarding walkthrough, auth/scopes, first request, signature verify examples (cURL/TS/C#), troubleshooting, rotation guidance | UI + E2E Scenario M, screenshots | Complete |
+| 12 | Integration Logs | None (only deliveries + audit) | `IntegrationActivity` (bounded, redacted by construction, org/partner scoped reads, filters, retention prune in worker pass) | Integration + UI + redaction tests, E2E Scenario N | Complete |
+| 13 | Credential Rotation | Issue + revoke only; no atomic rotation | Atomic `RotateAsync` + endpoint; overlap policy = immediate revocation (documented); concurrent-rotation test; UI flow with one-time reveal | Integration + E2E Scenario D | Complete |
+| 14 | Partner Isolation | Org-pinned services, blind 404, key/scope checks | Verified + extended: per-tenant operator detail, cross-partner/cross-org/cross-branch negative tests (API + worker + replay + rotation), branch scope respected (BranchId on context where present) | Security tests incl. C/I/N scenarios, `PARTNER-ISOLATION.md` | Complete |
+
+Boundaries: 42 (no commercial redefinition; read-only aggregates), 43 (org/branch scope enforced; no branch admin duplication), 44 (no second reporting engine), 45 (`api.access` entitlement retained + FanOut skips non-entitled orgs; no quota duplication), 47 (audit writer reused; integration activity is operational, not audit), 48 (membership/JWT unchanged; no parallel identity), 49 (existing diagnostics reused; worker logs; no duplicate platform), 50 (config-driven, migration-safe, Release-verified).

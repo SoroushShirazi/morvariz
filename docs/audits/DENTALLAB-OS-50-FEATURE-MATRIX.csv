@@ -1,0 +1,51 @@
+ID,Feature,Source,Status,Overall,Backend,Frontend,UIUX,Database,Integration,Tests,Security,Production,Confidence,CriticalMissingWork
+01,Enterprise Experience Redesign,A+B,Mostly Implemented,76.5,80,80,70,80,80,60,100,70,High,Unify page templates; dedupe nav/search; breadcrumbs; split monoliths
+02,Adaptive Navigation & Workspace,A+B,Mostly Implemented,74.0,80,80,60,80,70,70,90,70,High,Workspace presets; server sync; dedupe recent/grouped entries; focus trap
+03,Global Command Center,A+B,Mostly Implemented,77.5,70,90,80,70,80,80,80,70,High,Server search/index; permission-aware prefilter; mutating commands
+04,Personalized Executive Dashboard,A+B,Mostly Implemented,73.5,80,80,60,80,70,70,80,70,High,True role defaults; per-widget permissions; server layout; KPI-first order
+05,Intelligent Onboarding Academy,A+B,Mostly Implemented,68.0,60,80,70,60,70,70,80,60,High,Server progress; localized lesson bodies; assignments/admin
+06,Global Multilingual Experience,A+B,Mostly Implemented,76.0,70,90,70,70,80,80,80,70,High,Pre-paint lang/dir; unify locale key; translate backend/content; currency
+07,Advanced Data Workspace,A+B,Partially Implemented,65.0,60,70,70,70,60,60,80,60,High,Generic grid; grouping/multi-sort; server views/export jobs; inline edit
+08,Intelligent Notification Experience,A+B,Mostly Implemented,75.5,80,80,70,80,80,70,80,60,High,Preferences/mute/digest; archive; realtime; channels
+09,Enterprise Design System 2.0,A+B,Mostly Implemented,78.5,90,70,70,100,70,70,100,70,High,Migrate tabs/pagers/tables; icon/color tokens; docs/enforcement
+10,Premium Responsive Experience,A+B,Mostly Implemented,75.0,80,80,70,80,70,70,80,70,High,Mobile authoring parity; 44px floor; full route matrix
+11,Digital Dental Workbench,A+B,Mostly Implemented,80.5,80,90,80,80,80,80,80,70,High,Persisted scene; thumbnails; CAD/mesh authoring decision; split page
+12,Dental Anatomy Intelligence,A+B,Mostly Implemented,70.0,70,80,70,60,70,70,80,60,High,Surfaces/regions; tooth-to-3D mapping; clinical UX validation
+13,Restoration Design Workspace,A+B,Mostly Implemented,72.5,70,80,80,70,70,70,80,60,High,Mesh revisions; spatial annotations; CAD integration; split page
+14,Advanced Mesh Intelligence,A+B,Mostly Implemented,78.0,90,70,70,80,80,80,80,70,High,GLB/3MF; volume/self-intersection; repair; units; large-mesh proof
+15,Precision Measurement & Analysis,A+B,Mostly Implemented,78.0,90,70,70,80,80,80,80,70,High,Server surface-anchor validation; persisted sections; geodesic/volume
+16,Model Comparison & Revision Intelligence,A+B,Mostly Implemented,76.0,80,80,70,80,70,80,80,70,High,Registration; exact/adaptive Hausdorff; signed distance; export
+17,Collaborative 3D Review,A+B,Mostly Implemented,79.5,90,80,70,90,70,80,90,70,High,SSE/WebSocket; guest/clinic participants; live cursors; export
+18,Laboratory Digital Twin,A,Partially Implemented,61.5,60,70,70,70,50,60,80,40,Medium,Merge/renumber M97; spatial/3D; telemetry; production/inventory binding; E2E
+19,CAD/CAM Production Visualization,B,Partially Implemented,64.5,60,70,80,60,60,60,80,50,High,CAM job/output/toolpath/telemetry; merge to main
+20,Interactive Dental Case Presentation,B,Partially Implemented,71.5,70,80,80,60,70,80,80,50,High,Share tokens/expiry/recipient audit; snapshot; PDF; merge
+21,AI Laboratory Copilot,B,Partially Implemented,67.5,60,80,80,60,60,70,90,50,High,Real provider or rename; conversation persistence; actions/confirmation; seed permissions; merge
+22,AI Case Intake Assistant,B,Partially Implemented,70.0,60,70,80,80,70,80,80,50,High,PDF/OCR; tooth/restoration extraction; confidence; merge
+23,AI Workflow Intelligence,B,Mostly Implemented,72.5,70,80,80,70,70,80,80,50,High,Commit/merge; metric history; task transitions; SLA policy
+24,AI Document Intelligence,B,Mostly Implemented,75.0,80,70,70,80,80,80,80,60,High,OCR/semantic; page coordinates; formats; malware scan; commit/merge
+25,AI Production Forecasting,B,Mostly Implemented,76.5,80,80,80,80,70,80,80,60,High,Capacity/shift model; calibration; drift alerts; commit/merge
+26,AI Quality Pattern Detection,B,Mostly Implemented,76.5,80,80,80,80,70,80,80,60,High,Structured defect IDs/severity; exposure denominators; commit/merge
+27,AI Knowledge Assistant,A+B,Partially Implemented,64.0,60,70,70,60,60,70,80,50,High,Content index/embeddings; RAG with citations; provider decision
+28,AI Automation Builder,A+B,Foundation Only,18.0,20,10,20,20,10,20,60,10,High,Rule model/catalogs/canvas/engine/approvals/dry-run/audit
+29,Production Control Tower,A+B,Partially Implemented,69.0,70,80,80,70,60,60,80,50,High,Unified tower; realtime; capacity/forecast; alerts/escalation
+30,Intelligent Production Scheduling,,Not Implemented,11.5,10,10,10,0,10,10,60,10,High,Define capacity/shift policy; scheduler/optimizer; conflicts; UI
+31,Digital Manufacturing Traveler,A+B,Partially Implemented,63.0,60,70,70,60,60,60,80,50,High,Unified traveler incl. operations; PDF/sign-off/share; print CSS
+32,Equipment Intelligence Center,A+B,Partially Implemented,68.0,60,80,70,70,70,70,80,50,High,Downtime/OEE; calibration gates; recurring maintenance; telemetry
+33,Smart Inventory & Material Traceability,A+B,Mostly Implemented,81.5,80,90,80,90,80,80,80,70,High,Lot master; FEFO/recall; stock count/valuation; auto-reorder
+34,Quality Intelligence & CAPA,A+B,Mostly Implemented,73.5,80,60,70,80,80,80,80,60,High,CAPA UI; preventive actions; effectiveness monitoring; hold enforcement
+35,Visual Workflow Builder,,Not Implemented,3.0,0,0,0,0,0,0,60,0,High,Definitions/versioning/canvas/engine/monitoring/tests
+36,Premium Clinic Portal,A+B,Mostly Implemented,81.0,80,90,80,80,80,80,90,70,High,Branding; pricing/invoices; design approval; notifications; realtime
+37,Interactive Case Tracking,A+B,Partially Implemented,63.0,60,80,70,60,50,60,80,50,High,Clinic milestones; realtime/push; delay/ETA; carrier integration
+38,Digital Prescription Experience,A+B,Mostly Implemented,77.0,80,80,80,80,80,70,80,60,High,Signed prescription; clinical history/consent; tooth attachments; PDF
+39,Clinic Collaboration Workspace,A+B,Partially Implemented,58.0,50,70,70,60,50,60,70,40,High,Clinic design approval/revision; shared threads/mentions; guests/realtime
+40,Branded Customer Experience,,Not Implemented,12.5,10,10,10,10,10,10,60,10,High,Branding model/UI; custom domain/TLS; email templates; isolation
+41,Customer Success Intelligence,A+B,Partially Implemented,63.5,70,70,60,60,60,60,80,50,High,Health scoring; segmentation/retention; CSAT trend; playbooks/alerts
+42,Advanced Commercial Intelligence,A+B,Partially Implemented,64.0,60,70,70,70,60,60,80,50,High,Quote/contracts/tiers; discount approvals; price history; margin
+43,Enterprise Multi-Branch Operations,A+B,Mostly Implemented,74.0,80,80,70,80,70,70,80,60,High,Branch security boundary; transfer acceptance; consolidated P&L
+44,Advanced Business Intelligence,A+B,Mostly Implemented,76.5,80,80,70,80,80,80,80,60,High,Execute/schedule reports; server export; sharing; warehouse
+45,SaaS Subscription & Entitlements,A+B,Partially Implemented,60.0,60,70,70,60,50,60,70,40,High,Billing provider; trials/grace; quota enforcement; platform admin
+46,Partner API & Integration Hub,A+B,Mostly Implemented,74.0,80,70,70,80,70,80,90,60,High,Live webhooks/signing; retry worker; OAuth/mTLS; docs
+47,Enterprise Governance & Audit,A+B,Mostly Implemented,71.5,80,70,70,80,70,70,80,50,High,Tamper evidence; retention/legal-hold jobs; audit coverage
+48,Enterprise Security & Identity,A+B,Partially Implemented,70.5,80,60,60,80,80,70,90,50,High,MFA/SSO/SCIM; session management; key rotation; secret vault
+49,Operational Observability & Recovery,A+B,Partially Implemented,57.0,60,50,60,60,60,60,70,40,High,OTLP/metrics/alerts; scheduled encrypted backups; real restore drill
+50,Enterprise Release & Customer Readiness,A+B,Partially Implemented,45.5,50,40,50,50,40,40,60,40,High,CI/CD; staging/prod; signing; upgrade/rollback; reproducible build

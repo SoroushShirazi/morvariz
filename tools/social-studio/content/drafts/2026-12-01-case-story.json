@@ -1,0 +1,72 @@
+{
+  "id": "2026-12-01-case-story",
+  "briefFa": "پرونده‌ای که سه هفته بعد برگشت، و نقطهٔ شروعش یک تصمیم ثبت‌نشده بود. روایت کوتاه مسیر پرونده از پذیرش تا تحویل، با تمرکز روی دلیل هر تغییر.",
+  "contentType": "case-story",
+  "targets": ["linkedin-company", "facebook-page", "instagram", "telegram-channel"],
+  "locales": ["fa", "en", "ar", "de"],
+  "localeByPlatform": {
+    "linkedin-company": ["en"],
+    "facebook-page": ["en"],
+    "instagram": ["fa"],
+    "telegram-channel": ["fa"]
+  },
+  "scheduledAt": "2026-12-01T10:00:00+03:30",
+  "state": "drafted",
+  "assets": [
+    {
+      "id": "asset-2026-12-01-timeline-fa",
+      "type": "image",
+      "filePath": "content/assets/2026-12/2026-12-01-case-timeline-fa-4x5.png",
+      "publicUrl": null,
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/png",
+      "durationSeconds": null,
+      "sha256": null,
+      "notesFa": "برش عمودی از تب تاریخچهٔ پرونده؛ سه ردیف اول با نام و زمان. تیتر روی تصویر نیست."
+    }
+  ],
+  "texts": {
+    "fa": {
+      "text": "سه هفته بعد، پرونده برگشت. جوابش نباید در حافظهٔ کسی باشد.\n\nدر صفحهٔ پرونده، تاریخچه به شکل خط زمانی می‌آید: چه زمانی، چه کسی، چه تغییری داد و با چه دلیلی. هر ردیف نام و زمان خودش را دارد و ردیف‌های قبلی سر جایشان می‌مانند؛ تاریخچه پاک یا بازنویسی نمی‌شود.\n\nیعنی وقتی می‌پرسی «چرا این کار برگشت؟»، از خود پرونده جواب می‌گیری، نه از سه تماس تلفنی.\n\nمحدودیت صادقانه: این خط زمانی فقط چیزی را نشان می‌دهد که در سیستم ثبت شده است. تصمیمی که در واتساپ یا روی کاغذ گرفته شده، اینجا نیست.\n\nبرای دیدن همین ساختار، از لینک بایو یک حساب بساز و یک پروندهٔ آزمایشی ثبت کن.",
+      "hashtags": ["#لابراتوار_دندانسازی", "#مدیریت_پرونده", "#ردپای_پرونده", "#DentalLab"],
+      "altText": "صفحهٔ پرونده روی موبایل با خط زمانی تغییرها؛ هر ردیف نام، زمان و دلیل.",
+      "cta": "ساخت حساب از لینک بایو"
+    },
+    "en": {
+      "text": "Three weeks later the case came back. The answer should not live in someone's memory.\n\nIn the case record, history is a timeline: who changed what, when, and why. Every row carries its own name and timestamp, and earlier rows stay where they are. The history is not cleared or rewritten.\n\nSo when someone asks \"why did this come back?\", the answer comes from the record, not from three phone calls.\n\nHonest limit: the timeline shows what was recorded. A decision made on a phone call or on paper is not there until someone writes it down.\n\nCreate an account from the link in bio and run one test case through the same structure.",
+      "hashtags": ["#Morvariz", "#DentalLab", "#CaseManagement", "#AuditTrail"],
+      "altText": "Case detail on mobile showing the timeline with a name, time and reason for each change.",
+      "cta": "Create an account from the link in bio"
+    },
+    "ar": {
+      "text": "بعد ثلاثة أسابيع، عاد الملف. الجواب لا يجب أن يكون في ذاكرة أحد.\n\nفي صفحة الملف، يأتي السجل الزمني على شكل خط زمني: من غيّر، ومتى، وما التغيير، ولماذا. كل صف يحمل اسمه ووقته، والصفوف السابقة تبقى في مكانها؛ لا يُمحى السجل ولا يُعاد كتابته.\n\nأي أن سؤال «لماذا عاد هذا العمل؟» يُجاب من الملف نفسه، لا من ثلاث مكالمات هاتفية.\n\nالحد الصادق: هذا الخط الزمني يعرض ما تم تسجيله في النظام فقط. القرار الذي اتُّخذ في واتساب أو على الورق ليس هنا.\n\nلرؤية هذا الهيكل، أنشئ حسابًا من الرابط في البايو وسجّل ملفًا تجريبيًا.",
+      "hashtags": ["#مختبر_أسنان", "#إدارة_الملفات", "#DentalLab", "#Morvariz"],
+      "altText": "صفحة الملف على الهاتف مع السجل الزمني واسم كل من عدّل ووقت التعديل.",
+      "cta": "أنشئ حسابًا من الرابط في البايو"
+    },
+    "de": {
+      "text": "Nach drei Wochen kam der Fall zurück. Die Antwort sollte nicht in einem Kopf liegen.\n\nIm Falldatensatz ist der Verlauf eine Zeitleiste: wer was geändert hat, wann und warum. Jede Zeile trägt ihren eigenen Namen und Zeitstempel, und frühere Zeilen bleiben stehen. Der Verlauf wird nicht gelöscht und nicht überschrieben.\n\nAuf die Frage „Warum kam das zurück?“ antwortet also der Datensatz, nicht drei Telefonate.\n\nDie Grenze: Die Zeitleiste zeigt, was erfasst wurde. Ein Telefonat oder eine Notiz auf Papier steht erst dort, wenn es jemand einträgt.\n\nKonto erstellen über den Link in der Bio und einen Testfall durch dieselbe Struktur führen.",
+      "hashtags": ["#Morvariz", "#Dentaltechnik", "#Fallakte", "#DentalLab"],
+      "altText": "Fallansicht auf dem Handy mit dem Verlauf: Name, Zeitpunkt und Grund jeder Änderung.",
+      "cta": "Konto erstellen über den Link in der Bio"
+    }
+  },
+  "disclaimers": {
+    "fa": "این نمونه با دادهٔ آزمایشی یک سازمان تست ساخته شده است و دادهٔ بیمار در آن نیست.",
+    "en": "This example uses demo data from a test organisation and contains no patient data.",
+    "ar": "هذا مثال ببيانات تجريبية من مؤسسة اختبار، ولا يحتوي على بيانات مرضى.",
+    "de": "Dieses Beispiel nutzt Testdaten einer Demo-Organisation und enthält keine Patientendaten."
+  },
+  "design": {
+    "letterSpacingEm": 0,
+    "palette": ["porcelain", "deep-teal", "midnight"],
+    "noteFa": "بدون تیتر روی تصویر؛ قلاب در کپشن است. فاصلهٔ حروف صفر برای فارسی و عربی."
+  },
+  "approval": null,
+  "payloadHash": null,
+  "history": [],
+  "createdAt": "2026-11-25T09:30:00+03:30",
+  "updatedAt": "2026-11-25T10:15:00+03:30"
+}

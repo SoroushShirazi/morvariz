@@ -1,0 +1,93 @@
+name: Publish TRX summary
+description: Summarizes xUnit TRX files in the job summary and annotates failed tests.
+
+inputs:
+  results-directory:
+    description: Directory (relative to the repository root) that contains TRX files.
+    required: false
+    default: artifacts/test-results
+  title:
+    description: Heading used in the job summary.
+    required: false
+    default: Test results
+
+runs:
+  using: composite
+  steps:
+    - name: Write TRX summary
+      shell: pwsh
+      env:
+        TRX_DIRECTORY: ${{ inputs.results-directory }}
+        TRX_TITLE: ${{ inputs.title }}
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $summaryPath = $env:GITHUB_STEP_SUMMARY
+        if (-not $summaryPath) {
+          $summaryPath = Join-Path ([System.IO.Path]::GetTempPath()) 'trx-summary.md'
+        }
+        $lines = [System.Collections.Generic.List[string]]::new()
+        $lines.Add("### $($env:TRX_TITLE)")
+
+        $files = @(Get-ChildItem -Path $env:TRX_DIRECTORY -Filter *.trx -File -Recurse -ErrorAction SilentlyContinue)
+        if ($files.Count -eq 0) {
+          $lines.Add('')
+          $lines.Add("_No TRX files were produced under ``$($env:TRX_DIRECTORY)``._")
+          if ($summaryPath) { $lines -join "`n" | Out-File -FilePath $summaryPath -Append -Encoding utf8 }
+          Write-Host "No TRX files found under $($env:TRX_DIRECTORY)."
+          exit 0
+        }
+
+        $rows = [System.Collections.Generic.List[string]]::new()
+        $rows.Add('| TRX file | Total | Passed | Failed | Skipped |')
+        $rows.Add('|---|---:|---:|---:|---:|')
+        $total = 0
+        $passed = 0
+        $failed = 0
+        $skipped = 0
+        $failedNames = [System.Collections.Generic.List[string]]::new()
+
+        foreach ($file in $files) {
+          [xml]$doc = Get-Content -LiteralPath $file.FullName -Raw
+          $fileTotal = 0
+          $filePassed = 0
+          $fileFailed = 0
+          $fileSkipped = 0
+
+          foreach ($result in @($doc.SelectNodes("//*[local-name()='UnitTestResult']"))) {
+            $fileTotal++
+            $outcome = [string]$result.outcome
+            switch -Regex ($outcome) {
+              '^Passed$' { $filePassed++; break }
+              '^(NotExecuted|Skipped|Inconclusive)$' { $fileSkipped++; break }
+              default {
+                $fileFailed++
+                $name = [string]$result.testName
+                if ($name) { $failedNames.Add($name) }
+              }
+            }
+          }
+
+          $total += $fileTotal
+          $passed += $filePassed
+          $failed += $fileFailed
+          $skipped += $fileSkipped
+          $rows.Add("| $($file.Name) | $fileTotal | $filePassed | $fileFailed | $fileSkipped |")
+        }
+
+        $lines.Add('')
+        $lines.Add("**Total**: $total | **Passed**: $passed | **Failed**: $failed | **Skipped**: $skipped")
+        $lines.Add('')
+        $lines.AddRange([string[]]$rows)
+
+        foreach ($name in @($failedNames | Select-Object -First 20)) {
+          $safe = $name -replace "`r", ' ' -replace "`n", ' '
+          Write-Host "::error title=Test failed::$safe"
+        }
+        if ($failedNames.Count -gt 20) {
+          $lines.Add('')
+          $lines.Add("_Only the first 20 failing tests are annotated; see the TRX files for the full list._")
+        }
+
+        $lines.Add('')
+        $lines -join "`n" | Out-File -FilePath $summaryPath -Append -Encoding utf8
+        Write-Host "TRX summary: total=$total passed=$passed failed=$failed skipped=$skipped"

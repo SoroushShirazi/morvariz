@@ -1,0 +1,42 @@
+# EditorConfig — https://editorconfig.org
+#
+# Encoding policy for this repository: every text file is UTF-8 **without BOM**.
+# The app once shipped a dictionary saved as UTF-8 bytes decoded as Windows-1252,
+# which turned every Persian string into Latin-1 gibberish. Editors honor this
+# file, so that class of bug cannot come back through a "save as" in another
+# encoding.
+#
+# `frontend/scripts/check-encoding.mjs` enforces the same rules in CI/build.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.{cs,csproj,sln,props,targets}]
+indent_size = 4
+
+[*.{json,jsonc,yml,yaml}]
+indent_size = 2
+
+[*.md]
+# Two trailing spaces are a hard line break in Markdown.
+trim_trailing_whitespace = false
+
+[*.{ps1,psm1}]
+end_of_line = crlf
+indent_size = 4
+
+[*.{bat,cmd}]
+end_of_line = crlf
+
+[*.{woff2,woff,ttf,otf,png,jpg,jpeg,gif,webp,ico,pdf,zip,db,sqlite,pfx,dll,exe,pdb}]
+charset = unset
+end_of_line = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset

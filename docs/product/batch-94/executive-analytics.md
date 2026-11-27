@@ -1,0 +1,1 @@
+# Executive Analytics (Batch94 — actual)\n\n- `ExecutiveService` composes verified summaries only: enterprise overview, 30d quality metrics, 30d/7d demand outlook, 30d cash forecast + GeneratedAtUtc + catalog version + limitations note.\n- Every section carries state (Available/NoData/Unavailable) and unit/period notes; denied sections degrade, never fabricate.\n

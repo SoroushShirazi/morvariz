@@ -1,0 +1,1 @@
+# Data Minimization Review (Batch92 — actual)\n\n- Reviewed: API shapes return ids/names only (details on demand), search never returns file bytes, logs redact tokens (AuditPipeline), notifications carry ids not content, exports are explicit CSVs with `=+-@` guard.\n- Portal strips prices/assignees/workflow/staff/notes; timeline shows labels + sources, not bodies.\n

@@ -1,0 +1,210 @@
+// B68: in-app notification service. Inbox rows are per-recipient (RecipientUserId
+// always comes from the server-side MembershipContext, never the client), created
+// in the same unit of work as the triggering business change so the operation stays
+// authoritative. Creation is idempotent per stable DedupeKey (check-then-insert with
+// a unique backstop); repeated delivery resolves to the existing row, never a duplicate.
+// Reads pin (OrgId, RecipientUserId); foreign ids are blind 404s, never cross-user leaks.
+// Mark-read is a write: suspended organizations block it, like other user-scoped writes.
+
+using DentalLab.Application.Identity;
+using DentalLab.Application.Identity.Ports;
+using DentalLab.Application.Notifications.Ports;
+using DentalLab.Domain.Common;
+using DentalLab.Domain.Notifications;
+using DentalLab.Domain.Organization;
+
+namespace DentalLab.Application.Notifications;
+
+/// <summary>Stable event types. The frontend renders localized templates per type and
+/// falls back generically for unknown types (never crashes, never raw HTML).</summary>
+public static class NotificationEvents
+{
+    public const string CaseAssigned = "case-assigned";
+    public const string TaskAssigned = "task-assigned";
+    public const string QcFailed = "qc-failed";
+    public const string ReworkCreated = "rework-created";
+    public const string ReviewRequested = "review-requested";
+    public const string ReviewResolved = "review-resolved";
+    public const string ReviewRejected = "review-rejected";
+    public const string ReviewSessionInvited = "review-session-invited";
+    public const string ReviewItemAssigned = "review-item-assigned";
+    public const string ReviewCommentAdded = "review-comment-added";
+    public const string ReviewSessionClosed = "review-session-closed";
+    public const string TicketAssigned = "ticket-assigned";
+    public const string TicketResolved = "ticket-resolved";
+    public const string TicketClosed = "ticket-closed";
+    public const string TrainingEnrolled = "training-enrolled";
+    public const string AssessmentAssigned = "assessment-assigned";
+    public const string AssessmentDecided = "assessment-decided";
+    public const string AuthorizationDecided = "authorization-decided";
+    public const string AcknowledgmentRequired = "acknowledgment-required";
+    // Feature 37/38/39: tracking + collaboration event types.
+    public const string TrackingUpdate = "tracking-update";
+    public const string TrackingDelay = "tracking-delay";
+    public const string TrackingDelayResolved = "tracking-delay-resolved";
+    public const string TrackingReply = "tracking-reply";
+    public const string TrackingCustomerComment = "tracking-customer-comment";
+    public const string TicketWaiting = "ticket-waiting";
+    public const string TicketResponded = "ticket-responded";
+    public const string ReviewAnnotationAdded = "review-annotation-added";
+    public const string ReviewAnnotationResolved = "review-annotation-resolved";
+    public const string CollaborationFileShared = "collab-file-shared";
+    public const string CollaborationApprovalDecided = "collab-approval-decided";
+    // Feature 44: scheduled report artifact delivered to its owner.
+    public const string ReportReady = "report-ready";
+    // Feature 45: subscription/billing lifecycle update.
+    public const string BillingUpdate = "billing-update";
+    // 2026-11-12: configurable workflow engine events.
+    public const string WorkflowTaskAssigned = "workflow-task-assigned";
+    // Delivery broker: a new member accepted an invitation (producer:
+    // MembershipService.AcceptAsync via the in-app channel).
+    public const string MemberJoined = "member-joined";
+
+    public static readonly IReadOnlySet<string> Tracking = new HashSet<string>(StringComparer.Ordinal)
+    {
+        TrackingUpdate, TrackingDelay, TrackingDelayResolved, TrackingReply, TrackingCustomerComment
+    };
+
+    public static readonly IReadOnlySet<string> Collaboration = new HashSet<string>(StringComparer.Ordinal)
+    {
+        ReviewSessionInvited, ReviewItemAssigned, ReviewCommentAdded, ReviewResolved,
+        ReviewRejected, ReviewSessionClosed, ReviewAnnotationAdded, ReviewAnnotationResolved,
+        TicketAssigned, TicketWaiting, TicketResponded, TicketResolved, TicketClosed,
+        CollaborationFileShared, CollaborationApprovalDecided
+    };
+
+    public static readonly IReadOnlySet<string> All = new HashSet<string>(StringComparer.Ordinal)
+    {
+        CaseAssigned, TaskAssigned, QcFailed, ReworkCreated, ReviewRequested,
+        ReviewResolved, ReviewRejected, TicketAssigned, TicketResolved, TicketClosed,
+        TrainingEnrolled, AssessmentAssigned, AssessmentDecided, AuthorizationDecided,
+        AcknowledgmentRequired, ReviewSessionInvited, ReviewItemAssigned,
+        ReviewCommentAdded, ReviewSessionClosed,
+        TrackingUpdate, TrackingDelay, TrackingDelayResolved, TrackingReply, TrackingCustomerComment,
+        TicketWaiting, TicketResponded, ReviewAnnotationAdded, ReviewAnnotationResolved,
+        CollaborationFileShared, CollaborationApprovalDecided, ReportReady, BillingUpdate,
+        WorkflowTaskAssigned, MemberJoined
+    };
+
+    public static readonly IReadOnlySet<string> Categories = new HashSet<string>(StringComparer.Ordinal)
+    {
+        "case", "production", "quality", "design", "support", "workforce", "analytics", "billing", "workflow"
+    };
+}
+
+public sealed record NotificationDetails(
+    Guid NotificationId, Guid OrgId, string EventType, string Category,
+    string? ResourceType, Guid? ResourceId, Guid? CaseId, Guid? ActorMembershipId,
+    DateTimeOffset CreatedAtUtc, DateTimeOffset? ReadAtUtc);
+
+public sealed record NotificationPageResult(IReadOnlyList<NotificationDetails> Items, int Total);
+
+public sealed class NotificationService(
+    INotificationStore notifications,
+    IOrganizationStore orgs,
+    IUnitOfWork uow,
+    IClock clock)
+{
+    /// <summary>Idempotent creation for business services. Same DedupeKey returns the
+    /// existing row (success, not a conflict) so endpoint retries never duplicate.
+    /// Callers add the row to the ambient unit of work; the caller commits.</summary>
+    public async Task<Result<NotificationDetails>> CreateAsync(
+        Guid orgId, Guid recipientUserId, string eventType, string category,
+        string? resourceType, Guid? resourceId, Guid? caseId, Guid? actorMembershipId,
+        CancellationToken ct = default, string? dedupeKey = null)
+    {
+        if (recipientUserId == Guid.Empty)
+            return Result<NotificationDetails>.Fail(Errors.Validation("A notification requires a recipient."));
+        if (!NotificationEvents.All.Contains(eventType))
+            return Result<NotificationDetails>.Fail(Errors.Validation("Unknown notification event type."));
+        if (!NotificationEvents.Categories.Contains(category))
+            return Result<NotificationDetails>.Fail(Errors.Validation("Unknown notification category."));
+
+        var key = string.IsNullOrWhiteSpace(dedupeKey)
+            ? $"{eventType}:{resourceType ?? "none"}:{resourceId?.ToString("N") ?? "none"}:{recipientUserId:N}"
+            : dedupeKey;
+        var existing = await notifications.FindByKeyAsync(orgId, recipientUserId, key, ct);
+        if (existing is not null) return Result<NotificationDetails>.Ok(ToDetails(existing));
+
+        var row = new Notification
+        {
+            NotificationId = Guid.NewGuid(),
+            OrgId = orgId,
+            RecipientUserId = recipientUserId,
+            EventType = eventType,
+            Category = category,
+            ResourceType = resourceType,
+            ResourceId = resourceId,
+            CaseId = caseId,
+            ActorMembershipId = actorMembershipId,
+            DedupeKey = key,
+            CreatedAtUtc = clock.UtcNow
+        };
+        await notifications.AddAsync(row, ct);
+        return Result<NotificationDetails>.Ok(ToDetails(row));
+    }
+
+    public async Task<Result<NotificationPageResult>> ListAsync(
+        MembershipContext ctx, string? category, bool? unreadOnly,
+        DateTimeOffset? fromUtc, DateTimeOffset? toUtc,
+        int page, int pageSize, CancellationToken ct = default)
+    {
+        if (!ctx.Has("notifications.read")) return Result<NotificationPageResult>.Fail(Errors.Forbidden());
+        if (page <= 0) page = 1;
+        if (pageSize is < 1 or > 200) pageSize = 50;
+        if (!string.IsNullOrEmpty(category) && !NotificationEvents.Categories.Contains(category))
+            return Result<NotificationPageResult>.Fail(Errors.Validation("Unknown notification category."));
+        if (fromUtc.HasValue && toUtc.HasValue && fromUtc.Value > toUtc.Value)
+            return Result<NotificationPageResult>.Fail(Errors.Validation("The start date must be before the end date."));
+
+        var result = await notifications.ListAsync(new NotificationQuery(
+            ctx.OrgId, ctx.UserId, category, unreadOnly, fromUtc, toUtc, page, pageSize), ct);
+        return Result<NotificationPageResult>.Ok(new NotificationPageResult(
+            result.Items.Select(ToDetails).ToList(), result.Total));
+    }
+
+    public async Task<Result<int>> CountUnreadAsync(MembershipContext ctx, CancellationToken ct = default)
+    {
+        if (!ctx.Has("notifications.read")) return Result<int>.Fail(Errors.Forbidden());
+        return Result<int>.Ok(await notifications.CountUnreadAsync(ctx.OrgId, ctx.UserId, ct));
+    }
+
+    public async Task<Result<NotificationDetails>> SetReadAsync(
+        MembershipContext ctx, Guid notificationId, bool read, CancellationToken ct = default)
+    {
+        if (!ctx.Has("notifications.read")) return Result<NotificationDetails>.Fail(Errors.Forbidden());
+        var writable = await EnsureWritableAsync(ctx.OrgId, ct);
+        if (writable.IsFailure) return Result<NotificationDetails>.Fail(writable.Error);
+        var row = await notifications.GetAsync(notificationId, ct);
+        if (row is null || row.OrgId != ctx.OrgId || row.RecipientUserId != ctx.UserId)
+            return Result<NotificationDetails>.Fail(Errors.NotFound("notification", notificationId.ToString()));
+        row.ReadAtUtc = read ? clock.UtcNow : null;
+        try { await uow.SaveChangesAsync(ct); }
+        catch (ConcurrencyConflictException)
+        { return Result<NotificationDetails>.Fail(Errors.Conflict("Notification changed concurrently; refresh and retry.")); }
+        return Result<NotificationDetails>.Ok(ToDetails(row));
+    }
+
+    public async Task<Result<int>> MarkAllReadAsync(MembershipContext ctx, CancellationToken ct = default)
+    {
+        if (!ctx.Has("notifications.read")) return Result<int>.Fail(Errors.Forbidden());
+        var writable = await EnsureWritableAsync(ctx.OrgId, ct);
+        if (writable.IsFailure) return Result<int>.Fail(writable.Error);
+        var affected = await notifications.MarkAllReadAsync(ctx.OrgId, ctx.UserId, clock.UtcNow, ct);
+        return Result<int>.Ok(affected);
+    }
+
+    private async Task<Result> EnsureWritableAsync(Guid orgId, CancellationToken ct)
+    {
+        var org = await orgs.GetAsync(orgId, ct);
+        return org is null
+            ? Result.Fail(Errors.NotFound("organization", orgId.ToString()))
+            : org.Status != OrgStatus.Active
+                ? Result.Fail(Errors.Forbidden("This organization is suspended; writes are blocked."))
+                : Result.Ok();
+    }
+
+    private static NotificationDetails ToDetails(Notification n) => new(
+        n.NotificationId, n.OrgId, n.EventType, n.Category, n.ResourceType,
+        n.ResourceId, n.CaseId, n.ActorMembershipId, n.CreatedAtUtc, n.ReadAtUtc);
+}

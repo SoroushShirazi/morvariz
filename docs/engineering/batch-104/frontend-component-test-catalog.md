@@ -1,0 +1,3 @@
+# Frontend Component Test Catalog (Batch104 — vitest 27 + mocked 97, behavior not snapshots)
+
+Rendering/props/children; user interactions (click/type/select); forms (required/type/cross-field validation display, dirty, submit-once via busy flag, server-error mapping, cancel, reset); loading (Skeleton) / empty / error (+retry) / denied / conflict states; accessible names (roles/labels); keyboard (palette arrows+Enter, drawer Escape, focus restore); RTL/LTR (fa+en suites); state sync (refresh-after-mutation, no stale asserts); no private-implementation assertions; no screenshot-only business coverage.

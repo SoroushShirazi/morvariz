@@ -1,0 +1,3 @@
+# Three.js & Visualization Review (Batch103 — lifecycle verified, no decorative charts)
+
+Dynamic import (Studio route only; ModelViewport chunk separate — 690 kB vs main 1637 kB). Lifecycle: mount→renderer/scene/camera/lights/controls/listeners; unmount→cancel rAF, remove 7+ listeners, dispose gizmo/controls/renderer, traverse-dispose overlays; parsed buffers caller-owned (documented). No duplicate loops/contexts; hidden-tab + reduced-motion honored; resize + context-loss handled; no main-thread parsing claims. Charts (odontogram): correct FDI source values, units labeled, empty states, text alternatives, RTL-safe rows. No business info implied beyond backend data.

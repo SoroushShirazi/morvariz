@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "noteFa": "این فایل قواعد برند است و هر قاعده‌اش با یک تابع اجرا می‌شود، نه با قضاوت انسانی. هیچ ادعای عددی، گواهی، جایزه، تضمین یا قیمت آزاد در محتوا مجاز نیست. قیمت فقط از کاتالوگ محصول می‌آید.",
+  "forbiddenPatterns": [
+    {
+      "code": "METRIC_PERCENT_FA",
+      "pattern": "[\\d۰-۹]+\\s*(?:٪|%|درصد)",
+      "flags": "gu",
+      "reasonFa": "هر ادعای درصدی ممنوع است؛ در محتوا هیچ آمار بدون منبع ثبت‌شده نمی‌آید."
+    },
+    {
+      "code": "METRIC_PERCENT_EN",
+      "pattern": "\\b\\d+(?:\\.\\d+)?\\s*(?:%|percent)\\b",
+      "flags": "giu",
+      "reasonFa": "درصد و آمار ادعایی ممنوع است، حتی اگر عدد کوچک باشد."
+    },
+    {
+      "code": "METRIC_MULTIPLIER",
+      "pattern": "(?:\\b\\d+\\s*[xX×]\\s*(?:faster|more|better|cheaper)\\b|\\b(?:دو|سه|چهار|پنج|ده)\\s*برابر\\b)",
+      "flags": "giu",
+      "reasonFa": "ادعای چند برابر بودن، عددی است که ما اندازه نگرفته‌ایم."
+    },
+    {
+      "code": "GUARANTEE_FA",
+      "pattern": "(?:تضمین|گارانتی|ضمانت|تعهد\\s+نتیجه)",
+      "reasonFa": "تضمین نتیجه ممنوع است. محصول نتیجهٔ بالینی را تضمین نمی‌کند و نمی‌تواند تضمین کند.",
+      "flags": "gu"
+    },
+    {
+      "code": "GUARANTEE_EN",
+      "pattern": "\\b(?:guarantee[sd]?|warranty|money[- ]back)\\b",
+      "flags": "giu",
+      "reasonFa": "واژهٔ تضمین و بازگشت پول ممنوع است؛ هیچ تعهدی روی نتیجه پذیرفته نمی‌شود."
+    },
+    {
+      "code": "CERTIFICATION",
+      "pattern": "(?:\\bISO\\s*\\d{4,5}\\b|\\bCE[\\s-]?(?:marked|certified)\\b|\\bFDA[\\s-]?(?:cleared|approved)\\b|(?:گواهی|مدرک)\\s*(?:ISO|ایزو|CE))",
+      "flags": "giu",
+      "reasonFa": "هر ادعای گواهی‌نامه یا استاندارد ممنوع است؛ سازمان ما چنین گواهی‌ای اعلام نکرده است."
+    },
+    {
+      "code": "AWARD",
+      "pattern": "(?:\\b(?:award|awarded|award-winning|prize|medal)\\b|(?:جایزه|افتخار|مدال|برترین\\s+لابراتوار))",
+      "flags": "giu",
+      "reasonFa": "ادعای جایزه و افتخار ممنوع است؛ هیچ جایزه‌ای در سابقه ثبت نشده است."
+    },
+    {
+      "code": "COMPETITOR_ATTACK",
+      "pattern": "(?:\\b(?:competitors?|rivals?|other\\s+labs?)\\s+(?:are|is|can't|cannot|fail|don't|do\\s+not)\\b|(?:رقبا|رقیبان|رقیب)\\s*(?:ما)?\\s*(?:نمی‌توانند|نمی‌تواند|شکست|عقب|ضعیف))",
+      "flags": "giu",
+      "reasonFa": "حمله به رقیب ممنوع است؛ محتوای ما دربارهٔ کار خودمان است، نه ضعف دیگران."
+    },
+    {
+      "code": "CLINICAL_OUTCOME",
+      "pattern": "(?:(?:درمان|معالجه|بهبود|نتیجه)\\s*(?:قطعی|کامل|تضمینی)|\\b(?:cures?|heals?|painless|clinically\\s+proven|proven\\s+outcomes?)\\b)",
+      "flags": "giu",
+      "reasonFa": "ادعای نتیجهٔ درمانی یا بالینی ممنوع است؛ محصول مدیریت لابراتوار است، نه درمان."
+    },
+    {
+      "code": "CLINICAL_DIAGNOSIS",
+      "pattern": "(?:\\b(?:diagnose[sd]?|diagnosis\\s+(?:tool|engine)|medical\\s+device)\\b|(?:تشخیص\\s+بیماری|ابزار\\s+تشخیص|دستگاه\\s+پزشکی))",
+      "flags": "giu",
+      "reasonFa": "ادعای تشخیص یا دستگاه پزشکی ممنوع است؛ این ادعا مجوز و اثبات جدا می‌خواهد."
+    },
+    {
+      "code": "FAKE_URGENCY",
+      "pattern": "(?:(?:فقط|تنها)\\s+(?:امروز|تا\\s+امروز)|آخرین\\s+فرصت|فرصت\\s+محدود|\\b(?:only\\s+today|last\\s+chance|limited\\s+time|offer\\s+ends|act\\s+now)\\b)",
+      "flags": "giu",
+      "reasonFa": "فوریت ساختگی ممنوع است؛ ما فروش فوری و کمپین شمارش معکوس نداریم."
+    },
+    {
+      "code": "AI_CLINICAL_CLAIM",
+      "pattern": "(?:(?:هوش\\s+مصنوعی|\\bAI\\b)[^.\\n]{0,60}(?:دقیق|تشخیص|بالینی|درمان)|\\bAI\\b[^.\\n]{0,60}\\b(?:diagnos\\w*|clinical\\w*|accurate)\\b)",
+      "flags": "giu",
+      "reasonFa": "ادعای دقت بالینی با هوش مصنوعی ممنوع است؛ یافته‌های ما قاعده‌محور است و مدل بالینی نداریم."
+    },
+    {
+      "code": "FREE_TRIAL",
+      "pattern": "(?:\\b(?:free\\s+trial|try\\s+it\\s+free|start\\s+for\\s+free)\\b|(?:دورهٔ?\\s+آزمایشی\\s+رایگان|تست\\s+رایگان))",
+      "flags": "giu",
+      "reasonFa": "پیشنهاد دورهٔ آزمایشی رایگان ممنوع است؛ قرارداد و شرایط تجاری جای دیگری بررسی می‌شود."
+    },
+    {
+      "code": "SUPERLATIVE_FA",
+      "pattern": "(?:بهترین|بی‌نظیر|بی\\s*نظیر|منحصربه‌فرد|انقلابی|شگفت‌انگیز|معجزه|کامل‌ترین)",
+      "flags": "gu",
+      "reasonFa": "صفت برتر ممنوع است؛ ادعای برتری قابل اثبات نیست."
+    },
+    {
+      "code": "SUPERLATIVE_EN",
+      "pattern": "\\b(?:best|world[- ]class|best[- ]in[- ]class|revolutionary|game[- ]changer|cutting[- ]edge|state[- ]of[- ]the[- ]art|unmatched|unrivall?ed|effortless)\\b",
+      "flags": "giu",
+      "reasonFa": "صفت برتر و بازاریابی اغراق‌آمیز ممنوع است."
+    },
+    {
+      "code": "SUPERLATIVE_DE",
+      "pattern": "\\b(?:weltklasse|einzigartig|revolutionär|konkurrenzlos|unschlagbar)\\b",
+      "flags": "giu",
+      "reasonFa": "صفت برتر آلمانی ممنوع است؛ لحن آلمانی باید آرام و قابل اثبات بماند."
+    },
+    {
+      "code": "SUPERLATIVE_AR",
+      "pattern": "(?:الأفضل|الأول\\s+عالميًا|معجزة|ثوري|لا\\s+مثيل\\s+له)",
+      "flags": "gu",
+      "reasonFa": "صفت برتر عربی ممنوع است؛ محتوای عربی همان ادعاهای محدود انگلیسی را دارد."
+    },
+    {
+      "code": "RATING_CLAIM",
+      "pattern": "(?:[\\d۰-۹]+\\s*(?:★|⭐|ستاره)|(?:امتیاز|رضایت)\\s*[\\d۰-۹]+\\s*(?:از|/)|\\b\\d+(?:\\.\\d+)?\\s*/\\s*5\\b)",
+      "flags": "gu",
+      "reasonFa": "ادعای امتیاز و رضایت عددی ممنوع است؛ ما نظرسنجی منتشرشده‌ای نداریم."
+    },
+    {
+      "code": "VENDOR_PARTNERSHIP",
+      "pattern": "(?:\\b(?:official\\s+partner|partnership\\s+with|authorized\\s+(?:dealer|partner))\\b|(?:نمایندهٔ\\s*رسمی|همکار\\s*رسمی|شریک\\s*رسمی))",
+      "flags": "giu",
+      "reasonFa": "ادعای شراکت با فروشنده یا برند ممنوع است؛ هیچ شراکتی اعلام نشده است."
+    },
+    {
+      "code": "ZERO_ERROR_CLAIM",
+      "pattern": "(?:\\b(?:zero\\s+(?:errors?|defects?|lost\\s+cases?)|no\\s+(?:mistakes?|errors?)\\s+ever|never\\s+fails?)\\b|(?:بدون\\s+هیچ\\s+خطا|صفر\\s+خطا|هرگز\\s+خطا))",
+      "flags": "giu",
+      "reasonFa": "ادعای خطای صفر ممنوع است؛ هر سیستم انسانی خطا دارد و گفتن خلافش اعتماد را خراب می‌کند."
+    },
+    {
+      "code": "TESTIMONIAL_UNSOURCED",
+      "pattern": "(?:(?:نظر|نقل\\s*قول)\\s+مشتری|\\b(?:our\\s+clients?\\s+say|testimonial)\\b)",
+      "flags": "giu",
+      "reasonFa": "نقل قول مشتری بدون منبع ثبت‌شده ممنوع است؛ ما نظر تأییدشده‌ای برای انتشار نداریم."
+    }
+  ],
+  "pricePolicy": {
+    "source": "catalog",
+    "catalogFile": "catalog.json",
+    "allowFreeTextPrice": false,
+    "allowWhenProductIdKnown": true,
+    "productIdField": "productId",
+    "freeTextPattern": "(?:€|\\$|£)\\s*[\\d۰-۹]|[\\d۰-۹][\\d۰-۹.,٬\\s]*\\s*(?:تومان|ریال|دلار|یورو|درهم|دینار|EUR|USD|AED)",
+    "freeClaimPattern": "(?:رایگان|تخفیف|حراج|\\bfree\\b|\\bdiscount\\b|\\bsale\\b)",
+    "currencyWords": {
+      "تومان": "IRT",
+      "ریال": "IRR",
+      "درهم": "AED",
+      "دینار": "AED",
+      "یورو": "EUR",
+      "دلار": "USD",
+      "€": "EUR",
+      "$": "USD",
+      "£": "GBP",
+      "EUR": "EUR",
+      "USD": "USD",
+      "AED": "AED"
+    },
+    "currencyDecimals": {
+      "IRT": 0,
+      "IRR": 0,
+      "EUR": 2,
+      "USD": 2,
+      "AED": 2,
+      "GBP": 2
+    },
+    "reasonFa": "قیمت فقط از کاتالوگ محصول می‌آید. عدد قیمت در متن باید با یک priceMinor در catalog.json بخواند یا پست productId شناخته‌شده داشته باشد."
+  },
+  "requiredLocales": [
+    "fa",
+    "en",
+    "ar",
+    "de"
+  ],
+  "localeRules": {
+    "fa": {
+      "direction": "rtl",
+      "scriptName": "arabic",
+      "scriptPattern": "[\\u0600-\\u06FF\\u0750-\\u077F\\uFB50-\\uFDFF\\uFE70-\\uFEFF]",
+      "forbiddenScriptPattern": null,
+      "minScriptRatio": 0.35,
+      "letterSpacingZero": true,
+      "reasonFa": "فارسی راست‌به‌چپ است و باید حروف فارسی داشته باشد؛ فاصلهٔ حروف صفر می‌ماند.",
+      "maxLatinRatio": 0.2,
+      "latinAllowedSource": "brand.latinAllowed"
+    },
+    "ar": {
+      "direction": "rtl",
+      "scriptName": "arabic",
+      "scriptPattern": "[\\u0600-\\u06FF\\u0750-\\u077F\\uFB50-\\uFDFF\\uFE70-\\uFEFF]",
+      "forbiddenScriptPattern": null,
+      "minScriptRatio": 0.35,
+      "letterSpacingZero": true,
+      "reasonFa": "عربی راست‌به‌چپ است و باید حروف عربی داشته باشد؛ فاصلهٔ حروف صفر می‌ماند.",
+      "maxLatinRatio": 0.2,
+      "latinAllowedSource": "brand.latinAllowed"
+    },
+    "en": {
+      "direction": "ltr",
+      "scriptName": "latin",
+      "scriptPattern": "[A-Za-z]",
+      "forbiddenScriptPattern": "[\\u0600-\\u06FF\\u0750-\\u077F]",
+      "minScriptRatio": 0.5,
+      "letterSpacingZero": false,
+      "reasonFa": "متن انگلیسی باید لاتین باشد و متن فارسی داخلش جا نیفتد."
+    },
+    "de": {
+      "direction": "ltr",
+      "scriptName": "latin",
+      "scriptPattern": "[A-Za-zÄÖÜäöüß]",
+      "forbiddenScriptPattern": "[\\u0600-\\u06FF\\u0750-\\u077F]",
+      "minScriptRatio": 0.5,
+      "letterSpacingZero": false,
+      "reasonFa": "متن آلمانی باید لاتین باشد و حروف ویژهٔ آلمانی را آزاد دارد."
+    }
+  },
+  "letterSpacingPaths": [
+    "design.letterSpacingEm",
+    "styles.<locale>.letterSpacing"
+  ],
+  "bannedWordsFa": [
+    "رایگان",
+    "تست رایگان",
+    "تضمین",
+    "گارانتی",
+    "معجزه",
+    "بی‌نظیر",
+    "صددرصد",
+    "بدون خطا",
+    "همیشه درست",
+    "پورتال دندانپزشک",
+    "جلسهٔ معرفی"
+  ],
+  "bannedWordsEn": [
+    "free trial",
+    "revolutionary",
+    "seamless",
+    "all-in-one",
+    "world-class",
+    "best-in-class",
+    "guaranteed",
+    "risk-free",
+    "zero errors",
+    "ai-powered",
+    "game-changer",
+    "dentist portal",
+    "sales call"
+  ],
+  "bannedWordsDe": [
+    "kostenlos testen",
+    "zertifiziert",
+    "garantiert",
+    "revolutionär",
+    "nahtlos",
+    "Alles-in-einem"
+  ],
+  "bannedWordsAr": [
+    "مجاني",
+    "ضمان",
+    "الأفضل",
+    "معجزة",
+    "بوابة طبيب الأسنان"
+  ],
+  "disclaimerRequiredFor": [
+    "case-story",
+    "clinical-imagery",
+    "before-after",
+    "testimonial",
+    "patient-case"
+  ],
+  "disclaimerMinChars": 20,
+  "maxClaimsPerPost": 1,
+  "claimPatterns": [
+    {
+      "code": "CLAIM_PERCENT",
+      "pattern": "[\\d۰-۹]+\\s*(?:%|٪|درصد|percent)",
+      "flags": "giu"
+    },
+    {
+      "code": "CLAIM_COUNT",
+      "pattern": "(?:بیش از|بالغ بر|بیشتر از|over|more than)\\s+[\\d۰-۹]+\\s*\\S+",
+      "flags": "giu"
+    },
+    {
+      "code": "CLAIM_ABSOLUTE",
+      "pattern": "\\b(?:always|never)\\b|(?:همیشه|هرگز|تمامی|قطعاً)",
+      "flags": "giu"
+    }
+  ],
+  "requireAltTextForMedia": true,
+  "factsPolicy": {
+    "source": "facts.json",
+    "maxAgeDays": 180,
+    "valuePattern": "[\\d۰-۹][\\d۰-۹,٬.\\s]*",
+    "nounPattern": "(?:مشتری|مشتریان|کلینیک|کلینیک‌ها|سفارش|سفارش‌ها|پرونده|پرونده‌ها|پروتز|مورد|پروژه|cases?|clinics?|customers?|orders?|labs?|restorations?|units?)",
+    "reasonFa": "هر عدد همراه با اسم (مشتری، کلینیک، سفارش، پرونده…) باید در facts.json با همان مقدار و verifiedAt کمتر از ۱۸۰ روز ثبت شده باشد."
+  }
+}

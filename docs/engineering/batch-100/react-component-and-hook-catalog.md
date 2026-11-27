@@ -1,0 +1,3 @@
+# React Component & Hook Catalog (Batch100)
+
+Components: ui.tsx (Button/Secondary/Pill/Field/Section/Page/Dialog/ReasonDialog/ErrorBox/Skeleton/Empty/StatusText/Timeline...), layout.tsx (AppShell/sidebar/palette/TopBar), FilterViews, AuthFrame; pages own their sections (CaseChartPage pattern). Hooks: useApi<T> (GET+refresh), useMutation (busy/error run), useAuth (session), useLang, useTheme/useDisplayPrefs, RequireSession gate. Lifecycles clean (abort/cancelled flags, no stale closures found in audited hooks; palette timer+AbortController; Studio unmount disposal pre-existing). No `any` in src (verified). No hook-per-expression spam; no unrelated-responsibility hooks.

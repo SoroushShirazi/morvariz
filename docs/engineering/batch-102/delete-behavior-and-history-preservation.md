@@ -1,0 +1,3 @@
+# Delete Behavior & History Preservation (Batch102)
+
+No explicit `OnDelete` cascade configured anywhere (verified: zero matches in Configurations) → EF defaults apply, but unreachable: the application performs NO hard deletes of business aggregates (verified across services — retire/deactivate/cancel/credit/supersede paths only; export manifests never deleted). Historical rows (Revisions/Events/Movements/Payments/Deliveries/Audits) are insert-only by service design. Deletion-related tests: none attempt aggregate removal (would fail writability/audit rules). Verdict: history cannot be cascade-deleted through any implemented path; introducing a cascade would require a lifecycle rule + migration + review (none proposed).

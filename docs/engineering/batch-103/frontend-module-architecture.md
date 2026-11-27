@@ -1,0 +1,3 @@
+# Frontend Module Architecture (Batch103)
+
+Actual structure is page-based hybrid: `pages/` (one module per domain, co-located bodies), `components/` (shared only: ui/layout/FilterViews/AuthFrame), `api/` (single client), `auth/` (session/gate), `i18n/`, `theme/`, `studio/` (3D viewer), `landing/`, `utils/`, `notifications/`. No forced features/-shared/-hooks split — page modules own their sections; shared code lives in exactly 4 component files. Verified: no circular imports (build clean), no duplicate API wrappers, no giant state store. No restructure proposed (current shape fits size; boundaries documented, not imposed).

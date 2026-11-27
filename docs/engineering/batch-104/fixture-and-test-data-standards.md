@@ -1,0 +1,3 @@
+# Fixture & Test-Data Standards (Batch104)
+
+Narrow builders per test (signup→org→ctx helpers; seedOrg for browser), valid-minimum data, explicit important properties (no magic defaults that matter), unique identities per run, synthetic markers (`mock-`, `PT-*`/`B97-*`/`PILOT98-*`, run tags), relationship-aware setup (clinic before case, item before line). No universal fixtures; no real-patient copies (invented refs only, clearly synthetic); no fixture that deletes outside its ownership (Respawn resets only Test/TEST_E2E schemas incl. saas; history table untouched; no DeleteAll in product code).

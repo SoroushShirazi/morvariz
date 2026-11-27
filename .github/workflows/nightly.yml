@@ -1,0 +1,304 @@
+name: Nightly
+
+on:
+  schedule:
+    # 02:00 UTC every day.
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      playwright_project:
+        description: Playwright project to execute
+        required: true
+        default: desktop-1280
+        type: choice
+        options:
+          - desktop-1280
+          - mobile-390
+          - all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
+
+jobs:
+  integration:
+    name: Nightly integration suite (SQL Server 2022)
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_PID: "Developer"
+          # Throwaway password for an ephemeral service container.
+          MSSQL_SA_PASSWORD: "CiOnly!Morvariz2026"
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd "(/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P $MSSQL_SA_PASSWORD -Q 'SELECT 1' -b || /opt/mssql-tools/bin/sqlcmd -C -S localhost -U sa -P $MSSQL_SA_PASSWORD -Q 'SELECT 1' -b)"
+          --health-interval 10s
+          --health-timeout 10s
+          --health-retries 30
+          --health-start-period 30s
+    env:
+      TEST_DB_NAME: DentalLabOs_Test_Nightly_${{ github.run_id }}_${{ github.run_attempt }}
+      DentalLab_TestConnection: "Server=127.0.0.1,1433;Database=DentalLabOs_Test_Nightly_${{ github.run_id }}_${{ github.run_attempt }};User Id=sa;Password=CiOnly!Morvariz2026;Encrypt=True;TrustServerCertificate=True;Connect Timeout=60;"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props', '**/*.csproj') }}
+          restore-keys: |
+            nuget-${{ runner.os }}-
+
+      - name: Restore
+        run: dotnet restore DentalLab.slnx
+
+      - name: Build integration test project
+        run: dotnet build tests/DentalLab.IntegrationTests/DentalLab.IntegrationTests.csproj --configuration Release --no-restore
+
+      - name: Integration tests
+        run: >
+          dotnet test tests/DentalLab.IntegrationTests/DentalLab.IntegrationTests.csproj
+          --configuration Release --no-build --no-restore
+          --logger "trx;LogFileName=integration.trx"
+          --results-directory artifacts/test-results/integration
+
+      - name: Publish test summary
+        if: always()
+        uses: ./.github/actions/trx-summary
+        with:
+          results-directory: artifacts/test-results
+          title: Nightly integration tests
+
+      - name: Upload TRX results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-integration-test-results
+          path: artifacts/test-results/**/*.trx
+          if-no-files-found: warn
+          retention-days: 14
+
+  e2e:
+    name: Nightly Playwright E2E (Windows, LocalDB)
+    runs-on: windows-latest
+    timeout-minutes: 300
+    env:
+      # Same convention enforced by frontend/scripts/e2e-db-guard.mjs:
+      # ^DentalLabOs_Test_E2E(_|$) (case-insensitive). The suffix keeps each
+      # nightly run on its own throwaway database.
+      E2E_DB_NAME: DentalLabOs_Test_E2E_ci_${{ github.run_id }}_${{ github.run_attempt }}
+      E2E_API_URL: "http://127.0.0.1:5299/api/v1"
+      E2E_WEB_URL: "http://127.0.0.1:5290"
+      E2E_DB_SERVER: "(localdb)\\MSSQLLocalDB"
+      ConnectionStrings__Default: "Server=(localdb)\\MSSQLLocalDB;Database=DentalLabOs_Test_E2E_ci_${{ github.run_id }}_${{ github.run_attempt }};Trusted_Connection=True;Encrypt=True;TrustServerCertificate=True;"
+      ASPNETCORE_ENVIRONMENT: Development
+      Jwt__SigningKey: "dev-only-key-NOT-FOR-PRODUCTION-0123456789abcdef"
+      Otp__NationalCodePepper: "dev-only-pepper-NOT-FOR-PRODUCTION-0123456789abcdef"
+      Saas__Platform__DevEmailDomain: "lab.test"
+      Saas__Billing__Provider: "sandbox"
+      Saas__Billing__WebhookSecret: "e2e-only-billing-webhook-secret-0123456789abcdef"
+      Saas__Billing__AllowSandboxCompletion: "true"
+      Saas__Billing__AutoSettleRenewals: "true"
+      Saas__Billing__MonitorEnabled: "false"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props', '**/*.csproj') }}
+          restore-keys: |
+            nuget-${{ runner.os }}-
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Start LocalDB and locate sqlcmd
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+
+          $localdb = Get-Command SqlLocalDB.exe -ErrorAction SilentlyContinue
+          if (-not $localdb) {
+            $roots = @("$env:ProgramFiles\Microsoft SQL Server", "${env:ProgramFiles(x86)}\Microsoft SQL Server") |
+              Where-Object { $_ -and (Test-Path $_) }
+            $localdb = foreach ($root in $roots) {
+              Get-ChildItem -Path $root -Recurse -Filter SqlLocalDB.exe -File -ErrorAction SilentlyContinue
+            } | Select-Object -First 1
+          }
+          if (-not $localdb) { throw 'SqlLocalDB.exe was not found on the runner.' }
+          $localDbExe = if ($localdb.Source) { $localdb.Source } else { $localdb.FullName }
+
+          & $localDbExe create MSSQLLocalDB 2>&1 | Out-Null
+          & $localDbExe start MSSQLLocalDB
+          if ($LASTEXITCODE -ne 0) { throw "Could not start MSSQLLocalDB (exit $LASTEXITCODE)." }
+          & $localDbExe info MSSQLLocalDB
+
+          $sqlcmd = Get-Command sqlcmd.exe -ErrorAction SilentlyContinue
+          if (-not $sqlcmd) {
+            $roots = @("$env:ProgramFiles\Microsoft SQL Server", "${env:ProgramFiles(x86)}\Microsoft SQL Server") |
+              Where-Object { $_ -and (Test-Path $_) }
+            $sqlcmd = foreach ($root in $roots) {
+              Get-ChildItem -Path $root -Recurse -Filter sqlcmd.exe -File -ErrorAction SilentlyContinue
+            } | Select-Object -First 1
+          }
+          if (-not $sqlcmd) { throw 'sqlcmd.exe was not found; the E2E database guard requires it.' }
+          $sqlcmdPath = if ($sqlcmd.Source) { $sqlcmd.Source } else { $sqlcmd.FullName }
+          "E2E_SQLCMD=$sqlcmdPath" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "LocalDB ready; sqlcmd: $sqlcmdPath"
+
+      - name: Create the isolated E2E database
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:E2E_DB_NAME -notmatch '^DentalLabOs_Test_E2E(_|$)') {
+            throw "E2E_DB_NAME '$env:E2E_DB_NAME' does not match the enforced guard convention."
+          }
+          & $env:E2E_SQLCMD -S $env:E2E_DB_SERVER -E -b -Q "IF DB_ID(N'$env:E2E_DB_NAME') IS NULL CREATE DATABASE [$env:E2E_DB_NAME]; ALTER DATABASE [$env:E2E_DB_NAME] SET COMPATIBILITY_LEVEL = 150;"
+          if ($LASTEXITCODE -ne 0) { throw "Could not create $env:E2E_DB_NAME (exit $LASTEXITCODE)." }
+
+      - name: Apply migrations and start API + Vite
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path artifacts/e2e-logs | Out-Null
+
+          & dotnet run --project src/DentalLab.Api/DentalLab.Api.csproj --no-launch-profile -- --migrate
+          if ($LASTEXITCODE -ne 0) { throw "Database migration failed (exit $LASTEXITCODE)." }
+
+          $api = Start-Process -FilePath 'dotnet' `
+            -ArgumentList 'run','--project','src/DentalLab.Api/DentalLab.Api.csproj','--no-launch-profile','--no-build','--urls','http://127.0.0.1:5299' `
+            -WorkingDirectory $env:GITHUB_WORKSPACE -NoNewWindow -PassThru `
+            -RedirectStandardOutput artifacts/e2e-logs/api.log `
+            -RedirectStandardError artifacts/e2e-logs/api.err.log
+          $api.Id | Set-Content artifacts/e2e-logs/api.pid
+
+          $web = Start-Process -FilePath 'cmd.exe' `
+            -ArgumentList '/c','npx vite --port 5290 --strictPort --host 127.0.0.1' `
+            -WorkingDirectory (Join-Path $env:GITHUB_WORKSPACE 'frontend') -NoNewWindow -PassThru `
+            -RedirectStandardOutput artifacts/e2e-logs/web.log `
+            -RedirectStandardError artifacts/e2e-logs/web.err.log
+          $web.Id | Set-Content artifacts/e2e-logs/web.pid
+
+          function Wait-Ready([string]$Name, [string]$Url) {
+            $deadline = (Get-Date).AddMinutes(8)
+            while ((Get-Date) -lt $deadline) {
+              try {
+                $response = Invoke-WebRequest -Uri $Url -UseBasicParsing -TimeoutSec 5
+                if ($response.StatusCode -eq 200) { Write-Host "$Name ready: $Url"; return }
+              } catch {
+                Start-Sleep -Seconds 3
+              }
+            }
+            throw "$Name did not become ready at $Url"
+          }
+
+          Wait-Ready 'API' 'http://127.0.0.1:5299/api/v1/info'
+          Wait-Ready 'WEB' 'http://127.0.0.1:5290/'
+
+      - name: Run Playwright E2E
+        shell: pwsh
+        env:
+          PLAYWRIGHT_PROJECT: ${{ inputs.playwright_project }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $requested = if ($env:PLAYWRIGHT_PROJECT) { $env:PLAYWRIGHT_PROJECT } else { 'desktop-1280' }
+          $project = switch ($requested) {
+            'desktop-1280' { 'desktop' }
+            'mobile-390' { 'mobile' }
+            default { 'all' }
+          }
+          Write-Host "Playwright project: $requested -> $project"
+          & powershell -ExecutionPolicy Bypass -File scripts/run-e2e.ps1 `
+            -ApiUrl 'http://127.0.0.1:5299' `
+            -WebUrl 'http://127.0.0.1:5290' `
+            -Project $project `
+            -Tag 'nightly'
+          if ($LASTEXITCODE -ne 0) { throw "Playwright E2E failed (exit $LASTEXITCODE)." }
+
+      - name: Upload Playwright report and server logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-nightly-${{ github.run_id }}
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+            artifacts/e2e-logs
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Stop API and Vite
+        if: always()
+        shell: pwsh
+        run: |
+          foreach ($name in @('api', 'web')) {
+            $pidFile = "artifacts/e2e-logs/$name.pid"
+            if (Test-Path $pidFile) {
+              $processId = Get-Content $pidFile | Select-Object -First 1
+              if ($processId) { taskkill /PID $processId /T /F 2>&1 | Out-Null }
+            }
+          }
+          exit 0
+
+  gate:
+    name: Nightly required checks
+    if: always()
+    needs: [integration, e2e]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify every nightly job succeeded
+        env:
+          INTEGRATION: ${{ needs.integration.result }}
+          E2E: ${{ needs.e2e.result }}
+        run: |
+          failed=0
+          for pair in "integration:${INTEGRATION}" "e2e:${E2E}"; do
+            name="${pair%%:*}"
+            result="${pair#*:}"
+            echo "${name}=${result}"
+            if [ "${result}" != "success" ]; then
+              echo "::error title=Nightly gate::${name} concluded ${result}"
+              failed=1
+            fi
+          done
+          exit "${failed}"

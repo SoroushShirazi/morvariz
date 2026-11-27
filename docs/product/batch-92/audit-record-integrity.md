@@ -1,0 +1,1 @@
+# Audit Record Integrity (Batch92 — actual, reused)\n\n- Same-UoW outbox enqueue, append-only sink, duplicate-delivery success, tenant-pinned reads, capped exports (`audit.export`).\n- No excessive personal data in payloads (ids + short details, 2000-char truncation, secret redaction); no immutability claim beyond append-only design; hashes not used as legitimacy proof.\n

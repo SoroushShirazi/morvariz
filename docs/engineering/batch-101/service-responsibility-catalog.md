@@ -1,0 +1,3 @@
+# Service Responsibility Catalog (Batch101 — unchanged verdict, deepened evidence)
+
+One owner per operation (see Batch100). Deep-traced this batch: Finance `RecordPaymentAsync` (exemplary: perm→writable→validation→idempotent replay→ownership→status→balance→single UoW + RowVersion→audit); Inventory `ReserveAsync` (Serializable tx + opKey replay + lot-received rule + availability + conflict path); Production `BulkTransitionAsync` (explicit partial-results facade, cap 50, dedupe — cohesive, not a mega-transaction); Membership `AcceptAsync` (race-safe single-accept); PartnerApiService (scope→entitlement→read-only). No god-service split justified; no duplication; no hidden side effects; authz uniform.

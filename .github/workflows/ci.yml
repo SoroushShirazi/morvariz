@@ -1,0 +1,382 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# Least privilege: the pipeline reads the repository, runs tests and uploads
+# artifacts. It never writes to the repository, packages or deployments.
+permissions:
+  contents: read
+
+# A newer push supersedes the previous run on the same ref.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
+
+jobs:
+  backend:
+    name: Backend build, analyzers, unit and architecture
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      # The repository has no packages.lock.json; the central package manifest
+      # plus project files are the dependency lock surface for this cache key.
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props', '**/*.csproj') }}
+          restore-keys: |
+            nuget-${{ runner.os }}-
+
+      - name: Restore
+        run: dotnet restore DentalLab.slnx
+
+      # AnalysisLevel=latest, nullable and NuGetAudit are enabled in
+      # Directory.Build.props, so analyzers run as part of this build.
+      - name: Build (Release, analyzers enabled)
+        run: dotnet build DentalLab.slnx --configuration Release --no-restore
+
+      - name: Unit tests
+        run: >
+          dotnet test tests/DentalLab.UnitTests/DentalLab.UnitTests.csproj
+          --configuration Release --no-build --no-restore
+          --logger "trx;LogFileName=unit.trx"
+          --results-directory artifacts/test-results/unit
+
+      - name: Architecture tests
+        run: >
+          dotnet test tests/DentalLab.ArchitectureTests/DentalLab.ArchitectureTests.csproj
+          --configuration Release --no-build --no-restore
+          --logger "trx;LogFileName=architecture.trx"
+          --results-directory artifacts/test-results/architecture
+
+      - name: Publish test summary
+        if: always()
+        uses: ./.github/actions/trx-summary
+        with:
+          results-directory: artifacts/test-results
+          title: Backend unit and architecture tests
+
+      - name: Upload TRX results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-results
+          path: artifacts/test-results/**/*.trx
+          if-no-files-found: warn
+          retention-days: 14
+
+  integration:
+    name: Backend integration (SQL Server 2022)
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_PID: "Developer"
+          # Throwaway password for an ephemeral service container. It is not a
+          # repository secret and the container is destroyed with the job.
+          MSSQL_SA_PASSWORD: "CiOnly!Morvariz2026"
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd "(/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P $MSSQL_SA_PASSWORD -Q 'SELECT 1' -b || /opt/mssql-tools/bin/sqlcmd -C -S localhost -U sa -P $MSSQL_SA_PASSWORD -Q 'SELECT 1' -b)"
+          --health-interval 10s
+          --health-timeout 10s
+          --health-retries 30
+          --health-start-period 30s
+    env:
+      # Dedicated, per-run database. The xUnit harness creates and migrates it,
+      # and the service container is thrown away after the job.
+      TEST_DB_NAME: DentalLabOs_Test_CI_${{ github.run_id }}_${{ github.run_attempt }}
+      DentalLab_TestConnection: "Server=127.0.0.1,1433;Database=DentalLabOs_Test_CI_${{ github.run_id }}_${{ github.run_attempt }};User Id=sa;Password=CiOnly!Morvariz2026;Encrypt=True;TrustServerCertificate=True;Connect Timeout=60;"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props', '**/*.csproj') }}
+          restore-keys: |
+            nuget-${{ runner.os }}-
+
+      - name: Restore
+        run: dotnet restore DentalLab.slnx
+
+      - name: Build integration test project
+        run: dotnet build tests/DentalLab.IntegrationTests/DentalLab.IntegrationTests.csproj --configuration Release --no-restore
+
+      - name: Verify SQL Server is reachable and the per-run database name is exact
+        shell: bash
+        run: |
+          echo "Integration database: ${TEST_DB_NAME}"
+          case "${TEST_DB_NAME}" in
+            DentalLabOs_Test_CI_*) ;;
+            *) echo "::error::Refusing to run: TEST_DB_NAME is not a dedicated CI database."; exit 1 ;;
+          esac
+
+      - name: Integration tests
+        run: >
+          dotnet test tests/DentalLab.IntegrationTests/DentalLab.IntegrationTests.csproj
+          --configuration Release --no-build --no-restore
+          --logger "trx;LogFileName=integration.trx"
+          --results-directory artifacts/test-results/integration
+
+      - name: Publish test summary
+        if: always()
+        uses: ./.github/actions/trx-summary
+        with:
+          results-directory: artifacts/test-results
+          title: Backend integration tests
+
+      - name: Upload TRX results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-test-results
+          path: artifacts/test-results/**/*.trx
+          if-no-files-found: warn
+          retention-days: 14
+
+  frontend:
+    name: Frontend verify, build and vitest
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+
+      # check-encoding + check-i18n + check-permissions + tsc --noEmit
+      - name: Verify (encoding, i18n, permissions, types)
+        working-directory: frontend
+        run: npm run verify
+
+      - name: Vitest
+        working-directory: frontend
+        run: npm run test:unit
+
+      - name: Production build
+        working-directory: frontend
+        run: npm run build
+
+      - name: Upload Playwright report if present
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-playwright-report
+          path: frontend/playwright-report
+          if-no-files-found: ignore
+          retention-days: 14
+
+  security:
+    name: Security scan (NuGet and npm)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props', '**/*.csproj') }}
+          restore-keys: |
+            nuget-${{ runner.os }}-
+
+      - name: Restore
+        run: dotnet restore DentalLab.slnx
+
+      # dotnet list exits 0 even when advisories exist, so the JSON report is
+      # parsed and the step fails explicitly on High or Critical severity.
+      - name: NuGet vulnerable packages (fail on High/Critical)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path artifacts/security | Out-Null
+          $reportPath = 'artifacts/security/nuget-vulnerabilities.json'
+          dotnet list DentalLab.slnx package --vulnerable --include-transitive --format json |
+            Set-Content -Path $reportPath -Encoding utf8
+          if ($LASTEXITCODE -ne 0) { throw "dotnet list failed with exit code $LASTEXITCODE" }
+
+          $report = Get-Content -LiteralPath $reportPath -Raw | ConvertFrom-Json
+          $findings = [System.Collections.Generic.List[object]]::new()
+          foreach ($project in @($report.projects)) {
+            foreach ($framework in @($project.frameworks)) {
+              foreach ($package in @($framework.topLevelPackages) + @($framework.transitivePackages)) {
+                if (-not $package) { continue }
+                foreach ($vulnerability in @($package.vulnerabilities)) {
+                  if (-not $vulnerability) { continue }
+                  if ([string]$vulnerability.severity -in @('High', 'Critical')) {
+                    $findings.Add([pscustomobject]@{
+                      Project  = [string]$project.path
+                      Package  = [string]$package.id
+                      Version  = [string]$package.resolvedVersion
+                      Severity = [string]$vulnerability.severity
+                      Advisory = [string]$vulnerability.advisoryUrl
+                    })
+                  }
+                }
+              }
+            }
+          }
+
+          if ($findings.Count -gt 0) {
+            $findings | Format-Table -AutoSize | Out-String | Write-Host
+            "### NuGet vulnerabilities (High/Critical)" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+            ($findings | Format-Table -AutoSize | Out-String) | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+            throw "$($findings.Count) High/Critical NuGet vulnerabilities found."
+          }
+          Write-Host 'No High/Critical NuGet vulnerabilities found.'
+          'No High/Critical NuGet vulnerabilities found.' | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+
+      - name: Upload NuGet vulnerability report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuget-vulnerability-report
+          path: artifacts/security/nuget-vulnerabilities.json
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # npm audit exits non-zero when a High or Critical advisory is present.
+      - name: npm audit (fail on High/Critical)
+        working-directory: frontend
+        run: npm audit --audit-level=high
+
+  format:
+    name: dotnet format check (informational, non-blocking)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # The checked-in tree does not currently pass dotnet format (hundreds of
+    # pre-existing WHITESPACE findings), so this job reports drift and never
+    # gates a merge. See docs/engineering/ci.md for the measured decision.
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props', '**/*.csproj') }}
+          restore-keys: |
+            nuget-${{ runner.os }}-
+
+      - name: Restore
+        run: dotnet restore DentalLab.slnx
+
+      - name: dotnet format --verify-no-changes
+        continue-on-error: true
+        shell: bash
+        run: |
+          set +e
+          mkdir -p artifacts/format
+          dotnet format DentalLab.slnx --verify-no-changes --no-restore --verbosity minimal 2>&1 | tee artifacts/format/dotnet-format.log
+          status=${PIPESTATUS[0]}
+          echo "dotnet format exit code: ${status}" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" -ne 0 ]; then
+            findings=$(grep -cE 'error (WHITESPACE|IDE|SA)' artifacts/format/dotnet-format.log || true)
+            echo "dotnet format reported ${findings} findings (informational)." >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning title=dotnet format::Informational only: ${findings} formatting findings. This job does not block merges."
+          fi
+          exit 0
+
+      - name: Upload dotnet format log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dotnet-format-log
+          path: artifacts/format/dotnet-format.log
+          if-no-files-found: warn
+          retention-days: 14
+
+  gate:
+    name: CI required checks
+    if: always()
+    needs: [backend, integration, frontend, security]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify every required job succeeded
+        env:
+          BACKEND: ${{ needs.backend.result }}
+          INTEGRATION: ${{ needs.integration.result }}
+          FRONTEND: ${{ needs.frontend.result }}
+          SECURITY: ${{ needs.security.result }}
+        run: |
+          failed=0
+          for pair in "backend:${BACKEND}" "integration:${INTEGRATION}" "frontend:${FRONTEND}" "security:${SECURITY}"; do
+            name="${pair%%:*}"
+            result="${pair#*:}"
+            echo "${name}=${result}"
+            if [ "${result}" != "success" ]; then
+              echo "::error title=CI gate::${name} concluded ${result}"
+              failed=1
+            fi
+          done
+          exit "${failed}"

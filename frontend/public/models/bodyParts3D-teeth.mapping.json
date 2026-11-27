@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "source": "https://commons.wikimedia.org/wiki/File:BodyParts3D_Tooth.stl",
+    "sourceSha256": "523892a8d6bac7becdf9569d853a199797006836faafab10a3595b7b84d72055",
+    "sourceBytes": 1987284,
+    "author": "Database Center for Life Science (DBCLS), BodyParts3D",
+    "license": "CC-BY-SA-2.1-jp",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.1/jp/",
+    "units": "millimetres (as published)",
+    "transform": "viewer.x=src.x; viewer.y=src.z-centroid; viewer.z=-(src.y-centroid); anterior faces +z",
+    "derivation": "triangles byte-identical to source; reordered by tooth; 2 degenerate shells (<50 tris) excluded as noise",
+    "mappingMethod": "connected-component shells; jaw by z-profile crown/root taper; FDI by angular arch order from posterior gap, midline split, documented +x=patient-left convention",
+    "teeth": 28
+  },
+  "teeth": [
+    {
+      "fdi": "11",
+      "jaw": "upper",
+      "startTri": 0,
+      "triCount": 1288
+    },
+    {
+      "fdi": "12",
+      "jaw": "upper",
+      "startTri": 1288,
+      "triCount": 1368
+    },
+    {
+      "fdi": "13",
+      "jaw": "upper",
+      "startTri": 2656,
+      "triCount": 1392
+    },
+    {
+      "fdi": "14",
+      "jaw": "upper",
+      "startTri": 4048,
+      "triCount": 1610
+    },
+    {
+      "fdi": "15",
+      "jaw": "upper",
+      "startTri": 5658,
+      "triCount": 1466
+    },
+    {
+      "fdi": "16",
+      "jaw": "upper",
+      "startTri": 7124,
+      "triCount": 2156
+    },
+    {
+      "fdi": "17",
+      "jaw": "upper",
+      "startTri": 9280,
+      "triCount": 1838
+    },
+    {
+      "fdi": "21",
+      "jaw": "upper",
+      "startTri": 11118,
+      "triCount": 1288
+    },
+    {
+      "fdi": "22",
+      "jaw": "upper",
+      "startTri": 12406,
+      "triCount": 1378
+    },
+    {
+      "fdi": "23",
+      "jaw": "upper",
+      "startTri": 13784,
+      "triCount": 1392
+    },
+    {
+      "fdi": "24",
+      "jaw": "upper",
+      "startTri": 15176,
+      "triCount": 1610
+    },
+    {
+      "fdi": "25",
+      "jaw": "upper",
+      "startTri": 16786,
+      "triCount": 1466
+    },
+    {
+      "fdi": "26",
+      "jaw": "upper",
+      "startTri": 18252,
+      "triCount": 2156
+    },
+    {
+      "fdi": "27",
+      "jaw": "upper",
+      "startTri": 20408,
+      "triCount": 1844
+    },
+    {
+      "fdi": "41",
+      "jaw": "lower",
+      "startTri": 22252,
+      "triCount": 918
+    },
+    {
+      "fdi": "42",
+      "jaw": "lower",
+      "startTri": 23170,
+      "triCount": 960
+    },
+    {
+      "fdi": "43",
+      "jaw": "lower",
+      "startTri": 24130,
+      "triCount": 1180
+    },
+    {
+      "fdi": "44",
+      "jaw": "lower",
+      "startTri": 25310,
+      "triCount": 1176
+    },
+    {
+      "fdi": "45",
+      "jaw": "lower",
+      "startTri": 26486,
+      "triCount": 1122
+    },
+    {
+      "fdi": "46",
+      "jaw": "lower",
+      "startTri": 27608,
+      "triCount": 1762
+    },
+    {
+      "fdi": "47",
+      "jaw": "lower",
+      "startTri": 29370,
+      "triCount": 1616
+    },
+    {
+      "fdi": "31",
+      "jaw": "lower",
+      "startTri": 30986,
+      "triCount": 920
+    },
+    {
+      "fdi": "32",
+      "jaw": "lower",
+      "startTri": 31906,
+      "triCount": 958
+    },
+    {
+      "fdi": "33",
+      "jaw": "lower",
+      "startTri": 32864,
+      "triCount": 1178
+    },
+    {
+      "fdi": "34",
+      "jaw": "lower",
+      "startTri": 34042,
+      "triCount": 1180
+    },
+    {
+      "fdi": "35",
+      "jaw": "lower",
+      "startTri": 35222,
+      "triCount": 1124
+    },
+    {
+      "fdi": "36",
+      "jaw": "lower",
+      "startTri": 36346,
+      "triCount": 1762
+    },
+    {
+      "fdi": "37",
+      "jaw": "lower",
+      "startTri": 38108,
+      "triCount": 1620
+    }
+  ]
+}

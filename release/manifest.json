@@ -1,0 +1,26 @@
+﻿{
+    "product":  "Morvariz",
+    "productVersion":  "1.1.5",
+    "releaseChannel":  "local",
+    "buildNumber":  "c64c21d",
+    "gitCommit":  "c64c21dd7cedbb4ce344ce19a008c67f940c873e",
+    "gitBranch":  "master",
+    "buildDateUtc":  "2026-11-23T14:52:54.3682500Z",
+    "backendVersion":  "1.1.5",
+    "frontendVersion":  "1.1.5",
+    "installerVersion":  "1.1.5",
+    "databaseMigrationBaseline":  "M133_CommercialLineUniques",
+    "targetFramework":  "net10.0",
+    "runtimeIdentifier":  "win-x64",
+    "architecture":  "x64",
+    "buildConfiguration":  "Release",
+    "dependencyVersions":  {
+                               "sdk":  "10.0.402",
+                               "node":  "v26.4.0",
+                               "innoSetup":  "6.7.3"
+                           },
+    "artifactName":  "Morvariz-Setup-1.1.5.exe",
+    "artifactBytes":  61768387,
+    "artifactSha256":  "19daf82a56cd40e1c082f72ae4b3d1356819d6a739ce46150af7dacbdd1e963f",
+    "unsigned":  true
+}

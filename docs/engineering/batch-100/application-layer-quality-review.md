@@ -1,0 +1,3 @@
+# Application Layer Quality Review (Batch100)
+
+Use-case boundary = one public service method: perm check → org/writable check → resource ownership → domain op → store → single `uow.SaveChangesAsync` → audit/outbox in same UoW. Verified across Case/Finance/Partner/SaaS services. No business logic in controllers, no repository-owned rules, no React-owned truth (UI mirrors server state via refresh-after-mutation). `Result<T>` + `Errors.*` taxonomy consistent; no null/false-swallowing found in audited paths. CancellationToken threaded through public async methods (spot-verified services + endpoints pass `ct`).

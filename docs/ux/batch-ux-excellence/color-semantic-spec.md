@@ -1,0 +1,5 @@
+# Color & Semantic State Specification (As-Built, Verified)
+
+Tokens (`:root` + `[data-theme]` overrides): `--bg/--surface/--tint`, `--ink/--ink-2/--ink-3`, `--accent/--accent-ink/--accent-soft/--on-accent`, `--ok/--warn/--err/--info` + `--*-soft`, `--border[-strong]`, `--craft[-soft]`, `--shadow-1`, radii `--r-sm/--md/--pill`. Dark theme redefines the same tokens (no parallel palette).
+Semantics: `Pill` tones ok/warn/err/info/mute/craft pair soft backgrounds with ink text + always accompany a text label (never color-alone); `FwdArrow/BackArrow` auto-mirror in RTL; focus rings `--accent` on all interactive elements; disabled = `opacity-50` + native `disabled` (real state, not color-only). Contrast: dark/light pairs defined per token; no new claims measured here (no contrast audit tooling in this environment — do not claim ratios).
+Changed in this batch: none added/removed. Distinction: branded gradients/shadows are restrained (`shadow-1` only) per mission direction — verified present in code, no new decoration added.

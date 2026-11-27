@@ -1,0 +1,4 @@
+# Clean Architecture Audit (Batch100)
+
+Four layers hold in practice, not just names: business rules live in Application services + Domain constants (status allowlists, transition guards); Infrastructure owns EF/file/SMTP-dev/relay loops; Api owns routing/authz/validation/problem mapping (no business math found in controllers — spot-checked Case/Finance/Partner endpoints: all delegate after anchor+perm checks); frontend owns presentation + route guards (server authoritative).
+No layer replacement proposed. Two boundary rules ADDED (both green 10/10): Application↛EF Core (filter-bypass risk), Api↛OperationsDbContext (service-ownership risk). A naive "every endpoint must carry per-route auth" rule was REJECTED after verification: group-level `RequireAuthorization()` + explicit anonymous endpoints (auth/info/health/dev-only) is the real design — encoding the naive rule would contradict it.

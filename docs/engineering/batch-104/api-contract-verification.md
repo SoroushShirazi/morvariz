@@ -1,0 +1,3 @@
+# API Contract Verification (Batch104)
+
+Binding/required/optional/nullability validated per DTO (FluentValidation + 422 shape); enums as strings (allowlisted); decimals exact (M83b-tested); dates ISO (DateOnly vs DateTimeOffset honored); empty arrays (not null) on lists; validation details per-field; error contracts incl. correlation IDs (ProblemFactoryTests + redaction tests); pagination `{items,total}` capped + deterministic; sorting whitelisted; file upload/download contracts (content-type + hash + ownership); partner V1 versioned DTOs (contract tests; no internal entities); portal subset (limited fields proven live). No silent renames; no competing contract source (no OpenAPI generation to drift — contracts live in code + tests).

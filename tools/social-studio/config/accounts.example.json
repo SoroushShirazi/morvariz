@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "noteFa": "این فایل فقط نمونه است. آن را به config/accounts.json کپی کنید و مقدارهای REPLACE_ را با شناسه‌های واقعی عوض کنید. فایل accounts.json نباید در گیت باشد و هیچ توکنی داخلش نوشته نمی‌شود؛ فقط نام متغیر محیطی.",
+  "howToFa": [
+    "۱) فایل را کپی کنید: Copy-Item config/accounts.example.json config/accounts.json",
+    "۲) شناسه‌های صفحه و حساب را از تنظیمات هر پلتفرم بردارید و جای REPLACE_ بگذارید.",
+    "۳) توکن‌ها را در متغیرهای محیطی ویندوز بگذارید، نه در این فایل.",
+    "۴) مقدار enabled هر پلتفرم را فقط وقتی true کنید که شناسه و توکن هر دو آماده باشند."
+  ],
+  "accounts": {
+    "linkedin-personal": {
+      "enabled": false,
+      "locale": "fa",
+      "accountId": "REPLACE_WITH_LINKEDIN_MEMBER_URN",
+      "pageId": null,
+      "boardId": null,
+      "apiBase": "https://api.linkedin.com",
+      "secrets": {
+        "accessTokenEnv": "LINKEDIN_PERSONAL_ACCESS_TOKEN",
+        "refreshTokenEnv": "LINKEDIN_PERSONAL_REFRESH_TOKEN",
+        "clientIdEnv": "LINKEDIN_CLIENT_ID",
+        "clientSecretEnv": "LINKEDIN_CLIENT_SECRET"
+      },
+      "notesFa": "accountId همان URN شخصی است، مثل urn:li:person:xxxx"
+    },
+    "linkedin-company": {
+      "enabled": false,
+      "locale": "en",
+      "accountId": "REPLACE_WITH_LINKEDIN_ORGANIZATION_URN",
+      "pageId": "REPLACE_WITH_LINKEDIN_PAGE_ID",
+      "boardId": null,
+      "apiBase": "https://api.linkedin.com",
+      "secrets": {
+        "accessTokenEnv": "LINKEDIN_COMPANY_ACCESS_TOKEN",
+        "refreshTokenEnv": "LINKEDIN_COMPANY_REFRESH_TOKEN",
+        "clientIdEnv": "LINKEDIN_CLIENT_ID",
+        "clientSecretEnv": "LINKEDIN_CLIENT_SECRET"
+      },
+      "notesFa": "accountId باید URN سازمان باشد، مثل urn:li:organization:xxxx"
+    },
+    "instagram": {
+      "enabled": false,
+      "locale": "fa",
+      "accountId": "REPLACE_WITH_INSTAGRAM_BUSINESS_ACCOUNT_ID",
+      "pageId": "REPLACE_WITH_LINKED_FACEBOOK_PAGE_ID",
+      "boardId": null,
+      "apiBase": "https://graph.facebook.com",
+      "apiVersion": "v23.0",
+      "secrets": {
+        "accessTokenEnv": "META_INSTAGRAM_ACCESS_TOKEN",
+        "refreshTokenEnv": null,
+        "clientIdEnv": "META_APP_ID",
+        "clientSecretEnv": "META_APP_SECRET"
+      },
+      "notesFa": "حساب اینستاگرام باید حرفه‌ای و وصل به صفحهٔ فیسبوک باشد."
+    },
+    "facebook-page": {
+      "enabled": false,
+      "locale": "en",
+      "accountId": "REPLACE_WITH_FACEBOOK_PAGE_ID",
+      "pageId": "REPLACE_WITH_FACEBOOK_PAGE_ID",
+      "boardId": null,
+      "apiBase": "https://graph.facebook.com",
+      "apiVersion": "v23.0",
+      "secrets": {
+        "accessTokenEnv": "META_PAGE_ACCESS_TOKEN",
+        "refreshTokenEnv": null,
+        "clientIdEnv": "META_APP_ID",
+        "clientSecretEnv": "META_APP_SECRET"
+      },
+      "notesFa": "توکن صفحه، نه توکن کاربر."
+    },
+    "x": {
+      "enabled": false,
+      "locale": "en",
+      "accountId": "REPLACE_WITH_X_USER_ID",
+      "pageId": null,
+      "boardId": null,
+      "apiBase": "https://api.x.com",
+      "secrets": {
+        "accessTokenEnv": "X_ACCESS_TOKEN",
+        "refreshTokenEnv": "X_REFRESH_TOKEN",
+        "clientIdEnv": "X_API_KEY",
+        "clientSecretEnv": "X_API_SECRET"
+      },
+      "notesFa": "برای رسانه، دسترسی OAuth 1.0a هم لازم است؛ نام‌ها در platforms.json آمده‌اند."
+    },
+    "youtube-shorts": {
+      "enabled": false,
+      "locale": "en",
+      "accountId": "REPLACE_WITH_YOUTUBE_CHANNEL_ID",
+      "pageId": null,
+      "boardId": null,
+      "apiBase": "https://www.googleapis.com",
+      "secrets": {
+        "accessTokenEnv": null,
+        "refreshTokenEnv": "YOUTUBE_REFRESH_TOKEN",
+        "clientIdEnv": "YOUTUBE_CLIENT_ID",
+        "clientSecretEnv": "YOUTUBE_CLIENT_SECRET"
+      },
+      "notesFa": "توکن دسترسی از روی refresh token ساخته می‌شود؛ توکن کوتاه‌عمر در فایل ذخیره نمی‌شود."
+    },
+    "telegram-channel": {
+      "enabled": false,
+      "locale": "fa",
+      "accountId": "REPLACE_WITH_TELEGRAM_CHANNEL_ID",
+      "pageId": null,
+      "boardId": null,
+      "apiBase": "https://api.telegram.org",
+      "secrets": {
+        "accessTokenEnv": "TELEGRAM_BOT_TOKEN",
+        "refreshTokenEnv": null,
+        "clientIdEnv": null,
+        "clientSecretEnv": null
+      },
+      "notesFa": "شناسهٔ کانال با @ یا عدد منفی نوشته می‌شود و بات باید ادمین کانال باشد."
+    },
+    "tiktok": {
+      "enabled": false,
+      "locale": "en",
+      "accountId": "REPLACE_WITH_TIKTOK_OPEN_ID",
+      "pageId": null,
+      "boardId": null,
+      "apiBase": "https://open.tiktokapis.com",
+      "secrets": {
+        "accessTokenEnv": "TIKTOK_ACCESS_TOKEN",
+        "refreshTokenEnv": "TIKTOK_REFRESH_TOKEN",
+        "clientIdEnv": "TIKTOK_CLIENT_KEY",
+        "clientSecretEnv": "TIKTOK_CLIENT_SECRET"
+      },
+      "notesFa": "open_id از پاسخ احراز هویت می‌آید؛ آن را دستی حدس نزنید."
+    },
+    "pinterest": {
+      "enabled": false,
+      "locale": "en",
+      "accountId": "REPLACE_WITH_PINTEREST_ACCOUNT_ID",
+      "pageId": null,
+      "boardId": "REPLACE_WITH_PINTEREST_BOARD_ID",
+      "apiBase": "https://api.pinterest.com",
+      "secrets": {
+        "accessTokenEnv": "PINTEREST_ACCESS_TOKEN",
+        "refreshTokenEnv": "PINTEREST_REFRESH_TOKEN",
+        "clientIdEnv": "PINTEREST_APP_ID",
+        "clientSecretEnv": "PINTEREST_APP_SECRET"
+      },
+      "notesFa": "هر پین به boardId می‌رود؛ بورد باید از قبل ساخته شده باشد."
+    },
+    "threads": {
+      "enabled": false,
+      "locale": "en",
+      "accountId": "REPLACE_WITH_THREADS_USER_ID",
+      "pageId": null,
+      "boardId": null,
+      "apiBase": "https://graph.threads.net",
+      "apiVersion": "v1.0",
+      "secrets": {
+        "accessTokenEnv": "THREADS_ACCESS_TOKEN",
+        "refreshTokenEnv": null,
+        "clientIdEnv": "META_APP_ID",
+        "clientSecretEnv": "META_APP_SECRET"
+      },
+      "notesFa": "حساب تردز از همان اپ متا ساخته می‌شود."
+    },
+    "aparat": {
+      "enabled": false,
+      "locale": "fa",
+      "accountId": "REPLACE_WITH_APARAT_USERNAME",
+      "pageId": null,
+      "boardId": null,
+      "apiBase": "https://www.aparat.com",
+      "secrets": {
+        "accessTokenEnv": "APARAT_ACCESS_TOKEN",
+        "refreshTokenEnv": null,
+        "clientIdEnv": null,
+        "clientSecretEnv": null
+      },
+      "notesFa": "تیر ۲ — آداپتور آپارات تا تأیید شکل احراز هویت خاموش است."
+    },
+    "bale": {
+      "enabled": false,
+      "locale": "fa",
+      "accountId": "REPLACE_WITH_BALE_CHANNEL_ID",
+      "pageId": null,
+      "boardId": null,
+      "apiBase": "REPLACE_WITH_BALE_API_BASE",
+      "apiBaseVerified": false,
+      "secrets": {
+        "accessTokenEnv": "BALE_BOT_TOKEN",
+        "refreshTokenEnv": null,
+        "clientIdEnv": null,
+        "clientSecretEnv": null
+      },
+      "notesFa": "تیر ۲ — آدرس پایه باید با مستندات رسمی بله تأیید شود، بعد enabled روشن شود."
+    },
+    "eitaa": {
+      "enabled": false,
+      "locale": "fa",
+      "accountId": "REPLACE_WITH_EITAA_CHANNEL_ID",
+      "pageId": null,
+      "boardId": null,
+      "apiBase": "REPLACE_WITH_EITAA_API_BASE",
+      "apiBaseVerified": false,
+      "secrets": {
+        "accessTokenEnv": "EITAA_BOT_TOKEN",
+        "refreshTokenEnv": null,
+        "clientIdEnv": null,
+        "clientSecretEnv": null
+      },
+      "notesFa": "تیر ۲ — آدرس پایه باید با مستندات رسمی ایتا تأیید شود، بعد enabled روشن شود."
+    }
+  },
+  "runtime": {
+    "timezone": "Asia/Tehran",
+    "defaultLocale": "fa",
+    "dryRun": true,
+    "logLevel": "info"
+  }
+}
+

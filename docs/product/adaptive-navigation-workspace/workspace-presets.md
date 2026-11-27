@@ -1,0 +1,3 @@
+# Workspace Presets (MP02)
+
+Designed, not implemented (Post-V1 with the versioned-document rationale): preset = `{version, name, landing, pins, collapsed, openGroups, hiddenGroups?}` per account; operations create/rename/duplicate/activate/update/delete/restore-default with destructive-confirm; switching a preset changes presentation only (never org, permissions, records, workflows). Requires the same versioned validation story as favorite records; shipping unversioned JSON blobs would create a future migration liability. The landing preference + pins + recents already cover the highest-value preset subset (daily destinations + start page).

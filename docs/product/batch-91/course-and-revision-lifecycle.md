@@ -1,0 +1,1 @@
+# Course & Revision Lifecycle (Batch91 — actual)\n\n- Create (Draft, rev 1) → AddRevision (immutable snapshots, Archived blocks) → Publish/Archive via status endpoint.\n- Enroll (pins current revision) → InProgress → Completed/Cancelled; completion timestamp only on Completed.\n- All transitions audit-logged; concurrency conflicts surface as 409.\n

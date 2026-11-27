@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "noteFa": "سیاست زمان‌بندی: هر پست فقط داخل پنجرهٔ همان پلتفرم و روز مجاز می‌رود. این فایل را منتشرکننده و زمان‌بند می‌خوانند؛ تغییرش کد را عوض نمی‌کند.",
+  "timezone": "Asia/Tehran",
+  "safety": {
+    "killSwitchFile": "runtime/PAUSED",
+    "dryRunFile": "runtime/DRY_RUN",
+    "defaultDryRun": true,
+    "noteFa": "وجود runtime/DRY_RUN یعنی همه‌چیز آزمایشی است و preflight آن را به‌طور پیش‌فرض می‌سازد. وجود runtime/PAUSED همه‌چیز را متوقف می‌کند. هیچ پستی بدون تأیید مالک منتشر نمی‌شود."
+  },
+  "maxPostsPerDayGlobal": 4,
+  "minGapMinutes": {
+    "default": 120,
+    "perPlatform": {
+      "linkedin-personal": 240,
+      "linkedin-company": 240,
+      "instagram": 360,
+      "facebook-page": 180,
+      "x": 240,
+      "youtube-shorts": 720,
+      "telegram-channel": 120,
+      "tiktok": 720,
+      "pinterest": 240,
+      "threads": 180
+    }
+  },
+  "postingWindows": {
+    "noteFa": "ساعت‌ها به وقت تهران‌اند و بازه‌ها بسته هستند: شروع و پایان هر دو مجاز است. روزهای خالی یعنی آن روز پست نمی‌رود.",
+    "default": {
+      "sat": ["10:00-12:00"],
+      "sun": ["10:00-12:00"],
+      "mon": ["10:00-12:00"],
+      "tue": ["10:00-12:00"],
+      "wed": ["10:00-12:00"],
+      "thu": [],
+      "fri": []
+    },
+    "perPlatform": {
+      "linkedin-personal": {
+        "sat": ["09:30-11:30"],
+        "mon": ["09:30-11:30"],
+        "wed": ["09:30-11:30"],
+        "thu": [],
+        "fri": []
+      },
+      "linkedin-company": {
+        "mon": ["08:30-10:30"],
+        "tue": ["08:30-10:30"],
+        "wed": ["08:30-10:30"],
+        "thu": ["08:30-10:00"],
+        "sat": [],
+        "sun": [],
+        "fri": []
+      },
+      "instagram": {
+        "sat": ["11:00-13:00", "19:00-21:00"],
+        "sun": ["11:00-13:00"],
+        "tue": ["19:00-21:00"],
+        "wed": ["11:00-13:00"],
+        "thu": ["19:00-21:00"],
+        "fri": []
+      },
+      "facebook-page": {
+        "mon": ["09:00-11:00"],
+        "wed": ["09:00-11:00"],
+        "fri": ["09:00-11:00"]
+      },
+      "x": {
+        "mon": ["12:00-14:00"],
+        "tue": ["12:00-14:00"],
+        "wed": ["12:00-14:00"],
+        "thu": ["12:00-14:00"]
+      },
+      "youtube-shorts": {
+        "tue": ["17:00-19:00"],
+        "thu": ["17:00-19:00"]
+      },
+      "telegram-channel": {
+        "sat": ["10:00-12:00", "20:00-22:00"],
+        "sun": ["10:00-12:00"],
+        "mon": ["10:00-12:00", "20:00-22:00"],
+        "tue": ["10:00-12:00"],
+        "wed": ["10:00-12:00", "20:00-22:00"],
+        "thu": ["10:00-12:00"]
+      },
+      "tiktok": {
+        "sun": ["18:00-20:00"],
+        "wed": ["18:00-20:00"]
+      },
+      "pinterest": {
+        "mon": ["09:00-11:00"],
+        "thu": ["09:00-11:00"]
+      },
+      "threads": {
+        "mon": ["11:00-13:00"],
+        "tue": ["11:00-13:00"],
+        "wed": ["11:00-13:00"],
+        "thu": ["11:00-13:00"],
+        "fri": ["11:00-13:00"]
+      }
+    }
+  },
+  "quietHours": {
+    "start": "22:30",
+    "end": "07:30",
+    "timezone": "Asia/Tehran",
+    "appliesGlobally": true,
+    "appliesToLocales": ["fa", "ar"],
+    "noteFa": "شب و بامداد، حتی اگر پنجرهٔ پلتفرم باز باشد، پست نمی‌رود."
+  },
+  "religiousCalendar": {
+    "ramadan": {
+      "approxStart": "2027-02-08",
+      "approxEnd": "2027-03-09",
+      "affectsLocales": ["fa", "ar"],
+      "windowShift": "after-iftar",
+      "shiftWindowTo": "20:30-23:00",
+      "cadenceFactor": 0.5,
+      "suppressContentTypes": ["event"],
+      "noteFa": "تاریخ ماه رمضان تقریبی است و هر سال با تقویم رسمی تأیید می‌شود. در این بازه تعداد پست فارسی و عربی نصف می‌شود."
+    },
+    "holidays": {
+      "fa": [
+        {
+          "id": "nowruz",
+          "start": "2027-03-20",
+          "end": "2027-04-02",
+          "action": "pause",
+          "noteFa": "تعطیلات نوروز؛ پست تعطیل است."
+        },
+        {
+          "id": "eid-al-fitr",
+          "start": "2027-03-20",
+          "end": "2027-03-22",
+          "action": "pause",
+          "noteFa": "عید فطر؛ تاریخ تقریبی است."
+        }
+      ],
+      "ar": [
+        {
+          "id": "eid-al-fitr",
+          "start": "2027-03-20",
+          "end": "2027-03-23",
+          "action": "pause",
+          "noteFa": "عید فطر؛ تاریخ تقریبی است."
+        },
+        {
+          "id": "eid-al-adha",
+          "start": "2027-05-27",
+          "end": "2027-05-30",
+          "action": "pause",
+          "noteFa": "عید قربان؛ تاریخ تقریبی است."
+        }
+      ],
+      "de": [
+        {
+          "id": "christmas",
+          "start": "2026-12-24",
+          "end": "2026-12-26",
+          "action": "pause",
+          "noteFa": "کریسمس؛ فقط محتوای آلمانی متوقف می‌شود."
+        }
+      ],
+      "en": []
+    }
+  },
+  "cadence": {
+    "noteFa": "فارسی مال پروفایل شخصی است، انگلیسی مال صفحهٔ شرکت، و عربی و آلمانی هفته‌به‌هفته می‌چرخند.",
+    "fa": {
+      "mode": "personal",
+      "platforms": ["linkedin-personal", "instagram", "telegram-channel"],
+      "perWeek": 3,
+      "preferredDays": ["sat", "mon", "wed"]
+    },
+    "en": {
+      "mode": "company",
+      "platforms": ["linkedin-company", "facebook-page", "x", "youtube-shorts"],
+      "perWeek": 2,
+      "preferredDays": ["mon", "wed"]
+    },
+    "ar": {
+      "mode": "rotating",
+      "rotationGroup": "ar-de",
+      "platforms": ["linkedin-company", "instagram"],
+      "perWeek": 1
+    },
+    "de": {
+      "mode": "rotating",
+      "rotationGroup": "ar-de",
+      "platforms": ["linkedin-company", "instagram"],
+      "perWeek": 1
+    },
+    "rotation": {
+      "groupId": "ar-de",
+      "order": ["ar", "de"],
+      "period": "week",
+      "startsOn": "2026-11-30",
+      "noteFa": "هفتهٔ اول عربی، هفتهٔ دوم آلمانی؛ اگر یک هفته جا بیفتد، نوبت عوض نمی‌شود."
+    }
+  },
+  "caps": {
+    "noteFa": "سقف‌های هر پلتفرم در platforms.json است. اینجا فقط سقف کلی و رفتار در برخورد آمده است.",
+    "onCapReached": "defer",
+    "deferMinutes": 1440,
+    "maxPerLocalePerWeek": {
+      "fa": 5,
+      "en": 4,
+      "ar": 2,
+      "de": 2
+    }
+  },
+  "approval": {
+    "snoozeMinutes": 60,
+    "expireHours": 72,
+    "noteFa": "تأیید به هش دقیقِ همان پست گره می‌خورد؛ اگر متن عوض شود، تأیید باطل است."
+  }
+}

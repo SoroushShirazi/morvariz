@@ -1,0 +1,266 @@
+{
+  "name": "Social Studio 02 — Generator | مولد محتوا",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 02 — مولد محتوا (Generator)\n\n**هدف:** برای هر بریفِ `pendingState=drafted` یک درخواست به مدل زبانی می‌فرستد و خروجی سخت‌گیرانهٔ JSON می‌گیرد:\n\n```json\n{\"fa\":\"...\",\"en\":\"...\",\"ar\":\"...\",\"de\":\"...\",\"hashtags\":[\"#...\"],\"captionIdeas\":[\"...\"],\"altText\":{\"fa\":\"...\",\"en\":\"...\",\"ar\":\"...\",\"de\":\"...\"}}\n```\n\nسپس فایل `content/drafts/<id>.json` را می‌نویسد و پست را به `drafted` می‌برد.\n\n**زمان‌بندی:** هر ۱ ساعت + اجرای دستی.\n**اعتبارنامه:** ندارد؛ کلید در هدر HTTP از متغیر محیطی خوانده می‌شود.\n\n**متغیرها:**\n- `LLM_BASE_URL` — مثلاً `https://api.openai.com/v1` یا `http://127.0.0.1:11434/v1`\n- `LLM_API_KEY` — کلید (برای سرور محلی می‌تواند خالی باشد)\n- `LLM_MODEL` — پیش‌فرض `gpt-4o-mini`\n- `LLM_JSON_MODE` — `on` یا `off` (اگر سرور `response_format` را پشتیبانی نمی‌کند)\n- `LLM_TEMPERATURE` — پیش‌فرض ۰٫۴\n- `GENERATOR_MAX_PER_RUN` — پیش‌فرض ۳\n\n**قاعدهٔ سخت:** هیچ عدد، آمار، گواهینامه، جایزه، قیمت، تضمین یا ادعای درمانی ساختگی مجاز نیست. این قواعد هم در پرامپت و هم در اعتبارسنج (wf-03) اعمال می‌شوند.\n\n**خطا:** اگر پاسخ JSON معتبر نباشد، اجرا با خطای صریح متوقف می‌شود و پست در وضعیت `idea` می‌ماند تا دوباره تلاش شود.",
+        "height": 520,
+        "width": 640,
+        "color": 4
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000014",
+      "name": "راهنما | Generator",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000015",
+      "name": "هر ۱ ساعت",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        720,
+        80
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "9f3c1a2b-0000-4000-8000-000000000016",
+      "name": "اجرای دستی",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        720,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "/* ═══════════════════════════════════════════════════════════════════\n * Social Studio — Morvariz\n * کد مشترک درون‌خطی: بدون وابستگی خارجی، فقط ماژول‌های داخلی Node.\n * EN: Inline shared helpers. Node built-ins only.\n *\n * پیش‌نیاز اجرا:\n *   NODE_FUNCTION_ALLOW_BUILTIN=fs,path,crypto\n *   SOCIAL_STUDIO_ROOT=E:/Dental Lab Management/tools/social-studio\n * ═══════════════════════════════════════════════════════════════════ */\n\nfunction need(name) {\n  try {\n    return require(name);\n  } catch (e) {\n    throw new Error(\n      'ماژول داخلی «' + name + '» در Code node مجاز نیست. ' +\n      'مقدار محیطی NODE_FUNCTION_ALLOW_BUILTIN=fs,path,crypto را تنظیم و n8n را ری‌استارت کنید. ' +\n      'جزئیات: ' + e.message\n    );\n  }\n}\n\nconst fs = need('fs');\nconst path = need('path');\nconst crypto = need('crypto');\n\nfunction env(name, fallback) {\n  try {\n    if (\n      typeof $env !== 'undefined' &&\n      $env &&\n      $env[name] !== undefined &&\n      $env[name] !== null &&\n      String($env[name]) !== ''\n    ) {\n      return String($env[name]);\n    }\n  } catch (e) {\n    /* دسترسی به متغیرهای محیطی در این نمونه بسته است */\n  }\n  return fallback;\n}\n\nfunction envAccessBlocked() {\n  try {\n    if (typeof $env === 'undefined' || !$env) return false;\n    /* خواندن یک کلید تزئینی، خطای «access to env vars denied» را آشکار می‌کند */\n    void $env.__SOCIAL_STUDIO_ENV_PROBE__;\n    return false;\n  } catch (e) {\n    return /access to env vars denied/i.test(String((e && e.message) || ''));\n  }\n}\n\nconst ROOT = env('SOCIAL_STUDIO_ROOT', 'E:/Dental Lab Management/tools/social-studio');\nconst TZ = env('SOCIAL_STUDIO_TZ', 'Asia/Tehran');\nconst NOW = new Date();\nconst RUN_ID = NOW.toISOString().replace(/[:.]/g, '-') + '-' + Math.random().toString(36).slice(2, 8);\nconst LOCALES = ['fa', 'en', 'ar', 'de'];\n\nfunction pth() {\n  return path.join.apply(path, [ROOT].concat(Array.prototype.slice.call(arguments)));\n}\n\nfunction localDate(value) {\n  const d = value instanceof Date ? value : new Date(value);\n  if (isNaN(d.getTime())) return '';\n  return new Intl.DateTimeFormat('en-CA', {\n    timeZone: TZ,\n    year: 'numeric',\n    month: '2-digit',\n    day: '2-digit'\n  }).format(d);\n}\n\nfunction readJson(file) {\n  if (!fs.existsSync(file)) throw new Error('فایل پیدا نشد: ' + file);\n  const txt = fs.readFileSync(file, 'utf8');\n  try {\n    return JSON.parse(txt);\n  } catch (e) {\n    throw new Error('JSON نامعتبر در ' + file + ' → ' + e.message);\n  }\n}\n\nfunction readJsonIfExists(file, fallback) {\n  try {\n    return readJson(file);\n  } catch (e) {\n    return fallback;\n  }\n}\n\nfunction writeJsonAtomic(file, data) {\n  fs.mkdirSync(path.dirname(file), { recursive: true });\n  const tmp = file + '.' + Date.now() + '.' + Math.floor(Math.random() * 1000000) + '.tmp';\n  fs.writeFileSync(tmp, JSON.stringify(data, null, 2) + '\\n', 'utf8');\n  try {\n    fs.renameSync(tmp, file);\n  } catch (e) {\n    fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\\n', 'utf8');\n    try { fs.unlinkSync(tmp); } catch (ignored) { /* پاک‌سازی اختیاری */ }\n  }\n}\n\nfunction audit(event) {\n  const rec = Object.assign({ at: NOW.toISOString(), runId: RUN_ID }, event || {});\n  fs.mkdirSync(pth('runtime'), { recursive: true });\n  fs.appendFileSync(pth('runtime/audit.jsonl'), JSON.stringify(rec) + '\\n', 'utf8');\n}\n\nfunction loadCalendar() {\n  const file = pth('content/calendar.json');\n  const raw = readJson(file);\n  let posts;\n  let shape;\n  if (Array.isArray(raw)) {\n    posts = raw;\n    shape = 'array';\n  } else if (Array.isArray(raw.posts)) {\n    posts = raw.posts;\n    shape = 'object';\n  } else {\n    throw new Error('content/calendar.json باید آرایه باشد یا کلید posts داشته باشد.');\n  }\n  return { file: file, raw: raw, posts: posts, shape: shape };\n}\n\nfunction saveCalendar(cal) {\n  if (cal.shape === 'array') {\n    writeJsonAtomic(cal.file, cal.posts);\n  } else {\n    cal.raw.posts = cal.posts;\n    cal.raw.updatedAt = NOW.toISOString();\n    writeJsonAtomic(cal.file, cal.raw);\n  }\n}\n\nfunction normalizePlatformList(raw) {\n  let list;\n  if (Array.isArray(raw)) list = raw;\n  else if (Array.isArray(raw.platforms)) list = raw.platforms;\n  else if (raw.platforms && typeof raw.platforms === 'object') list = Object.values(raw.platforms);\n  else list = Object.keys(raw)\n    .filter(function (k) { return raw[k] && typeof raw[k] === 'object'; })\n    .map(function (k) { return Object.assign({ id: k }, raw[k]); });\n  return list\n    .filter(function (p) { return p && p.id; })\n    .map(function (p) {\n      return Object.assign({}, p, { caps: p.caps || {}, limits: p.limits || {} });\n    });\n}\n\nfunction loadPlatforms() {\n  const file = pth('config/platforms.json');\n  const raw = readJson(file);\n  const list = normalizePlatformList(raw);\n  if (!list.length) throw new Error('config/platforms.json هیچ پلتفرم معتبری ندارد.');\n  return list;\n}\n\nconst FALLBACK_PATTERNS = [\n  {\n    id: 'F_METRIC_PERCENT',\n    pattern: '(?:[0-9۰-۹٠-٩]{1,3}(?:[.,][0-9۰-۹٠-٩]+)?\\\\s?(?:%|٪|درصد|percent|prozent))',\n    flags: 'gi',\n    reason: 'هیچ درصد یا آمار ساختگی مجاز نیست.'\n  },\n  {\n    id: 'F_CERTIFICATION',\n    pattern: '(ISO\\\\s?[0-9]{3,5}|CE\\\\s?mark|FDA\\\\s?(?:approved|cleared)|گواهی[‌ ]?نامه|استاندارد\\\\s?ISO)',\n    flags: 'gi',\n    reason: 'گواهینامه یا استاندارد فقط با سند واقعی قابل ذکر است.'\n  },\n  {\n    id: 'F_AWARD',\n    pattern: '(جایزه|award[- ]winning|top\\\\s+[0-9۰-۹]+\\\\s+(?:dental\\\\s+)?labs?|best\\\\s+(?:dental\\\\s+)?lab)',\n    flags: 'gi',\n    reason: 'جایزه یا رتبه ساختگی ممنوع است.'\n  },\n  {\n    id: 'F_GUARANTEE',\n    pattern: '(تضمین|ضمانت|guarantee|garantie|money[- ]back)',\n    flags: 'gi',\n    reason: 'هیچ تضمین یا ضمانتی داده نمی‌شود.'\n  },\n  {\n    id: 'F_PRICE',\n    pattern: '(?:[0-9۰-۹٠-٩][0-9۰-۹٠-٩.,]{2,}\\\\s?(?:تومان|ریال|€|EUR|\\\\$|USD|dollar|euro)|€\\\\s?[0-9۰-۹٠-٩]|\\\\$\\\\s?[0-9۰-۹٠-٩])',\n    flags: 'gi',\n    reason: 'قیمت فقط از کاتالوگ محصول و با تأیید مالک مجاز است.'\n  },\n  {\n    id: 'F_MEDICAL_OUTCOME',\n    pattern: '(درمان\\\\s?قطعی|نتیجه\\\\s?قطع|بدون\\\\s?درد|۱۰۰٪\\\\s?موفق|100%\\\\s?(?:success|erfolg)|guaranteed\\\\s+cure|cura\\\\s?garantizada)',\n    flags: 'gi',\n    reason: 'ادعای نتیجه درمانی یا بالینی ممنوع است.'\n  }\n];\n\nfunction loadGuardrails() {\n  const out = FALLBACK_PATTERNS.slice();\n  const file = pth('config/guardrails.json');\n  if (!fs.existsSync(file)) {\n    return { patterns: out, source: 'fallback-only', configError: 'config/guardrails.json وجود ندارد.' };\n  }\n  let raw;\n  try {\n    raw = readJson(file);\n  } catch (e) {\n    return { patterns: out, source: 'fallback-only', configError: e.message };\n  }\n  let list = raw.forbiddenClaims || raw.forbidden || raw.claims || raw.patterns || [];\n  if (!Array.isArray(list) && list && typeof list === 'object') {\n    list = Object.keys(list).map(function (k) {\n      return typeof list[k] === 'string' ? { id: k, pattern: list[k] } : Object.assign({ id: k }, list[k]);\n    });\n  }\n  if (!Array.isArray(list)) list = [];\n  list.forEach(function (entry, i) {\n    if (!entry) return;\n    const pattern = typeof entry === 'string' ? entry : (entry.pattern || entry.regex);\n    if (!pattern) return;\n    out.push({\n      id: (entry && entry.id) || ('CFG_' + i),\n      pattern: String(pattern),\n      flags: (entry && entry.flags) || 'gi',\n      reason: (entry && entry.reason) || ''\n    });\n  });\n  return { patterns: out, source: file, configError: null };\n}\n\nfunction tierOf(p) {\n  if (p.tier) return String(p.tier);\n  const id = String(p.id || '');\n  const kind = String(p.kind || '');\n  if (kind === 'telegram' || id.indexOf('telegram') === 0) return 'telegram';\n  const head = id.split('-')[0];\n  if (head === 'aparat' || head === 'bale' || head === 'eitaa') return 'persian';\n  if (kind === 'persian') return 'persian';\n  return 'api';\n}\n\nfunction targetIds(post) {\n  const raw = post.platforms || post.targets || [];\n  const arr = Array.isArray(raw) ? raw : Object.keys(raw || {});\n  const out = [];\n  arr.forEach(function (t) {\n    const id = typeof t === 'string' ? t : (t && (t.platform || t.id)) || '';\n    if (id && out.indexOf(id) === -1) out.push(String(id));\n  });\n  return out;\n}\n\nfunction assetList(post) {\n  const raw = post.assets;\n  if (!raw) return [];\n  return Array.isArray(raw) ? raw : [raw];\n}\n\nfunction assetPath(a) {\n  if (!a) return '';\n  if (typeof a === 'string') return a;\n  return String(a.path || a.file || a.src || '');\n}\n\nfunction hashtagsArray(post) {\n  const h = post.hashtags;\n  if (Array.isArray(h)) return h.map(String);\n  if (typeof h === 'string') return h.split(/\\s+/).filter(Boolean);\n  if (h && typeof h === 'object') {\n    const out = [];\n    Object.keys(h).forEach(function (k) {\n      const v = h[k];\n      if (Array.isArray(v)) v.forEach(function (x) { out.push(String(x)); });\n      else if (v) out.push(String(v));\n    });\n    return out;\n  }\n  return [];\n}\n\nfunction sha256(text) {\n  return crypto.createHash('sha256').update(String(text), 'utf8').digest('hex');\n}\n\nfunction stableStringify(value) {\n  if (value === null || value === undefined) return 'null';\n  if (typeof value !== 'object') return JSON.stringify(value);\n  if (Array.isArray(value)) return '[' + value.map(stableStringify).join(',') + ']';\n  const keys = Object.keys(value).sort();\n  return '{' + keys.map(function (k) {\n    return JSON.stringify(k) + ':' + stableStringify(value[k]);\n  }).join(',') + '}';\n}\n\nfunction canonicalPayload(post, platformIds) {\n  const text = post.text && typeof post.text === 'object' ? post.text : {};\n  return stableStringify({\n    postId: String(post.id),\n    platforms: (platformIds || targetIds(post)).slice().sort(),\n    text: {\n      fa: String(text.fa || ''),\n      en: String(text.en || ''),\n      ar: String(text.ar || ''),\n      de: String(text.de || '')\n    },\n    hashtags: hashtagsArray(post),\n    altText: post.altText || '',\n    assets: assetList(post).map(assetPath).filter(Boolean),\n    scheduleAt: String(post.scheduleAt || post.dueAt || '')\n  });\n}\n\nfunction payloadHash(post, platformIds) {\n  return sha256(canonicalPayload(post, platformIds));\n}\n\nfunction safeId(value) {\n  return String(value || 'unknown').replace(/[^A-Za-z0-9._-]+/g, '_').slice(0, 80);\n}\n\n\n/* ────────────────────────────────────────────────────────────────\n * هدر: مولد محتوا — ساخت درخواست LLM برای هر بریف (بدون فراخوانی شبکه)\n * EN: Generator — builds the LLM request per brief. No network here.\n * ──────────────────────────────────────────────────────────────── */\n\nif (fs.existsSync(pth('runtime/PAUSED'))) {\n  audit({ event: 'generator.halted', reason: 'PAUSED' });\n  return [{ json: { empty: true, halted: true, message: 'PAUSED فعال است؛ تولید محتوا متوقف شد.' } }];\n}\n\nif (envAccessBlocked()) {\n  throw new Error(\n    'دسترسی به متغیرهای محیطی در n8n بسته است. ' +\n    'N8N_BLOCK_ENV_ACCESS_IN_NODE=false را در محیط اجرای n8n بگذارید و n8n را ری‌استارت کنید. ' +\n    'بدون آن، آدرس مدل و کلیدها خوانده نمی‌شوند.'\n  );\n}\n\nconst cal = loadCalendar();\nconst guard = loadGuardrails();\nconst model = env('LLM_MODEL', 'gpt-4o-mini');\nconst baseUrl = env('LLM_BASE_URL', 'http://127.0.0.1:11434/v1').replace(/\\/+$/, '');\nconst endpoint = /\\/chat\\/completions$/.test(baseUrl) ? baseUrl : baseUrl + '/chat/completions';\nconst jsonMode = env('LLM_JSON_MODE', 'on').toLowerCase() !== 'off';\nconst temperature = Number(env('LLM_TEMPERATURE', '0.4'));\nconst maxPerRun = Number(env('GENERATOR_MAX_PER_RUN', '3'));\n\nconst forbidden = guard.patterns.map(function (g) {\n  return '- ' + g.id + (g.reason ? ': ' + g.reason : '');\n}).join('\\n');\n\nconst systemPrompt = [\n  'You are the copy desk for Morvariz, a dental laboratory that makes dental prosthetics.',\n  'Write professional, concrete, non-hype copy for social media.',\n  '',\n  'HARD RULES — violating any rule makes the output unusable:',\n  '1. Invent NOTHING. Every fact must come from the supplied brief.',\n  '2. No numbers, percentages, statistics, customer counts, case counts, years of experience, or growth claims.',\n  '3. No certifications, standards, licenses, awards, rankings, or approvals (ISO, CE, FDA, etc.).',\n  '4. No prices, discounts, guarantees, delivery-time promises, or competitor comparisons.',\n  '5. No medical or clinical outcome claims. Do not promise treatment results.',\n  '6. If a real fact is missing, write the sentence without the number or omit the claim.',\n  '7. Never mention that the text was generated by AI.',\n  '',\n  'BLOCKED PATTERNS (do not produce anything matching these):',\n  forbidden,\n  '',\n  'OUTPUT: return ONLY a JSON object. No markdown fences. No commentary.',\n  'Shape:',\n  '{\"fa\":\"...\",\"en\":\"...\",\"ar\":\"...\",\"de\":\"...\",\"hashtags\":[\"#...\"],\"captionIdeas\":[\"...\"],\"altText\":{\"fa\":\"...\",\"en\":\"...\",\"ar\":\"...\",\"de\":\"...\"}}',\n  '',\n  'Locale rules:',\n  '- fa: natural Persian, RTL, no English words unless they are standard dental-lab terms. No letter-spacing.',\n  '- en: plain professional English, short sentences.',\n  '- ar: Modern Standard Arabic suitable for a professional audience, RTL.',\n  '- de: formal German (Sie), precise nouns, no anglicisms where a German term exists.',\n  '- hashtags: 5 to 8 tags, no spaces inside a tag, no invented brand names.',\n  '- captionIdeas: 2 or 3 alternative short hooks (max 90 characters each).',\n  '- altText: one accessible description of the intended image per locale.'\n].join('\\n');\n\nconst selected = [];\ncal.posts.forEach(function (post) {\n  if (post.state !== 'idea') return;\n  if (post.pendingState !== 'drafted') return;\n  selected.push(post);\n});\n\nselected.sort(function (a, b) {\n  const ad = new Date(a.planner && a.planner.dueAt ? a.planner.dueAt : (a.dueAt || 0)).getTime();\n  const bd = new Date(b.planner && b.planner.dueAt ? b.planner.dueAt : (b.dueAt || 0)).getTime();\n  if (ad !== bd) return ad - bd;\n  return String(a.id).localeCompare(String(b.id));\n});\n\nconst batch = selected.slice(0, isFinite(maxPerRun) && maxPerRun > 0 ? maxPerRun : 3);\n\nif (!batch.length) {\n  return [\n    {\n      json: {\n        empty: true,\n        halted: false,\n        message:\n          'هیچ بریفی با pendingState=drafted وجود ندارد. ابتدا wf-01-planner را اجرا کنید یا یک پست idea با dueAt بسازید.'\n      }\n    }\n  ];\n}\n\nreturn batch.map(function (post) {\n  const brief = post.brief || post.concept || post.idea || {};\n  const payload = {\n    postId: post.id,\n    brief: brief,\n    targetPlatforms: targetIds(post),\n    requestedLocales: LOCALES,\n    dueAt: post.dueAt || post.scheduleAt || (post.planner && post.planner.dueAt) || null,\n    notes: post.notes || '',\n    brand: {\n      name: 'Morvariz',\n      field: 'dental laboratory',\n      voice: 'precise, calm, clinical, no hype'\n    }\n  };\n\n  const body = {\n    model: model,\n    temperature: isFinite(temperature) ? temperature : 0.4,\n    messages: [\n      { role: 'system', content: systemPrompt },\n      { role: 'user', content: JSON.stringify(payload, null, 2) }\n    ]\n  };\n  if (jsonMode) body.response_format = { type: 'json_object' };\n\n  return {\n    json: {\n      empty: false,\n      halted: false,\n      postId: post.id,\n      endpoint: endpoint,\n      model: model,\n      requestBody: body,\n      brief: payload,\n      hashBefore: payloadHash(post)\n    }\n  };\n});\n"
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000017",
+      "name": "آماده‌سازی بریف (Prepare briefs)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "hasBrief",
+              "leftValue": "={{ $json.empty }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000018",
+      "name": "بریف آماده هست؟",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.endpoint }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "={{ $env.LLM_API_KEY ? 'Bearer ' + $env.LLM_API_KEY : '' }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.requestBody) }}",
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "neverError": false
+            }
+          }
+        }
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000019",
+      "name": "LLM (OpenAI-compatible)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1640,
+        40
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "/* ═══════════════════════════════════════════════════════════════════\n * Social Studio — Morvariz\n * کد مشترک درون‌خطی: بدون وابستگی خارجی، فقط ماژول‌های داخلی Node.\n * EN: Inline shared helpers. Node built-ins only.\n *\n * پیش‌نیاز اجرا:\n *   NODE_FUNCTION_ALLOW_BUILTIN=fs,path,crypto\n *   SOCIAL_STUDIO_ROOT=E:/Dental Lab Management/tools/social-studio\n * ═══════════════════════════════════════════════════════════════════ */\n\nfunction need(name) {\n  try {\n    return require(name);\n  } catch (e) {\n    throw new Error(\n      'ماژول داخلی «' + name + '» در Code node مجاز نیست. ' +\n      'مقدار محیطی NODE_FUNCTION_ALLOW_BUILTIN=fs,path,crypto را تنظیم و n8n را ری‌استارت کنید. ' +\n      'جزئیات: ' + e.message\n    );\n  }\n}\n\nconst fs = need('fs');\nconst path = need('path');\nconst crypto = need('crypto');\n\nfunction env(name, fallback) {\n  try {\n    if (\n      typeof $env !== 'undefined' &&\n      $env &&\n      $env[name] !== undefined &&\n      $env[name] !== null &&\n      String($env[name]) !== ''\n    ) {\n      return String($env[name]);\n    }\n  } catch (e) {\n    /* دسترسی به متغیرهای محیطی در این نمونه بسته است */\n  }\n  return fallback;\n}\n\nfunction envAccessBlocked() {\n  try {\n    if (typeof $env === 'undefined' || !$env) return false;\n    /* خواندن یک کلید تزئینی، خطای «access to env vars denied» را آشکار می‌کند */\n    void $env.__SOCIAL_STUDIO_ENV_PROBE__;\n    return false;\n  } catch (e) {\n    return /access to env vars denied/i.test(String((e && e.message) || ''));\n  }\n}\n\nconst ROOT = env('SOCIAL_STUDIO_ROOT', 'E:/Dental Lab Management/tools/social-studio');\nconst TZ = env('SOCIAL_STUDIO_TZ', 'Asia/Tehran');\nconst NOW = new Date();\nconst RUN_ID = NOW.toISOString().replace(/[:.]/g, '-') + '-' + Math.random().toString(36).slice(2, 8);\nconst LOCALES = ['fa', 'en', 'ar', 'de'];\n\nfunction pth() {\n  return path.join.apply(path, [ROOT].concat(Array.prototype.slice.call(arguments)));\n}\n\nfunction localDate(value) {\n  const d = value instanceof Date ? value : new Date(value);\n  if (isNaN(d.getTime())) return '';\n  return new Intl.DateTimeFormat('en-CA', {\n    timeZone: TZ,\n    year: 'numeric',\n    month: '2-digit',\n    day: '2-digit'\n  }).format(d);\n}\n\nfunction readJson(file) {\n  if (!fs.existsSync(file)) throw new Error('فایل پیدا نشد: ' + file);\n  const txt = fs.readFileSync(file, 'utf8');\n  try {\n    return JSON.parse(txt);\n  } catch (e) {\n    throw new Error('JSON نامعتبر در ' + file + ' → ' + e.message);\n  }\n}\n\nfunction readJsonIfExists(file, fallback) {\n  try {\n    return readJson(file);\n  } catch (e) {\n    return fallback;\n  }\n}\n\nfunction writeJsonAtomic(file, data) {\n  fs.mkdirSync(path.dirname(file), { recursive: true });\n  const tmp = file + '.' + Date.now() + '.' + Math.floor(Math.random() * 1000000) + '.tmp';\n  fs.writeFileSync(tmp, JSON.stringify(data, null, 2) + '\\n', 'utf8');\n  try {\n    fs.renameSync(tmp, file);\n  } catch (e) {\n    fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\\n', 'utf8');\n    try { fs.unlinkSync(tmp); } catch (ignored) { /* پاک‌سازی اختیاری */ }\n  }\n}\n\nfunction audit(event) {\n  const rec = Object.assign({ at: NOW.toISOString(), runId: RUN_ID }, event || {});\n  fs.mkdirSync(pth('runtime'), { recursive: true });\n  fs.appendFileSync(pth('runtime/audit.jsonl'), JSON.stringify(rec) + '\\n', 'utf8');\n}\n\nfunction loadCalendar() {\n  const file = pth('content/calendar.json');\n  const raw = readJson(file);\n  let posts;\n  let shape;\n  if (Array.isArray(raw)) {\n    posts = raw;\n    shape = 'array';\n  } else if (Array.isArray(raw.posts)) {\n    posts = raw.posts;\n    shape = 'object';\n  } else {\n    throw new Error('content/calendar.json باید آرایه باشد یا کلید posts داشته باشد.');\n  }\n  return { file: file, raw: raw, posts: posts, shape: shape };\n}\n\nfunction saveCalendar(cal) {\n  if (cal.shape === 'array') {\n    writeJsonAtomic(cal.file, cal.posts);\n  } else {\n    cal.raw.posts = cal.posts;\n    cal.raw.updatedAt = NOW.toISOString();\n    writeJsonAtomic(cal.file, cal.raw);\n  }\n}\n\nfunction normalizePlatformList(raw) {\n  let list;\n  if (Array.isArray(raw)) list = raw;\n  else if (Array.isArray(raw.platforms)) list = raw.platforms;\n  else if (raw.platforms && typeof raw.platforms === 'object') list = Object.values(raw.platforms);\n  else list = Object.keys(raw)\n    .filter(function (k) { return raw[k] && typeof raw[k] === 'object'; })\n    .map(function (k) { return Object.assign({ id: k }, raw[k]); });\n  return list\n    .filter(function (p) { return p && p.id; })\n    .map(function (p) {\n      return Object.assign({}, p, { caps: p.caps || {}, limits: p.limits || {} });\n    });\n}\n\nfunction loadPlatforms() {\n  const file = pth('config/platforms.json');\n  const raw = readJson(file);\n  const list = normalizePlatformList(raw);\n  if (!list.length) throw new Error('config/platforms.json هیچ پلتفرم معتبری ندارد.');\n  return list;\n}\n\nconst FALLBACK_PATTERNS = [\n  {\n    id: 'F_METRIC_PERCENT',\n    pattern: '(?:[0-9۰-۹٠-٩]{1,3}(?:[.,][0-9۰-۹٠-٩]+)?\\\\s?(?:%|٪|درصد|percent|prozent))',\n    flags: 'gi',\n    reason: 'هیچ درصد یا آمار ساختگی مجاز نیست.'\n  },\n  {\n    id: 'F_CERTIFICATION',\n    pattern: '(ISO\\\\s?[0-9]{3,5}|CE\\\\s?mark|FDA\\\\s?(?:approved|cleared)|گواهی[‌ ]?نامه|استاندارد\\\\s?ISO)',\n    flags: 'gi',\n    reason: 'گواهینامه یا استاندارد فقط با سند واقعی قابل ذکر است.'\n  },\n  {\n    id: 'F_AWARD',\n    pattern: '(جایزه|award[- ]winning|top\\\\s+[0-9۰-۹]+\\\\s+(?:dental\\\\s+)?labs?|best\\\\s+(?:dental\\\\s+)?lab)',\n    flags: 'gi',\n    reason: 'جایزه یا رتبه ساختگی ممنوع است.'\n  },\n  {\n    id: 'F_GUARANTEE',\n    pattern: '(تضمین|ضمانت|guarantee|garantie|money[- ]back)',\n    flags: 'gi',\n    reason: 'هیچ تضمین یا ضمانتی داده نمی‌شود.'\n  },\n  {\n    id: 'F_PRICE',\n    pattern: '(?:[0-9۰-۹٠-٩][0-9۰-۹٠-٩.,]{2,}\\\\s?(?:تومان|ریال|€|EUR|\\\\$|USD|dollar|euro)|€\\\\s?[0-9۰-۹٠-٩]|\\\\$\\\\s?[0-9۰-۹٠-٩])',\n    flags: 'gi',\n    reason: 'قیمت فقط از کاتالوگ محصول و با تأیید مالک مجاز است.'\n  },\n  {\n    id: 'F_MEDICAL_OUTCOME',\n    pattern: '(درمان\\\\s?قطعی|نتیجه\\\\s?قطع|بدون\\\\s?درد|۱۰۰٪\\\\s?موفق|100%\\\\s?(?:success|erfolg)|guaranteed\\\\s+cure|cura\\\\s?garantizada)',\n    flags: 'gi',\n    reason: 'ادعای نتیجه درمانی یا بالینی ممنوع است.'\n  }\n];\n\nfunction loadGuardrails() {\n  const out = FALLBACK_PATTERNS.slice();\n  const file = pth('config/guardrails.json');\n  if (!fs.existsSync(file)) {\n    return { patterns: out, source: 'fallback-only', configError: 'config/guardrails.json وجود ندارد.' };\n  }\n  let raw;\n  try {\n    raw = readJson(file);\n  } catch (e) {\n    return { patterns: out, source: 'fallback-only', configError: e.message };\n  }\n  let list = raw.forbiddenClaims || raw.forbidden || raw.claims || raw.patterns || [];\n  if (!Array.isArray(list) && list && typeof list === 'object') {\n    list = Object.keys(list).map(function (k) {\n      return typeof list[k] === 'string' ? { id: k, pattern: list[k] } : Object.assign({ id: k }, list[k]);\n    });\n  }\n  if (!Array.isArray(list)) list = [];\n  list.forEach(function (entry, i) {\n    if (!entry) return;\n    const pattern = typeof entry === 'string' ? entry : (entry.pattern || entry.regex);\n    if (!pattern) return;\n    out.push({\n      id: (entry && entry.id) || ('CFG_' + i),\n      pattern: String(pattern),\n      flags: (entry && entry.flags) || 'gi',\n      reason: (entry && entry.reason) || ''\n    });\n  });\n  return { patterns: out, source: file, configError: null };\n}\n\nfunction tierOf(p) {\n  if (p.tier) return String(p.tier);\n  const id = String(p.id || '');\n  const kind = String(p.kind || '');\n  if (kind === 'telegram' || id.indexOf('telegram') === 0) return 'telegram';\n  const head = id.split('-')[0];\n  if (head === 'aparat' || head === 'bale' || head === 'eitaa') return 'persian';\n  if (kind === 'persian') return 'persian';\n  return 'api';\n}\n\nfunction targetIds(post) {\n  const raw = post.platforms || post.targets || [];\n  const arr = Array.isArray(raw) ? raw : Object.keys(raw || {});\n  const out = [];\n  arr.forEach(function (t) {\n    const id = typeof t === 'string' ? t : (t && (t.platform || t.id)) || '';\n    if (id && out.indexOf(id) === -1) out.push(String(id));\n  });\n  return out;\n}\n\nfunction assetList(post) {\n  const raw = post.assets;\n  if (!raw) return [];\n  return Array.isArray(raw) ? raw : [raw];\n}\n\nfunction assetPath(a) {\n  if (!a) return '';\n  if (typeof a === 'string') return a;\n  return String(a.path || a.file || a.src || '');\n}\n\nfunction hashtagsArray(post) {\n  const h = post.hashtags;\n  if (Array.isArray(h)) return h.map(String);\n  if (typeof h === 'string') return h.split(/\\s+/).filter(Boolean);\n  if (h && typeof h === 'object') {\n    const out = [];\n    Object.keys(h).forEach(function (k) {\n      const v = h[k];\n      if (Array.isArray(v)) v.forEach(function (x) { out.push(String(x)); });\n      else if (v) out.push(String(v));\n    });\n    return out;\n  }\n  return [];\n}\n\nfunction sha256(text) {\n  return crypto.createHash('sha256').update(String(text), 'utf8').digest('hex');\n}\n\nfunction stableStringify(value) {\n  if (value === null || value === undefined) return 'null';\n  if (typeof value !== 'object') return JSON.stringify(value);\n  if (Array.isArray(value)) return '[' + value.map(stableStringify).join(',') + ']';\n  const keys = Object.keys(value).sort();\n  return '{' + keys.map(function (k) {\n    return JSON.stringify(k) + ':' + stableStringify(value[k]);\n  }).join(',') + '}';\n}\n\nfunction canonicalPayload(post, platformIds) {\n  const text = post.text && typeof post.text === 'object' ? post.text : {};\n  return stableStringify({\n    postId: String(post.id),\n    platforms: (platformIds || targetIds(post)).slice().sort(),\n    text: {\n      fa: String(text.fa || ''),\n      en: String(text.en || ''),\n      ar: String(text.ar || ''),\n      de: String(text.de || '')\n    },\n    hashtags: hashtagsArray(post),\n    altText: post.altText || '',\n    assets: assetList(post).map(assetPath).filter(Boolean),\n    scheduleAt: String(post.scheduleAt || post.dueAt || '')\n  });\n}\n\nfunction payloadHash(post, platformIds) {\n  return sha256(canonicalPayload(post, platformIds));\n}\n\nfunction safeId(value) {\n  return String(value || 'unknown').replace(/[^A-Za-z0-9._-]+/g, '_').slice(0, 80);\n}\n\n\n/* ────────────────────────────────────────────────────────────────\n * هدر: مولد محتوا — اعتبارسنجی سخت JSON و ذخیرهٔ پیش‌نویس چهارزبانه\n * EN: Generator — strict JSON parse, schema check, save draft + calendar.\n * اگر JSON نامعتبر باشد، اجرا با خطای صریح متوقف می‌شود.\n * ──────────────────────────────────────────────────────────────── */\n\nfunction extractContent(resp) {\n  if (!resp) return null;\n  const choice = resp.choices && resp.choices[0];\n  const content = choice && choice.message ? choice.message.content : null;\n  if (typeof content === 'string') return content;\n  if (Array.isArray(content)) {\n    return content\n      .map(function (part) {\n        if (typeof part === 'string') return part;\n        return (part && (part.text || part.content)) || '';\n      })\n      .join('');\n  }\n  if (typeof resp.content === 'string') return resp.content;\n  if (typeof resp.response === 'string') return resp.response;\n  return null;\n}\n\nfunction stripFences(value) {\n  let text = String(value).trim();\n  const fenced = text.match(/^```(?:json)?\\s*([\\s\\S]*?)\\s*```$/i);\n  if (fenced) text = fenced[1].trim();\n  const first = text.indexOf('{');\n  const last = text.lastIndexOf('}');\n  if (first > 0 || (last !== -1 && last < text.length - 1)) {\n    if (first !== -1 && last > first) text = text.slice(first, last + 1);\n  }\n  return text;\n}\n\nfunction toArray(value) {\n  if (Array.isArray(value)) return value.map(function (v) { return String(v).trim(); }).filter(Boolean);\n  if (typeof value === 'string') return value.split(/\\s+/).map(function (v) { return v.trim(); }).filter(Boolean);\n  return [];\n}\n\nconst responses = $input.all();\nconst prepared = $('آماده‌سازی بریف (Prepare briefs)').all();\n\nif (responses.length !== prepared.length) {\n  throw new Error(\n    'تعداد پاسخ‌های LLM (' + responses.length + ') با تعداد بریف‌ها (' + prepared.length + ') نمی‌خواند. ' +\n    'جفت‌شدن آیتم‌ها قطع شده است؛ اجرا متوقف شد تا محتوای اشتباه ذخیره نشود.'\n  );\n}\n\nconst cal = loadCalendar();\nconst byId = {};\ncal.posts.forEach(function (post) { byId[String(post.id)] = post; });\n\nconst saved = [];\nconst failures = [];\n\nfor (let i = 0; i < responses.length; i++) {\n  const prep = prepared[i].json || {};\n  const postId = String(prep.postId || '');\n  const resp = responses[i].json || {};\n\n  try {\n    const post = byId[postId];\n    if (!post) throw new Error('پست ' + postId + ' در calendar.json پیدا نشد.');\n    if (post.state !== 'idea') throw new Error('وضعیت پست ' + postId + ' «' + post.state + '» است، نه idea.');\n\n    const raw = extractContent(resp);\n    if (!raw) {\n      const apiMsg = resp.error ? JSON.stringify(resp.error).slice(0, 400) : JSON.stringify(resp).slice(0, 400);\n      throw new Error('پاسخ LLM برای پست ' + postId + ' متن قابل استفاده نداشت. پاسخ خام: ' + apiMsg);\n    }\n\n    let parsed;\n    const cleaned = stripFences(raw);\n    try {\n      parsed = JSON.parse(cleaned);\n    } catch (e) {\n      audit({\n        event: 'generator.parse_failed',\n        postId: postId,\n        error: e.message,\n        snippet: cleaned.slice(0, 500)\n      });\n      throw new Error(\n        'پاسخ LLM برای پست ' + postId + ' JSON معتبر نبود: ' + e.message +\n        ' | نمونه: ' + cleaned.slice(0, 300)\n      );\n    }\n\n    const problems = [];\n    LOCALES.forEach(function (loc) {\n      if (typeof parsed[loc] !== 'string' || !parsed[loc].trim()) {\n        problems.push('متن زبان ' + loc + ' خالی یا غیر رشته است');\n      }\n    });\n    if (!Array.isArray(parsed.hashtags) && typeof parsed.hashtags !== 'string') {\n      problems.push('hashtags باید آرایه یا رشته باشد');\n    }\n    if (!Array.isArray(parsed.captionIdeas) && typeof parsed.captionIdeas !== 'string') {\n      problems.push('captionIdeas باید آرایه یا رشته باشد');\n    }\n    if (parsed.altText === undefined || parsed.altText === null) {\n      problems.push('altText وجود ندارد');\n    }\n    if (problems.length) {\n      throw new Error('ساختار خروجی LLM برای پست ' + postId + ' ناقص است: ' + problems.join(' | '));\n    }\n\n    const draft = {\n      postId: postId,\n      generatedAt: NOW.toISOString(),\n      runId: RUN_ID,\n      model: prep.model || null,\n      endpointHost: (function () {\n        try { return new URL(prep.endpoint).host; } catch (e) { return null; }\n      })(),\n      brief: prep.brief || null,\n      text: { fa: parsed.fa, en: parsed.en, ar: parsed.ar, de: parsed.de },\n      hashtags: toArray(parsed.hashtags),\n      captionIdeas: toArray(parsed.captionIdeas),\n      altText: parsed.altText,\n      usage: resp.usage || null,\n      raw: cleaned\n    };\n\n    const draftRel = 'content/drafts/' + safeId(postId) + '.json';\n    writeJsonAtomic(pth('content', 'drafts', safeId(postId) + '.json'), draft);\n\n    post.text = draft.text;\n    post.hashtags = draft.hashtags;\n    post.captionIdeas = draft.captionIdeas;\n    post.altText = draft.altText;\n    post.draftPath = draftRel;\n    post.state = 'drafted';\n    post.draftedAt = NOW.toISOString();\n    delete post.pendingState;\n    post.generator = {\n      at: NOW.toISOString(),\n      runId: RUN_ID,\n      model: prep.model || null,\n      draftPath: draftRel\n    };\n\n    audit({\n      event: 'generator.drafted',\n      postId: postId,\n      draftPath: draftRel,\n      model: prep.model || null\n    });\n    saved.push(postId);\n  } catch (e) {\n    const post = byId[postId];\n    if (post) {\n      post.generator = Object.assign({}, post.generator || {}, {\n        lastError: e.message,\n        lastErrorAt: NOW.toISOString(),\n        runId: RUN_ID\n      });\n    }\n    audit({ event: 'generator.failed', postId: postId, error: e.message });\n    failures.push({ postId: postId, error: e.message });\n  }\n}\n\nsaveCalendar(cal);\n\nif (failures.length) {\n  throw new Error(\n    'تولید محتوا برای ' + failures.length + ' پست شکست خورد و ' + saved.length + ' پست ذخیره شد. ' +\n    failures.map(function (f) { return f.postId + ': ' + f.error; }).join(' || ')\n  );\n}\n\nreturn [\n  {\n    json: {\n      ok: true,\n      saved: saved.length,\n      ids: saved,\n      draftFolder: pth('content', 'drafts')\n    }\n  }\n];\n"
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000020",
+      "name": "ذخیره پیش‌نویس",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1960,
+        40
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "9f3c1a2b-0000-4000-8000-000000000021",
+      "name": "بدون بریف",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1640,
+        220
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "9f3c1a2b-0000-4000-8000-000000000022",
+      "name": "پایان",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2280,
+        40
+      ]
+    }
+  ],
+  "connections": {
+    "هر ۱ ساعت": {
+      "main": [
+        [
+          {
+            "node": "آماده‌سازی بریف (Prepare briefs)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "اجرای دستی": {
+      "main": [
+        [
+          {
+            "node": "آماده‌سازی بریف (Prepare briefs)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "آماده‌سازی بریف (Prepare briefs)": {
+      "main": [
+        [
+          {
+            "node": "بریف آماده هست؟",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "بریف آماده هست؟": {
+      "main": [
+        [
+          {
+            "node": "LLM (OpenAI-compatible)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "بدون بریف",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM (OpenAI-compatible)": {
+      "main": [
+        [
+          {
+            "node": "ذخیره پیش‌نویس",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ذخیره پیش‌نویس": {
+      "main": [
+        [
+          {
+            "node": "پایان",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Tehran"
+  },
+  "active": false,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

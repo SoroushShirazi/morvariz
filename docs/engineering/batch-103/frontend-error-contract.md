@@ -1,0 +1,3 @@
+# Frontend Error Contract (Batch103)
+
+Normalized model: `ApiError.problem` {code, title, status, detail?, errors?{field: string[]}, correlationId?}. Mapping: 400/422 → field errors on inputs (server `errors` dict, never raw strings); 401 → silent refresh→retry→logout+gate; 403 → permission explanation + nav hiding (server still authoritative); 404 → blind not-found (cross-tenant indistinguishable); 409 → conflict message + refresh; 429 → bounded retry (login/UI only); 5xx → generic + correlation ID (never SQL/stack). Malformed/empty bodies handled (`text()` guard). No internal details leak to users. Verified in mocked (error shapes) + real (403/404 blind) suites.

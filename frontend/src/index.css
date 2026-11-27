@@ -1,0 +1,2926 @@
+/* DENTALLAB OS — CLINICAL BLUE identity: cool porcelain workspace + deep navy studio.
+   4px rhythm (--sp-*), logical properties in components, focus-visible rings everywhere.
+   Motion tokens: --dur-* + --ease-*; all motion dies under prefers-reduced-motion. */
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* shadcn-compatible tokens, mapped 1:1 onto the clinical-blue system below.
+   Single source of truth stays in :root / [data-theme="dark"]; this block only
+   aliases those vars into the names shadcn-style components expect
+   (bg-primary, text-muted-foreground, border-input, ring-ring, font-sans/mono…).
+   New code lives in src/components/ui/ and consumes these; legacy code keeps
+   using var(--accent) / var(--surface) directly. Nothing here restyles
+   existing surfaces. .font-display stays a hand-written class (see below) so it
+   is intentionally NOT redefined as a theme key. */
+@theme {
+  --font-sans: "Vazirmatn", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, monospace;
+
+  --color-background: var(--surface);
+  --color-foreground: var(--ink);
+  --color-muted: var(--surface-tint);
+  --color-muted-foreground: var(--ink-2);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--surface-elevated);
+  --color-popover-foreground: var(--ink);
+  --color-border: var(--border);
+  --color-input: var(--border-strong);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--on-accent);
+  --color-secondary: var(--surface-tint);
+  --color-secondary-foreground: var(--ink);
+  --color-accent: var(--accent-soft);
+  --color-accent-foreground: var(--accent-ink);
+  --color-destructive: var(--err);
+  --color-destructive-foreground: var(--on-err);
+  --color-ring: var(--accent);
+}
+
+/* ── Typography: organization-grade Persian/Arabic rendering ────────────────
+   Two real causes of "the Persian font looks broken":
+   1. Synthetic bold (no 600 face → browser smears 700 across joins). Fixed at
+      the @font-face level above (600-700 share the designed bold face) and
+      hardened here with font-synthesis: none so no fake italic/bold appears.
+   2. Arabic script needs a larger optical size than Latin at the same nominal
+      px. The scale below bumps the script languages one step (never the Latin
+      ones), keeps generous leading, and forbids negative tracking on joins.
+   Utilities (`text-sm`, `text-xs`, …) read these same vars, so the bump
+   applies everywhere without touching a single component. */
+:root {
+  font-synthesis: none;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+html[lang="fa"],
+html[lang="ar"] {
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.4375rem;
+  --text-2xl: 1.8125rem;
+  letter-spacing: 0;
+  word-spacing: 0.01em;
+}
+html[lang="fa"] body,
+html[lang="ar"] body {
+  font-variant-ligatures: common-ligatures contextual;
+  text-wrap: pretty;
+}
+/* Persian/Arabic numerals stay tabular but never letter-spaced. */
+html[lang="fa"] .tnum,
+html[lang="ar"] .tnum {
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Infinite slider (components/ui/infinite-slider.tsx) ───────────────────
+   Compositor-only marquee; pauses for pointer/keyboard focus. Under
+   reduced-motion the drift continues 3x slower with no scrollbar (deliberate
+   product decision: linear, no easing jumps, hover/focus still pauses). */
+/* Marketing surfaces never show a horizontal scrollbar: rails stay swipeable
+   and keyboard-scrollable, but the bar itself is always hidden (the design
+   language uses edge fades + motion instead of chrome). */
+.marketing .overflow-x-auto {
+  scrollbar-width: none;
+}
+.marketing .overflow-x-auto::-webkit-scrollbar {
+  display: none;
+}
+/* ── Ink orbit (landing/InkOrbit.tsx) ───────────────────────────────────────
+   Atmospheric layer behind the 3D tooth: two blurred ink plumes, three tilted
+   gradient rings and orbiting particles. Transform/mask only; the blur is
+   painted once and then composited. Everything freezes under reduced motion. */
+.dl-orbit-stage {
+  perspective: 2200px;
+  transform-style: preserve-3d;
+}
+.dl-orbit-ink {
+  border-radius: 50%;
+  filter: blur(34px);
+  mix-blend-mode: screen;
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: dl-orbit-drift 38s linear infinite;
+  will-change: transform;
+}
+.dl-orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    color-mix(in srgb, var(--orbit-accent, var(--m-cyan)) 62%, transparent) 38deg,
+    transparent 108deg,
+    transparent 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.5px));
+  animation: dl-orbit-drift 40s linear infinite;
+  will-change: transform;
+}
+.dl-orbit-spinner {
+  position: absolute;
+  animation: dl-orbit-spin 18s linear infinite;
+  will-change: transform;
+}
+.dl-orbit-dot {
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  height: 6px;
+  width: 6px;
+  margin-left: -3px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px rgb(3 8 15 / 0.55), 0 0 14px currentColor;
+}
+@keyframes dl-orbit-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes dl-orbit-drift {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dl-orbit-ink,
+  .dl-orbit-ring,
+  .dl-orbit-spinner {
+    animation: none;
+  }
+  .dl-orbit-spinner {
+    transform: rotate(24deg);
+  }
+}
+
+/* ── Cube loader (components/ui/cube-loader.tsx) ─────────────────────────────
+   Six CSS faces on a preserve-3d stage. No canvas, no WebGL: a "model is
+   loading" signal that matches a CAD product and costs ~1 KB of CSS.
+   Colour is `--cube-color` (falls back to the accent token) so the same cube
+   works on light surfaces, dark stages and the landing. */
+.dl-cube {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--dl-cube-size, 2rem);
+  height: var(--dl-cube-size, 2rem);
+  --dl-cube-half: calc(var(--dl-cube-size, 2rem) / 2);
+  --dl-cube-paint: var(--cube-color, var(--accent));
+}
+.dl-cube-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  perspective: calc(var(--dl-cube-size, 2rem) * 8);
+}
+.dl-cube-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(-22deg);
+  animation: dl-cube-spin 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform;
+}
+.dl-cube-face {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--dl-cube-size, 2rem) * 0.08);
+  border: 1px solid color-mix(in srgb, var(--dl-cube-paint) 62%, transparent);
+  background: color-mix(in srgb, var(--dl-cube-paint) 10%, transparent);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
+  animation: dl-cube-breathe 2.4s ease-in-out infinite;
+}
+.dl-cube-face-front { transform: translateZ(var(--dl-cube-half)); }
+.dl-cube-face-back { transform: rotateY(180deg) translateZ(var(--dl-cube-half)); }
+.dl-cube-face-right { transform: rotateY(90deg) translateZ(var(--dl-cube-half)); }
+.dl-cube-face-left { transform: rotateY(-90deg) translateZ(var(--dl-cube-half)); }
+.dl-cube-face-top { transform: rotateX(90deg) translateZ(var(--dl-cube-half)); }
+.dl-cube-face-bottom { transform: rotateX(-90deg) translateZ(var(--dl-cube-half)); }
+.dl-cube-face:nth-child(2) { animation-delay: 0.18s; }
+.dl-cube-face:nth-child(3) { animation-delay: 0.36s; }
+.dl-cube-face:nth-child(4) { animation-delay: 0.54s; }
+.dl-cube-face:nth-child(5) { animation-delay: 0.72s; }
+.dl-cube-face:nth-child(6) { animation-delay: 0.9s; }
+.dl-cube-glow {
+  position: absolute;
+  inset: -40%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--dl-cube-paint) 34%, transparent),
+    transparent 72%
+  );
+  filter: blur(calc(var(--dl-cube-size, 2rem) * 0.14));
+  opacity: 0.55;
+}
+@keyframes dl-cube-spin {
+  from { transform: rotateX(-22deg) rotateY(0deg); }
+  to { transform: rotateX(-22deg) rotateY(360deg); }
+}
+@keyframes dl-cube-breathe {
+  0%, 100% { opacity: 0.42; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dl-cube-inner {
+    animation: none;
+    transform: rotateX(-22deg) rotateY(-32deg);
+  }
+  .dl-cube-face {
+    animation: none;
+    opacity: 0.78;
+  }
+}
+
+/* ── Loading screen (components/ui/loading-screen.tsx) ───────────────────────
+   Surface-level loader: boot (full viewport) and lazy route (content column).
+   The stack fades in after a short delay so fast chunk swaps never flash a
+   loader; the rail is an indeterminate sweep, not a fake percentage. */
+.dl-loading-screen {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 2.5rem 1.5rem;
+}
+.dl-loading-boot {
+  min-height: 100dvh;
+}
+.dl-loading-route {
+  min-height: min(58vh, 34rem);
+}
+.dl-loading-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  animation: dl-loading-in 240ms ease-out 140ms both;
+}
+.dl-loading-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: var(--leading-body, 1.7);
+}
+.dl-loading-rail {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 7.5rem;
+  height: 1px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.dl-loading-rail-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: dl-loading-sweep 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+[dir='rtl'] .dl-loading-rail-fill {
+  animation-direction: reverse;
+}
+@keyframes dl-loading-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes dl-loading-sweep {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(320%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dl-loading-stack {
+    animation: none;
+  }
+  .dl-loading-rail-fill {
+    animation: none;
+    width: 100%;
+    opacity: 0.35;
+  }
+  .dl-boot-plate {
+    animation: none;
+  }
+  .dl-boot-ring {
+    animation: none;
+  }
+}
+
+/* Boot plate: the brand molar etches itself while the session restores.
+   The contour uses pathLength=100 so the dash draw needs no measuring;
+   the dashed construction ring drifts once around. Static when reduced
+   motion is requested. */
+.dl-boot-plate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  animation: dl-boot-in 600ms var(--ease-out) 100ms both;
+}
+@keyframes dl-boot-in {
+  from { opacity: 0; transform: scale(0.94) translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.dl-boot-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dl-boot-spin 26s linear infinite;
+}
+@keyframes dl-boot-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Film grain (cinematic intro + hero) ─────────────────────────────────────
+   Static feTurbulence tile: no animation, no per-frame GPU work, ~1 KB inline.
+   `mix-blend-mode: overlay` keeps it a texture instead of a grey veil, and it is
+   always decorative (aria-hidden at the call site). */
+.dl-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='0.5'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  opacity: 0.085;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+@keyframes dl-slider-drift {  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.dl-slider-track {
+  animation: dl-slider-drift var(--dl-slider-duration, 40s) linear infinite;
+  will-change: transform;
+}
+.dl-slider-track[data-gs-driven] {
+  animation: none;
+}
+.dl-slider-track[data-reverse='true'] {
+  animation-direction: reverse;
+}
+.dl-slider:hover .dl-slider-track,
+.dl-slider:focus-within .dl-slider-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Product decision (owner-requested 2026-11-14): the showcase rails keep
+     drifting instead of degrading to a static scrollbar row. The drift is
+     3x slower, strictly linear (no easing jolts), and hover/focus-within
+     still pauses the track — scrollbars are never rendered. */
+  .dl-slider { overflow-x: hidden; scrollbar-width: none; }
+  .dl-slider::-webkit-scrollbar { display: none; }
+  .dl-slider-track { animation-duration: calc(var(--dl-slider-duration, 40s) * 3); }
+}
+
+/* Local fonts (public/fonts, WOFF2, font-display: swap — no remote fetch at runtime):
+   Vazirmatn 400/500/700 (Persian + Latin), Noto Sans Arabic 400/700 (Arabic + Latin),
+   Inter 400/600/700 (Latin for English/German). OFL-licensed. */
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Vazirmatn-arabic-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Vazirmatn-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/Vazirmatn-arabic-500.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/Vazirmatn-latin-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  /* 600-700 share the bold face: prevents the browser from synthesizing a
+     smeared fake-semibold on Persian/Arabic joins (the #1 cause of "bad
+     Persian font" reports). */
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/Vazirmatn-arabic-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/Vazirmatn-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Noto Sans Arabic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/NotoSansArabic-arabic-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Noto Sans Arabic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/NotoSansArabic-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Noto Sans Arabic";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/NotoSansArabic-arabic-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Noto Sans Arabic";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/NotoSansArabic-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Inter-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/Inter-latin-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/Inter-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+/* Manrope — public marketing surface (OFL, local). Reference-driven editorial voice;
+   Persian/Arabic copy falls back to Vazirmatn / Noto Sans Arabic via the stack below. */
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Manrope-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/Manrope-latin-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/Manrope-latin-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/Manrope-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/Manrope-latin-800.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+:root {
+  /* Cool clinical light: pale blue-gray porcelain, deep ink, reference blues. */
+  --bg: #f2f5f9;
+  --bg-deep: #e3e9f1;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-tint: #eef3fa;
+  --surface-2: #e4ecfa;
+  --ink: #141b18;
+  --ink-2: #5b6b7c;
+  /* #5f6f81 cleared AA on white but measured 4.33:1 on --accent-soft and
+     4.41:1 on --warn-soft. One step darker clears the tinted cards (4.68 /
+     4.76) without touching the core ink steps. */
+  --ink-3: #5a6a7b;
+  --border: #dce3ec;
+  --border-strong: #b4cbde;
+  --accent: #1d52de;
+  --accent-ink: #164bd8;
+  --accent-soft: #e3ecfd;
+  --on-accent: #ffffff;
+  --accent-2: #0e7c74;
+  --craft: #8a5a0d;
+  --craft-soft: #f7ecd4;
+  --ok: #177245;
+  --ok-soft: #e2f2e8;
+  --warn: #95570f;
+  --warn-soft: #f9ecd6;
+  --err: #b03240;
+  --err-soft: #f9e3e6;
+  --on-err: #ffffff;
+  --info: #2764b6;
+  --info-soft: #e3ecfd;
+  --shadow-1: 0 1px 2px rgb(29 33 38 / 0.07);
+  --shadow-2: 0 10px 32px -12px rgb(29 33 38 / 0.25);
+  --rail: #0b5cad;
+
+  /* Phase 62: premium deep-navy sidebar (both themes — the reference identity).
+     Surface/text tokens stay theme-driven; sidebar chrome is intentionally navy. */
+  --side-bg: #0d1a30;
+  --side-bg-deep: #0a1425;
+  --side-ink: #e9eff7;
+  --side-faint: #93a7c2;
+  --side-line: rgb(255 255 255 / 0.09);
+  --side-hover: rgb(255 255 255 / 0.06);
+  --side-active: rgb(255 255 255 / 0.10);
+
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-12: 3rem;
+
+  --r-sm: 0.4375rem;
+  --r-md: 0.75rem;
+  --r-lg: 1.125rem;
+  --r-pill: 999px;
+
+  /* MP09 layering: single owner for stacking. Values match the pre-token
+     usage (sticky 1, overlay 40, dialog/popover 50) so adoption is visual-no-op. */
+  --z-base: 0;
+  --z-sticky: 1;
+  --z-nav: 40;
+  --z-overlay: 40;
+  --z-popover: 50;
+  --z-modal: 50;
+  --z-toast: 60;
+  --z-critical: 70;
+
+  /* MP09 breakpoints (documented contract; Tailwind sm/md/lg consume these
+     widths — 640 / 768 / 1024 — plus the single 767px max-width query). */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+
+  --font-sans: "Vazirmatn", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-display: "Vazirmatn", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, monospace;
+  --font-ar: "Noto Sans Arabic", "Vazirmatn", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-latin: "Inter", "Segoe UI", system-ui, Arial, sans-serif;
+
+  --dur-micro: 120ms;
+  --dur-std: 200ms;
+  --dur-panel: 280ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.3, 0.5, 1);
+
+  /* Public auth stage: the marketing midnight + clinical teal in a
+     theme-independent block. The sign-in gateway keeps this identity even
+     when an operator's session was set to dark, so a sign-out never lands on
+     a half-light/half-dark page. Values mirror .marketing §2.3. */
+  --auth-stage-ink: #eef4ff;
+  --auth-stage-body: #b7c7e1;
+  --auth-stage-line: rgb(148 197 255 / 0.16);
+  --auth-teal: #5eead4;
+  --auth-teal-deep: #0ea5a4;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  /* Deliberately adapted studio: deep navy-graphite, luminous clinical blues. */
+  --bg: #0c1220;
+  --bg-deep: #070b16;
+  --surface: #131b2e;
+  --surface-elevated: #1a2440;
+  --surface-tint: #182238;
+  --surface-2: #20304f;
+  --ink: #eef3fa;
+  --ink-2: #a3b4c8;
+  --ink-3: #7e93ad;
+  --border: #26334d;
+  --border-strong: #3a4d70;
+  --accent: #6ea8f2;
+  --accent-ink: #cfe2fc;
+  --accent-soft: #1b2c47;
+  --on-accent: #0b1526;
+  --accent-2: #4ad0c3;
+  --craft: #d9a441;
+  --craft-soft: #2e2717;
+  --ok: #4cc38a;
+  --ok-soft: #14291f;
+  --warn: #e0a44a;
+  --warn-soft: #2e2413;
+  --err: #e57a85;
+  --err-soft: #2e1a1d;
+  --on-err: #0b1526;
+  --info: #6ea8f2;
+  --info-soft: #1b2c47;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-2: 0 16px 40px -12px rgb(0 0 0 / 0.6);
+  --rail: #6ea8f2;
+
+  /* Phase 62: sidebar stays deep navy in dark mode too, one step darker. */
+  --side-bg: #0a1322;
+  --side-bg-deep: #070e1a;
+  --side-ink: #e9eff7;
+  --side-faint: #7e93ad;
+  --side-line: rgb(255 255 255 / 0.08);
+  --side-hover: rgb(255 255 255 / 0.05);
+  --side-active: rgb(255 255 255 / 0.09);
+
+  color-scheme: dark;
+}
+
+/* Phase 63: user accent palettes. Only accent + rail tokens are ever
+   overridden here; semantic colors (ok/warn/err/info) are never touched.
+   Blue repeats the base tokens so [data-accent] is always explicit.
+   Graphite/rose ship both modes; all pairs hold 4.5:1+ on their surfaces. */
+:root[data-accent="blue"] {
+  --accent: #1d52de;
+  --accent-ink: #164bd8;
+  --accent-soft: #e3ecfd;
+  --rail: #0b5cad;
+}
+:root[data-accent="teal"] {
+  --accent: #0b6e64;
+  --accent-ink: #0a5f56;
+  --accent-soft: #ddf0ed;
+  --rail: #0b6e64;
+}
+:root[data-accent="violet"] {
+  --accent: #5a3ec9;
+  --accent-ink: #4a32a8;
+  --accent-soft: #e8e4fb;
+  --rail: #5a3ec9;
+}
+:root[data-accent="graphite"] {
+  --accent: #3f4753;
+  --accent-ink: #333a45;
+  --accent-soft: #e7eaef;
+  --rail: #3f4753;
+}
+:root[data-accent="rose"] {
+  --accent: #b3126f;
+  --accent-ink: #a50e63;
+  --accent-soft: #fbe4ef;
+  --rail: #b3126f;
+}
+[data-theme="dark"][data-accent="blue"] {
+  --accent: #6ea8f2;
+  --accent-ink: #cfe2fc;
+  --accent-soft: #1b2c47;
+  --rail: #6ea8f2;
+}
+[data-theme="dark"][data-accent="teal"] {
+  --accent: #4ad0c3;
+  --accent-ink: #c9f2ed;
+  --accent-soft: #123b37;
+  --rail: #4ad0c3;
+}
+[data-theme="dark"][data-accent="violet"] {
+  --accent: #a78bfa;
+  --accent-ink: #e2d9fd;
+  --accent-soft: #26204d;
+  --rail: #a78bfa;
+}
+[data-theme="dark"][data-accent="graphite"] {
+  --accent: #aeb8c6;
+  --accent-ink: #dfe6f0;
+  --accent-soft: #232b38;
+  --rail: #aeb8c6;
+}
+[data-theme="dark"][data-accent="rose"] {
+  --accent: #ef7fb8;
+  --accent-ink: #f7c9de;
+  --accent-soft: #30202a;
+  --rail: #ef7fb8;
+}
+
+/* Warm paper theme: a calm sepia workspace. Only paper/ink tokens differ
+   from light — accent, semantic and sidebar tokens inherit the light
+   values, so every accent palette keeps working on top of sepia. */
+[data-theme="sepia"] {
+  --bg: #f4eee1;
+  --bg-deep: #e6dbc2;
+  --surface: #fbf7ec;
+  --surface-elevated: #fdfaf1;
+  --surface-tint: #eee5cf;
+  --surface-2: #e8dcc0;
+  --ink: #2b2417;
+  --ink-2: #6a5f45;
+  --ink-3: #6f6448;
+  --border: #d9cba6;
+  --border-strong: #b3a075;
+
+  color-scheme: light;
+}
+
+/* Day/night crossfade: view-transition snapshots, transform/opacity only.
+   Applied from ThemeProvider around explicit user switches only — boot and
+   OS-driven changes swap instantly. */
+::view-transition-old(root) {
+  animation: dl-vt-out 320ms var(--ease-out) both;
+}
+::view-transition-new(root) {
+  animation: dl-vt-in 320ms var(--ease-out) both;
+}
+@keyframes dl-vt-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.992); }
+}
+@keyframes dl-vt-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* Phase 63: density. Real design-system setting (not a zoom): spacing-only
+   overrides on shared primitives. Font sizes are never touched; touch targets
+   stay >= 40px except nav rows (38px compact, still operable). */
+:root[data-density="comfortable"] {
+  --dense-section-pad: 1.5rem;
+  --dense-cell-pad: 0.875rem;
+  --dense-nav-h: 3rem;
+  --dense-input-h: 3rem;
+}
+:root, :root[data-density="standard"] {
+  --dense-section-pad: 1rem;
+  --dense-cell-pad: 0.625rem;
+  --dense-nav-h: 2.75rem;
+  --dense-input-h: 2.75rem;
+}
+:root[data-density="compact"] {
+  --dense-section-pad: 0.625rem;
+  --dense-cell-pad: 0.375rem;
+  --dense-nav-h: 2.375rem;
+  --dense-input-h: 2.5rem;
+}
+@layer utilities {
+  html[data-density] section.rounded-\[var\(--r-lg\)\] {
+    padding: var(--dense-section-pad);
+  }
+  html[data-density] table th,
+  html[data-density] table td {
+    padding-top: var(--dense-cell-pad);
+    padding-bottom: var(--dense-cell-pad);
+  }
+  html[data-density] input:not([type="checkbox"]):not([type="radio"]),
+  html[data-density] select,
+  html[data-density] textarea {
+    min-height: var(--dense-input-h);
+  }
+  html[data-density] .sidebar-link {
+    min-height: var(--dense-nav-h);
+  }
+  /* Phase 63: drawer popover sheets. Inside the narrow drawer a trigger-
+     anchored panel can overflow the drawer and land on the backdrop
+     (unclickable). Make the controls row the positioning context and span it
+     instead — full-width dropdown sheet. Desktop topbar is unaffected. */
+  .shell-side .side-controls {
+    position: relative;
+  }
+  .shell-side .side-controls > div {
+    position: static;
+  }
+  /* Popover roots are grandchildren (ShellControls renders the row). Without
+     this they stayed 44px wide and the panel inherited that width on phones. */
+  .shell-side .side-controls [data-popover-root] {
+    position: static;
+  }
+  .shell-side .side-controls [data-popover-panel] {
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    top: 100%;
+    margin-top: 6px;
+    width: auto;
+    max-width: none;
+  }
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(1200px 320px at 85% -80px, var(--accent-soft) 0%, transparent 60%),
+    var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+[data-theme="dark"] body {
+  background:
+    radial-gradient(1000px 300px at 80% -100px, rgb(110 168 242 / 0.12) 0%, transparent 60%),
+    var(--bg);
+}
+
+/* Display headings: tight tracking for Latin only — never negative tracking on
+   Persian/Arabic script (it breaks joins and legibility). */
+.font-display {
+  font-family: var(--font-display);
+}
+html[lang="en"] .font-display,
+html[lang="de"] .font-display {
+  letter-spacing: -0.015em;
+}
+
+/* Latin tracking utilities (tracking-tight/wider on shared headings) must not
+   reach Persian/Arabic: negative tracking breaks glyph joins and reads as
+   "broken font". This guard is intentional — headings keep their Latin
+   tracking only for en/de. */
+html[lang="fa"] [class*="tracking-"],
+html[lang="ar"] [class*="tracking-"] {
+  letter-spacing: normal;
+}
+
+/* Phase 64: centralized type scale + script-aware leading.
+   Sizes are tokens; base elements consume them so unclassed content still
+   follows the scale. Tailwind size utilities keep precedence where used.
+   Persian/Arabic get roomier leading (tall glyphs, diacritics); Latin keeps
+   tight editorial leading. Never letter-space Persian/Arabic (joins break). */
+:root {
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --leading-body: 1.6;
+  --leading-heading: 1.3;
+  --leading-cell: 1.7;
+}
+html[lang="fa"],
+html[lang="ar"] {
+  --leading-body: 1.85;
+  --leading-heading: 1.6;
+  --leading-cell: 1.9;
+}
+/* Element defaults live in the base layer so Tailwind size utilities win.
+   (They used to be unlayered, which silently capped every heading on the site:
+   an unlayered `h2 { font-size: … }` beats `@layer utilities`.) */
+@layer base {
+  body {
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
+  }
+  h1 { font-size: var(--text-2xl); line-height: var(--leading-heading); text-wrap: balance; }
+  h2 { font-size: var(--text-xl); line-height: var(--leading-heading); text-wrap: balance; }
+  h3 { font-size: var(--text-lg); line-height: var(--leading-heading); }
+  small { font-size: var(--text-sm); }
+  table { font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+  table th, table td { line-height: var(--leading-cell); }
+}
+
+/* Per-language font stacks: Persian/Arabic get their own script-designed faces;
+   English/German get Inter. Never one stack for simplicity. */
+html[lang="en"] body,
+html[lang="de"] body {
+  font-family: var(--font-latin);
+}
+html[lang="en"] .font-display,
+html[lang="de"] .font-display {
+  font-family: var(--font-latin);
+}
+html[lang="ar"] body {
+  font-family: var(--font-ar);
+}
+html[lang="ar"] .font-display {
+  font-family: var(--font-ar);
+}
+
+@layer components {
+  /* Phase 62: deep-navy sidebar identity. All chrome inside .shell-side inherits
+     navy surfaces; content tokens (accent, semantic pills) stay theme-driven. */
+  .shell-side {
+    background: var(--side-bg);
+    color: var(--side-ink);
+  }
+  .shell-side .sidebar-link {
+    color: var(--side-ink);
+  }
+  .shell-side .sidebar-link:hover {
+    background: var(--side-hover);
+  }
+  .shell-side .sidebar-link.is-active {
+    background: var(--side-active);
+    color: #fff;
+  }
+  .shell-side .brand-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  }
+  .shell-side .side-search {
+    background: var(--side-bg-deep);
+    border-color: var(--side-line);
+    color: var(--side-faint);
+  }
+  .shell-side .side-search:hover {
+    border-color: var(--accent);
+    color: var(--side-ink);
+  }
+  .shell-side .side-foot {
+    border-color: var(--side-line);
+    background: var(--side-bg-deep);
+  }
+  .shell-side .side-controls {
+    background: var(--side-bg-deep);
+    border-color: var(--side-line);
+  }
+}
+
+/* Visible keyboard focus on everything interactive. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+/* Numeric/identifier spans: LTR island inside RTL text, tabular figures.
+   Deliberately NOT monospace: identifiers inherit the surrounding typeface
+   (Vazirmatn/Inter/Noto all ship tabular figures); mono broke Persian
+   rendering and made every reference look like a terminal. */
+.tnum {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Status semantics: color + weight, never color alone. */
+.st-ok { color: var(--ok); font-weight: 600; }
+.st-warn { color: var(--warn); font-weight: 600; }
+.st-err { color: var(--err); font-weight: 600; }
+.st-info { color: var(--info); font-weight: 600; }
+.st-mute { color: var(--ink-2); }
+.st-faint { color: var(--ink-3); }
+
+/* Craft eyebrow: small caps section label. Tracking + uppercase are Latin-only:
+   Persian/Arabic joins break under letter-spacing, and uppercase is a no-op
+   that still hurts spacing. */
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+html[lang="en"] .eyebrow,
+html[lang="de"] .eyebrow {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Sidebar small text must stay navy-tinted: these overrides live OUTSIDE the
+   @layer block on purpose. The shared .st-faint/.eyebrow rules below are also
+   unlayered, and unlayered styles beat layered ones regardless of specificity —
+   leaving these inside @layer silently rendered sidebar metadata in the main
+   faint tone, below the 4.5:1 floor on navy (axe color-contrast). */
+.shell-side .eyebrow,
+.shell-side .sidebar-link .st-faint,
+.shell-side .st-faint,
+.shell-side .side-foot .st-faint {
+  color: var(--side-faint);
+}
+
+/* Hairline rule used between dense rows. */
+.rule {
+  border-color: var(--border);
+}
+
+/* Batch76: visible keyboard focus for the 3D canvas (tabIndex=0) without
+   changing its appearance otherwise. */
+.studio-canvas:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Scrollable table boundary: deliberate, rounded, labeled by context. */
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  scrollbar-width: thin;
+}
+
+/* Batch76: edge-fade affordance for intentionally horizontal rails (section
+   nav, chip rows). Purely visual — content remains fully scrollable and the
+   mask never hides focus outlines (mask-image only affects paint). */
+.scroll-fade-x {
+  mask-image: linear-gradient(to var(--inline-end, right), black calc(100% - 2rem), transparent 100%);
+}
+[dir="rtl"] .scroll-fade-x {
+  --inline-end: left;
+}
+
+/* Market surface: reference-driven editorial rhythm (deep teal + porcelain + near-black).
+   Scoped to .marketing so the operational app keeps its own density and tokens. */
+.marketing {
+  --m-ink: #0a0a0a;
+  --m-body: #404d4d;
+  --m-teal: #007477;
+  --m-teal-deep: #0d4e51;
+  --m-teal-darker: #083b3d;
+  --m-teal-soft: #d7f0f1;
+  --m-teal-mid: #77c8cc;
+  --m-paper: #ffffff;
+  --m-cream: #f6f8f7;
+  --m-line: #e2e9e8;
+  --m-radius: 1.25rem;
+  /* Midnight studio identity: deep blue-black hero/header with a restrained cyan accent.
+     Light sections keep the porcelain/teal voice; midnight is reserved for the hero,
+     the header glass, and the closing security band. */
+  --m-night: #081226;
+  --m-night-2: #0d2140;
+  --m-night-ink: #eef4ff;
+  --m-night-body: #b9c7e2;
+  --m-night-line: rgb(148 197 255 / 0.16);
+  --m-cyan: #5eead4;
+  --m-cyan-deep: #0ea5a4;
+  --m-cyan-soft: rgb(94 234 212 / 0.12);
+  /* The page is always light, so the shared .st-mute/.st-faint helpers must
+     resolve to their light inks even when the operator's app theme is dark.
+     Without this reset a dark-theme session inherits --ink-3 #7e93ad (3.15:1
+     on paper) for every muted note on the marketing surface. */
+  --ink-2: #5b6b7c;
+  --ink-3: #5a6a7b;
+  font-family: "Manrope", "Vazirmatn", "Noto Sans Arabic", system-ui, sans-serif;
+  color: var(--m-ink);
+  background: var(--m-paper);
+  /* The marketing page is always a light surface (midnight is section-local),
+     so native controls must never inherit the app's dark color-scheme. */
+  color-scheme: light;
+  /* Focus palette: teal rings on light backdrops, cyan on midnight/header/
+     deep-teal backdrops. The ring color follows the BACKDROP the outline
+     draws on, so it always clears 3:1 against its surroundings. */
+  --m-focus: var(--m-teal);
+  --m-focus-glow: color-mix(in srgb, var(--m-teal) 24%, transparent);
+}
+html[lang="fa"] .marketing {
+  font-family: "Vazirmatn", "Manrope", system-ui, sans-serif;
+}
+html[lang="ar"] .marketing {
+  font-family: "Noto Sans Arabic", "Manrope", system-ui, sans-serif;
+}
+/* Editorial headline: tight Latin tracking only; never on Persian/Arabic joins.
+   Persian/Arabic get ZERO tracking (any spacing breaks joins) and roomier
+   leading for tall glyphs and diacritics. Balance keeps multi-line titles even. */
+.marketing .m-display {
+  letter-spacing: -0.035em;
+  line-height: 1.03;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+html[lang="fa"] .marketing .m-display,
+html[lang="ar"] .marketing .m-display {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+/* Editorial type rendering: crisp kerning + common ligatures for Latin
+   headlines. Deliberately en/de only — Persian/Arabic shaping relies on the
+   font's own GSUB (lam-alef joins etc.) and is never overridden here. */
+html[lang="en"] .marketing :is(h1, h2, h3),
+html[lang="de"] .marketing :is(h1, h2, h3) {
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures contextual;
+}
+.marketing .m-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--m-teal);
+  overflow-wrap: break-word;
+}
+/* Persian/Arabic: tracking breaks joins and uppercase is a no-op — strip both. */
+html[lang="fa"] .marketing .m-eyebrow,
+html[lang="ar"] .marketing .m-eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* Same guard for Tailwind's uppercase/tracking utilities on translated
+   micro-labels (badges, chips, field labels, footer headings): tracking
+   would visually sever Persian/Arabic letter joins. */
+html[lang="fa"] .marketing :is(
+    [class~="uppercase"],
+    [class~="tracking-wide"],
+    [class~="tracking-wider"],
+    [class*="tracking-[0."]
+  ),
+html[lang="ar"] .marketing :is(
+    [class~="uppercase"],
+    [class~="tracking-wide"],
+    [class~="tracking-wider"],
+    [class*="tracking-[0."]
+  ) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+.marketing .m-frame {
+  border: 1px solid var(--m-line);
+  border-radius: var(--m-radius);
+  background: var(--m-paper);
+  box-shadow: 0 1px 2px rgb(10 10 10 / 0.04), 0 22px 56px -32px rgb(8 59 61 / 0.22);
+}
+/* Stacked sheets (reference-adapted): major bands overlap the previous band
+   with a rounded top instead of a hairline divider. One radius step, no
+   shadows, no blur — the previous band's bottom padding absorbs the overlap.
+   Symmetric radii, so RTL needs no mirroring. */
+.marketing .m-sheet {
+  position: relative;
+  border-top-left-radius: 1.5rem;
+  border-top-right-radius: 1.5rem;
+  margin-top: -1.5rem;
+}
+@media (min-width: 768px) {
+  .marketing .m-sheet {
+    border-top-left-radius: 2.5rem;
+    border-top-right-radius: 2.5rem;
+    margin-top: -2.5rem;
+  }
+}
+/* Proof rail: horizontal snap on narrow viewports, quiet grid on desktop.
+   Scrollbar always hidden (edge alignment + motion carry the affordance). */
+.marketing .m-snap-rail {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.marketing .m-snap-rail::-webkit-scrollbar {
+  display: none;
+}
+.marketing .m-snap-rail > * {
+  scroll-snap-align: start;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marketing .m-snap-rail {
+    scroll-snap-type: x proximity;
+  }
+}
+.marketing .m-link {
+  color: var(--m-teal-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.marketing .m-link:hover {
+  color: var(--m-teal);
+}
+/* Focus rings: one rule, backdrop-aware color via --m-focus. Dark contexts
+   (midnight sections, header chrome, deep-teal surfaces, any bg using
+   var(--m-night)) switch the ring to cyan. revert-layer keeps each element's
+   own border-radius (pill stays pill) instead of the app's focus radius. */
+.marketing :where(a, button, [role="button"], summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--m-focus, var(--m-teal));
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--m-focus-glow, transparent);
+  border-radius: revert-layer;
+}
+.marketing :is(.m-night, [class*="m-night"]),
+.marketing [class~="bg-[var(--m-teal-deep)]"],
+.marketing [class~="bg-[var(--m-teal-darker)]"],
+.marketing #marketing-mobile-nav {
+  --m-focus: var(--m-cyan);
+  --m-focus-glow: var(--m-cyan-soft);
+}
+/* The header is a direct child of .marketing, so it needs its own rule: a
+   relative selector ("> header") inside :is() is invalid and was dropped,
+   leaving teal rings (3.2:1) on the midnight bar instead of cyan (12:1). */
+.marketing > header {
+  --m-focus: var(--m-cyan);
+  --m-focus-glow: var(--m-cyan-soft);
+}
+/* Controls that carry a resting elevation shadow keep it under the focus
+   ring: the shared rule above replaces box-shadow wholesale, which would
+   flatten an active step/tab the instant it receives keyboard focus. */
+.marketing [role="tab"][aria-selected="true"]:focus-visible {
+  box-shadow: 0 10px 24px -12px rgb(0 116 119 / 0.6), 0 0 0 4px var(--m-focus-glow, transparent);
+}
+.marketing [aria-current="step"]:focus-visible {
+  box-shadow: 0 12px 28px -18px rgb(0 116 119 / 0.55), 0 0 0 4px var(--m-focus-glow, transparent);
+}
+/* Faint engineering grid used inside demo frames (pure CSS, no fake 3D). */
+.marketing .m-grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(13 78 81 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(13 78 81 / 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+/* Midnight hero: layered radial light + faint blueprint grid over blue-black. */
+.marketing .m-night {
+  background:
+    radial-gradient(1100px 480px at 78% 8%, rgb(56 189 248 / 0.16), transparent 62%),
+    radial-gradient(760px 420px at 12% 88%, rgb(94 234 212 / 0.1), transparent 60%),
+    linear-gradient(180deg, var(--m-night-2), var(--m-night) 70%);
+}
+.marketing .m-night-grid {
+  background-image:
+    linear-gradient(to right, rgb(148 197 255 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 197 255 / 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(closest-side at 50% 42%, black 30%, transparent 78%);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Marketing hardening: word safety, script rhythm, safe areas, motion.       */
+/* Scoped to .marketing; app styles untouched.                                */
+/* -------------------------------------------------------------------------- */
+
+/* Word safety: German compounds and long unbroken tokens (file names, paths,
+   sample ids) must wrap inside their own box — never push the page wider
+   than the viewport. white-space:nowrap/truncate contexts are unaffected. */
+.marketing :is(h1, h2, h3, p, li, a, button, span, bdi, label) {
+  overflow-wrap: break-word;
+}
+/* German display copy hyphenates like print copy (html[lang] drives the
+   hyphenation dictionary); Latin/English stays unhyphenated. */
+html[lang="de"] .marketing :is(h1, h2, h3) {
+  hyphens: auto;
+}
+/* Progressive text wrapping: balanced headlines, pretty paragraph edges.
+   Falls back to normal wrapping where unsupported. */
+.marketing :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+.marketing :is(p, li) {
+  text-wrap: pretty;
+}
+
+/* Selection: on-brand teal in light sections, deep cyan on midnight ones. */
+.marketing ::selection {
+  background: var(--m-teal);
+  color: var(--m-paper);
+}
+.marketing .m-night ::selection {
+  background: var(--m-cyan-deep);
+  color: #06263b;
+}
+
+/* Marketing interactions share ONE calm timing family (house tokens):
+   color/background/border at --dur-std (200ms), geometry (button lift, text
+   roll, arrow nudge, header slide) at --dur-panel (280ms) — a single
+   --ease-out curve everywhere, no foreign beziers. The app's 120ms micro
+   rhythm stays reserved for dense workspace UI. */
+.marketing :where(a, button, [role="button"]) {
+  transition-duration: var(--dur-std);
+  transition-timing-function: var(--ease-out);
+}
+.marketing > header {
+  transition-duration: var(--dur-panel);
+  transition-timing-function: var(--ease-out);
+}
+
+/* Notched phones: sticky chrome and hero stage chips respect safe-area
+   insets. env() is 0 on every device without insets — no layout change.
+   Chip offsets mirror the base/sm: utility steps (0.5→1rem inline, 0.75→1.25rem
+   block) so the responsive positions stay exactly as authored. */
+.marketing > header {
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+}
+/* Brand wordmark links home; a subtle dim is its whole hover affordance.
+   (opacity is already in the shared interactive transition-property list.) */
+.marketing > header a[href="/welcome"]:hover {
+  opacity: 0.85;
+}
+.marketing .m-night p.pointer-events-none.absolute.top-3 {
+  top: calc(0.75rem + env(safe-area-inset-top, 0px));
+}
+.marketing .m-night p.pointer-events-none.absolute.bottom-3 {
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+.marketing .m-night p.pointer-events-none.absolute.start-2 {
+  inset-inline-start: calc(0.5rem + env(safe-area-inset-left, 0px));
+}
+.marketing .m-night p.pointer-events-none.absolute.end-2 {
+  inset-inline-end: calc(0.5rem + env(safe-area-inset-right, 0px));
+}
+@media (min-width: 640px) {
+  .marketing .m-night p.pointer-events-none.absolute.top-3 {
+    top: calc(1.25rem + env(safe-area-inset-top, 0px));
+  }
+  .marketing .m-night p.pointer-events-none.absolute.bottom-3 {
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  }
+  .marketing .m-night p.pointer-events-none.absolute.start-2 {
+    inset-inline-start: calc(1rem + env(safe-area-inset-left, 0px));
+  }
+  .marketing .m-night p.pointer-events-none.absolute.end-2 {
+    inset-inline-end: calc(1rem + env(safe-area-inset-right, 0px));
+  }
+}
+/* Expanded journey viewer clears the notch/home indicator on phones. */
+@media (max-width: 639px) {
+  .marketing .fixed.inset-0.overflow-auto {
+    padding-block-start: calc(1rem + env(safe-area-inset-top, 0px));
+    padding-block-end: calc(1rem + env(safe-area-inset-bottom, 0px));
+    padding-inline-start: calc(1rem + env(safe-area-inset-left, 0px));
+    padding-inline-end: calc(1rem + env(safe-area-inset-right, 0px));
+  }
+}
+
+/* 320px phones: tighten the header row (wordmark + CTA + menu button) so it
+   never overflows or wraps the smallest screens. */
+@media (max-width: 379px) {
+  .marketing > header > div.flex {
+    padding-inline: 0.75rem;
+    gap: 0.25rem;
+  }
+  .marketing > header [class~="text-[1.05rem]"] {
+    font-size: 0.9rem;
+  }
+  .marketing > header a[href="/register"] {
+    font-size: 0.8rem;
+    padding-inline: 0.5rem;
+  }
+}
+
+/* Grid tracks that hold demo content need minmax(0) so a long label can
+   shrink instead of stretching the page. Pure defensive: layout is identical
+   whenever content fits. */
+@media (min-width: 768px) {
+  .marketing [class*="md:grid-cols-[1.1fr_1fr]"] {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  .marketing [class*="md:grid-cols-[1.4fr_1fr_1fr]"] {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* Desktop nav: slightly tighter link padding at the lg seam (no visual change
+   while everything fits) and wrap instead of overflowing if a locale runs
+   long. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .marketing > header nav > a,
+  .marketing > header nav > div[class~="relative"] > button {
+    padding-inline: 0.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .marketing > header nav {
+    flex-wrap: wrap;
+  }
+}
+
+/* 2xl/4K editorial scale: slightly wider measure + bigger hero headline. */
+@media (min-width: 1536px) {
+  .marketing :is(main, footer) .max-w-6xl {
+    max-width: 76rem;
+  }
+  .marketing main h1.m-display {
+    font-size: 4.25rem;
+  }
+}
+
+/* Anchor links glide on the landing only; the workspace app keeps instant
+   jumps. Reduced-motion users get the global auto guard. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.marketing) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The app's 5rem html scroll-padding stacks with the landing sections' 5rem
+   scroll-mt-20 (both apply to anchor navigation) — anchors would land ~10rem
+   down. The landing carries its own scroll-mt, so zero the padding here.
+   JS scrollIntoView({ behavior }) is unaffected: an explicit behavior always
+   wins over the CSS value, so there is no double-smooth conflict. */
+html:has(.marketing) {
+  scroll-padding-block-start: 0;
+}
+
+/* Reduced motion: kill transitions/animations globally, keep state changes instant. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Deliberate product exception (owner-requested 2026-11-14): the showcase
+     rails keep a slow linear drift instead of freezing. Specificity beats the
+     universal kill-switch above; hover/focus-within still pauses each track,
+     and no scrollbar is ever rendered (see the rail rules). */
+  .dl-slider-track {
+    animation-duration: calc(var(--dl-slider-duration, 40s) * 3) !important;
+    animation-iteration-count: infinite !important;
+  }
+  .marketing .m-marquee-track {
+    animation-duration: 90s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* DENTALLAB OS — interaction and information architecture refinement          */
+/* Additive by design: existing page components keep their current contracts.  */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+  --surface-hover: color-mix(in srgb, var(--surface) 82%, var(--accent-soft));
+  --surface-pressed: color-mix(in srgb, var(--surface) 72%, var(--accent-soft));
+  --scroll-thumb: color-mix(in srgb, var(--ink-3) 58%, transparent);
+  --scroll-thumb-hover: color-mix(in srgb, var(--ink-2) 78%, transparent);
+  --route-inset: clamp(1rem, 2.4vw, 2rem);
+  --content-max: 90rem;
+}
+
+[data-theme="dark"] {
+  --scroll-thumb: color-mix(in srgb, var(--ink-3) 70%, transparent);
+  --scroll-thumb-hover: color-mix(in srgb, var(--ink-2) 85%, transparent);
+  --surface-hover: color-mix(in srgb, var(--surface) 95%, white 5%);
+  --surface-pressed: color-mix(in srgb, var(--surface) 93%, white 7%);
+}
+
+html {
+  scrollbar-gutter: stable;
+  scroll-padding-block-start: 5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+
+/* G49 display prefs: per-device font scale (rem-based layout follows the root). */
+html[data-font="large"] {
+  font-size: 112.5%;
+}
+
+html[data-font="xl"] {
+  font-size: 125%;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  min-height: 2.5rem;
+  border: 3px solid transparent;
+  border-radius: var(--r-pill);
+  background: var(--scroll-thumb);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+:where(a, button, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring);
+}
+
+:where(button, [role="button"], a, summary) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(button:not(:disabled), [role="button"], a, summary) {
+  touch-action: manipulation;
+}
+
+:where(button, input, select, textarea) {
+  accent-color: var(--accent);
+}
+
+:where(button, a, [role="button"]) {
+  /* Phase 63 jitter gate: NO transform here. Framer-motion drives transforms
+     per-frame (drawer slide, whileTap scale); a CSS transform transition makes
+     every frame lag ~120ms → visible judder. Motion owns transforms; CSS owns
+     color/background/border/opacity/shadow only. Geometry never animates. */
+  transition-property: color, background-color, border-color, box-shadow, opacity;
+  transition-duration: var(--dur-micro);
+  transition-timing-function: var(--ease-out);
+}
+
+:where(button:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+}
+
+/* The active rail animates without changing the navigation item's geometry. */
+.sidebar-link::before {
+  position: absolute;
+  inset-block: 0.5rem;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: var(--r-pill);
+  background: var(--rail);
+  content: "";
+  opacity: 0;
+  transform: scaleY(0.55);
+  transition: opacity var(--dur-std) var(--ease-out), transform var(--dur-std) var(--ease-out);
+}
+
+.sidebar-link.is-active::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+/* Remove legacy in-content rail if present; the pseudo-element is the single indicator. */
+.sidebar-link.is-active > span[aria-hidden] {
+  display: none;
+}
+
+.bottom-nav-link::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 26%;
+  height: 2px;
+  border-radius: 0 0 var(--r-pill) var(--r-pill);
+  background: var(--accent);
+  content: "";
+  transform: scaleX(0.35);
+  opacity: 0;
+  transition: transform var(--dur-std) var(--ease-out), opacity var(--dur-std) var(--ease-out);
+}
+
+.bottom-nav-link.is-active::before {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.route-surface {
+  /* NOTE: no isolation/transform/filter here — fixed overlays (dialogs) render
+     inside this subtree, and any containing block would trap their z-index
+     below the mobile bottom nav. */
+  min-width: 0;
+}
+
+/* Auth gateway: one calm entrance for the form column when the page mounts.
+   Transform/opacity only; the global reduced-motion switch neutralizes it. */
+@keyframes auth-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Dense operational tables remain readable without imposing a new component API. */
+.table-scroll {
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table-scroll thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--surface-tint);
+  color: var(--ink-2);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  border-block-end: 2px solid var(--border-strong);
+}
+
+.table-scroll tbody tr {
+  transition: background-color var(--dur-micro) ease-out;
+}
+
+.table-scroll tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+.table-scroll :where(th, td) {
+  border-block-end: 1px solid var(--border);
+}
+
+.table-scroll tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+/* Loading primitives are intentionally neutral and do not imply fabricated progress. */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--ink-3) 12%, var(--surface));
+}
+
+.skeleton::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 15%, color-mix(in srgb, var(--ink) 7%, transparent) 45%, transparent 75%);
+  content: "";
+  transform: translateX(-100%);
+  animation: skeleton-shimmer 1.45s var(--ease-out) infinite;
+}
+
+@keyframes skeleton-shimmer {
+  to { transform: translateX(100%); }
+}
+
+/* RTL: the shimmer sweep follows reading direction (decorative only). */
+[dir="rtl"] .skeleton::after {
+  transform: translateX(100%);
+  animation-name: skeleton-shimmer-rtl;
+}
+
+@keyframes skeleton-shimmer-rtl {
+  to { transform: translateX(-100%); }
+}
+
+/* Inline feedback should reserve space and avoid jarring layout jumps. */
+.form-feedback {
+  margin-block-start: 0.375rem;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.form-feedback[data-kind="error"] { color: var(--err); }
+.form-feedback[data-kind="warning"] { color: var(--warn); }
+.form-feedback[data-kind="success"] { color: var(--ok); }
+.form-feedback[data-kind="hint"] { color: var(--ink-2); }
+
+/* Keep user-provided values and technical tokens stable inside RTL interfaces. */
+:where(code, kbd, .ltr-island, [dir="ltr"]) {
+  unicode-bidi: isolate;
+}
+
+.ltr-island {
+  direction: ltr;
+  text-align: start;
+}
+
+/* Touch screens should not get hover-only information or sticky hover effects.
+   Phase 70 P0: the 1px hover nudge below used to live here. It moved every
+   non-active link on pointer enter/leave (measured ±1px on getBoundingClientRect
+   in en + fa) while layout position stayed fixed, so the Phase 63 offsetTop
+   gate stayed green and the visible twitch survived. Hover feedback is the
+   sidebar background wash above; geometry now stays pixel-identical. */
+@media (hover: hover) and (pointer: fine) {
+}
+
+@media (max-width: 767px) {
+  html { scrollbar-gutter: auto; }
+  .table-scroll { border-radius: var(--r-sm); }
+  .table-scroll table { min-width: max-content; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-link::before,
+  .bottom-nav-link::before,
+  .skeleton::after,
+  .marketing .m-card-floor {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* Press stays readable without movement: face never drops. */
+  .marketing :is(.m-btn, .m-btn-ghost):active {
+    translate: none;
+  }
+}
+
+/* ==========================================================================
+   LANDING SECOND PASS — 3D card system + scroll-driven motion (CSS layer).
+   Additive only: every rule is scoped to .marketing / .m-* classes, so the
+   workspace app's styles and tokens are untouched.
+
+   Contract with the motion/react layer (read before wiring up classes):
+   - motion/react owns INTERACTIVE transforms (pointer tilt, drag, hero and
+     whileInView reveals on interactive blocks). CSS owns the static 3D
+     context, glare overlays, and scroll-driven timelines on STATIC content.
+   - NEVER put .m-reveal on an element motion also animates: while a CSS
+     animation's fill applies, it beats inline styles (motion writes inline
+     transform/opacity) → double-animation and dead hovers. .m-reveal is for
+     static wrappers only.
+   - .m-3d must not share an element with overflow-hidden/clip/scroll: any
+     non-visible overflow forces transform-style back to flat and the 3D
+     context collapses. Clip an inner wrapper instead.
+   - .m-reveal / .m-parallax / .m-progress exist ONLY inside @supports
+     (animation-timeline: …): unsupported engines never parse them, so the
+     content stays visible and the motion/react fallback owns the reveal.
+   ========================================================================== */
+
+/* --- 1. 3D card system -------------------------------------------------- */
+
+/* Perspective stage wrapping the tilting plane. Depth is themeable per card
+   via --m-perspective. -webkit- prefixes keep older iOS Safari in 3D. */
+.marketing .m-3d {
+  -webkit-perspective: var(--m-perspective, 1400px);
+  perspective: var(--m-perspective, 1400px);
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+}
+
+/* A plane participating in the parent's 3D context (use with Tailwind
+   `absolute inset-0` for layered planes). */
+.marketing .m-3d-plane {
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+}
+
+/* Stop 3D propagation inside a plane so text/controls stay flat and crisp. */
+.marketing .m-flat {
+  -webkit-transform-style: flat;
+  transform-style: flat;
+}
+
+.marketing .m-backface-hidden {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.marketing .m-backface-visible {
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible;
+}
+
+/* Deck cards (ProblemCard): motion owns tilt/scroll; CSS adds the static
+   hover affordance — border brighten + resting shadow lift, color/shadow
+   only, never geometry. Fine pointers only so taps never stick a hover. */
+.marketing [data-testid="problem-card"] {
+  transition: border-color var(--dur-std) var(--ease-out), box-shadow var(--dur-panel) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .marketing [data-testid="problem-card"]:hover {
+    border-color: rgb(94 234 212 / 0.42);
+    box-shadow: 0 40px 92px -36px rgb(4 18 32 / 0.72);
+  }
+}
+
+/* Compositor hint. Discipline: put it ONLY on the layer motion actually
+   transforms (the tilting plane) — never on the .m-3d stage (perspective
+   already promotes it), never on static content, one or two per card max.
+   Dropped automatically under reduced motion. */
+.marketing .m-will-transform {
+  will-change: transform;
+}
+
+/* Logical tilt origins. Default transform-origin is physical center, which
+   reads wrong when a card tilts from an edge in RTL; these mirror it. */
+.marketing .m-origin-start { transform-origin: 0% 50%; }
+[dir="rtl"] .marketing .m-origin-start { transform-origin: 100% 50%; }
+.marketing .m-origin-center { transform-origin: 50% 50%; }
+
+/* Cinematic auth stage: deep azure-to-midnight studio light. The base and
+   pseudo-element pools are CSS; the ribbons/dust come from the static
+   stage-art.svg image so no filter runs at runtime. */
+.auth-cinema {
+  background:
+    radial-gradient(64% 60% at 32% 38%,
+      #1b5c8e 0%,
+      #11436a 30%,
+      #0a223b 62%,
+      #040b14 100%),
+    linear-gradient(158deg, #081a2f 0%, #050f1d 58%, #071426 100%);
+}
+.auth-cinema::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(54% 46% at 33% 37%,
+      rgb(79 154 232 / 0.26) 0%,
+      rgb(36 92 156 / 0.12) 44%,
+      transparent 74%),
+    radial-gradient(30% 26% at 41% 42%,
+      rgb(223 244 255 / 0.16) 0%,
+      rgb(147 207 255 / 0.06) 48%,
+      transparent 72%),
+    radial-gradient(34% 25% at 52% 64%,
+      rgb(94 234 212 / 0.10) 0%,
+      rgb(14 165 164 / 0.04) 52%,
+      transparent 74%),
+    radial-gradient(42% 30% at 19% 12%,
+      rgb(47 111 228 / 0.13) 0%,
+      transparent 72%);
+  mix-blend-mode: screen;
+}
+
+/* 64px measurement grid, fading before it competes with the copy. */
+.auth-cinema__grid {
+  background-image:
+    linear-gradient(to right, rgb(148 197 255 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 197 255 / 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(84% 78% at 33% 40%, #000 8%, transparent 76%);
+  mask-image: radial-gradient(84% 78% at 33% 40%, #000 8%, transparent 76%);
+}
+
+/* Static film grain: one tiny inline fractal-noise tile, no runtime filter. */
+.auth-cinema__grain {
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='0.5'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.auth-cinema__vignette {
+  background:
+    linear-gradient(180deg,
+      rgb(2 7 13 / 0.10) 0%,
+      transparent 26%,
+      transparent 70%,
+      rgb(1 4 9 / 0.62) 100%),
+    radial-gradient(122% 104% at 37% 42%, transparent 50%, rgb(1 4 9 / 0.55) 100%);
+}
+
+/* Persian/Arabic display copy needs the roomier line-height and no tracking;
+   Latin headlines keep the tight editorial setting. */
+.auth-headline {
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+html[lang="fa"] .auth-headline,
+html[lang="ar"] .auth-headline {
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+/* One slow specimen drift, transform-only. The ribbon overlay stays fixed, so
+   the motion reads as breathing light rather than the whole plate moving. */
+@keyframes auth-tooth-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+.auth-tooth-float {
+  animation: auth-tooth-float 14s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-tooth-float { animation: none; }
+}
+
+/* The form card is a physical porcelain sheet; its top edge catches the studio
+   light with a single 1px teal-to-white seam (no glow, no blur). */
+.auth-sheet-seam {
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgb(94 234 212 / 0.55) 22%,
+    rgb(255 255 255 / 0.72) 50%,
+    rgb(94 234 212 / 0.55) 78%,
+    transparent 100%);
+}
+
+/* --- 1b. Social deck (footer icon buttons) ---------------------------------
+   One flat 48px outline button per platform: a single hairline rounded
+   square with a centered line glyph. Hover and keyboard focus tint the
+   border and glyph cyan over a whisper of cyan wash. No stacked plates,
+   no tilt, no popups — color-only motion, and nothing moves under
+   prefers-reduced-motion. */
+.marketing .m-soc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid var(--m-night-line);
+  border-radius: 14px;
+  color: var(--m-night-body);
+  transition:
+    color var(--dur-std) var(--ease-out),
+    border-color var(--dur-std) var(--ease-out),
+    background-color var(--dur-std) var(--ease-out);
+}
+.marketing .m-soc:hover,
+.marketing .m-soc:focus-visible {
+  color: var(--m-cyan);
+  border-color: color-mix(in srgb, var(--m-cyan) 55%, transparent);
+  background-color: rgb(94 234 212 / 0.08);
+}
+.marketing .m-soc:focus-visible {
+  outline: 2px solid var(--m-cyan);
+  outline-offset: 3px;
+}
+.marketing .m-soc-box {
+  display: grid;
+  place-items: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marketing .m-soc {
+    transition: none;
+  }
+}
+
+/* Floating floor shadow for deck cards (UNO-style grounding, modernized):
+   a small blurred ink ellipse under the card that deepens and spreads on
+   hover. Paint-only — filter blur on a 22px ellipse, never backdrop-blur —
+   and transform/opacity only, so it stays on the compositor. Fine pointers
+   only; taps never stick a shadow, reduced motion drops the transition. */
+.marketing .m-card-floor {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -12px;
+  height: 24px;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgb(4 38 46 / 0.38), transparent 72%);
+  filter: blur(10px);
+  opacity: 0.65;
+  transform: scaleX(0.92);
+  transition: opacity var(--dur-panel) var(--ease-out), transform var(--dur-panel) var(--ease-out);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .marketing .m-3d:hover .m-card-floor {
+    opacity: 0.9;
+    transform: scaleX(1.04);
+  }
+}
+
+/* Glare/highlight overlays: paint-only, never intercept pointer input.
+   Place as the LAST child of the tilted plane so it paints above content.
+   Light cards get a porcelain sheen; midnight cards a cyan studio light.
+   border-radius: inherit follows the card's own rounding. */
+.marketing .m-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    130% 95% at 18% 6%,
+    rgb(255 255 255 / 0.55) 0%,
+    rgb(255 255 255 / 0.14) 30%,
+    transparent 52%
+  );
+  opacity: 0.9;
+}
+.marketing .m-glare-dark {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    130% 95% at 18% 6%,
+    rgb(94 234 212 / 0.22) 0%,
+    rgb(255 255 255 / 0.07) 32%,
+    transparent 56%
+  );
+  opacity: 0.85;
+}
+
+/* Decorative 3D layers (backplanes, wireframes, specular chips): unclickable
+   and unselectable, so text selection on a tilted card only ever grabs real
+   copy and never the scenery. */
+.marketing .m-decor {
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* --- 2. Scroll-driven motion (progressive enhancement) ------------------ */
+
+/* Section reveals. Opt-in on STATIC blocks (section header stacks, card
+   grids). `both` fill: before the entry range the element holds its hidden
+   frame, after it the visible frame — no flash when scrolling back up.
+   Reveal travel is vertical-only, so RTL needs no mirroring. */
+@supports (animation-timeline: view()) {
+  .marketing .m-reveal {
+    animation-name: m-reveal-in;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 62%;
+  }
+  .marketing .m-reveal-soft {
+    animation-name: m-reveal-fade;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+  /* Parallax bands: vertical drift only (RTL-safe), on aria-hidden art
+     layers the lead positions absolutely. Compositor-friendly transform. */
+  .marketing .m-parallax {
+    animation-name: m-parallax-drift;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+    will-change: transform;
+  }
+  @keyframes m-reveal-in {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes m-reveal-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes m-parallax-drift {
+    from { transform: translateY(-16px); }
+    to { transform: translateY(16px); }
+  }
+}
+
+/* Scroll-progress hairline: grows with page progress, fixed to the viewport
+   top above the sticky header. Decorative only (pointer-events: none). RTL
+   grows from the inline-start edge (right). Every declaration lives inside
+   @supports, so unsupported engines render nothing — no unstyled residue. */
+@supports (animation-timeline: scroll()) {
+  .marketing .m-progress {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    height: 2px;
+    background: var(--m-cyan);
+    transform: scaleX(0);
+    transform-origin: 0% 50%;
+    animation: m-progress-fill linear both;
+    animation-timeline: scroll(root);
+    pointer-events: none;
+    z-index: var(--z-toast, 60);
+  }
+  [dir="rtl"] .marketing .m-progress { transform-origin: 100% 50%; }
+  @keyframes m-progress-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+/* --- 3. Below-fold deferral (render cost, vertical-only) ---------------- */
+
+/* content-visibility: auto skips paint/layout of off-screen sections.
+   Safe for the overflow gate: deferred blocks are full-width block boxes
+   with definite inline size (w-full / block flow), so their width is never
+   content-driven and scrollWidth can never grow from deferral. The
+   intrinsic-size estimate only feeds the auto HEIGHT, so the page keeps a
+   stable scrollbar.
+
+   Auto-applied to direct <main> sections from the 3rd onward that are NOT
+   anchor targets ([id]) — anchor targets stay instantly measurable so
+   scroll-mt/anchor landing never jumps on first navigation, and the
+   in-viewport hero/case-preview sections are excluded entirely (contain
+   creates containing blocks/clipping contexts, so fixed/sticky-bearing
+   sections must stay out; the journey viewer lives in #journey, excluded
+   by the [id] guard). Escape hatch: add .m-no-defer to any section that
+   later grows a position:fixed descendant. .m-defer is the explicit
+   opt-in for other below-fold blocks (width-constrained boxes only). */
+@supports (content-visibility: auto) {
+  .marketing .m-defer,
+  .marketing main > section:nth-child(n + 3):not([id]):not(.m-no-defer) {
+    content-visibility: auto;
+    contain-intrinsic-size: 850px;                       /* Chrome 85–97 fallback */
+    contain-intrinsic-size: auto var(--m-defer-h, 850px); /* remembers real size */
+  }
+}
+
+/* --- 4. Reduced-motion authority ---------------------------------------- */
+
+/* Scroll-driven timelines ignore animation-duration (the global kill switch
+   zeroes durations, which cannot stop them), so they get an explicit off.
+   The natural state of every animated class IS its final state (visible,
+   no transform): killing the animation snaps straight to it — nothing can
+   be stranded hidden or mid-pose. Static poses (a resting card tilt) are
+   NOT reset; only motion dies. Smooth-scroll re-assertion is belt-and-
+   suspenders over the existing no-preference gate. */
+@media (prefers-reduced-motion: reduce) {
+  .marketing :is(.m-reveal, .m-reveal-soft, .m-parallax, .m-progress) {
+    animation: none !important;
+    animation-timeline: none !important;
+  }
+  .marketing .m-progress { display: none; }
+  .marketing .m-will-transform { will-change: auto; }
+  html:has(.marketing) { scroll-behavior: auto !important; }
+}
+
+/* ==========================================================================
+   LANDING UTILITY LAYER — digital studio canvas (CSS systems pass).
+   Additive only: every rule is scoped to .marketing / .m-* classes; the
+   workspace app's styles and tokens are untouched. Transform/opacity-only
+   motion, logical properties throughout, all motion dies under
+   prefers-reduced-motion (explicit block at the end + the global kill switch).
+
+   Class contracts (read before composing markup):
+   - .m-pill: standalone glass pill — no padding of its own (compose with
+     Tailwind utilities). .m-pill-night is a MODIFIER: use it WITH .m-pill
+     on midnight surfaces.
+   - .m-pill-nav: flex container whose inner links get pill padding/spacing.
+   - .m-roll: <a class="m-roll" data-t="Label"><span class="m-roll-t">Label</span></a>.
+     data-t MUST equal the visible label text for a seamless duplicate.
+     The duplicate lives in ::after (never in the a11y tree — screen readers
+     see the real label exactly once). Roll is vertical-only → RTL needs no
+     mirroring.
+   - .m-btn / .m-btn-ghost: standalone variants (not combined with each
+     other). Optional .m-btn-arrow child moves in the reading direction.
+     .m-btn-night switches the palette to cyan — use on midnight surfaces.
+   - .m-sheen: MODIFIER on .m-btn / .m-btn-ghost (the sweep is the button's
+     ::after; position/overflow land on the button itself).
+   - .m-marquee: render ONE copy of the items inside .m-marquee-track, then
+     repeat that copy EXACTLY once more — translateX(-50%) needs two
+     identical halves for a seamless loop.
+   - .m-select-frame: mount-time one-shot border draw (pure CSS, no JS).
+     Corners are .m-corner children with .m-corner-tl/tr/bl/br. The frame's
+     resting state IS its final state (fully drawn), so killing the
+     animation can never strand it mid-draw.
+   - .m-dim-tag / .m-mono-label: Latin-oriented mono measurement labels;
+     letter-spacing + uppercase are stripped on fa/ar like the house eyebrow.
+
+   One-shot signature choreography (mount time):
+     0.00s  frame ::before starts drawing (0.6s, cubic-bezier(0.6, 0.1, 0.2, 1))
+     0.58s  corner TL pops (0.45s, cubic-bezier(0.3, 1.5, 0.5, 1), ~1.12 overshoot)
+     0.66s  corner TR pops
+     0.74s  corner BL pops
+     0.82s  corner BR pops → everything settled by ~1.27s
+   Loops: marquee 26s linear (paused on :hover); float 7s / float-slow 9s.
+   ========================================================================== */
+
+/* --- 1. Glass pill + pill nav ------------------------------------------- */
+
+.marketing .m-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: 999px;
+  border: 1px solid rgb(10 10 10 / 0.08);
+  background: rgb(255 255 255 / 0.72);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 8px 24px -12px rgb(8 59 61 / 0.25),
+    inset 0 1px 0 rgb(255 255 255 / 0.7);
+  color: var(--m-ink);
+}
+.marketing .m-pill.m-pill-night {
+  border-color: var(--m-night-line);
+  background: rgb(13 33 64 / 0.55);
+  color: var(--m-night-ink);
+  box-shadow:
+    0 8px 24px -12px rgb(0 0 0 / 0.5),
+    inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+/* Pill nav container: inner links get pill padding so hover washes (if any)
+   hug the rounded shape. */
+.marketing .m-pill-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.375rem;
+}
+.marketing .m-pill-nav > :where(a, button, .m-roll) {
+  padding-block: 0.5rem;
+  padding-inline: 0.875rem;
+  border-radius: 999px;
+}
+/* Hover/focus wash hugs each pill: currentColor-mix adapts to light and
+   midnight pills with one rule (no separate night variant), and keyboard
+   users get the same affordance as pointer users. Descendant scope also
+   covers the More toggle and its menu items. */
+.marketing .m-pill-nav :where(a, button, .m-roll):is(:hover, :focus-visible) {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+/* --- 2. Text-roll nav link ---------------------------------------------- */
+
+/* The label is duplicated by ::after via attr(data-t). Both copies share the
+   exact same line box (same font/line-height). The resting copy sits exactly
+   one full step below the text (its own height + the pill's 0.5rem block
+   padding), so overflow clips it completely; on hover/focus each copy travels
+   that same step, landing pixel-aligned. Vertical axis only — RTL needs no
+   mirroring. Keep the 0.5rem values in sync with the pill-nav link padding
+   (.m-pill-nav > :where(...) above) or the swap drifts off-center. */
+.marketing .m-roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  padding-block: 0.5rem;
+  padding-inline: 0.875rem;
+  line-height: 1.4;
+}
+.marketing .m-roll-t {
+  display: inline-block;
+  transition: transform var(--dur-panel) var(--ease-out);
+}
+.marketing .m-roll::after {
+  content: attr(data-t);
+  position: absolute;
+  /* Align with the visible text, not the padding-box top (see note above). */
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  display: block;
+  text-align: inherit;
+  transition: transform var(--dur-panel) var(--ease-out);
+  transform: translateY(calc(100% + 0.5rem));
+}
+.marketing .m-roll:hover > .m-roll-t,
+.marketing .m-roll:focus-visible > .m-roll-t {
+  transform: translateY(calc(-100% - 0.5rem));
+}
+.marketing .m-roll:hover::after,
+.marketing .m-roll:focus-visible::after {
+  transform: translateY(0);
+}
+
+/* --- 3. Primary pill button --------------------------------------------- */
+
+.marketing :is(.m-btn, .m-btn-ghost) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 14px 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+}
+.marketing .m-btn {
+  background: var(--m-teal);
+  color: #ffffff;
+  /* Tactile keycap stack: two hard teal edges + one soft ambient. :active
+     compresses the stack and drops the face 3px via the independent
+     `translate` property (compositor-only, never fights `transform`). */
+  box-shadow:
+    0 2px 0 0 #0a5b5e,
+    0 4px 0 0 var(--m-teal-deep),
+    0 8px 18px -10px rgb(8 59 61 / 0.55);
+  transition:
+    box-shadow var(--dur-std) var(--ease-out),
+    background-color var(--dur-std) var(--ease-out),
+    border-color var(--dur-std) var(--ease-out),
+    color var(--dur-std) var(--ease-out),
+    translate var(--dur-micro) var(--ease-out);
+}
+.marketing .m-btn:hover {
+  background: var(--m-teal-deep);
+  box-shadow:
+    0 2px 0 0 #0a5b5e,
+    0 4px 0 0 var(--m-teal-deep),
+    0 8px 18px -10px rgb(8 59 61 / 0.55);
+}
+.marketing .m-btn:active {
+  translate: 0 3px;
+  box-shadow:
+    0 1px 0 0 #0a5b5e,
+    0 2px 0 0 var(--m-teal-deep),
+    0 4px 10px -8px rgb(8 59 61 / 0.5);
+}
+.marketing .m-btn .m-btn-arrow {
+  display: inline-flex;
+  transition: transform var(--dur-panel) var(--ease-out);
+}
+.marketing .m-btn:hover .m-btn-arrow {
+  transform: translateX(3px);
+}
+[dir="rtl"] .marketing .m-btn:hover .m-btn-arrow {
+  transform: translateX(-3px);
+}
+/* Midnight palette: cyan chip with deep ink text (keeps 4.5:1+ contrast). */
+.marketing .m-btn.m-btn-night {
+  background: var(--m-cyan);
+  color: #06263b;
+  box-shadow:
+    0 2px 0 0 #0ea5a4,
+    0 4px 0 0 var(--m-teal-deep),
+    0 8px 18px -10px rgb(0 0 0 / 0.6);
+}
+.marketing .m-btn.m-btn-night:hover {
+  background: #ffffff;
+  color: #06263b;
+  box-shadow:
+    0 2px 0 0 #0ea5a4,
+    0 4px 0 0 var(--m-teal-deep),
+    0 8px 18px -10px rgb(0 0 0 / 0.6);
+}
+.marketing .m-btn.m-btn-night:active {
+  translate: 0 3px;
+  box-shadow:
+    0 1px 0 0 #0ea5a4,
+    0 2px 0 0 var(--m-teal-deep),
+    0 4px 10px -8px rgb(0 0 0 / 0.55);
+}
+/* Focus: re-assert the resting shadow UNDER the marketing glow ring (the
+   shared marketing rule's box-shadow would otherwise replace it). Ring color
+   stays backdrop-aware via --m-focus (cyan on night, teal on light). */
+.marketing .m-btn:focus-visible {
+  outline: 2px solid var(--m-focus, var(--m-teal));
+  outline-offset: 3px;
+  box-shadow:
+    0 2px 0 0 #0a5b5e,
+    0 4px 0 0 var(--m-teal-deep),
+    0 8px 18px -10px rgb(8 59 61 / 0.55),
+    0 0 0 4px var(--m-focus-glow, transparent);
+}
+.marketing .m-btn.m-btn-night:focus-visible {
+  outline-color: var(--m-cyan);
+  box-shadow:
+    0 2px 0 0 #0ea5a4,
+    0 4px 0 0 var(--m-teal-deep),
+    0 8px 18px -10px rgb(0 0 0 / 0.6),
+    0 0 0 4px var(--m-focus-glow, transparent);
+}
+
+/* --- 4. Ghost outline button -------------------------------------------- */
+
+.marketing .m-btn-ghost {
+  border-width: 1.5px;
+  border-color: rgb(10 10 10 / 0.85);
+  background: transparent;
+  color: var(--m-ink);
+  box-shadow: none;
+  transition:
+    background-color var(--dur-std) var(--ease-out),
+    border-color var(--dur-std) var(--ease-out),
+    color var(--dur-std) var(--ease-out),
+    box-shadow var(--dur-std) var(--ease-out),
+    translate var(--dur-micro) var(--ease-out);
+}
+.marketing .m-btn-ghost:hover {
+  background: var(--m-ink);
+  border-color: var(--m-ink);
+  color: var(--m-paper);
+}
+/* Ghost press: transparent face takes no hard-stop stack, so the tactile
+   cue is the 2px drop alone. */
+.marketing .m-btn-ghost:active {
+  translate: 0 2px;
+}
+.marketing .m-btn-ghost.m-btn-night {
+  border-color: rgb(238 244 255 / 0.8);
+  color: var(--m-night-ink);
+}
+.marketing .m-btn-ghost.m-btn-night:hover {
+  background: rgb(255 255 255 / 0.1);
+  border-color: var(--m-cyan);
+  color: var(--m-night-ink);
+}
+.marketing .m-btn-ghost:focus-visible {
+  outline: 2px solid var(--m-focus, var(--m-teal));
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--m-focus-glow, transparent);
+}
+.marketing .m-btn-ghost.m-btn-night:focus-visible {
+  outline-color: var(--m-cyan);
+}
+
+/* --- 5. Sheen sweep (modifier on .m-btn / .m-btn-ghost) ------------------ */
+
+/* One-shot diagonal light sweep on hover; the ::after lives on the BUTTON
+   (position/overflow here), never intercepts pointer input, and its resting
+   state is opacity 0 — killing the animation leaves nothing behind. */
+.marketing :is(.m-btn, .m-btn-ghost).m-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.marketing :is(.m-btn, .m-btn-ghost).m-sheen::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 40%;
+  background: linear-gradient(100deg, transparent 0%, rgb(255 255 255 / 0.45) 50%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+}
+.marketing :is(.m-btn, .m-btn-ghost).m-sheen:hover::after {
+  animation: m-sheen-sweep 0.6s var(--ease-out) both;
+}
+[dir="rtl"] .marketing :is(.m-btn, .m-btn-ghost).m-sheen:hover::after {
+  animation-name: m-sheen-sweep-rtl;
+}
+@keyframes m-sheen-sweep {
+  0% { opacity: 0; transform: translateX(-170%) skewX(-16deg); }
+  12% { opacity: 0.5; }
+  88% { opacity: 0.5; }
+  100% { opacity: 0; transform: translateX(170%) skewX(-16deg); }
+}
+@keyframes m-sheen-sweep-rtl {
+  0% { opacity: 0; transform: translateX(170%) skewX(-16deg); }
+  12% { opacity: 0.5; }
+  88% { opacity: 0.5; }
+  100% { opacity: 0; transform: translateX(-170%) skewX(-16deg); }
+}
+
+/* --- 6. Infinite marquee ------------------------------------------------- */
+
+/* Track holds exactly two identical copies of the content (width max-content);
+   translateX(-50%) lands copy 2 where copy 1 started → seamless loop.
+   Direction is deliberately the same in LTR and RTL (spec): translateX works
+   visually in both. */
+.marketing .m-marquee {
+  overflow-x: hidden;
+  /* Pause affordance: pointer cursor + symmetric edge fades (RTL-safe) so
+     items glide out under a soft fade instead of clipping at the rail. */
+  cursor: pointer;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.marketing .m-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: m-marquee-scroll 26s linear infinite;
+}
+/* GSAP-driven rails stand the CSS keyframes down (never double-driven). */
+.marketing .m-marquee-track[data-gs-driven] {
+  animation: none;
+}
+/* Pause on hover AND keyboard focus-within (any focusable child keeps the
+   row still for reading). */
+.marketing .m-marquee:is(:hover, :focus-within) .m-marquee-track {
+  animation-play-state: paused;
+}
+.marketing .m-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding-inline: 1.25rem;
+}
+.marketing .m-marquee-item::after {
+  content: "✦";
+  color: var(--m-cyan);
+  margin-inline-start: 2.5rem;
+  font-size: 0.85em;
+}
+/* No trailing separator before the loop seam. */
+.marketing .m-marquee-item:last-child::after {
+  content: none;
+}
+@keyframes m-marquee-scroll {
+  to { transform: translateX(-50%); }
+}
+
+/* --- 7. Selection frame + corner handles --------------------------------- */
+
+/* The ::before border is revealed by a one-shot clip-path draw. fill-mode
+   `both` means the resting state AFTER the draw IS the final state (fully
+   drawn) — reduced motion or a killed animation snaps to complete. */
+.marketing .m-select-frame {
+  position: relative;
+}
+.marketing .m-select-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--m-cyan) 55%, transparent);
+  border-radius: 0.35rem;
+  clip-path: inset(0 100% 0 0);
+  animation: m-select-draw 0.6s cubic-bezier(0.6, 0.1, 0.2, 1) both;
+  pointer-events: none;
+}
+[dir="rtl"] .marketing .m-select-frame::before {
+  clip-path: inset(0 0 0 100%);
+  animation-name: m-select-draw-rtl;
+}
+@keyframes m-select-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes m-select-draw-rtl {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* Corner handles: 10px squares straddling the frame border, spring pop-in
+   staggered to land just after the frame finishes drawing. fill `both` keeps
+   them invisible (opacity 0, scale 0.3) through their delays. */
+.marketing .m-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: #ffffff;
+  border: 1.5px solid var(--m-cyan);
+  pointer-events: none;
+  animation: m-corner-pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.marketing .m-corner-tl {
+  inset-block-start: -5px;
+  inset-inline-start: -5px;
+  animation-delay: 0.58s;
+}
+.marketing .m-corner-tr {
+  inset-block-start: -5px;
+  inset-inline-end: -5px;
+  animation-delay: 0.66s;
+}
+.marketing .m-corner-bl {
+  inset-block-end: -5px;
+  inset-inline-start: -5px;
+  animation-delay: 0.74s;
+}
+.marketing .m-corner-br {
+  inset-block-end: -5px;
+  inset-inline-end: -5px;
+  animation-delay: 0.82s;
+}
+@keyframes m-corner-pop {
+  0% { opacity: 0; transform: scale(0.3); }
+  55% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* --- 8. Float, guides, mono labels --------------------------------------- */
+
+.marketing .m-float {
+  animation: m-float-drift 7s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.marketing .m-float-slow {
+  animation: m-float-drift 9s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes m-float-drift {
+  from { transform: translateY(-7px); }
+  to { transform: translateY(7px); }
+}
+
+/* Dashed cyan measurement guides: base is a positioned, paint-only line;
+   v/h variants span the positioning context on their own axis. */
+.marketing .m-guide {
+  position: absolute;
+  border: 0 dashed var(--m-cyan);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.marketing .m-guide-v {
+  inset-block: 0;
+  width: 1px;
+  border-inline-start: 1px dashed var(--m-cyan);
+}
+.marketing .m-guide-h {
+  inset-inline: 0;
+  height: 1px;
+  border-block-start: 1px dashed var(--m-cyan);
+}
+
+/* Mono dimension labels. --m-mono doesn't exist yet, so the stack falls back
+   to the ui-monospace family; if the lead adds a --m-mono token later these
+   classes pick it up with no edits. */
+.marketing .m-dim-tag {
+  display: inline-block;
+  font-family: var(--m-mono, ui-monospace, "SF Mono", "Cascadia Mono", Consolas, Menlo, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: var(--m-teal-deep);
+  background: var(--m-paper);
+  border: 1px solid var(--m-cyan);
+  border-radius: 5px;
+  padding: 2px 8px;
+}
+.marketing .m-mono-label {
+  font-family: var(--m-mono, ui-monospace, "SF Mono", "Cascadia Mono", Consolas, Menlo, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: var(--m-teal-deep);
+}
+/* Cyan mono label on midnight surfaces (matches the focus-backdrop pattern). */
+.marketing :is(.m-night, [class*="m-night"], > header) .m-mono-label {
+  color: var(--m-cyan);
+}
+/* Persian/Arabic: tracking breaks joins and uppercase is a no-op — strip
+   both, exactly like the house .m-eyebrow guard. */
+html[lang="fa"] .marketing :is(.m-dim-tag, .m-mono-label),
+html[lang="ar"] .marketing :is(.m-dim-tag, .m-mono-label) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* --- 9. Coarse pointers: no hover-dependent motion ----------------------- */
+
+/* Touch: hover states stick after a tap, so every hover-only effect goes
+   static. Colors stay interactive (instant), geometry never moves. */
+@media (hover: none) {
+  .marketing .m-roll:hover > .m-roll-t,
+  .marketing .m-roll:hover::after {
+    transform: none;
+  }
+  .marketing .m-btn:hover {
+    transform: none;
+  }
+  .marketing :is(.m-btn, .m-btn-ghost).m-sheen:hover::after {
+    animation: none;
+  }
+}
+
+/* --- 10. Reduced-motion authority ---------------------------------------- */
+
+/* Every animated class's natural state IS its final state: the marquee is a
+   static clipped row, the selection frame is fully drawn, the corners sit
+   visible, the roll shows its resting label, the button stays level and the
+   sheen never appears. Color-only feedback survives on .m-btn/.m-btn-ghost. */
+@media (prefers-reduced-motion: reduce) {
+  .marketing .m-roll > .m-roll-t,
+  .marketing .m-roll::after {
+    transition: none !important;
+  }
+  .marketing .m-roll:hover > .m-roll-t,
+  .marketing .m-roll:hover::after,
+  .marketing .m-roll:focus-visible > .m-roll-t,
+  .marketing .m-roll:focus-visible::after {
+    transform: none !important;
+  }
+  .marketing :is(.m-btn, .m-btn-ghost) {
+    transition-property: background-color, border-color, color, box-shadow !important;
+  }
+  .marketing :is(.m-btn, .m-btn-ghost):hover,
+  .marketing :is(.m-btn, .m-btn-ghost):active {
+    transform: none !important;
+  }
+  .marketing .m-btn:hover .m-btn-arrow,
+  [dir="rtl"] .marketing .m-btn:hover .m-btn-arrow {
+    transform: none !important;
+  }
+  .marketing :is(.m-btn, .m-btn-ghost).m-sheen::after,
+  .marketing :is(.m-btn, .m-btn-ghost).m-sheen:hover::after {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+  .marketing .m-marquee-track {
+    /* Product decision (owner-requested 2026-11-14): same slow-drift rule as
+       .dl-slider — the credibility strip never degrades to a scrollbar row. */
+    animation-duration: 90s;
+    will-change: auto;
+  }
+  .marketing .m-marquee {
+    overflow-x: hidden;
+    scrollbar-width: none;
+  }
+  .marketing .m-marquee::-webkit-scrollbar {
+    display: none;
+  }
+  .marketing .m-select-frame::before {
+    animation: none !important;
+    clip-path: inset(0 0 0 0) !important;
+  }
+  .marketing .m-corner {
+    animation: none !important;
+  }
+  .marketing :is(.m-float, .m-float-slow) {
+    animation: none !important;
+    will-change: auto;
+  }
+}
+
+/* ==========================================================================
+   ORIEL WARMTH — distilled studio tokens (append-only, 2026-11-15).
+   Distilled from the oriel-studio film-like template (warm human voice,
+   pastel-per-scene calm, magnetic motion, reduced-motion stacked fallback,
+   play-only-while-visible media). Only what fits the clinical
+   porcelain/teal/midnight system is admitted here; everything else is
+   deliberately rejected (see list at the end). No existing token is
+   renamed or removed. New tokens are inert until a component opts in.
+   Rules for any use: transform/opacity only, existing --dur-* durations,
+   existing reduced-motion kill switches apply, 44px targets untouched.
+   ========================================================================== */
+
+:root {
+  /* Human easing curve. Encodes the template's rolling-text/magnetic ease
+     (.or-roll-t .5s cubic-bezier(.3,.7,.2,1), .or-car-title rise). Sibling
+     of --ease-out, not a replacement: use for marketing editorial reveals
+     on transform/opacity only, with house durations. */
+  --ease-human: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.marketing {
+  /* Warm paper tint, MARKETING ONLY. Encodes the template's pastel-per-scene
+     calm (--or-warm #f6f3f1) remapped into the porcelain family. Alternate
+     editorial band background; never on app surfaces. Text on it keeps
+     house inks (--m-ink/--m-body). */
+  --m-paper-warm: #f7f4ef;
+  /* Editorial display scale step. Encodes the template's film-like hero
+     measure (single-thesis display line, max ~58ch). Stays inside the
+     documented Display H1 range (2.7-4rem); Latin tight tracking and
+     fa/ar zero-tracking guards on .m-display apply unchanged. */
+  --m-display-hero: clamp(2.75rem, 2rem + 3.5vw, 4rem);
+}
+
+/* Deliberately rejected from the template (do not reintroduce):
+   - pastel-per-scene hues (mint/lilac/blush): new brand hues, banned by
+     DESIGN.md color rule 1. Only the neutral warm paper above is admitted.
+   - generic gradients (brushed-metal pills, menu wash, reel light pools):
+     banned AI-gradient language; midnight atmosphere tokens stay as-is.
+   - badge/tag rails and slot-machine pills: badge-soup anti-pattern.
+   - scrubbed GSAP scene engine, wheel hijack, magnetic cursor, perpetual
+     micro-motion loops: app motion stays one-shot transform/opacity with
+     reduced-motion off; marketing already owns its motion contract.
+   - play-only-while-visible media: JS behavior, not a token; already
+     covered by existing landing media handling and reduced-motion rules.
+   - display faces and fixed tracking: house stacks (Manrope/Vazirmatn/Noto
+     Sans Arabic/Inter) and script-aware tracking guards are untouched. */
+
+/* --- Shell overrides that must beat Tailwind utilities --------------------
+   Utilities live in @layer utilities, which outranks @layer components no
+   matter the selector specificity. These two rules stay unlayered so the
+   navy sidebar keeps readable hover states (white text on --side-hover) and
+   a visible focus ring instead of the near-white utility background. */
+.shell-side .sidebar-link:hover:not(.is-active) {
+  background: var(--side-hover);
+}
+.shell-side :focus-visible {
+  outline-color: var(--side-ink);
+}
+
+/* --- RTL correctness overrides (unlayered so utilities cannot win) --------
+   1) .tnum is an LTR island for identifiers, but forcing direction:ltr on a
+      localized Jalali date reorders its tokens ("?? ???? ????"). Plaintext
+      bidi lets each span choose: Latin-first codes stay LTR, Persian dates
+      keep RTL word order.
+   2) Tailwind tracking/uppercase utilities must never reach Persian/Arabic
+      (letter-spacing breaks glyph joins). The marketing-only guard missed the
+      app shell, headings and labels. */
+html[lang="fa"] .tnum:not([dir="ltr"]),
+html[lang="ar"] .tnum:not([dir="ltr"]) {
+  direction: inherit;
+  unicode-bidi: plaintext;
+}
+/* An explicit dir="ltr" on a .tnum island (currency, e-mail, URL inputs) is a
+   deliberate author decision and must beat the RTL default above. */
+html[lang="fa"] .tnum[dir="ltr"],
+html[lang="ar"] .tnum[dir="ltr"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[lang="fa"] [class*="tracking-"],
+html[lang="ar"] [class*="tracking-"] {
+  letter-spacing: normal;
+}
+html[lang="fa"] [class~="uppercase"],
+html[lang="ar"] [class~="uppercase"] {
+  text-transform: none;
+}
+
+/* --- Authentication sheet stays porcelain in every theme ------------------
+   The sign-in card is a physical "work sheet" in the product story; letting
+   dark mode turn it into a low-contrast navy panel broke that metaphor and
+   the form's readability. Scope the light token set to the sheet only, so the
+   stage behind it keeps the active theme while the card stays porcelain. */
+.auth-sheet {
+  --bg: #f2f5f9;
+  --bg-deep: #e3e9f1;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-tint: #eef3fa;
+  --surface-2: #e4ecfa;
+  --ink: #141b18;
+  --ink-2: #5b6b7c;
+  /* #5f6f81 cleared AA on white but measured 4.33:1 on --accent-soft and
+     4.41:1 on --warn-soft. One step darker clears the tinted cards (4.68 /
+     4.76) without touching the core ink steps. */
+  --ink-3: #5a6a7b;
+  --border: #dce3ec;
+  --border-strong: #b4cbde;
+  --accent: #1d52de;
+  --accent-ink: #164bd8;
+  --accent-soft: #e3ecfd;
+  --on-accent: #ffffff;
+  --craft: #8a5a0d;
+  --craft-soft: #f7ecd4;
+  --ok: #177245;
+  --ok-soft: #e2f2e8;
+  --warn: #95570f;
+  --warn-soft: #f9ecd6;
+  --err: #b03240;
+  --err-soft: #f9e3e6;
+  --on-err: #ffffff;
+  --info: #2764b6;
+  --info-soft: #e3ecfd;
+  color-scheme: light;
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------------------
+   Print: case presentation
+   The app shell (sidebar, top bar, bottom nav) must never print, the
+   presentation is a single-column document at page width, and every section
+   the screen shows as a tab is printed in order. Cards keep their labels on
+   one page; long tables are allowed to break between rows.
+   --------------------------------------------------------------------------- */
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  #app-sidebar,
+  #app-topbar,
+  #app-topbar-mobile,
+  #app-bottomnav {
+    display: none !important;
+  }
+
+  main#main-content,
+  .route-surface {
+    padding: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  /* Presentation document layout. */
+  .pres-print-grid {
+    display: block !important;
+  }
+
+  .pres-print-main {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .pres-print-main > * + * {
+    margin-top: 8mm;
+  }
+
+  .pres-print-main section {
+    box-shadow: none !important;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .pres-print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  /* Keep the case/patient header with the first content block. */
+  main#main-content h1 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}

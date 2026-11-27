@@ -1,0 +1,3 @@
+# Concurrency & Idempotency Test Report (Batch104)
+
+DB-arbitered races (never timing-based): invitation 4-way accept → exactly 1 membership (B97-FLAKE-01 watch: 2nd transient occurrence this batch in full-suite load; 1/1 + 17/17 + full 559 green around it; message uncaptured — gap recorded, no weakening); payment double-submit → replay-or-409; reservation Serializable + opKey replay; dual-relay/dual-runner exact-once; poison dead-letter + replay identity; refresh-token single rotation; no-orphan payment. Each asserts: one valid effect, RowVersion behavior, unique-constraint behavior, correct 409 mapping, persisted state, safe retry. No blind retries of non-idempotent ops anywhere.

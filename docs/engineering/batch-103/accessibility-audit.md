@@ -1,0 +1,3 @@
+# Accessibility Audit (Batch103 — manual, prioritized, no compliance claims)
+
+Verified: semantic landmarks/headings; named controls (labels, aria-labels on teeth/palette); focus order natural; drawer focus-restore (Phase 70); dialog Escape + role=alert errors; visible focus; non-color status (Pill text + StatusText); table semantics; chart text alternatives (codes + line lists + aside); reduced-motion honored; 44px+ targets; zoom-safe relative units. Register (priority): P2 screen-reader full pass (human, open); P3 chunk-size/parse-cost watch items. No divergent behavior introduced; optimizations added none that could hide states.

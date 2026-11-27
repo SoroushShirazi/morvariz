@@ -1,0 +1,3 @@
+# Batch101–102 Frontend Reconciliation (Batch103)
+
+Re-read: backend architecture report, service responsibility catalog, method handbook, use-case map, API contracts, entity/table catalog, persistence/relationship docs, query/pagination review, tenant filter audit, tech debt. Spot-verified against frontend source: route→service→store chains match endpoint maps; SaasPage fields ⊆ SubscriptionDetails (no invented fields; extra backend fields unread); CaseDetail fields match backend details under camelCase policy; `perm:*` gates in UI mirror backend policies (server re-checks). No contract drift found. No backend change needed; no frontend change needed. Mismatches: none (register records zero open contract issues).

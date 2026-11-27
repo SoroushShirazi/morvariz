@@ -1,0 +1,3 @@
+# Previous Batch Reconciliation (Batch104 — verified, not assumed)
+
+Batch100: 2 arch guardrails (Application↛EF, Api↛OperationsDbContext) — green 10/10 this batch; no other product change. Batch101: service inventory verified (spot re-grep counts match); no refactors performed (register stands). Batch102: model clean (`has-pending-model-changes` clean lineage; schema 149/26 unchanged). Batch103: contracts unchanged (no backend change); frontend tsc/unit/build green this batch. Flake watch carried: occurrence #2 this batch (see flaky-test-register). Nothing was assumed complete without execution.

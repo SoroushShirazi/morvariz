@@ -1,0 +1,3 @@
+# Custom Hook Catalog (Batch103 — each: purpose/inputs/outputs/side-effects/cleanup/consumers/tests)
+
+useApi<T>(path|null): GET + loading/error/data + refresh; cancelled-flag; consumers: every read view; tests: mocked + real suites assert triple states. useMutation: busy/error run wrapper (duplicate-submit guard); consumers: all forms; tests: mocked submit flows. useAuth: session/memberships/ready/logout; consumers: gate/nav. useLang/useTheme/useDisplayPrefs: locale/theme/display prefs + persistence; consumers: shell + pages. RequireSession: gate redirect. Session boot: silent refresh once. No unrelated responsibilities; no stale closures (deps explicit; ref-mirror for rAF); no missing cleanup (abort + unmount flags + viewport teardown); no hidden logic.

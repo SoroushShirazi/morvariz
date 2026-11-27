@@ -1,0 +1,1 @@
+# Supplier Performance Metrics (Batch90 — actual)\n\n- Composes `SupplierIntelService` + discrepancy rows: ordered/received quantities, matched receipts, recorded discrepancies, short-closed orders.\n- Each metric carries unit/basis/window/exclusions; no on-time scores (no promised dates), no rankings, subjective notes kept separate from facts.\n

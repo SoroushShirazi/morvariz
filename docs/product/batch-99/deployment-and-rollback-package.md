@@ -1,0 +1,3 @@
+# Deployment & Rollback Package (Batch99 — documentation only, scripts not run)
+
+Preconditions: authorized owner, artifact + checksum, target env, secrets present, DB backup taken, migration plan. Steps: stop writers → backup → publish binaries → explicit `--migrate` → health/live+ready green → smoke (login, info, ops health) → logs check. Failure: stop, preserve logs/DB state, forward-fix. Rollback split: app binaries (revert), config (revert), database (forward recovery only — no binary rollback reverses schema), filestore (restore with matching backup), integrations (sandbox disable). No rollback tested; no promise of simple rollback.

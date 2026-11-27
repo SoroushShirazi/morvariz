@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="specimen-front" viewBox="0 0 470 630" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="specimen-filament" gradientUnits="userSpaceOnUse" x1="24" y1="420" x2="452" y2="382">
+          <stop offset="0" stop-color="#5eead4" stop-opacity="0"/>
+          <stop offset="0.24" stop-color="#8ff4ea" stop-opacity="0.55"/>
+          <stop offset="0.56" stop-color="#ffffff" stop-opacity="0.9"/>
+          <stop offset="0.82" stop-color="#9fd9ff" stop-opacity="0.45"/>
+          <stop offset="1" stop-color="#9fd9ff" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="specimen-front-blur" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="7"/>
+        </filter>
+      </defs>
+      <path d="M 6 438 C 106 482 248 486 362 444 C 404 430 432 414 456 396"
+            fill="none" stroke="url(#specimen-filament)" stroke-width="10" opacity="0.20" filter="url(#specimen-front-blur)"/>
+      <path d="M 6 438 C 106 482 248 486 362 444 C 404 430 432 414 456 396"
+            fill="none" stroke="url(#specimen-filament)" stroke-width="1.1" opacity="0.62"/>
+      <circle cx="404" cy="427" r="2.1" fill="#eafffd" opacity="0.55"/>
+    </svg>

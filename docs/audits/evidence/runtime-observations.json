@@ -1,0 +1,302 @@
+{
+  "pages": [
+    {
+      "name": "current-home-1440",
+      "url": "http://127.0.0.1:5173/org/7f7badc3-f32a-42ba-d89a-08df37273d23",
+      "label": "Dashboard",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\nWORKSPACE\nHome\nWorkbench\nGovernance\nDENTAL CASES\nCases\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION & OPERATIONS\nProduction\nEquipment\nDigital Twin\nShipments\nInventory\nProcurement\nCOMMERCIAL & FINANCE\nPrice lists\nFinance\nSubscription\nReports\n"
+    },
+    {
+      "name": "current-cases-1440",
+      "url": "http://127.0.0.1:5173/org/7f7badc3-f32a-42ba-d89a-08df37273d23/cases",
+      "label": "Cases",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nDENTAL CASES\nCases\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION & OPERATIONS\nProduction\nEquipment\nDigital Twin\nShipments\nInventory\nProcurement\nCOMMERCIAL & FINANCE\nPrice lists\nF"
+    },
+    {
+      "name": "current-case-detail-1440",
+      "url": "http://127.0.0.1:5173/org/7f7badc3-f32a-42ba-d89a-08df37273d23/cases/bdd51dd4-b14f-4c5a-579b-08df37273d52",
+      "label": "Case detail",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nDENTAL CASES\nCases\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION & OPERATIONS\nProduction\nEquipment\nDigital Twin\nShipments\nInventory\nProcurement\nCOMMERCIAL & FINANCE\nPrice lists\nF"
+    },
+    {
+      "name": "current-design-1440",
+      "url": "http://127.0.0.1:5173/org/7f7badc3-f32a-42ba-d89a-08df37273d23/design/bdd51dd4-b14f-4c5a-579b-08df37273d52",
+      "label": "Restoration design",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nCases\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nDENTAL CASES\nCases\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION & OPERATIONS\nProduction\nEquipment\nDigital Twin\nShipments\nInventory\nProcurement\nCOMMERCIAL & FINANCE\nPrice l"
+    },
+    {
+      "name": "current-production-1440",
+      "url": "http://127.0.0.1:5173/org/7f7badc3-f32a-42ba-d89a-08df37273d23/production",
+      "label": "Production",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nCases\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nDENTAL CASES\nCases\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION & OPERATIONS\nProduction\nEquipment\nDigital Twin\nShipments\nInventory\nProcurement\nCOMMERCIAL & FINANCE\nPrice l"
+    },
+    {
+      "name": "current-queue-1440",
+      "url": "http://127.0.0.1:5173/org/7f7badc3-f32a-42ba-d89a-08df37273d23/queue",
+      "label": "Work queue",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nProduction\nCases\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nDENTAL CASES\nCases\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION & OPERATIONS\nProduction\nEquipment\nDigital Twin\nShipments\nInventory\nProcurement\nCOMMERCIAL & FINA"
+    },
+    {
+      "name": "current-studio-1440",
+      "url": "http://127.0.0.1:5173/org/7f7badc3-f32a-42ba-d89a-08df37273d23/studio",
+      "label": "Digital studio",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nWork queue\nProduction\nCases\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nDENTAL CASES\nCases\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION & OPERATIONS\nProduction\nEquipment\nDigital Twin\nShipments\nInventory\nProcurement\nCOMMER"
+    },
+    {
+      "name": "current-inventory-1440",
+      "url": "http://127.0.0.1:5173/org/7f7badc3-f32a-42ba-d89a-08df37273d23/inventory",
+      "label": "Inventory",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nDigital Studio\nWork queue\nProduction\nCases\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nDENTAL CASES\nCases\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION & OPERATIONS\nProduction\nEquipment\nDigital Twin\nShipments\nInventory\nPro"
+    },
+    {
+      "name": "current-equipment-1440",
+      "url": "http://127.0.0.1:5173/org/7f7badc3-f32a-42ba-d89a-08df37273d23/equipment",
+      "label": "Equipment",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nInventory\nDigital Studio\nWork queue\nProduction\nCases\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nDENTAL CASES\nCases\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION & OPERATIONS\nProduction\nEquipment\nDigital Twin\nShipments\nInv"
+    },
+    {
+      "name": "current-quality-1440",
+      "url": "http://127.0.0.1:5173/org/7f7badc3-f32a-42ba-d89a-08df37273d23/quality-center",
+      "label": "Quality",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nInventory\nDigital Studio\nWork queue\nProduction\nCases\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nDENTAL CASES\nCases\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION & OPERATIONS\nProduction\nEquipment\nDigital Twin\nShipments\nInv"
+    },
+    {
+      "name": "current-analytics-1440",
+      "url": "http://127.0.0.1:5173/org/7f7badc3-f32a-42ba-d89a-08df37273d23/analytics",
+      "label": "Analytics",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nInventory\nDigital Studio\nWork queue\nProduction\nCases\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nDENTAL CASES\nCases\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION & OPERATIONS\nProduction\nEquipment\nDigital Twin\nShipments\nInv"
+    },
+    {
+      "name": "current-notifications-1440",
+      "url": "http://127.0.0.1:5173/org/7f7badc3-f32a-42ba-d89a-08df37273d23/notifications",
+      "label": "Notifications",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nInventory\nDigital Studio\nWork queue\nProduction\nCases\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nDENTAL CASES\nCases\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION & OPERATIONS\nProduction\nEquipment\nDigital Twin\nShipments\nInv"
+    },
+    {
+      "name": "current-enterprise-1440",
+      "url": "http://127.0.0.1:5173/org/7f7badc3-f32a-42ba-d89a-08df37273d23/enterprise",
+      "label": "Enterprise",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nInventory\nDigital Studio\nWork queue\nProduction\nCases\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nDENTAL CASES\nCases\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION & OPERATIONS\nProduction\nEquipment\nDigital Twin\nShipments\nInv"
+    },
+    {
+      "name": "current-twin-1440",
+      "url": "http://127.0.0.1:5173/org/7f7badc3-f32a-42ba-d89a-08df37273d23/twin",
+      "label": "Digital twin",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nInventory\nDigital Studio\nWork queue\nProduction\nCases\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nDENTAL CASES\nCases\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION & OPERATIONS\nProduction\nEquipment\nDigital Twin\nShipments\nInv"
+    },
+    {
+      "name": "current-members-1440",
+      "url": "http://127.0.0.1:5173/org/7f7badc3-f32a-42ba-d89a-08df37273d23/members",
+      "label": "Members",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nInventory\nDigital Studio\nWork queue\nProduction\nCases\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nDENTAL CASES\nCases\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION & OPERATIONS\nProduction\nEquipment\nDigital Twin\nShipments\nInv"
+    },
+    {
+      "name": "current-home-390",
+      "url": "http://127.0.0.1:5173/org/7f7badc3-f32a-42ba-d89a-08df37273d23",
+      "label": "Dashboard mobile",
+      "text": "Morvariz\nSign out\n\nWORKSPACE\n\nOperations overview\nSunday, November 8, 2026 · As of 8:54:01 PM\nRefresh\nDigital Studio\n→\n\nNEEDS ATTENTION\n\n0 Everything is up to date\n\nMembers\n→\nWhere should I begin?\nRole-aware learning journeys for real work in this software — no fake scores.\nStart\nDismiss\nCustomi"
+    },
+    {
+      "name": "current-cases-390",
+      "url": "http://127.0.0.1:5173/org/7f7badc3-f32a-42ba-d89a-08df37273d23/cases",
+      "label": "Cases mobile",
+      "text": "Morvariz\nSign out\n\nDENTAL CASES\n\nCases\ntotal: 30\nNew case\n→\nProduct learning\nNew case\nCase number\n1. Clinic & patient\n2. Case lines\n3. Schedule & notes\n4. Review & submit\n\nStep 1 of 4\n\nClinic\nSearch…\nSize Clinic\nPatient ref\nBack\nContinue\nCases\nSearch\nShow closed\nAll statuses\nDraft\nSubmitted\nAcce"
+    },
+    {
+      "name": "current-production-390",
+      "url": "http://127.0.0.1:5173/org/7f7badc3-f32a-42ba-d89a-08df37273d23/production",
+      "label": "Production mobile",
+      "text": "Morvariz\nSign out\n\nPRODUCTION & OPERATIONS\n\nProduction\nBoard\nMy work\nDeadlines\nWorkload\nStatus\nOpen\nIn progress\nBlocked\nCompleted\nPriority\nAll\nLow\nNormal\nHigh\nUrgent\nRework\nAll\nRework\nOpen\n0\n○\n\nNo tasks match these filters.\n\nHome\nMembers\nDigital Studio\nMore"
+    },
+    {
+      "name": "current-studio-390",
+      "url": "http://127.0.0.1:5173/org/7f7badc3-f32a-42ba-d89a-08df37273d23/studio",
+      "label": "Studio mobile",
+      "text": "Morvariz\nSign out\n\nDIGITAL LAB\n\nDigital Studio\nReal model preview — a labeled sample or your local file.\nIso\nFront\nLeft\nRight\nBack\nTop\nBottom\nfit\nFrame selected model\nCapture viewport\nFullscreen\nLocal files live only in this browser session — link the case asset to persist work. Annotations and "
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ],
+  "failedRequests": [
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 500,
+      "url": "http://127.0.0.1:5173/api/v1/orgs/7f7badc3-f32a-42ba-d89a-08df37273d23/twin/gaps"
+    },
+    {
+      "status": 500,
+      "url": "http://127.0.0.1:5173/api/v1/orgs/7f7badc3-f32a-42ba-d89a-08df37273d23/twin/overview"
+    },
+    {
+      "status": 500,
+      "url": "http://127.0.0.1:5173/api/v1/orgs/7f7badc3-f32a-42ba-d89a-08df37273d23/twin/gaps"
+    },
+    {
+      "status": 500,
+      "url": "http://127.0.0.1:5173/api/v1/orgs/7f7badc3-f32a-42ba-d89a-08df37273d23/twin/overview"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:5173/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    }
+  ]
+}

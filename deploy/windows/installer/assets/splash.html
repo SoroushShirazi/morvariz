@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morvariz</title>
+<!--
+  Morvariz desktop splash. Opened by Start-DentalLab.ps1 AFTER the API is
+  healthy, so this page never polls the network: it shows the brand for a
+  beat and hands off to /login. Fully self-contained (no external assets)
+  so it also renders from file:// with zero dependencies.
+  Optional query: ?error=port | ?error=timeout | ?error=missing
+-->
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: radial-gradient(120% 90% at 50% 0%, #0e2233 0%, #070b16 55%, #04070e 100%);
+    color: #eef4f8;
+    font-family: "Vazirmatn", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+    display: grid;
+    place-items: center;
+    min-height: 100dvh;
+  }
+  .card { text-align: center; padding: 24px; max-width: 420px; }
+  .mark {
+    width: 76px; height: 76px; margin: 0 auto 20px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #3d7bff 0%, #1d52de 55%, #1238a8 100%);
+    display: grid; place-items: center;
+    box-shadow: 0 18px 50px -12px rgba(61, 123, 255, 0.55);
+  }
+  .mark svg { width: 44px; height: 44px; }
+  h1 { font-size: 1.9rem; font-weight: 800; letter-spacing: 0.01em; }
+  h1 .os { color: #5eead4; }
+  p.sub { margin-top: 10px; color: #9db4c8; font-size: 0.92rem; line-height: 1.8; }
+  p.sub .en { display: block; font-size: 0.8rem; opacity: 0.75; }
+  .spinner {
+    width: 34px; height: 34px; margin: 26px auto 0;
+    border-radius: 50%;
+    border: 3px solid rgba(94, 234, 212, 0.2);
+    border-top-color: #5eead4;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .spinner { animation-duration: 2.4s; }
+  }
+  .error { display: none; }
+  body[data-error] .spinner { display: none; }
+  body[data-error] .error { display: block; margin-top: 22px; }
+  .error .msg {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 0.88rem; line-height: 1.9; color: #ffd9d9;
+  }
+  .error a.btn {
+    display: inline-block; margin-top: 16px;
+    background: #1d52de; color: #fff; text-decoration: none;
+    padding: 10px 22px; border-radius: 10px; font-weight: 700;
+  }
+  .foot { margin-top: 26px; font-size: 0.72rem; color: #5f7a90; }
+</style>
+</head>
+<body>
+  <main class="card" aria-label="Morvariz">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M10 9.5c0-1 1-1.8 2.2-1.5C13.7 8.3 14 9.5 15 9.5h2c1 0 1.3-1.2 2.8-1.5 1.2-.3 2.2.5 2.2 1.5 0 2.5-1 3.5-1.3 6-.2 1.6-.5 5-1.7 5-1.4 0-1-3.5-2-3.5s-.6 3.5-2 3.5c-1.2 0-1.5-3.4-1.7-5-.3-2.5-1.3-3.5-1.3-6Z" />
+      </svg>
+    </div>
+    <h1>Morvariz</h1>
+    <p class="sub">در حال آماده‌سازی فضای کاری…
+      <span class="en" dir="ltr">Getting your workspace ready…</span>
+    </p>
+    <div class="spinner" role="status" aria-label="Loading"></div>
+    <div class="error">
+      <p class="msg" id="errmsg"></p>
+      <a class="btn" id="retrybtn" href="#">تلاش دوباره / Retry</a>
+      <p class="foot" dir="ltr">http://127.0.0.1:5199</p>
+    </div>
+    <p class="foot">Morvariz · Dental Laboratory OS</p>
+  </main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var err = q.get('error');
+  // Port/url overrides for future installers (default matches the installer).
+  var port = q.get('port') || '5199';
+  var loginUrl = q.get('url') || ('http://127.0.0.1:' + port + '/login');
+  if (err) {
+    var messages = {
+      port: 'پورت ۵۱۹۹ توسط برنامه دیگری اشغال شده و Morvariz روی آن پاسخ نمی‌دهد. / Port 5199 is busy with another program.',
+      timeout: 'برنامه در زمان مقرر آماده نشد. / The app did not become ready in time.',
+      missing: 'فایل‌های برنامه پیدا نشد. لطفاً دوباره نصب کنید. / Application files missing. Please reinstall.'
+    };
+    document.body.setAttribute('data-error', err);
+    document.getElementById('errmsg').textContent = messages[err] || messages.timeout;
+    document.getElementById('retrybtn').addEventListener('click', function (ev) {
+      ev.preventDefault();
+      location.href = loginUrl;
+    });
+    document.title = 'Morvariz — Error';
+    return;
+  }
+  // Handoff: the starter already verified /health/ready, so one beat of brand
+  // then straight into login. replace() keeps splash out of back-button history.
+  window.setTimeout(function () { location.replace(loginUrl); }, 1200);
+})();
+</script>
+</body>
+</html>

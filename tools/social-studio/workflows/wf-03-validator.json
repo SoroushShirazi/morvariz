@@ -1,0 +1,122 @@
+{
+  "name": "Social Studio 03 — Validator | اعتبارسنج",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 03 — اعتبارسنج (Validator)\n\n**هدف:** بررسی قطعی و بدون هوش مصنوعی:\n1. هر چهار زبان `fa/en/ar/de` موجود و غیرخالی باشد.\n2. طول متن + هشتگ‌ها از `limits.chars` هر پلتفرم در `config/platforms.json` بیشتر نباشد.\n3. هیچ الگوی ممنوعه‌ای از `config/guardrails.json` (به‌همراه فهرست پیش‌فرض داخلی) پیدا نشود.\n4. فایل هر دارایی روی دیسک وجود داشته باشد.\n5. مقدار `aspectRatio` معتبر و مجاز برای پلتفرم باشد.\n\nنتیجه: `validated` یا `quarantined`. هر پست قرنطینه‌شده در `quarantine/` با دلیل کامل ذخیره می‌شود و **هرگز حذف نمی‌شود**.\n\n**زمان‌بندی:** هر ۳۰ دقیقه + اجرای دستی.\n**اعتبارنامه:** هیچ.\n**متغیرها:** `SOCIAL_STUDIO_ROOT`.\n\n**تست دستی:** یک پست drafted با متن خالی بسازید؛ باید `quarantined` شود با دلیل `LOCALE_MISSING_FA`. سپس یک عبارت مثل «تضمین» به متن اضافه کنید؛ باید `FORBIDDEN:F_GUARANTEE` بگیرد.",
+        "height": 460,
+        "width": 620,
+        "color": 4
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000023",
+      "name": "راهنما | Validator",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 30
+            }
+          ]
+        }
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000024",
+      "name": "هر ۳۰ دقیقه",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        680,
+        80
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "9f3c1a2b-0000-4000-8000-000000000025",
+      "name": "اجرای دستی",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        680,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "/* ═══════════════════════════════════════════════════════════════════\n * Social Studio — Morvariz\n * کد مشترک درون‌خطی: بدون وابستگی خارجی، فقط ماژول‌های داخلی Node.\n * EN: Inline shared helpers. Node built-ins only.\n *\n * پیش‌نیاز اجرا:\n *   NODE_FUNCTION_ALLOW_BUILTIN=fs,path,crypto\n *   SOCIAL_STUDIO_ROOT=E:/Dental Lab Management/tools/social-studio\n * ═══════════════════════════════════════════════════════════════════ */\n\nfunction need(name) {\n  try {\n    return require(name);\n  } catch (e) {\n    throw new Error(\n      'ماژول داخلی «' + name + '» در Code node مجاز نیست. ' +\n      'مقدار محیطی NODE_FUNCTION_ALLOW_BUILTIN=fs,path,crypto را تنظیم و n8n را ری‌استارت کنید. ' +\n      'جزئیات: ' + e.message\n    );\n  }\n}\n\nconst fs = need('fs');\nconst path = need('path');\nconst crypto = need('crypto');\n\nfunction env(name, fallback) {\n  try {\n    if (\n      typeof $env !== 'undefined' &&\n      $env &&\n      $env[name] !== undefined &&\n      $env[name] !== null &&\n      String($env[name]) !== ''\n    ) {\n      return String($env[name]);\n    }\n  } catch (e) {\n    /* دسترسی به متغیرهای محیطی در این نمونه بسته است */\n  }\n  return fallback;\n}\n\nfunction envAccessBlocked() {\n  try {\n    if (typeof $env === 'undefined' || !$env) return false;\n    /* خواندن یک کلید تزئینی، خطای «access to env vars denied» را آشکار می‌کند */\n    void $env.__SOCIAL_STUDIO_ENV_PROBE__;\n    return false;\n  } catch (e) {\n    return /access to env vars denied/i.test(String((e && e.message) || ''));\n  }\n}\n\nconst ROOT = env('SOCIAL_STUDIO_ROOT', 'E:/Dental Lab Management/tools/social-studio');\nconst TZ = env('SOCIAL_STUDIO_TZ', 'Asia/Tehran');\nconst NOW = new Date();\nconst RUN_ID = NOW.toISOString().replace(/[:.]/g, '-') + '-' + Math.random().toString(36).slice(2, 8);\nconst LOCALES = ['fa', 'en', 'ar', 'de'];\n\nfunction pth() {\n  return path.join.apply(path, [ROOT].concat(Array.prototype.slice.call(arguments)));\n}\n\nfunction localDate(value) {\n  const d = value instanceof Date ? value : new Date(value);\n  if (isNaN(d.getTime())) return '';\n  return new Intl.DateTimeFormat('en-CA', {\n    timeZone: TZ,\n    year: 'numeric',\n    month: '2-digit',\n    day: '2-digit'\n  }).format(d);\n}\n\nfunction readJson(file) {\n  if (!fs.existsSync(file)) throw new Error('فایل پیدا نشد: ' + file);\n  const txt = fs.readFileSync(file, 'utf8');\n  try {\n    return JSON.parse(txt);\n  } catch (e) {\n    throw new Error('JSON نامعتبر در ' + file + ' → ' + e.message);\n  }\n}\n\nfunction readJsonIfExists(file, fallback) {\n  try {\n    return readJson(file);\n  } catch (e) {\n    return fallback;\n  }\n}\n\nfunction writeJsonAtomic(file, data) {\n  fs.mkdirSync(path.dirname(file), { recursive: true });\n  const tmp = file + '.' + Date.now() + '.' + Math.floor(Math.random() * 1000000) + '.tmp';\n  fs.writeFileSync(tmp, JSON.stringify(data, null, 2) + '\\n', 'utf8');\n  try {\n    fs.renameSync(tmp, file);\n  } catch (e) {\n    fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\\n', 'utf8');\n    try { fs.unlinkSync(tmp); } catch (ignored) { /* پاک‌سازی اختیاری */ }\n  }\n}\n\nfunction audit(event) {\n  const rec = Object.assign({ at: NOW.toISOString(), runId: RUN_ID }, event || {});\n  fs.mkdirSync(pth('runtime'), { recursive: true });\n  fs.appendFileSync(pth('runtime/audit.jsonl'), JSON.stringify(rec) + '\\n', 'utf8');\n}\n\nfunction loadCalendar() {\n  const file = pth('content/calendar.json');\n  const raw = readJson(file);\n  let posts;\n  let shape;\n  if (Array.isArray(raw)) {\n    posts = raw;\n    shape = 'array';\n  } else if (Array.isArray(raw.posts)) {\n    posts = raw.posts;\n    shape = 'object';\n  } else {\n    throw new Error('content/calendar.json باید آرایه باشد یا کلید posts داشته باشد.');\n  }\n  return { file: file, raw: raw, posts: posts, shape: shape };\n}\n\nfunction saveCalendar(cal) {\n  if (cal.shape === 'array') {\n    writeJsonAtomic(cal.file, cal.posts);\n  } else {\n    cal.raw.posts = cal.posts;\n    cal.raw.updatedAt = NOW.toISOString();\n    writeJsonAtomic(cal.file, cal.raw);\n  }\n}\n\nfunction normalizePlatformList(raw) {\n  let list;\n  if (Array.isArray(raw)) list = raw;\n  else if (Array.isArray(raw.platforms)) list = raw.platforms;\n  else if (raw.platforms && typeof raw.platforms === 'object') list = Object.values(raw.platforms);\n  else list = Object.keys(raw)\n    .filter(function (k) { return raw[k] && typeof raw[k] === 'object'; })\n    .map(function (k) { return Object.assign({ id: k }, raw[k]); });\n  return list\n    .filter(function (p) { return p && p.id; })\n    .map(function (p) {\n      return Object.assign({}, p, { caps: p.caps || {}, limits: p.limits || {} });\n    });\n}\n\nfunction loadPlatforms() {\n  const file = pth('config/platforms.json');\n  const raw = readJson(file);\n  const list = normalizePlatformList(raw);\n  if (!list.length) throw new Error('config/platforms.json هیچ پلتفرم معتبری ندارد.');\n  return list;\n}\n\nconst FALLBACK_PATTERNS = [\n  {\n    id: 'F_METRIC_PERCENT',\n    pattern: '(?:[0-9۰-۹٠-٩]{1,3}(?:[.,][0-9۰-۹٠-٩]+)?\\\\s?(?:%|٪|درصد|percent|prozent))',\n    flags: 'gi',\n    reason: 'هیچ درصد یا آمار ساختگی مجاز نیست.'\n  },\n  {\n    id: 'F_CERTIFICATION',\n    pattern: '(ISO\\\\s?[0-9]{3,5}|CE\\\\s?mark|FDA\\\\s?(?:approved|cleared)|گواهی[‌ ]?نامه|استاندارد\\\\s?ISO)',\n    flags: 'gi',\n    reason: 'گواهینامه یا استاندارد فقط با سند واقعی قابل ذکر است.'\n  },\n  {\n    id: 'F_AWARD',\n    pattern: '(جایزه|award[- ]winning|top\\\\s+[0-9۰-۹]+\\\\s+(?:dental\\\\s+)?labs?|best\\\\s+(?:dental\\\\s+)?lab)',\n    flags: 'gi',\n    reason: 'جایزه یا رتبه ساختگی ممنوع است.'\n  },\n  {\n    id: 'F_GUARANTEE',\n    pattern: '(تضمین|ضمانت|guarantee|garantie|money[- ]back)',\n    flags: 'gi',\n    reason: 'هیچ تضمین یا ضمانتی داده نمی‌شود.'\n  },\n  {\n    id: 'F_PRICE',\n    pattern: '(?:[0-9۰-۹٠-٩][0-9۰-۹٠-٩.,]{2,}\\\\s?(?:تومان|ریال|€|EUR|\\\\$|USD|dollar|euro)|€\\\\s?[0-9۰-۹٠-٩]|\\\\$\\\\s?[0-9۰-۹٠-٩])',\n    flags: 'gi',\n    reason: 'قیمت فقط از کاتالوگ محصول و با تأیید مالک مجاز است.'\n  },\n  {\n    id: 'F_MEDICAL_OUTCOME',\n    pattern: '(درمان\\\\s?قطعی|نتیجه\\\\s?قطع|بدون\\\\s?درد|۱۰۰٪\\\\s?موفق|100%\\\\s?(?:success|erfolg)|guaranteed\\\\s+cure|cura\\\\s?garantizada)',\n    flags: 'gi',\n    reason: 'ادعای نتیجه درمانی یا بالینی ممنوع است.'\n  }\n];\n\nfunction loadGuardrails() {\n  const out = FALLBACK_PATTERNS.slice();\n  const file = pth('config/guardrails.json');\n  if (!fs.existsSync(file)) {\n    return { patterns: out, source: 'fallback-only', configError: 'config/guardrails.json وجود ندارد.' };\n  }\n  let raw;\n  try {\n    raw = readJson(file);\n  } catch (e) {\n    return { patterns: out, source: 'fallback-only', configError: e.message };\n  }\n  let list = raw.forbiddenClaims || raw.forbidden || raw.claims || raw.patterns || [];\n  if (!Array.isArray(list) && list && typeof list === 'object') {\n    list = Object.keys(list).map(function (k) {\n      return typeof list[k] === 'string' ? { id: k, pattern: list[k] } : Object.assign({ id: k }, list[k]);\n    });\n  }\n  if (!Array.isArray(list)) list = [];\n  list.forEach(function (entry, i) {\n    if (!entry) return;\n    const pattern = typeof entry === 'string' ? entry : (entry.pattern || entry.regex);\n    if (!pattern) return;\n    out.push({\n      id: (entry && entry.id) || ('CFG_' + i),\n      pattern: String(pattern),\n      flags: (entry && entry.flags) || 'gi',\n      reason: (entry && entry.reason) || ''\n    });\n  });\n  return { patterns: out, source: file, configError: null };\n}\n\nfunction tierOf(p) {\n  if (p.tier) return String(p.tier);\n  const id = String(p.id || '');\n  const kind = String(p.kind || '');\n  if (kind === 'telegram' || id.indexOf('telegram') === 0) return 'telegram';\n  const head = id.split('-')[0];\n  if (head === 'aparat' || head === 'bale' || head === 'eitaa') return 'persian';\n  if (kind === 'persian') return 'persian';\n  return 'api';\n}\n\nfunction targetIds(post) {\n  const raw = post.platforms || post.targets || [];\n  const arr = Array.isArray(raw) ? raw : Object.keys(raw || {});\n  const out = [];\n  arr.forEach(function (t) {\n    const id = typeof t === 'string' ? t : (t && (t.platform || t.id)) || '';\n    if (id && out.indexOf(id) === -1) out.push(String(id));\n  });\n  return out;\n}\n\nfunction assetList(post) {\n  const raw = post.assets;\n  if (!raw) return [];\n  return Array.isArray(raw) ? raw : [raw];\n}\n\nfunction assetPath(a) {\n  if (!a) return '';\n  if (typeof a === 'string') return a;\n  return String(a.path || a.file || a.src || '');\n}\n\nfunction hashtagsArray(post) {\n  const h = post.hashtags;\n  if (Array.isArray(h)) return h.map(String);\n  if (typeof h === 'string') return h.split(/\\s+/).filter(Boolean);\n  if (h && typeof h === 'object') {\n    const out = [];\n    Object.keys(h).forEach(function (k) {\n      const v = h[k];\n      if (Array.isArray(v)) v.forEach(function (x) { out.push(String(x)); });\n      else if (v) out.push(String(v));\n    });\n    return out;\n  }\n  return [];\n}\n\nfunction sha256(text) {\n  return crypto.createHash('sha256').update(String(text), 'utf8').digest('hex');\n}\n\nfunction stableStringify(value) {\n  if (value === null || value === undefined) return 'null';\n  if (typeof value !== 'object') return JSON.stringify(value);\n  if (Array.isArray(value)) return '[' + value.map(stableStringify).join(',') + ']';\n  const keys = Object.keys(value).sort();\n  return '{' + keys.map(function (k) {\n    return JSON.stringify(k) + ':' + stableStringify(value[k]);\n  }).join(',') + '}';\n}\n\nfunction canonicalPayload(post, platformIds) {\n  const text = post.text && typeof post.text === 'object' ? post.text : {};\n  return stableStringify({\n    postId: String(post.id),\n    platforms: (platformIds || targetIds(post)).slice().sort(),\n    text: {\n      fa: String(text.fa || ''),\n      en: String(text.en || ''),\n      ar: String(text.ar || ''),\n      de: String(text.de || '')\n    },\n    hashtags: hashtagsArray(post),\n    altText: post.altText || '',\n    assets: assetList(post).map(assetPath).filter(Boolean),\n    scheduleAt: String(post.scheduleAt || post.dueAt || '')\n  });\n}\n\nfunction payloadHash(post, platformIds) {\n  return sha256(canonicalPayload(post, platformIds));\n}\n\nfunction safeId(value) {\n  return String(value || 'unknown').replace(/[^A-Za-z0-9._-]+/g, '_').slice(0, 80);\n}\n\n\n/* ────────────────────────────────────────────────────────────────\n * هدر: اعتبارسنج — بررسی قطعی چهار زبان، محدودیت پلتفرم، ادعاهای ممنوع،\n *        وجود فایل دارایی و نسبت ابعاد. نتیجه: validated یا quarantined.\n * EN: Validator — deterministic locale/limit/claim/asset/aspect checks.\n * ──────────────────────────────────────────────────────────────── */\n\nif (fs.existsSync(pth('runtime/PAUSED'))) {\n  audit({ event: 'validator.halted', reason: 'PAUSED' });\n  return [{ json: { halted: true, validated: 0, quarantined: 0, reason: 'PAUSED' } }];\n}\n\nconst cal = loadCalendar();\nconst platforms = loadPlatforms();\nconst platformById = {};\nplatforms.forEach(function (p) { platformById[p.id] = p; });\n\nconst guard = loadGuardrails();\nconst compiled = [];\nlet guardConfigInvalid = false;\nguard.patterns.forEach(function (g) {\n  try {\n    compiled.push({ id: g.id, re: new RegExp(g.pattern, g.flags || 'gi'), reason: g.reason || '' });\n  } catch (e) {\n    guardConfigInvalid = true;\n    audit({ event: 'validator.guardrail_regex_invalid', guardId: g.id, error: e.message });\n  }\n});\n\nconst RATIO_RE = /^[0-9]{1,2}:[0-9]{1,2}$/;\nconst validated = [];\nconst quarantined = [];\nlet scanned = 0;\n\ncal.posts.forEach(function (post) {\n  if (post.state !== 'drafted') return;\n  scanned++;\n\n  const reasons = [];\n  const warnings = [];\n  const matchedClaims = [];\n  const at = NOW.toISOString();\n\n  if (guardConfigInvalid) reasons.push('GUARDRAIL_CONFIG_INVALID');\n\n  if (!/^[A-Za-z0-9._-]{1,48}$/.test(String(post.id))) {\n    reasons.push('POST_ID_INVALID');\n  }\n\n  const text = post.text && typeof post.text === 'object' ? post.text : {};\n  LOCALES.forEach(function (loc) {\n    if (typeof text[loc] !== 'string' || !text[loc].trim()) {\n      reasons.push('LOCALE_MISSING_' + loc.toUpperCase());\n    }\n  });\n\n  const targets = targetIds(post);\n  if (!targets.length) reasons.push('NO_TARGETS');\n  targets.forEach(function (pid) {\n    if (!platformById[pid]) reasons.push('PLATFORM_UNKNOWN:' + pid);\n  });\n\n  const tags = hashtagsArray(post);\n  const tagsLine = tags.join(' ');\n\n  targets.forEach(function (pid) {\n    const p = platformById[pid];\n    if (!p) return;\n    const limits = p.limits || {};\n    const maxChars = Number(limits.chars || 0);\n    if (maxChars > 0) {\n      LOCALES.forEach(function (loc) {\n        if (typeof text[loc] !== 'string' || !text[loc].trim()) return;\n        const full = tagsLine ? text[loc].trim() + '\\n\\n' + tagsLine : text[loc].trim();\n        const len = Array.from(full).length;\n        if (len > maxChars) {\n          reasons.push('CHAR_LIMIT:' + pid + ':' + loc + ':' + len + '>' + maxChars);\n        }\n      });\n    }\n    const mediaCount = Number(limits.mediaCount || 0);\n    if (mediaCount > 0 && assetList(post).length > mediaCount) {\n      reasons.push('MEDIA_COUNT:' + pid + ':' + assetList(post).length + '>' + mediaCount);\n    }\n  });\n\n  const assets = assetList(post);\n  if (!assets.length) warnings.push('NO_ASSETS');\n\n  assets.forEach(function (asset) {\n    const rel = assetPath(asset);\n    if (!rel) {\n      reasons.push('ASSET_PATH_EMPTY');\n      return;\n    }\n    const abs = path.isAbsolute(rel) ? rel : pth(rel);\n    if (!fs.existsSync(abs)) {\n      reasons.push('ASSET_MISSING:' + rel);\n    }\n    const ratio = typeof asset === 'object' && asset ? (asset.aspectRatio || asset.ratio) : null;\n    if (ratio !== null && ratio !== undefined && ratio !== '') {\n      const value = String(ratio).trim();\n      if (!RATIO_RE.test(value)) {\n        reasons.push('ASPECT_INVALID:' + value);\n      } else {\n        targets.forEach(function (pid) {\n          const p = platformById[pid];\n          const allowed = p && p.limits && p.limits.aspectRatios;\n          if (Array.isArray(allowed) && allowed.length && allowed.indexOf(value) === -1) {\n            reasons.push('ASPECT_NOT_ALLOWED:' + pid + ':' + value);\n          }\n        });\n        const parts = value.split(':').map(Number);\n        if (parts.length !== 2 || parts[0] <= 0 || parts[1] <= 0) {\n          reasons.push('ASPECT_INVALID:' + value);\n        }\n        const pxW = typeof asset === 'object' && asset ? Number(asset.width) : 0;\n        const pxH = typeof asset === 'object' && asset ? Number(asset.height) : 0;\n        if (pxW > 0 && pxH > 0) {\n          const actual = pxW / pxH;\n          const expected = parts[0] / parts[1];\n          if (Math.abs(actual - expected) / expected > 0.02) {\n            reasons.push('ASPECT_PIXEL_MISMATCH:' + value + ':' + pxW + 'x' + pxH);\n          }\n        }\n      }\n    }\n  });\n\n  const scanValues = [];\n  LOCALES.forEach(function (loc) {\n    if (typeof text[loc] === 'string') scanValues.push({ field: 'text.' + loc, value: text[loc] });\n  });\n  if (typeof post.altText === 'string') scanValues.push({ field: 'altText', value: post.altText });\n  if (post.altText && typeof post.altText === 'object') {\n    LOCALES.forEach(function (loc) {\n      if (typeof post.altText[loc] === 'string') scanValues.push({ field: 'altText.' + loc, value: post.altText[loc] });\n    });\n  }\n  (Array.isArray(post.captionIdeas) ? post.captionIdeas : []).forEach(function (idea, idx) {\n    scanValues.push({ field: 'captionIdeas[' + idx + ']', value: String(idea) });\n  });\n  tags.forEach(function (tag, idx) { scanValues.push({ field: 'hashtags[' + idx + ']', value: tag }); });\n\n  compiled.forEach(function (g) {\n    scanValues.forEach(function (sv) {\n      const hits = sv.value.match(g.re);\n      if (!hits || !hits.length) return;\n      const snippet = String(hits[0]).slice(0, 80);\n      reasons.push('FORBIDDEN:' + g.id + ':' + sv.field);\n      if (matchedClaims.length < 6) {\n        matchedClaims.push({ id: g.id, field: sv.field, match: snippet, reason: g.reason });\n      }\n    });\n  });\n\n  const uniqueReasons = [];\n  reasons.forEach(function (r) {\n    if (uniqueReasons.indexOf(r) === -1) uniqueReasons.push(r);\n  });\n\n  if (uniqueReasons.length) {\n    post.state = 'quarantined';\n    post.quarantinedAt = at;\n    post.quarantine = {\n      at: at,\n      runId: RUN_ID,\n      primaryReason: uniqueReasons[0],\n      reasons: uniqueReasons,\n      warnings: warnings,\n      matchedClaims: matchedClaims\n    };\n    const file = pth('quarantine', safeId(post.id) + '-' + at.replace(/[:.]/g, '-') + '.json');\n    writeJsonAtomic(file, {\n      postId: post.id,\n      quarantinedAt: at,\n      reasons: uniqueReasons,\n      warnings: warnings,\n      matchedClaims: matchedClaims,\n      post: post\n    });\n    post.quarantine.file = path.relative(ROOT, file).replace(/\\\\/g, '/');\n    audit({\n      event: 'validator.quarantined',\n      postId: post.id,\n      primaryReason: uniqueReasons[0],\n      reasonCount: uniqueReasons.length\n    });\n    quarantined.push({ id: post.id, primaryReason: uniqueReasons[0] });\n  } else {\n    if (post.approval && post.approval.hash) {\n      post.approvalHistory = (post.approvalHistory || []).concat([\n        Object.assign({}, post.approval, { supersededAt: at, supersededReason: 'revalidated' })\n      ]);\n    }\n    delete post.approval;\n    delete post.quarantine;\n    post.state = 'validated';\n    post.validatedAt = at;\n    post.validation = {\n      at: at,\n      runId: RUN_ID,\n      platforms: targets,\n      warnings: warnings,\n      guardrailPatterns: compiled.length\n    };\n    audit({\n      event: 'validator.validated',\n      postId: post.id,\n      platforms: targets,\n      warningCount: warnings.length\n    });\n    validated.push({ id: post.id, platforms: targets, warnings: warnings });\n  }\n});\n\nif (scanned) saveCalendar(cal);\n\nreturn [\n  {\n    json: {\n      halted: false,\n      scanned: scanned,\n      validated: validated.length,\n      quarantined: quarantined.length,\n      validatedIds: validated.map(function (v) { return v.id; }),\n      quarantinedIds: quarantined.map(function (q) { return q.id; }),\n      guardrailPatterns: compiled.length,\n      quarantineFolder: pth('quarantine'),\n      note:\n        scanned === 0\n          ? 'هیچ پستی در وضعیت drafted نبود.'\n          : 'پست‌های معتبر به validated و بقیه به quarantined منتقل شدند.'\n    }\n  }\n];\n"
+      },
+      "id": "9f3c1a2b-0000-4000-8000-000000000026",
+      "name": "اعتبارسنجی قطعی",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        120
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "9f3c1a2b-0000-4000-8000-000000000027",
+      "name": "پایان",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1280,
+        120
+      ]
+    }
+  ],
+  "connections": {
+    "هر ۳۰ دقیقه": {
+      "main": [
+        [
+          {
+            "node": "اعتبارسنجی قطعی",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "اجرای دستی": {
+      "main": [
+        [
+          {
+            "node": "اعتبارسنجی قطعی",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "اعتبارسنجی قطعی": {
+      "main": [
+        [
+          {
+            "node": "پایان",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Tehran"
+  },
+  "active": false,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

@@ -1,0 +1,553 @@
+{
+  "version": 1,
+  "noteFa": "هر پلتفرم یک آداپتور است. افزودن پلتفرم تازه یعنی افزودن یک ردیف به همین فایل، نه تغییر کد. فیلد adapter مسیر ماژول اجراکننده است و secretsEnv نام متغیرهای محیطی توکن‌ها را می‌گوید؛ هیچ توکنی در فایل‌ها نوشته نمی‌شود.",
+  "defaults": {
+    "requiresApproval": true,
+    "dryRun": true
+  },
+  "platforms": [
+    {
+      "id": "linkedin-personal",
+      "kind": "linkedin",
+      "tier": 1,
+      "enabled": true,
+      "labelFa": "لینکدین — پروفایل شخصی",
+      "labelEn": "LinkedIn — personal profile",
+      "targets": [
+        "personal"
+      ],
+      "supports": {
+        "text": true,
+        "image": true,
+        "carousel": false,
+        "video": true,
+        "link": true
+      },
+      "limits": {
+        "chars": 3000,
+        "mediaCount": 9,
+        "videoSeconds": 900,
+        "aspectRatios": [
+          "1:1",
+          "4:5",
+          "16:9",
+          "9:16"
+        ],
+        "hashtagMax": 5,
+        "charsCounting": "grapheme"
+      },
+      "caps": {
+        "perDay": 1,
+        "perWeek": 5
+      },
+      "requiresApproval": true,
+      "adapter": "lib/adapters/linkedin.mjs",
+      "secretsEnv": [
+        "LINKEDIN_PERSONAL_ACCESS_TOKEN",
+        "LINKEDIN_PERSONAL_REFRESH_TOKEN"
+      ],
+      "notesFa": "هر پست به یک پروفایل شخصی می‌رود. سقف روزانه یک است تا حساب شخصی شبیه تبلیغ انبوه نشود."
+    },
+    {
+      "id": "linkedin-company",
+      "kind": "linkedin",
+      "tier": 1,
+      "enabled": true,
+      "labelFa": "لینکدین — صفحهٔ شرکت",
+      "labelEn": "LinkedIn — company page",
+      "targets": [
+        "company"
+      ],
+      "supports": {
+        "text": true,
+        "image": true,
+        "carousel": false,
+        "video": true,
+        "link": true
+      },
+      "limits": {
+        "chars": 3000,
+        "mediaCount": 9,
+        "videoSeconds": 900,
+        "aspectRatios": [
+          "1:1",
+          "4:5",
+          "16:9",
+          "9:16"
+        ],
+        "hashtagMax": 5,
+        "charsCounting": "grapheme"
+      },
+      "caps": {
+        "perDay": 1,
+        "perWeek": 5
+      },
+      "requiresApproval": true,
+      "adapter": "lib/adapters/linkedin.mjs",
+      "secretsEnv": [
+        "LINKEDIN_COMPANY_ACCESS_TOKEN",
+        "LINKEDIN_COMPANY_REFRESH_TOKEN"
+      ],
+      "notesFa": "صفحهٔ سازمانی. نویسندهٔ پست با URN سازمان در accounts.json تعیین می‌شود."
+    },
+    {
+      "id": "instagram",
+      "kind": "meta",
+      "tier": 1,
+      "enabled": true,
+      "labelFa": "اینستاگرام",
+      "labelEn": "Instagram",
+      "targets": [
+        "instagram"
+      ],
+      "supports": {
+        "text": true,
+        "image": true,
+        "carousel": true,
+        "video": true,
+        "link": false
+      },
+      "limits": {
+        "chars": 2200,
+        "mediaCount": 10,
+        "videoSeconds": 90,
+        "aspectRatios": [
+          "1:1",
+          "4:5",
+          "9:16"
+        ],
+        "hashtagMax": 8,
+        "charsCounting": "grapheme"
+      },
+      "caps": {
+        "perDay": 1,
+        "perWeek": 4
+      },
+      "requiresApproval": true,
+      "adapter": "lib/adapters/meta.mjs",
+      "secretsEnv": [
+        "META_INSTAGRAM_ACCESS_TOKEN",
+        "META_APP_ID",
+        "META_APP_SECRET"
+      ],
+      "notesFa": "لینک در کپشن درج می‌شود، چون اینستاگرام لینک قابل کلیک در متن پست ندارد. سقف هشت هشتگ، عمداً کمتر از سقف فنی است."
+    },
+    {
+      "id": "facebook-page",
+      "kind": "meta",
+      "tier": 1,
+      "enabled": true,
+      "labelFa": "فیسبوک — صفحه",
+      "labelEn": "Facebook — page",
+      "targets": [
+        "page"
+      ],
+      "supports": {
+        "text": true,
+        "image": true,
+        "carousel": true,
+        "video": true,
+        "link": true
+      },
+      "limits": {
+        "chars": 5000,
+        "mediaCount": 10,
+        "videoSeconds": 240,
+        "aspectRatios": [
+          "1:1",
+          "4:5",
+          "16:9",
+          "9:16"
+        ],
+        "hashtagMax": 5,
+        "charsCounting": "utf16"
+      },
+      "caps": {
+        "perDay": 1,
+        "perWeek": 5
+      },
+      "requiresApproval": true,
+      "adapter": "lib/adapters/meta.mjs",
+      "secretsEnv": [
+        "META_PAGE_ACCESS_TOKEN",
+        "META_APP_ID",
+        "META_APP_SECRET"
+      ],
+      "notesFa": "سقف کاراکتر فنی فیسبوک بسیار بالاتر است؛ سقف ۵۰۰۰ فقط برای خوانایی کپشن گذاشته شده است."
+    },
+    {
+      "id": "x",
+      "kind": "x",
+      "tier": 1,
+      "enabled": true,
+      "labelFa": "ایکس (توییتر)",
+      "labelEn": "X",
+      "targets": [
+        "account"
+      ],
+      "supports": {
+        "text": true,
+        "image": true,
+        "carousel": false,
+        "video": true,
+        "link": true
+      },
+      "limits": {
+        "chars": 280,
+        "mediaCount": 4,
+        "videoSeconds": 140,
+        "aspectRatios": [
+          "16:9",
+          "1:1",
+          "4:5",
+          "9:16"
+        ],
+        "hashtagMax": 3,
+        "charsCounting": "x-weighted"
+      },
+      "caps": {
+        "perDay": 3,
+        "perWeek": 10
+      },
+      "requiresApproval": true,
+      "adapter": "lib/adapters/x.mjs",
+      "secretsEnv": [
+        "X_ACCESS_TOKEN",
+        "X_ACCESS_TOKEN_SECRET",
+        "X_API_KEY",
+        "X_API_SECRET"
+      ],
+      "notesFa": "متن کوتاه است؛ متن هر لوکیل باید مستقل معنا بدهد و به پست دیگری ارجاع ندهد."
+    },
+    {
+      "id": "youtube-shorts",
+      "kind": "youtube",
+      "tier": 1,
+      "enabled": true,
+      "labelFa": "یوتیوب — شورتس",
+      "labelEn": "YouTube — Shorts",
+      "targets": [
+        "channel"
+      ],
+      "supports": {
+        "text": true,
+        "image": false,
+        "carousel": false,
+        "video": true,
+        "link": true
+      },
+      "limits": {
+        "chars": 100,
+        "mediaCount": 1,
+        "videoSeconds": 60,
+        "aspectRatios": [
+          "9:16"
+        ],
+        "hashtagMax": 3,
+        "charsCounting": "utf16"
+      },
+      "caps": {
+        "perDay": 1,
+        "perWeek": 3
+      },
+      "requiresApproval": true,
+      "adapter": "lib/adapters/youtube.mjs",
+      "secretsEnv": [
+        "YOUTUBE_CLIENT_ID",
+        "YOUTUBE_CLIENT_SECRET",
+        "YOUTUBE_REFRESH_TOKEN"
+      ],
+      "notesFa": "سقف ۱۰۰ کاراکتر مربوط به عنوان ویدئو است؛ توضیحات جای جداگانه دارد. ویدئو اجباری است."
+    },
+    {
+      "id": "telegram-channel",
+      "kind": "telegram",
+      "tier": 1,
+      "enabled": true,
+      "labelFa": "تلگرام — کانال",
+      "labelEn": "Telegram — channel",
+      "targets": [
+        "channel"
+      ],
+      "supports": {
+        "text": true,
+        "image": true,
+        "carousel": true,
+        "video": true,
+        "link": true
+      },
+      "limits": {
+        "chars": 4096,
+        "mediaCount": 10,
+        "videoSeconds": 60,
+        "aspectRatios": [
+          "1:1",
+          "4:5",
+          "16:9",
+          "9:16"
+        ],
+        "hashtagMax": 5,
+        "charsCounting": "utf16"
+      },
+      "caps": {
+        "perDay": 3,
+        "perWeek": 14
+      },
+      "requiresApproval": true,
+      "adapter": "lib/adapters/telegram.mjs",
+      "secretsEnv": [
+        "TELEGRAM_BOT_TOKEN",
+        "TELEGRAM_CHANNEL_ID"
+      ],
+      "notesFa": "کانال فارسی زبان اصلی است. کپشن رسانه در تلگرام محدودتر از پیام متنی است؛ همین سقف محافظه‌کارانه نگه داشته شده."
+    },
+    {
+      "id": "tiktok",
+      "kind": "tiktok",
+      "tier": 1,
+      "enabled": true,
+      "labelFa": "تیک‌تاک",
+      "labelEn": "TikTok",
+      "targets": [
+        "account"
+      ],
+      "supports": {
+        "text": true,
+        "image": false,
+        "carousel": false,
+        "video": true,
+        "link": false
+      },
+      "limits": {
+        "chars": 2200,
+        "mediaCount": 1,
+        "videoSeconds": 180,
+        "aspectRatios": [
+          "9:16"
+        ],
+        "hashtagMax": 5,
+        "charsCounting": "utf16"
+      },
+      "caps": {
+        "perDay": 1,
+        "perWeek": 5
+      },
+      "requiresApproval": true,
+      "adapter": "lib/adapters/tiktok.mjs",
+      "secretsEnv": [
+        "TIKTOK_CLIENT_KEY",
+        "TIKTOK_CLIENT_SECRET",
+        "TIKTOK_REFRESH_TOKEN"
+      ],
+      "notesFa": "ویدئوی عمودی اجباری است. پست بدون فایل ویدئوی محلی به تیک‌تاک نمی‌رود."
+    },
+    {
+      "id": "pinterest",
+      "kind": "pinterest",
+      "tier": 1,
+      "enabled": true,
+      "labelFa": "پینترست",
+      "labelEn": "Pinterest",
+      "targets": [
+        "board"
+      ],
+      "supports": {
+        "text": true,
+        "image": true,
+        "carousel": false,
+        "video": true,
+        "link": true
+      },
+      "limits": {
+        "chars": 500,
+        "mediaCount": 1,
+        "videoSeconds": 900,
+        "aspectRatios": [
+          "2:3",
+          "1:1",
+          "9:16"
+        ],
+        "hashtagMax": 0,
+        "charsCounting": "utf16"
+      },
+      "caps": {
+        "perDay": 2,
+        "perWeek": 7
+      },
+      "requiresApproval": true,
+      "adapter": "lib/adapters/pinterest.mjs",
+      "secretsEnv": [
+        "PINTEREST_ACCESS_TOKEN",
+        "PINTEREST_REFRESH_TOKEN"
+      ],
+      "notesFa": "هشتگ در پین توصیه نمی‌شود؛ سقف صفر گذاشته شده تا کپشن پین تمیز بماند. هر پین به یک بورد مشخص در accounts.json می‌رود."
+    },
+    {
+      "id": "threads",
+      "kind": "threads",
+      "tier": 1,
+      "enabled": true,
+      "labelFa": "تردز",
+      "labelEn": "Threads",
+      "targets": [
+        "account"
+      ],
+      "supports": {
+        "text": true,
+        "image": true,
+        "carousel": true,
+        "video": true,
+        "link": true
+      },
+      "limits": {
+        "chars": 500,
+        "mediaCount": 10,
+        "videoSeconds": 300,
+        "aspectRatios": [
+          "1:1",
+          "4:5",
+          "16:9",
+          "9:16"
+        ],
+        "hashtagMax": 1,
+        "charsCounting": "grapheme"
+      },
+      "caps": {
+        "perDay": 2,
+        "perWeek": 8
+      },
+      "requiresApproval": true,
+      "adapter": "lib/adapters/threads.mjs",
+      "secretsEnv": [
+        "THREADS_ACCESS_TOKEN",
+        "META_APP_ID",
+        "META_APP_SECRET"
+      ],
+      "notesFa": "تردز فقط یک برچسب موضوعی در هر پست می‌پذیرد؛ سقف یک هشتگ از همین قاعده می‌آید."
+    },
+    {
+      "id": "aparat",
+      "kind": "aparat",
+      "tier": 2,
+      "enabled": false,
+      "labelFa": "آپارات",
+      "labelEn": "Aparat",
+      "targets": [
+        "channel"
+      ],
+      "supports": {
+        "text": true,
+        "image": true,
+        "carousel": false,
+        "video": true,
+        "link": false
+      },
+      "limits": {
+        "chars": 2000,
+        "mediaCount": 1,
+        "videoSeconds": 600,
+        "aspectRatios": [
+          "16:9",
+          "9:16"
+        ],
+        "hashtagMax": 5,
+        "charsCounting": "utf16"
+      },
+      "caps": {
+        "perDay": 1,
+        "perWeek": 3
+      },
+      "requiresApproval": true,
+      "adapter": "lib/adapters/aparat.mjs",
+      "secretsEnv": [
+        "APARAT_USERNAME",
+        "APARAT_PASSWORD"
+      ],
+      "notesFa": "پلتفرم بازار فارسی. تا وقتی مالک روش احراز هویت را تأیید نکند، خاموش می‌ماند و آداپتور آن با برچسب VERIFY نوشته شده است."
+    },
+    {
+      "id": "bale",
+      "kind": "telegram",
+      "tier": 2,
+      "enabled": false,
+      "labelFa": "بله",
+      "labelEn": "Bale",
+      "targets": [
+        "channel"
+      ],
+      "supports": {
+        "text": true,
+        "image": true,
+        "carousel": true,
+        "video": true,
+        "link": true
+      },
+      "limits": {
+        "chars": 4096,
+        "mediaCount": 10,
+        "videoSeconds": 60,
+        "aspectRatios": [
+          "1:1",
+          "4:5",
+          "16:9",
+          "9:16"
+        ],
+        "hashtagMax": 5,
+        "charsCounting": "utf16"
+      },
+      "caps": {
+        "perDay": 2,
+        "perWeek": 10
+      },
+      "requiresApproval": true,
+      "adapter": "lib/adapters/telegram.mjs",
+      "secretsEnv": [
+        "BALE_BOT_TOKEN",
+        "BALE_CHANNEL_ID"
+      ],
+      "notesFa": "از همان آداپتور تلگرام استفاده می‌کند، چون رابط بات آن سازگار است. آدرس پایه در accounts.json قابل تغییر است و باید تأیید شود."
+    },
+    {
+      "id": "eitaa",
+      "kind": "telegram",
+      "tier": 2,
+      "enabled": false,
+      "labelFa": "ایتا",
+      "labelEn": "Eitaa",
+      "targets": [
+        "channel"
+      ],
+      "supports": {
+        "text": true,
+        "image": true,
+        "carousel": true,
+        "video": true,
+        "link": true
+      },
+      "limits": {
+        "chars": 4096,
+        "mediaCount": 10,
+        "videoSeconds": 60,
+        "aspectRatios": [
+          "1:1",
+          "4:5",
+          "16:9",
+          "9:16"
+        ],
+        "hashtagMax": 5,
+        "charsCounting": "utf16"
+      },
+      "caps": {
+        "perDay": 2,
+        "perWeek": 10
+      },
+      "requiresApproval": true,
+      "adapter": "lib/adapters/telegram.mjs",
+      "secretsEnv": [
+        "EITAA_BOT_TOKEN",
+        "EITAA_CHANNEL_ID"
+      ],
+      "notesFa": "مثل بله، با آداپتور تلگرام اجرا می‌شود. تا زمانی که آدرس پایه و شکل پاسخ تأیید نشده، enabled برابر false است."
+    }
+  ]
+}

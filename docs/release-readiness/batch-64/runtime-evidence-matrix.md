@@ -1,0 +1,9 @@
+# Runtime Evidence Matrix (Batch 64)
+
+| Objective | Source inspected | Existing tests | Test added | Test executed | Result | Evidence classification | Remaining gap |
+|---|---|---|---|---|---|---|---|
+| Batch58 Kestrel transcript | Yes (all 19 batch-58 docs searched; `AuthService:48-52` selection contract; `PermissionAuthorization:59-72`; `Program:261-263`) | None applicable (no transcript artifacts exist beyond summary) | None (refused: retained-artifact writes) | None | UNEXPECTED FAILURE CONFIRMED (historical facts vs documented flow) | Historical Evidence + Source Verified (mechanism contrast) | Failing layer undetermined; needs fresh scratch smoke with JwtBearer logging + selection-shape assertions (future batch) |
+| Task Start concurrency | Yes (endpoint:632; service:449-479 + SaveTaskAsync; `Production:110`; config:145; `ProblemFactory:21`) | Yes — all `StartTaskAsync` call sites read; zero WhenAll coverage found (name-only `Concurrent_Start` is sequential) | Yes: `TaskStartConcurrencyTests.cs` (new file only, Barrier(2) + separate scopes + WhenAll) | Yes: 2/2 PASS, 2s, isolated Test DB | Exactly-one-wins 11/11 races; rowversion branch 11/11 (guard 0/10); persisted `InProgress` | Test Verified (fresh, current tree) | HTTP-409 wire mapping source-verified only (no endpoint-level conflict test); business-guard path not observed under barrier (available by code, unobserved in these runs) |
+| Browser E2E | Yes (61 specs, config, runner 47/61, helpers; ports rechecked; :5173 owner re-verified as calm-wolf) | N/A (execution blocked before fixtures) | None | None (0 run) | BLOCKED (port ownership primary, shared-Test-DB isolation secondary) | Environment Blocked | Needs same-tree :5173 + :5199(Test) + dedicated E2E DB/reset; full 488-run duration/accumulation still constrains |
+
+No unexecuted test marked PASS. No infra limit reported as product defect. No retained evidence altered.
