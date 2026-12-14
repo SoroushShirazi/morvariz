@@ -1,0 +1,3 @@
+# Organization Context (MP02)
+
+Tenant boundary unchanged and re-verified: `ctx.OrgId` server-side; Gate routes to active org; QA49 wall for foreign org ids; session carries memberships + activeOrgId. New surfaces respect it: recents keyed by orgId (cross-org test: org B shows no trail), landing is per-account but resolves inside the active org, Account org list shows only own memberships with current marker. Switch = logout → login selection (existing secure flow), surfaced as "Switch organization" next to the org list because users couldn't discover it. No silent switching, no token reuse across orgs, no stale-context rendering (AppShell remounts per org route).

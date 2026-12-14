@@ -1,0 +1,5 @@
+# SaaS Onboarding Experience (Batch96)
+
+- Flow: organization registration (existing, unique name) → profile (legal name, timezone) → initial admin membership + roles (existing, incl. `saas.*`) → provision tenant (one click, idempotent) → branch setup (existing) → language/timezone (existing prefs) → clinic relationships (existing CRM) → operational modules (entitlements explain plan locks) → invitations (existing) → setup checklist (registry state + subscription status + usage meters) → readiness review (operator).
+- No external dependencies: onboarding never calls billing, email-verify uses existing dev-inbox/test mailbox, no sample customer records are fabricated (synthetic data only in isolated Test/E2E with run-tag namespacing, removable by DB reset).
+- Incomplete setup is explicit: missing registry → 404 with provision action; Draft subscription → labeled as draft; unconfigured commercial terms → shown as unconfigured (never as prices). Onboarding never reports complete while registry/subscription/isolation checks fail.

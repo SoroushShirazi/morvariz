@@ -1,0 +1,3 @@
+# Contextual Actions (MP03)
+
+Implemented as navigation-with-context, not as a separate action framework: command availability already varies with permission (`hasPerm` at build); record results deep-link with their natural context (case → detail with tabs, invoice → parent case, asset → filtered assets view, serial → filtered equipment, SKU → filtered inventory). The per-module "contextual" surface remains the module pages themselves plus MP02 quick actions on Home (permission-gated create links). A distinct "actions for this result" menu inside the palette was evaluated and rejected: it would duplicate page-level actions without their surrounding validation context.

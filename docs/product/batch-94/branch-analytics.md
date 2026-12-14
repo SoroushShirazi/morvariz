@@ -1,0 +1,1 @@
+# Branch Analytics (Batch94 — actual)\n\n- Per branch: active cases, open tasks, tasks completed in 30d, open NCRs, movement rows — raw counts with an explicit no-rankings, not-comparable caveat on every row.\n- Optional branch filter on task/procurement/finance views; NULL branch = legacy unassigned scope (labeled, never auto-assigned).\n

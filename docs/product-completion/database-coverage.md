@@ -1,0 +1,4 @@
+# Database Coverage (Verified: 38 Migrations, Compat 150, History 54 Rows on Test)
+
+M03→M43 chain + snapshot current (Batch 57 verified, no drift). All business entities OrgId-owned (6 OrgId-less classes verified non-tenant by construction: RefreshToken, MembershipRoleGrant, RolePermission, SecurityToken, OtpChallenge, PriceListItem). 53 fail-closed query filters (`DentistPortalScope` intentionally unfiltered — middleware loads it pre-scope; proven). UQ/filtered indexes per hot path (case numbers, active tooth+item, live shipment, receipt movement, OpKey, idempotency keys, EventId). RowVersion concurrency; UTC datetime2; decimal(19,4). Respawn-clean Test DB; Dev untouched.
+Notable: Test DB carries orphan M44–M59 tables (automation/notify/manufacturing/QC-checklists/annotations/metadata/subscription) from a removed chain — unmapped, harmless, cleanup pending DBA approval. No stored procedures. No seed data. No purge jobs (decision open).

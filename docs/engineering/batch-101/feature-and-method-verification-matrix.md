@@ -1,0 +1,4 @@
+# Feature & Method Verification Matrix (Batch101 — honest coverage levels)
+
+Services discovered 110/110 · signature-inspected 110/110 · implementation-read: high-risk write paths (Case lifecycle, Finance payment/record, Inventory reserve/consume/transfer, Membership accept/suspend, Partner + entitlement gate, SaaS tenant/subscription/entitlement/export, Production bulk, Governance status, Equipment status, TechDoc approve) · caller-traced via 31 endpoint maps + DI · behavior-tested via 559 integration + 113 unit + 10 arch · refactored: 0 product methods (2 arch rules Batch100, regression-verified) · regression-verified: full suites green after every step.
+Explicitly NOT claimed: per-method behavioral verification of all ~500 methods. Inventory ≠ inspection ≠ testing — reported separately everywhere.

@@ -1,0 +1,3 @@
+# Search Scope (MP02→MP03)
+
+Scopes: All (default) / Modules (nav destinations + quick commands) / Records (12 entity providers + favorite records). Chips with `aria-pressed`, keyboard-reachable (Tab + Enter/Space), visible label — no hidden syntax. Scope gates rendering only; it never changes what the server returns (permissions enforced server-side regardless). Empty query ignores scope for suggestions (recents/pins/favs always permitted). Records scope also hides module hits; Modules scope hides record sections. Scope resets nothing else and persists only for the open session (deliberate: no hidden persistent filter state).

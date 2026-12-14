@@ -1,0 +1,3 @@
+# Logging & Observability Review (Batch105)
+
+Serilog console+file (14-day rolling), CorrelationId enrichment + per-request LogContext, audit same-UoW redacted trail, relay/runner batch+item logs, GlobalExceptionHandler (kind+correlation+path; client-cancel silent). Redaction at AuditPipeline + AI boundary; file sink has no field redactor (caller discipline — documented risk, unchanged). No body logging by default; validation/authz/notfound/conflict/dependency/unexpected distinguished. No distributed-tracing claims (local correlation only). No volume-for-observability confusion. No changes needed.

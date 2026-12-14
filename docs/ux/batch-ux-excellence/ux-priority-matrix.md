@@ -1,0 +1,7 @@
+# UX Priority Matrix
+
+P0 (data loss / broken / misleading — fix): PortalOrder save-on-navigate (header promised no-loss; Back/Continue discarded unsaved draft edits) — IMPLEMENTED. Login tabs arrow-key support (WAI-APG violation on auth entry) — IMPLEMENTED via shared SegmentedControl. Governance inactive pill showing "Remove" — IMPLEMENTED (`t.inactive`). Reports hardcoded English `title` — IMPLEMENTED (`t.unavailable`). Inventory hardcoded `SKU` ×2 — IMPLEMENTED (`t.sku`). Studio preset tokens untranslated — IMPLEMENTED (6 keys). Portal pager arrows unlabeled + LTR-only — IMPLEMENTED (existing keys + `dir`).
+P1 (usability, evidence-backed, deferred for strings/design/verification needs): PortalOrder per-row validation feedback; Import mapping dropdown + error presentation; CatalogItemDetail scope-vs-comment + native select; ClinicDetail edit discoverability + override select + CSV formula guard + weak link target; Finance pager total-awareness; Reports Attention retry; ConfirmEmail inline resend; MobileLinkCard cooldown/unlink; Portal 200-cap metrics note or per-status totals; Odontogram touch targets + screen-reader names.
+P2 (polish): Desk/Queue "All" option labels; Ops/Release bare Empties; Studio MODEL_EXTENSIONS dedup; ClinicDetail `setTimeout` refresh; landing `me/overdue` tokens.
+P3 (cosmetic): chunk-size warning; decorative animation restraint (already minimal).
+Explicitly NOT prioritized: redesigns, new modules, notification UI (no system), AI surfaces (no provider), SSO, metric inventions.

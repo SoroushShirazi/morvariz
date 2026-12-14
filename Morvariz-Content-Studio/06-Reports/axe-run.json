@@ -1,0 +1,160 @@
+{
+  "startedAt": "2026-12-13T17:50:59.302Z",
+  "base": "http://127.0.0.1:5390",
+  "scans": [
+    {
+      "label": "landing-desktop",
+      "url": "/welcome",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 2,
+          "targets": [
+            ".shadow-\\[inset_0_1px_0_rgb\\(255_255_255\\/0\\.05\\)\\,0_32px_64px_-40px_rgb\\(0_0_0\\/0\\.8\\)\\] > div > .text-xs.st-faint.mt-2",
+            ".decoration-dotted"
+          ]
+        }
+      ],
+      "passes": 31,
+      "incomplete": 2
+    },
+    {
+      "label": "home-desktop",
+      "url": "/org/bc574c18-db70-4bda-c037-08df593bf5a8",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 2,
+          "targets": [
+            "button[aria-label=\"زبان\"]",
+            "button[aria-label=\"حساب کاربری\"]"
+          ]
+        }
+      ],
+      "passes": 31,
+      "incomplete": 1
+    },
+    {
+      "label": "cases-desktop",
+      "url": "/org/bc574c18-db70-4bda-c037-08df593bf5a8/cases",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 2,
+          "targets": [
+            "button[aria-label=\"زبان\"]",
+            "button[aria-label=\"حساب کاربری\"]"
+          ]
+        }
+      ],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "label": "case-detail-desktop",
+      "url": "/org/bc574c18-db70-4bda-c037-08df593bf5a8/cases/703f3c83-b326-4546-a5be-08df593c2193",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 3,
+          "targets": [
+            "button[aria-label=\"زبان\"]",
+            "button[aria-label=\"حساب کاربری\"]",
+            ".hover\\:border-\\[var\\(--accent-ink\\)\\]"
+          ]
+        }
+      ],
+      "passes": 34,
+      "incomplete": 1
+    },
+    {
+      "label": "quality-release-desktop",
+      "url": "/org/bc574c18-db70-4bda-c037-08df593bf5a8/quality-center?tab=release",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 2,
+          "targets": [
+            "button[aria-label=\"زبان\"]",
+            "button[aria-label=\"حساب کاربری\"]"
+          ]
+        }
+      ],
+      "passes": 31,
+      "incomplete": 2
+    },
+    {
+      "label": "home-mobile",
+      "url": "/org/bc574c18-db70-4bda-c037-08df593bf5a8",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    },
+    {
+      "label": "case-detail-mobile",
+      "url": "/org/bc574c18-db70-4bda-c037-08df593bf5a8/cases/703f3c83-b326-4546-a5be-08df593c2193",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1,
+          "targets": [
+            ".hover\\:border-\\[var\\(--accent-ink\\)\\]"
+          ]
+        }
+      ],
+      "passes": 34,
+      "incomplete": 1
+    },
+    {
+      "label": "login-mobile",
+      "url": "/login",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    }
+  ]
+}

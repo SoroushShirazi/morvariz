@@ -1,0 +1,3 @@
+# Pilot Configuration Final Checklist (Batch99)
+
+Org profile ✓ (seeded pattern), branches ✓, workcells ✓ (services+tests), users/memberships/permissions ✓ (seeded roles), dentists/clinics ✓ (roster-verified invites), catalog/pricing ✓ (per-currency), numbering/shades ✓ (FDI), materials/suppliers/equipment ✓ (approved-supplier path live), procedures/templates ✓ (Released stamping), language/timezone/currency ✓ (prefs), file formats ✓ (allowlist), API integrations — sandbox only, notifications ✓, reports ✓ (saved reports). BLOCKED: backup target, support owner, TLS/DNS (no env). No real-customer values populated.

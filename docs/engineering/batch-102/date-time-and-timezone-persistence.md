@@ -1,0 +1,3 @@
+# Date, Time & Timezone Persistence (Batch102)
+
+Absolute moments: `DateTimeOffset` (CreatedAtUtc/DecidedAtUtc/HandedOverAtUtc — UTC persisted, SQL datetimeoffset). Business dates: `DateOnly?` (e.g., Case.DueDate:45) — never converted through UTC; API serializes ISO date; filtering uses date semantics with explicit inclusive/exclusive bounds per endpoint. No `DateTime` (unspecified kind) in audited entities. Persian/Jalali conversion lives in presentation (`formatDateTime` + display prefs) — untouched, no regression (locale specs green). Sorting/filtering on timestamp columns backed by indexes where capped lists require them. No timezone invented per org (stored TimeZone string is display config, UTC source of truth).

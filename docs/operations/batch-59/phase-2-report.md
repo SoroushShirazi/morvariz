@@ -1,0 +1,12 @@
+# Batch 59 Phase 2 — Completion Record
+
+1. Starting HEAD/state: `bacb410` detached; 20 pre-existing modified files (9 frontend UX-batch + 11 backend through Batch 57); untracked batches/docs/tests preserved; zero deletions.
+2. Phase 1 inventory reviewed: `configuration-inventory.md` read in full; critical assumptions re-verified against source (RNG keygen `Install.ps1:111-118`; `--migrate`-only `Program.cs:308-315`; no auto-migrate; compat 150).
+3. Documents created: `docs/operations/batch-59/staging-architecture.md` (overview, loopback-scratch topology, security boundaries, migration strategy, 8-step deployment/rollback design, operations) + `docs/operations/batch-59/environment-matrix.md` (Dev/Test/Scratch/Staging/Production × 16 aspects with VERIFIED/PROPOSED/NOT CONFIGURED/EXTERNAL DECISION/BLOCKED labels). This completion record is filed alongside them.
+4. Architecture decisions: reuse-existing (no new systems); loopback scratch topology (no host invented); explicit `DB_NAME()` + name-verify gates before any future write; pre-migration backup mandatory; app rollback ≠ DB rollback (restore-based); Kestrel standalone smoke anomaly carried as OPEN with in-process reads as accredited path; CWD pinned for logs; `AllowedHosts:*` + no-forwarded-headers recorded as reviewed-not-hidden.
+5. Verified facts vs proposed design: every VERIFIED cell cites an executed observation; no PROPOSED item is presented as existing.
+6. External decisions/blockers: staging host, monitoring stack, backup scheduler/RPO/RTO, TLS proxy/DNS, Test-DB orphans, witness sign-off, smoke follow-up — all carried, none assumed.
+7. Batch 58: explicitly NOT closed (witness + smoke follow-up + scratch retention open and restated verbatim); no retained artifact touched, moved, or cleaned.
+8. Zero source/config/DB/infrastructure changes: 2 (now 3) new markdown files only; `git status` shows no new `M ` entries, no deletions; Dev/Test untouched (no probes beyond pre-existing inventory reads this phase — actually none; all evidence is file reads).
+9. Final document paths: as above under `docs/operations/batch-59/`.
+10. Recommended Phase 3: proceed ONLY with (a) loopback scratch topology decision confirmed or (b) an approved staging host named; first action remains read-only (preflight + connection-string/DB-name verification harness), never provisioning or migration. Prerequisite: none beyond this record — Phase 2 imposed no new gates.

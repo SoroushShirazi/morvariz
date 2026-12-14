@@ -1,0 +1,9 @@
+# Morvariz — crawler policy.
+# Everything on the site is public marketing/landing content; app routes
+# behind /login are client-rendered and contain no crawlable data, so a
+# blanket allow is honest and keeps the file future-proof.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://morvariz.ir/sitemap.xml

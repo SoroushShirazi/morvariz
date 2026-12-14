@@ -1,0 +1,3 @@
+# Decisions Required (Scale-up)
+
+Product: staging load-driver + topology (hosts, SQL, backup share, TLS/DNS) provisioning; noisy-tenant fairness scheduler (only with measured evidence); per-org quotas/budgets; site-scoped resources; server-side geometry service (if ever); APM exporter choice. Finance/Legal: SaaS model, backup RPO/RTO + retention, residency, compliance assessments (all carried). Security/Ops: backup drill execution (P1-01, blocks production data); monitoring/alerting + on-call + support owners; credential-rotation owner; AV vendor; 2-instance validation runs. EXTERNAL: hosting purchases, provider contracts. No infrastructure, purchase, or cap is approved in-batch; nothing speculative was built.

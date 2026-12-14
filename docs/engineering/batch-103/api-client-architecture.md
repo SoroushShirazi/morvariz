@@ -1,0 +1,3 @@
+# API Client Architecture (Batch103)
+
+Single `api/client.ts`: BASE (VITE_API_URL or same-origin), JSON + Accept-Language, bearer memory-only, silent single-flight refresh on 401 (+1 retry), CSRF bootstrap for cookie auth, `ApiError{problem}` (code/title/status/detail/errors/correlationId), `api/apiUpload/apiDownload` (multipart + blob). No competing clients; no silent auth changes; no token in logs/errors; no non-idempotent auto-retry. Outside client: static-asset fetch only (landing body-parts, Studio import — public files). Signal/cancel supported per-request (palette uses it); unmount guarded by cancelled flags.

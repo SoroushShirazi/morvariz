@@ -1,0 +1,7 @@
+# Whole-System Security Audit (Attack Paths, Not Checklists)
+
+Classification: VERIFIED (no P0/P1) | FIXED (note-guard) | POTENTIAL (3 gated) | INFORMATIONAL
+
+Confirmed paths tested (all blocked, suite-green in-batch): anonymous auth abuse (rate-limited + generic errors + lockout), OTP replay/expiry/attempts (hashed, TTL, RowVersion race fails closed), token theft/reuse (rotation + family revoke; refresh never in JSON/logs), enumeration (identical 401s), IDOR/cross-tenant (blind 404s incl. files/portal/AI), identifier substitution (route anchors + server scope), suspended-org writes (now 21 guarded methods incl. Batch 57 notes), file spoof/traversal (sniff + sanitizer + tenant keys), MIME confusion (content-type switch, not extension), SQL injection (zero raw SQL; EF parameterized), mass assignment (DTOs + ValidationFilter; no entity binding), automation/tool abuse (no engine/tools), AI exfiltration/injection (permission-aware, minimized, validator-clean, no network), secret leakage (placeholders + fail-fast + redaction + leak tests), log injection (correlation GUID-gated), CSRF (antiforgery on cookie endpoints; bearer uploads correctly exempt), open redirect (safeNext), cache exposure (FIXED Batch 49 no-store).
+
+Gated POTENTIAL (unchanged): portal write-under-read (P3), no AV (P2), no CSP/HSTS (P3, deliberate). INFORMATIONAL: `/info` fingerprinting, generous auth limits, `AllowedHosts:*`. Secrets: none committed; Dev DB untouched; no destructive tests performed.

@@ -1,0 +1,93 @@
+{
+  "pages": [
+    {
+      "name": "feature-copilot-1440",
+      "url": "http://127.0.0.1:5199/org/7f7badc3-f32a-42ba-d89a-08df37273d23/copilot",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nCopilot\nDENTAL CASES\nCases\nIntake\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION & OPERATIONS\nProduction\nWorkflow\nForecasting\nCAD/CAM Produ"
+    },
+    {
+      "name": "feature-intake-1440",
+      "url": "http://127.0.0.1:5199/org/7f7badc3-f32a-42ba-d89a-08df37273d23/intake",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nCopilot\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nCopilot\nDENTAL CASES\nCases\nIntake\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION & OPERATIONS\nProduction\nWorkflow\nForecasting\nCAD/C"
+    },
+    {
+      "name": "feature-workflow-1440",
+      "url": "http://127.0.0.1:5199/org/7f7badc3-f32a-42ba-d89a-08df37273d23/workflow",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nIntake\nCopilot\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nCopilot\nDENTAL CASES\nCases\nIntake\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION & OPERATIONS\nProduction\nWorkflow\nForecastin"
+    },
+    {
+      "name": "feature-forecasting-1440",
+      "url": "http://127.0.0.1:5199/org/7f7badc3-f32a-42ba-d89a-08df37273d23/forecasting",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nWorkflow\nIntake\nCopilot\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nCopilot\nDENTAL CASES\nCases\nIntake\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION & OPERATIONS\nProduction\nWorkflow\nF"
+    },
+    {
+      "name": "feature-quality-intel-1440",
+      "url": "http://127.0.0.1:5199/org/7f7badc3-f32a-42ba-d89a-08df37273d23/quality-intelligence",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nForecasting\nWorkflow\nIntake\nCopilot\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nCopilot\nDENTAL CASES\nCases\nIntake\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION & OPERATIONS\nProductio"
+    },
+    {
+      "name": "feature-documents-1440",
+      "url": "http://127.0.0.1:5199/org/7f7badc3-f32a-42ba-d89a-08df37273d23/documents",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nQuality intelligence\nForecasting\nWorkflow\nIntake\nCopilot\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nCopilot\nDENTAL CASES\nCases\nIntake\nClinics\nWork queue\nService desk\nCatalog\nPRODUCTION &"
+    },
+    {
+      "name": "feature-cadcam-1440",
+      "url": "http://127.0.0.1:5199/org/7f7badc3-f32a-42ba-d89a-08df37273d23/cadcam",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nDocuments\nQuality intelligence\nForecasting\nWorkflow\nIntake\nCopilot\nHome\nWORKSPACE\nHome\nWorkbench\nGovernance\nCopilot\nDENTAL CASES\nCases\nIntake\nClinics\nWork queue\nService desk\nCatalog\nPR"
+    },
+    {
+      "name": "feature-presentation-1440",
+      "url": "http://127.0.0.1:5199/org/7f7badc3-f32a-42ba-d89a-08df37273d23/cases/bdd51dd4-b14f-4c5a-579b-08df37273d52/presentation",
+      "text": "Morvariz\n\nWorkspace\n\nSearch modules and records…\n\nRECENT\n\nClear history\nCAD/CAM Production\nDocuments\nQuality intelligence\nForecasting\nWorkflow\nIntake\nCopilot\nWORKSPACE\nHome\nWorkbench\nGovernance\nCopilot\nDENTAL CASES\nCases\nIntake\nClinics\nWork queue\nService d"
+    }
+  ],
+  "errors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ],
+  "failed": [
+    {
+      "s": 401,
+      "u": "http://127.0.0.1:5199/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "s": 401,
+      "u": "http://127.0.0.1:5199/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "s": 401,
+      "u": "http://127.0.0.1:5199/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "s": 401,
+      "u": "http://127.0.0.1:5199/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "s": 401,
+      "u": "http://127.0.0.1:5199/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "s": 401,
+      "u": "http://127.0.0.1:5199/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "s": 401,
+      "u": "http://127.0.0.1:5199/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "s": 401,
+      "u": "http://127.0.0.1:5199/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    },
+    {
+      "s": 401,
+      "u": "http://127.0.0.1:5199/api/v1/memberships/99ce91b4-129a-4a1b-f61d-08df37273d23/effective-permissions"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Backend Project Inventory (Batch101 — actual)
+
+`DentalLab.slnx`: Domain (net10.0, no refs — entities, Result/Error, IClock, constants), Application (→Domain — services, ports, PermissionCatalog; zero EF/ns), Infrastructure (→Application,Domain — EF SqlServer/Design, Identity EF, Hosting, HealthChecks, Options, SkiaSharp/HarfBuzz; stores, relay/runner, file store, senders), Api (→Application,+Infrastructure root only — endpoints, errors, middleware, identity filters; NO EF ref, NO context ref — arch-tested), tests (Unit, Architecture/NetArchTest, Integration/Respawn/SqlClient). Public types: Domain entities + Application services/ports + Infrastructure DI extension + Api Program/endpoints. No project-structure change justified.

@@ -1,0 +1,3 @@
+# Visual & Functional Verification (Batch103 — actual app, both viewports)
+
+Representative routes exercised live (`:5299/:5290`, EN + fa paths across suites): auth/login, gate, org home, cases + detail + chart deep-link, clinics, catalog, queue, production, quality, desk, shipments, procurement, finance, knowledge, integrations, partners, analytics, enterprise, academy, ops, release, audit/records, subscription, portal (dentist-only views, limited fields). Per route verified: load, title, nav, data binding, loading/empty/error, actions, permission behavior, fa+en, RTL/LTR, responsive (390/1280), no serious console errors (failures would attach traces). Evidence: 16/16 real specs this batch + 97/97 mocked. No mock screenshots presented as production proof.

@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="stage__art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid meet" focusable="false">
+      <defs>
+        <radialGradient id="cmp-pool" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#eaf9ff" stop-opacity="0.18"/>
+          <stop offset="0.42" stop-color="#9fd9ff" stop-opacity="0.09"/>
+          <stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
+        </radialGradient>
+
+        <radialGradient id="cmp-root-pool" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#eaf9ff" stop-opacity="0.16"/>
+          <stop offset="0.52" stop-color="#8fd6ff" stop-opacity="0.07"/>
+          <stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
+        </radialGradient>
+
+        <linearGradient id="cmp-ribbon-fill" gradientUnits="userSpaceOnUse" x1="-120" y1="570" x2="1244" y2="480">
+          <stop offset="0" stop-color="#5eead4" stop-opacity="0"/>
+          <stop offset="0.10" stop-color="#5eead4" stop-opacity="0.18"/>
+          <stop offset="0.26" stop-color="#b9f6f1" stop-opacity="0.34"/>
+          <stop offset="0.44" stop-color="#ffffff" stop-opacity="0.48"/>
+          <stop offset="0.58" stop-color="#e8fbff" stop-opacity="0.36"/>
+          <stop offset="0.74" stop-color="#9cd4ff" stop-opacity="0.20"/>
+          <stop offset="0.90" stop-color="#2f6fe4" stop-opacity="0.06"/>
+          <stop offset="1" stop-color="#2f6fe4" stop-opacity="0"/>
+        </linearGradient>
+
+        <linearGradient id="cmp-ribbon-rim" gradientUnits="userSpaceOnUse" x1="-120" y1="570" x2="1244" y2="480">
+          <stop offset="0" stop-color="#5eead4" stop-opacity="0"/>
+          <stop offset="0.12" stop-color="#8ff4ea" stop-opacity="0.28"/>
+          <stop offset="0.30" stop-color="#ffffff" stop-opacity="0.80"/>
+          <stop offset="0.55" stop-color="#e8fffc" stop-opacity="0.68"/>
+          <stop offset="0.78" stop-color="#9fd9ff" stop-opacity="0.26"/>
+          <stop offset="1" stop-color="#9fd9ff" stop-opacity="0"/>
+        </linearGradient>
+
+        <linearGradient id="cmp-band-a" gradientUnits="userSpaceOnUse" x1="-140" y1="780" x2="1290" y2="642">
+          <stop offset="0" stop-color="#5eead4" stop-opacity="0"/>
+          <stop offset="0.16" stop-color="#5eead4" stop-opacity="0.20"/>
+          <stop offset="0.34" stop-color="#b9f6f1" stop-opacity="0.40"/>
+          <stop offset="0.50" stop-color="#effcff" stop-opacity="0.52"/>
+          <stop offset="0.66" stop-color="#9ad6ff" stop-opacity="0.34"/>
+          <stop offset="0.84" stop-color="#2f6fe4" stop-opacity="0.14"/>
+          <stop offset="1" stop-color="#2f6fe4" stop-opacity="0"/>
+        </linearGradient>
+
+        <linearGradient id="cmp-band-b" gradientUnits="userSpaceOnUse" x1="-120" y1="310" x2="1140" y2="342">
+          <stop offset="0" stop-color="#2f6fe4" stop-opacity="0"/>
+          <stop offset="0.22" stop-color="#7db4ff" stop-opacity="0.16"/>
+          <stop offset="0.50" stop-color="#dff5ff" stop-opacity="0.28"/>
+          <stop offset="0.72" stop-color="#8fe9e7" stop-opacity="0.16"/>
+          <stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
+        </linearGradient>
+
+        <linearGradient id="cmp-band-c" gradientUnits="userSpaceOnUse" x1="520" y1="680" x2="1300" y2="240">
+          <stop offset="0" stop-color="#5eead4" stop-opacity="0"/>
+          <stop offset="0.28" stop-color="#b7f4f1" stop-opacity="0.26"/>
+          <stop offset="0.58" stop-color="#7db4ff" stop-opacity="0.18"/>
+          <stop offset="1" stop-color="#2f6fe4" stop-opacity="0"/>
+        </linearGradient>
+
+        <linearGradient id="cmp-orbit" gradientUnits="userSpaceOnUse" x1="150" y1="500" x2="790" y2="180">
+          <stop offset="0" stop-color="#5eead4" stop-opacity="0"/>
+          <stop offset="0.22" stop-color="#5eead4" stop-opacity="0.65"/>
+          <stop offset="0.48" stop-color="#e8fffc" stop-opacity="0.9"/>
+          <stop offset="0.68" stop-color="#9fd9ff" stop-opacity="0.45"/>
+          <stop offset="1" stop-color="#9fd9ff" stop-opacity="0"/>
+        </linearGradient>
+
+        <filter id="cmp-blur-44" x="-35%" y="-35%" width="170%" height="170%">
+          <feGaussianBlur stdDeviation="44"/>
+        </filter>
+        <filter id="cmp-blur-18" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="18"/>
+        </filter>
+        <filter id="cmp-blur-06" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="6"/>
+        </filter>
+      </defs>
+
+      <!-- Studio pool behind the specimen -->
+      <ellipse cx="470" cy="340" rx="520" ry="430" fill="url(#cmp-pool)"/>
+      <ellipse cx="742" cy="188" rx="380" ry="260" fill="url(#cmp-pool)" opacity="0.36"/>
+      <ellipse cx="470" cy="492" rx="250" ry="190" fill="url(#cmp-root-pool)"/>
+
+      <!-- Orbital registration rings (behind the tooth) -->
+      <g transform="rotate(-18 470 338)">
+        <ellipse cx="470" cy="338" rx="338" ry="158" fill="none" stroke="#9fc6ff" stroke-opacity="0.10" stroke-width="1"/>
+        <ellipse cx="470" cy="338" rx="380" ry="186" fill="none" stroke="#9fc6ff" stroke-opacity="0.055" stroke-width="1" stroke-dasharray="2 9"/>
+        <ellipse cx="470" cy="338" rx="286" ry="132" fill="none" stroke="#5eead4" stroke-opacity="0.09" stroke-width="1"/>
+        <ellipse cx="470" cy="338" rx="338" ry="158" fill="none" stroke="url(#cmp-orbit)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="250 1600" stroke-dashoffset="-360" class="orbit-breathe"/>
+      </g>
+
+      <!-- Hero light ribbon: one continuous translucent band, edge-lit like silk.
+           It enters low-left, passes behind the specimen, and exits toward the rail. -->
+      <g class="ribbon-breathe">
+        <path d="M -120 540 C 50 512 176 470 300 424 C 426 378 506 320 642 300 C 780 280 894 326 1004 392 C 1080 438 1150 500 1220 570 L 1244 626 C 1170 558 1100 500 1022 454 C 908 386 788 334 648 354 C 508 374 426 434 300 480 C 176 526 44 570 -120 598 Z"
+              fill="#8fe9e3" opacity="0.10" filter="url(#cmp-blur-44)"/>
+        <path d="M -120 540 C 50 512 176 470 300 424 C 426 378 506 320 642 300 C 780 280 894 326 1004 392 C 1080 438 1150 500 1220 570 L 1244 626 C 1170 558 1100 500 1022 454 C 908 386 788 334 648 354 C 508 374 426 434 300 480 C 176 526 44 570 -120 598 Z"
+              fill="url(#cmp-ribbon-fill)"/>
+        <path d="M -120 540 C 50 512 176 470 300 424 C 426 378 506 320 642 300 C 780 280 894 326 1004 392 C 1080 438 1150 500 1220 570"
+              fill="none" stroke="url(#cmp-ribbon-rim)" stroke-width="1.5" stroke-linecap="round" opacity="0.92"/>
+        <path d="M -120 540 C 50 512 176 470 300 424 C 426 378 506 320 642 300 C 780 280 894 326 1004 392 C 1080 438 1150 500 1220 570"
+              fill="none" stroke="#eafffd" stroke-width="7" stroke-linecap="round" opacity="0.12" filter="url(#cmp-blur-06)"/>
+        <path d="M -120 548 C 52 520 178 478 302 432 C 428 386 508 328 644 308 C 782 288 896 334 1006 400 C 1082 446 1152 508 1222 578"
+              fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity="0.28"/>
+        <path d="M -120 598 C 44 570 176 526 300 480 C 426 434 508 374 648 354 C 788 334 908 386 1022 454 C 1100 500 1170 558 1244 626"
+              fill="none" stroke="url(#cmp-ribbon-rim)" stroke-width="1" stroke-linecap="round" opacity="0.34"/>
+        <path d="M 20 578 C 160 544 246 508 344 468 C 460 420 538 364 660 342 C 792 318 900 366 1010 432 C 1086 478 1156 540 1226 610"
+              fill="none" stroke="#0a2b45" stroke-width="9" stroke-linecap="round" opacity="0.18" filter="url(#cmp-blur-06)"/>
+        <path d="M -80 566 C 80 538 200 496 320 452 C 444 406 526 350 656 330 C 790 310 902 356 1012 422 C 1088 468 1158 530 1228 600"
+              fill="none" stroke="#eafcff" stroke-width="12" opacity="0.10" filter="url(#cmp-blur-06)"/>
+        <path d="M -80 566 C 80 538 200 496 320 452 C 444 406 526 350 656 330 C 790 310 902 356 1012 422 C 1088 468 1158 530 1228 600"
+              fill="none" stroke="#ffffff" stroke-width="1" opacity="0.24"/>
+      </g>
+
+      <!-- Hero ribbon, rising from lower-left and passing behind the specimen -->
+      <g class="ribbon-breathe">
+        <path d="M -140 780 C 30 742 172 664 292 580 C 430 484 512 382 656 346 C 806 309 936 366 1048 438 C 1128 490 1206 558 1294 644"
+              fill="none" stroke="url(#cmp-band-a)" stroke-width="82" opacity="0.16" filter="url(#cmp-blur-44)"/>
+        <path d="M -140 780 C 30 742 172 664 292 580 C 430 484 512 382 656 346 C 806 309 936 366 1048 438 C 1128 490 1206 558 1294 644"
+              fill="none" stroke="url(#cmp-band-a)" stroke-width="34" opacity="0.30" filter="url(#cmp-blur-18)"/>
+        <path d="M -140 780 C 30 742 172 664 292 580 C 430 484 512 382 656 346 C 806 309 936 366 1048 438 C 1128 490 1206 558 1294 644"
+              fill="none" stroke="url(#cmp-band-a)" stroke-width="1.4" opacity="0.58"/>
+        <path d="M -140 812 C 36 770 188 690 308 606 C 444 512 530 414 668 376 C 814 336 946 394 1060 466 C 1140 518 1218 586 1304 670"
+              fill="none" stroke="#ffffff" stroke-width="1" opacity="0.12"/>
+      </g>
+
+      <!-- Counter ribbon, cooler and quieter -->
+      <g opacity="0.9">
+        <path d="M -120 310 C 80 352 210 472 362 534 C 528 600 700 618 872 558 C 988 514 1068 428 1140 342"
+              fill="none" stroke="url(#cmp-band-b)" stroke-width="58" opacity="0.12" filter="url(#cmp-blur-44)"/>
+        <path d="M -120 310 C 80 352 210 472 362 534 C 528 600 700 618 872 558 C 988 514 1068 428 1140 342"
+              fill="none" stroke="url(#cmp-band-b)" stroke-width="24" opacity="0.22" filter="url(#cmp-blur-18)"/>
+        <path d="M -120 310 C 80 352 210 472 362 534 C 528 600 700 618 872 558 C 988 514 1068 428 1140 342"
+              fill="none" stroke="url(#cmp-band-b)" stroke-width="1.1" opacity="0.42"/>
+      </g>
+
+      <!-- Right-hand wisp: carries the eye toward the form rail -->
+      <g opacity="0.8">
+        <path d="M 540 690 C 704 666 812 566 906 468 C 996 374 1088 312 1198 268"
+              fill="none" stroke="url(#cmp-band-c)" stroke-width="42" opacity="0.16" filter="url(#cmp-blur-18)"/>
+        <path d="M 540 690 C 704 666 812 566 906 468 C 996 374 1088 312 1198 268"
+              fill="none" stroke="url(#cmp-band-c)" stroke-width="1.2" opacity="0.38"/>
+        <path d="M 566 712 C 730 686 838 588 932 490 C 1020 398 1108 338 1216 296"
+              fill="none" stroke="#d9fffb" stroke-width="1" opacity="0.18" filter="url(#cmp-blur-06)"/>
+      </g>
+
+      <!-- Dust motes -->
+      <g fill="#ccfbf5">
+        <circle cx="196" cy="212" r="1.6" opacity="0.30"/>
+        <circle cx="754" cy="156" r="1.4" opacity="0.24"/>
+        <circle cx="862" cy="318" r="2.2" opacity="0.16"/>
+        <circle cx="262" cy="478" r="1.8" opacity="0.20"/>
+        <circle cx="728" cy="512" r="1.5" opacity="0.24"/>
+        <circle cx="812" cy="606" r="2" opacity="0.16"/>
+        <circle cx="340" cy="642" r="1.4" opacity="0.18"/>
+        <circle cx="940" cy="238" r="1.2" opacity="0.26"/>
+        <circle cx="1124" cy="404" r="1.6" opacity="0.14"/>
+        <circle cx="676" cy="238" r="1.1" opacity="0.22"/>
+      </g>
+      <g fill="#ffffff">
+        <circle cx="248" cy="326" r="1.2" opacity="0.34"/>
+        <circle cx="690" cy="424" r="1.4" opacity="0.30"/>
+        <circle cx="884" cy="468" r="1" opacity="0.24"/>
+        <circle cx="598" cy="638" r="1.2" opacity="0.22"/>
+      </g>
+    </svg>

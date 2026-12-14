@@ -1,0 +1,3 @@
+# Route Inventory (MP02)
+
+43 org routes + portal (3) + auth. Every route maps to exactly one NAV_GROUP or is a detail route inheriting parent context (Batch109 inventory, unchanged). Favoritable: all 39 nav dests (module pins exist; record favorites deferred). Recent-eligible: module-level route keys only (10 landing candidates + all group keys observable in nav), never record ids, never query strings. Landing-eligible: 10 top-level modules (home + 9 permitted-filtered). Direct access: preserved (recording is passive; no redirects except Gate post-login). Breadcrumb behavior: unchanged (eyebrow + active nav + back links; no breadcrumb component — MP01 P3). Mobile/RTL: recents render in drawer (same component), RTL mirroring inherited.

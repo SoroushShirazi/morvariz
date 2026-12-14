@@ -1,0 +1,3 @@
+# Branch Context (MP02)
+
+No global branch context exists in the product (verified: branch selectors are page-level filters in Enterprise/operations pages). Per §11.3, MP02 does NOT invent one: no branch switcher, no branch badge, no branch-scoped prefs — implying branch-security semantics the backend does not define would be dishonest. Branch filtering stays where the domain defines it (per-page, server-filtered). If a future batch establishes branch scoping server-side, this doc's preference table already reserves the slot (branch → page/operation context, never a security boundary unless backend-defined).

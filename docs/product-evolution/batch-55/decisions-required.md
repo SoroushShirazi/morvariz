@@ -1,0 +1,3 @@
+# Decisions Required (Batch 55 Carry-Forward)
+
+All prior gates stand (nothing was closed by analysis alone): backup drill (P1-01, blocks production data); pilot/commercial authorization + named owners; agreement/pricing/payment/provider/data-handling; AV provider + policy; per-site stock domain; group model; notification tracker; AI provider + DPA + UI renderer test; CSP/HSTS rollout; quotas/fairness; SSO/residency/compliance; retention/purge; WCAG audit; translation scope; support tracker; governance-process owner; staging topology + load driver; APM exporter. Market research (if ever wanted): commission as EXTERNAL work with dated sources — never invent. No decision in this list was created by Batch 55; all are carried with their original owners pending.

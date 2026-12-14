@@ -1,0 +1,3 @@
+# File & Asset Test Catalog (Batch104 — synthetic files only)
+
+Upload (allowlist + sniffing + size caps), content/extension mismatch rejection, size boundaries, invalid STL/OBJ handling, partial-upload failure (no orphan bytes served), duplicate upload (version chain, not silent overwrite), hash accuracy (stored SHA-256), download auth (owner + portal own-clinic + cross-org 404), version preservation (supersedes chain), export package (manifest scope), temp cleanup (no orphan trees). Live: portal file-size specs (beyond-KB) + billing PDF proof. No malware scanner exists or is claimed. No historical assets touched/deleted.

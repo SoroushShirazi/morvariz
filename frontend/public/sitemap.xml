@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Morvariz sitemap. The landing page serves all four locales from one
+  URL (language is client state, not a URL segment), so the single <url>
+  carries every hreflang alternate — each honestly pointing at the same
+  address, plus x-default. Base URL matches the SeoHead SITE_URL default
+  and is overridable at build time with VITE_SITE_URL.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://morvariz.ir/</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://morvariz.ir/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://morvariz.ir/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://morvariz.ir/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://morvariz.ir/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://morvariz.ir/" />
+  </url>
+</urlset>

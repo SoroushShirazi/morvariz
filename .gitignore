@@ -1,0 +1,70 @@
+## .NET
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+*.user
+*.suo
+.vs/
+TestResults/
+coverage*/
+*.trx
+*.cobertura.xml
+
+## Build
+[Dd]ebug/
+[Rr]elease/
+publish/
+artifacts/
+
+# Exception: docs/release/ holds maintained release-readiness documents (mission
+# requirement), not build output — it must be versioned, not ignored.
+!docs/release/
+!release/
+!release/**
+
+## Runtime residue (never commit: local runs, file store, test probes)
+logs/
+filestore/
+.health-probe
+dev-inbox/
+deploy/windows/stage/
+deploy/windows/prereq/
+deploy/windows/out/
+
+## Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/screenshots/
+
+## Vendored skill dependencies (install locally only when a validator needs them)
+.agents/skills/*/node_modules/
+
+## Secrets & local config
+appsettings.Development.json
+appsettings.*.Local.json
+*.pfx
+*.key
+.env
+
+## OS / tools
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Agent tool metadata (never project content)
+.freebuff/
+
+# Stitch working artifacts (design system + site constitution stay versioned)
+.stitch/designs/
+.stitch/metadata.json
+.stitch/next-prompt.md
+.stitch/*.html
+.stitch/*.png
+
+test-reg-out.txt
+
+
+# Imported agent conversations (session data, not project content)
+.cloud-attachments/

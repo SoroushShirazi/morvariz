@@ -1,0 +1,3 @@
+# Search Normalization (MP03)
+
+`q.trim().toLowerCase()` for matching; exact matching additionally trims each candidate (`eq` helper). No script-specific normalization is applied (Persian/Arabic identifiers are matched as typed; technical codes keep Latin form and direction via `dir="ltr"` spans where present). Rationale: normalization that alters identity (e.g. collapsing visually similar characters) would create false identifier matches — the exact-match path must stay byte-faithful after case folding. Server-side `q` params pass through unchanged. No custom stemming, no transliteration, no AI interpretation — deterministic and test-covered (unit + E2E exact-match test).

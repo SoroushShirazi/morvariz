@@ -1,0 +1,4 @@
+# Domain Model & Invariant Catalog (Batch100)
+
+Aggregates (by invariant, not folder): Organization(+Branch sub-scope), Membership(+roles/grants), Clinic(+Dentist/Contact/Note), Case(+Lines/Revisions/Events/Notes/pins), Asset(+versions/links), Handoff, ProductionTask(+checklist/comments/deps), Operation/Observation, Inspection→NCR→Investigation→CAPA→Hold chain, Shipment, Invoice(+Lines/Payments derived), InventoryItem(+Locations/Movements/Reservations), Supplier(+Products/PO/Receipts), Template(+Revisions), KnowledgeDoc(+Revisions/Steps/Links), Partner(+Credentials/Subs/Deliveries), Subscription revisions, Course(+Revisions/Enrollments/Assessments).
+Invariants: org-scoping on all roots; terminal states (Retired/Completed/Cancelled/Archived) block transitions; issued invoices immutable; invitation single-accept; credential hash-only; subscription history append-only. Each tested (see transition/unit suites).

@@ -1,0 +1,59 @@
+{
+  "startedAt": "2026-12-13T17:49:08.308Z",
+  "base": "http://127.0.0.1:5390",
+  "resolution": "1440x1000",
+  "recordings": [
+    {
+      "scenarioId": "WF-02",
+      "title": "Quality release readiness evaluation",
+      "startUrl": "http://127.0.0.1:5390/org/bc574c18-db70-4bda-c037-08df593bf5a8/quality-center",
+      "role": "demo.owner (Administrator / owner)",
+      "actions": [
+        "Open the recorded starting route",
+        "Open the product-release tab",
+        "Evaluate release readiness for C-2026-0005"
+      ],
+      "finalState": "مرکز کیفیت · Morvariz",
+      "captureResolution": "1440x1000",
+      "durationSeconds": 12,
+      "bytes": 1584013,
+      "file": "artifacts/instagram/report/videos/WF-02.webm",
+      "verificationStatus": "Raw recording exists and was produced by the real app. No visual edit performed."
+    },
+    {
+      "scenarioId": "WF-03",
+      "title": "Home operations → production control tower",
+      "startUrl": "http://127.0.0.1:5390/org/bc574c18-db70-4bda-c037-08df593bf5a8",
+      "role": "demo.owner (Administrator / owner)",
+      "actions": [
+        "Open the recorded starting route",
+        "Scroll the home dashboard to its live operational cards",
+        "Open the production control tower"
+      ],
+      "finalState": "برج کنترل تولید · Morvariz",
+      "captureResolution": "1440x1000",
+      "durationSeconds": 13,
+      "bytes": 3429056,
+      "file": "artifacts/instagram/report/videos/WF-03.webm",
+      "verificationStatus": "Raw recording exists and was produced by the real app. No visual edit performed."
+    },
+    {
+      "scenarioId": "WF-01",
+      "title": "Cases → case detail → FDI dental chart",
+      "startUrl": "http://127.0.0.1:5390/org/bc574c18-db70-4bda-c037-08df593bf5a8/cases",
+      "role": "demo.owner (Administrator / owner)",
+      "actions": [
+        "Open the recorded starting route",
+        "Scroll past the always-open new-case form to the cases table",
+        "Open case C-2026-0004",
+        "Scroll to the FDI dental chart and pause"
+      ],
+      "finalState": "پرونده‌ها · Morvariz",
+      "captureResolution": "1440x1000",
+      "durationSeconds": 14,
+      "bytes": 2304683,
+      "file": "artifacts/instagram/report/videos/WF-01.webm",
+      "verificationStatus": "Raw recording exists and was produced by the real app. No visual edit performed."
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Three.js Resource Lifecycle Review (Batch103 — verified, not rebuilt)
+
+`studio/ModelViewport.tsx`: mount creates renderer/scene/camera/lights/controls + listeners (pointer/visibility/resize); unmount teardown cancels rAF, removes 7+ listeners, disposes gizmo/controls/renderer, traverse-disposes overlay groups (geometries+materials; parsed buffers caller-owned by documented design); reduced-motion + tab-visibility honored; object URLs revoked after export. `Studio.tsx` keeps annotations/measurements in React state + localStorage (scopeKey), never in GPU objects. No leaked loops/listeners/geometries found; no blocking main-thread ops (parsing is the known heavy path — unmeasured, watch item, not claimed). No geometry-accuracy claims from rendering.

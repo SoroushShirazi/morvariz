@@ -1,0 +1,3 @@
+# Performance Baseline (Batch105 — measured, loopback `:5299`, Test_E2E, single samples)
+
+Env: net10.0 Debug API, SQL Server localhost, Chrome (system) via Playwright, vite dev. `GET /api/v1/info` ~41 ms · `/health/live` ~20 ms · `/health/ready` ~57 ms (DB+storage probes). Full backend suite 2 m 27 s; mocked 97 ~4–5 m; real batch97 4 in ~7 s. `vite build` ~3.5 s; main chunk 1636.80 kB (gzip 431.82), ModelViewport 690.47 kB (gzip 175.90, lazy route — three.js ships only to Studio), Studio 164.36 kB (gzip 44.20). Indicative only: dev server, single samples, no production hardware. No targets set (business decision open). Reproduction: commands in test-evidence sections; variance unmeasured (single runs noted as such).

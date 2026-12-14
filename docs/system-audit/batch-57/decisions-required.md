@@ -1,0 +1,5 @@
+# Decisions Required (Batch 57 Consolidated)
+
+Classification: DECISION REQUIRED | EXTERNAL | UNSUPPORTED (as labeled)
+
+Product: group model, per-site stock, QC-template catalog (or accept per-task instances), annotation overlay (or accept threads — recommended: accept), notification tracker choice, AI provider + UI, portal perm shape, chunk-split priority, receipts OpKey, `UX_Organization_Name` global-409 review. Finance/Legal: SaaS model/pricing/tax, payment provider, refund/credit policy, commercial agreements, data-handling/DPA, retention/purge windows, breach-notification ownership, compliance assessments. Security/Ops: AV vendor + quarantine policy, CSP/HSTS rollout, monitoring/alerting stack + on-call + support owners, credential-rotation owner, backup drill + RPO/RTO + retention owner, `ShutdownTimeout` stance, staging topology + load/fault harness + APM exporter, 2-instance live validation, translation scope, WCAG audit. EXTERNAL: hosting purchases, provider contracts, hardware, legal/privacy counsel. Nothing approved in-batch; nothing built on assumptions.

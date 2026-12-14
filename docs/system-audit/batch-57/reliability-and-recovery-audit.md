@@ -1,0 +1,5 @@
+# Reliability & Recovery Audit (Procedures Reviewed; Drill Unwitnessed)
+
+Classification: VERIFIED (failure semantics) | UNSUPPORTED (executed recovery proof)
+
+Per-scenario behavior (code + suites, no destructive tests performed): DB outage → 409/503 mapping, no partial commits (UoW per mutation); storage outage → fail-closed validation; worker crash → host restart resumes or dead-letters (claim protocol); outbox interruption → lag health + drain on recovery; provider timeout → n/a (no providers); invalid webhook → n/a (no webhooks); asset corruption → sniff rejects at write; QC race → RowVersion 409; job retry → bounded backoff + dead-letter; duplicate requests → idempotency keys/UQs; app restart → in-flight resume/dead-letter; config failure → `ValidateOnStart` fail-fast (never half-configured). Audit integrity preserved through all paths (append-only + EventId dedupe). Recovery evidence: scripts reviewed, drill NOT executed (P1-01 stands — blocks production data, unchanged). No DR readiness claimed.

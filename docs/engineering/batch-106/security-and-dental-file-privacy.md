@@ -1,0 +1,3 @@
+# Security & Dental File Privacy (Batch106 — re-verified with new surface)
+
+New endpoint/field audited: role setter requires `assets.upload` + writable org + case+link ownership (blind cross-org 404 tested); role values allowlisted server-side (fuzz-shaped input "not a role"/"upper jaw!!" → 422, tested); role appears only in case-scoped reads (never org-wide search — no cross-case leakage vector added). Files: upload sniffing unchanged; download auth unchanged; path traversal impossible (generated keys); redacted audit on role changes. No patient data in fixtures (synthetic refs only); no external AI/processing; no new secrets.

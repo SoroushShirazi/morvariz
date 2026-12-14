@@ -1,0 +1,1 @@
+# Supplier Governance (Batch92 — actual, reused + linked)\n\n- Batch90 supplier identity/approval, product maps, discrepancies, performance, reconciliation reused unchanged.\n- Evidence dashboard links supplier counts; suspension stays an explicit human approval decision with evidence — never automatic.\n

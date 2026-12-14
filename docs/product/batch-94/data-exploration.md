@@ -1,0 +1,1 @@
+# Data Exploration (Batch94 — actual)\n\n- Server-side filters reuse each module's existing search contracts (org/branch/clinic/supplier/status/date range where the source model supports them).\n- Bounded pages (≤200 rows per call), deterministic newest-first sorts, no full-table loads in React.\n

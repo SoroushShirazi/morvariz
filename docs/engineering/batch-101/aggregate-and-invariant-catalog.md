@@ -1,0 +1,3 @@
+# Aggregate & Invariant Catalog (Batch101 — same aggregates as Batch100, re-affirmed)
+
+Roots: Organization, Membership, Clinic, Case, Asset(+version chain), Handoff, ProductionTask, Operation/Observation, Inspection→NCR→Investigation→CAPA→Hold, Shipment, Invoice(+immutable post-Issue), InventoryItem(+ledger), Supplier(+PO chain), QualityTemplate, TechDocument, Partner(+credential chain), Course(+revision chain), TenantRegistry, Subscription chain, Workcell, Notification. Invariants: org-scoping; terminal states block; issued-immutable; single-accept; hash-only; append-only histories; lot-received-before-reserve (InventoryService:570); no-overpayment (FinanceService:220); entitlement≠permission. Each invariant has an owning service + test (see verification matrix).

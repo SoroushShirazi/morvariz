@@ -1,0 +1,185 @@
+{
+  "generatedAt": "2026-12-13T17:44:18.861Z",
+  "canvas": {
+    "post": "1080x1350",
+    "story": "1080x1920"
+  },
+  "assets": [
+    {
+      "id": "en-post-01-one-record",
+      "kind": "post",
+      "lang": "en",
+      "file": "artifacts/instagram/posts/post-01-one-record.png",
+      "bytes": 421814,
+      "sourceScreenshot": "desktop-01-landing-hero.png",
+      "crop": "x=0 y=0 w=1440 h=745",
+      "headline": "One record. Every step.",
+      "generatedFrom": "artifacts/instagram/scripts/compose.cjs"
+    },
+    {
+      "id": "en-post-02-tooth-truth",
+      "kind": "post",
+      "lang": "en",
+      "file": "artifacts/instagram/posts/post-02-tooth-truth.png",
+      "bytes": 167865,
+      "sourceScreenshot": "desktop-10-case-dental-chart.png",
+      "crop": "x=350 y=440 w=770 h=480",
+      "headline": "The tooth is the unit of truth.",
+      "generatedFrom": "artifacts/instagram/scripts/compose.cjs"
+    },
+    {
+      "id": "en-post-03-release-decision",
+      "kind": "post",
+      "lang": "en",
+      "file": "artifacts/instagram/posts/post-03-release-decision.png",
+      "bytes": 150079,
+      "sourceScreenshot": "desktop-11-quality-release.png",
+      "crop": "x=35 y=430 w=1085 h=360",
+      "headline": "Release is a decision, not a checkbox.",
+      "generatedFrom": "artifacts/instagram/scripts/compose.cjs"
+    },
+    {
+      "id": "en-post-04-whole-lab",
+      "kind": "post",
+      "lang": "en",
+      "file": "artifacts/instagram/posts/post-04-whole-lab.png",
+      "bytes": 178266,
+      "sourceScreenshot": "desktop-14-control-tower.png",
+      "crop": "x=35 y=205 w=1085 h=635",
+      "headline": "See the whole lab, not a pile of tabs.",
+      "generatedFrom": "artifacts/instagram/scripts/compose.cjs"
+    },
+    {
+      "id": "en-post-05-until-delivered",
+      "kind": "post",
+      "lang": "en",
+      "file": "artifacts/instagram/posts/post-05-until-delivered.png",
+      "bytes": 119996,
+      "sourceScreenshot": "desktop-16-shipments.png",
+      "crop": "x=35 y=190 w=1085 h=530",
+      "headline": "A case is not done until it is delivered.",
+      "generatedFrom": "artifacts/instagram/scripts/compose.cjs"
+    },
+    {
+      "id": "fa-post-01-one-record",
+      "kind": "post",
+      "lang": "fa",
+      "file": "artifacts/instagram/posts/fa/post-01-one-record.png",
+      "bytes": 416859,
+      "sourceScreenshot": "desktop-01-landing-hero.png",
+      "crop": "x=0 y=0 w=1440 h=745",
+      "headline": "یک پرونده. تمام مسیر.",
+      "generatedFrom": "artifacts/instagram/scripts/compose.cjs"
+    },
+    {
+      "id": "fa-post-02-tooth-truth",
+      "kind": "post",
+      "lang": "fa",
+      "file": "artifacts/instagram/posts/fa/post-02-tooth-truth.png",
+      "bytes": 165860,
+      "sourceScreenshot": "desktop-10-case-dental-chart.png",
+      "crop": "x=350 y=440 w=770 h=480",
+      "headline": "هر پرونده از دندان شروع می‌شود.",
+      "generatedFrom": "artifacts/instagram/scripts/compose.cjs"
+    },
+    {
+      "id": "fa-post-03-release-decision",
+      "kind": "post",
+      "lang": "fa",
+      "file": "artifacts/instagram/posts/fa/post-03-release-decision.png",
+      "bytes": 127981,
+      "sourceScreenshot": "mobile-10-quality-release.png",
+      "crop": "x=0 y=1160 w=780 h=340",
+      "headline": "ترخیص، یک تصمیم است؛ نه یک تیک.",
+      "generatedFrom": "artifacts/instagram/scripts/compose.cjs"
+    },
+    {
+      "id": "fa-post-04-whole-lab",
+      "kind": "post",
+      "lang": "fa",
+      "file": "artifacts/instagram/posts/fa/post-04-whole-lab.png",
+      "bytes": 167355,
+      "sourceScreenshot": "desktop-14-control-tower.png",
+      "crop": "x=35 y=205 w=1085 h=635",
+      "headline": "کل لابراتوار را ببین، نه چند تب باز.",
+      "generatedFrom": "artifacts/instagram/scripts/compose.cjs"
+    },
+    {
+      "id": "fa-post-05-until-delivered",
+      "kind": "post",
+      "lang": "fa",
+      "file": "artifacts/instagram/posts/fa/post-05-until-delivered.png",
+      "bytes": 116780,
+      "sourceScreenshot": "desktop-16-shipments.png",
+      "crop": "x=35 y=190 w=1085 h=530",
+      "headline": "پرونده تا تحویل نشود، تمام نشده است.",
+      "generatedFrom": "artifacts/instagram/scripts/compose.cjs"
+    },
+    {
+      "id": "en-story-01-operating-system",
+      "kind": "story",
+      "lang": "en",
+      "file": "artifacts/instagram/stories/story-01-operating-system.png",
+      "bytes": 494605,
+      "sourceScreenshot": "mobile-02-landing-studio.png",
+      "crop": "x=0 y=110 w=780 h=770",
+      "headline": "The operating system for the modern dental lab.",
+      "generatedFrom": "artifacts/instagram/scripts/compose.cjs"
+    },
+    {
+      "id": "en-story-02-seven-checks",
+      "kind": "story",
+      "lang": "en",
+      "file": "artifacts/instagram/stories/story-02-seven-checks.png",
+      "bytes": 128054,
+      "sourceScreenshot": "mobile-10-quality-release.png",
+      "crop": "x=0 y=1160 w=780 h=340",
+      "headline": "Seven checks before release.",
+      "generatedFrom": "artifacts/instagram/scripts/compose.cjs"
+    },
+    {
+      "id": "en-story-03-tooth",
+      "kind": "story",
+      "lang": "en",
+      "file": "artifacts/instagram/stories/story-03-tooth.png",
+      "bytes": 174203,
+      "sourceScreenshot": "desktop-10-case-dental-chart.png",
+      "crop": "x=350 y=415 w=770 h=505",
+      "headline": "Every case starts with a tooth.",
+      "generatedFrom": "artifacts/instagram/scripts/compose.cjs"
+    },
+    {
+      "id": "fa-story-01-operating-system",
+      "kind": "story",
+      "lang": "fa",
+      "file": "artifacts/instagram/stories/fa/story-01-operating-system.png",
+      "bytes": 487680,
+      "sourceScreenshot": "mobile-02-landing-studio.png",
+      "crop": "x=0 y=110 w=780 h=770",
+      "headline": "سیستم‌عامل لابراتوار دندان‌سازی مدرن.",
+      "generatedFrom": "artifacts/instagram/scripts/compose.cjs"
+    },
+    {
+      "id": "fa-story-02-seven-checks",
+      "kind": "story",
+      "lang": "fa",
+      "file": "artifacts/instagram/stories/fa/story-02-seven-checks.png",
+      "bytes": 112278,
+      "sourceScreenshot": "mobile-10-quality-release.png",
+      "crop": "x=0 y=1160 w=780 h=340",
+      "headline": "هفت بررسی پیش از ترخیص.",
+      "generatedFrom": "artifacts/instagram/scripts/compose.cjs"
+    },
+    {
+      "id": "fa-story-03-tooth",
+      "kind": "story",
+      "lang": "fa",
+      "file": "artifacts/instagram/stories/fa/story-03-tooth.png",
+      "bytes": 164241,
+      "sourceScreenshot": "desktop-10-case-dental-chart.png",
+      "crop": "x=350 y=415 w=770 h=505",
+      "headline": "هر پرونده از دندان شروع می‌شود.",
+      "generatedFrom": "artifacts/instagram/scripts/compose.cjs"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+# Change Management (Batch92 — actual)\n\n- `ChangeRecord` with identifier/category/description/reason/scope/affected/impact/reviewer/decision/implemented-at/verification/rollback + Draft→…→Verified/Closed (+Rejected/Withdrawn).\n- Verified requires explicit evidence text — implementation records never imply verified impact; approvals record reviewer + timestamp.\n
