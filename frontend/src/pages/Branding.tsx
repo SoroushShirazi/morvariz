@@ -517,9 +517,11 @@ function PortalPreview({ draft }: { draft: DraftView }) {
 }
 
 function EmailSection({ draft, orgId }: { draft: DraftView; orgId: string }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [template, setTemplate] = useState('invite');
-  const [previewLang, setPreviewLang] = useState<Lang>('en');
+  // Preview starts in the active UI language; the selector still lets staff
+  // inspect all four outgoing languages without changing the app language.
+  const [previewLang, setPreviewLang] = useState<Lang>(lang);
   const [useDraft, setUseDraft] = useState(true);
   const [preview, setPreview] = useState<{ subject: string; body: string; source: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -549,7 +551,11 @@ function EmailSection({ draft, orgId }: { draft: DraftView; orgId: string }) {
       <div className="mb-2 grid gap-2 sm:grid-cols-3">
         <Field label={t.brEmailTemplate}>
           <Select value={template} onChange={(e) => setTemplate(e.target.value)} aria-label={t.brEmailTemplate}>
-            {['invite', 'reset', 'confirm'].map((x) => <option key={x} value={x}>{x}</option>)}
+            {[
+              { key: 'invite', label: t.invite },
+              { key: 'reset', label: t.reset },
+              { key: 'confirm', label: t.confirm },
+            ].map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}
           </Select>
         </Field>
         <Field label={t.brEmailLang}>

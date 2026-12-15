@@ -6,6 +6,7 @@
 using DentalLab.Api.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.RateLimiting;
 using DentalLab.Application.AI;
 using DentalLab.Application.Identity;
 using DentalLab.Domain.Common;
@@ -33,7 +34,8 @@ public static class AiEndpoints
                 var outcome = await copilot.SummarizeWorkloadAsync(ctx, ct);
                 return outcome.IsSuccess ? Results.Ok(ToDto(outcome.Value)) : Fail(outcome.Error, http);
             })
-            .WithName("GetAiWorkloadSummary").RequireAuthorization("perm:ai.read");
+            .WithName("GetAiWorkloadSummary").RequireAuthorization("perm:ai.read")
+            .RequireRateLimiting(RateLimitPolicies.Expensive);
 
         orgs.MapGet("/{orgId:guid}/ai/cases/{caseId:guid}/explanation", async (
                 Guid orgId, Guid caseId, LaboratoryCopilotService copilot, HttpContext http, CancellationToken ct) =>
@@ -43,7 +45,8 @@ public static class AiEndpoints
                 var outcome = await copilot.ExplainCaseAsync(ctx, caseId, ct);
                 return outcome.IsSuccess ? Results.Ok(ToDto(outcome.Value)) : Fail(outcome.Error, http);
             })
-            .WithName("GetAiCaseExplanation").RequireAuthorization("perm:ai.read");
+            .WithName("GetAiCaseExplanation").RequireAuthorization("perm:ai.read")
+            .RequireRateLimiting(RateLimitPolicies.Expensive);
 
         orgs.MapGet("/{orgId:guid}/ai/failures", async (
                 Guid orgId, LaboratoryCopilotService copilot, HttpContext http, CancellationToken ct,
@@ -54,7 +57,8 @@ public static class AiEndpoints
                 var outcome = await copilot.ExplainFailuresAsync(ctx, take, ct);
                 return outcome.IsSuccess ? Results.Ok(ToDto(outcome.Value)) : Fail(outcome.Error, http);
             })
-            .WithName("GetAiFailureExplanation").RequireAuthorization("perm:ai.read");
+            .WithName("GetAiFailureExplanation").RequireAuthorization("perm:ai.read")
+            .RequireRateLimiting(RateLimitPolicies.Expensive);
 
         orgs.MapGet("/{orgId:guid}/ai/cases/{caseId:guid}/discussion-summary", async (
                 Guid orgId, Guid caseId, LaboratoryCopilotService copilot, HttpContext http, CancellationToken ct) =>
@@ -64,7 +68,8 @@ public static class AiEndpoints
                 var outcome = await copilot.SummarizeDiscussionAsync(ctx, caseId, ct);
                 return outcome.IsSuccess ? Results.Ok(ToDto(outcome.Value)) : Fail(outcome.Error, http);
             })
-            .WithName("GetAiDiscussionSummary").RequireAuthorization("perm:ai.read");
+            .WithName("GetAiDiscussionSummary").RequireAuthorization("perm:ai.read")
+            .RequireRateLimiting(RateLimitPolicies.Expensive);
 
         orgs.MapGet("/{orgId:guid}/ai/cases/{caseId:guid}/qc-explanation", async (
                 Guid orgId, Guid caseId, LaboratoryCopilotService copilot, HttpContext http, CancellationToken ct) =>
@@ -74,7 +79,8 @@ public static class AiEndpoints
                 var outcome = await copilot.ExplainQcWorkflowAsync(ctx, caseId, ct);
                 return outcome.IsSuccess ? Results.Ok(ToDto(outcome.Value)) : Fail(outcome.Error, http);
             })
-            .WithName("GetAiQcExplanation").RequireAuthorization("perm:ai.read");
+            .WithName("GetAiQcExplanation").RequireAuthorization("perm:ai.read")
+            .RequireRateLimiting(RateLimitPolicies.Expensive);
 
         orgs.MapPost("/{orgId:guid}/ai/automation-advice", async (
                 Guid orgId, AutomationAdviseRequest dto, AiAutomationAdvisor advisor,
@@ -91,7 +97,8 @@ public static class AiEndpoints
                     dto.ProposedActions ?? []), ct);
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
             })
-            .WithName("PostAiAutomationAdvice").RequireAuthorization("perm:ai.execute");
+            .WithName("PostAiAutomationAdvice").RequireAuthorization("perm:ai.execute")
+            .RequireRateLimiting(RateLimitPolicies.Expensive);
 
         return app;
     }

@@ -33,6 +33,18 @@ import { useApi } from '../components/useApi';
 function isForbidden(error: unknown): boolean {
   return error instanceof ApiError && error.problem.status === 403;
 }
+
+/** Server data-limitation notes are stable English sentences; show them in
+ *  the active locale and keep unknown future notes visible as-is. */
+const INVENTORY_NOTE_KEYS: Record<string, keyof Dict> = {
+  'On-hand and available quantities are derived from posted movements and active reservations; no stored balance is exposed.': 'icNoteQuantities',
+  'Historical movements with a free-text lot but no lot master are reported as legacy/unknown provenance, not as verified lot records.': 'icNoteLegacyLots',
+};
+
+function inventoryNote(t: Dict, note: string): string {
+  const key = INVENTORY_NOTE_KEYS[note.trim()];
+  return key ? (t[key] as string) : note;
+}
 import { formatDate, formatDateTime } from '../i18n/format';
 import { useLang } from '../i18n/lang';
 import type { Dict } from '../i18n/strings';
@@ -393,7 +405,7 @@ function OverviewTab({ orgId, overview, items, onOpen }: {
 
       <Section title={t.icDataNotes} hint={formatDateTime(o.calculatedAtUtc, lang)}>
         <ul className="flex list-disc flex-col gap-2 ps-5 text-xs st-mute">
-          {o.dataNotes.map((note, i) => <li key={i}>{note}</li>)}
+          {o.dataNotes.map((note, i) => <li key={i}>{inventoryNote(t, note)}</li>)}
         </ul>
       </Section>
 

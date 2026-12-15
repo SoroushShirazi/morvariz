@@ -35,7 +35,7 @@ public static class FinanceEndpoints
                 var outcome = await service.SearchAsync(ctx, query.CaseId, query.ClinicId, query.Status,
                     query.Page, query.PageSize, ct, query.Number, branchId);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("SearchInvoices").RequireAuthorization("perm:finance.read")

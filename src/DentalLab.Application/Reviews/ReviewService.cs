@@ -932,13 +932,14 @@ public sealed class ReviewService(
             var opened = await files.OpenReadAsync(asset.StorageKey, session.OrgId, ct);
             if (opened.IsFailure) return Result<ReviewAnchorView>.Fail(opened.Error);
             await using var stream = opened.Value.Content;
-            using var buffer = new MemoryStream();
-            await stream.CopyToAsync(buffer, ct);
-            bytes = buffer.ToArray();
+            var read = await MeshIo.ReadBoundedAsync(stream, (int)MeshLimits.MaxFileBytes, ct);
+            if (read.IsFailure) return Result<ReviewAnchorView>.Fail(read.Error);
+            bytes = read.Value;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            return Result<ReviewAnchorView>.Fail(Errors.NotFound("asset-file", session.AssetId.ToString()));
+            // Storage outage (not a missing key: that is the store's not-found above).
+            return Result<ReviewAnchorView>.Fail(Errors.DependencyUnavailable("file storage"));
         }
         var sha = Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
         if (!string.Equals(sha, session.AssetSha256, StringComparison.OrdinalIgnoreCase))

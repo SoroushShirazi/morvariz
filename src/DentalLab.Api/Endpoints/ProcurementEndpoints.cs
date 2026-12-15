@@ -45,7 +45,7 @@ public static class ProcurementEndpoints
                 var outcome = await service.SearchSuppliersAsync(ctx, q,
                     includeInactiveValue, page, pageSize, ct);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("SearchSuppliers").RequireAuthorization("perm:procurement.request")
@@ -85,7 +85,7 @@ public static class ProcurementEndpoints
                 var outcome = await service.SearchRequestsAsync(ctx, status, itemId,
                     page, pageSize, ct);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("SearchPurchaseRequests").RequireAuthorization("perm:procurement.request")
@@ -114,7 +114,7 @@ public static class ProcurementEndpoints
                 var outcome = await service.SearchOrdersAsync(ctx, status, supplierId,
                     page, pageSize, ct, itemId);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("SearchPurchaseOrders").RequireAuthorization("perm:procurement.request")

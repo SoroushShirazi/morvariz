@@ -162,9 +162,14 @@ public sealed class AnalyticsExecutionTests : IClassFixture<TestDatabase>
             Assert.Equal(31, executed.Report.Filters.To!.Value.DayNumber
                 - executed.Report.Filters.From!.Value.DayNumber + 1);
 
-            // A branch-scoped member executes within their own branch only.
+            // A branch-scoped manager executes within their own branch only.
             var memberBranch = Guid.NewGuid();
-            var scoped = ctx with { BranchId = memberBranch, IsOwner = false, Permissions = ["reports.view"] };
+            var scoped = ctx with
+            {
+                BranchId = memberBranch,
+                IsOwner = false,
+                Permissions = ["reports.view", "reports.manage"]
+            };
             var forced = Ok(await svc.ExecuteNowAsync(scoped, saved.ReportId, default));
             Assert.Equal(memberBranch, forced.Report.Filters.BranchId);
         }
@@ -229,12 +234,20 @@ public sealed class AnalyticsExecutionTests : IClassFixture<TestDatabase>
         var visible = Ok(await reports.ListMineAsync(colleague, default));
         Assert.Single(visible);
         Assert.True(visible[0].IsShared);
-        Ok(await runs.ExecuteNowAsync(colleague, saved.ReportId, default));
+        // H3: read access alone never grants execution; a manager needs
+        // reports.manage, and sharing only controls visibility.
+        var manager = colleague with { Permissions = ["reports.view", "reports.manage"] };
+        Ok(await runs.ExecuteNowAsync(manager, saved.ReportId, default));
 
-        // Cross-org remains blind even for a shared report.
+        // Cross-org remains blind even for a shared report. The permission gate
+        // runs before the existence lookup (no tenant oracle), so a view-only
+        // caller is refused with forbidden; an authorized manager still gets a
+        // blind not-found without learning whether the report exists.
         var other = colleague with { OrgId = Guid.NewGuid() };
         Assert.Empty(Ok(await reports.ListMineAsync(other, default)));
-        FailCode(await runs.ExecuteNowAsync(other, saved.ReportId, default), "not-found");
+        FailCode(await runs.ExecuteNowAsync(other, saved.ReportId, default), "forbidden");
+        var otherManager = other with { Permissions = ["reports.view", "reports.manage"] };
+        FailCode(await runs.ExecuteNowAsync(otherManager, saved.ReportId, default), "not-found");
         _ = orgId;
     }
 
@@ -472,7 +485,7 @@ public sealed class AnalyticsExecutionTests : IClassFixture<TestDatabase>
     }
 
     [Fact]
-    public async Task Delete_Requires_Reports_View()
+    public async Task Delete_Requires_Reports_Manage()
     {
         await TestDatabaseSetup.ResetAsync();
         var root = New();
@@ -482,10 +495,44 @@ public sealed class AnalyticsExecutionTests : IClassFixture<TestDatabase>
 
         using var scope = root.CreateScope();
         var reports = scope.ServiceProvider.GetRequiredService<ReportService>();
-        // A manager without reports.view cannot delete, even with users.manage.
+        // H3: read access and the unrelated users.manage grant never authorize
+        // report lifecycle mutations; only reports.manage does.
+        var viewer = ctx with { IsOwner = false, Permissions = ["reports.view"] };
+        FailCode(await reports.DeleteAsync(viewer, saved.ReportId, default), "forbidden");
         var manager = ctx with { IsOwner = false, Permissions = ["users.manage"] };
         FailCode(await reports.DeleteAsync(manager, saved.ReportId, default), "forbidden");
-        Ok(await reports.DeleteAsync(ctx, saved.ReportId, default));
+        var lifecycle = ctx with { IsOwner = false, Permissions = ["reports.view", "reports.manage"] };
+        Ok(await reports.DeleteAsync(lifecycle, saved.ReportId, default));
+    }
+
+    [Fact]
+    public async Task Mutations_Require_Reports_Manage_Viewers_Keep_Read()
+    {
+        await TestDatabaseSetup.ResetAsync();
+        var root = New();
+        var mail = root.GetRequiredService<TestMailBox>();
+        var (_, _, ctx) = await OwnerAsync(root, mail, "vm1");
+        var saved = await SavedAsync(root, ctx);
+
+        using var scope = root.CreateScope();
+        var reports = scope.ServiceProvider.GetRequiredService<ReportService>();
+        var runs = scope.ServiceProvider.GetRequiredService<ReportRunService>();
+        var viewer = ctx with { IsOwner = false, Permissions = ["reports.view"] };
+
+        // Read stays available to the viewer.
+        Assert.Single(Ok(await reports.ListMineAsync(viewer, default)));
+        // Every H3 mutation is refused for view-only access.
+        FailCode(await reports.CreateAsync(viewer, "Viewer report", "executive", null, "{}", default), "forbidden");
+        FailCode(await reports.SetSharedAsync(viewer, saved.ReportId, true, default), "forbidden");
+        FailCode(await reports.DeleteAsync(viewer, saved.ReportId, default), "forbidden");
+        FailCode(await runs.ExecuteNowAsync(viewer, saved.ReportId, default), "forbidden");
+
+        // The dedicated lifecycle grant authorizes them without widening reads.
+        var manager = viewer with { Permissions = ["reports.view", "reports.manage"] };
+        var created = Ok(await reports.CreateAsync(manager, "Manager report", "executive", null, "{}", default));
+        Ok(await reports.SetSharedAsync(manager, created.ReportId, true, default));
+        Ok(await runs.ExecuteNowAsync(manager, created.ReportId, default));
+        Ok(await reports.DeleteAsync(manager, created.ReportId, default));
     }
 
     [Fact]

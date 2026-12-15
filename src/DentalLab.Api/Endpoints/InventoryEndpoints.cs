@@ -35,7 +35,7 @@ public static class InventoryEndpoints
                 var outcome = await service.SearchItemsAsync(ctx, query.Q, query.Category, query.IsActive,
                     query.Page, query.PageSize, ct, query.Sort);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("SearchInventoryItems").RequireAuthorization("perm:inventory.read")
@@ -129,7 +129,7 @@ public static class InventoryEndpoints
                     query.CaseId, query.TaskId, query.Type, query.Page, query.PageSize, ct,
                     reservationId: query.ReservationId);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("ListStockMovements").RequireAuthorization("perm:inventory.read")
@@ -221,7 +221,7 @@ public static class InventoryEndpoints
                 var outcome = await service.SearchReservationsAsync(ctx, query.ItemId, query.CaseId,
                     query.TaskId, query.Status, query.Page, query.PageSize, ct);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("SearchReservations").RequireAuthorization("perm:inventory.read")

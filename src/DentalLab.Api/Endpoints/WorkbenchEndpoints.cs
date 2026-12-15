@@ -38,7 +38,7 @@ public static class WorkbenchEndpoints
                 var outcome = await service.GetItemsAsync(ctx, bucket ?? "task-open",
                     page, pageSize, ct);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("WorkbenchItems");

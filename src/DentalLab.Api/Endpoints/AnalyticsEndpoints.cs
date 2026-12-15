@@ -5,6 +5,7 @@ using DentalLab.Api.Authorization;
 using DentalLab.Api.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.RateLimiting;
 using DentalLab.Application.Analytics;
 using DentalLab.Domain.Common;
 using DomainErrors = DentalLab.Domain.Common.Errors;
@@ -180,7 +181,7 @@ public static class AnalyticsEndpoints
                     ? Results.Created($"/api/v1/orgs/{orgId}/analytics/reports/{outcome.Value.ReportId}", outcome.Value)
                     : Fail(outcome.Error, http);
             })
-            .WithName("CreateReport").RequireAuthorization("perm:reports.view")
+            .WithName("CreateReport").RequireAuthorization("perm:reports.manage")
             .AddEndpointFilter<ValidationFilter<CreateReportRequest>>();
 
         orgs.MapDelete("/{orgId:guid}/analytics/reports/{reportId:guid}", async (
@@ -191,7 +192,7 @@ public static class AnalyticsEndpoints
                 var outcome = await service.DeleteAsync(ctx, reportId, ct);
                 return outcome.IsSuccess ? Results.Ok() : Fail(outcome.Error, http);
             })
-            .WithName("DeleteReport").RequireAuthorization("perm:reports.view");
+            .WithName("DeleteReport").RequireAuthorization("perm:reports.manage");
 
         // ------------------------------------------------ Feature 44 report execution
         orgs.MapPost("/{orgId:guid}/analytics/reports/{reportId:guid}/execute", async (
@@ -202,7 +203,8 @@ public static class AnalyticsEndpoints
                 var outcome = await service.ExecuteNowAsync(ctx, reportId, ct);
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
             })
-            .WithName("ExecuteReport").RequireAuthorization("perm:reports.view");
+            .WithName("ExecuteReport").RequireAuthorization("perm:reports.manage")
+            .RequireRateLimiting(RateLimitPolicies.Expensive);
 
         orgs.MapGet("/{orgId:guid}/analytics/reports/{reportId:guid}/runs", async (
                 Guid orgId, Guid reportId, ReportRunService service, HttpContext http, CancellationToken ct) =>
@@ -238,7 +240,8 @@ public static class AnalyticsEndpoints
                     ? Results.File(outcome.Value.Content, outcome.Value.ContentType, outcome.Value.FileName)
                     : Fail(outcome.Error, http);
             })
-            .WithName("ExportReport").RequireAuthorization("perm:reports.export");
+            .WithName("ExportReport").RequireAuthorization("perm:reports.export")
+            .RequireRateLimiting(RateLimitPolicies.Expensive);
 
         orgs.MapPost("/{orgId:guid}/analytics/reports/{reportId:guid}/share", async (
                 Guid orgId, Guid reportId, ShareReportRequest dto, ReportService service,
@@ -249,7 +252,7 @@ public static class AnalyticsEndpoints
                 var outcome = await service.SetSharedAsync(ctx, reportId, dto.Shared, ct);
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
             })
-            .WithName("ShareReport").RequireAuthorization("perm:reports.view");
+            .WithName("ShareReport").RequireAuthorization("perm:reports.manage");
 
         orgs.MapPost("/{orgId:guid}/analytics/reports/{reportId:guid}/schedules", async (
                 Guid orgId, Guid reportId, ScheduleReportRequest dto, ReportRunService service,

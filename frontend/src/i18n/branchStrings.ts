@@ -45,6 +45,10 @@ const fa = {
   br43_notAuthorized: 'برای این بخش دسترسی ندارید.',
   br43_loadFailed: 'بارگذاری این بخش ناموفق بود.',
   br43_scopeRestricted: 'شعبه شما به این بخش دسترسی ندارد.',
+  br43_financeNote: 'بر اساس شعبهٔ پردازش پرونده و ارز فاکتور گروه‌بندی شده؛ مبالغ هرگز تبدیل یا بین ارزها ترکیب نمی‌شود. فقط صفحهٔ اول (۱۰۰ فاکتور).',
+  br43_capsNote: 'شعبه‌ها حداکثر ۱۰ و فهرست‌ها حداکثر ۵۰/۲۰۰ مورد (همان‌گونه که برچسب خورده‌اند) محدود شده‌اند. هدف یا رتبه‌بندی وجود ندارد.',
+  br43_capacityNote: 'کار تخصیص‌یافته از نسخه‌های زمان‌بندی منتشرشده؛ فقط سلول‌های کاری فعال. هیچ هدف ظرفیتی تعریف نشده است.',
+  br43_consolidatedNote: 'برگرفته از ردیف‌های فاکتورهای صادرشده؛ پرداخت‌ها به ازای هر فاکتور ثبت می‌شوند. هیچ هدفی وجود ندارد.',
 } as const;
 
 const en: Record<keyof typeof fa, string> = {
@@ -90,6 +94,10 @@ const en: Record<keyof typeof fa, string> = {
   br43_notAuthorized: 'You do not have access to this section.',
   br43_loadFailed: 'This section failed to load.',
   br43_scopeRestricted: 'Your branch does not have access to this section.',
+  br43_financeNote: 'Grouped by the case processing branch and invoice currency; amounts are never converted or mixed across currencies. First page only (100 invoices).',
+  br43_capsNote: 'Branches capped at 10; lists capped at 50/200 as labeled. No targets, no rankings.',
+  br43_capacityNote: 'Allocated work from published schedule versions; workcells active only. No capacity targets.',
+  br43_consolidatedNote: 'Derived from issued invoice rows; payments recorded per invoice. No targets.',
 };
 
 const ar: Record<keyof typeof fa, string> = {
@@ -136,6 +144,10 @@ const ar: Record<keyof typeof fa, string> = {
   br43_notAuthorized: 'لا تملك صلاحية هذا القسم.',
   br43_loadFailed: 'تعذر تحميل هذا القسم.',
   br43_scopeRestricted: 'فرعك لا يملك صلاحية هذا القسم.',
+  br43_financeNote: 'مجمّعة حسب فرع معالجة الحالة وعملة الفاتورة؛ لا تُحوَّل المبالغ ولا تُخلط بين العملات أبداً. الصفحة الأولى فقط (100 فاتورة).',
+  br43_capsNote: 'الفروع محدودة بـ 10 والقوائم محدودة بـ 50/200 كما هو مبيّن. لا أهداف ولا ترتيب.',
+  br43_capacityNote: 'العمل المخصّص من إصدارات الجدولة المنشورة؛ خلايا العمل النشطة فقط. لا أهداف طاقة.',
+  br43_consolidatedNote: 'مشتقّة من صفوف الفواتير الصادرة؛ تُسجَّل المدفوعات لكل فاتورة. لا أهداف.',
 };
 
 const de: Record<keyof typeof fa, string> = {
@@ -182,6 +194,10 @@ const de: Record<keyof typeof fa, string> = {
   br43_notAuthorized: 'Kein Zugriff auf diesen Bereich.',
   br43_loadFailed: 'Dieser Bereich konnte nicht geladen werden.',
   br43_scopeRestricted: 'Ihre Filiale hat keinen Zugriff auf diesen Bereich.',
+  br43_financeNote: 'Gruppiert nach Bearbeitungsfiliale des Falls und Rechnungswährung; Beträge werden nie umgerechnet oder zwischen Währungen gemischt. Nur erste Seite (100 Rechnungen).',
+  br43_capsNote: 'Filialen auf 10 und Listen auf 50/200 begrenzt (wie beschriftet). Keine Ziele, kein Ranking.',
+  br43_capacityNote: 'Zugeordnete Arbeit aus veröffentlichten Planversionen; nur aktive Arbeitszellen. Keine Kapazitätsziele.',
+  br43_consolidatedNote: 'Abgeleitet aus ausgestellten Rechnungszeilen; Zahlungen werden je Rechnung erfasst. Keine Ziele.',
 };
 
 export const branchStrings = { fa, en, ar, de };

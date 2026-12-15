@@ -6,6 +6,7 @@
 using DentalLab.Api.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.RateLimiting;
 using DentalLab.Application.AI;
 using DentalLab.Application.Identity;
 using DentalLab.Domain.Common;
@@ -28,7 +29,8 @@ public static class CopilotEndpoints
                 var outcome = await service.AskAsync(ctx, dto, ct);
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
             })
-            .WithName("AskCopilot").RequireAuthorization("perm:ai.read");
+            .WithName("AskCopilot").RequireAuthorization("perm:ai.read")
+            .RequireRateLimiting(RateLimitPolicies.Expensive);
 
         orgs.MapGet("/{orgId:guid}/copilot/capabilities", (
                 Guid orgId, string? lang, CopilotService service, HttpContext http) =>

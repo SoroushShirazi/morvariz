@@ -1058,8 +1058,8 @@ function SegmentedTabs<T extends string>({ ariaLabel, value, items, onChange }: 
       {box.size > 0 ? (
         <span
           aria-hidden
-          className="pointer-events-none absolute top-1 bottom-1 rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-1)] transition-[inset-inline-start,width] duration-200 ease-[var(--ease-out)] motion-reduce:transition-none"
-          style={{ insetInlineStart: box.start, width: box.size }}
+          className="pointer-events-none absolute top-1 bottom-1 rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-1)] transition-[left,width] duration-200 ease-[var(--ease-out)] motion-reduce:transition-none"
+          style={{ left: box.start, width: box.size }}
         />
       ) : null}
       {items.map((item) => {

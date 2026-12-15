@@ -29,7 +29,13 @@ public sealed class OrganizationService(
         "knowledge.read", "knowledge.manage", "knowledge.verify", "knowledge.approve",
         "integrations.read", "integrations.manage", "integrations.revoke", "imports.execute",
         "saas.read", "saas.manage",
-        "notifications.read"
+        "notifications.read",
+        // H1/H3: retention and report lifecycle are governance capabilities an
+        // administrator owns. `reports.view` travels with `reports.manage` so a
+        // manager can actually read what it manages (roles-and-permissions.md:
+        // Lab Manager = reports view + export). Both are backfilled for existing
+        // orgs by M138; granting them here keeps new orgs consistent.
+        "retention.manage", "reports.view", "reports.manage"
     ];
 
     private static readonly string[] MemberPermissions = ["users.read", "notifications.read"];

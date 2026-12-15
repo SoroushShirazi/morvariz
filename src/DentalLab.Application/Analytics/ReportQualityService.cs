@@ -94,7 +94,7 @@ public sealed class ReportService(
     public async Task<Result<SavedReportDetails>> SetSharedAsync(
         MembershipContext ctx, Guid reportId, bool shared, CancellationToken ct = default)
     {
-        if (!ctx.Has("reports.view")) return Result<SavedReportDetails>.Fail(Errors.Forbidden());
+        if (!ctx.Has("reports.manage")) return Result<SavedReportDetails>.Fail(Errors.Forbidden());
         var writable = await EnsureWritableAsync(ctx.OrgId, ct);
         if (writable.IsFailure) return Result<SavedReportDetails>.Fail(writable.Error);
         var row = await reports.GetAsync(reportId, ct);
@@ -117,7 +117,7 @@ public sealed class ReportService(
         MembershipContext ctx, string name, string reportType, string? dimension, string filtersJson,
         CancellationToken ct = default)
     {
-        if (!ctx.Has("reports.view")) return Result<SavedReportDetails>.Fail(Errors.Forbidden());
+        if (!ctx.Has("reports.manage")) return Result<SavedReportDetails>.Fail(Errors.Forbidden());
         var writable = await EnsureWritableAsync(ctx.OrgId, ct);
         if (writable.IsFailure) return Result<SavedReportDetails>.Fail(writable.Error);
         name = (name ?? string.Empty).Trim();
@@ -156,7 +156,7 @@ public sealed class ReportService(
     public async Task<Result> DeleteAsync(
         MembershipContext ctx, Guid reportId, CancellationToken ct = default)
     {
-        if (!ctx.Has("reports.view")) return Result.Fail(Errors.Forbidden());
+        if (!ctx.Has("reports.manage")) return Result.Fail(Errors.Forbidden());
         var writable = await EnsureWritableAsync(ctx.OrgId, ct);
         if (writable.IsFailure) return writable;
         var row = await reports.GetAsync(reportId, ct);

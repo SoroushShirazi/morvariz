@@ -315,7 +315,7 @@ function OverviewSections({ o, trendMax, onOpenClinic }: {
             value={o.satisfaction.averageScore === null || o.satisfaction.averageScore === undefined
               ? '—' : formatCount(Math.round(o.satisfaction.averageScore * 100) / 100, lang)} />
           <Kpi label={t.csLowScore} value={formatCount(o.satisfaction.lowScoreCount, lang)} />
-          {o.satisfaction.note ? <p className="text-[11px] st-warn">{o.satisfaction.note}</p> : null}
+          {o.satisfaction.note ? <p className="text-[11px] st-warn">{t.csSampleNote}</p> : null}
           {o.satisfaction.insufficient ? <p className="text-[11px] st-mute">{t.csNoFeedback}</p> : null}
         </KpiSection>
         <KpiSection title={t.csComplaints}>
@@ -330,7 +330,7 @@ function OverviewSections({ o, trendMax, onOpenClinic }: {
             hint={o.quality.onTimeCompletionSamples > 0 ? `n=${formatCount(o.quality.onTimeCompletionSamples, lang)}` : undefined} />
           <Kpi label={t.csOnTimeDelivery} value={fmtPct(o.quality.onTimeDeliveryPercent, lang)}
             hint={o.quality.onTimeDeliverySamples > 0 ? `n=${formatCount(o.quality.onTimeDeliverySamples, lang)}` : undefined} />
-          {o.quality.note ? <p className="text-[11px] st-faint">{o.quality.note}</p> : null}
+          {o.quality.note ? <p className="text-[11px] st-faint">{t.csQualityNote}</p> : null}
         </KpiSection>
         <KpiSection title={t.csDelays}>
           <Kpi label={t.csOverdueNow} value={formatCount(o.delays.currentlyOverdue, lang)} tone="warn" />
@@ -361,7 +361,7 @@ function OverviewSections({ o, trendMax, onOpenClinic }: {
             ? formatDateTime(o.dataQuality.lastSourceEventAtUtc, lang) : '—'} />
           <Kpi label={t.csMetricVersion} value={formatCount(o.dataQuality.metricVersion, lang)} />
           <Kpi label={t.csExcluded} value={formatCount(o.dataQuality.excludedMissingStamps, lang)} />
-          <p className="text-[11px] st-faint">{o.dataQuality.clockNote}</p>
+          <p className="text-[11px] st-faint">{t.csClockNote}</p>
         </KpiSection>
       </div>
 

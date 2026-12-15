@@ -254,7 +254,7 @@ public sealed class PrivacyService(
         MembershipContext ctx, string recordKind, string? businessRetention, bool legalHold,
         CancellationToken ct = default)
     {
-        if (!ctx.Has("users.manage")) return Result<RetentionPolicyDetails>.Fail(Errors.Forbidden());
+        if (!ctx.Has("retention.manage")) return Result<RetentionPolicyDetails>.Fail(Errors.Forbidden());
         var writable = await EnsureWritableAsync(ctx.OrgId, ct);
         if (writable.IsFailure) return Result<RetentionPolicyDetails>.Fail(writable.Error);
         recordKind = (recordKind ?? string.Empty).Trim();
@@ -312,7 +312,7 @@ public sealed class PrivacyService(
     public async Task<Result<DataRequestDetails>> IntakeRequestAsync(
         MembershipContext ctx, string category, string scope, CancellationToken ct = default)
     {
-        if (!ctx.Has("users.manage")) return Result<DataRequestDetails>.Fail(Errors.Forbidden());
+        if (!ctx.Has("retention.manage")) return Result<DataRequestDetails>.Fail(Errors.Forbidden());
         var writable = await EnsureWritableAsync(ctx.OrgId, ct);
         if (writable.IsFailure) return Result<DataRequestDetails>.Fail(writable.Error);
         category = (category ?? string.Empty).Trim();
@@ -373,7 +373,7 @@ public sealed class ReviewService(
         MembershipContext ctx, string scope, string objective, Guid reviewerMembershipId,
         CancellationToken ct = default)
     {
-        if (!ctx.Has("users.manage")) return Result<ReviewDetails>.Fail(Errors.Forbidden());
+        if (!ctx.Has("retention.manage")) return Result<ReviewDetails>.Fail(Errors.Forbidden());
         var writable = await EnsureWritableAsync(ctx.OrgId, ct);
         if (writable.IsFailure) return Result<ReviewDetails>.Fail(writable.Error);
         scope = (scope ?? string.Empty).Trim();

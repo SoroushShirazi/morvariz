@@ -35,7 +35,7 @@ public static class CrmEndpoints
                 if (items.IsFailure) return Fail(items.Error, http);
                 var total = await service.CountClinicsAsync(ctx, query.Q, query.IncludeInactive, ct);
                 return total.IsSuccess
-                    ? Results.Ok(new { items = items.Value, total = total.Value })
+                    ? Results.Ok(Paged.Of(items.Value, total.Value, page, pageSize))
                     : Fail(total.Error, http);
             })
             .WithName("SearchClinics").RequireAuthorization("perm:crm.read")
@@ -80,7 +80,9 @@ public static class CrmEndpoints
                 var query = new Crm.CatalogQuery(q, category, includeInactiveValue, page, pageSize);
                 var outcome = await service.SearchItemsAsync(ctx, query.Q, query.Category,
                     query.IncludeInactive, query.Page, query.PageSize, ct);
-                return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
+                return outcome.IsSuccess
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
+                    : Fail(outcome.Error, http);
             })
             .WithName("SearchCatalogItems").RequireAuthorization("perm:catalog.read")
             .AddEndpointFilter<ValidationFilter<Crm.CatalogQuery>>();

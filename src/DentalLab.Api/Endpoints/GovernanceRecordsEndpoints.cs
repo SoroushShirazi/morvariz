@@ -246,7 +246,7 @@ public static class GovernanceRecordsEndpoints
                 var outcome = await service.SetPolicyAsync(ctx, dto.RecordKind, dto.BusinessRetention, dto.LegalHold, ct);
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
             })
-            .WithName("SetRetentionPolicy").RequireAuthorization("perm:users.manage")
+            .WithName("SetRetentionPolicy").RequireAuthorization("perm:retention.manage")
             .AddEndpointFilter<ValidationFilter<SetRetentionPolicyRequest>>();
 
         orgs.MapGet("/{orgId:guid}/governance/data-requests", async (
@@ -270,7 +270,7 @@ public static class GovernanceRecordsEndpoints
                     ? Results.Created($"/api/v1/orgs/{orgId}/governance/data-requests/{outcome.Value.RequestId}", outcome.Value)
                     : Fail(outcome.Error, http);
             })
-            .WithName("IntakeDataRequest").RequireAuthorization("perm:users.manage")
+            .WithName("IntakeDataRequest").RequireAuthorization("perm:retention.manage")
             .AddEndpointFilter<ValidationFilter<IntakeDataRequestRequest>>();
 
         orgs.MapGet("/{orgId:guid}/governance/reviews", async (
@@ -294,7 +294,7 @@ public static class GovernanceRecordsEndpoints
                     ? Results.Created($"/api/v1/orgs/{orgId}/governance/reviews/{outcome.Value.ReviewId}", outcome.Value)
                     : Fail(outcome.Error, http);
             })
-            .WithName("OpenReview").RequireAuthorization("perm:users.manage")
+            .WithName("OpenReview").RequireAuthorization("perm:retention.manage")
             .AddEndpointFilter<ValidationFilter<OpenReviewRequest>>();
 
         orgs.MapGet("/{orgId:guid}/governance/evidence", async (

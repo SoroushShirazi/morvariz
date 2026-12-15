@@ -8,7 +8,7 @@ import { readPref, writePref } from '../theme/prefs';
 
 export type NavLabelKey =
   | 'home' | 'work' | 'overview' | 'members' | 'roles' | 'invitations' | 'branches'
-  | 'audit' | 'records' | 'ops' | 'release' | 'studio' | 'clinics' | 'customers' | 'catalog'
+  | 'audit' | 'records' | 'ops' | 'release' | 'studio' | 'studioHome' | 'clinics' | 'customers' | 'catalog'
   | 'priceLists' | 'commercial' | 'cases' | 'queue' | 'production' | 'execution' | 'controlTower' | 'scheduling' | 'cadcam' | 'quality' | 'qualityCenter' | 'qualityIntelligence'
   | 'desk' | 'notifications' | 'shipments' | 'inventory' | 'procurement' | 'finance'
   | 'reports' | 'exceptions' | 'imports' | 'assets' | 'equipment' | 'knowledge'

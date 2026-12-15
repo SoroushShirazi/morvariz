@@ -181,8 +181,9 @@ public static class GovernanceEndpoints
                 var query = new AuditQuery(orgId, action, from, to,
                     page, pageSize,
                     actor, resourceKind, resourceId);
-                return Results.Ok(await reader.QueryAsync(orgId, query.Action, query.From, query.To,
-                    query.Page, query.PageSize, ct, actor: query.Actor, resourceKind: query.ResourceKind, resourceId: query.ResourceId));
+                var pageResult = await reader.QueryAsync(orgId, query.Action, query.From, query.To,
+                    query.Page, query.PageSize, ct, actor: query.Actor, resourceKind: query.ResourceKind, resourceId: query.ResourceId);
+                return Results.Ok(Paged.Of(pageResult.Items, pageResult.Total, page, pageSize));
             })
             .WithName("QueryAudit").RequireAuthorization("perm:audit.read");
 

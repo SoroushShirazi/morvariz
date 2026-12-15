@@ -6,8 +6,10 @@ import { useEffect, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { useParams, useSearchParams, Link } from 'react-router';
 import { api, apiDownload } from '../api/client';
+import { useAuth } from '../auth/session';
 import { useLang } from '../i18n/lang';
 import { formatCount, formatDate, formatDateTime, formatMoney } from '../i18n/format';
+import type { Dict, Lang } from '../i18n/strings';
 import {
   Button, Empty, ErrorBox, Field, FwdArrow, Page, Pill, SecondaryButton, Section, SegmentedControl,
   Select, Skeleton, StatusText, TableCaption, TextInput, useMutation,
@@ -18,6 +20,122 @@ import { saveBlob } from '../utils/csv';
 type Tab = 'executive' | 'production' | 'quality' | 'material' | 'finance' | 'customers' | 'supply' | 'branches' | 'reports' | 'data';
 
 const ANALYTICS_TABS: Tab[] = ['executive', 'production', 'quality', 'material', 'finance', 'customers', 'supply', 'branches', 'reports', 'data'];
+
+/** The analytics API carries stable English definitions/caveats alongside its
+ *  figures. The UI maps those known sentences to the active dictionary so the
+ *  Persian/Arabic screens stay fully localized; unknown future notes remain
+ *  visible rather than disappearing. */
+const ANALYTICS_NOTE_KEYS: Record<string, keyof Dict> = {
+  'On-hand quantities are per item and never summed across units; counts only.': 'an_noteWarehouses',
+  'Consume+Waste rows only, grouped by unit — never summed across units.': 'an_noteConsumption',
+  'Share of receipt rows carrying a lot identity in the window (cap 5000, stated).': 'an_noteTraceability',
+  'Issued invoice amounts are receivables, never revenue or profit; per-currency buckets, never converted.': 'an_noteFinance',
+  'Repeat ordering = >1 case in window. Volume is not satisfaction; no churn inference; per-clinic data never crosses clinics.': 'an_noteCustomers',
+  'Quantities only; no performance ratings; no on-time claims (no promised dates).': 'an_noteSupply',
+  'Raw counts; not comparable across differently-sized branches — no rankings.': 'an_noteBranches',
+};
+const SUPPLY_BRANCH_SCOPED = 'Quantities only; no performance ratings; no on-time claims (no promised dates). Branch-scoped via request linkage.';
+
+function noteLabel(t: Dict, note: string | null | undefined): string {
+  if (!note) return '';
+  const trimmed = note.trim();
+  if (trimmed === SUPPLY_BRANCH_SCOPED) return `${t.an_noteSupply} ${t.an_noteSupplyBranchScoped}`;
+  const key = ANALYTICS_NOTE_KEYS[trimmed];
+  return key ? (t[key] as string) : note;
+}
+
+const EXEC_SECTION_LABELS: Record<string, keyof Dict> = {
+  cases: 'an_execCases',
+  quality: 'an_execQuality',
+  shipments: 'an_execShipments',
+  finance: 'an_execFinance',
+  network: 'an_execNetwork',
+  enterprise: 'an_execEnterprise',
+  'quality-metrics': 'an_execQualityMetrics',
+  material: 'an_execMaterial',
+  cash: 'an_execCash',
+};
+
+const EXEC_STATE_LABELS: Record<string, keyof Dict> = {
+  Available: 'an_stateAvailable',
+  NoData: 'an_stateNoData',
+  Unavailable: 'an_stateUnavailable',
+};
+
+function fill(template: string, values: Record<string, string>): string {
+  let text = template;
+  for (const [name, value] of Object.entries(values)) text = text.replace(`{${name}}`, value);
+  return text;
+}
+
+function execSectionLabel(t: Dict, key: string, fallback: string): string {
+  const dictKey = EXEC_SECTION_LABELS[key];
+  return dictKey ? (t[dictKey] as string) : fallback;
+}
+
+function execStateLabel(t: Dict, state: string): string {
+  const dictKey = EXEC_STATE_LABELS[state];
+  return dictKey ? (t[dictKey] as string) : state;
+}
+
+function execNoteLabel(t: Dict, note: string | null | undefined, lang: Lang): string {
+  if (!note) return '';
+  const n = note.trim();
+  switch (n) {
+    case 'Permission or scope gate.': return t.an_execPermissionNote;
+    case 'Requires cases.read + tasks.read.': return t.an_execRequiresNote;
+    case 'Denominators shown; capped scans disclosed.': return t.an_execQualityMetricsNote;
+    case 'Deterministic projection from trailing consumption; estimate, never commitment.': return t.an_execMaterialNote;
+    case 'Per-currency buckets; overdue vs undated vs in-window split; never a guaranteed balance.': return t.an_execCashNote;
+    case 'Every figure traces to a metric definition; units never mixed; currencies never converted.': return t.an_execOverviewNote;
+    default: break;
+  }
+  const cases = /^Branches tracked: (\d+); open tasks: (\d+) \(unit: tasks, snapshot\)\.$/.exec(n);
+  if (cases) return fill(t.an_execCasesNote as string, {
+    branches: formatCount(Number(cases[1]), lang),
+    tasks: formatCount(Number(cases[2]), lang),
+  });
+  const quality = /^Inspections: (\d+); failed: (\d+); open NCRs: (\d+) \(unit: inspections\)\.$/.exec(n);
+  if (quality) return fill(t.an_execQualityNote as string, {
+    inspections: formatCount(Number(quality[1]), lang),
+    failed: formatCount(Number(quality[2]), lang),
+    open: formatCount(Number(quality[3]), lang),
+  });
+  const shipments = /^In transit: (\d+) \(unit: shipments, snapshot\)\.$/.exec(n);
+  if (shipments) return fill(t.an_execShipmentsNote as string, { count: formatCount(Number(shipments[1]), lang) });
+  const finance = /^Slices: (\d+) \(unit: currency amounts, never converted\)\.$/.exec(n);
+  if (finance) return fill(t.an_execFinanceNote as string, { count: formatCount(Number(finance[1]), lang) });
+  const network = /^Suppliers: (\d+); clinics: (\d+) \(recorded rows only\)\.$/.exec(n);
+  if (network) return fill(t.an_execNetworkNote as string, {
+    suppliers: formatCount(Number(network[1]), lang),
+    clinics: formatCount(Number(network[2]), lang),
+  });
+  const executed = /^Executed from saved definition v(\d+); current catalog v(\d+)\.$/.exec(n);
+  if (executed) return fill(t.an_executedFromSaved as string, {
+    saved: formatCount(Number(executed[1]), lang),
+    current: formatCount(Number(executed[2]), lang),
+  });
+  return note;
+}
+
+/** H3: report lifecycle actions require reports.manage; export and scheduling
+ * keep their own grants. Read-only viewers keep the list/history. The server
+ * enforces the same gates regardless of what this helper renders. */
+function useReportPerms(orgId: string) {
+  const { memberships } = useAuth();
+  const membershipId = memberships.find((m) => m.orgId === orgId)?.membershipId ?? null;
+  const perms = useApi<{ membershipId: string; isOwner: boolean; permissions: { permission: string }[] }>(
+    membershipId ? `/memberships/${membershipId}/effective-permissions` : null,
+  );
+  const has = (permission: string) =>
+    perms.data ? perms.data.isOwner || perms.data.permissions.some((p) => p.permission === permission) : false;
+  return {
+    ready: !!perms.data || !!perms.error,
+    canManage: has('reports.manage'),
+    canExport: has('reports.export'),
+    canSchedule: has('reports.schedule'),
+  };
+}
 
 type MetricTone = 'ok' | 'warn' | 'err' | 'info' | 'mute' | 'craft';
 
@@ -115,7 +233,7 @@ function ExecutiveTab({ orgId }: { orgId: string }) {
   const { t, lang } = useLang();
   const data = useApi<{ sections: { key: string; label: string; state: string; note: string }[]; generatedAtUtc: string; metricVersion: string; note: string }>(`/orgs/${orgId}/analytics/executive`);
   return (
-    <Section title={t.an_executive} hint={data.data ? (<span><span className="tnum" dir="ltr">{data.data.metricVersion}</span> · <span className="tnum" dir="ltr">{formatDateTime(data.data.generatedAtUtc, lang)}</span></span>) : undefined}>
+    <Section title={t.an_executive} hint={data.data ? (<span><span className="tnum" dir="ltr">{t.an_metricCatalogVersion.replace('{version}', data.data.metricVersion.replace(/^metric-catalog v/i, ''))}</span> · <span className="tnum" dir="ltr">{formatDateTime(data.data.generatedAtUtc, lang)}</span></span>) : undefined}>
       {data.error && data.data ? <div className="mb-2"><ErrorBox error={data.error} onRetry={data.refresh} /></div> : null}
       {data.loading && !data.data ? <Skeleton lines={4} /> : data.error && !data.data ? <ErrorBox error={data.error} onRetry={data.refresh} /> : data.data ? (
         data.data.sections.length === 0 ? <Empty>{t.empty}</Empty> : (
@@ -124,14 +242,14 @@ function ExecutiveTab({ orgId }: { orgId: string }) {
             {data.data.sections.map((s) => (
               <li key={s.key} className="min-w-0 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] p-3 text-xs shadow-[var(--shadow-1)]">
                 <div className="flex items-start justify-between gap-2">
-                  <span className="min-w-0 truncate font-semibold" title={s.label}>{s.label}</span>
-                  <Pill tone={/partial|stale|unavailable|missing/i.test(s.state) ? 'warn' : 'ok'}>{s.state}</Pill>
+                  <span className="min-w-0 truncate font-semibold" title={execSectionLabel(t, s.key, s.label)}>{execSectionLabel(t, s.key, s.label)}</span>
+                  <Pill tone={/partial|stale|unavailable|missing/i.test(s.state) ? 'warn' : 'ok'}>{execStateLabel(t, s.state)}</Pill>
                 </div>
-                <p className="mt-1 break-words st-faint">{s.note}</p>
+                <p className="mt-1 break-words st-faint">{execNoteLabel(t, s.note, lang)}</p>
               </li>
             ))}
           </ul>
-          <p className="text-xs st-faint">{data.data.note}</p>
+          <p className="text-xs st-faint">{execNoteLabel(t, data.data.note, lang)}</p>
         </>
         )
       ) : <Empty>{t.empty}</Empty>}
@@ -199,7 +317,7 @@ function ProductionTab({ orgId }: { orgId: string }) {
                 </div>
                 <div className="mt-2 grid grid-cols-2 gap-2">
                   <div>
-                    <p className="text-[0.68rem] font-semibold st-faint">median</p>
+                    <p className="text-[0.68rem] font-semibold st-faint">{t.an_median}</p>
                     <p className="tnum mt-0.5 text-lg font-bold leading-none" dir="ltr">{c.medianDays.toFixed(1)}d</p>
                   </div>
                   <div>
@@ -208,7 +326,7 @@ function ProductionTab({ orgId }: { orgId: string }) {
                   </div>
                 </div>
                 <p className="mt-2 break-words st-faint">
-                  {c.clock} · {t.qc_missing} <span className="tnum" dir="ltr">{formatCount(c.missingStampsExcluded, lang)}</span>
+                  {t.an_cyclesClock} · {t.qc_missing} <span className="tnum" dir="ltr">{formatCount(c.missingStampsExcluded, lang)}</span>
                 </p>
               </div>
             ))}
@@ -261,7 +379,7 @@ function MaterialTab({ orgId }: { orgId: string }) {
   const cons = useApi<{ byUnit: { unit: string; consumed: number; wasted: number }[]; movementRows: number; truncated: boolean; note: string }>(`/orgs/${orgId}/analytics/material/consumption?windowDays=30`);
   return (
     <>
-      <Section title={t.an_warehouses} hint={wh.data?.[0]?.note}>
+      <Section title={t.an_warehouses} hint={wh.data?.[0] ? noteLabel(t, wh.data[0].note) : undefined}>
         {wh.error && wh.data ? <div className="mb-2"><ErrorBox error={wh.error} onRetry={wh.refresh} /></div> : null}
         {wh.loading && !wh.data ? <Skeleton lines={2} /> : wh.error && !wh.data ? <ErrorBox error={wh.error} onRetry={wh.refresh} /> : (wh.data ?? []).length === 0 ? <Empty>{t.empty}</Empty> : (
           <div className="grid gap-1.5 sm:grid-cols-2">
@@ -302,7 +420,7 @@ function MaterialTab({ orgId }: { orgId: string }) {
                 </div>
               ))}
             </div>
-            <p className="break-words text-xs st-faint" dir="auto">{cons.data.note} <span className="tnum" dir="ltr">({formatCount(cons.data.movementRows, lang)}{cons.data.truncated ? ` · ${t.an_truncatedShort}` : ''})</span></p>
+            <p className="break-words text-xs st-faint" dir="auto">{noteLabel(t, cons.data.note)} <span className="tnum" dir="ltr">({formatCount(cons.data.movementRows, lang)}{cons.data.truncated ? ` · ${t.an_truncatedShort}` : ''})</span></p>
           </>
         ) : <Empty>{t.empty}</Empty>}
       </Section>
@@ -351,7 +469,7 @@ function FinanceTab({ orgId }: { orgId: string }) {
             ))}
           </div>
           <p className="break-words text-xs st-faint">
-            {fin.data.note}
+            {noteLabel(t, fin.data.note)}
             {fin.data.truncated ? <span> · {t.an_truncatedShort}</span> : null}
           </p>
         </>
@@ -404,7 +522,7 @@ function CustomersTab({ orgId }: { orgId: string }) {
           ))}
         </ul>
       )}
-      {list.data?.[0] ? <p className="mt-1 text-xs st-faint">{list.data[0].note}</p> : null}
+      {list.data?.[0] ? <p className="mt-1 text-xs st-faint">{noteLabel(t, list.data[0].note)}</p> : null}
     </Section>
   );
 }
@@ -434,7 +552,7 @@ function SupplyTab({ orgId }: { orgId: string }) {
           ))}
         </ul>
       )}
-      {list.data?.[0] ? <p className="mt-1 text-xs st-faint">{list.data[0].note}</p> : null}
+      {list.data?.[0] ? <p className="mt-1 text-xs st-faint">{noteLabel(t, list.data[0].note)}</p> : null}
     </Section>
   );
 }
@@ -468,7 +586,7 @@ function BranchesTab({ orgId }: { orgId: string }) {
                   <dd className="tnum font-bold" dir="ltr">{formatCount(b.openNcr, lang)}</dd>
                 </div>
               </dl>
-              <p className="mt-2 break-words st-faint" dir="auto">{b.completeness}</p>
+              <p className="mt-2 break-words st-faint" dir="auto">{noteLabel(t, b.completeness)}</p>
             </li>
           ))}
         </ul>
@@ -635,6 +753,7 @@ function runTone(status: string): MetricTone {
 
 function ReportCard({ orgId, report, onChanged }: { orgId: string; report: SavedReportRow; onChanged: () => void }) {
   const { t, lang } = useLang();
+  const perms = useReportPerms(orgId);
   const [open, setOpen] = useState(false);
   const [executed, setExecuted] = useState<ExecutedReport | null>(null);
   const [frequency, setFrequency] = useState('Weekly');
@@ -753,12 +872,16 @@ function ReportCard({ orgId, report, onChanged }: { orgId: string; report: Saved
           </span>
         </button>
         <div className="flex shrink-0 flex-wrap items-center gap-1.5">
-          <SecondaryButton type="button" disabled={mutation.busy} onClick={() => void execute()}>
-            {mutation.busy ? t.an_running : t.an_run}
-          </SecondaryButton>
-          <SecondaryButton type="button" disabled={mutation.busy} onClick={() => void exportServer()}>
-            {t.an_exportServer}
-          </SecondaryButton>
+          {perms.canManage ? (
+            <SecondaryButton type="button" disabled={mutation.busy} onClick={() => void execute()}>
+              {mutation.busy ? t.an_running : t.an_run}
+            </SecondaryButton>
+          ) : null}
+          {perms.canExport ? (
+            <SecondaryButton type="button" disabled={mutation.busy} onClick={() => void exportServer()}>
+              {t.an_exportServer}
+            </SecondaryButton>
+          ) : null}
         </div>
       </div>
 
@@ -767,14 +890,16 @@ function ReportCard({ orgId, report, onChanged }: { orgId: string; report: Saved
 
       {open ? (
         <div id={panelId} className="mt-3 grid gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <SecondaryButton type="button" disabled={mutation.busy} onClick={() => void share()}>
-              {report.isShared ? t.an_unshare : t.an_share}
-            </SecondaryButton>
-            <SecondaryButton type="button" disabled={mutation.busy} onClick={() => void remove()}>
-              {t.delete}
-            </SecondaryButton>
-          </div>
+          {perms.canManage ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <SecondaryButton type="button" disabled={mutation.busy} onClick={() => void share()}>
+                {report.isShared ? t.an_unshare : t.an_share}
+              </SecondaryButton>
+              <SecondaryButton type="button" disabled={mutation.busy} onClick={() => void remove()}>
+                {t.delete}
+              </SecondaryButton>
+            </div>
+          ) : null}
 
           <div>
             <p className="mb-1.5 text-[0.7rem] font-semibold st-faint">{t.an_result}</p>
@@ -783,7 +908,7 @@ function ReportCard({ orgId, report, onChanged }: { orgId: string; report: Saved
                 <p className="tnum break-words text-[0.7rem] st-mute">
                   {t.an_generatedAt}: <span dir="ltr">{formatDateTime(executed.report.generatedAtUtc, lang)}</span>
                 </p>
-                <p className="break-words text-[0.7rem] st-mute" dir="auto">{t.an_resultNote}: {executed.report.note}</p>
+                <p className="break-words text-[0.7rem] st-mute" dir="auto">{t.an_resultNote}: {execNoteLabel(t, executed.report.note, lang)}</p>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {executed.report.sections.map((s) => <SectionResult key={s.name} name={s.name} data={s.data} />)}
                 </div>
@@ -793,16 +918,20 @@ function ReportCard({ orgId, report, onChanged }: { orgId: string; report: Saved
 
           <div>
             <p className="mb-1.5 text-[0.7rem] font-semibold st-faint">{t.an_schedule}</p>
-            <div className="flex flex-wrap items-end gap-2">
-              <Field label={t.an_frequency}>
-                <Select value={frequency} onChange={(e) => setFrequency(e.target.value)} aria-label={t.an_frequency} disabled={mutation.busy}>
-                  <option value="Daily">{t.an_daily}</option>
-                  <option value="Weekly">{t.an_weekly}</option>
-                </Select>
-              </Field>
-              <SecondaryButton type="button" disabled={mutation.busy} onClick={() => void schedule()}>{t.an_schedule}</SecondaryButton>
-            </div>
-            <p className="mt-1 text-[0.68rem] st-faint">{t.an_scheduleHint}</p>
+            {perms.canSchedule ? (
+              <>
+                <div className="flex flex-wrap items-end gap-2">
+                  <Field label={t.an_frequency}>
+                    <Select value={frequency} onChange={(e) => setFrequency(e.target.value)} aria-label={t.an_frequency} disabled={mutation.busy}>
+                      <option value="Daily">{t.an_daily}</option>
+                      <option value="Weekly">{t.an_weekly}</option>
+                    </Select>
+                  </Field>
+                  <SecondaryButton type="button" disabled={mutation.busy} onClick={() => void schedule()}>{t.an_schedule}</SecondaryButton>
+                </div>
+                <p className="mt-1 text-[0.68rem] st-faint">{t.an_scheduleHint}</p>
+              </>
+            ) : null}
             {(schedules.data ?? []).length > 0 ? (
               <ul className="mt-2 grid gap-1.5">
                 {(schedules.data ?? []).map((s) => (
@@ -813,10 +942,14 @@ function ReportCard({ orgId, report, onChanged }: { orgId: string; report: Saved
                     </span>
                     <span className="flex flex-wrap items-center gap-1.5">
                       <Pill tone={s.enabled ? 'ok' : 'mute'}>{s.enabled ? t.an_enabled : t.an_disabled}</Pill>
-                      <SecondaryButton type="button" disabled={mutation.busy} onClick={() => void setEnabled(s.scheduleId, !s.enabled)}>
-                        {s.enabled ? t.an_disable : t.an_enable}
-                      </SecondaryButton>
-                      <SecondaryButton type="button" disabled={mutation.busy} onClick={() => void removeSchedule(s.scheduleId)}>{t.delete}</SecondaryButton>
+                      {perms.canSchedule ? (
+                        <>
+                          <SecondaryButton type="button" disabled={mutation.busy} onClick={() => void setEnabled(s.scheduleId, !s.enabled)}>
+                            {s.enabled ? t.an_disable : t.an_enable}
+                          </SecondaryButton>
+                          <SecondaryButton type="button" disabled={mutation.busy} onClick={() => void removeSchedule(s.scheduleId)}>{t.delete}</SecondaryButton>
+                        </>
+                      ) : null}
                     </span>
                   </li>
                 ))}
@@ -849,7 +982,7 @@ function ReportCard({ orgId, report, onChanged }: { orgId: string; report: Saved
                           {t.an_viewResult}
                         </SecondaryButton>
                       ) : null}
-                      {r.status === 'Failed' ? (
+                      {r.status === 'Failed' && perms.canManage ? (
                         <SecondaryButton type="button" disabled={mutation.busy} onClick={() => void execute()}>
                           {t.an_retryRun}
                         </SecondaryButton>
@@ -870,6 +1003,7 @@ function ReportCard({ orgId, report, onChanged }: { orgId: string; report: Saved
 
 function ReportsTab({ orgId }: { orgId: string }) {
   const { t } = useLang();
+  const perms = useReportPerms(orgId);
   const list = useApi<SavedReportRow[]>(`/orgs/${orgId}/analytics/reports`);
   const mutation = useMutation();
   const [name, setName] = useState('');
@@ -905,6 +1039,7 @@ function ReportsTab({ orgId }: { orgId: string }) {
       )}
       <form
         onSubmit={create}
+        hidden={!perms.canManage}
         className="max-w-2xl rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-3"
       >
         <div className="grid gap-2.5 sm:grid-cols-2">

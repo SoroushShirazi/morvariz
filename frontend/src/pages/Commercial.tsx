@@ -1640,10 +1640,10 @@ function PoliciesTab({ t, orgId, policies, onChanged }: {
         <div className="min-w-0 flex-1">
           <Field label={t.coDimension}>
             <Select value={dimension} onChange={(e) => setDimension(e.target.value)}>
-              <option value="price-change-percent">price-change-percent</option>
-              <option value="price-change-absolute">price-change-absolute</option>
-              <option value="negotiated-deviation-percent">negotiated-deviation-percent</option>
-              <option value="discount-percent">discount-percent</option>
+              <option value="price-change-percent">{t.coDimPriceChangePercent}</option>
+              <option value="price-change-absolute">{t.coDimPriceChangeAbsolute}</option>
+              <option value="negotiated-deviation-percent">{t.coDimNegotiatedDeviationPercent}</option>
+              <option value="discount-percent">{t.coDimDiscountPercent}</option>
             </Select>
           </Field>
         </div>
@@ -2102,7 +2102,7 @@ function EvaluateTab({ t, orgId, lang }: { t: Dict; orgId: string; lang: Lang })
             <div className="tnum mt-3 border-t border-[var(--border)] pt-2 text-sm font-bold">
               {t.coListAmount}: {formatMoney(preview.subtotal, preview.currency, lang)}
             </div>
-            <p className="mt-2 text-xs st-faint">{preview.note}</p>
+            <p className="mt-2 text-xs st-faint">{t.coPreviewNote}</p>
           </div>
         ) : null}
         {preview === null ? <Empty>{t.coNoCases}</Empty> : null}

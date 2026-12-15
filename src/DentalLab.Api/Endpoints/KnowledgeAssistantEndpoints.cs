@@ -7,6 +7,7 @@ using DentalLab.Api.Authorization;
 using DentalLab.Api.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.RateLimiting;
 using DentalLab.Application.KnowledgeAssistant;
 using DentalLab.Domain.Common;
 using DomainErrors = DentalLab.Domain.Common.Errors;
@@ -43,6 +44,7 @@ public static class KnowledgeAssistantEndpoints
             })
             .WithName("SearchKnowledgeAssistant")
             .RequireAuthorization("perm:knowledge.read")
+            .RequireRateLimiting(RateLimitPolicies.Expensive)
             .AddEndpointFilter<ValidationFilter<DentalLab.Api.KnowledgeAssistant.KnowledgeQueryRequest>>();
 
         orgs.MapPost("/{orgId:guid}/knowledge-assistant/ask", async (
@@ -57,6 +59,7 @@ public static class KnowledgeAssistantEndpoints
             })
             .WithName("AskKnowledgeAssistant")
             .RequireAuthorization("perm:knowledge.read")
+            .RequireRateLimiting(RateLimitPolicies.Expensive)
             .AddEndpointFilter<ValidationFilter<DentalLab.Api.KnowledgeAssistant.KnowledgeQueryRequest>>();
 
         orgs.MapGet("/{orgId:guid}/knowledge-assistant/citations/{citationId}", async (
@@ -83,6 +86,7 @@ public static class KnowledgeAssistantEndpoints
             })
             .WithName("CompareKnowledgeRevisions")
             .RequireAuthorization("perm:knowledge.read")
+            .RequireRateLimiting(RateLimitPolicies.Expensive)
             .AddEndpointFilter<ValidationFilter<DentalLab.Api.KnowledgeAssistant.KnowledgeCompareRequestDto>>();
 
         orgs.MapPost("/{orgId:guid}/knowledge-assistant/feedback", async (

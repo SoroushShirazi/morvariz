@@ -91,6 +91,47 @@ export interface TemplateDef {
   key: string; name: string; description: string; category: string; triggerKey: string;
   approvalRequired: boolean; requiredFields: string[]; safetyNote: string; graph: Graph;
 }
+
+/** Built-in template copy comes from the server in English; map the four
+ *  fixed template keys to the active dictionary and keep unknown templates
+ *  visible as returned. */
+const TEMPLATE_COPY_KEYS: Record<string, { name: string; description: string; category: string; note: string }> = {
+  'case-created-notify': {
+    name: 'autoTplCaseCreatedNotifyName',
+    description: 'autoTplCaseCreatedNotifyDescription',
+    category: 'autoTplCaseCreatedNotifyCategory',
+    note: 'autoTplCaseCreatedNotifyNote',
+  },
+  'case-accepted-task': {
+    name: 'autoTplCaseAcceptedTaskName',
+    description: 'autoTplCaseAcceptedTaskDescription',
+    category: 'autoTplCaseAcceptedTaskCategory',
+    note: 'autoTplCaseAcceptedTaskNote',
+  },
+  'ncr-review-notify': {
+    name: 'autoTplNcrReviewNotifyName',
+    description: 'autoTplNcrReviewNotifyDescription',
+    category: 'autoTplNcrReviewNotifyCategory',
+    note: 'autoTplNcrReviewNotifyNote',
+  },
+  'daily-reminder': {
+    name: 'autoTplDailyReminderName',
+    description: 'autoTplDailyReminderDescription',
+    category: 'autoTplDailyReminderCategory',
+    note: 'autoTplDailyReminderNote',
+  },
+};
+
+function templateCopy(t: Dict, tpl: TemplateDef) {
+  const keys = TEMPLATE_COPY_KEYS[tpl.key];
+  if (!keys) return { name: tpl.name, description: tpl.description, category: tpl.category, safetyNote: tpl.safetyNote };
+  return {
+    name: tr(t, keys.name),
+    description: tr(t, keys.description),
+    category: tr(t, keys.category),
+    safetyNote: tr(t, keys.note),
+  };
+}
 interface Member { membershipId: string; userName: string; email: string; status: string }
 
 function tr(t: Dict, key: string): string {
@@ -234,11 +275,12 @@ export function AutomationsPage() {
   async function useTemplate(template: TemplateDef) {
     setTemplateKey(template.key); setError(null);
     try {
+      const copy = templateCopy(t, template);
       const created = await api<Detail>(`/orgs/${orgId}/automations`, {
         method: 'POST',
         body: JSON.stringify({
-          name: template.name, description: template.description,
-          category: template.category, branchId: null,
+          name: copy.name, description: copy.description,
+          category: copy.category, branchId: null,
           triggerKey: template.triggerKey, graph: template.graph,
         }),
       });
@@ -329,19 +371,21 @@ export function AutomationsPage() {
             <ErrorBox error={catalog.error} onRetry={catalog.refresh} />
           ) : (catalog.data?.templates ?? []).length === 0 ? <Empty>{t.autoNoTemplates}</Empty> : (
             <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-4">
-              {(catalog.data?.templates ?? []).map((tpl) => (
+              {(catalog.data?.templates ?? []).map((tpl) => {
+                const copy = templateCopy(t, tpl);
+                return (
                 <div key={tpl.key} className="group flex flex-col rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-3.5 shadow-[var(--shadow-1)] transition-[border-color,box-shadow] duration-[var(--dur-std)] hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-2)]">
                   <div className="flex flex-wrap items-start justify-between gap-1.5">
                     <span className="inline-flex items-center gap-1 rounded-full bg-[var(--surface-2)] px-2 py-0.5 text-[0.62rem] font-bold uppercase tracking-[0.08em] st-mute">
                       <Workflow className="size-3" aria-hidden />
-                      {tpl.category}
+                      {copy.category}
                     </span>
                     {tpl.approvalRequired ? <Pill tone="warn">{t.autoApprovalRequired}</Pill> : null}
                   </div>
-                  <p className="mt-2 text-sm font-semibold leading-snug">{tpl.name}</p>
-                  <p className="mt-1 flex-1 text-xs st-mute">{tpl.description}</p>
+                  <p className="mt-2 text-sm font-semibold leading-snug">{copy.name}</p>
+                  <p className="mt-1 flex-1 text-xs st-mute">{copy.description}</p>
                   <p className="mt-2 font-mono text-[0.68rem] st-faint" dir="ltr">{triggerLabel(t, tpl.triggerKey)}</p>
-                  <p className="mt-1 border-s-2 border-[var(--border)] ps-2 text-[0.68rem] st-faint">{tpl.safetyNote}</p>
+                  <p className="mt-1 border-s-2 border-[var(--border)] ps-2 text-[0.68rem] st-faint">{copy.safetyNote}</p>
                   <div className="mt-3">
                     <Button type="button" disabled={templateKey !== null}
                       onClick={() => void useTemplate(tpl)}>
@@ -349,7 +393,8 @@ export function AutomationsPage() {
                     </Button>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </Section>

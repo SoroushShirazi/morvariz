@@ -7,7 +7,8 @@ import { Link, useParams } from 'react-router';
 import { Check, FolderKanban, Mail, MapPin, Minus, Phone, Star, Users, Wallet } from 'lucide-react';
 import { ApiError, api } from '../api/client';
 import { tmLabel, useLang } from '../i18n/lang';
-import { formatDate, formatDateTime, formatMoney } from '../i18n/format';
+import { formatCount, formatDate, formatDateTime, formatMoney } from '../i18n/format';
+import type { Dict } from '../i18n/strings';
 import { useDisplayPrefs } from '../theme/display';
 import { ConfirmDialog, Dialog, Empty, ErrorBox, Field, FwdArrow, Page, Pill, ReasonDialog, Section, Select, Skeleton, StatusText, SecondaryButton, TextInput, useMutation } from '../components/ui';
 import { Button } from '@/components/ui/button';
@@ -1338,6 +1339,27 @@ function NotesSection({ clinicId }: { clinicId: string }) {
   );
 }
 
+const TIMELINE_LABEL_KEYS: Record<string, keyof Dict> = {
+  'Clinic record': 'cx_evClinicRecord',
+  'Contact added': 'cx_evContactAdded',
+  'Dentist linked': 'cx_evDentistLinked',
+  'Agreement reference': 'cx_evAgreementReference',
+  'Prescription submitted': 'cx_evPrescriptionSubmitted',
+  'Feedback recorded': 'cx_evFeedbackRecorded',
+  'Case delivered': 'cx_evCaseDelivered',
+  'Delivery failed': 'cx_evDeliveryFailed',
+  'Ticket opened': 'cx_evTicketOpened',
+  'Ticket resolved': 'cx_evTicketResolved',
+  'Invoice issued': 'cx_evInvoiceIssued',
+  'Payment recorded': 'cx_evPaymentRecorded',
+  'Internal note': 'cx_evInternalNote',
+};
+
+function timelineLabel(t: Dict, label: string): string {
+  const key = TIMELINE_LABEL_KEYS[label.trim()];
+  return key ? (t[key] as string) : label;
+}
+
 function TimelineSection({ clinicId }: { clinicId: string }) {
   const { t, lang } = useLang();
   useDisplayPrefs();
@@ -1362,8 +1384,17 @@ function TimelineSection({ clinicId }: { clinicId: string }) {
                   aria-hidden
                   className={`absolute -start-6 top-1 h-3.5 w-3.5 rounded-full border-2 border-[var(--surface)] ${dotFor(e.kind)}`}
                 />
-                <p className="truncate text-sm font-semibold">{e.label}</p>
-                {e.detail ? <p className="mt-0.5 text-sm st-mute">{e.detail}</p> : null}
+                <p className="truncate text-sm font-semibold">{timelineLabel(t, e.label)}</p>
+                {e.detail ? (
+                  <p className="mt-0.5 text-sm st-mute">
+                    {(() => {
+                      const score = /^Score (\d+)$/.exec(e.detail);
+                      return score
+                        ? (t.cx_feedbackScore as string).replace('{score}', formatCount(Number(score[1]), lang))
+                        : e.detail;
+                    })()}
+                  </p>
+                ) : null}
                 <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs st-faint">
                   <span className="tnum">{formatDateTime(e.at, lang)}</span>
                   <span aria-hidden>·</span>
@@ -1426,7 +1457,7 @@ function CommercialSection({ clinicId }: { clinicId: string }) {
               </ul>
             </>
           )}
-          <p className="text-xs st-faint">{commercial.data.note}</p>
+          <p className="text-xs st-faint">{t.cx_commercialNote}</p>
           <p className="mt-1 text-xs st-faint">{t.cx_reorderHint}</p>
         </>
       )}

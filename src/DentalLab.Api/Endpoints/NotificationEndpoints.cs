@@ -45,6 +45,9 @@ public static class NotificationEndpoints
                             readAtUtc = i.ReadAtUtc,
                         }),
                         total = outcome.Value.Total,
+                        page,
+                        pageSize,
+                        max = Paged.DefaultMax,
                     })
                     : Fail(outcome.Error, http);
             })

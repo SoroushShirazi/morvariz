@@ -90,7 +90,7 @@ public sealed record IntakeQueueItem(
     string ReviewStatus);
 
 public sealed record IntakeQueuePage(
-    IReadOnlyList<IntakeQueueItem> Items, int Total, int Page, int PageSize);
+    IReadOnlyList<IntakeQueueItem> Items, int Total, int Page, int PageSize, int Max = 100);
 
 public sealed record IntakeAnalyzeRequest(bool Reprocess = false);
 

@@ -1548,17 +1548,34 @@ export function ViewerFallback({
   body,
   reason,
   dark = false,
+  onRetry,
+  retryLabel,
 }: {
   title: string;
   body: string;
   reason: string;
   dark?: boolean;
+  onRetry?: () => void;
+  retryLabel?: string;
 }) {
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center">
       <p className={`text-sm font-medium ${dark ? 'text-white' : ''}`}>{title}</p>
       <p className={`max-w-sm text-xs ${dark ? 'text-[var(--m-night-body)]' : 'st-mute'}`}>{reason}</p>
       <p className={`max-w-sm text-xs ${dark ? 'text-[var(--m-night-body)]' : 'st-mute'}`}>{body}</p>
+      {onRetry ? (
+        <button
+          type="button"
+          onClick={onRetry}
+          className={`mt-1 inline-flex min-h-[44px] items-center justify-center rounded-[var(--r-sm)] border px-3 text-xs font-semibold transition-colors ${
+            dark
+              ? 'border-[var(--m-night-line)] text-white hover:border-white'
+              : 'border-[var(--border-strong)] text-[var(--ink)] hover:border-[var(--accent)]'
+          }`}
+        >
+          {retryLabel}
+        </button>
+      ) : null}
     </div>
   );
 }

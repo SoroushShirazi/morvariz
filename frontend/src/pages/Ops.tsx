@@ -5,6 +5,7 @@
 import { useParams } from 'react-router';
 import type { ReactNode } from 'react';
 import { useLang } from '../i18n/lang';
+import { formatCount } from '../i18n/format';
 import { Empty, ErrorBox, Page, Pill, Skeleton, StatusText } from '../components/ui';
 import { useApi } from '../components/useApi';
 import { displayVersion } from '../utils/version';
@@ -94,8 +95,14 @@ function OpsCard({ title, hint, tone, children, className = '' }: {
   );
 }
 
+function localizedNote(t: ReturnType<typeof useLang>['t'], key: 'opsDatabaseNote' | 'opsStorageNote', values: Record<string, string>): string {
+  let text = t[key] as string;
+  for (const [name, value] of Object.entries(values)) text = text.replace(`{${name}}`, value);
+  return text;
+}
+
 export function OpsPage() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { orgId } = useParams();
   const health = useApi<OpsHealth>(`/orgs/${orgId}/ops/health`);
 
@@ -134,7 +141,14 @@ export function OpsPage() {
                     </Pill>
                   ) : null}
                 </div>
-                <p className="text-xs st-faint">{health.data.database.note}</p>
+                <p className="text-xs st-faint">
+                  {health.data.database.connected
+                    ? localizedNote(t, 'opsDatabaseNote', {
+                        applied: formatCount(health.data.database.appliedCount, lang),
+                        pending: formatCount(health.data.database.pending.length, lang),
+                      })
+                    : t.opsDatabaseOfflineNote}
+                </p>
                 {health.data.database.pending.length > 0 ? (
                   <ul className="mt-2 flex flex-col gap-1">
                     {health.data.database.pending.map((m) => (
@@ -157,7 +171,7 @@ export function OpsPage() {
                     <span className="tnum">{t.opsOutboxPending}: {health.data.queues.outboxPending} · {t.opsJobsQueued}: {health.data.queues.jobsQueued}</span>
                   </Pill>
                 </div>
-                <p className="text-xs st-faint">{health.data.queues.note}</p>
+                <p className="text-xs st-faint">{t.opsQueuesNote}</p>
               </OpsCard>
 
               <OpsCard title={t.opsStorage} hint={`${health.data.storage.fileCount}`} tone={TONE_COLOR[statusTone(health.data.storage.status)]}>
@@ -167,7 +181,11 @@ export function OpsPage() {
                     <span className="tnum" dir="ltr">{formatBytes(health.data.storage.usedBytes)} / {formatBytes(health.data.storage.maxBytes)}</span>
                   </Pill>
                 </div>
-                <p className="text-xs st-faint">{health.data.storage.note}</p>
+                <p className="text-xs st-faint">
+                  {localizedNote(t, 'opsStorageNote', {
+                    files: formatCount(health.data.storage.fileCount, lang),
+                  })}
+                </p>
               </OpsCard>
 
               <OpsCard title={t.opsVersion} hint={displayVersion(health.data.service.version)} tone="var(--border-strong)">
@@ -191,8 +209,8 @@ export function OpsPage() {
                 <div className="mb-2">
                   <Pill tone={statusTone(health.data.backup.status)}><StatusText code={health.data.backup.status} /></Pill>
                 </div>
-                <p className="tnum break-all rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 py-1.5 text-xs st-faint" dir="ltr">
-                  {health.data.backup.verificationPath}
+                <p className="tnum break-all rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 py-1.5 text-xs st-faint" dir="auto">
+                  {health.data.backup.status === 'unverified' ? t.opsBackupNote : health.data.backup.verificationPath}
                 </p>
               </OpsCard>
 

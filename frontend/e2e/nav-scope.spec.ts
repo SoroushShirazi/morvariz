@@ -3,20 +3,20 @@
 // but not administrative tools (Members, Roles, Invitations, Branches, Audit,
 // Price lists); direct URLs stay server-guarded without crashing the shell.
 
-import { readdir, readFile } from 'node:fs/promises';
-import path from 'node:path';
 import { expect, test } from './error-telemetry';
-import { getInboxDir, loginUI, loginWithRetry, seedOrg } from './helpers';
+import { loginUI, loginWithRetry, seedOrg, waitForInboxFileMatching } from './helpers';
 
 const API = (process.env.E2E_API_URL ?? 'http://127.0.0.1:5199/api/v1');
 
+// Delivery is asynchronous (broker + worker poll); polling through the shared
+// inbox helper avoids the race where the invite file has not been written yet.
 async function inviteToken(
   request: import('@playwright/test').APIRequestContext,
   invitationId: string,
 ): Promise<string> {
-  const inbox = await getInboxDir(request);
   const file = `invite-${invitationId.replace(/-/g, '')}.txt`;
-  const text = await readFile(path.join(inbox, file), 'utf8');
+  const { text } = await waitForInboxFileMatching(request, (name, body) =>
+    name === file ? body : null);
   const match = /Accept-Token: (\S+)/.exec(text);
   if (!match) throw new Error(`No accept token in ${file}`);
   return match[1];

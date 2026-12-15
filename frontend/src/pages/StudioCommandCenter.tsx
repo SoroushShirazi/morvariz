@@ -47,7 +47,7 @@ export function StudioCommandCenterPage() {
   );
 
   return (
-    <Page title={t.overview} eyebrow={t.studio} description={t.queueHint}>
+    <Page title={t.studioHome} eyebrow={t.studio} description={t.queueHint}>
       <div className="flex min-w-0 flex-col gap-4">
         <OverviewCards orgId={org} />
         <div className="grid min-w-0 gap-4 xl:grid-cols-2">

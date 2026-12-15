@@ -6,6 +6,7 @@
 using DentalLab.Api.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.RateLimiting;
 using DentalLab.Application.Branding;
 using DentalLab.Application.Identity;
 using DomainErrors = DentalLab.Domain.Common.Errors;
@@ -132,6 +133,7 @@ public static class BrandingEndpoints
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
             })
             .WithName("UploadBrandingLogo").RequireAuthorization("perm:branding.manage")
+            .RequireRateLimiting(RateLimitPolicies.Uploads)
             .DisableAntiforgery();
 
         orgs.MapDelete("/{orgId:guid}/branding/logos/{variant}", async (

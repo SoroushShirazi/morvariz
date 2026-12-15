@@ -7,6 +7,7 @@ import { useParams, useSearchParams } from 'react-router';
 import { api } from '../api/client';
 import { formatDateTime } from '../i18n/format';
 import { useLang } from '../i18n/lang';
+import type { Dict } from '../i18n/strings';
 import {
   Button, Empty, ErrorBox, Field, Page, Pill, Section, Select,
   Skeleton, StatusText, TextInput, useMutation,
@@ -16,6 +17,24 @@ import { useApi } from '../components/useApi';
 type Tab = 'evidence' | 'risks' | 'changes' | 'incidents' | 'privacy' | 'reviews';
 
 const TABS = ['evidence', 'risks', 'changes', 'incidents', 'privacy', 'reviews'] as const;
+
+const EVIDENCE_LABEL_KEYS: Record<string, keyof Dict> = {
+  documents: 'gov_evDocuments',
+  nonconformances: 'gov_evNonconformances',
+  risks: 'gov_evRisks',
+  changes: 'gov_evChanges',
+  incidents: 'gov_evIncidents',
+  suppliers: 'gov_evSuppliers',
+  equipment: 'gov_evEquipment',
+  training: 'gov_evTraining',
+  reviews: 'gov_evReviews',
+  datarequests: 'gov_evDataRequests',
+};
+
+function evidenceLabel(t: Dict, key: string, fallback: string): string {
+  const dictKey = EVIDENCE_LABEL_KEYS[key];
+  return dictKey ? (t[dictKey] as string) : fallback;
+}
 
 function recordTone(code: string): 'ok' | 'warn' | 'err' | 'info' | 'mute' {
   if (code === 'Completed' || code === 'Approved' || code === 'Resolved' || code === 'Closed' || code === 'Pass' || code === 'Valid') return 'ok';
@@ -257,7 +276,7 @@ function EvidenceTab({ orgId }: { orgId: string }) {
           rows={ev.data.map((s) => ({
             key: s.key,
             cells: [
-              <span key="label" className="min-w-0 break-words font-medium leading-6">{s.label}</span>,
+              <span key="label" className="min-w-0 break-words font-medium leading-6">{evidenceLabel(t, s.key, s.label)}</span>,
               <span key="count" className="tnum whitespace-nowrap text-xs st-mute">
                 {s.openCount}<span className="st-faint"> / {s.totalCount}</span>
               </span>,

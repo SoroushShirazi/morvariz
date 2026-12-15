@@ -55,6 +55,7 @@ const icons: Record<NavLabelKey, string> = {
   ops: 'M10 3.5a6.5 6.5 0 1 0 3.8 11.8M10 7.5V10l2.5 2.5',
   release: 'M10 3.5 4 6v5c0 4 2.5 6.3 6 7 3.5-.7 6-3 6-7V6l-6-2.5ZM8.5 10.5l1.8 1.8 3.2-3.6',
   studio: 'M10 2.8 17 6.5v7L10 17.2 3 13.5v-7L10 2.8ZM3 6.5l7 3.7 7-3.7M10 10.2v7',
+  studioHome: 'M3 3.5h6v5H3v-5Zm8 0h6v3h-6v-3ZM3 10.5h6v6H3v-6Zm8-2h6v8h-6v-8Z',
   clinics: 'M4 16.5V8l6-4.5L16 8v8.5M4 16.5h12M8 16.5v-5h4v5',
   customers: 'M7 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm6.5 8.5c-.4-2.6-2-4.2-4.6-4.8M4 16.5c.4-2.2 1.8-3.8 3.9-4.3M14.5 7.5h3M16 6v3',
   cases: 'M4 4.5h12v11H4zM7 8.5h6M7 11.5h6M7 14.5h3.5',
@@ -147,7 +148,7 @@ const NAV_GROUPS: NavGroup[] = [
   { id: 'cases', titleKey: 'navGroupCases', keys: ['cases', 'intake', 'clinics', 'customers', 'queue', 'desk', 'catalog'] },
   { id: 'production', titleKey: 'navGroupProduction', keys: ['production', 'execution', 'controlTower', 'scheduling', 'workflows', 'tasks', 'workflow', 'forecasting', 'cadcam', 'equipment', 'shipments', 'inventory', 'procurement'] },
   { id: 'commercial', titleKey: 'navGroupCommercial', keys: ['commercial', 'priceLists', 'finance', 'subscription', 'reports'] },
-  { id: 'digital', titleKey: 'navGroupDigital', keys: ['studio', 'assets', 'documents', 'quality', 'qualityCenter', 'qualityIntelligence'] },
+  { id: 'digital', titleKey: 'navGroupDigital', keys: ['studioHome', 'studio', 'assets', 'documents', 'quality', 'qualityCenter', 'qualityIntelligence'] },
   { id: 'knowledge', titleKey: 'navGroupKnowledge', keys: ['knowledge', 'knowledgeAssistant', 'integrations', 'partners', 'analytics'] },
   { id: 'organization', titleKey: 'navGroupOrganization', keys: ['members', 'roles', 'invitations', 'branches', 'orgStructure', 'branding', 'enterprise', 'academy'] },
   { id: 'governance', titleKey: 'navGroupGovernance', keys: ['audit', 'records', 'ops', 'release', 'exceptions', 'imports', 'notifications', 'account'] },
@@ -169,6 +170,7 @@ function routeKeyOf(pathname: string): string {
   if (slug === 'control-tower') return 'controlTower';
   if (slug === 'customer-accounts') return 'customers';
   if (slug === 'org-structure') return 'orgStructure';
+  if (slug === 'studio-home') return 'studioHome';
   if (slug === 'workflow-instances') return 'workflows';
   return slug;
 }
@@ -265,6 +267,7 @@ export function AppShell() {
     ops: t.ops,
     release: t.release,
     studio: t.studio,
+  studioHome: t.studioHome,
     clinics: t.clinics,
     customers: t.cust_accounts,
     catalog: t.catalog,
@@ -370,6 +373,7 @@ export function AppShell() {
       { key: 'assets', to: `${base}/assets` },
       { key: 'documents', to: `${base}/documents` },
       { key: 'studio', to: `${base}/studio` },
+      { key: 'studioHome', to: `${base}/studio-home` },
       { key: 'branding', to: `${base}/branding` },
       { key: 'account', to: `${base}/account` },
     ],

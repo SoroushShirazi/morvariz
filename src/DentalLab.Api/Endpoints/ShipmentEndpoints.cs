@@ -46,7 +46,7 @@ public static class ShipmentEndpoints
                 var outcome = await service.SearchAsync(ctx, query.Status, query.ClinicId, query.Q,
                     query.Page, query.PageSize, ct);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("SearchShipments").RequireAuthorization("perm:shipping.read")

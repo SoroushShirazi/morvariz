@@ -8,6 +8,7 @@
 import { useParams } from 'react-router';
 import { useState } from 'react';
 import { useLang } from '../i18n/lang';
+import { formatCount } from '../i18n/format';
 import { Empty, ErrorBox, Page, Pill, SecondaryButton, Section, Skeleton } from '../components/ui';
 import { useApi } from '../components/useApi';
 import { displayVersion } from '../utils/version';
@@ -25,10 +26,17 @@ interface OpsHealth {
 }
 
 export function ReleasePage() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { orgId } = useParams();
   const info = useApi<ServiceInfo>('/info');
   const health = useApi<OpsHealth>(`/orgs/${orgId}/ops/health`);
+  const dbNote = health.data
+    ? health.data.database.connected
+      ? (t.opsDatabaseNote as string)
+          .replace('{applied}', formatCount(health.data.database.appliedCount, lang))
+          .replace('{pending}', formatCount(health.data.database.pending.length, lang))
+      : t.opsDatabaseOfflineNote
+    : '';
 
   return (
     <Page title={t.release} eyebrow={t.navGroupGovernance} description={t.releaseHint}>
@@ -85,7 +93,7 @@ export function ReleasePage() {
                 <CopyButton value={health.data.database.applied.join('\n')} />
               </div>
               {health.data.database.applied.length === 0 ? (
-                <Empty title={t.releaseApplied}>{health.data.database.note}</Empty>
+                <Empty title={t.releaseApplied}>{dbNote}</Empty>
               ) : (
                 <ol className="flex max-h-72 flex-col gap-0.5 overflow-auto rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--bg)] p-1.5">
                   {health.data.database.applied.map((m) => (
@@ -100,7 +108,7 @@ export function ReleasePage() {
                   ))}
                 </ul>
               ) : null}
-              <p className="mt-2 text-xs st-faint">{health.data.database.note}</p>
+              <p className="mt-2 text-xs st-faint">{dbNote}</p>
             </>
           )}
         </Section>

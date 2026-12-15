@@ -180,6 +180,49 @@ async function tryRefresh(): Promise<boolean> {
   return flight;
 }
 
+/**
+ * Compose a caller's cancellation with the client's bounded timeout.
+ *
+ * The caller signal used to be overwritten by our own controller (so a hook
+ * could not cancel an in-flight read). Now both abort sources reach the same
+ * controller: the timeout is reported as the localized `timeout` problem,
+ * while a caller abort stays an AbortError that hooks ignore as cancellation.
+ */
+function boundedSignal(callerSignal: AbortSignal | null | undefined, timeoutMs: number) {
+  const controller = new AbortController();
+  let timedOut = false;
+  const forward = () => controller.abort(callerSignal?.reason);
+  if (callerSignal) {
+    if (callerSignal.aborted) controller.abort(callerSignal.reason);
+    else callerSignal.addEventListener('abort', forward, { once: true });
+  }
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+  return {
+    signal: controller.signal,
+    timedOut: () => timedOut,
+    dispose: () => {
+      clearTimeout(timer);
+      callerSignal?.removeEventListener('abort', forward);
+    },
+  };
+}
+
+/** Stable cancellation predicate for hooks: a caller abort is not an error. */
+export function isAbortError(error: unknown): boolean {
+  return error instanceof DOMException && error.name === 'AbortError';
+}
+
+/** Map the abort we caused to the stable `timeout` problem; rethrow everything
+ *  else (including a caller abort) untouched. */
+function timeoutProblem(error: unknown, timedOut: boolean): unknown {
+  if (timedOut && isAbortError(error))
+    return new ApiError({ code: 'timeout', title: 'Request timeout.', status: 408 });
+  return error;
+}
+
 async function problemOf(response: Response): Promise<Problem> {
   try {
     const body = (await response.json()) as Record<string, unknown>;
@@ -209,6 +252,7 @@ export async function api<T>(path: string, init?: RequestInit & { timeoutMs?: nu
   // retry below gets a fresh budget. Callers with legitimately slow
   // responses (exports) pass a larger timeoutMs explicitly.
   const timeoutMs = init?.timeoutMs ?? 30_000;
+  const callerSignal = init?.signal ?? null;
 
   async function send(): Promise<Response> {
     // Never attach a bearer to anonymous auth calls. A memberless token left over from the
@@ -221,20 +265,17 @@ export async function api<T>(path: string, init?: RequestInit & { timeoutMs?: nu
       ...(init?.headers as Record<string, string> | undefined),
     };
     const { timeoutMs: _ignored, ...fetchInit } = init ?? {};
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const bound = boundedSignal(callerSignal, timeoutMs);
     try {
-      return await fetch(`${BASE}/api/v1${path}`, { ...fetchInit, headers, credentials: 'include', signal: controller.signal });
+      return await fetch(`${BASE}/api/v1${path}`, { ...fetchInit, headers, credentials: 'include', signal: bound.signal });
     } catch (error) {
-      // Our own abort (never a caller signal — no caller passes one) means the
-      // server did not answer inside the budget. Surface the stable `timeout`
-      // problem code so errors.ts resolves the localized errTimeout message;
-      // the title is never rendered (code-key wins).
-      if (error instanceof DOMException && error.name === 'AbortError' && controller.signal.aborted)
-        throw new ApiError({ code: 'timeout', title: 'Request timeout.', status: 408 });
-      throw error;
+      // Our own abort (never a caller signal) means the server did not answer
+      // inside the budget. Surface the stable `timeout` problem code so
+      // errors.ts resolves the localized errTimeout message; the title is never
+      // rendered (code-key wins).
+      throw timeoutProblem(error, bound.timedOut());
     } finally {
-      clearTimeout(timer);
+      bound.dispose();
     }
   }
 
@@ -295,22 +336,19 @@ export async function logoutRequest(): Promise<boolean> {
 // Uploads carry larger bodies over slow links: bounded but generous budget.
 export async function apiUpload<T>(path: string, form: FormData, timeoutMs = 120_000): Promise<T> {
   async function send(): Promise<Response> {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const bound = boundedSignal(null, timeoutMs);
     try {
       return await fetch(`${BASE}/api/v1${path}`, {
         method: 'POST',
         headers: { ...localeHeaders(), ...authHeaders() },
         credentials: 'include',
         body: form,
-        signal: controller.signal,
+        signal: bound.signal,
       });
     } catch (error) {
-      if (error instanceof DOMException && error.name === 'AbortError' && controller.signal.aborted)
-        throw new ApiError({ code: 'timeout', title: 'Request timeout.', status: 408 });
-      throw error;
+      throw timeoutProblem(error, bound.timedOut());
     } finally {
-      clearTimeout(timer);
+      bound.dispose();
     }
   }
   let response = await send();
@@ -330,20 +368,17 @@ export async function apiUpload<T>(path: string, form: FormData, timeoutMs = 120
 // Full-history exports stream up to 2000 rows server-side: bounded but generous budget.
 export async function apiDownload(path: string, timeoutMs = 120_000): Promise<Blob> {
   async function send(): Promise<Response> {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const bound = boundedSignal(null, timeoutMs);
     try {
       return await fetch(`${BASE}/api/v1${path}`, {
         headers: { ...localeHeaders(), ...authHeaders() },
         credentials: 'include',
-        signal: controller.signal,
+        signal: bound.signal,
       });
     } catch (error) {
-      if (error instanceof DOMException && error.name === 'AbortError' && controller.signal.aborted)
-        throw new ApiError({ code: 'timeout', title: 'Request timeout.', status: 408 });
-      throw error;
+      throw timeoutProblem(error, bound.timedOut());
     } finally {
-      clearTimeout(timer);
+      bound.dispose();
     }
   }
   let response = await send();

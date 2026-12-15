@@ -6,6 +6,7 @@ using DentalLab.Api.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Middleware;
 using DentalLab.Api.Query;
+using DentalLab.Api.RateLimiting;
 using DentalLab.Application.Identity;
 using DentalLab.Application.Intake;
 using DentalLab.Domain.Common;
@@ -55,7 +56,7 @@ public static class IntakeEndpoints
                 return outcome.IsSuccess ? Results.Ok() : Fail(outcome.Error, http);
             })
             .WithName("AnalyzeIntake").RequireAuthorization("perm:cases.update")
-            .RequireRateLimiting("expensive");
+            .RequireRateLimiting(RateLimitPolicies.Expensive);
 
         orgs.MapPost("/{orgId:guid}/intake/{caseId:guid}/candidates/{candidateId:guid}/review", async (
                 Guid orgId, Guid caseId, Guid candidateId, IntakeCandidateDecision dto,

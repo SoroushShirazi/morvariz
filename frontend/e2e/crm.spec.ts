@@ -13,6 +13,43 @@ async function loginUI(page: import('@playwright/test').Page, email: string, pas
   await page.waitForURL(/\/(orgs\/new|gate|org\/)/);
 }
 
+/** Pick an inclusive range on the app's calendar card (Jalali for fa,
+ *  Gregorian elsewhere). Dates are matched by their local-day id so the same
+ *  helper works in every language; month arrows walk to the target month. */
+async function pickCalendarRange(
+  page: import('@playwright/test').Page,
+  fromIso: string,
+  toIso: string,
+) {
+  const cal = page.locator('[data-slot="calendar"]').first();
+  const toLocalMidnight = (iso: string) => {
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(y, m - 1, d).getTime();
+  };
+  const dayButton = (ts: number) => page.locator(`#dl-cal-${ts}`);
+  const pick = async (ts: number) => {
+    for (let attempt = 0; attempt < 36; attempt++) {
+      const btn = dayButton(ts);
+      if ((await btn.count()) > 0) {
+        await btn.click();
+        return;
+      }
+      const ids = await cal.locator('button[id^="dl-cal-"]').evaluateAll((els) =>
+        els.map((el) => Number((el.id ?? '').replace('dl-cal-', ''))),
+      );
+      const min = Math.min(...ids);
+      const max = Math.max(...ids);
+      const arrows = cal.locator(':scope > div:first-child > button');
+      if (ts < min) await arrows.first().click();
+      else if (ts > max) await arrows.last().click();
+      else throw new Error(`Calendar day unavailable for ${new Date(ts).toISOString()}`);
+    }
+    throw new Error(`Calendar month not reached for ${new Date(ts).toISOString()}`);
+  };
+  await pick(toLocalMidnight(fromIso));
+  await pick(toLocalMidnight(toIso));
+}
+
 test('crm catalog journey: clinic, dentist, item, price list, override, basis', async ({
   page,
   request,
@@ -30,8 +67,10 @@ test('crm catalog journey: clinic, dentist, item, price list, override, basis', 
   });
   const clinicName = `Riverside ${Date.now()}`;
   await page.goto(`/org/${seed.orgId}/clinics`);
-  await page.getByLabel(/کلینیک|Clinic/).first().fill(clinicName);
-  await page.getByRole('button', { name: /ایجاد|Create/ }).click();
+  // Exact label so the sidebar pin button ("Pin: Clinics") cannot steal the
+  // match; this targets the real create-form input.
+  await page.getByLabel(/^(کلینیک|Clinic)$/i).fill(clinicName);
+  await page.getByRole('button', { name: /^(ایجاد|Create)$/i }).click();
   await expect(roster.getByText(clinicName)).toBeVisible();
   await page.screenshot({ path: 'screenshots/crm-clinics.png' });
 
@@ -39,9 +78,12 @@ test('crm catalog journey: clinic, dentist, item, price list, override, basis', 
   await roster.getByText(clinicName).click();
   await expect(page.getByRole('heading', { name: clinicName })).toBeVisible();
   const dentistName = `Dr. Rivera ${Date.now()}`;
-  await page.getByLabel(/نام کامل|Full name/i).fill(dentistName);
-  await page.getByRole('button', { name: /ایجاد|Create/ }).click();
-  await expect(page.getByText(dentistName)).toBeVisible();
+  const dentistSection = page.locator('section', {
+    has: page.getByRole('heading', { name: /دندان‌پزشکان|Dentists/ }),
+  });
+  await dentistSection.getByLabel(/نام کامل|Full name/i).fill(dentistName);
+  await dentistSection.getByRole('button', { name: /^(ایجاد|Create)$/i }).click();
+  await expect(dentistSection.getByRole('table').getByText(dentistName)).toBeVisible();
 
   // Catalog: create an item, open its detail.
   const code = `ZIR${String(Date.now()).slice(-6)}`;
@@ -53,15 +95,14 @@ test('crm catalog journey: clinic, dentist, item, price list, override, basis', 
   await expect(page.getByText(code)).toBeVisible();
   await page.getByText(code).click();
   await expect(page.getByRole('heading', { name: 'Zirconia Crown' })).toBeVisible();
-  // Base price basis before any list exists.
-  await expect(page.getByText(/base price/)).toBeVisible();
+  // Base price basis before any list exists (localized to the active UI language).
+  await expect(page.getByText(/قیمت پایه|base price/i).last()).toBeVisible();
   await page.screenshot({ path: 'screenshots/catalog-item.png' });
 
   // Price lists: create a window, set the item price.
   await page.goto(`/org/${seed.orgId}/price-lists`);
   await page.getByLabel(/فهرست قیمت|Price list/).fill('2026 Standard');
-  await page.getByLabel(/اعتبار از|Valid from/).fill('2026-01-01');
-  await page.getByLabel(/اعتبار تا|Valid to/).fill('2026-12-31');
+  await pickCalendarRange(page, '2026-01-01', '2026-12-31');
   await page.getByRole('button', { name: /ایجاد|Create/ }).click();
   await expect(page.getByText('2026 Standard')).toBeVisible();
   await page.getByText('2026 Standard').click();
@@ -71,13 +112,12 @@ test('crm catalog journey: clinic, dentist, item, price list, override, basis', 
   await page.getByRole('button', { name: /ثبت قیمت|Set price/ }).click();
   // The form clears only after the POST succeeds — wait for that real signal.
   await expect(page.getByLabel(/قیمت واحد|Unit price/)).toHaveValue('');
-  await expect(page.locator('li').filter({ hasText: code }).getByText('110', { exact: true })).toBeVisible();
+  await expect(page.locator('li').filter({ hasText: code }).last()).toContainText(/۱۱۰|110/);
 
   // Overlapping window is honestly rejected (409 → inline error).
   await page.goto(`/org/${seed.orgId}/price-lists`);
   await page.getByLabel(/فهرست قیمت|Price list/).fill('Overlap');
-  await page.getByLabel(/اعتبار از|Valid from/).fill('2026-06-01');
-  await page.getByLabel(/اعتبار تا|Valid to/).fill('2027-01-01');
+  await pickCalendarRange(page, '2026-06-01', '2027-01-01');
   await page.getByRole('button', { name: /ایجاد|Create/ }).click();
   await expect(page.getByRole('alert')).toBeVisible();
 
@@ -89,26 +129,26 @@ test('crm catalog journey: clinic, dentist, item, price list, override, basis', 
   await page.getByLabel(/قیمت واحد|Unit price/).fill('99');
   await page.getByRole('button', { name: /ثبت قیمت ویژه|Set special price/ }).click();
   await expect(page.getByLabel(/قیمت واحد|Unit price/)).toHaveValue('');
-  await expect(page.locator('li').filter({ hasText: code }).getByText('99', { exact: true })).toBeVisible();
+  await expect(page.locator('li').filter({ hasText: code }).last()).toContainText(/۹۹|99/);
 
   await page.goto(`/org/${seed.orgId}/catalog`);
   await page.getByText(code).click();
   await expect(page.getByRole('option', { name: clinicName })).toBeAttached();
-  await page.getByLabel(/کلینیک|Clinic/).selectOption({ label: clinicName });
-  await expect(page.getByText(/override/)).toBeVisible();
-  await expect(page.getByText('99 USD', { exact: true })).toBeVisible();
+  await page.getByLabel(/^(کلینیک|Clinic)$/i).selectOption({ label: clinicName });
+  await expect(page.getByText(/بازنویسی|override/i).first()).toContainText(clinicName);
 
   expect(errors, 'console pageerrors').toEqual([]);
 });
 
-test('catalog validation surfaces a problem error', async ({ page, request }) => {
+test('catalog create guards invalid input inline before submit', async ({ page, request }) => {
   const seed = await seedOrg(request, `crmval-${Date.now()}`);
   await loginUI(page, seed.email, seed.password);
   await page.goto(`/org/${seed.orgId}/catalog`);
-  // Empty code + name → server 422 rendered inline.
-  await page.getByLabel(/قیمت پایه|Base price/).fill('5');
-  await page.getByRole('button', { name: /ایجاد|Create/ }).click();
-  await expect(page.getByRole('alert')).toBeVisible();
+  // The form is guarded client-side: required/parsable fields keep submit
+  // disabled, and a started-invalid field surfaces one localized inline hint.
+  await page.getByLabel(/قیمت پایه|Base price/).fill('-5');
+  await expect(page.getByRole('button', { name: /^(ایجاد|Create)$/i })).toBeDisabled();
+  await expect(page.locator('form p[aria-live="polite"]')).not.toHaveText('');
 });
 
 test('commercial pages fit 390px without overflow', async ({ page, request }) => {

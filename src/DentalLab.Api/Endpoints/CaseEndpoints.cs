@@ -38,7 +38,7 @@ public static class CaseEndpoints
                     query.ClinicId, query.IncludeClosed, query.Sort, query.Page, query.PageSize,
                     query.AssignedTo, query.Due, ct);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("SearchCases").RequireAuthorization("perm:cases.read")
@@ -61,7 +61,7 @@ public static class CaseEndpoints
                 var outcome = await service.SearchTasksAsync(ctx, caseId, assignedTo, status, kind, overdueOnlyValue, priority, sort,
                     page, pageSize, ct, undatedOnlyValue);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items.Select(t => ToTaskEntityDto(t)), total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items.Select(ToTaskEntityDto), outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("SearchTasks").RequireAuthorization("perm:tasks.read");
@@ -137,7 +137,7 @@ public static class CaseEndpoints
                     query.Status, query.Category, query.Priority, query.OverdueOnly,
                     query.Page, query.PageSize, ct, query.Q);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items.Select(t => ToTicketEntityDto(t)), total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items.Select(ToTicketEntityDto), outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("SearchTickets").RequireAuthorization("perm:support.manage")
@@ -161,9 +161,10 @@ public static class CaseEndpoints
             {
                 var ctx = Ctx(http);
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
+                (page, pageSize) = Paged.Of(page, pageSize);
                 var outcome = await service.PendingInspectionsAsync(ctx, page, pageSize, ct);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("QualityPendingInspections").RequireAuthorization("perm:quality.read");
@@ -534,7 +535,7 @@ public static class CaseEndpoints
                 var outcome = await service.SearchTasksAsync(ctx, id, assignedTo, status, kind, overdueOnlyValue, priority, sort,
                     page, pageSize, ct, undatedOnlyValue);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items.Select(t => ToTaskEntityDto(t)), total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items.Select(ToTaskEntityDto), outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("ListCaseTasks").RequireAuthorization("perm:tasks.read");
@@ -570,7 +571,7 @@ public static class CaseEndpoints
                     priority, overdueOnlyValue, page,
                     pageSize, ct);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items.Select(t => ToTicketEntityDto(t)), total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items.Select(ToTicketEntityDto), outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("ListCaseTickets").RequireAuthorization("perm:support.manage");

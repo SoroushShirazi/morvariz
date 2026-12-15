@@ -6,6 +6,7 @@ using DentalLab.Api.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Middleware;
 using DentalLab.Api.Query;
+using DentalLab.Api.RateLimiting;
 using DentalLab.Application.Files;
 using DentalLab.Domain.Common;
 using DomainErrors = DentalLab.Domain.Common.Errors;
@@ -43,7 +44,7 @@ public static class AssetEndpoints
             .WithName("UploadAsset")
             .DisableAntiforgery()
             .RequireAuthorization("perm:assets.upload")
-            .RequireRateLimiting("uploads");
+            .RequireRateLimiting(RateLimitPolicies.Uploads);
 
         // Asset Library search: org-wide, read-only. All filters optional;
         // the service validates paging, sort fields, ranges, and query length.
@@ -76,6 +77,9 @@ public static class AssetEndpoints
                             caseIds = i.CaseIds,
                         }),
                         total = outcome.Value.Total,
+                        page,
+                        pageSize,
+                        max = Paged.DefaultMax,
                     })
                     : Fail(outcome.Error, http);
             })

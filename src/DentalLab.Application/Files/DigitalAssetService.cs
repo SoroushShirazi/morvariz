@@ -129,9 +129,18 @@ public sealed class DigitalAssetService(
         bool portalVisible, CancellationToken ct)
     {
         // The store enforces the allowlist, the byte cap, and signature sniffing before commit.
-        var stored = await files.StoreAsync(content, contentType, fileName, ctx.OrgId, ct);
-        if (stored.IsFailure) return Result<AssetDetails>.Fail(stored.Error);
-        var bytes = stored.Value;
+        // A write-side storage failure is 503 (dependency), never a masked success or 5xx leak.
+        StoredFile bytes;
+        try
+        {
+            var stored = await files.StoreAsync(content, contentType, fileName, ctx.OrgId, ct);
+            if (stored.IsFailure) return Result<AssetDetails>.Fail(stored.Error);
+            bytes = stored.Value;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return Result<AssetDetails>.Fail(Errors.DependencyUnavailable("file storage"));
+        }
 
         if (superseded is not null)
         {
@@ -286,11 +295,20 @@ public sealed class DigitalAssetService(
         if (asset is null || asset.OrgId != ctx.OrgId || asset.IsDeleted)
             return Result<DownloadedAsset>.Fail(Errors.NotFound("asset", assetId.ToString()));
 
-        var opened = await files.OpenReadAsync(asset.StorageKey, ctx.OrgId, ct);
-        if (opened.IsFailure) return Result<DownloadedAsset>.Fail(opened.Error);
-        var file = opened.Value;
-        return Result<DownloadedAsset>.Ok(
-            new DownloadedAsset(file.Content, asset.FileName, asset.ContentType, asset.SizeBytes));
+        try
+        {
+            var opened = await files.OpenReadAsync(asset.StorageKey, ctx.OrgId, ct);
+            // Missing key or tenant-prefix mismatch is the store's blind not-found; genuine
+            // storage failures are 503 and never echo paths, keys, or exception text.
+            if (opened.IsFailure) return Result<DownloadedAsset>.Fail(opened.Error);
+            var file = opened.Value;
+            return Result<DownloadedAsset>.Ok(
+                new DownloadedAsset(file.Content, asset.FileName, asset.ContentType, asset.SizeBytes));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return Result<DownloadedAsset>.Fail(Errors.DependencyUnavailable("file storage"));
+        }
     }
 
     public async Task<Result<IReadOnlyList<AssetDetails>>> ListPortalAsync(
@@ -322,11 +340,20 @@ public sealed class DigitalAssetService(
         if (link is null || !link.PortalVisible)
             return Result<DownloadedAsset>.Fail(Errors.NotFound("asset", assetId.ToString()));
 
-        var opened = await files.OpenReadAsync(asset.StorageKey, ctx.OrgId, ct);
-        if (opened.IsFailure) return Result<DownloadedAsset>.Fail(opened.Error);
-        var file = opened.Value;
-        return Result<DownloadedAsset>.Ok(
-            new DownloadedAsset(file.Content, asset.FileName, asset.ContentType, asset.SizeBytes));
+        try
+        {
+            var opened = await files.OpenReadAsync(asset.StorageKey, ctx.OrgId, ct);
+            // Missing key or tenant-prefix mismatch is the store's blind not-found; genuine
+            // storage failures are 503 and never echo paths, keys, or exception text.
+            if (opened.IsFailure) return Result<DownloadedAsset>.Fail(opened.Error);
+            var file = opened.Value;
+            return Result<DownloadedAsset>.Ok(
+                new DownloadedAsset(file.Content, asset.FileName, asset.ContentType, asset.SizeBytes));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return Result<DownloadedAsset>.Fail(Errors.DependencyUnavailable("file storage"));
+        }
     }
 
     public async Task<Result> DeleteAsync(MembershipContext ctx, Guid assetId, CancellationToken ct = default)

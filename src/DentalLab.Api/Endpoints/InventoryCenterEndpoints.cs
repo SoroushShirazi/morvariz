@@ -7,6 +7,7 @@ using DentalLab.Api.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Inventory;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.Query;
 using DentalLab.Application.Identity;
 using DentalLab.Application.Inventory;
 using DentalLab.Domain.Common;
@@ -45,9 +46,10 @@ public static class InventoryCenterEndpoints
         {
             var ctx = Ctx(http);
             if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
+            (page, pageSize) = Paged.Of(page, pageSize);
             var outcome = await service.SearchLotsAsync(ctx, itemId, status, q, expiringOnly, page, pageSize, ct);
             if (outcome.IsFailure) return Fail(outcome.Error, http);
-            return Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total, page, pageSize });
+            return Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total, page, pageSize, max = Paged.DefaultMax });
         }).WithName("SearchInventoryLots").RequireAuthorization("perm:inventory.read");
 
         orgs.MapGet("/lots/{lotId:guid}", async (Guid orgId, Guid lotId,
@@ -177,9 +179,10 @@ public static class InventoryCenterEndpoints
         {
             var ctx = Ctx(http);
             if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
+            (page, pageSize) = Paged.Of(page, pageSize);
             var outcome = await service.SearchConversionsAsync(ctx, status, page, pageSize, ct);
             if (outcome.IsFailure) return Fail(outcome.Error, http);
-            return Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total, page, pageSize });
+            return Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total, page, pageSize, max = Paged.DefaultMax });
         }).WithName("SearchInventoryConversions").RequireAuthorization("perm:inventory.read");
 
         orgs.MapPost("/conversions/{conversionId:guid}/approve", async (Guid orgId, Guid conversionId,
@@ -230,10 +233,11 @@ public static class InventoryCenterEndpoints
         {
             var ctx = Ctx(http);
             if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
+            (page, pageSize) = Paged.Of(page, pageSize);
             var outcome = await service.SearchIssuesAsync(ctx, itemId, lotId, caseId, taskId, status,
                 page, pageSize, ct);
             if (outcome.IsFailure) return Fail(outcome.Error, http);
-            return Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total, page, pageSize });
+            return Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total, page, pageSize, max = Paged.DefaultMax });
         }).WithName("SearchMaterialIssues").RequireAuthorization("perm:inventory.read");
 
         orgs.MapGet("/issues/{issueId:guid}", async (Guid orgId, Guid issueId,
@@ -301,9 +305,10 @@ public static class InventoryCenterEndpoints
         {
             var ctx = Ctx(http);
             if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
+            (page, pageSize) = Paged.Of(page, pageSize, max: 200, @default: 25);
             var outcome = await service.SearchCountsAsync(ctx, status, locationId, page, pageSize, ct);
             if (outcome.IsFailure) return Fail(outcome.Error, http);
-            return Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total, page, pageSize });
+            return Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total, page, pageSize, max = Paged.DefaultMax });
         }).WithName("SearchInventoryCounts").RequireAuthorization("perm:inventory.read");
 
         orgs.MapGet("/counts/{countId:guid}", async (Guid orgId, Guid countId,

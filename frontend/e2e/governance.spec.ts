@@ -2,32 +2,29 @@
 // held permissions, member role assignment and branch moves — all persisted.
 
 import { expect, test } from './error-telemetry';
-import { readdir, readFile } from 'node:fs/promises';
 import type { APIRequestContext } from '@playwright/test';
-import path from 'node:path';
-import { getInboxDir, loginUI, loginWithRetry, seedOrg, reloadWithSession } from './helpers';
+import { loginUI, loginWithRetry, seedOrg, reloadWithSession, waitForInboxFileMatching } from './helpers';
 
 const API = (process.env.E2E_API_URL ?? 'http://127.0.0.1:5199/api/v1');
 
 
 // The inbox path comes from the running API (Development-only /dev/inbox), not
 // from a hardcoded bin/Debug location: published, Release, isolated and
-// installed hosts all write to different directories.
+// installed hosts all write to different directories. Delivery is asynchronous
+// (broker + worker poll), so this polls through the shared helper instead of
+// reading the directory once — a single read races the worker and fails with a
+// missing token even though registration returned 201.
 async function inboxToken(
   request: APIRequestContext,
   prefix: string,
   email: string,
   marker: 'Accept-Token' | 'Token',
 ): Promise<string> {
-  const inbox = await getInboxDir(request);
-  const files = (await readdir(inbox)).filter((f) => f.startsWith(prefix)).sort();
-  for (let i = files.length - 1; i >= 0; i--) {
-    const text = await readFile(path.join(inbox, files[i]), 'utf8');
-    if (!text.includes(`To: ${email}`)) continue;
-    const match = new RegExp(`${marker}: (\\S+)`).exec(text);
-    if (match) return match[1];
-  }
-  throw new Error(`No ${prefix} token for ${email} in ${inbox}`);
+  const { text } = await waitForInboxFileMatching(request, (name, body) =>
+    name.startsWith(prefix) && body.includes(`To: ${email}`) ? body : null);
+  const match = new RegExp(`${marker}: (\\S+)`).exec(text);
+  if (!match) throw new Error(`No ${marker} in message for ${email}`);
+  return match[1];
 }
 
 

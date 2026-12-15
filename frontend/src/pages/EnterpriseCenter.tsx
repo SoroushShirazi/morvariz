@@ -310,8 +310,8 @@ function OverviewSection({ orgId }: { orgId: string }) {
               </table>
             </div>
           )}
-          <p className="tnum text-xs st-faint">{data.data.financeNote}</p>
-          <p className="tnum mt-1 text-xs st-faint">{data.data.capsNote}</p>
+          <p className="tnum text-xs st-faint">{t.br43_financeNote}</p>
+          <p className="tnum mt-1 text-xs st-faint">{t.br43_capsNote}</p>
         </>
       ) : null}
     </Section>
@@ -825,7 +825,7 @@ function CapacitySection({ orgId }: { orgId: string }) {
               </tbody>
             </table>
           </div>
-          <p className="tnum text-xs st-faint">{data.data.note} · {t.br43_asOf} {formatDateTime(data.data.asOfUtc, lang)}</p>
+          <p className="tnum text-xs st-faint">{t.br43_capacityNote} · {t.br43_asOf} {formatDateTime(data.data.asOfUtc, lang)}</p>
         </>
       )}
     </Section>
@@ -875,7 +875,7 @@ function FinanceSection({ orgId }: { orgId: string }) {
               </table>
             </div>
           )}
-          <p className="tnum text-xs st-faint">{overview.data.financeNote}</p>
+          <p className="tnum text-xs st-faint">{t.br43_financeNote}</p>
         </>
       ) : null}
       <div className="mt-4 border-t border-[var(--border)] pt-3">
@@ -936,7 +936,7 @@ function FinanceSection({ orgId }: { orgId: string }) {
               ))}
             </div>
             {consolidated.data.truncated ? <p className="mt-1 text-xs st-faint">{t.br43_truncated}</p> : null}
-            <p className="tnum mt-1 text-xs st-faint">{consolidated.data.note} · {t.br43_asOf} {formatDateTime(consolidated.data.asOfUtc, lang)}</p>
+            <p className="tnum mt-1 text-xs st-faint">{t.br43_consolidatedNote} · {t.br43_asOf} {formatDateTime(consolidated.data.asOfUtc, lang)}</p>
           </>
         )}
       </div>

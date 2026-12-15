@@ -13,6 +13,7 @@ import {
   useToothSelection,
 } from '../components/studio/ToothSelection/store';
 import type { ToothCaseContext } from '../components/studio/ToothSelection/fdi';
+import type { ToothSelectionStrings } from '../components/studio/ToothSelection/labels';
 
 interface CaseLineDto {
   tooth?: string | null;
@@ -65,6 +66,19 @@ export function ToothSelectionPage() {
     return { inCase, restoration, pendingDesign, blocked };
   }, [lines.data, revisions.data]);
 
+  const selectionStrings: ToothSelectionStrings = useMemo(() => ({
+    anatomical: t.toothAnatomical,
+    restoration: t.toothRestoration,
+    pendingDesign: t.toothPendingDesign,
+    blocked: t.toothBlocked,
+    syncModelOnly: t.toothSyncModelOnly,
+    noTreatment: t.toothNoTreatment,
+    provenance: t.toothProvenance,
+    selectHint: t.toothSelectHint,
+    clearSelection: t.toothClearSelection,
+    selectedCount: t.toothSelectedCount,
+  }), [t]);
+
   const loading = lines.loading || revisions.loading;
   const viewState = !caseId
     ? 'empty'
@@ -87,6 +101,7 @@ export function ToothSelectionPage() {
           onFocusCode={api.setFocus}
           onHoverCode={api.setHover}
           viewState={viewState as 'loading' | 'empty' | 'error' | 'permission' | 'success'}
+          strings={selectionStrings}
         />
         <ToothInfoPanel
           code={activeFdi(selection)}
@@ -94,6 +109,7 @@ export function ToothSelectionPage() {
           caseContext={ctx}
           viewState={viewState as 'loading' | 'empty' | 'error' | 'permission' | 'success'}
           onClear={api.clear}
+          strings={selectionStrings}
         />
       </div>
       {!caseId && (

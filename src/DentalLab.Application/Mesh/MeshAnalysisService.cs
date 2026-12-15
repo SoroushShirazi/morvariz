@@ -301,13 +301,14 @@ public sealed class MeshAnalysisService(
             var opened = await files.OpenReadAsync(asset.StorageKey, ctx.OrgId, ct);
             if (opened.IsFailure) return Result<MeshDerivedDetails>.Fail(opened.Error);
             await using var stream = opened.Value.Content;
-            using var buffer = new MemoryStream();
-            await stream.CopyToAsync(buffer, ct);
-            bytes = buffer.ToArray();
+            var read = await MeshIo.ReadBoundedAsync(stream, (int)MeshLimits.MaxFileBytes, ct);
+            if (read.IsFailure) return Result<MeshDerivedDetails>.Fail(read.Error);
+            bytes = read.Value;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            return Result<MeshDerivedDetails>.Fail(Errors.NotFound("asset-file", assetId.ToString()));
+            // Storage outage (not a missing key: that is the store's not-found above).
+            return Result<MeshDerivedDetails>.Fail(Errors.DependencyUnavailable("file storage"));
         }
         var actualSha = Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
         if (!string.Equals(actualSha, asset.Sha256, StringComparison.OrdinalIgnoreCase))

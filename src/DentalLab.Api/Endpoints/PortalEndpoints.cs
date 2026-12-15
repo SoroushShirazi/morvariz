@@ -6,6 +6,8 @@
 using DentalLab.Api.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.Query;
+using DentalLab.Api.RateLimiting;
 using DentalLab.Application.Catalog;
 using DentalLab.Application.Identity;
 using DentalLab.Application.Portal;
@@ -82,9 +84,10 @@ public static class PortalEndpoints
             {
                 var ctx = Ctx(http);
                 if (ctx is null) return Fail(DomainErrors.AuthenticationFailed(), http);
+                (page, pageSize) = Paged.Of(page, pageSize);
                 var outcome = await service.SearchMyCasesAsync(ctx, status, page, pageSize, ct);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("PortalListCases").RequireAuthorization("perm:portal.read");
@@ -238,7 +241,7 @@ public static class PortalEndpoints
             })
             .WithName("PortalUploadFile").RequireAuthorization("perm:portal.orders.create")
             .DisableAntiforgery()
-            .RequireRateLimiting("uploads");
+            .RequireRateLimiting(RateLimitPolicies.Uploads);
 
         portal.MapGet("/cases/{caseId:guid}/files", async (
                 Guid caseId, PortalService service, HttpContext http, CancellationToken ct) =>

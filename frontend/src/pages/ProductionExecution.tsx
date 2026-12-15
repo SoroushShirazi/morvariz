@@ -24,6 +24,19 @@ import { formatCount, formatDateTime } from '../i18n/format';
 import { tx, useLang } from '../i18n/lang';
 import type { Dict } from '../i18n/strings';
 
+/** Server data-limitation notes are stable English sentences; show them in
+ *  the active locale and keep unknown future notes visible as-is. */
+const EXEC_NOTE_KEYS: Record<string, keyof Dict> = {
+  'Counts are based on the first 50 open/in-progress tasks.': 'exNoteFirst50',
+  'Blockers are current source-domain facts, not a cached projection.': 'exNoteBlockersFacts',
+  'No OEE, throughput or utilization metric is calculated.': 'exNoteNoOee',
+};
+
+function executionNote(t: Dict, note: string): string {
+  const key = EXEC_NOTE_KEYS[note.trim()];
+  return key ? (t[key] as string) : note;
+}
+
 type Tab = 'overview' | 'my' | 'all' | 'blockers';
 type Stage = 'Preparation' | 'Execution';
 const TABS: Tab[] = ['overview', 'my', 'all', 'blockers'];
@@ -344,7 +357,7 @@ function OverviewTab({ overview, exceptions, onOpen }: {
         </Section>
         <Section title={t.exDataNotes} hint={formatDateTime(o.calculatedAtUtc, lang)}>
           <ul className="flex list-disc flex-col gap-2 ps-5 text-xs st-mute">
-            {o.dataNotes.map((note, i) => <li key={i}>{note}</li>)}
+            {o.dataNotes.map((note, i) => <li key={i}>{executionNote(t, note)}</li>)}
           </ul>
         </Section>
       </div>
@@ -677,7 +690,7 @@ function WorkspaceView({ workspace, orgId, stage, headingRef }: {
 
       <Section title={t.exDataNotes} hint={t.exDataNotesHint}>
         <ul className="flex list-disc flex-col gap-1 ps-5 text-xs st-mute">
-          {workspace.dataNotes.map((n, i) => <li key={i}>{n}</li>)}
+          {workspace.dataNotes.map((n, i) => <li key={i}>{executionNote(t, n)}</li>)}
           {readiness.missingData.map((n, i) => <li key={`missing-${i}`}>{n}</li>)}
         </ul>
       </Section>

@@ -9,8 +9,8 @@
 // Angles and pins are browser-local annotations (never case data); view preferences are
 // browser-local too. Transforms are visual-only: the stored asset never changes.
 
-import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import { Component, Fragment, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { ErrorInfo, ReactNode } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import * as THREE from 'three';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
@@ -42,16 +42,24 @@ import {
 } from '../studio/ViewerChrome';
 
 class StudioErrorBoundary extends Component<
-  { children: ReactNode; fallback: string; title: string; body: string },
-  { failed: unknown }
+  { children: ReactNode; fallback: string; title: string; body: string; retryLabel: string },
+  { failed: unknown; attempt: number }
 > {
-  state = { failed: null as unknown };
+  state = { failed: null as unknown, attempt: 0 };
   static getDerivedStateFromError(error: unknown) {
     return { failed: error };
   }
-  componentDidCatch() {
-    this.setState((s) => ({ ...s }));
+  componentDidCatch(error: unknown, info: ErrorInfo) {
+    // The viewer is the only surface that can lose the WebGL context or a mesh
+    // parse mid-session. Log the component stack once, with no case or token
+    // data, so an operator can tell a driver problem from a data problem.
+    console.error('[studio] 3D viewport crashed', error, info.componentStack);
   }
+  retry = () => {
+    // Remount the subtree: a fresh WebGL context and a fresh data load, instead
+    // of asking the user to reload the whole page and lose the case context.
+    this.setState((s) => ({ failed: null, attempt: s.attempt + 1 }));
+  };
   render() {
     if (this.state.failed) {
       return (
@@ -59,10 +67,12 @@ class StudioErrorBoundary extends Component<
           title={this.props.title}
           body={this.props.body}
           reason={this.state.failed instanceof Error ? this.state.failed.message : this.props.fallback}
+          onRetry={this.retry}
+          retryLabel={this.props.retryLabel}
         />
       );
     }
-    return this.props.children;
+    return <Fragment key={this.state.attempt}>{this.props.children}</Fragment>;
   }
 }
 
@@ -2277,7 +2287,12 @@ export function StudioPage() {
               />
             </div>
           ) : (
-            <StudioErrorBoundary fallback={t.viewerCrashed} title={t.threeDUnavailable} body={t.viewerKeepsWorking}>
+            <StudioErrorBoundary
+              fallback={t.viewerCrashed}
+              title={t.threeDUnavailable}
+              body={t.viewerKeepsWorking}
+              retryLabel={t.viewerRetry}
+            >
               <Suspense fallback={<Loading />}>
                 <div className="relative h-full w-full">
                   <ModelViewport
