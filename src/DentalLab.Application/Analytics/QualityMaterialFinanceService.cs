@@ -21,6 +21,7 @@ public sealed record QualityBreakdown(
 
 public sealed class QualityAnalyticsService(
     IQualityInspectionStore inspections,
+    IInspectionObservationStore observations,
     INonconformanceStore ncrs,
     IProductionTaskStore tasks,
     IOrganizationStore orgs,
@@ -53,8 +54,14 @@ public sealed class QualityAnalyticsService(
             .Where(i => i.CreatedAtUtc >= since).ToList();
         // Observations live on the inspection aggregate; coverage = share of
         // inspections carrying at least one recorded observation row.
+        var withObservations = 0;
+        foreach (var inspection in recent)
+        {
+            if ((await observations.ListForInspectionAsync(ctx.OrgId, inspection.InspectionId, ct)).Count > 0)
+                withObservations++;
+        }
         return Result<InspectionObservationCoverage>.Ok(new InspectionObservationCoverage(
-            recent.Count, 0, recent.Count >= Cap));
+            recent.Count, withObservations, recent.Count >= Cap));
     }
 }
 
@@ -158,8 +165,8 @@ public sealed class FinanceAnalyticsService(
         branchId = effectiveBranch;
         var byStatus = new List<InvoiceBucket>();
         foreach (var st in new[] { "Draft", "Issued", "PartiallyPaid", "Paid", "Cancelled" })
-            byStatus.Add(new InvoiceBucket(st, (await invoices.SearchAsync(ctx.OrgId, null, null, st, 1, 1, ct)).Total));
-        var page = await invoices.SearchAsync(ctx.OrgId, null, null, null, 1, Cap, ct);
+            byStatus.Add(new InvoiceBucket(st, (await invoices.SearchAsync(ctx.OrgId, null, null, st, 1, 1, ct, branchId: branchId)).Total));
+        var page = await invoices.SearchAsync(ctx.OrgId, null, null, null, 1, Cap, ct, branchId: branchId);
         var today = DateOnly.FromDateTime(clock.UtcNow.UtcDateTime);
         var outstanding = new Dictionary<string, (decimal Out, decimal Over)>(StringComparer.Ordinal);
         foreach (var inv in page.Items)

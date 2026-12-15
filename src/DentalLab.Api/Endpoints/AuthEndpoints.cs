@@ -29,9 +29,10 @@ public static class AuthEndpoints
             {
                 var created = await auth.RegisterAsync(dto.UserName, dto.Email, dto.Password, ct);
                 if (created.IsFailure) return Fail(created.Error, http);
-                await auth.RequestEmailConfirmationAsync(dto.Email,
+                var confirmation = await auth.RequestEmailConfirmationAsync(dto.Email,
                     (userId, token) => EnqueueEmailLinkAsync(deliveries, dto.Email,
                         DeliveryTemplate.EmailConfirm, token, userId, TimeSpan.FromDays(2), ct), ct);
+                if (confirmation.IsFailure) return Fail(confirmation.Error, http);
                 return Results.Created($"/api/v1/users/{created.Value}", new { userId = created.Value });
             })
             .WithName("Register").WithSummary("Register a user account.")
@@ -93,12 +94,12 @@ public static class AuthEndpoints
             .RequireRateLimiting(RateLimitPolicies.Register);
 
         group.MapPost("/password-reset/request", async (
-                PasswordResetRequest dto, AuthService auth, IDeliveryQueue deliveries, CancellationToken ct) =>
+                PasswordResetRequest dto, AuthService auth, IDeliveryQueue deliveries, HttpContext http, CancellationToken ct) =>
             {
-                await auth.RequestPasswordResetAsync(dto.Email,
+                var outcome = await auth.RequestPasswordResetAsync(dto.Email,
                     (email, token) => EnqueueEmailLinkAsync(deliveries, email,
                         DeliveryTemplate.PasswordReset, token, Guid.Empty, TimeSpan.FromHours(1), ct), ct);
-                return Results.Ok();
+                return outcome.IsSuccess ? Results.Ok() : Fail(outcome.Error, http);
             })
             .WithName("RequestPasswordReset").WithSummary("Request reset (always 200; no enumeration).")
             .AddEndpointFilter<ValidationFilter<PasswordResetRequest>>()
@@ -115,12 +116,12 @@ public static class AuthEndpoints
             .RequireRateLimiting(RateLimitPolicies.Register);
 
         group.MapPost("/email/request-confirm", async (
-                EmailConfirmRequest dto, AuthService auth, IDeliveryQueue deliveries, CancellationToken ct) =>
+                EmailConfirmRequest dto, AuthService auth, IDeliveryQueue deliveries, HttpContext http, CancellationToken ct) =>
             {
-                await auth.RequestEmailConfirmationAsync(dto.Email,
+                var outcome = await auth.RequestEmailConfirmationAsync(dto.Email,
                     (userId, token) => EnqueueEmailLinkAsync(deliveries, dto.Email,
                         DeliveryTemplate.EmailConfirm, token, userId, TimeSpan.FromDays(2), ct), ct);
-                return Results.Ok();
+                return outcome.IsSuccess ? Results.Ok() : Fail(outcome.Error, http);
             })
             .WithName("RequestEmailConfirm")
             .AddEndpointFilter<ValidationFilter<EmailConfirmRequest>>()

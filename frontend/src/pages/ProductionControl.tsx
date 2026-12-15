@@ -267,7 +267,7 @@ export function ProductionControlPage() {
       actions={
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <Pill tone="info">{activeBranchName}</Pill>
-          <Pill tone="info">{data.refreshMode}</Pill>
+          <Pill tone="info"><span title={data.refreshMode}>{t.ctLive}</span></Pill>
           <span className="tnum st-mute" dir="ltr">{data.dataSource} · {data.definitionVersion}</span>
           {stale ? <Pill tone="warn">{t.ctStale}</Pill> : null}
           <span className="st-mute">{t.ctUpdated}: {formatDateTime(data.generatedAtUtc, lang)}</span>

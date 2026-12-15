@@ -8,10 +8,12 @@ import { expect, test } from './error-telemetry';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { getInboxDir, loginUI, loginWithRetry, seedOrg } from './helpers';
+import { loginUI, loginWithRetry, seedOrg, waitForInboxFileMatching } from './helpers';
 
 const API = process.env.E2E_API_URL ?? 'http://127.0.0.1:5199/api/v1';
 const EVIDENCE = '../docs/evidence/case-presentation';
+// Multi-section screenshot/3D evidence capture can exceed the 60s default.
+test.setTimeout(240_000);
 const STL = readFileSync('public/models/bodyParts3D-teeth.stl');
 const IMAGE = readFileSync('public/og-cover.png');
 const PDF = Buffer.from(
@@ -25,11 +27,11 @@ async function inviteToken(
   request: import('@playwright/test').APIRequestContext,
   invitationId: string,
 ): Promise<string> {
-  const inbox = await getInboxDir(request);
-  const file = `invite-${invitationId.replace(/-/g, '')}.txt`;
-  const text = await readFile(path.join(inbox, file), 'utf8');
+  const prefix = `invite-${invitationId.replace(/-/g, '')}`;
+  const { text } = await waitForInboxFileMatching(request, (name, body) =>
+    name.startsWith(prefix) && /Accept-Token: (\S+)/.test(body) ? body : null);
   const match = /Accept-Token: (\S+)/.exec(text);
-  if (!match) throw new Error(`No accept token in ${file}`);
+  if (!match) throw new Error(`No accept token in ${prefix}`);
   return match[1];
 }
 

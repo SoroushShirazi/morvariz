@@ -230,7 +230,7 @@ export function ToothDetailPanel({
           </div>
 
           <div className="flex flex-col gap-2 border-t border-[var(--border)] pt-3">
-            {onAddItem ? (
+            {onAddItem && chart.canAddItems ? (
               <Button onClick={() => onAddItem(tooth.code)}>{t.chartAddItem}</Button>
             ) : addHref && chart.canAddItems ? (
               <Link

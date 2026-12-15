@@ -7,7 +7,7 @@ import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { ApiError, api } from '../api/client';
-import { useAuth } from '../auth/session';
+import { usePermissions } from '../auth/usePermissions';
 import {
   ConfirmDialog,
   Dialog,
@@ -187,15 +187,8 @@ function uuid(): string {
 }
 
 function useEffectivePermissions(orgId: string | undefined) {
-  const { memberships } = useAuth();
-  const membershipId = memberships.find((m) => m.orgId === orgId)?.membershipId;
-  const eff = useApi<{ membershipId: string; isOwner: boolean; permissions: { permission: string }[] }>(
-    membershipId ? `/memberships/${membershipId}/effective-permissions` : null,
-  );
-  return (permission: string) => {
-    if (!eff.data) return true;
-    return eff.data.isOwner || eff.data.permissions.some((p) => p.permission === permission);
-  };
+  const { can } = usePermissions(orgId);
+  return can;
 }
 
 function Metric({ label, value, tone, onClick }: {
@@ -1760,7 +1753,18 @@ function IssuesTab({ orgId, itemsState, locations, canIssue, canInspect }: {
   canIssue: boolean; canInspect: boolean;
 }) {
   const { t, lang } = useLang();
+  const permissions = usePermissions(orgId);
+  const can = permissions.can;
   const issues = useApi<{ items: Issue[]; total: number }>(`/orgs/${orgId}/inventory-center/issues?page=1&pageSize=50`);
+  const caseOptions = useApi<{ items: { caseId: string; caseNumber: string }[]; total: number }>(
+    permissions.ready && can('cases.read') ? `/orgs/${orgId}/cases?includeClosed=false&page=1&pageSize=100` : null,
+  );
+  const taskOptions = useApi<{ items: { taskId: string; title: string }[]; total: number }>(
+    permissions.ready && can('tasks.read') ? `/orgs/${orgId}/tasks?page=1&pageSize=100` : null,
+  );
+  const reservationOptions = useApi<{ items: { reservationId: string; itemSku?: string }[]; total: number }>(
+    permissions.ready && can('inventory.read') ? `/orgs/${orgId}/inventory/reservations?status=Active&page=1&pageSize=100` : null,
+  );
   const activeItems = (itemsState.data?.items ?? []).filter((i) => i.isActive);
   const locationRows = (locations.data ?? []).filter((l) => l.isActive);
   const [form, setForm] = useState({
@@ -1844,9 +1848,30 @@ function IssuesTab({ orgId, itemsState, locations, canIssue, canInspect }: {
                 </Select>
                 {lots.error ? <div className="mt-1.5"><ErrorBox error={lots.error} onRetry={lots.refresh} /></div> : null}
               </Field>
-              <Field label="Case ID"><TextInput value={form.caseId} onChange={(e) => set('caseId', e.target.value)} dir="ltr" /></Field>
-              <Field label="Task ID"><TextInput value={form.taskId} onChange={(e) => set('taskId', e.target.value)} dir="ltr" /></Field>
-              <Field label="Reservation ID"><TextInput value={form.reservationId} onChange={(e) => set('reservationId', e.target.value)} dir="ltr" /></Field>
+              {permissions.ready && can('cases.read') ? (
+                <Field label={t.caseId}>
+                  <Select value={form.caseId} onChange={(e) => set('caseId', e.target.value)}>
+                    <option value="">—</option>
+                    {(caseOptions.data?.items ?? []).map((c) => <option key={c.caseId} value={c.caseId}>{c.caseNumber}</option>)}
+                  </Select>
+                </Field>
+              ) : null}
+              {permissions.ready && can('tasks.read') ? (
+                <Field label={t.task}>
+                  <Select value={form.taskId} onChange={(e) => set('taskId', e.target.value)}>
+                    <option value="">—</option>
+                    {(taskOptions.data?.items ?? []).map((task) => <option key={task.taskId} value={task.taskId}>{task.title}</option>)}
+                  </Select>
+                </Field>
+              ) : null}
+              {permissions.ready && can('inventory.read') ? (
+                <Field label={t.reservations}>
+                  <Select value={form.reservationId} onChange={(e) => set('reservationId', e.target.value)}>
+                    <option value="">—</option>
+                    {(reservationOptions.data?.items ?? []).map((r) => <option key={r.reservationId} value={r.reservationId}>{r.itemSku ? `${r.itemSku} · ${r.reservationId.slice(0, 8)}` : r.reservationId.slice(0, 8)}</option>)}
+                  </Select>
+                </Field>
+              ) : null}
               <Field label={t.icReference}><TextInput value={form.reference} onChange={(e) => set('reference', e.target.value)} maxLength={100} /></Field>
               <Field label={t.icNotes}><TextInput value={form.notes} onChange={(e) => set('notes', e.target.value)} maxLength={1000} /></Field>
             </div>

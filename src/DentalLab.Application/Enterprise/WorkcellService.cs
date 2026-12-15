@@ -149,6 +149,8 @@ public sealed class WorkcellService(
         var row = await workcells.GetAsync(workcellId, ct);
         if (row is null || row.OrgId != ctx.OrgId)
             return Result<WorkcellDetails>.Fail(Errors.NotFound("workcell", workcellId.ToString()));
+        var scopeDenied = BranchScope.RequireBranchAccess(ctx, row.BranchId);
+        if (scopeDenied is not null) return Result<WorkcellDetails>.Fail(scopeDenied);
         row.IsActive = enable;
         await workcells.UpdateAsync(row, ct);
         try { await uow.SaveChangesAsync(ct); }
@@ -169,6 +171,8 @@ public sealed class WorkcellService(
         var row = await workcells.GetAsync(workcellId, ct);
         if (row is null || row.OrgId != ctx.OrgId)
             return Result.Fail(Errors.NotFound("workcell", workcellId.ToString()));
+        var scopeDenied = BranchScope.RequireBranchAccess(ctx, row.BranchId);
+        if (scopeDenied is not null) return Result.Fail(scopeDenied);
         var eq = await equipment.GetAsync(equipmentId, ct);
         if (eq is null || eq.OrgId != ctx.OrgId)
             return Result.Fail(Errors.NotFound("equipment", equipmentId.ToString()));
@@ -200,6 +204,8 @@ public sealed class WorkcellService(
         var row = await workcells.GetAsync(workcellId, ct);
         if (row is null || row.OrgId != ctx.OrgId)
             return Result.Fail(Errors.NotFound("workcell", workcellId.ToString()));
+        var scopeDenied = BranchScope.RequireBranchAccess(ctx, row.BranchId);
+        if (scopeDenied is not null) return Result.Fail(scopeDenied);
         var existing = (await links.ListForWorkcellAsync(ctx.OrgId, workcellId, ct))
             .FirstOrDefault(l => l.EquipmentId == equipmentId);
         if (existing is null)

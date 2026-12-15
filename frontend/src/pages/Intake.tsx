@@ -56,7 +56,7 @@ interface IntakeDetail {
   documents: IntakeDocument[]; candidates: IntakeCandidate[]; findings: IntakeFinding[];
   clarifications: IntakeClarification[]; duplicates: IntakeDuplicate[];
   reviewStatus: string; lastProcessedAtUtc?: string | null;
-  permissions: { canReview: boolean; canAccept: boolean; canClarify: boolean; canViewAssets: boolean };
+  permissions: { canReview: boolean; canAccept: boolean; canClarify: boolean; canViewAssets: boolean; canDownloadAssets?: boolean };
 }
 interface IntakeQueueItem {
   caseId: string; caseNumber: string; clinicName: string; patientRef: string; status: string;
@@ -626,7 +626,8 @@ function IntakeDetailPage({ caseId }: { caseId: string }) {
   const d = detail.data;
   const review = reviewPill(t, d.reviewStatus);
   const editable = d.permissions.canReview && d.case.status === 'Submitted';
-  const canAccept = d.permissions.canAccept;
+  const canAccept = d.permissions.canAccept && d.case.status === 'Submitted';
+  const canPreview = d.permissions.canDownloadAssets === true;
   const openCandidates = d.candidates.filter((c) => c.status !== 'Rejected');
   const linesDirty = lines.length !== d.lines.length
     || lines.some((line, index) => !lineMatches(line, d.lines[index]));
@@ -731,9 +732,11 @@ function IntakeDetailPage({ caseId }: { caseId: string }) {
                       </div>
                       <div className="mt-1.5 flex items-center justify-between gap-2">
                         <p className="min-w-0 truncate text-[10px] st-faint">{doc.extractionMethod}</p>
-                        <SecondaryButton type="button" className="!min-h-[32px] !py-0.5 text-[11px]" onClick={() => void openDocument(doc)}>
-                          {t.inPreview}
-                        </SecondaryButton>
+                        {canPreview ? (
+                          <SecondaryButton type="button" className="!min-h-[32px] !py-0.5 text-[11px]" onClick={() => void openDocument(doc)}>
+                            {t.inPreview}
+                          </SecondaryButton>
+                        ) : null}
                       </div>
                     </li>
                   ))}

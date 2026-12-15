@@ -19,6 +19,7 @@ import { Dialog, FwdArrow, Popover, PopoverItem, SegmentedControl, TextInput } f
 import { Avatar } from './ui/avatar';
 import { Star as StarLucide, Type as TypeLucide } from 'lucide-react';
 import { LoadingScreen } from './ui/loading-screen';
+import { RouteErrorBoundary } from './RouteErrorBoundary';
 import {
   Breadcrumb,
   BreadcrumbEllipsis,
@@ -798,10 +799,13 @@ export function AppShell() {
                   transition={reduceMotion ? { duration: 0 } : { duration: 0.15, ease: [0.2, 0.7, 0.3, 1] }}
                   className="min-w-0"
                 >
-                  {/* Route-level Suspense: pages are lazy (App.tsx), so the
-                      shell keeps its sidebar/topbar while a page chunk loads
-                      instead of flashing a full-window spinner. */}
-                  <Suspense fallback={<LoadingScreen variant="route" />}>{outlet}</Suspense>
+                  {/* Route-level Suspense + boundary: pages are lazy (App.tsx),
+                      so the shell keeps its sidebar/topbar while a page chunk
+                      loads or a page crashes, instead of flashing a full-window
+                      spinner or unmounting navigation. */}
+                  <RouteErrorBoundary>
+                    <Suspense fallback={<LoadingScreen variant="route" />}>{outlet}</Suspense>
+                  </RouteErrorBoundary>
                 </motion.div>
               </AnimatePresence>
             </main>

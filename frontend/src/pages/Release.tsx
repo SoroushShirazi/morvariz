@@ -162,7 +162,7 @@ function MigrationRow({ short, full, pending = false }: { short: string; full: s
     <li
       title={full}
       aria-label={pending ? `${short} — ${t.releasePending}` : short}
-      className={`tnum relative overflow-hidden rounded-[var(--r-sm)] px-2 py-1 text-xs ${pending ? 'border border-[var(--warn)] bg-[var(--warn-soft)] ps-2.5' : 'hover:bg-[var(--surface-tint)]'}`}
+      className={`tnum relative shrink-0 overflow-hidden rounded-[var(--r-sm)] px-2 py-1 text-xs ${pending ? 'border border-[var(--warn)] bg-[var(--warn-soft)] ps-2.5' : 'hover:bg-[var(--surface-tint)]'}`}
     >
       {pending ? <span aria-hidden className="absolute inset-y-0 start-0 w-[3px] bg-[var(--warn)]" /> : null}
       <span className="flex flex-wrap items-center justify-between gap-2">

@@ -63,6 +63,22 @@ describe('faceArea', () => {
 });
 
 describe('analyzeMesh', () => {
+  it('welds duplicated non-indexed vertices (STL-style) for boundary/shell analysis', () => {
+    // Unit tetrahedron expanded to 4 non-indexed triangles: every corner has a
+    // unique vertex index but shared positions must weld into a closed surface.
+    const tetra = [
+      [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1],
+    ];
+    const faces = [[0, 2, 1], [0, 1, 3], [0, 3, 2], [1, 2, 3]];
+    const positions: number[] = [];
+    for (const face of faces) for (const idx of face) positions.push(...tetra[idx]);
+    const g = fakeGeometry(positions);
+    const d = analyzeMesh(g);
+    expect(d.triangles).toBe(4);
+    expect(d.vertices).toBe(12);
+    expect(d.boundaryEdges).toBe(0);
+    expect(d.boundaryEdgeList).toEqual([]);
+  });
   it('counts a closed tetrahedron with no boundary', () => {
     const g = fakeGeometry(
       [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1],

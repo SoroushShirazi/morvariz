@@ -7,7 +7,7 @@ import { mkdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { expect, test } from './error-telemetry';
-import { getInboxDir, loginUI, loginWithRetry, seedOrg } from './helpers';
+import { loginUI, loginWithRetry, seedOrg, waitForInboxFileMatching } from './helpers';
 
 const API = process.env.E2E_API_URL;
 const DB = process.env.E2E_DB_NAME;
@@ -78,8 +78,7 @@ test('mp41 evidence: dashboard, drill-down, RTL, mobile, empty and forbidden sta
 
   await page.addInitScript(() => { if (!localStorage.getItem('dl.lang')) localStorage.setItem('dl.lang', 'en'); });
   await loginUI(page, seed.email, seed.password);
-  await page.goto(`/org/${seed.orgId}/analytics`);
-  await page.getByRole('tab', { name: 'Customers' }).click();
+  await page.goto(`/org/${seed.orgId}/customer-success`);
   await expect(page.getByText('Customer Success Intelligence')).toBeVisible({ timeout: 20_000 });
   await expect(page.getByText('Submitted').first()).toBeVisible({ timeout: 20_000 });
   await expect(page.getByText(`CS Clinic ${tag}`).first()).toBeVisible({ timeout: 20_000 });
@@ -100,8 +99,7 @@ test('mp41 evidence: dashboard, drill-down, RTL, mobile, empty and forbidden sta
   const seed2 = await seedOrg(request, `mp41e-${Date.now()}`);
   await page.addInitScript(() => { localStorage.setItem('dl.lang', 'fa'); });
   await loginUI(page, seed2.email, seed2.password);
-  await page.goto(`/org/${seed2.orgId}/analytics`);
-  await page.getByRole('tab', { name: /مشتریان|Customers/ }).click();
+  await page.goto(`/org/${seed2.orgId}/customer-success`);
   await expect.poll(async () => page.evaluate(() => document.documentElement.dir), { timeout: 20_000 }).toBe('rtl');
   await expect(page.getByText('هوش موفقیت مشتری')).toBeVisible({ timeout: 20_000 });
   await shot(page, 'cs-empty-fa.png');
@@ -128,16 +126,16 @@ test('mp41 evidence: dashboard, drill-down, RTL, mobile, empty and forbidden sta
   const invitation = await (await request.post(`${API}/orgs/${seed3.orgId}/invitations`, {
     headers: auth3, data: { email: dentistEmail, roleIds: [dentistRole], clinicId: clinic3.clinicId },
   })).json() as { invitationId: string };
-  const inbox = await getInboxDir(request);
-  const inviteText = await readFile(path.join(inbox, `invite-${invitation.invitationId.replace(/-/g, '')}.txt`), 'utf8');
+  const invitePrefix = `invite-${invitation.invitationId.replace(/-/g, '')}`;
+  const { text: inviteText } = await waitForInboxFileMatching(request, (name, body) =>
+    name.startsWith(invitePrefix) && /Accept-Token: (\S+)/.test(body) ? body : null);
   const inviteToken = /Accept-Token: (\S+)/.exec(inviteText)?.[1];
   await request.post(`${API}/invitations/accept`, {
     data: { token: inviteToken, userName: `mp41dent${tag}`, password: seed3.password },
   });
   await page.addInitScript(() => { localStorage.setItem('dl.lang', 'en'); });
   await loginUI(page, dentistEmail, seed3.password);
-  await page.goto(`/org/${seed3.orgId}/analytics`);
-  await page.getByRole('tab', { name: 'Customers' }).click();
-  await expect(page.getByRole('alert').first()).toBeVisible({ timeout: 20_000 });
+  await page.goto(`/org/${seed3.orgId}/customer-success`);
+  await expect(page.getByText(/permission/i).first()).toBeVisible({ timeout: 20_000 });
   await shot(page, 'cs-forbidden-en.png');
 });

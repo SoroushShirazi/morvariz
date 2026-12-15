@@ -174,27 +174,27 @@ test('mp32 evidence: registration, commissioning, downtime, maintenance and retu
   await page.goto(`/org/${seed.orgId}/equipment-center`);
   await expect(page.getByText('Total equipment', { exact: true })).toBeVisible({ timeout: 20_000 });
   await shot(page, 'equipment-overview-en.png');
-  await page.getByRole('tab', { name: 'Equipment registry' }).click();
-  await expect(page.getByText('E2E Milling Unit', { exact: true }).first()).toBeVisible({ timeout: 20_000 });
+  await page.getByRole('button', { name: 'Equipment registry', exact: true }).click();
+  await expect(page.getByText('E2E Milling Unit', { exact: true }).filter({ visible: true }).first()).toBeVisible({ timeout: 20_000 });
   await shot(page, 'equipment-registry-en.png');
   const registrySection = page.locator('section', { has: page.getByRole('heading', { name: 'Equipment registry' }) });
   await registrySection.getByLabel('Search').fill('E2E Milling');
   await registrySection.getByRole('button', { name: 'Apply filters' }).click();
-  await expect(page.getByText('E2E Milling Unit', { exact: true }).first()).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText('E2E Milling Unit', { exact: true }).filter({ visible: true }).first()).toBeVisible({ timeout: 20_000 });
   await shot(page, 'equipment-registry-filter-en.png');
 
-  await page.getByRole('tab', { name: 'Workcells' }).click();
+  await page.getByRole('button', { name: 'Workcells', exact: true }).click();
   await shot(page, 'equipment-workcells-en.png');
-  await page.getByRole('tab', { name: 'Maintenance' }).click();
+  await page.getByRole('button', { name: 'Maintenance', exact: true }).click();
   await expect(page.getByText('Replace spindle bearing', { exact: true }).first()).toBeVisible({ timeout: 20_000 });
   await shot(page, 'equipment-maintenance-queue-en.png');
-  await page.getByRole('tab', { name: 'Incidents & downtime' }).click();
+  await page.getByRole('button', { name: 'Incidents & downtime', exact: true }).click();
   await expect(page.getByText(/Spindle/).first()).toBeVisible({ timeout: 20_000 });
   await shot(page, 'equipment-incidents-queue-en.png');
-  await page.getByRole('tab', { name: 'Usage' }).click();
+  await page.getByRole('button', { name: 'Usage', exact: true }).click();
   await expect(page.getByText(/Actual equipment usage is not recorded/).first()).toBeVisible({ timeout: 20_000 });
   await shot(page, 'equipment-usage-en.png');
-  await page.getByRole('tab', { name: 'Analytics' }).click();
+  await page.getByRole('button', { name: 'Analytics', exact: true }).click();
   await expect(page.getByText('Operational analytics', { exact: true })).toBeVisible({ timeout: 20_000 });
   await shot(page, 'equipment-analytics-en.png');
 
@@ -204,8 +204,8 @@ test('mp32 evidence: registration, commissioning, downtime, maintenance and retu
   await expect(page.getByText('Replace spindle bearing', { exact: true }).first()).toBeVisible({ timeout: 20_000 });
   await shot(page, 'equipment-tablet-technician-en.png');
   await page.goto(`/org/${seed.orgId}/equipment-center`);
-  await page.getByRole('tab', { name: 'Equipment registry' }).click();
-  await page.getByText('E2E Milling Unit', { exact: true }).first().click();
+  await page.getByRole('button', { name: 'Equipment registry', exact: true }).click();
+  await page.getByText('E2E Milling Unit', { exact: true }).filter({ visible: true }).first().click();
   await expect(page.getByRole('heading', { level: 1, name: 'E2E Milling Unit' })).toBeVisible({ timeout: 20_000 });
   await shot(page, 'equipment-tablet-en.png');
 
@@ -215,10 +215,10 @@ test('mp32 evidence: registration, commissioning, downtime, maintenance and retu
   await page.getByRole('menuitemradio', { name: 'فارسی' }).click();
   await page.goto(`/org/${seed.orgId}/equipment-center`);
   await expect(page.getByRole('heading', { level: 1, name: 'مرکز هوشمندی تجهیزات' })).toBeVisible({ timeout: 20_000 });
-  await page.getByRole('tab', { name: 'فهرست تجهیزات' }).click();
-  await expect(page.getByText('E2E Milling Unit', { exact: true }).first()).toBeVisible({ timeout: 20_000 });
+  await page.getByRole('button', { name: 'فهرست تجهیزات' }).click();
+  await expect(page.getByText('E2E Milling Unit', { exact: true }).filter({ visible: true }).first()).toBeVisible({ timeout: 20_000 });
   await shot(page, 'equipment-registry-fa.png');
-  await page.getByText('E2E Milling Unit', { exact: true }).first().click();
+  await page.getByText('E2E Milling Unit', { exact: true }).filter({ visible: true }).first().click();
   await expect(page.getByRole('heading', { level: 1, name: 'E2E Milling Unit' })).toBeVisible({ timeout: 20_000 });
   await shot(page, 'equipment-detail-fa.png');
 });

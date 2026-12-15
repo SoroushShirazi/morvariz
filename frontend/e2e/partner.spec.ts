@@ -1,7 +1,7 @@
 // Batch93 real-E2E: partner lifecycle, scoped V1 reads, subscription fan-out,
 // inbound tracking callback on the isolated stack. Synthetic users only.
 import { expect, test } from './error-telemetry';
-import { loginUI, loginWithRetry, seedOrg } from './helpers';
+import { approveQualityRelease, loginUI, loginWithRetry, seedOrg } from './helpers';
 
 const API = (process.env.E2E_API_URL ?? 'http://127.0.0.1:5299/api/v1');
 
@@ -66,6 +66,7 @@ test.describe('batch93 partner platform (isolated E2E)', () => {
     expect(forbidden.status).toBe(403);
 
     await api(request, auth, 'POST', `/cases/${created.caseId}/accept`, {});
+    await approveQualityRelease(request, auth, created.caseId);
     await api(request, auth, 'POST', `/cases/${created.caseId}/complete`, {});
 
     const draft = await api<{ shipmentId: string; shipmentNumber: string }>(request, auth, 'POST', `/orgs/${org.orgId}/shipments`, {

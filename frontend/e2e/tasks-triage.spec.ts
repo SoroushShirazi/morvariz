@@ -78,7 +78,9 @@ test('task priority, due date, and edit flow end to end', async ({ page, request
   const row = production.locator('li', { hasText: 'Urgent mill job' });
   await expect(row).toBeVisible({ timeout: 15000 });
   await expect(row.getByText('Urgent', { exact: true })).toBeVisible();
-  await expect(row).toContainText('2026-12-20');
+  const dueLabel = new Intl.DateTimeFormat('en-US', { dateStyle: 'full', timeZone: 'UTC' })
+    .format(new Date('2026-12-20T00:00:00Z'));
+  await expect(row).toContainText(dueLabel);
 
   // Edit: retitle, add a note, downgrade priority.
   await row.getByRole('button', { name: 'Edit task' }).click();
@@ -105,7 +107,7 @@ test('task priority, due date, and edit flow end to end', async ({ page, request
   const dialog3 = page.getByRole('dialog');
   await dialog3.getByRole('button', { name: 'Clear due date' }).click();
   await dialog3.getByRole('button', { name: 'Save changes' }).click();
-  await expect(production.locator('li', { hasText: 'Urgent mill job v2' })).not.toContainText('2026-12-20', { timeout: 15000 });
+  await expect(production.locator('li', { hasText: 'Urgent mill job v2' })).not.toContainText(dueLabel, { timeout: 15000 });
 
   // Reload: everything persists from the server.
   await page.reload();

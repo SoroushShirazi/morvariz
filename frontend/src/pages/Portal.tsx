@@ -13,6 +13,7 @@ import { formatDate, formatDateTime } from '../i18n/format';
 import { Button, type PillTone, Empty, ErrorBox, Field, FilePreviewDialog, Page, Pill, SecondaryButton, Section, Select, Skeleton, StatusText, TextInput } from '../components/ui';
 import { Button as PrimaryButton } from '@/components/ui/button';
 import { useApi } from '../components/useApi';
+import { useBranding } from '../branding/BrandingContext';
 import { PortalCollaborationSection } from './PortalCollaboration';
 import { PortalPrescriptionSection } from './PortalPrescription';
 import { PortalTrackingPanel } from './PortalTracking';
@@ -204,24 +205,31 @@ export function PortalShell() {
   const { logout } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const { branding, logoUrl } = useBranding();
+  const brand = branding && !branding.isFallback ? branding : null;
   // Persistent clinic identity from the server-forced scope (one cheap call;
   // every row carries the same clinic). No switcher: switching is unsupported.
   const ctx = useApi<{ items: PortalCase[]; total: number }>('/portal/cases?page=1&pageSize=1');
   const clinicName = ctx.data?.items[0]?.clinicName;
-  const initial = (clinicName ?? t.portal).trim().charAt(0).toUpperCase();
+  const displayName = brand?.displayName?.trim() || t.portal;
+  const initial = (brand?.shortName?.trim() || displayName).trim().charAt(0).toUpperCase();
   const showTabs = pathname === '/portal' || pathname === '/portal/';
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-4xl flex-col gap-3 px-3 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-[max(0.5rem,env(safe-area-inset-top))] sm:gap-4 sm:px-4 md:pb-4">
       <header className="sticky top-0 z-[var(--z-sticky)] -mx-3 flex min-h-[56px] items-center justify-between gap-2 border-b border-[var(--border)]/70 bg-[var(--bg)] px-3 py-2 sm:-mx-4 sm:px-4 md:static md:mx-0 md:rounded-[var(--r-lg)] md:border md:border-[var(--border)] md:bg-[var(--surface)] md:px-4 md:shadow-[var(--shadow-1)]">
         <Link to="/portal" className="flex min-h-[44px] min-w-0 items-center gap-2.5 rounded-[var(--r-md)] pe-1">
-          <span
-            aria-hidden
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-[var(--r-md)] bg-[var(--accent)] text-sm font-bold text-[var(--on-accent)] shadow-[var(--shadow-1)]"
-          >
-            {initial}
-          </span>
+          {logoUrl ? (
+            <img src={logoUrl} alt="" className="h-9 w-9 shrink-0 rounded-[var(--r-md)] object-contain" />
+          ) : (
+            <span
+              aria-hidden
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-[var(--r-md)] bg-[var(--accent)] text-sm font-bold text-[var(--on-accent)] shadow-[var(--shadow-1)]"
+            >
+              {initial}
+            </span>
+          )}
           <span className="min-w-0">
-            <span className="block truncate text-sm font-bold leading-tight">{t.portal}</span>
+            <span className="block truncate text-sm font-bold leading-tight">{displayName}</span>
             {clinicName ? (
               <span className="tnum block truncate text-xs st-mute">{clinicName}</span>
             ) : null}
@@ -238,6 +246,11 @@ export function PortalShell() {
         </span>
       </header>
       <main className={`min-w-0 flex-1 ${showTabs ? 'pb-20 md:pb-0' : ''}`}>
+        {brand?.welcomeText ? (
+          <p className="mb-3 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm st-mute">
+            {brand.welcomeText}
+          </p>
+        ) : null}
         <Outlet />
       </main>
       {showTabs ? <PortalTabBar /> : null}
@@ -782,7 +795,13 @@ export function PortalCasePage() {
             caseId={caseId ?? ''}
             refreshKey={trackTick}
             canWrite={effectiveCanWrite}
-            onLive={() => detail.refresh()}
+            onLive={() => {
+        // SSE is a hint; reconcile every panel fed by the same case record.
+        detail.refresh();
+        notes.refresh();
+        files.refresh();
+        shipments.refresh();
+      }}
           />
           <Section title={`${t.caseLines} (${detail.data.lines.length})`} hint={t.portalLinesHint}>
             {detail.data.lines.length === 0 ? (

@@ -316,7 +316,7 @@ export function EquipmentPage() {
                       <span className="mt-1 block text-[0.6875rem] st-faint">{t.dueDate}</span>
                     </span>
                     <span className="tnum inline-flex shrink-0 items-center rounded-[var(--r-pill)] border border-[var(--err)] bg-[var(--surface)] px-2 py-0.5 text-[0.6875rem] font-semibold text-[var(--err)]">
-                      {formatDate(`${o.dueDate}T00:00:00Z`, lang)}
+                      {formatDate(o.dueDate, lang)}
                     </span>
                   </div>
                 </li>
@@ -568,7 +568,7 @@ export function EquipmentPage() {
                           <StatusText code={o.status} />
                         </Pill>
                         <span className="tnum inline-flex items-center rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--bg)] px-1.5 py-0.5 text-[0.6875rem]">
-                          {formatDate(`${o.dueDate}T00:00:00Z`, lang)}
+                          {formatDate(o.dueDate, lang)}
                         </span>
                       </span>
                     </div>
@@ -679,7 +679,7 @@ function ScheduleSection({ orgId }: { orgId: string }) {
                       <span className="tnum block truncate st-faint">{o.equipmentName}</span>
                     </span>
                     <span className="tnum inline-flex shrink-0 items-center rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[0.6875rem] font-semibold">
-                      {formatDate(`${o.dueDate}T00:00:00Z`, lang)}
+                      {formatDate(o.dueDate, lang)}
                     </span>
                   </li>
                 ))}
@@ -919,7 +919,7 @@ function MachineMaintenance({ orgId, equipmentId, memberName, onChanged }: {
                 className={`absolute inset-y-0 start-0 w-1 ${o.status === 'Done' ? 'bg-[var(--ok)]' : o.status === 'Open' ? 'bg-[var(--warn)]' : 'bg-[var(--border-strong)]'}`}
               />
               <span className="min-w-0">
-                <span className="tnum block truncate font-semibold">{o.title} · {formatDate(`${o.dueDate}T00:00:00Z`, lang)}</span>
+                <span className="tnum block truncate font-semibold">{o.title} · {formatDate(o.dueDate, lang)}</span>
                 <span className="mt-0.5 flex flex-wrap items-center gap-1.5">
                   <Pill tone={o.status === 'Open' ? 'warn' : o.status === 'Done' ? 'ok' : 'mute'}>
                     <StatusText code={o.status} />

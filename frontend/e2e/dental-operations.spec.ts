@@ -1,18 +1,15 @@
 // Batch84 real-browser: dental prescription fields, operations traveler,
 // studio tooth measurement, portal implant intake. Isolated stack + E2E DB.
 import { expect, test } from './error-telemetry';
-import { getInboxDir, loginUI, loginWithRetry, seedOrg } from './helpers';
-import { readdir, readFile } from 'node:fs/promises';
-import path from 'node:path';
+import { loginUI, loginWithRetry, seedOrg, waitForInboxFileMatching } from './helpers';
 
 async function inviteToken(
   request: import('@playwright/test').APIRequestContext,
   invitationId: string,
 ): Promise<string> {
-  const inbox = await getInboxDir(request);
-  const names = await readdir(inbox);
-  const name = names.filter((f) => f.startsWith(`invite-${invitationId.replace(/-/g, '')}`)).sort().at(-1)!;
-  const text = await readFile(path.join(inbox, name), 'utf8');
+  const prefix = `invite-${invitationId.replace(/-/g, '')}`;
+  const { text } = await waitForInboxFileMatching(request, (name, body) =>
+    name.startsWith(prefix) && /Accept-Token: (\S+)/.test(body) ? body : null);
   return /Accept-Token: (\S+)/.exec(text)![1];
 }
 

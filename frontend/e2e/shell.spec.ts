@@ -44,11 +44,9 @@ test('language switch flips dir/lang across all four languages', async ({ page }
 
 test('login validation surfaces a problem error', async ({ page }) => {
   await page.goto('/login');
-  // Touched pattern: interacting with a field and leaving it empty surfaces
-  // the inline validation message in the app language (never a silent dead
-  // end, never a browser-native bubble).
-  await page.getByLabel(/نام کاربری یا ایمیل|Username or email|اسم المستخدم أو البريد|Benutzername oder E-Mail/).focus();
-  await page.keyboard.press('Tab');
+  // A pristine Tab-out must not paint red; submitting the empty form is the
+  // deliberate attempt that surfaces the localized inline validation alert.
+  await page.getByRole('button', { name: /ورود|Sign in|تسجيل الدخول|Anmelden/ }).first().click();
   await expect(page.getByRole('alert')).toBeVisible();
 });
 

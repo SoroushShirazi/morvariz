@@ -39,17 +39,17 @@ public interface ICustomerSuccessStore
     Task<List<CustomerCasePoint>> ListCasePointsAsync(
         Guid orgId, DateTimeOffset since, int cap, CancellationToken ct = default);
     Task<List<CustomerCaseEventPoint>> ListCaseEventPointsAsync(
-        Guid orgId, DateTimeOffset since, int cap, CancellationToken ct = default);
+        Guid orgId, DateTimeOffset since, DateTimeOffset until, int cap, CancellationToken ct = default);
     Task<List<CustomerNotePoint>> ListNotePointsAsync(
-        Guid orgId, DateTimeOffset since, int cap, CancellationToken ct = default);
+        Guid orgId, DateTimeOffset since, DateTimeOffset until, int cap, CancellationToken ct = default);
     Task<List<CustomerTicketPoint>> ListTicketPointsAsync(
-        Guid orgId, DateTimeOffset since, int cap, CancellationToken ct = default);
+        Guid orgId, DateTimeOffset since, DateTimeOffset until, int cap, CancellationToken ct = default);
     Task<List<CustomerFeedbackPoint>> ListFeedbackPointsAsync(
-        Guid orgId, DateTimeOffset since, int cap, CancellationToken ct = default);
+        Guid orgId, DateTimeOffset since, DateTimeOffset until, int cap, CancellationToken ct = default);
     Task<List<CustomerShipmentPoint>> ListShipmentPointsAsync(
-        Guid orgId, DateTimeOffset since, int cap, CancellationToken ct = default);
+        Guid orgId, DateTimeOffset since, DateTimeOffset until, int cap, CancellationToken ct = default);
     Task<CustomerReworkCounts> CountReworkAsync(
-        Guid orgId, DateTimeOffset since, CancellationToken ct = default);
+        Guid orgId, DateTimeOffset since, DateTimeOffset until, CancellationToken ct = default);
 
     // Segment history (append-only).
     Task<CustomerSegmentAssignment?> GetAssignmentAsync(

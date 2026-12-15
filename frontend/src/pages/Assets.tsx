@@ -532,7 +532,7 @@ export function AssetsPage() {
                             <span className="mt-auto flex items-center justify-between gap-1 pt-2">
                               {model ? (
                                 <Link
-                                  to={a.caseIds[0] ? `/org/${orgId}/studio?caseId=${a.caseIds[0]}&assetId=${a.assetId}` : `/org/${orgId}/studio`}
+                                  to={a.caseIds[0] ? `/org/${orgId}/studio?caseId=${a.caseIds[0]}&assetId=${a.assetId}` : `/org/${orgId}/studio?assetId=${a.assetId}`}
                                   className="inline-flex min-h-[28px] items-center text-[0.6875rem] font-semibold text-[var(--accent-ink)] underline-offset-4 hover:underline"
                                 >
                                   {t.openInStudio}
@@ -681,7 +681,7 @@ function AssetRow({ asset: a, orgId, selected, checked, onToggle, onSelect, onPr
           <>
             <Button asChild variant="outline" size="sm">
               <Link
-                to={a.caseIds[0] ? `/org/${orgId}/studio?caseId=${a.caseIds[0]}&assetId=${a.assetId}` : `/org/${orgId}/studio`}
+                to={a.caseIds[0] ? `/org/${orgId}/studio?caseId=${a.caseIds[0]}&assetId=${a.assetId}` : `/org/${orgId}/studio?assetId=${a.assetId}`}
               >
                 {t.openInStudio}
               </Link>
@@ -789,7 +789,7 @@ function AssetDetail({ orgId, asset: a, uploader, onClose, onPreview, onDownload
           <>
             <Button asChild variant="outline" size="sm">
               <Link
-                to={a.caseIds[0] ? `/org/${orgId}/studio?caseId=${a.caseIds[0]}&assetId=${a.assetId}` : `/org/${orgId}/studio`}
+                to={a.caseIds[0] ? `/org/${orgId}/studio?caseId=${a.caseIds[0]}&assetId=${a.assetId}` : `/org/${orgId}/studio?assetId=${a.assetId}`}
               >
                 {t.openInStudio}
               </Link>

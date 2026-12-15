@@ -373,6 +373,23 @@ function ReviewSessionWorkspace({
   const geometry = useAssetGeometry(session.assetId, session.assetFileName, true);
   const webgl = useMemo(() => webglAvailable(), []);
   const participants = session.participants.filter((p) => p.status !== 'Removed');
+  const sessionOpen = session.status === 'Open';
+
+  useEffect(() => {
+    // Closed sessions are read-only; drop write-mode UI state on transition.
+    if (!sessionOpen) {
+      setAnchorMode(false);
+      setAdding(false);
+      setPendingAnchor(null);
+    }
+  }, [sessionOpen]);
+
+  useEffect(() => {
+    // Assignment select reflects the item's current active assignment so
+    // pressing Assign without changing it is a no-op rather than an unassign.
+    const active = itemDetail.data?.assignments.filter((a) => !a.endedAtUtc).at(-1) ?? null;
+    setAssignId(active?.assignedToMembershipId ?? '');
+  }, [selectedItemId, itemDetail.data]);
 
   useEffect(() => {
     if (!geometry.geometry) return;
@@ -426,6 +443,7 @@ function ReviewSessionWorkspace({
   }, [session.items, filter, search]);
 
   const selectedItem = session.items.find((i) => i.itemId === selectedItemId) ?? null;
+  const activeAssigneeId = itemDetail.data?.assignments.filter((a) => !a.endedAtUtc).at(-1)?.assignedToMembershipId ?? '';
   const itemComments = itemDetail.data?.comments ?? [];
   const presenceById = new Map((presence?.participants ?? []).map((p) => [p.membershipId, p]));
   const onlineCount = participants.filter((p) => presenceById.get(p.membershipId)?.online).length;
@@ -474,7 +492,7 @@ function ReviewSessionWorkspace({
   };
 
   async function saveItem() {
-    if (form.title.trim().length < 3) return;
+    if (!sessionOpen || form.title.trim().length < 3) return;
     setBusy(true);
     setActionError(null);
     try {
@@ -513,7 +531,7 @@ function ReviewSessionWorkspace({
   }
 
   async function addComment() {
-    if (!selectedItemId || commentBody.trim().length === 0) return;
+    if (!selectedItemId || !sessionOpen || commentBody.trim().length === 0) return;
     setBusy(true);
     setActionError(null);
     try {
@@ -533,7 +551,7 @@ function ReviewSessionWorkspace({
   }
 
   async function assignItem() {
-    if (!selectedItemId) return;
+    if (!selectedItemId || !sessionOpen || assignId === activeAssigneeId) return;
     setBusy(true);
     setActionError(null);
     try {
@@ -551,7 +569,7 @@ function ReviewSessionWorkspace({
   }
 
   async function changeStatus(status: 'Resolved' | 'Dismissed' | 'Open') {
-    if (!selectedItemId) return;
+    if (!selectedItemId || !sessionOpen) return;
     if (status !== 'Open' && resolutionNote.trim().length < 3) return;
     setBusy(true);
     setActionError(null);
@@ -929,7 +947,8 @@ function ReviewSessionWorkspace({
                 <button
                   type="button"
                   aria-pressed={anchorMode}
-                  className={`${DARK_BTN} ${anchorMode ? '!border-[var(--warn)]/70 !bg-[var(--warn)]/20 !text-white' : ''}`}
+                  disabled={!sessionOpen}
+                  className={`${DARK_BTN} ${anchorMode ? '!border-[var(--warn)]/70 !bg-[var(--warn)]/20 !text-white' : ''} disabled:cursor-not-allowed disabled:opacity-40`}
                   onClick={() => { setAnchorMode((v) => !v); setAdding(true); }}
                 >
                   {t.rvAnchorMode}
@@ -940,7 +959,12 @@ function ReviewSessionWorkspace({
         </div>
 
         <aside className="order-3 flex min-w-0 flex-col gap-3 xl:col-span-2 2xl:col-span-1">
-          {adding ? (
+          {!sessionOpen ? (
+            <p role="status" className="rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2 text-xs st-mute">
+              {t.rvSessionClosed}
+            </p>
+          ) : null}
+          {adding && sessionOpen ? (
             <Section title={t.rvAddItem} hint={t.rvAddItemHint}>
               <div className="grid gap-2">
                 <Field label={t.rvCategory}>
@@ -961,7 +985,7 @@ function ReviewSessionWorkspace({
                       {pendingAnchor.faceIndex !== undefined && pendingAnchor.faceIndex !== null ? ` · face ${pendingAnchor.faceIndex}` : ''}
                     </p>
                   ) : <p className="mt-1 st-mute">{t.rvAnchorNotSet} — {t.rvAnchorHint}</p>}
-                  <SecondaryButton className="mt-2 text-xs" onClick={() => setAnchorMode((v) => !v)}>{t.rvAnchorMode}</SecondaryButton>
+                  <SecondaryButton className="mt-2 text-xs" disabled={!sessionOpen} onClick={() => setAnchorMode((v) => !v)}>{t.rvAnchorMode}</SecondaryButton>
                 </div>
                 <Field label={t.rvMeasurementOption}>
                   <Select value={form.measurementId} onChange={(e) => setForm((f) => ({ ...f, measurementId: e.target.value }))}>
@@ -1109,9 +1133,9 @@ function ReviewSessionWorkspace({
                   </ol>
                 )}
                 {replyTo ? <p className="mt-1 text-[0.62rem] st-faint">{t.rvReply}: {memberName(itemComments.find((c) => c.commentId === replyTo)?.authorMembershipId ?? '')}</p> : null}
-                <TextArea className="mt-1.5 !min-h-[70px] text-sm" value={commentBody} onChange={(e) => setCommentBody(e.target.value)} placeholder={t.rvCommentPlaceholder} disabled={selectedItem.status === 'Resolved' || selectedItem.status === 'Dismissed'} />
+                <TextArea className="mt-1.5 !min-h-[70px] text-sm" value={commentBody} onChange={(e) => setCommentBody(e.target.value)} placeholder={t.rvCommentPlaceholder} disabled={!sessionOpen || selectedItem.status === 'Resolved' || selectedItem.status === 'Dismissed'} />
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  <Button className="!min-h-[44px] !px-3 !text-xs" disabled={busy || !commentBody.trim() || selectedItem.status === 'Resolved' || selectedItem.status === 'Dismissed'} onClick={() => void addComment()}>{t.rvAddComment}</Button>
+                  <Button className="!min-h-[44px] !px-3 !text-xs" disabled={busy || !sessionOpen || !commentBody.trim() || selectedItem.status === 'Resolved' || selectedItem.status === 'Dismissed'} onClick={() => void addComment()}>{t.rvAddComment}</Button>
                   {replyTo ? <SecondaryButton className="!min-h-[44px] !text-xs" onClick={() => setReplyTo(null)}>{t.cancel}</SecondaryButton> : null}
                 </div>
                 {(selectedItem.status === 'Resolved' || selectedItem.status === 'Dismissed') ? <p className="mt-1 text-[0.62rem] st-faint">{statusLabel(selectedItem.status)}</p> : null}
@@ -1120,11 +1144,11 @@ function ReviewSessionWorkspace({
               <div className="mt-4 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-tint)] p-2.5">
                 <p className="text-[0.62rem] font-semibold uppercase tracking-wide st-faint">{t.rvAssign}</p>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  <Select className="min-w-[8rem] flex-1" value={assignId} onChange={(e) => setAssignId(e.target.value)} aria-label={t.rvAssignee}>
+                  <Select className="min-w-[8rem] flex-1" value={assignId} onChange={(e) => setAssignId(e.target.value)} aria-label={t.rvAssignee} disabled={!sessionOpen}>
                     <option value="">{t.rvUnassigned}</option>
                     {participants.map((p) => <option key={p.membershipId} value={p.membershipId}>{memberName(p.membershipId)}</option>)}
                   </Select>
-                  <SecondaryButton className="!min-h-[44px] !text-xs" disabled={busy} onClick={() => void assignItem()}>{t.rvAssign}</SecondaryButton>
+                  <SecondaryButton className="!min-h-[44px] !text-xs" disabled={busy || !sessionOpen || assignId === activeAssigneeId} onClick={() => void assignItem()}>{t.rvAssign}</SecondaryButton>
                 </div>
                 {itemDetail.data.assignments.length > 0 ? (
                   <p className="mt-1.5 text-[0.62rem] st-faint">
@@ -1133,7 +1157,7 @@ function ReviewSessionWorkspace({
                 ) : <p className="mt-1.5 text-[0.62rem] st-faint">{t.rvNoAssignments}</p>}
               </div>
 
-              {selectedItem.status === 'Open' || selectedItem.status === 'InDiscussion' ? (
+              {sessionOpen ? (selectedItem.status === 'Open' || selectedItem.status === 'InDiscussion' ? (
                 <div className="mt-3">
                   <p className="text-[0.62rem] font-semibold uppercase tracking-wide st-faint">{t.rvResolve}</p>
                   <TextInput className="mt-1.5 text-sm" value={resolutionNote} onChange={(e) => setResolutionNote(e.target.value)} placeholder={t.rvResolutionPlaceholder} aria-label={t.rvResolutionNote} />
@@ -1149,7 +1173,7 @@ function ReviewSessionWorkspace({
                   <TextInput className="mt-1.5 text-sm" value={resolutionNote} onChange={(e) => setResolutionNote(e.target.value)} placeholder={t.rvResolutionPlaceholder} aria-label={t.rvResolutionNote} />
                   <SecondaryButton className="mt-1.5 !min-h-[44px] !text-xs" disabled={busy} onClick={() => void changeStatus('Open')}>{t.rvReopen}</SecondaryButton>
                 </div>
-              )}
+              )) : null}
               </div>
             </section>
           ) : (

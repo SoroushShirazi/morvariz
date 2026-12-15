@@ -1395,13 +1395,7 @@ function TimelineSection({ clinicId }: { clinicId: string }) {
                     })()}
                   </p>
                 ) : null}
-                <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs st-faint">
-                  <span className="tnum">{formatDateTime(e.at, lang)}</span>
-                  <span aria-hidden>·</span>
-                  <span>{e.kind}</span>
-                  <span aria-hidden>·</span>
-                  <span>{e.source}</span>
-                </p>
+                <p className="tnum mt-1 text-xs st-faint">{formatDateTime(e.at, lang)}</p>
               </li>
             ))}
           </ol>

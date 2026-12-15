@@ -13,6 +13,7 @@ public sealed class OrganizationService(
     IOrganizationStore orgs,
     IMembershipStore memberships,
     IRoleStore roles,
+    IDentistPortalScopeStore portalScopes,
     DentalLab.Application.Saas.SaasQuotaService quotas,
     DentalLab.Application.Saas.SaasEntitlementService entitlements,
     IAuditWriter audit,
@@ -52,6 +53,12 @@ public sealed class OrganizationService(
     /// in <c>MembershipService</c> grants the inbox permission to these roles only.</summary>
     public const string AdministratorRoleName = "Administrator";
     public const string MemberRoleName = "Member";
+
+    /// <summary>Seeded roles whose names are load-bearing invariants (backend
+    /// lookups and portal guarantees depend on them). They cannot be renamed
+    /// or deleted through the roles API.</summary>
+    public static bool IsBuiltInRoleName(string name) =>
+        name is AdministratorRoleName or MemberRoleName or DentistRoleName;
 
     public async Task<Result<Guid>> CreateAsync(
         Guid userId, string legalName, string timeZone, CancellationToken ct = default)
@@ -134,9 +141,19 @@ public sealed class OrganizationService(
         // recorded as owner may transfer. Stale snapshots cannot resurrect lost ownership.
         if (org.OwnerMembershipId != ctx.MembershipId)
             return Result.Fail(Errors.Forbidden("Only the current owner can transfer ownership."));
+        var writable = await EnsureWritableAsync(ctx.OrgId, ct);
+        if (writable.IsFailure) return writable;
         var target = await memberships.GetAsync(targetMembershipId, ct);
         if (target is null || target.OrgId != ctx.OrgId || target.Status != MembershipStatus.Active)
             return Result.Fail(Errors.Validation("Ownership can only transfer to an active member of this organization."));
+        // Ownership is a full staff bypass: clinic-scoped portal logins and
+        // zero-role invitees must never receive it, and the target must already
+        // hold the governance capability the transfer UI promises.
+        if (await portalScopes.GetByMembershipAsync(targetMembershipId, ct) is not null)
+            return Result.Fail(Errors.Conflict("Ownership cannot transfer to a clinic-scoped portal member."));
+        var targetPermissions = await memberships.GetPermissionsAsync(targetMembershipId, ct);
+        if (!targetPermissions.Contains("roles.manage", StringComparer.Ordinal))
+            return Result.Fail(Errors.Validation("Ownership can only transfer to a member holding roles.manage."));
 
         org.OwnerMembershipId = target.MembershipId;
         await orgs.UpdateAsync(org, ct);
@@ -149,12 +166,20 @@ public sealed class OrganizationService(
     }
 
     public async Task<Result<Guid>> CreateBranchAsync(
-        MembershipContext ctx, string name, CancellationToken ct = default)
+        MembershipContext ctx, string name, CancellationToken ct = default, string? code = null)
     {
         if (!ctx.Has("branches.manage")) return Result<Guid>.Fail(Errors.Forbidden());
         var writable = await EnsureWritableAsync(ctx.OrgId, ct);
         if (writable.IsFailure) return Result<Guid>.Fail(writable.Error);
         if (string.IsNullOrWhiteSpace(name)) return Result<Guid>.Fail(Errors.Validation("Branch name is required."));
+        code = BlankToNull(code);
+        if (code is not null)
+        {
+            if (code.Length > 32 || !System.Text.RegularExpressions.Regex.IsMatch(code, "^[A-Za-z0-9-]{1,32}$"))
+                return Result<Guid>.Fail(Errors.Validation("Branch code must be 1-32 characters (letters, digits, dashes)."));
+            if (await orgs.BranchCodeExistsAsync(ctx.OrgId, code, null, ct))
+                return Result<Guid>.Fail(Errors.Conflict($"Branch code '{code}' already exists."));
+        }
         if (await orgs.BranchNameExistsAsync(ctx.OrgId, name.Trim(), ct))
             return Result<Guid>.Fail(Errors.Conflict("A branch with this name already exists."));
 
@@ -175,7 +200,7 @@ public sealed class OrganizationService(
             return Result<Guid>.Fail(Errors.Forbidden(
                 "Branch management is not included in the current plan."));
 
-        var branch = new Branch { OrgId = ctx.OrgId, Name = name.Trim(), CreatedAtUtc = clock.UtcNow };
+        var branch = new Branch { OrgId = ctx.OrgId, Name = name.Trim(), Code = code, CreatedAtUtc = clock.UtcNow };
         var guarded = await quotas.GuardAsync(ctx.OrgId, DentalLab.Application.Saas.SaasQuotaService.MeterBranches, 1, async () =>
         {
             await orgs.AddBranchAsync(branch, ct);

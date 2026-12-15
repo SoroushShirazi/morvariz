@@ -1429,27 +1429,11 @@ export function ModelViewport({
     const created: Array<THREE.BufferGeometry | THREE.Material> = [];
     const put = (o: THREE.Object3D) => group.add(o);
     if (showBoundary) {
-      const index = geometry.getIndex();
-      const arr = index?.array as ArrayLike<number> | undefined;
-      const at = (f: number) => (arr ? arr[f] : f);
-      const total = arr ? arr.length : position.count;
-      const counts = new Map<number, number>();
-      const seen = new Map<number, [number, number]>();
-      for (let f = 0; f + 2 < total; f += 3) {
-        const tri = [at(f), at(f + 1), at(f + 2)];
-        for (let k = 0; k < 3; k++) {
-          const a = tri[k];
-          const b = tri[(k + 1) % 3];
-          if (a === b) continue;
-          const key = ((Math.max(a, b) * (Math.max(a, b) + 1)) / 2) + Math.min(a, b);
-          counts.set(key, (counts.get(key) ?? 0) + 1);
-          if (!seen.has(key)) seen.set(key, [a, b]);
-        }
-      }
+      // Welded boundary edges (STL/OBJ/GLB/3MF are non-indexed: raw index
+      // counting would flag every triangle edge as open).
+      const boundary = analyzeMesh(geometry).boundaryEdgeList ?? [];
       const pts: number[] = [];
-      for (const [k, c] of counts.entries()) {
-        if (c !== 1) continue;
-        const [a, b] = seen.get(k)!;
+      for (const [a, b] of boundary) {
         pts.push(position.getX(a), position.getY(a), position.getZ(a));
         pts.push(position.getX(b), position.getY(b), position.getZ(b));
       }
@@ -1520,11 +1504,12 @@ export function ModelViewport({
       c.rotateSpeed = navProfile.rotateSpeed;
       c.panSpeed = navProfile.panSpeed;
       c.zoomSpeed = navProfile.zoomSpeed;
-      c.enableDamping = navProfile.damping;
+      c.enableDamping = navProfile.damping && !state.reducedMotion;
     } else {
       c.rotateSpeed = 1;
       c.panSpeed = 1;
       c.zoomSpeed = 1;
+      c.enableDamping = !state.reducedMotion;
     }
   }, [navProfile]);
 

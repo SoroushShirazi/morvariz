@@ -273,7 +273,7 @@ function SubscriptionTab({ orgId }: { orgId: string }) {
             <li key={c.requestId} className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs">
               <span className="min-w-0"><span className="tnum font-semibold" dir="ltr">{c.fromPlanCode} → {c.toPlanCode}</span> · {c.effectiveMode === 'Immediate' ? t.sa_immediate : t.sa_atPeriodEnd}</span>
               <span className="flex items-center gap-2">
-                <Pill tone={saasTone(c.status)}>{c.status}</Pill>
+                <Pill tone={saasTone(c.status)}><StatusText code={c.status} /></Pill>
                 {c.status === 'Pending' ? <SecondaryButton type="button" className="text-[0.68rem]" onClick={() => void cancelRequest(c.requestId)}>{t.sa_cancelRequest}</SecondaryButton> : null}
               </span>
             </li>
@@ -374,7 +374,7 @@ function PlansTab({ orgId }: { orgId: string }) {
               <li key={p.code} className="min-w-0 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-1)]">
                 <div className="flex items-center justify-between gap-2">
                   <span className="min-w-0 truncate text-sm font-semibold">{p.displayName}</span>
-                  {isCurrent ? <Pill tone="ok">{t.sa_status}</Pill> : <span className="tnum text-[0.68rem] st-faint" dir="ltr">{p.code}</span>}
+                  {isCurrent ? <Pill tone="ok">{t.sa_currentPlan}</Pill> : <span className="tnum text-[0.68rem] st-faint" dir="ltr">{p.code}</span>}
                 </div>
                 {p.description ? <p className="mt-1 text-xs st-faint">{p.description}</p> : null}
                 <PriceList plan={p} />
@@ -727,7 +727,7 @@ function PlatformTab() {
     const ok = await mutation.run(() => api(`/platform/saas/plan-change-requests/${requestId}/decision`, {
       method: 'POST', body: JSON.stringify({ approve, note: null }),
     }), () => { pending.refresh(); overview.refresh(); });
-    if (ok) setNotice(t.sa_requestSubmitted);
+    if (ok) setNotice(t.sa_decisionSaved);
   }
   async function publish(event: FormEvent) {
     event.preventDefault();
@@ -742,7 +742,7 @@ function PlatformTab() {
         storageLimitBytes: null, effectiveFromUtc: null,
       }),
     }));
-    if (ok) setNotice(t.sa_status);
+    if (ok) setNotice(t.sa_pricePublished);
   }
 
   return (
@@ -793,7 +793,7 @@ function PlatformTab() {
               <li key={c.requestId} className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs">
                 <span className="min-w-0">
                   <span className="tnum font-semibold" dir="ltr">{c.fromPlanCode} → {c.toPlanCode}</span>
-                  {' · '}{c.effectiveMode}{' · '}{c.reason}
+                  {' · '}{c.effectiveMode === 'Immediate' ? t.sa_immediate : c.effectiveMode === 'NextCycle' ? t.sa_atPeriodEnd : c.effectiveMode}{' · '}{c.reason}
                   <span className="tnum ms-2 st-faint" dir="ltr" title={c.orgId}>{c.orgId.slice(0, 8)}</span>
                 </span>
                 <span className="flex items-center gap-2">
@@ -836,7 +836,7 @@ function PlatformTab() {
             {(events.data ?? []).map((e) => (
               <li key={e.providerEventId} className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-2 py-1.5 text-xs">
                 <span className="tnum min-w-0 truncate" dir="ltr">{e.eventType}</span>
-                <span className="flex items-center gap-2"><Pill tone={saasTone(e.status)}>{e.status}</Pill><span className="tnum st-faint" dir="ltr">{formatDateTime(e.receivedAtUtc, lang)}</span></span>
+                <span className="flex items-center gap-2"><Pill tone={saasTone(e.status)}><StatusText code={e.status} /></Pill><span className="tnum st-faint" dir="ltr">{formatDateTime(e.receivedAtUtc, lang)}</span></span>
               </li>
             ))}
           </ul>

@@ -35,8 +35,9 @@ public sealed record OpsShipments(int Total, IReadOnlyList<OpsShipmentItem> Item
 public sealed record OpsInvoiceItem(Guid InvoiceId, string Number, string Status, string Currency, decimal Balance);
 public sealed record OpsFinance(int Total, IReadOnlyDictionary<string, decimal> OutstandingByCurrency, IReadOnlyList<OpsInvoiceItem> Items);
 public sealed record OpsInventory(int Movements, int ActiveReservations);
-public sealed record OpsBlocker(string Code, string Severity, string Message, string? RecordKind, Guid? RecordId, string RequiredPermission, bool ResolvableByMe, string Href);
-public sealed record OpsAction(string Key, string Label, bool Allowed, string? Reason, string RequiredPermission, string Href);
+public sealed record OpsBlocker(string Code, string Severity, string Message, string? RecordKind, Guid? RecordId, string RequiredPermission, bool ResolvableByMe, string Href,
+    string? Subject = null, string? Detail = null, int? Count = null);
+public sealed record OpsAction(string Key, string Label, bool Allowed, string? Reason, string RequiredPermission, string Href, string? Subject = null);
 public sealed record CaseOperationsOverview(
     Guid CaseId, string CaseNumber, string Status, string Priority,
     Guid ClinicId, Guid? AssignedMembershipId, DateOnly? DueDate, DateTimeOffset CreatedAtUtc,
@@ -264,22 +265,22 @@ public sealed class CaseOperationsService(
             list.Add(new OpsBlocker("task-blocked", "blocking",
                 $"Task '{t.Title}' is blocked{(t.StatusNote is null ? "" : ": " + t.StatusNote)}.",
                 "task", t.TaskId, "tasks.update",
-                ctx.Has("tasks.update"), $"{caseHref}#task-{t.TaskId}"));
+                ctx.Has("tasks.update"), $"{caseHref}#task-{t.TaskId}", t.Title, t.StatusNote));
         if (quality is not null)
             foreach (var f in quality.FailsWithoutRework)
                 list.Add(new OpsBlocker("rework-missing", "blocking",
                     $"Failed inspection{(f.Reason is null ? "" : ": " + f.Reason)} has no rework task yet.",
                     "inspection", f.InspectionId, "tasks.create",
-                    ctx.Has("tasks.create"), $"{caseHref}#inspection-{f.InspectionId}"));
+                    ctx.Has("tasks.create"), $"{caseHref}#inspection-{f.InspectionId}", null, f.Reason));
         if (shipments is not null)
             foreach (var s in shipments.Items.Where(s => s.Status == "Failed"))
                 list.Add(new OpsBlocker("shipment-failed", "blocking",
                     $"Shipment {s.Number} failed.", "shipment", s.ShipmentId,
-                    "cases.read", true, $"{caseHref}#case-shipments"));
+                    "cases.read", true, $"{caseHref}#case-shipments", s.Number));
         if (openReviews > 0)
             list.Add(new OpsBlocker("review-open", "attention",
                 $"{openReviews} design review request(s) still open.",
-                null, null, "cases.read", true, $"{caseHref}#case-reviews"));
+                null, null, "cases.read", true, $"{caseHref}#case-reviews", null, null, openReviews));
         if (assets is not null && assets.Total == 0 && caseStatus == "Accepted")
             list.Add(new OpsBlocker("no-source-asset", "attention",
                 "Accepted case has no linked source files yet.",
@@ -297,13 +298,13 @@ public sealed class CaseOperationsService(
                 list.Add(new OpsBlocker("newer-version", "attention",
                     $"A newer asset version (v{assets.LatestVersion}) exists beyond every active handoff.",
                     null, null, "tasks.create",
-                    ctx.Has("tasks.create") && !writesBlocked, $"/org/{ctx.OrgId}/studio?caseId={caseId}"));
+                    ctx.Has("tasks.create") && !writesBlocked, $"/org/{ctx.OrgId}/studio?caseId={caseId}", null, null, assets.LatestVersion));
         }
         if (tickets is not null && tickets.Open > 0)
             list.Add(new OpsBlocker("tickets-open", "attention",
                 $"{tickets.Open} support ticket(s) open on this case.",
                 null, null, "support.manage",
-                ctx.Has("support.manage"), $"{caseHref}#case-desk"));
+                ctx.Has("support.manage"), $"{caseHref}#case-desk", null, null, tickets.Open));
         return list;
     }
 
@@ -313,13 +314,13 @@ public sealed class CaseOperationsService(
     {
         var list = new List<OpsAction>();
         var caseHref = $"/org/{ctx.OrgId}/cases/{caseId}";
-        void Add(string key, string label, string perm, bool stateOk, string stateReason, string href)
+        void Add(string key, string label, string perm, bool stateOk, string stateReason, string href, string? subject = null)
         {
             var allowed = ctx.Has(perm) && stateOk && !writesBlocked;
             var reason = !ctx.Has(perm) ? $"Requires {perm}."
                 : writesBlocked ? "Organization is suspended; writes are blocked."
                 : !stateOk ? stateReason : null;
-            list.Add(new OpsAction(key, label, allowed, reason, perm, href));
+            list.Add(new OpsAction(key, label, allowed, reason, perm, href, subject));
         }
         Add("submit", "Submit case", "cases.update", caseStatus == "Draft",
             "Only draft cases can be submitted.", caseHref);
@@ -337,11 +338,11 @@ public sealed class CaseOperationsService(
             Add($"start-{t.TaskId}", $"Start '{t.Title}'", "tasks.update",
                 t.Status == ProductionTaskStatus.Open,
                 t.Status == ProductionTaskStatus.Open ? "Requires an assignee and satisfied dependencies."
-                    : $"Task is {t.Status}.", $"{caseHref}#task-{t.TaskId}");
+                    : $"Task is {t.Status}.", $"{caseHref}#task-{t.TaskId}", t.Title);
             Add($"complete-{t.TaskId}", $"Complete '{t.Title}'", "tasks.update",
                 t.Status is ProductionTaskStatus.Open or ProductionTaskStatus.InProgress
                     or ProductionTaskStatus.Blocked,
-                $"Task is {t.Status}.", $"{caseHref}#task-{t.TaskId}");
+                $"Task is {t.Status}.", $"{caseHref}#task-{t.TaskId}", t.Title);
         }
         Add("record-inspection", "Record inspection", "quality.inspect",
             caseStatus == "Accepted", "Requires an accepted case.", $"{caseHref}#case-production");

@@ -396,7 +396,7 @@ function StatementSection({ orgId }: { orgId: string }) {
                         <Link to={`/org/${orgId}/cases/${l.caseId}`} dir="ltr" className="tnum block truncate font-semibold underline-offset-4 hover:underline">
                           {l.invoiceNumber}
                         </Link>
-                        <span className="tnum block truncate text-xs st-faint" dir="ltr">{l.dueDate ? formatDate(`${l.dueDate}T00:00:00Z`, lang) : '—'}</span>
+                        <span className="tnum block truncate text-xs st-faint" dir="ltr">{l.dueDate ? formatDate(l.dueDate, lang) : '—'}</span>
                       </td>
                       <td className="px-3 py-2.5"><Pill tone={invoiceTone(l.status)}><StatusText code={l.status} /></Pill></td>
                       <td className="px-3 py-2.5">
@@ -512,7 +512,7 @@ function StockSection({ orgId }: { orgId: string }) {
 }
 
 const CASE_STATUSES = ['Draft', 'Submitted', 'Accepted', 'Rejected', 'Cancelled', 'Completed'];
-const TASK_STATUSES = ['Open', 'InProgress', 'Blocked', 'Completed'];
+const TASK_STATUSES = ['Open', 'InProgress', 'Blocked', 'Completed', 'Cancelled'];
 const SHIPMENT_STATUSES = ['Draft', 'Ready', 'HandedOver', 'Delivered', 'Failed', 'Returned'];
 const INVOICE_STATUSES = ['Draft', 'Issued', 'PartiallyPaid', 'Paid', 'Cancelled'];
 // Batch72 T4: desk ticket lifecycle (support.manage-gated server-side; the count
@@ -554,10 +554,10 @@ export function ReportsPage() {
           title={t.tasks}
           items={withAll(
             `${base}/tasks?page=1&pageSize=1`,
-            `${ui}/queue`,
+            `${ui}/queue?view=tasks`,
             TASK_STATUSES,
             (s) => `${base}/tasks?status=${s}&page=1&pageSize=1`,
-            (s) => `${ui}/queue?taskStatus=${s}`,
+            (s) => `${ui}/queue?view=tasks&taskStatus=${s}`,
           )}
         />
         <StatusCounts

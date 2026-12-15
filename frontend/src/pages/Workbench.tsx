@@ -8,9 +8,9 @@ import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { api } from '../api/client';
 import { useLang } from '../i18n/lang';
-import { formatDateTime } from '../i18n/format';
+import { formatDate, formatDateTime } from '../i18n/format';
 import type { Dict } from '../i18n/strings';
-import { Empty, ErrorBox, Page, Pill, SecondaryButton, Section, Select, Skeleton, BackArrow, FwdArrow, PAGE_SIZES, parsePageSize, useMutation } from '../components/ui';
+import { Empty, ErrorBox, Page, Pill, SecondaryButton, Section, Select, Skeleton, StatusText, BackArrow, FwdArrow, PAGE_SIZES, parsePageSize, useMutation } from '../components/ui';
 import { useApi } from '../components/useApi';
 import { readPref, usePrefsUser, writePref } from '../theme/prefs';
 import { notifyNotificationsChanged } from '../notifications';
@@ -390,8 +390,8 @@ function BucketView({ orgId, bucket, page, size, onSize, onPage, onBack }: {
                     >
                       <span className="block truncate font-semibold">{item.title}</span>
                       <span className="tnum mt-0.5 block truncate text-xs st-faint">
-                        {kindLabel(item.kind, t)} · {item.status} · {formatDateTime(item.createdAtUtc, lang)}
-                        {item.dueDate ? ` · ${item.dueDate}` : ''}
+                        {kindLabel(item.kind, t)} · <StatusText code={item.status} /> · {formatDateTime(item.createdAtUtc, lang)}
+                        {item.dueDate ? ` · ${formatDate(item.dueDate, lang)}` : ''}
                       </span>
                     </button>
                     <span className="flex shrink-0 items-center gap-1.5">
@@ -462,7 +462,7 @@ function WorkItemDetail({ orgId, item }: { orgId: string; item: WorkItem }) {
   return (
     <div className="mt-2 border-t border-[var(--border)] pt-2 text-sm">
       <p className="tnum text-xs st-mute">
-        {kindLabel(item.kind, t)} · {item.status} · {formatDateTime(item.createdAtUtc, lang)}
+        {kindLabel(item.kind, t)} · <StatusText code={item.status} /> · {formatDateTime(item.createdAtUtc, lang)}
       </p>
       {item.caseId ? (
         caseRef.loading && !caseRef.data ? (

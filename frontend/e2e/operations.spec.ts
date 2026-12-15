@@ -62,7 +62,7 @@ test('operations overview derives stage, blockers, and actions from real records
   await loginUI(page, seed.email, seed.password);
   await page.goto(`/org/${seed.orgId}/cases/${caseId}`);
   await expect(page.getByRole('heading', { name: 'Operations overview' })).toBeVisible({ timeout: 30000 });
-  await expect(page.getByText('QualityAttention').first()).toBeVisible();
+  await expect(page.getByText('Quality attention').first()).toBeVisible();
   await expect(page.getByText(/has no rework task yet/).first()).toBeVisible();
   await expect(page.getByRole('link', { name: 'Create design handoff' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Design handoff', exact: true }).first()).toBeVisible();

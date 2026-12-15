@@ -18,6 +18,8 @@ import { Button } from './ui/button';
 
 type BoundaryProps = {
   children: ReactNode;
+  /** Clear the error state when this key changes (route navigation). */
+  resetKey: string;
   title: string;
   body: string;
   retryLabel: string;
@@ -40,9 +42,21 @@ class Boundary extends Component<BoundaryProps, BoundaryState> {
     console.error('[route-boundary]', error, info.componentStack);
   }
 
+  componentDidUpdate(prevProps: BoundaryProps) {
+    if (prevProps.resetKey !== this.props.resetKey && this.state.error) {
+      this.setState({ error: null });
+    }
+  }
+
   private retry = () => {
     const msg = this.state.error?.message ?? '';
-    if (/ChunkLoadError|Loading chunk|Failed to fetch.*chunk/i.test(msg)) {
+    // Chrome/Vite emit several different messages for a failed lazy chunk;
+    // any of them needs a real reload rather than an immediate re-throw.
+    if (
+      /ChunkLoadError|Loading chunk|Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Failed to fetch.*chunk/i.test(
+        msg,
+      )
+    ) {
       window.location.reload();
       return;
     }
@@ -102,7 +116,7 @@ export function RouteErrorBoundary({ children }: { children: ReactNode }) {
 
   return (
     <Boundary
-      key={location.pathname}
+      resetKey={location.pathname}
       title={t.errUnexpected}
       body={t.errUnknown}
       retryLabel={t.retry}

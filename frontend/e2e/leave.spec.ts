@@ -4,9 +4,7 @@
 // cross-org blind. No mocks.
 
 import { expect, test } from './error-telemetry';
-import { readdir, readFile } from 'node:fs/promises';
-import path from 'node:path';
-import { getInboxDir, loginUI, loginWithRetry, seedOrg } from './helpers';
+import { loginUI, loginWithRetry, seedOrg, waitForInboxFileMatching } from './helpers';
 
 const API = (process.env.E2E_API_URL ?? 'http://127.0.0.1:5199/api/v1');
 
@@ -27,15 +25,11 @@ async function inboxToken(
   email: string,
   marker: 'Accept-Token' | 'Token',
 ): Promise<string> {
-  const inbox = await getInboxDir(request);
-  const files = (await readdir(inbox)).filter((f) => f.startsWith(prefix)).sort();
-  for (let i = files.length - 1; i >= 0; i--) {
-    const text = await readFile(path.join(inbox, files[i]), 'utf8');
-    if (!text.includes(`To: ${email}`)) continue;
-    const match = new RegExp(`${marker}: (\\S+)`).exec(text);
-    if (match) return match[1];
-  }
-  throw new Error(`No ${prefix} token for ${email}`);
+  const { text } = await waitForInboxFileMatching(request, (name, body) =>
+    name.startsWith(prefix) && body.includes(`To: ${email}`) ? body : null);
+  const match = new RegExp(`${marker}: (\\S+)`).exec(text);
+  if (!match) throw new Error(`No ${marker} token for ${email}`);
+  return match[1];
 }
 
 test('Journey S: request, submit, approve with a note; no self-approval', async ({ page, request }) => {

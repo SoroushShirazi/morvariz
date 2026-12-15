@@ -425,7 +425,8 @@ public sealed class FinanceService(
             return Result<ClinicStatement>.Fail(Errors.NotFound("clinic", clinicId.ToString()));
         // All invoices, newest first (cap 500: statements are point-in-time reads;
         // clinics above that need date-bounded statements — recorded, not silently cut).
-        var result = await invoices.SearchAsync(ctx.OrgId, null, clinicId, null, 1, 500, ct);
+        var scopedBranch = BranchScope.IsScoped(ctx) ? ctx.BranchId : null;
+        var result = await invoices.SearchAsync(ctx.OrgId, null, clinicId, null, 1, 500, ct, branchId: scopedBranch);
         var lines = new List<StatementLine>();
         foreach (var invoice in result.Items.OrderByDescending(i => i.CreatedAtUtc))
         {
@@ -474,7 +475,8 @@ public sealed class FinanceService(
         // Currency map keys are case-insensitive (OrdinalIgnoreCase) and bucket keys are
         // upper-normalized, so mixed-case currency rows collapse into a single bucket per
         // (week, currency) instead of splitting "USD"/"usd" into phantom buckets.
-        var result = await invoices.SearchAsync(ctx.OrgId, null, clinicId, null, 1, 500, ct);
+        var forecastBranch = BranchScope.IsScoped(ctx) ? ctx.BranchId : null;
+        var result = await invoices.SearchAsync(ctx.OrgId, null, clinicId, null, 1, 500, ct, branchId: forecastBranch);
         var collected = new Dictionary<string, decimal>(StringComparer.OrdinalIgnoreCase);
         var overdue = new List<ForecastLine>();
         var buckets = new Dictionary<(DateOnly Week, string Currency), List<ForecastLine>>();

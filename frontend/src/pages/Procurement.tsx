@@ -32,6 +32,7 @@ import {
   useMutation,
 } from '../components/ui';
 import { useApi } from '../components/useApi';
+import { usePermissions } from '../auth/usePermissions';
 
 /** A 403 from a procurement endpoint is a permission denial (missing
  *  procurement.* scope), never a generic fetch failure. Callers render the
@@ -777,6 +778,8 @@ function SupplierReconciliation({ supplierId }: { supplierId: string }) {
 
 function SupplyTab({ orgId }: { orgId: string }) {
   const { t } = useLang();
+  const permissions = usePermissions(orgId);
+  const can = permissions.can;
   const avail = useApi<{ itemId: string; sku: string; onHand: number; reserved: number; availableNet: number; openRequestQty: number; outstandingOrderQty: number; batchCount: number; expiringBatches: number; note: string }[]>(`/orgs/${orgId}/material-availability`);
   const risk = useApi<{ key: string; label: string; basis: string; count: number }[]>(`/orgs/${orgId}/supply-risk`);
   const mutation = useMutation();
@@ -786,6 +789,13 @@ function SupplyTab({ orgId }: { orgId: string }) {
   const [qty, setQty] = useState('');
   const [lot, setLot] = useState('');
   const qtyInvalid = qty.trim() !== '' && !(Number(qty) > 0);
+  const orders = useApi<{ items: PurchaseOrder[]; total: number }>(
+    permissions.ready && can('procurement.request') ? `/orgs/${orgId}/purchase-orders?page=1&pageSize=200` : null,
+  );
+  const locations = useApi<{ locationId: string; name: string; isActive: boolean }[]>(
+    permissions.ready && can('inventory.read') ? `/orgs/${orgId}/inventory/locations?isActive=true` : null,
+  );
+  const selectedOrder = (orders.data?.items ?? []).find((o) => o.orderId === orderId);
 
   return (
     <div className="flex flex-col gap-4">
@@ -845,13 +855,28 @@ function SupplyTab({ orgId }: { orgId: string }) {
           }}
         >
           <Field label={t.ex_orders}>
-            <TextInput value={orderId} onChange={(e) => setOrderId(e.target.value)} dir="ltr" className="tnum" maxLength={64} />
+            <Select value={orderId} onChange={(e) => { setOrderId(e.target.value); setLineId(''); }} disabled={!permissions.ready || orders.loading}>
+              <option value="">—</option>
+              {(orders.data?.items ?? []).filter((o) => o.status === 'Sent' || o.status === 'PartiallyReceived').map((o) => (
+                <option key={o.orderId} value={o.orderId}>{o.orderNumber} · {o.supplierName}</option>
+              ))}
+            </Select>
           </Field>
-          <Field label={t.ex_itemId}>
-            <TextInput value={lineId} onChange={(e) => setLineId(e.target.value)} dir="ltr" className="tnum" maxLength={64} />
+          <Field label={t.su_line}>
+            <Select value={lineId} onChange={(e) => setLineId(e.target.value)} disabled={!selectedOrder}>
+              <option value="">—</option>
+              {(selectedOrder?.lines ?? []).map((l) => (
+                <option key={l.lineId} value={l.lineId}>{l.itemSku} · {l.itemName} ({l.quantityReceived}/{l.quantityOrdered})</option>
+              ))}
+            </Select>
           </Field>
           <Field label={t.ex_locationId}>
-            <TextInput value={locationId} onChange={(e) => setLocationId(e.target.value)} dir="ltr" className="tnum" maxLength={64} />
+            <Select value={locationId} onChange={(e) => setLocationId(e.target.value)} disabled={!permissions.ready || locations.loading}>
+              <option value="">—</option>
+              {(locations.data ?? []).filter((l) => l.isActive).map((l) => (
+                <option key={l.locationId} value={l.locationId}>{l.name}</option>
+              ))}
+            </Select>
           </Field>
           <QuantityEditor label={t.ex_quantity} value={qty} onChange={setQty} invalid={qtyInvalid} />
           <Field label={t.lot}>

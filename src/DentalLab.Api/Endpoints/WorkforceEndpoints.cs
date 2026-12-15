@@ -146,6 +146,16 @@ public static class WorkforceEndpoints
             })
             .WithName("ListAssessments").RequireAuthorization("perm:users.read");
 
+        wf.MapGet("/assessments", async (
+                bool? pendingOnly, AssessmentService service, HttpContext http, CancellationToken ct) =>
+            {
+                var ctx = Ctx(http);
+                if (ctx is null) return Fail(DomainErrors.AuthenticationFailed(), http);
+                var outcome = await service.ListAsync(ctx, pendingOnly == true, ct);
+                return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
+            })
+            .WithName("ListOrgAssessments").RequireAuthorization("perm:users.read");
+
         wf.MapPost("/assessments", async (
                 CreateAssessmentRequest dto, AssessmentService service, HttpContext http, CancellationToken ct) =>
             {

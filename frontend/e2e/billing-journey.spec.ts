@@ -5,7 +5,7 @@
 // No mocks: every step hits the running API and persists in SQL Server.
 
 import { expect, test } from './error-telemetry';
-import { loginUI, loginWithRetry, seedOrg } from './helpers';
+import { approveQualityRelease, loginUI, loginWithRetry, seedOrg } from './helpers';
 
 const API = (process.env.E2E_API_URL ?? 'http://127.0.0.1:5199/api/v1');
 
@@ -55,10 +55,12 @@ test('billing journey: case to cash to proof of delivery with printable PDF', as
       },
     })
   ).json()) as { caseId: string };
-  for (const step of ['submit', 'accept', 'complete']) {
+  for (const step of ['submit', 'accept']) {
     expect(await (await request.post(`${API}/cases/${created.caseId}/${step}`, { headers: auth })).status(), step,
     ).toBe(200);
   }
+  await approveQualityRelease(request, auth, created.caseId);
+  expect(await (await request.post(`${API}/cases/${created.caseId}/complete`, { headers: auth })).status()).toBe(200);
 
   // 3. Invoice: 2 x 150 = 300, issued with a due date inside the forecast window.
   const due = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);

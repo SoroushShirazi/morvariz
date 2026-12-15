@@ -58,7 +58,8 @@ public sealed record IntakePermissions(
     bool CanReview,
     bool CanAccept,
     bool CanClarify,
-    bool CanViewAssets);
+    bool CanViewAssets,
+    bool CanDownloadAssets = false);
 
 public sealed record IntakeDetail(
     CaseDetails Case,

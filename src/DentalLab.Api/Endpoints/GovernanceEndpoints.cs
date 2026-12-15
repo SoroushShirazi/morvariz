@@ -51,7 +51,7 @@ public static class GovernanceEndpoints
             {
                 var ctx = Ctx(http);
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
-                var outcome = await service.CreateBranchAsync(ctx, dto.Name, ct);
+                var outcome = await service.CreateBranchAsync(ctx, dto.Name, ct, dto.Code);
                 return outcome.IsSuccess
                     ? Results.Created($"/api/v1/orgs/{orgId}/branches/{outcome.Value}", new { branchId = outcome.Value })
                     : Fail(outcome.Error, http);
@@ -138,11 +138,11 @@ public static class GovernanceEndpoints
             .AddEndpointFilter<ValidationFilter<InviteRequest>>();
 
         orgs.MapGet("/{orgId:guid}/invitations", async (
-                Guid orgId, MembershipService service, HttpContext http, CancellationToken ct) =>
+                Guid orgId, bool? includeAll, MembershipService service, HttpContext http, CancellationToken ct) =>
             {
                 var ctx = Ctx(http);
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
-                var outcome = await service.ListPendingInvitationsAsync(ctx, ct);
+                var outcome = await service.ListInvitationsAsync(ctx, includeAll == true, ct);
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
             })
             .WithName("ListInvitations").RequireAuthorization("perm:users.invite");
@@ -326,6 +326,16 @@ public static class GovernanceEndpoints
         // Effective-permissions attribution (read-only): which roles grant each
         // of the member's permissions, and whether ownership alone grants them.
         // Same users.read gate and blind 404 as the roster — no data leaks.
+        app.MapGet("/api/v1/me/permissions", async (
+                MembershipService service, HttpContext http, CancellationToken ct) =>
+            {
+                var ctx = Ctx(http);
+                if (ctx is null) return Fail(DomainErrors.AuthenticationFailed(), http);
+                var outcome = await service.GetOwnPermissionsAsync(ctx, ct);
+                return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
+            })
+            .WithName("GetMyPermissions").RequireAuthorization();
+
         members.MapGet("/{id:guid}/effective-permissions", async (
                 Guid id, MembershipService service, HttpContext http, CancellationToken ct) =>
             {

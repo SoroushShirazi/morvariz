@@ -547,7 +547,7 @@ public sealed class BrandingService(
             return Result<BrandedEmailPreview>.Fail(Errors.Validation(
                 "Template must be invite, reset or confirm."));
         var l = (lang ?? "en").Trim().ToLowerInvariant();
-        if (l is not ("fa" or "en")) l = "en";
+        if (l is not ("fa" or "en" or "ar" or "de")) l = "en";
 
         string display = org.LegalName;
         string? emailIdentity = null;

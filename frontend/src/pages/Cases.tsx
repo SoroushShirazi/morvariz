@@ -12,6 +12,7 @@ import { Bookmark, ChevronDown, Columns3, Download, Inbox, Search, SlidersHorizo
 import { ApiError, api } from '../api/client';
 import { useAuth } from '../auth/session';
 import { useLang, tx } from '../i18n/lang';
+import { formatDate } from '../i18n/format';
 import { Button, ErrorBox, Field, FwdArrow, Page, Pager, Pill, Section, Select, StatusText, TextInput, parsePageSize } from '../components/ui';
 import { Button as UiButton } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
@@ -295,7 +296,7 @@ function caseStatusTone(status: string): 'ok' | 'warn' | 'err' | 'info' | 'mute'
 }
 
 export function CasesPage() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { orgId } = useParams();
   const [params, setParams] = useSearchParams();
   // URL-persisted list filters (Queue/Desk pattern): shareable, refresh-safe.
@@ -316,16 +317,23 @@ export function CasesPage() {
   const page = Math.max(1, Number(params.get('page') ?? 1) || 1);
   const [size, setSize] = useState(() => parsePageSize(params.get('size')));
 
+  const CLOSED_STATUSES = ['Rejected', 'Cancelled', 'Completed'];
+
   function commitFilters(nextPage = 1, overrides?: { q?: string; status?: string; priority?: string; clinicId?: string; assignedTo?: string; due?: string; sort?: string; includeClosed?: boolean; size?: number }) {
+    const nextStatus = overrides?.status !== undefined ? overrides.status : status;
     const v = {
       q: overrides?.q !== undefined ? overrides.q : q,
-      status: overrides?.status !== undefined ? overrides.status : status,
+      status: nextStatus,
       priority: overrides?.priority !== undefined ? overrides.priority : priority,
       clinicId: overrides?.clinicId !== undefined ? overrides.clinicId : clinicFilter,
       assignedTo: overrides?.assignedTo !== undefined ? overrides.assignedTo : assignee,
       due: overrides?.due !== undefined ? overrides.due : due,
       sort: overrides?.sort !== undefined ? overrides.sort : sort,
-      includeClosed: overrides?.includeClosed !== undefined ? overrides.includeClosed : showClosed,
+      // The server excludes closed cases unless includeClosed is set; picking a
+      // closed-status pill must therefore imply it instead of returning empty.
+      includeClosed: CLOSED_STATUSES.includes(nextStatus)
+        ? true
+        : overrides?.includeClosed !== undefined ? overrides.includeClosed : showClosed,
       size: overrides?.size !== undefined ? overrides.size : size,
     };
     const next = new URLSearchParams();
@@ -348,7 +356,10 @@ export function CasesPage() {
   }
 
   function applySelect(patch: { status?: string; priority?: string; clinicId?: string; assignedTo?: string; due?: string; sort?: string }) {
-    if (patch.status !== undefined) setStatus(patch.status);
+    if (patch.status !== undefined) {
+      setStatus(patch.status);
+      if (CLOSED_STATUSES.includes(patch.status)) setShowClosed(true);
+    }
     if (patch.priority !== undefined) setPriority(patch.priority);
     if (patch.clinicId !== undefined) setClinicFilter(patch.clinicId);
     if (patch.assignedTo !== undefined) setAssignee(patch.assignedTo);
@@ -688,7 +699,7 @@ export function CasesPage() {
     const meta = dueMeta(c);
     if (meta) return <Pill tone={meta.tone}>{meta.label}</Pill>;
     if (!c.dueDate) return <span className="text-xs st-faint">—</span>;
-    return <span className="tnum text-xs">{c.dueDate}</span>;
+    return <span className="tnum text-xs">{formatDate(c.dueDate, lang)}</span>;
   }
 
   const showClinicColumn = caseCols.some((col) => col.id === 'clinic');
@@ -1713,7 +1724,7 @@ export function CasesPage() {
                 {row.dentistName ? (<><dt className="st-mute">{t.dentist}</dt><dd className="truncate">{row.dentistName}</dd></>) : null}
                 <dt className="st-mute">{t.assignee}</dt>
                 <dd className="truncate">{memberName(row.assignedMembershipId)}</dd>
-                {row.dueDate ? (<><dt className="st-mute">{t.dueDate}</dt><dd className="tnum">{row.dueDate}</dd></>) : null}
+                {row.dueDate ? (<><dt className="st-mute">{t.dueDate}</dt><dd className="tnum">{formatDate(row.dueDate, lang)}</dd></>) : null}
               </dl>
             </QuickInspector>
           );

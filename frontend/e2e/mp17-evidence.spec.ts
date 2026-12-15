@@ -5,7 +5,7 @@ import { expect, test } from './error-telemetry';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { getInboxDir, loginUI, loginWithRetry, seedOrg } from './helpers';
+import { loginUI, loginWithRetry, seedOrg, waitForInboxFileMatching } from './helpers';
 
 const API = (process.env.E2E_API_URL ?? 'http://127.0.0.1:5199/api/v1');
 const EVIDENCE = '../docs/product/collaborative-review/evidence';
@@ -30,15 +30,12 @@ async function inboxToken(
   email: string,
   marker: string,
 ): Promise<string> {
-  const inbox = await getInboxDir(request);
-  const files = (await readdir(inbox)).filter((f) => f.startsWith(prefix)).sort();
-  for (let i = files.length - 1; i >= 0; i--) {
-    const text = await readFile(path.join(inbox, files[i]), 'utf8');
-    if (!text.includes(`To: ${email}`)) continue;
-    const match = new RegExp(`${marker}: (\\S+)`).exec(text);
-    if (match) return match[1];
-  }
-  throw new Error(`No ${prefix} token for ${email}`);
+  const pattern = new RegExp(`${marker}: (\\S+)`);
+  const { text } = await waitForInboxFileMatching(request, (name, body) =>
+    name.startsWith(prefix) && body.includes(`To: ${email}`) && pattern.test(body) ? body : null);
+  const match = pattern.exec(text);
+  if (!match) throw new Error(`No ${prefix} token for ${email}`);
+  return match[1];
 }
 
 async function seed(request: import('@playwright/test').APIRequestContext, tag: string) {

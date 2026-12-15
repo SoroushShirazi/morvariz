@@ -375,3 +375,40 @@ export async function reloadWithSession(page: Page, login: () => Promise<void>):
     await page.goto(url);
   }
 }
+
+/** Record an approved quality release (inspection -> observation -> review ->
+ *  release request -> approve). Physical shipment creation/dispatch requires
+ *  this chain on the server, so journey specs that complete a case and ship it
+ *  must record the same evidence a real user does. */
+export async function approveQualityRelease(
+  request: APIRequestContext,
+  auth: Record<string, string>,
+  caseId: string,
+): Promise<void> {
+  const post = async (url: string, data: unknown): Promise<Record<string, unknown>> => {
+    const res = await request.post(`${API}${url}`, {
+      headers: { ...auth, 'Content-Type': 'application/json' },
+      data: JSON.stringify(data),
+    });
+    if (!res.ok()) throw new Error(`POST ${url} -> ${res.status()}: ${(await res.text()).slice(0, 300)}`);
+    const text = await res.text();
+    return text ? (JSON.parse(text) as Record<string, unknown>) : {};
+  };
+  const inspection = await post(`/cases/${caseId}/inspections`, {
+    taskId: null, verdict: 'Pass', reason: 'E2E final conformity check',
+    templateId: null, templateRevisionNumber: null,
+  });
+  const inspectionId = String(inspection.inspectionId);
+  await post(`/cases/${caseId}/inspections/${inspectionId}/observations`, {
+    item: 'final-conformity', observedValue: 'Visual and dimensional check complete',
+    unit: null, reference: 'E2E synthetic fixture - not a laboratory requirement',
+    result: 'Pass', evidenceAssetId: null,
+  });
+  await post(`/quality/inspections/${inspectionId}/review`, {
+    decision: 'Approve', note: 'Independent review: result and evidence verified.',
+  });
+  const release = await post(`/cases/${caseId}/quality-releases`, { note: 'E2E release request' });
+  await post(`/quality/releases/${String(release.releaseId)}/decision`, {
+    decision: 'Approve', note: 'E2E release approved',
+  });
+}

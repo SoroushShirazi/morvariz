@@ -6,7 +6,7 @@
 // Studio stays lazy too: three.js ships ONLY to that route.
 
 import { Suspense, lazy, type ComponentType } from 'react';
-import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useParams } from 'react-router';
+import { BrowserRouter, Link, Navigate, Route, Routes, useParams } from 'react-router';
 import { AuthProvider } from './auth/session';
 import { Gate, RequireSession } from './auth/gate';
 import { LangProvider, useLang } from './i18n/lang';
@@ -15,6 +15,7 @@ import { DisplayPrefsProvider } from './theme/display';
 import { AppShell } from './components/layout';
 import { LoadingScreen } from './components/ui/loading-screen';
 import { RouteErrorBoundary } from './components/RouteErrorBoundary';
+import { BrandingProvider } from './branding/BrandingContext';
 
 /**
  * Turns a named export into a lazy route component.
@@ -212,14 +213,7 @@ function OrgNotFound() {
   );
 }
 
-function KeyedBoundary({ children }: { children: React.ReactNode }) {
-  const location = useLocation();
-  // Remount per route only: query-only changes (filters, sort, pagination)
-  // must NOT discard page state (open disclosures, wizard drafts, scroll).
-  // Error clearing on nav is still guaranteed by RouteErrorBoundary, which
-  // is itself keyed on pathname.
-  return <RouteErrorBoundary key={location.pathname}>{children}</RouteErrorBoundary>;
-}
+
 
 export function App() {
   return (
@@ -230,8 +224,10 @@ export function App() {
             <BrowserRouter>
               {/* Boundary sits outside Suspense so a failed page chunk (or a
                   crash inside a page) shows a recoverable message, not a blank
-                  document. It remounts per route, clearing the error on nav. */}
-              <KeyedBoundary>
+                  document. It clears on nav without remounting the shell; the
+                  shell also wraps its own outlet boundary so a page crash keeps
+                  navigation usable. */}
+              <RouteErrorBoundary>
                 <Suspense fallback={<LoadingScreen variant="boot" />}>
                   <Routes>
                   {/* Product shell entry: authenticated members land in their
@@ -250,7 +246,9 @@ export function App() {
                     path="/portal"
                     element={
                       <RequireSession>
-                        <PortalShell />
+                        <BrandingProvider>
+                          <PortalShell />
+                        </BrandingProvider>
                       </RequireSession>
                     }
                   >
@@ -380,7 +378,7 @@ export function App() {
                   <Route path="*" element={<Navigate to="/gate" replace />} />
                 </Routes>
                 </Suspense>
-              </KeyedBoundary>
+              </RouteErrorBoundary>
             </BrowserRouter>
           </AuthProvider>
         </DisplayPrefsProvider>

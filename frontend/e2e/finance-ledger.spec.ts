@@ -102,35 +102,36 @@ test('invoice ledger lists, filters, and deep-links across the org', async ({ pa
   page.on('pageerror', (error) => errors.push(String(error)));
   await page.goto(`/org/${seed.orgId}/finance`);
   const ledger = page.locator('section', { has: page.getByRole('heading', { name: 'Invoices' }) });
-  await expect(ledger).toBeVisible({ timeout: 15000 });
-  await expect(ledger.getByText(inv1.invoiceNumber).first()).toBeVisible({ timeout: 15000 });
-  await expect(ledger.getByText(inv2.invoiceNumber).first()).toBeVisible();
+  const ledgerTable = ledger.getByRole('table');
+  await expect(ledgerTable).toBeVisible({ timeout: 15000 });
+  await expect(ledgerTable.getByText(inv1.invoiceNumber).first()).toBeVisible({ timeout: 15000 });
+  await expect(ledgerTable.getByText(inv2.invoiceNumber).first()).toBeVisible();
 
   // Status filter narrows to the issued invoice and commits to the URL.
   await ledger.getByLabel('Status').selectOption('Issued');
   await ledger.getByRole('button', { name: 'Apply' }).click();
   await expect(page).toHaveURL(/invStatus=Issued/);
-  await expect(ledger.getByText(inv1.invoiceNumber).first()).toBeVisible({ timeout: 15000 });
-  await expect(ledger.getByText(inv2.invoiceNumber)).toHaveCount(0);
+  await expect(ledgerTable.getByText(inv1.invoiceNumber).first()).toBeVisible({ timeout: 15000 });
+  await expect(ledgerTable.getByText(inv2.invoiceNumber)).toHaveCount(0);
 
   // Clinic filter on the issued set: the other clinic hides the row.
   await ledger.getByLabel('Clinics').selectOption(second.clinicId);
   await ledger.getByRole('button', { name: 'Apply' }).click();
   await expect(page).toHaveURL(/invClinic=/);
-  await expect(ledger.getByText(inv1.invoiceNumber)).toHaveCount(0);
+  await expect(ledgerTable.getByText(inv1.invoiceNumber)).toHaveCount(0);
 
   // Back to the full ledger: case deep-link navigates to the real case.
   await ledger.getByLabel('Status').selectOption('');
   await ledger.getByLabel('Clinics').selectOption('');
   await ledger.getByRole('button', { name: 'Apply' }).click();
-  await expect(ledger.getByText(inv2.invoiceNumber).first()).toBeVisible({ timeout: 15000 });
-  await ledger.locator(`a[href$="/cases/${second.caseId}"]`).first().click();
+  await expect(ledgerTable.getByText(inv2.invoiceNumber).first()).toBeVisible({ timeout: 15000 });
+  await ledgerTable.locator(`a[href$="/cases/${second.caseId}"]`).first().click();
   await expect(page).toHaveURL(new RegExp(`/org/${seed.orgId}/cases/${second.caseId}`));
 
   // The filtered view survives reload.
   await page.goto(`/org/${seed.orgId}/finance?invStatus=Issued`);
   await reloadWithSession(page, () => loginUI(page, seed.email, seed.password));
-  const ledgerAfter = page.locator('section', { has: page.getByRole('heading', { name: 'Invoices' }) });
+  const ledgerAfter = page.locator('section', { has: page.getByRole('heading', { name: 'Invoices' }) }).getByRole('table');
   await expect(ledgerAfter.getByText(inv1.invoiceNumber).first()).toBeVisible({ timeout: 15000 });
   await expect(ledgerAfter.getByText(inv2.invoiceNumber)).toHaveCount(0);
   expect(errors, 'console pageerrors').toEqual([]);

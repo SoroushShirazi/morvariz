@@ -4,7 +4,7 @@
 // every figure traces to a seeded record.
 
 import { expect, test } from './error-telemetry';
-import { loginUI, loginWithRetry, seedOrg } from './helpers';
+import { approveQualityRelease, loginUI, loginWithRetry, seedOrg } from './helpers';
 
 const API = (process.env.E2E_API_URL ?? 'http://127.0.0.1:5199/api/v1');
 
@@ -59,8 +59,10 @@ test('clinic intelligence aggregates cases, deliveries, feedback, and balance', 
   };
   const openId = await mkCase(`o${Date.now() % 100000}`);
   const doneId = await mkCase(`d${Date.now() % 100000}`);
+  await approveQualityRelease(request, auth, doneId);
   expect(await (await request.post(`${API}/cases/${doneId}/complete`, { headers: auth })).status()).toBe(200);
   const failId = await mkCase(`f${Date.now() % 100000}`);
+  await approveQualityRelease(request, auth, failId);
   expect(await (await request.post(`${API}/cases/${failId}/complete`, { headers: auth })).status()).toBe(200);
 
   // On-time delivery + 5-star feedback on the completed case.

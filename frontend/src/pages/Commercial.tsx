@@ -2102,6 +2102,11 @@ function EvaluateTab({ t, orgId, lang }: { t: Dict; orgId: string; lang: Lang })
             <div className="tnum mt-3 border-t border-[var(--border)] pt-2 text-sm font-bold">
               {t.coListAmount}: {formatMoney(preview.subtotal, preview.currency, lang)}
             </div>
+            {preview.estimatedDiscountTotal > 0 ? (
+              <div className="tnum mt-1 text-sm st-mute">
+                {t.coDiscountTotal}: {formatMoney(preview.estimatedDiscountTotal, preview.currency, lang)}
+              </div>
+            ) : null}
             <p className="mt-2 text-xs st-faint">{t.coPreviewNote}</p>
           </div>
         ) : null}

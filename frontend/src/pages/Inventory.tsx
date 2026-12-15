@@ -1462,6 +1462,7 @@ interface TransferDraft {
   fromLocationId: string;
   toLocationId: string;
   qty: string;
+  lot: string;
 }
 type LedgerAction = 'receive' | 'opening' | 'adjust' | 'transfer';
 
@@ -1470,7 +1471,7 @@ const EMPTY_RECEIPT: ReceiptDraft = {
 };
 const EMPTY_OPENING: OpeningDraft = { itemId: '', locationId: '', qty: '' };
 const EMPTY_ADJUST: AdjustDraft = { itemId: '', locationId: '', qty: '', reason: '' };
-const EMPTY_TRANSFER: TransferDraft = { itemId: '', fromLocationId: '', toLocationId: '', qty: '' };
+const EMPTY_TRANSFER: TransferDraft = { itemId: '', fromLocationId: '', toLocationId: '', qty: '', lot: '' };
 
 function StockActionSection(props: {
   items: ReturnType<typeof useApi<{ items: StockItem[]; total: number }>>;
@@ -1522,14 +1523,16 @@ function StockActionSection(props: {
   // Field-level validation state (no dialog round-trip for obvious mistakes).
   const receiptQtyInvalid = receipt.qty.trim() !== '' && !(Number(receipt.qty) > 0);
   const openingQtyInvalid = opening.qty.trim() !== '' && !(Number(opening.qty) > 0);
-  const adjustQtyInvalid = adjust.qty.trim() !== '' && !(Number(adjust.qty) > 0);
+  // Adjustments are signed corrections: the API accepts any non-zero value.
+  const adjustQtyInvalid = adjust.qty.trim() !== '' && (!Number.isFinite(Number(adjust.qty)) || Number(adjust.qty) === 0);
   const adjustReasonInvalid = adjust.reason.trim() !== '' && adjust.reason.trim().length < 3;
   const transferQtyInvalid = transfer.qty.trim() !== '' && !(Number(transfer.qty) > 0);
 
   const receiptReady = receipt.itemId !== '' && receipt.locationId !== '' && Number(receipt.qty) > 0;
   const openingReady = opening.itemId !== '' && opening.locationId !== '' && Number(opening.qty) > 0;
   const adjustReady =
-    adjust.itemId !== '' && adjust.locationId !== '' && Number(adjust.qty) > 0 && adjust.reason.trim().length >= 3;
+    adjust.itemId !== '' && adjust.locationId !== '' && Number.isFinite(Number(adjust.qty))
+    && Number(adjust.qty) !== 0 && adjust.reason.trim().length >= 3;
   const transferReady =
     transfer.itemId !== '' &&
     transfer.fromLocationId !== '' &&
@@ -1574,7 +1577,8 @@ function StockActionSection(props: {
       fromLocationId: transfer.fromLocationId,
       toLocationId: transfer.toLocationId,
       quantity: Number(transfer.qty),
-    }, () => setTransfer((prev) => ({ ...prev, qty: '', toLocationId: '' })));
+      lot: transfer.lot.trim() || null,
+    }, () => setTransfer((prev) => ({ ...prev, qty: '', toLocationId: '', lot: '' })));
   }
 
   return (
@@ -1754,7 +1758,7 @@ function StockActionSection(props: {
             />
             {adjustQtyInvalid ? (
               <span id="adjust-qty-err" role="alert" className="mt-1 block text-xs text-[var(--err)]">
-                <span className="tnum">{t.quantity} ≤ 0</span>
+                <span className="tnum">{t.quantity} ≠ 0</span>
               </span>
             ) : null}
           </Field>
@@ -1839,6 +1843,14 @@ function StockActionSection(props: {
                 </span>
               ) : null}
             </Field>
+            <Field label={t.lot}>
+              <TextInput
+                value={transfer.lot}
+                onChange={(e) => setTransfer((prev) => ({ ...prev, lot: e.target.value }))}
+                maxLength={50}
+                className="tnum"
+              />
+            </Field>
             <p className="tnum flex min-w-0 flex-wrap items-center gap-1.5 rounded-[var(--r-sm)] border border-dashed border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-2 text-xs sm:col-span-2 lg:col-span-4">
               <span className="font-semibold st-faint">{t.stockByLocation}</span>
               <span className="truncate font-semibold">{nameOf(transfer.fromLocationId) ?? '—'}</span>
@@ -1869,14 +1881,21 @@ function DirectConsumeSection({ orgId, items, locations, onChanged }: {
   // retry after a dropped response can never post twice.
   const { t } = useLang();
   const mutation = useMutation();
-  const tasks = useApi<{ items: { taskId: string; title: string }[]; total: number }>(
-    `/orgs/${orgId}/tasks?status=Open&page=1&pageSize=200`,
+  const tasks = useApi<{ items: { taskId: string; title: string; status?: string }[]; total: number }>(
+    `/orgs/${orgId}/tasks?page=1&pageSize=200`,
+  );
+  const activeTasks = (tasks.data?.items ?? []).filter(
+    (task) => !task.status || ['Open', 'InProgress', 'Blocked'].includes(task.status),
   );
   const [itemId, setItemId] = useState('');
   const [locationId, setLocationId] = useState('');
   const [taskId, setTaskId] = useState('');
+  const [lotId, setLotId] = useState('');
   const [qty, setQty] = useState('');
   const [reason, setReason] = useState('');
+  const lots = useApi<{ items: { lotId: string; lotNumber: string }[]; total: number }>(
+    itemId ? `/orgs/${orgId}/inventory-center/lots?itemId=${itemId}&status=Accepted&page=1&pageSize=100` : null,
+  );
 
   const ready = itemId !== '' && locationId !== '' && taskId !== '' && Number(qty) > 0;
   const qtyInvalid = qty.trim() !== '' && !(Number(qty) > 0);
@@ -1889,6 +1908,7 @@ function DirectConsumeSection({ orgId, items, locations, onChanged }: {
       locationId,
       quantity: Number(qty),
       taskId,
+      lotId: lotId || null,
       reason: reason.trim() || null,
       opKey: uuid(),
     };
@@ -1912,7 +1932,7 @@ function DirectConsumeSection({ orgId, items, locations, onChanged }: {
         <StockItemPicker
           label={t.stockItems}
           value={itemId}
-          onChange={setItemId}
+          onChange={(next) => { setItemId(next); setLotId(''); }}
           items={items}
           disabled={(items.data?.items.length ?? 0) === 0}
         />
@@ -1931,14 +1951,27 @@ function DirectConsumeSection({ orgId, items, locations, onChanged }: {
             onChange={setTaskId}
             placeholder={t.selectTask}
             emptyLabel={t.noResults}
-            disabled={tasks.loading || (tasks.data?.items.length ?? 0) === 0}
-            options={(tasks.data?.items ?? []).map((x) => ({ value: x.taskId, label: x.title }))}
+            disabled={tasks.loading || activeTasks.length === 0}
+            options={activeTasks.map((x) => ({ value: x.taskId, label: x.title }))}
           />
           <ListCapNote loaded={tasks.data?.items.length ?? 0} total={tasks.data?.total ?? 0} />
           {tasks.error ? (
             <div className="mt-1.5"><ErrorBox error={tasks.error} onRetry={tasks.refresh} /></div>
           ) : null}
         </div>
+        {itemId ? (
+          <div>
+            <Field label={t.lot}>
+              <Select value={lotId} onChange={(e) => setLotId(e.target.value)} aria-label={t.lot} disabled={lots.loading}>
+                <option value="">—</option>
+                {(lots.data?.items ?? []).map((lot) => (
+                  <option key={lot.lotId} value={lot.lotId}>{lot.lotNumber}</option>
+                ))}
+              </Select>
+            </Field>
+            {lots.error ? <div className="mt-1"><ErrorBox error={lots.error} onRetry={lots.refresh} /></div> : null}
+          </div>
+        ) : null}
         <Field label={t.quantity}>
           <TextInput
             type="number"

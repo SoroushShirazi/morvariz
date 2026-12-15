@@ -3,10 +3,8 @@
 // limited detail (no prices/internal fields), and other-clinic cases are a
 // blind error — never leaked data. Real UI + real API.
 
-import { readdir, readFile } from 'node:fs/promises';
-import path from 'node:path';
 import { expect, test } from './error-telemetry';
-import { getInboxDir, loginUI, loginWithRetry, seedOrg } from './helpers';
+import { loginUI, loginWithRetry, seedOrg, waitForInboxFileMatching } from './helpers';
 
 const API = (process.env.E2E_API_URL ?? 'http://127.0.0.1:5199/api/v1');
 
@@ -14,9 +12,11 @@ async function inviteToken(
   request: import('@playwright/test').APIRequestContext,
   invitationId: string,
 ): Promise<string> {
-  const inbox = await getInboxDir(request);
   const file = `invite-${invitationId.replace(/-/g, '')}.txt`;
-  const text = await readFile(path.join(inbox, file), 'utf8');
+  // Delivery is asynchronous (broker + worker poll); poll via the shared
+  // inbox helper instead of racing the first write.
+  const { text } = await waitForInboxFileMatching(request, (name, body) =>
+    name === file ? body : null);
   const match = /Accept-Token: (\S+)/.exec(text);
   if (!match) throw new Error(`No accept token in ${file}`);
   return match[1];
@@ -120,6 +120,31 @@ test('dentist portal shows only my clinic cases with limited fields', async ({ p
   await page.goto(`/portal/cases/${caseA.caseId}`);
   await expect(page.getByRole('heading', { name: 'Shipments' })).toBeVisible({ timeout: 15000 });
   await expect(page.getByText('No shipments yet.')).toBeVisible();
+  // Terminal cases lock portal writes, so the dentist replies while the case
+  // is still active (before completion/dispatch).
+  await page.getByPlaceholder(/Write your reply/).fill('Thanks — please hurry the shade try-in.');
+  await page.getByRole('button', { name: 'Send', exact: true }).click();
+  await expect(page.getByText('Thanks — please hurry the shade try-in.')).toBeVisible({ timeout: 15000 });
+  await expect(page.getByText('You', { exact: true })).toBeVisible();
+  // Physical dispatch requires an approved quality release (inspection →
+  // observation → review → release request → approve).
+  const inspectionId = (await api<{ inspectionId: string }>(
+    'POST', `/cases/${caseA.caseId}/inspections`,
+    { taskId: null, verdict: 'Pass', reason: 'E2E final conformity check', templateId: null, templateRevisionNumber: null },
+  )).inspectionId;
+  await api('POST', `/cases/${caseA.caseId}/inspections/${inspectionId}/observations`, {
+    item: 'final-conformity', observedValue: 'Visual and dimensional check complete', unit: null,
+    reference: 'E2E synthetic fixture - not a laboratory requirement', result: 'Pass', evidenceAssetId: null,
+  });
+  await api('POST', `/quality/inspections/${inspectionId}/review`, {
+    decision: 'Approve', note: 'Independent review: result and evidence verified.',
+  });
+  const releaseId = (await api<{ releaseId: string }>(
+    'POST', `/cases/${caseA.caseId}/quality-releases`, { note: 'E2E release request' },
+  )).releaseId;
+  await api('POST', `/quality/releases/${releaseId}/decision`, {
+    decision: 'Approve', note: 'E2E release approved',
+  });
   await api('POST', `/cases/${caseA.caseId}/complete`);
   const draft = await api<{ shipmentId: string }>('POST', `/orgs/${seed.orgId}/shipments`, { caseId: caseA.caseId });
   await api('POST', `/shipments/${draft.shipmentId}/ready`);
@@ -127,11 +152,7 @@ test('dentist portal shows only my clinic cases with limited fields', async ({ p
   await page.reload();
   await expect(page.getByText('TRK-E2E-1')).toBeVisible({ timeout: 15000 });
   await expect(page.getByText('CourierManual')).toBeVisible();
-
-  await page.getByPlaceholder('Write your reply…').fill('Thanks — please hurry the shade try-in.');
-  await page.getByRole('button', { name: 'Send', exact: true }).click();
-  await expect(page.getByText('Thanks — please hurry the shade try-in.')).toBeVisible({ timeout: 15000 });
-  await expect(page.getByText('You', { exact: true })).toBeVisible();
+  await expect(page.getByText('Thanks — please hurry the shade try-in.')).toBeVisible();
   await api('POST', `/cases/${caseA.caseId}/notes`, { body: 'On it — milling today.', kind: 'Message', replyToNoteId: null, attachmentAssetId: null });
   await page.reload();
   await expect(page.getByText('On it — milling today.')).toBeVisible({ timeout: 15000 });
@@ -177,6 +198,25 @@ test('portal dashboard, tracking stepper, files, and terminal lock', async ({ pa
   await api('POST', `/cases/${normal.caseId}/accept`);
   const done = await makeCase(`DONE-${Date.now()}`, 'Normal');
   await api('POST', `/cases/${done.caseId}/accept`);
+  // Physical dispatch requires an approved quality release (inspection →
+  // observation → independent review → release request → approve).
+  const inspectionId = (await api<{ inspectionId: string }>(
+    'POST', `/cases/${done.caseId}/inspections`,
+    { taskId: null, verdict: 'Pass', reason: 'E2E final conformity check', templateId: null, templateRevisionNumber: null },
+  )).inspectionId;
+  await api('POST', `/cases/${done.caseId}/inspections/${inspectionId}/observations`, {
+    item: 'final-conformity', observedValue: 'Visual and dimensional check complete', unit: null,
+    reference: 'E2E synthetic fixture - not a laboratory requirement', result: 'Pass', evidenceAssetId: null,
+  });
+  await api('POST', `/quality/inspections/${inspectionId}/review`, {
+    decision: 'Approve', note: 'Independent review: result and evidence verified.',
+  });
+  const releaseId = (await api<{ releaseId: string }>(
+    'POST', `/cases/${done.caseId}/quality-releases`, { note: 'E2E release request' },
+  )).releaseId;
+  await api('POST', `/quality/releases/${releaseId}/decision`, {
+    decision: 'Approve', note: 'E2E release approved',
+  });
   await api('POST', `/cases/${done.caseId}/complete`);
   const shipment = await api<{ shipmentId: string }>('POST', `/orgs/${seed.orgId}/shipments`, { caseId: done.caseId });
   await api('POST', `/shipments/${shipment.shipmentId}/ready`);
@@ -191,9 +231,7 @@ test('portal dashboard, tracking stepper, files, and terminal lock', async ({ pa
   const invite = await api<{ invitationId: string }>('POST', `/orgs/${seed.orgId}/invitations`, {
     email: dentistEmail, roleIds: [dentistRole], clinicId,
   });
-  const inbox = await getInboxDir(request);
-  const text = await readFile(path.join(inbox, `invite-${invite.invitationId.replace(/-/g, '')}.txt`), 'utf8');
-  const token = /Accept-Token: (\S+)/.exec(text)![1];
+  const token = await inviteToken(request, invite.invitationId);
   await api('POST', '/invitations/accept', { token, userName: `pdd${Date.now() % 100000}`, password: seed.password });
 
   const errors: string[] = [];
@@ -274,9 +312,7 @@ test('dentist creates, resumes, and submits an order through the portal wizard',
   const invite = await api<{ invitationId: string }>('POST', `/orgs/${seed.orgId}/invitations`, {
     email: dentistEmail, roleIds: [dentistRole], clinicId,
   });
-  const inbox = await getInboxDir(request);
-  const text = await readFile(path.join(inbox, `invite-${invite.invitationId.replace(/-/g, '')}.txt`), 'utf8');
-  const token = /Accept-Token: (\S+)/.exec(text)![1];
+  const token = await inviteToken(request, invite.invitationId);
   await api('POST', '/invitations/accept', { token, userName: `pod${Date.now() % 100000}`, password: seed.password });
 
   const errors: string[] = [];

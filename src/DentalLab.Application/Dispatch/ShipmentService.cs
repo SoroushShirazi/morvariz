@@ -11,6 +11,7 @@ using DentalLab.Application.Crm.Ports;
 using DentalLab.Application.Dispatch.Ports;
 using DentalLab.Application.Identity;
 using DentalLab.Application.Identity.Ports;
+using DentalLab.Application.Portal;
 using DentalLab.Domain.Cases;
 using DentalLab.Domain.Common;
 using DentalLab.Domain.Dispatch;
@@ -28,7 +29,8 @@ public sealed class ShipmentService(
     IAuditWriter audit,
     IUnitOfWork uow,
     IClock clock,
-    Integration.DeliveryService partnerEvents)
+    Integration.DeliveryService partnerEvents,
+    ICaseTrackingRealtimePublisher trackingRealtime)
 {
     public async Task<Result<ShipmentDetails>> CreateDraftAsync(
         MembershipContext ctx, Guid caseId, CancellationToken ct = default)
@@ -107,6 +109,7 @@ public sealed class ShipmentService(
 
         await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "shipment.created",
             "shipment", shipment.ShipmentId.ToString(), "success", detail: shipment.ShipmentNumber, ct: ct);
+        trackingRealtime.Publish(ctx.OrgId, shipment.ClinicId, shipment.CaseId, "shipment");
         return Result<ShipmentDetails>.Ok(await ToDetailsAsync(ctx.OrgId, shipment, ct));
     }
 
@@ -197,6 +200,7 @@ public sealed class ShipmentService(
         { return Result<ShipmentDetails>.Fail(Errors.Conflict("Shipment was modified concurrently; reload and retry.")); }
         await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "shipment.returned",
             "shipment", shipment.ShipmentId.ToString(), "success", detail: shipment.ShipmentNumber, ct: ct);
+        trackingRealtime.Publish(ctx.OrgId, shipment.ClinicId, shipment.CaseId, "shipment");
         return Result<ShipmentDetails>.Ok(await ToDetailsAsync(ctx.OrgId, shipment, ct));
     }
 
@@ -280,6 +284,9 @@ public sealed class ShipmentService(
             System.Text.Json.JsonSerializer.Serialize(new { shipmentNumber = shipment.ShipmentNumber, status = to.ToString() }), ct);
         await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), auditAction,
             "shipment", shipment.ShipmentId.ToString(), "success", detail: shipment.ShipmentNumber, ct: ct);
+        // Shipment transitions change the customer-visible tracking projection:
+        // send an opaque SSE hint so an open portal refreshes without reload.
+        trackingRealtime.Publish(ctx.OrgId, shipment.ClinicId, shipment.CaseId, "shipment");
         return Result<ShipmentDetails>.Ok(await ToDetailsAsync(ctx.OrgId, shipment, ct));
     }
 

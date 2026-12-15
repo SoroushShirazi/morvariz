@@ -1,7 +1,7 @@
 // Batch92: governance records — evidence dashboard plus scope, risks, changes,
 // controls, incidents, privacy, reviews. Labels only; no compliance claims.
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { useParams, useSearchParams } from 'react-router';
 import { api } from '../api/client';
@@ -248,9 +248,17 @@ export function RecordsPage() {
 function EvidenceTab({ orgId }: { orgId: string }) {
   const { t } = useLang();
   const ev = useApi<{ key: string; label: string; openCount: number; totalCount: number; state: string }[]>(`/orgs/${orgId}/governance/evidence`);
+  const scope = useApi<{ operatingJurisdictions: string; destinationJurisdictions: string | null; manufacturingLocation: string | null; legalManufacturerStatus: string; legalManufacturerNote: string | null }>(`/orgs/${orgId}/governance/scope`);
   const mutation = useMutation();
   const [jurisdictions, setJurisdictions] = useState('');
   const [touched, setTouched] = useState(false);
+  const [prefilled, setPrefilled] = useState(false);
+  useEffect(() => {
+    if (!prefilled && scope.data) {
+      setJurisdictions(scope.data.operatingJurisdictions ?? '');
+      setPrefilled(true);
+    }
+  }, [scope.data, prefilled]);
   const valid = jurisdictions.trim().length >= 2;
   const showError = touched && !valid;
 
@@ -262,8 +270,14 @@ function EvidenceTab({ orgId }: { orgId: string }) {
     await mutation.run(() =>
       api(`/orgs/${orgId}/governance/scope`, {
         method: 'POST',
-        body: JSON.stringify({ operatingJurisdictions: jurisdictions, destinationJurisdictions: null, manufacturingLocation: null, legalManufacturerStatus: 'Unassessed', legalManufacturerNote: null }),
-      }).then(() => setJurisdictions('')), ev.refresh);
+        body: JSON.stringify({
+          operatingJurisdictions: jurisdictions.trim(),
+          destinationJurisdictions: scope.data?.destinationJurisdictions ?? null,
+          manufacturingLocation: scope.data?.manufacturingLocation ?? null,
+          legalManufacturerStatus: scope.data?.legalManufacturerStatus || 'Unassessed',
+          legalManufacturerNote: scope.data?.legalManufacturerNote ?? null,
+        }),
+      }).then(() => scope.refresh()), ev.refresh);
   }
 
   return (
@@ -319,7 +333,7 @@ function RisksTab({ orgId }: { orgId: string }) {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [touched, setTouched] = useState(false);
-  const valid = identifier.trim().length > 0 && title.trim().length > 0;
+  const valid = identifier.trim().length >= 2 && title.trim().length >= 3 && description.trim().length >= 10;
   const showError = touched && !valid;
 
   async function create(event: FormEvent) {
@@ -383,7 +397,7 @@ function RisksTab({ orgId }: { orgId: string }) {
           />
         </Field>
         <Field label={t.reason}>
-          <TextInput value={description} onChange={(e) => setDescription(e.target.value)} maxLength={2000} />
+          <TextInput value={description} onChange={(e) => setDescription(e.target.value)} onBlur={() => setTouched(true)} maxLength={2000} className={touched && description.trim().length < 10 ? INVALID_INPUT : undefined} required aria-invalid={touched && description.trim().length < 10 ? true : undefined} />
         </Field>
         <div className="sm:col-span-3">
           <Button type="submit" disabled={mutation.busy || !valid}>{t.create}</Button>
@@ -401,7 +415,7 @@ function ChangesTab({ orgId }: { orgId: string }) {
   const [identifier, setIdentifier] = useState('');
   const [description, setDescription] = useState('');
   const [touched, setTouched] = useState(false);
-  const valid = identifier.trim().length > 0 && description.trim().length > 0;
+  const valid = identifier.trim().length >= 2 && description.trim().length >= 10;
   const showError = touched && !valid;
 
   async function create(event: FormEvent) {
@@ -445,9 +459,9 @@ function ChangesTab({ orgId }: { orgId: string }) {
             onBlur={() => setTouched(true)}
             maxLength={64}
             dir="ltr"
-            className={`tnum ${touched && !identifier.trim() ? INVALID_INPUT : ''}`}
+            className={`tnum ${touched && identifier.trim().length < 2 ? INVALID_INPUT : ''}`}
             required
-            aria-invalid={touched && !identifier.trim() ? true : undefined}
+            aria-invalid={touched && identifier.trim().length < 2 ? true : undefined}
           />
         </Field>
         <Field label={t.reason}>
@@ -456,9 +470,9 @@ function ChangesTab({ orgId }: { orgId: string }) {
             onChange={(e) => setDescription(e.target.value)}
             onBlur={() => setTouched(true)}
             maxLength={2000}
-            className={touched && !description.trim() ? INVALID_INPUT : undefined}
+            className={touched && description.trim().length < 10 ? INVALID_INPUT : undefined}
             required
-            aria-invalid={touched && !description.trim() ? true : undefined}
+            aria-invalid={touched && description.trim().length < 10 ? true : undefined}
           />
         </Field>
         <div className="sm:col-span-2">

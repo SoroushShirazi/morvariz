@@ -44,6 +44,6 @@ test.describe('batch92 governance (isolated E2E)', () => {
     await page.addInitScript(() => localStorage.setItem('dl.lang', 'en'));
     await loginUI(page, org.email, org.password);
     await page.goto(`/org/${org.orgId}/records`);
-    await expect(page.getByText('RequiresReview').first()).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText('Requires review').filter({ visible: true }).first()).toBeVisible({ timeout: 15000 });
   });
 });

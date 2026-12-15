@@ -283,6 +283,15 @@ const STATUS_KEYS: Record<string, string> = {
   AwaitingVerification: 'stAwaitingVerification',
   Verified: 'stVerified',
   Live: 'stLive',
+  RequiresReview: 'stRequiresReview',
+  EvidenceAvailable: 'stEvidenceAvailable',
+  EvidenceMissing: 'stEvidenceMissing',
+  UnderReview: 'stUnderReview',
+  Mitigated: 'stMitigated',
+  Observation: 'stObservation',
+  Confirmed: 'stConfirmed',
+  Suspected: 'stSuspected',
+  Monitoring: 'stMonitoring',
 };
 
 export function StatusText({ code }: { code: string }) {
@@ -1269,7 +1278,8 @@ export function useMutation(): {
   run: (action: () => Promise<unknown>, refresh?: () => void) => Promise<boolean>;
   clearError: () => void;
 } {
-  const [error, setError] = useState<unknown>(null);
+  const [, setError] = useState<unknown>(null);
+  const errorRef = useRef<unknown>(null);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<MutationStatusValue>('idle');
   const busyRef = useRef(false);
@@ -1278,6 +1288,7 @@ export function useMutation(): {
     busyRef.current = true;
     setBusy(true);
     setStatus('pending');
+    errorRef.current = null;
     setError(null);
     try {
       await action();
@@ -1285,6 +1296,10 @@ export function useMutation(): {
       setStatus('success');
       return true;
     } catch (err) {
+      // Update the ref synchronously so `const ok = await mutation.run(...)`
+      // callers reading `mutation.error` right after the await see the
+      // failure on the first attempt (not the next render's closure value).
+      errorRef.current = err;
       setError(err);
       setStatus('error');
       return false;
@@ -1293,7 +1308,14 @@ export function useMutation(): {
       setBusy(false);
     }
   }
-  return { error, busy, status, run, clearError: () => setError(null) };
+  const clearError = () => {
+    errorRef.current = null;
+    setError(null);
+  };
+  return {
+    get error() { return errorRef.current; },
+    busy, status, run, clearError,
+  };
 }
 
 /** Polite live region for a mutation's success channel. Render it once per

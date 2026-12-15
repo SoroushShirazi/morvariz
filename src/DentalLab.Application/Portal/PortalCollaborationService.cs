@@ -147,7 +147,10 @@ public sealed class PortalCollaborationService(
                 e.ActorMembershipId == ctx.MembershipId,
                 e.ActorMembershipId == ctx.MembershipId
                     ? "Clinic" : await MapSideAsync(e.ActorMembershipId, ct),
-                e.Detail, RelatedId: null));
+                // Raw event details contain internal data (assignee membership
+                // ids, design revision summaries). The portal history exposes
+                // the clinic-safe kind/time/side only.
+                Detail: null, RelatedId: null));
         }
 
         return Result<IReadOnlyList<PortalCollabHistoryItem>>.Ok(

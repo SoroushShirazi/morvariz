@@ -238,10 +238,10 @@ export function FinancePage() {
                   <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-sm shadow-[var(--shadow-1)] transition-colors hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] [&::-webkit-details-marker]:hidden">
                     <span className="flex min-w-0 items-center gap-1.5">
                       <CalendarRangeIcon aria-hidden className="h-4 w-4 shrink-0 text-[var(--ink-2)]" />
-                      <span className="tnum truncate text-xs font-semibold" dir="ltr" title={`${from ? formatDate(`${from}T00:00:00Z`, lang) : '—'} – ${to ? formatDate(`${to}T00:00:00Z`, lang) : '—'}`}>
-                        {from ? formatDate(`${from}T00:00:00Z`, lang) : '—'}
+                      <span className="tnum truncate text-xs font-semibold" dir="ltr" title={`${from ? formatDate(from, lang) : '—'} – ${to ? formatDate(to, lang) : '—'}`}>
+                        {from ? formatDate(from, lang) : '—'}
                         <span aria-hidden className="px-1">–</span>
-                        {to ? formatDate(`${to}T00:00:00Z`, lang) : '—'}
+                        {to ? formatDate(to, lang) : '—'}
                       </span>
                     </span>
                     <ChevronDown aria-hidden className="h-4 w-4 shrink-0 text-[var(--ink-2)] transition-transform duration-200 group-open:rotate-180" />
@@ -299,7 +299,7 @@ export function FinancePage() {
             <OverviewSection orgId={orgId ?? ''} forecast={forecast.data} />
             <Section
               title={t.forecast}
-              hint={<span className="tnum" dir="ltr">{formatDate(`${forecast.data.from}T00:00:00Z`, lang)} → {formatDate(`${forecast.data.to}T00:00:00Z`, lang)}</span>}
+              hint={<span className="tnum" dir="ltr">{formatDate(forecast.data.from, lang)} → {formatDate(forecast.data.to, lang)}</span>}
               action={<SecondaryButton onClick={downloadCsv} disabled={!forecast.data || forecast.loading}>{t.exportCsv}</SecondaryButton>}
             >
               {pdf.error ? (
@@ -350,7 +350,7 @@ export function FinancePage() {
                           className="min-h-[44px] min-w-0 flex-1 truncate text-start font-semibold underline-offset-4 hover:underline"
                           aria-expanded={openWeek === `${b.weekStarting}-${b.currency}`}
                         >
-                          {t.weekStarting}: <span className="tnum" dir="ltr">{formatDate(`${b.weekStarting}T00:00:00Z`, lang)}</span> <span className="tnum st-faint" dir="ltr">({formatCount(b.lines.length, lang)})</span>
+                          {t.weekStarting}: <span className="tnum" dir="ltr">{formatDate(b.weekStarting, lang)}</span> <span className="tnum st-faint" dir="ltr">({formatCount(b.lines.length, lang)})</span>
                         </button>
                         <Pill tone="info">
                           <span className="tnum" dir="ltr">{formatMoney(b.expected, b.currency, lang)}</span>
@@ -374,7 +374,7 @@ export function FinancePage() {
                                   {l.clinicName}
                                 </span>
                                 <span className="block st-faint">
-                                  {t.dueDate}: <span className="tnum" dir="ltr">{l.dueDate ? formatDate(`${l.dueDate}T00:00:00Z`, lang) : '—'}</span> · <StatusText code={l.status} />
+                                  {t.dueDate}: <span className="tnum" dir="ltr">{l.dueDate ? formatDate(l.dueDate, lang) : '—'}</span> · <StatusText code={l.status} />
                                 </span>
                               </span>
                               <Pill tone="craft">
@@ -420,7 +420,7 @@ export function FinancePage() {
                           </Link>
                         </span>
                         <span className="block text-xs st-faint">
-                          {t.dueDate}: <span className="tnum" dir="ltr">{l.dueDate ? formatDate(`${l.dueDate}T00:00:00Z`, lang) : '—'}</span> · <StatusText code={l.status} />
+                          {t.dueDate}: <span className="tnum" dir="ltr">{l.dueDate ? formatDate(l.dueDate, lang) : '—'}</span> · <StatusText code={l.status} />
                         </span>
                       </span>
                       <Pill tone="warn">
@@ -991,7 +991,7 @@ function InvoiceDetail({ orgId, invoiceId, onClose }: {
             </div>
             <div>
               <dt className="st-faint text-xs">{t.dueDate}</dt>
-              <dd className="tnum" dir="ltr">{detail.data.dueDate ? formatDate(`${detail.data.dueDate}T00:00:00Z`, lang) : '—'}</dd>
+              <dd className="tnum" dir="ltr">{detail.data.dueDate ? formatDate(detail.data.dueDate, lang) : '—'}</dd>
             </div>
             <div>
               <dt className="st-faint text-xs">{t.createdOn}</dt>

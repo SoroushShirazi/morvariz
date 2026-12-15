@@ -86,8 +86,9 @@ test('design workspace persists specs, inspects the real mesh, and links the ana
   await page.getByRole('tab', { name: 'Design canvas' }).click();
   await expect(page.getByText('Triangles').first()).toBeVisible();
   await expect(page.locator('canvas')).toBeVisible({ timeout: 15000 });
-  const triangles = await page.getByText('Triangles').locator('..').locator('p').nth(1).textContent();
-  expect(Number(triangles)).toBeGreaterThan(0);
+  const triangles = page.getByText('Triangles', { exact: true }).locator('..').locator('span').nth(1);
+  await expect.poll(async () => Number((await triangles.textContent())?.replace(/[^\d]/g, '') ?? ''),
+    { timeout: 15000 }).toBeGreaterThan(0);
 
   // Anatomy tab reuses the MP12 chart and details, without claiming 2D↔3D mapping.
   await page.getByRole('tab', { name: 'Anatomy' }).click();

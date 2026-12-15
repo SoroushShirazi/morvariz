@@ -6,7 +6,7 @@ import { useMemo, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { ApiError, api } from '../api/client';
-import { useAuth } from '../auth/session';
+import { usePermissions } from '../auth/usePermissions';
 import { ConfirmDialog, Dialog, Empty, ErrorBox, Field, Page, Pager, Pill, ReasonDialog, SecondaryButton, Section, Select, Skeleton, StatusText, TableCaption, TextInput } from '../components/ui';
 import { Button } from '../components/ui/button';
 import { useApi } from '../components/useApi';
@@ -227,15 +227,8 @@ function useAction() {
 }
 
 function useEffectivePermissions(orgId: string | undefined) {
-  const { memberships } = useAuth();
-  const membershipId = memberships.find((m) => m.orgId === orgId)?.membershipId;
-  const eff = useApi<{ membershipId: string; isOwner: boolean; permissions: { permission: string }[] }>(
-    membershipId ? `/memberships/${membershipId}/effective-permissions` : null,
-  );
-  return (permission: string) => {
-    if (!eff.data) return true;
-    return eff.data.isOwner || eff.data.permissions.some((p) => p.permission === permission);
-  };
+  const { can } = usePermissions(orgId);
+  return can;
 }
 
 function CountList({ title, items }: { title: string; items: NamedCount[] }) {
@@ -711,7 +704,7 @@ function MaintenanceQueueTab({ orgId, canExecute }: { orgId: string; canExecute:
                       {row.order.priority}
                     </span>
                     <span className="tnum inline-flex items-center rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--bg)] px-1.5 py-0.5">
-                      {t.ecDueDate}: {formatDate(`${row.order.dueDate}T00:00:00Z`, lang)}
+                      {t.ecDueDate}: {formatDate(row.order.dueDate, lang)}
                     </span>
                   </div>
                 </div>
@@ -833,7 +826,7 @@ function CalibrationQueueTab({ orgId, canApprove }: { orgId: string; canApprove:
                   </Link>
                   <p className="tnum mt-1 text-xs st-faint">{formatDateTime(row.calibration.performedAtUtc, lang)} · {row.calibration.performedBy}</p>
                   <p className="tnum mt-1 inline-flex items-center rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--bg)] px-1.5 py-0.5 text-[0.6875rem] st-faint">
-                    {t.ecDueAt}: {row.calibration.dueAt ? formatDate(`${row.calibration.dueAt}T00:00:00Z`, lang) : '—'}
+                    {t.ecDueAt}: {row.calibration.dueAt ? formatDate(row.calibration.dueAt, lang) : '—'}
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -1491,7 +1484,7 @@ function AvailabilityCalendarPanel({ data }: { data: EquipmentDetail }) {
               {visible.map((w, i) => (
                 <li key={`${w.source}-${i}`} className="rounded border border-[var(--border)] p-1.5">
                   <span className="font-semibold">{w.kind}</span>
-                  <span className="tnum ms-2">{formatDate(`${w.from}T00:00:00Z`, lang)} → {formatDate(`${w.to}T00:00:00Z`, lang)}{w.open ? ` (${t.ecOpenEnded})` : ''}</span>
+                  <span className="tnum ms-2">{formatDate(w.from, lang)} → {formatDate(w.to, lang)}{w.open ? ` (${t.ecOpenEnded})` : ''}</span>
                   <span className="ms-2 st-mute">{w.label}</span>
                   <span className="tnum ms-2 st-faint">{t.ecSourceLabel}: {w.source.slice(0, 8)}</span>
                 </li>
@@ -1907,7 +1900,7 @@ function OrderCard({ orgId, order, roster, canExecute, checklist, parts, onChang
               {order.priority}
             </span>
             <span className="tnum inline-flex items-center rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--bg)] px-1.5 py-0.5">
-              {t.ecDueDate}: {formatDate(`${order.dueDate}T00:00:00Z`, lang)}
+              {t.ecDueDate}: {formatDate(order.dueDate, lang)}
             </span>
           </div>
           <p className="tnum mt-1 st-faint">{t.ecAssignedTo}: <MemberName id={order.assignedMembershipId} roster={roster} /></p>
@@ -2084,6 +2077,12 @@ function PartsEditor({ orgId, orderId, onChanged }: { orgId: string; orderId: st
   );
 }
 
+/** Format a Date as the local `datetime-local` input value (no UTC shift). */
+function localDateTimeInput(d: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+
 function CalibrationPanel({ orgId, equipmentId, calibrations, canManage, canApprove, onChanged }: {
   orgId: string; equipmentId: string; calibrations: Calibration[]; canManage: boolean;
   canApprove: boolean; onChanged: () => void;
@@ -2092,7 +2091,7 @@ function CalibrationPanel({ orgId, equipmentId, calibrations, canManage, canAppr
   const mutation = useAction();
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState('ExternalCalibration');
-  const [performedAt, setPerformedAt] = useState(new Date().toISOString().slice(0, 19));
+  const [performedAt, setPerformedAt] = useState(() => localDateTimeInput(new Date()));
   const [performedBy, setPerformedBy] = useState('');
   const [provider, setProvider] = useState('');
   const [certificateReference, setCertificateReference] = useState('');
@@ -2119,7 +2118,7 @@ function CalibrationPanel({ orgId, equipmentId, calibrations, canManage, canAppr
         procedureVersion: procedureVersion.trim() || null, deviations: deviations.trim() || null,
         validFrom: validFrom || null, dueAt: dueAt || null,
       }),
-    }), () => { setOpen(false); setPerformedAt(new Date().toISOString().slice(0, 19)); setPerformedBy(''); setProvider(''); setCertificateReference(''); setMeasurements(''); setDeviations(''); setDueAt(''); onChanged(); });
+    }), () => { setOpen(false); setPerformedAt(localDateTimeInput(new Date())); setPerformedBy(''); setProvider(''); setCertificateReference(''); setMeasurements(''); setDeviations(''); setDueAt(''); onChanged(); });
   }
 
   return (
@@ -2164,7 +2163,7 @@ function CalibrationPanel({ orgId, equipmentId, calibrations, canManage, canAppr
                 <div className="min-w-0">
                   <p className="font-semibold">{c.kind} · {c.result}</p>
                   <p className="tnum mt-0.5 st-faint">{formatDateTime(c.performedAtUtc, lang)} · {c.performedBy}{c.provider ? ` · ${c.provider}` : ''}</p>
-                  <p className="tnum mt-0.5 st-faint">{t.ecDueAt}: {c.dueAt ? formatDate(`${c.dueAt}T00:00:00Z`, lang) : '—'} · {t.ecCertificateRef}: {c.certificateReference ?? '—'}</p>
+                  <p className="tnum mt-0.5 st-faint">{t.ecDueAt}: {c.dueAt ? formatDate(c.dueAt, lang) : '—'} · {t.ecCertificateRef}: {c.certificateReference ?? '—'}</p>
                   {c.reviewNote ? <p className="mt-1 st-mute">{t.ecReviewNote}: {c.reviewNote}</p> : null}
                   {c.certificateAssetId ? <p className="tnum mt-1 st-faint">asset: {c.certificateAssetId}</p> : null}
                 </div>

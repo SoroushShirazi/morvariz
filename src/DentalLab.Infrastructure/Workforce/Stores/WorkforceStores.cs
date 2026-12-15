@@ -112,6 +112,11 @@ public sealed class AssessmentStore(OperationsDbContext db) : IAssessmentStore
             .Where(a => a.OrgId == orgId && a.MembershipId == membershipId)
             .OrderByDescending(a => a.CreatedAtUtc).Take(cap).ToListAsync(ct);
 
+    public Task<List<Assessment>> ListForOrgAsync(Guid orgId, bool pendingOnly, int cap, CancellationToken ct = default) =>
+        db.Assessments.IgnoreQueryFilters().AsNoTracking()
+            .Where(a => a.OrgId == orgId && (!pendingOnly || a.Result == AssessmentResult.Pending))
+            .OrderByDescending(a => a.CreatedAtUtc).Take(cap).ToListAsync(ct);
+
     public Task AddAsync(Assessment row, CancellationToken ct = default)
     {
         db.Assessments.Add(row);

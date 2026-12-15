@@ -8,6 +8,7 @@
 // over-receive races are serialized (serializable transaction).
 
 using DentalLab.Application.Audit;
+using DentalLab.Application.Enterprise;
 using DentalLab.Application.Identity;
 using DentalLab.Application.Identity.Ports;
 using DentalLab.Application.Inventory.Ports;
@@ -149,6 +150,8 @@ public sealed class ProcurementService(
             return Result<PurchaseRequestDetails>.Fail(Errors.Validation("Requested quantity must be positive."));
         if (reason is not null && reason.Trim().Length > 1000)
             return Result<PurchaseRequestDetails>.Fail(Errors.Validation("Reason is at most 1000 characters."));
+        var scopeDenied = BranchScope.RequireBranchAccess(ctx, branchId);
+        if (scopeDenied is not null) return Result<PurchaseRequestDetails>.Fail(scopeDenied);
         if (branchId.HasValue)
         {
             var branch = await orgs.GetBranchAsync(branchId.Value, ct);
@@ -164,6 +167,8 @@ public sealed class ProcurementService(
                 return Result<PurchaseRequestDetails>.Fail(Errors.NotFound("location", locationId.Value.ToString()));
             if (!location.IsActive)
                 return Result<PurchaseRequestDetails>.Fail(Errors.Validation("Purchase requests cannot target an inactive location."));
+            var locScope = BranchScope.RequireBranchAccess(ctx, location.BranchId);
+            if (locScope is not null) return Result<PurchaseRequestDetails>.Fail(locScope);
         }
         var request = new PurchaseRequest
         {
@@ -196,12 +201,16 @@ public sealed class ProcurementService(
         if (request.Status != PurchaseRequestStatus.Draft)
             return Result<PurchaseRequestDetails>.Fail(Errors.Conflict(
                 $"Purchase request is {request.Status}; only draft requests can be edited."));
+        var existingScope = BranchScope.RequireBranchAccess(ctx, request.BranchId);
+        if (existingScope is not null) return Result<PurchaseRequestDetails>.Fail(existingScope);
         var item = await RequireActiveItemAsync(ctx.OrgId, itemId, ct);
         if (item is null) return Result<PurchaseRequestDetails>.Fail(Errors.NotFound("inventory-item", itemId.ToString()));
         if (quantity <= 0)
             return Result<PurchaseRequestDetails>.Fail(Errors.Validation("Requested quantity must be positive."));
         if (reason is not null && reason.Trim().Length > 1000)
             return Result<PurchaseRequestDetails>.Fail(Errors.Validation("Reason is at most 1000 characters."));
+        var targetScope = BranchScope.RequireBranchAccess(ctx, branchId);
+        if (targetScope is not null) return Result<PurchaseRequestDetails>.Fail(targetScope);
         if (branchId.HasValue)
         {
             var branch = await orgs.GetBranchAsync(branchId.Value, ct);
@@ -217,6 +226,8 @@ public sealed class ProcurementService(
                 return Result<PurchaseRequestDetails>.Fail(Errors.NotFound("location", locationId.Value.ToString()));
             if (!location.IsActive)
                 return Result<PurchaseRequestDetails>.Fail(Errors.Validation("Purchase requests cannot target an inactive location."));
+            var locScope = BranchScope.RequireBranchAccess(ctx, location.BranchId);
+            if (locScope is not null) return Result<PurchaseRequestDetails>.Fail(locScope);
         }
         request.ItemId = itemId;
         request.Quantity = quantity;

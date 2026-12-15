@@ -36,43 +36,48 @@ test('roles can be renamed and granted permissions from the UI', async ({ page, 
   page.on('pageerror', (error) => errors.push(String(error)));
   await page.goto(`/org/${seed.orgId}/roles`);
 
-  // Rename the Member role.
-  await expect(page.getByText('Member', { exact: true }).first()).toBeVisible({ timeout: 15000 });
-  const card = page.locator('li').filter({ has: page.getByText('Member', { exact: true }) }).first();
-  await card.getByRole('button', { name: 'Rename' }).click();
-  await page.getByRole('dialog').getByLabel(/name/i).fill('Technician');
-  await page.getByRole('dialog').getByRole('button', { name: 'Save', exact: true }).click();
-  await expect(page.getByText('Technician', { exact: true }).first()).toBeVisible();
-  await expect(page.getByText('Member', { exact: true })).toHaveCount(0);
+  // Built-in roles are load-bearing by name: no rename/delete controls.
+  const memberCard = page.locator('li').filter({ has: page.getByText('Member', { exact: true }) }).first();
+  await expect(memberCard).toBeVisible({ timeout: 15000 });
+  await expect(memberCard.getByRole('button', { name: 'Rename' })).toHaveCount(0);
+
+  // Create a custom role, rename it, and grant task permissions through the UI.
+  await page.getByLabel('Name').fill('Technician');
+  await page.getByRole('button', { name: 'Create', exact: true }).click();
+  const tech = page.locator('li').filter({ has: page.getByText('Technician', { exact: true }) }).first();
+  await expect(tech).toBeVisible({ timeout: 15000 });
+  await expect(tech.getByText('0 members')).toBeVisible();
 
   // Phase 295: member counts come from the server (Administrator holds the
-  // seeded owner grant; the renamed Member role holds none in a fresh org).
+  // seeded owner grant; the fresh custom role holds none).
   const adminCard = page.locator('li').filter({ has: page.getByText('Administrator', { exact: true }) }).first();
   await expect(adminCard.getByText('1 members')).toBeVisible();
-  const techCard = page.locator('li').filter({ has: page.getByText('Technician', { exact: true }) }).first();
-  await expect(techCard.getByText('0 members')).toBeVisible();
+  await expect(adminCard.getByRole('button', { name: 'Rename' })).toHaveCount(0);
 
-  // Grant task permissions through the grouped editor: persisted server-side.
-  const tech = page.locator('li').filter({ has: page.getByText('Technician', { exact: true }) }).first();
-  await tech.getByRole('button', { name: 'Edit permissions' }).click();
+  await tech.getByRole('button', { name: 'Rename' }).click();
+  await page.getByRole('dialog').getByLabel(/name/i).fill('Senior Technician');
+  await page.getByRole('dialog').getByRole('button', { name: 'Save', exact: true }).click();
+  const senior = page.locator('li').filter({ has: page.getByText('Senior Technician', { exact: true }) }).first();
+  await expect(senior).toBeVisible({ timeout: 15000 });
+
+  await senior.getByRole('button', { name: 'Edit permissions' }).click();
   await expect(page.getByText('tasks.read', { exact: true }).first()).toBeVisible();
   await page.getByRole('checkbox', { name: 'tasks.read' }).check();
   await page.getByRole('checkbox', { name: 'tasks.update' }).check();
-  await tech.getByRole('button', { name: 'Save', exact: true }).click();
-  await expect(tech.getByText('tasks.read')).toBeVisible();
+  await senior.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(senior.getByText('tasks.read')).toBeVisible();
 
   // Reload: the grant survived (server-persisted, not local state).
   await reloadWithSession(page, () => loginUI(page, seed.email, seed.password));
-  const tech2 = page.locator('li', { hasText: 'Technician' }).first();
-  await expect(tech2.getByText('tasks.read')).toBeVisible({ timeout: 15000 });
+  const senior2 = page.locator('li', { hasText: 'Senior Technician' }).first();
+  await expect(senior2.getByText('tasks.read')).toBeVisible({ timeout: 15000 });
 
   // Failed save keeps the dialog open with the draft intact (no silent loss).
-  // (adminCard locator re-resolves after the reload above.)
-  await adminCard.getByRole('button', { name: 'Rename' }).click();
-  await page.getByRole('dialog').getByLabel(/name/i).fill('Technician');
+  await senior2.getByRole('button', { name: 'Rename' }).click();
+  await page.getByRole('dialog').getByLabel(/name/i).fill('Administrator');
   await page.getByRole('dialog').getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
-  await expect(page.getByRole('dialog').getByLabel(/name/i)).toHaveValue('Technician');
+  await expect(page.getByRole('dialog').getByLabel(/name/i)).toHaveValue('Administrator');
   await page.getByRole('dialog').getByRole('button', { name: 'Cancel', exact: true }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   expect(errors, 'console pageerrors').toEqual([]);
@@ -179,8 +184,13 @@ test('ownership transfers to an active member and persists', async ({ page, requ
   await request.post(`${API}/auth/email/confirm`, {
     data: { userId: registered.userId, token: await inboxToken(request, 'confirm-', memberEmail, 'Token') },
   });
+  // Ownership can only transfer to a staff member already holding roles.manage.
+  const roles = (await (await request.get(`${API}/orgs/${seed.orgId}/roles`, { headers: auth })).json()) as
+    { roleId: string; name: string }[];
+  const adminRole = roles.find((role) => role.name === 'Administrator');
+  expect(adminRole).toBeTruthy();
   await request.post(`${API}/orgs/${seed.orgId}/invitations`, {
-    headers: auth, data: { email: memberEmail, roleIds: [] },
+    headers: auth, data: { email: memberEmail, roleIds: [adminRole!.roleId] },
   });
   expect(await (await request.post(`${API}/invitations/accept`, {
     data: { token: await inboxToken(request, 'invite-', memberEmail, 'Accept-Token'), userName: memberUser, password: memberPassword },

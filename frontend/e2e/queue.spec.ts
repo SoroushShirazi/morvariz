@@ -125,8 +125,10 @@ test('tasks view filters overdue server-side and deep-links to the task', async 
   await page.goto(`/org/${seed.orgId}/queue?view=tasks`);
   await expect(page.getByText(`QT Overdue ${stamp}`).first()).toBeVisible({ timeout: 15000 });
   await expect(page.getByText(`QT Upcoming ${stamp}`).first()).toBeVisible();
-  // Due dates and the blocked reason render inline from the same task DTO.
-  await expect(page.getByText(past, { exact: false }).first()).toBeVisible();
+  // Due dates (localized calendar format) and the blocked reason render inline.
+  const pastLabel = new Intl.DateTimeFormat('en-US', { dateStyle: 'full', timeZone: 'UTC' })
+    .format(new Date(`${past}T00:00:00Z`));
+  await expect(page.getByText(pastLabel, { exact: false }).first()).toBeVisible();
   await expect(page.getByText('Waiting on shade tab').first()).toBeVisible();
 
   // Overdue filter is server-side: the upcoming task drops out and the total agrees.

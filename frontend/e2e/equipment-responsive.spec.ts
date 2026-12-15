@@ -44,8 +44,8 @@ test('equipment registry stays usable at 390px', async ({ page, request }) => {
 
   await expect(page.getByLabel('Status').first()).toBeVisible();
   await expect(page.getByRole('button', { name: 'Apply' }).first()).toBeVisible();
-  await expect(page.getByText('Maintenance queue')).toBeVisible();
-  await expect(page.getByText('Schedule')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Maintenance queue' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Schedule' })).toBeVisible();
   await expect(page.getByText('Mobile check').first()).toBeVisible();
   expect(errors, 'console pageerrors').toEqual([]);
 });

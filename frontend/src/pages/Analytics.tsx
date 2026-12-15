@@ -309,7 +309,7 @@ function ProductionTab({ orgId }: { orgId: string }) {
               <div key={i} className="min-w-0 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] p-3 text-xs shadow-[var(--shadow-1)]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="tnum min-w-0 truncate font-semibold" dir="ltr">
-                    {formatDate(c.from, lang)} → {formatDate(c.to, lang)}
+                    {c.from === 'intake' ? t.an_intake : c.from === 'delivery' ? t.an_delivery : formatDate(c.from, lang)} → {c.to === 'intake' ? t.an_intake : c.to === 'delivery' ? t.an_delivery : formatDate(c.to, lang)}
                   </span>
                   <span className="tnum shrink-0 rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface-tint)] px-2 py-0.5 text-[0.68rem] font-bold" dir="ltr">
                     n={formatCount(c.samples, lang)}

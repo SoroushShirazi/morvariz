@@ -100,11 +100,13 @@ test('mp45 evidence: provision, checkout, plan approval, quotas, RTL and respons
   await expect(page.getByText('Plan-change request submitted; it awaits platform approval.')).toBeVisible({ timeout: 20_000 });
 
   await page.getByRole('tab', { name: 'Platform admin', exact: true }).click();
-  await expect(page.getByText('Organizations')).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByRole('button', { name: 'Approve' })).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText('Organizations').first()).toBeVisible({ timeout: 20_000 });
+  const requestRow = page.locator('li').filter({ hasText: seed.orgId.slice(0, 8) });
+  const approveOrg = requestRow.getByRole('button', { name: 'Approve', exact: true });
+  await expect(approveOrg).toBeVisible({ timeout: 20_000 });
   await shot(page, 'saas-platform-en.png');
-  await page.getByRole('button', { name: 'Approve' }).click();
-  await expect(page.getByRole('button', { name: 'Approve' })).toHaveCount(0, { timeout: 20_000 });
+  await approveOrg.click();
+  await expect(requestRow).toHaveCount(0, { timeout: 20_000 });
 
   await page.getByRole('tab', { name: 'Subscription', exact: true }).click();
   await page.reload();

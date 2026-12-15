@@ -124,32 +124,39 @@ async function tryRefresh(): Promise<boolean> {
       for (let attempt = 0; attempt < 2; attempt++) {
         const csrf = await ensureCsrfToken();
         if (!csrf) return false;
-        const response = await fetch(`${BASE}/api/v1/auth/refresh`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            ...localeHeaders(),
-            [CSRF_HEADER]: csrf,
-          },
-          credentials: 'include',
-        });
-        if (response.status === 400 && attempt === 0) {
-          // Stale antiforgery pair (e.g. server restarted and rotated
-          // data-protection keys): re-mint once and retry.
-          csrfToken = null;
-          continue;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 15_000);
+        try {
+          const response = await fetch(`${BASE}/api/v1/auth/refresh`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              ...localeHeaders(),
+              [CSRF_HEADER]: csrf,
+            },
+            credentials: 'include',
+            signal: controller.signal,
+          });
+          if (response.status === 400 && attempt === 0) {
+            // Stale antiforgery pair (e.g. server restarted and rotated
+            // data-protection keys): re-mint once and retry.
+            csrfToken = null;
+            continue;
+          }
+          if (!response.ok) return false;
+          const rotated = (await response.json()) as {
+            accessToken?: string;
+            expiresAtUtc?: string;
+          };
+          if (!rotated.accessToken) return false;
+          memoryAccessToken = rotated.accessToken;
+          window.dispatchEvent(
+            new CustomEvent('dl:refreshed', { detail: { accessToken: rotated.accessToken } }),
+          );
+          return true;
+        } finally {
+          clearTimeout(timer);
         }
-        if (!response.ok) return false;
-        const rotated = (await response.json()) as {
-          accessToken?: string;
-          expiresAtUtc?: string;
-        };
-        if (!rotated.accessToken) return false;
-        memoryAccessToken = rotated.accessToken;
-        window.dispatchEvent(
-          new CustomEvent('dl:refreshed', { detail: { accessToken: rotated.accessToken } }),
-        );
-        return true;
       }
       return false;
     } catch {
@@ -244,6 +251,64 @@ async function problemOf(response: Response): Promise<Problem> {
   }
 }
 
+/**
+ * Run one fetch attempt and its body read under the same timeout budget.
+ * Disposing the timeout before the body is consumed used to leave slow/large
+ * response bodies unbounded, so a stalled body could hang the UI forever.
+ * When `allowRefresh` is set, a 401 rotates the session once and retries with
+ * a fresh budget (single-flight refresh).
+ */
+async function runBounded<T>(
+  path: string,
+  buildInit: () => RequestInit,
+  timeoutMs: number,
+  allowRefresh: boolean,
+  consume: (response: Response) => Promise<T>,
+): Promise<T> {
+  const callerSignal = buildInit().signal ?? null;
+  const url = `${BASE}/api/v1${path}`;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const attemptInit = buildInit();
+    const bound = boundedSignal(callerSignal, timeoutMs);
+    try {
+      let response: Response;
+      try {
+        // Rebuild headers per attempt so the retry after a successful refresh
+        // carries the rotated access token instead of the stale bearer.
+        response = await fetch(url, { ...attemptInit, signal: bound.signal });
+      } catch (error) {
+        throw timeoutProblem(error, bound.timedOut());
+      }
+      if (response.status === 401 && allowRefresh && attempt === 0) {
+        void response.body?.cancel().catch(() => {});
+        if (await tryRefresh()) continue;
+        clearSession();
+      }
+      return await consume(response);
+    } catch (error) {
+      throw timeoutProblem(error, bound.timedOut());
+    } finally {
+      bound.dispose();
+    }
+  }
+  throw new ApiError({ code: 'unexpected', title: 'Request failed.', status: 500 });
+}
+
+async function consumeJson<T>(response: Response): Promise<T> {
+  if (!response.ok) throw new ApiError(await problemOf(response));
+  if (response.status === 204) return undefined as T;
+  // Empty 200 (Results.Ok with no body) is success with no content — never json-parse it.
+  const text = await response.text();
+  if (!text) return undefined as T;
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    // A truncated/proxied 2xx body must surface as an honest API error, not a
+    // raw SyntaxError that bypasses error localization.
+    throw new ApiError({ code: 'unexpected', title: 'Invalid server response.', status: response.status });
+  }
+}
+
 export async function api<T>(path: string, init?: RequestInit & { timeoutMs?: number }): Promise<T> {
   const authPaths = ['/auth/login', '/auth/refresh', '/auth/register'];
   const isAuthCall = authPaths.some((p) => path.startsWith(p));
@@ -252,48 +317,26 @@ export async function api<T>(path: string, init?: RequestInit & { timeoutMs?: nu
   // retry below gets a fresh budget. Callers with legitimately slow
   // responses (exports) pass a larger timeoutMs explicitly.
   const timeoutMs = init?.timeoutMs ?? 30_000;
-  const callerSignal = init?.signal ?? null;
 
-  async function send(): Promise<Response> {
-    // Never attach a bearer to anonymous auth calls. A memberless token left over from the
-    // first-org flow made /auth/login 401 in the membership middleware before the handler ran
-    // (verified incident: "create org → re-login" showed a misleading Authentication failed).
-    const headers: Record<string, string> = {
-      'Content-Type': 'application/json',
-      ...localeHeaders(),
-      ...(isAuthCall ? {} : authHeaders()),
-      ...(init?.headers as Record<string, string> | undefined),
-    };
-    const { timeoutMs: _ignored, ...fetchInit } = init ?? {};
-    const bound = boundedSignal(callerSignal, timeoutMs);
-    try {
-      return await fetch(`${BASE}/api/v1${path}`, { ...fetchInit, headers, credentials: 'include', signal: bound.signal });
-    } catch (error) {
-      // Our own abort (never a caller signal) means the server did not answer
-      // inside the budget. Surface the stable `timeout` problem code so
-      // errors.ts resolves the localized errTimeout message; the title is never
-      // rendered (code-key wins).
-      throw timeoutProblem(error, bound.timedOut());
-    } finally {
-      bound.dispose();
-    }
-  }
-
-  let response = await send();
-  if (response.status === 401 && !isAuthCall) {
-    // Access token expired (or revoked): rotate once, then retry exactly once.
-    // Refresh failure (revoked family, suspended member) ends the session honestly.
-    if (await tryRefresh()) {
-      response = await send();
-    } else {
-      clearSession();
-    }
-  }
-  if (!response.ok) throw new ApiError(await problemOf(response));
-  if (response.status === 204) return undefined as T;
-  // Empty 200 (Results.Ok with no body) is success with no content — never json-parse it.
-  const text = await response.text();
-  return (text ? (JSON.parse(text) as T) : (undefined as T));
+  const { timeoutMs: _ignored, ...fetchInit } = init ?? {};
+  return runBounded(
+    path,
+    () => ({
+      ...fetchInit,
+      credentials: 'include',
+      // Never attach a bearer to anonymous auth calls. Rebuilt per attempt so
+      // the 401-refresh retry uses the freshly rotated access token.
+      headers: {
+        'Content-Type': 'application/json',
+        ...localeHeaders(),
+        ...(isAuthCall ? {} : authHeaders()),
+        ...(init?.headers as Record<string, string> | undefined),
+      },
+    }),
+    timeoutMs,
+    !isAuthCall,
+    consumeJson<T>,
+  );
 }
 
 export interface Tokens {
@@ -316,17 +359,24 @@ export async function logoutRequest(): Promise<boolean> {
   try {
     const csrf = await ensureCsrfToken();
     if (!csrf) return false;
-    const response = await fetch(`${BASE}/api/v1/auth/logout`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        ...localeHeaders(),
-        [CSRF_HEADER]: csrf,
-      },
-      credentials: 'include',
-      body: '{}',
-    });
-    return response.ok;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10_000);
+    try {
+      const response = await fetch(`${BASE}/api/v1/auth/logout`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...localeHeaders(),
+          [CSRF_HEADER]: csrf,
+        },
+        credentials: 'include',
+        body: '{}',
+        signal: controller.signal,
+      });
+      return response.ok;
+    } finally {
+      clearTimeout(timer);
+    }
   } catch {
     return false;
   }
@@ -335,62 +385,36 @@ export async function logoutRequest(): Promise<boolean> {
 // Multipart upload: FormData sets its own boundary, so the JSON content type must NOT be sent.
 // Uploads carry larger bodies over slow links: bounded but generous budget.
 export async function apiUpload<T>(path: string, form: FormData, timeoutMs = 120_000): Promise<T> {
-  async function send(): Promise<Response> {
-    const bound = boundedSignal(null, timeoutMs);
-    try {
-      return await fetch(`${BASE}/api/v1${path}`, {
-        method: 'POST',
-        headers: { ...localeHeaders(), ...authHeaders() },
-        credentials: 'include',
-        body: form,
-        signal: bound.signal,
-      });
-    } catch (error) {
-      throw timeoutProblem(error, bound.timedOut());
-    } finally {
-      bound.dispose();
-    }
-  }
-  let response = await send();
-  if (response.status === 401) {
-    if (await tryRefresh()) {
-      response = await send();
-    } else {
-      clearSession();
-    }
-  }
-  if (!response.ok) throw new ApiError(await problemOf(response));
-  const text = await response.text();
-  return (text ? (JSON.parse(text) as T) : (undefined as T));
+  return runBounded(
+    path,
+    () => ({
+      method: 'POST',
+      headers: { ...localeHeaders(), ...authHeaders() },
+      credentials: 'include',
+      body: form,
+    }),
+    timeoutMs,
+    true,
+    consumeJson<T>,
+  );
 }
 
 // Private downloads cannot use a plain <a href> (the bearer must be sent), so fetch + blob.
 // Full-history exports stream up to 2000 rows server-side: bounded but generous budget.
 export async function apiDownload(path: string, timeoutMs = 120_000): Promise<Blob> {
-  async function send(): Promise<Response> {
-    const bound = boundedSignal(null, timeoutMs);
-    try {
-      return await fetch(`${BASE}/api/v1${path}`, {
-        headers: { ...localeHeaders(), ...authHeaders() },
-        credentials: 'include',
-        signal: bound.signal,
-      });
-    } catch (error) {
-      throw timeoutProblem(error, bound.timedOut());
-    } finally {
-      bound.dispose();
-    }
-  }
-  let response = await send();
-  if (response.status === 401) {
-    if (await tryRefresh()) {
-      response = await send();
-    } else {
-      clearSession();
-    }
-  }
-  if (!response.ok) throw new ApiError(await problemOf(response));
-  return response.blob();
+  return runBounded(
+    path,
+    () => ({
+      headers: { ...localeHeaders(), ...authHeaders() },
+      credentials: 'include',
+    }),
+    timeoutMs,
+    true,
+    async (response) => {
+      if (!response.ok) throw new ApiError(await problemOf(response));
+      return response.blob();
+    },
+  );
 }
 export interface MembershipSummary {
   membershipId: string;

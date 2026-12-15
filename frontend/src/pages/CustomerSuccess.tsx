@@ -268,7 +268,7 @@ export function CustomerSuccessWorkspace() {
                   {detail.data.segmentHistory.map((h, i) => (
                     <li key={`${h.evaluatedOn}-${i}`} className="tnum flex items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] px-2 py-1 text-xs">
                       <Pill tone="mute">{segLabel(t, h.segment)}</Pill>
-                      <span className="st-faint"><span dir="ltr">{formatDate(h.evaluatedOn, lang)}</span>{h.reasonFlags ? ` · ${h.reasonFlags}` : ''}</span>
+                      <span className="st-faint"><span dir="ltr">{formatDate(h.evaluatedOn, lang)}</span>{h.reasonFlags ? ` · ${h.reasonFlags.split(';').map((r) => reasonLabel(t, r.trim())).join(' · ')}` : ''}</span>
                     </li>
                   ))}
                 </ul>

@@ -31,7 +31,7 @@ async function shotSection(page: import('@playwright/test').Page, file: string, 
 }
 
 function sql(statement: string) {
-  execFileSync('sqlcmd', ['-S', 'localhost', '-E', '-d', DB, '-b', '-Q', statement], {
+  execFileSync('sqlcmd', ['-S', 'localhost', '-E', '-I', '-d', DB, '-b', '-Q', statement], {
     stdio: 'pipe', encoding: 'utf8',
   });
 }

@@ -1052,7 +1052,7 @@ export function AutomationBuilderPage() {
                             : e.status === 'Failed' ? 'bg-[var(--err)]'
                               : e.status === 'Running' ? 'bg-[var(--info)]' : 'bg-[var(--border-strong)]'
                         }`} />
-                        <span className="truncate text-sm font-semibold">{triggerLabel(t, e.triggerKey)} · {e.triggerKind}</span>
+                        <span className="truncate text-sm font-semibold">{triggerLabel(t, e.triggerKey)} · {e.triggerKind === 'manual' ? t.autoExecute : e.triggerKind === 'event' ? t.autoTrigger : e.triggerKind}</span>
                       </span>
                       <Pill tone={statusTone(e.status)}><StatusText code={e.status} /></Pill>
                     </div>
@@ -1097,7 +1097,7 @@ export function AutomationBuilderPage() {
                 <li key={v.versionId} className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5">
                   <span className="flex min-w-0 items-center gap-2">
                     <span className="inline-flex shrink-0 items-center rounded-full bg-[var(--surface-2)] px-2 py-0.5 font-mono text-[0.68rem] font-semibold">v{v.versionNumber}</span>
-                    <span className="min-w-0 truncate text-xs"><span className="font-mono text-[0.68rem] st-mute" dir="ltr">{v.triggerKey}</span> · {v.changeSummary ?? '—'}</span>
+                    <span className="min-w-0 truncate text-xs"><span className="font-mono text-[0.68rem] st-mute" dir="ltr">{triggerLabel(t, v.triggerKey)}</span> · {v.changeSummary ?? '—'}</span>
                   </span>
                   <Pill tone={statusTone(v.status)}>{v.status}</Pill>
                 </li>

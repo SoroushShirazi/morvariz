@@ -113,6 +113,8 @@ public sealed class RoleService(
         if (writable.IsFailure) return writable;
         var role = await roles.GetAsync(roleId, ct);
         if (role is null || role.OrgId != ctx.OrgId) return Result.Fail(Errors.NotFound("role", roleId.ToString()));
+        if (OrganizationService.IsBuiltInRoleName(role.Name))
+            return Result.Fail(Errors.Conflict("Built-in roles cannot be renamed."));
         if (string.IsNullOrWhiteSpace(name)) return Result.Fail(Errors.Validation("Role name is required."));
         if (await roles.NameExistsAsync(ctx.OrgId, name.Trim(), ct) && !string.Equals(role.Name, name.Trim(), StringComparison.Ordinal))
             return Result.Fail(Errors.Conflict("A role with this name already exists."));
@@ -130,6 +132,8 @@ public sealed class RoleService(
         if (writable.IsFailure) return writable;
         var role = await roles.GetAsync(roleId, ct);
         if (role is null || role.OrgId != ctx.OrgId) return Result.Fail(Errors.NotFound("role", roleId.ToString()));
+        if (OrganizationService.IsBuiltInRoleName(role.Name))
+            return Result.Fail(Errors.Conflict("Built-in roles cannot be deleted."));
         if (await roles.HasGrantsAsync(roleId, ct))
             return Result.Fail(Errors.Conflict("Role is granted to members; reassign them first."));
         await roles.DeleteAsync(role, ct);

@@ -31,7 +31,10 @@ public static class GlobalSearchEndpoints
                 return Results.Ok(result);
             })
             .WithName("GlobalSearch")
-            .RequireAuthorization("perm:cases.read");
+            // Entity-level permission gates live in GlobalSearchService so a
+            // caller with only crm.read / users.read / workflow.read can search
+            // the entities their permissions allow (and never others).
+            .RequireAuthorization();
 
         return app;
     }

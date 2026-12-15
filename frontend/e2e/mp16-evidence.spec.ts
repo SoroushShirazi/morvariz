@@ -148,22 +148,22 @@ test('mp16 evidence: file, structure, geometry, revisions, measurement continuit
   await canvas.scrollIntoViewIfNeeded();
   await page.screenshot({ path: `${EVIDENCE}/mc-dual-viewport-desktop-en.png` });
 
-  await page.getByRole('button', { name: 'Geometry' }).click();
+  await page.getByRole('tab', { name: 'Geometry' }).click();
   await expect(page.getByText('Symmetric max (sampled)')).toBeVisible();
   await page.getByText('Symmetric max (sampled)').evaluate((el) => el.scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(250);
   await page.screenshot({ path: `${EVIDENCE}/mc-geometry-desktop-en.png` });
 
-  await page.getByRole('button', { name: 'Structure' }).click();
+  await page.getByRole('tab', { name: 'Structure' }).click();
   await page.getByText('Topology', { exact: false }).first().scrollIntoViewIfNeeded();
   await page.waitForTimeout(250);
   await page.screenshot({ path: `${EVIDENCE}/mc-structure-desktop-en.png` });
 
-  await page.getByRole('button', { name: 'Metadata' }).click();
+  await page.getByRole('tab', { name: 'Metadata' }).click();
   await page.waitForTimeout(250);
   await page.screenshot({ path: `${EVIDENCE}/mc-metadata-desktop-en.png` });
 
-  await page.getByRole('button', { name: 'Revisions' }).click();
+  await page.getByRole('tab', { name: 'Revisions' }).click();
   await expect(page.getByText('Revision lineage')).toBeVisible();
   await page.waitForTimeout(250);
   await page.screenshot({ path: `${EVIDENCE}/mc-revisions-desktop-en.png` });
@@ -171,13 +171,13 @@ test('mp16 evidence: file, structure, geometry, revisions, measurement continuit
   await page.waitForTimeout(250);
   await page.screenshot({ path: `${EVIDENCE}/mc-revision-diff-desktop-en.png` });
 
-  await page.getByRole('button', { name: 'History' }).click();
+  await page.getByRole('tab', { name: 'History' }).click();
   await page.waitForTimeout(250);
   await page.screenshot({ path: `${EVIDENCE}/mc-history-desktop-en.png` });
 
   // Persistence: reload, reopen the historical result, verify exact sources.
   await page.reload();
-  await page.getByRole('button', { name: 'History' }).click();
+  await page.getByRole('tab', { name: 'History' }).click();
   await page.getByRole('button', { name: /mandible-v1\.stl/ }).first().click();
   await expect(page.getByText('File identity').first()).toBeVisible();
   await page.screenshot({ path: `${EVIDENCE}/mc-persisted-reopen-desktop-en.png` });
@@ -193,7 +193,7 @@ test('mp16 evidence: unit mismatch limitation and unsupported source', async ({ 
   await open(page, seeded);
   await run(page, seeded);
   await expect(page.getByText('Completed with limitations').first()).toBeVisible({ timeout: 20000 });
-  await page.getByRole('button', { name: 'Geometry' }).click();
+  await page.getByRole('tab', { name: 'Geometry' }).click();
   await page.getByText('different unit contexts', { exact: false }).first().scrollIntoViewIfNeeded();
   await page.screenshot({ path: `${EVIDENCE}/mc-unit-limitation-desktop-en.png` });
 });
@@ -209,11 +209,11 @@ test('mp16 evidence: Persian RTL and mobile review layout', async ({ page, reque
   await page.locator('canvas').first().scrollIntoViewIfNeeded();
   await page.waitForTimeout(2000);
   await page.screenshot({ path: `${EVIDENCE}/mc-dual-viewport-desktop-fa.png` });
-  await page.getByRole('button', { name: 'هندسه' }).click();
+  await page.getByRole('tab', { name: 'هندسه' }).click();
   await expect(page.getByText(/حداکثر متقارن/).first()).toBeVisible();
   await page.waitForTimeout(250);
   await page.screenshot({ path: `${EVIDENCE}/mc-geometry-desktop-fa.png` });
-  await page.getByRole('button', { name: 'بازبینی‌ها' }).click();
+  await page.getByRole('tab', { name: 'بازبینی‌ها' }).click();
   await page.getByText('تبار بازبینی').scrollIntoViewIfNeeded();
   await page.waitForTimeout(250);
   await page.screenshot({ path: `${EVIDENCE}/mc-revisions-desktop-fa.png` });
@@ -222,7 +222,7 @@ test('mp16 evidence: Persian RTL and mobile review layout', async ({ page, reque
   await page.screenshot({ path: `${EVIDENCE}/mc-revision-diff-desktop-fa.png` });
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole('button', { name: 'تاریخچه' }).click();
+  await page.getByRole('tab', { name: 'تاریخچه' }).click();
   await page.waitForTimeout(250);
   await page.screenshot({ path: `${EVIDENCE}/mc-history-mobile-fa.png` });
 });

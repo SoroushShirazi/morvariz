@@ -135,7 +135,22 @@ interface CasePresentation {
 
 type SectionKey =
   | 'overview' | 'chart' | 'restorations' | 'media' | 'models' | 'design'
-  | 'production' | 'quality' | 'documents' | 'timeline' | 'discussion' | 'shipments';
+  | 'production' | 'quality' | 'materials' | 'documents' | 'timeline' | 'discussion' | 'shipments';
+
+function unavailableLabel(t: Dict, key: string): string {
+  switch (key) {
+    case 'assets': return t.cpMedia;
+    case 'design': return t.cpDesign;
+    case 'designHandoffs': return t.cpHandoffs;
+    case 'designApprovals': return t.cpApprovals;
+    case 'production': return t.cpProduction;
+    case 'quality': return t.cpQuality;
+    case 'materials': return t.caseMaterials;
+    case 'shipments': return t.cpShipments;
+    case 'internalNotes': return t.cpDiscussion;
+    default: return key;
+  }
+}
 
 function isImage(contentType: string): boolean {
   return contentType.startsWith('image/');
@@ -144,8 +159,8 @@ function isImage(contentType: string): boolean {
 function isModel(asset: PresentationAsset): boolean {
   return asset.contentType === 'model/stl' || asset.contentType === 'model/obj'
     || asset.contentType === 'model/ply' || asset.contentType === 'model/gltf-binary'
-    || asset.contentType === 'model/gltf+json'
-    || /\.(stl|obj|ply|glb|gltf)$/i.test(asset.fileName);
+    || asset.contentType === 'model/gltf+json' || asset.contentType === 'model/3mf'
+    || /\.(stl|obj|ply|glb|gltf|3mf)$/i.test(asset.fileName);
 }
 
 function formatBytes(bytes: number): string {
@@ -161,11 +176,7 @@ function statusTone(status: string): 'ok' | 'warn' | 'err' | 'info' | 'mute' {
   return 'mute';
 }
 
-function operationLabel(t: Dict, status: string): string {
-  if (status === 'Pending') return t.pvPending;
-  if (status === 'Skipped') return t.pvSkipped;
-  return status;
-}
+
 
 function blockerLabel(t: Dict, code: string): string {
   switch (code) {
@@ -275,6 +286,7 @@ export function CasePresentationPage({ audience }: { audience: 'internal' | 'cli
     ...(pres.data.design ? [{ key: 'design' as const, label: t.cpDesign }] : []),
     ...(pres.data.production ? [{ key: 'production' as const, label: t.cpProduction }] : []),
     ...(pres.data.quality ? [{ key: 'quality' as const, label: t.cpQuality }] : []),
+    ...(pres.data.materials !== null ? [{ key: 'materials' as const, label: t.caseMaterials }] : []),
     ...(documents.length > 0 ? [{ key: 'documents' as const, label: t.cpDocuments }] : []),
     ...(pres.data.timeline.length > 0 ? [{ key: 'timeline' as const, label: t.cpTimeline }] : []),
     ...(pres.data.messages !== null ? [{ key: 'discussion' as const, label: t.cpDiscussion }] : []),
@@ -445,6 +457,7 @@ export function CasePresentationPage({ audience }: { audience: 'internal' | 'cli
               {current === 'design' ? <DesignSection pres={pres.data} lang={lang} /> : null}
               {current === 'production' ? <ProductionSection pres={pres.data} lang={lang} /> : null}
               {current === 'quality' ? <QualitySection pres={pres.data} lang={lang} /> : null}
+              {current === 'materials' ? <MaterialsSection pres={pres.data} lang={lang} /> : null}
               {current === 'documents' ? (
                 <DocumentsSection
                   pres={pres.data}
@@ -472,7 +485,7 @@ export function CasePresentationPage({ audience }: { audience: 'internal' | 'cli
 
           {audience === 'internal' && pres.data.unavailable.length > 0 ? (
             <p className="text-[11px] st-faint">
-              {tx(t.pvUnavailable, { sections: pres.data.unavailable.join(', ') })}
+              {tx(t.pvUnavailable, { sections: pres.data.unavailable.map((k) => unavailableLabel(t, k)).join(', ') })}
             </p>
           ) : null}
           {audience === 'clinic' ? (
@@ -781,7 +794,7 @@ function DesignSection({ pres, lang }: { pres: CasePresentation; lang: ReturnTyp
             {d.approvals.map((a) => (
               <li key={a.approvalId} className="rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-tint)] px-2.5 py-1.5 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-1">
-                  <span className="font-semibold">v{a.assetVersion} · {t.cpDecision}: {a.decision}</span>
+                  <span className="font-semibold">v{a.assetVersion} · {t.cpDecision}: <StatusText code={a.decision} /></span>
                   <span className="tnum text-[10px] st-faint">{formatDateTime(a.createdAtUtc, lang)}</span>
                 </div>
                 <p className="mt-0.5 whitespace-pre-wrap break-words">{a.reason}</p>
@@ -826,7 +839,7 @@ function ProductionSection({ pres, lang }: { pres: CasePresentation; lang: Retur
                   <div className="min-w-0">
                     <p className="font-semibold">{task.title}</p>
                     <p className="tnum text-[11px] st-faint">
-                      {task.kind} · {task.priority}{task.dueDate ? ` · ${t.cpDue}: ${formatDate(task.dueDate, lang)}` : ''}
+                      {task.kind === 'Rework' ? t.kindRework : task.kind === 'Standard' ? t.kindStandard : task.kind} · <StatusText code={task.priority} />{task.dueDate ? ` · ${t.cpDue}: ${formatDate(task.dueDate, lang)}` : ''}
                     </p>
                   </div>
                   <Pill tone={statusTone(task.status)}><StatusText code={task.status} /></Pill>
@@ -847,7 +860,7 @@ function ProductionSection({ pres, lang }: { pres: CasePresentation; lang: Retur
                     {task.operations.map((op) => (
                       <li key={op.operationId} className="flex flex-wrap items-center gap-1.5 text-xs">
                         <span className="font-semibold">{op.type}</span>
-                        <Pill tone={statusTone(op.status)}>{operationLabel(t, op.status)}</Pill>
+                        <Pill tone={statusTone(op.status)}><StatusText code={op.status} /></Pill>
                         {op.equipmentName ? <span className="st-faint">{op.equipmentName}</span> : null}
                         {op.outcome ? <span className="min-w-0 flex-1 truncate st-mute">{op.outcome}</span> : null}
                         <span className="tnum text-[10px] st-faint">
@@ -903,6 +916,36 @@ function QualitySection({ pres, lang }: { pres: CasePresentation; lang: ReturnTy
       </Section>
       <p className="text-[11px] st-faint">{t.cpQualityNote}</p>
     </div>
+  );
+}
+
+function MaterialsSection({ pres, lang }: { pres: CasePresentation; lang: ReturnType<typeof useLang>['lang'] }) {
+  const { t } = useLang();
+  const rows = pres.materials ?? [];
+  return (
+    <Section title={t.caseMaterials}>
+      {rows.length === 0 ? <Empty>{t.noMovements}</Empty> : (
+        <ul className="flex flex-col gap-1.5">
+          {rows.map((m) => (
+            <li key={m.movementId} className="rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-2.5 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="flex min-w-0 flex-wrap items-center gap-1.5">
+                  <Pill tone="info"><StatusText code={m.type} /></Pill>
+                  <span className="truncate font-semibold">{m.itemName}</span>
+                  <span className="tnum st-faint" dir="ltr">{m.sku}</span>
+                </span>
+                <span className="tnum font-semibold">{m.quantity} {m.unit}</span>
+              </div>
+              <p className="tnum mt-1 flex flex-wrap gap-x-3 st-faint">
+                {m.lot ? <span>{t.lot ?? 'Lot'}: {m.lot}</span> : null}
+                {m.expiryDate ? <span>{t.expiryDate ?? 'Expiry'}: {formatDate(m.expiryDate, lang)}</span> : null}
+                <span>{formatDateTime(m.createdAtUtc, lang)}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Section>
   );
 }
 

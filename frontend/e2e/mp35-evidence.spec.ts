@@ -5,7 +5,7 @@ import { expect, test } from './error-telemetry';
 import { mkdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { getInboxDir, loginUI, loginWithRetry, seedOrg } from './helpers';
+import { loginUI, loginWithRetry, seedOrg, waitForInboxFileMatching } from './helpers';
 
 const API = process.env.E2E_API_URL;
 const DB = process.env.E2E_DB_NAME;
@@ -176,7 +176,7 @@ test('mp35 evidence: characteristics plan, measurement workspace and review appr
   await page.getByLabel('Reason / note').fill('Criteria run for Phase 35 evidence');
   await createInspection.click();
   await expect(page.getByText('Characteristics and criteria', { exact: true })).toBeVisible({ timeout: 20_000 });
-  await page.getByLabel('Characteristic').selectOption('dim');
+  await page.getByRole('combobox', { name: /Characteristic/ }).selectOption('dim');
   await page.getByLabel('Observed value').fill('5');
   await page.getByRole('button', { name: 'Add observation' }).click();
   await expect(page.getByText('Conforming', { exact: true }).first()).toBeVisible({ timeout: 20_000 });
@@ -241,12 +241,13 @@ test('mp35 evidence: CAPA effectiveness review, independent review and close gat
     headers: auth, data: { permissions: ['quality.read', 'quality.inspect', 'capa.manage'] },
   })).status()).toBe(200);
 
-  const inbox = await getInboxDir(request);
-  async function invite(email: string, userName: string): Promise<void> {
+    async function invite(email: string, userName: string): Promise<void> {
     const invitation = await (await request.post(`${API}/orgs/${seed.orgId}/invitations`, {
       headers: auth, data: { email, roleIds: [role.roleId], clinicId: null },
     })).json() as { invitationId: string };
-    const text = await readFile(path.join(inbox, `invite-${invitation.invitationId.replace(/-/g, '')}.txt`), 'utf8');
+    const prefix = `invite-${invitation.invitationId.replace(/-/g, '')}`;
+    const { text } = await waitForInboxFileMatching(request, (name, body) =>
+      name.startsWith(prefix) && /Accept-Token: (\S+)/.test(body) ? body : null);
     const token = /Accept-Token: (\S+)/.exec(text)?.[1];
     expect(token).toBeTruthy();
     expect((await request.post(`${API}/invitations/accept`, {

@@ -75,6 +75,7 @@ export function BrandingPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [freshDraft, setFreshDraft] = useState<DraftView | null>(null);
 
   const forbidden = draft.error instanceof ApiError && draft.error.problem.status === 403;
 
@@ -88,6 +89,12 @@ export function BrandingPage() {
     );
   }
   if (!draft.data) return null;
+  // A mutation response carries the new draftVersion immediately; use it until
+  // the background refresh lands so a quick follow-up action never races the
+  // optimistic-version check with a stale version.
+  const draftData = freshDraft && freshDraft.draftVersion >= draft.data.draftVersion
+    ? freshDraft
+    : draft.data;
 
   async function mutate<T>(fn: () => Promise<T>): Promise<T | null> {
     setBusy(true);
@@ -95,6 +102,9 @@ export function BrandingPage() {
     setNotice(null);
     try {
       const out = await fn();
+      if (out && typeof out === 'object' && 'draftVersion' in (out as object)) {
+        setFreshDraft(out as unknown as DraftView);
+      }
       draft.refresh();
       domains.refresh();
       history.refresh();
@@ -122,12 +132,12 @@ export function BrandingPage() {
       <div className="flex flex-col gap-4">
         {notice ? <p role="status" className="text-sm st-ok">{notice}</p> : null}
         {error ? <ErrorBox error={error} /> : null}
-        <BrandingStatusCard draft={draft.data} />
-        <IdentitySection draft={draft.data} orgId={orgId!} mutate={mutate} busy={busy} onSaved={setNotice} />
-        <LogoSection draft={draft.data} orgId={orgId!} mutate={mutate} busy={busy} />
-        <ColorSection draft={draft.data} orgId={orgId!} mutate={mutate} busy={busy} />
-        <PortalPreview draft={draft.data} />
-        <EmailSection draft={draft.data} orgId={orgId!} />
+        <BrandingStatusCard draft={draftData} />
+        <IdentitySection draft={draftData} orgId={orgId!} mutate={mutate} busy={busy} onSaved={setNotice} />
+        <LogoSection draft={draftData} orgId={orgId!} mutate={mutate} busy={busy} />
+        <ColorSection draft={draftData} orgId={orgId!} mutate={mutate} busy={busy} />
+        <PortalPreview draft={draftData} />
+        <EmailSection draft={draftData} orgId={orgId!} />
         <DomainSection domains={domains.data ?? []} loading={domains.loading} orgId={orgId!} mutate={mutate} busy={busy} />
         <Section title={t.brSectionHistory} hint={t.brHistoryHint}>
           {history.loading && !history.data ? (
@@ -196,11 +206,12 @@ function IdentitySection({ draft, orgId, mutate, busy, onSaved }: {
     const updated = await mutate(() => api<DraftView>(`/orgs/${orgId}/branding/draft`, {
       method: 'PUT',
       body: JSON.stringify({
-        displayName: displayName.trim() || null, shortName: shortName.trim() || null,
-        welcomeText: welcomeText.trim() || null, primaryLogoAssetId: null, darkLogoAssetId: null,
+        // Empty strings are explicit clears (null means "leave unchanged").
+        displayName: displayName.trim(), shortName: shortName.trim(),
+        welcomeText: welcomeText.trim(), primaryLogoAssetId: null, darkLogoAssetId: null,
         compactLogoAssetId: null, faviconAssetId: null, primaryColor: null, secondaryColor: null,
-        accentColor: null, themeMode, emailDisplayName: emailDisplay.trim() || null,
-        emailFooterText: emailFooter.trim() || null, emailUseBrandAccent: null,
+        accentColor: null, themeMode, emailDisplayName: emailDisplay.trim(),
+        emailFooterText: emailFooter.trim(), emailUseBrandAccent: null,
         expectedDraftVersion: draft.draftVersion,
       }),
     }));
@@ -393,8 +404,8 @@ function ColorSection({ draft, orgId, mutate, busy }: {
       body: JSON.stringify({
         displayName: null, shortName: null, welcomeText: null,
         primaryLogoAssetId: null, darkLogoAssetId: null, compactLogoAssetId: null, faviconAssetId: null,
-        primaryColor: colors.primary.trim() || null, secondaryColor: colors.secondary.trim() || null,
-        accentColor: colors.accent.trim() || null, themeMode: null,
+        primaryColor: colors.primary.trim(), secondaryColor: colors.secondary.trim(),
+        accentColor: colors.accent.trim(), themeMode: null,
         emailDisplayName: null, emailFooterText: null, emailUseBrandAccent: null,
         expectedDraftVersion: draft.draftVersion,
       }),

@@ -232,7 +232,7 @@ function QueueEmpty({ title, hint, action }: { title: string; hint: string; acti
 }
 
 export function QueuePage() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { orgId } = useParams();
   const [params, setParams] = useSearchParams();
   const page = Math.max(1, Number(params.get('page') ?? 1) || 1);
@@ -1195,7 +1195,7 @@ export function QueuePage() {
                   <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
                     <dt className="st-mute">{t.assignee}</dt>
                     <dd className="truncate">{memberName(row.assignedMembershipId)}</dd>
-                    {row.dueDate ? (<><dt className="st-mute">{t.dueDate}</dt><dd className="tnum">{row.dueDate}</dd></>) : null}
+                    {row.dueDate ? (<><dt className="st-mute">{t.dueDate}</dt><dd className="tnum">{formatDate(row.dueDate, lang)}</dd></>) : null}
                     {row.statusNote ? (<><dt className="st-mute">{t.note}</dt><dd className="truncate">{row.statusNote}</dd></>) : null}
                   </dl>
                   <Link

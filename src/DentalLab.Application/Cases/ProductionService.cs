@@ -134,7 +134,7 @@ public sealed class ProductionService(
         if (caseId.HasValue)
         {
             var kase = await cases.GetAsync(caseId.Value, ct);
-            if (kase is null || kase.OrgId != ctx.OrgId)
+            if (kase is null || kase.OrgId != ctx.OrgId || !Enterprise.BranchScope.CanAccess(ctx, kase.BranchId))
                 return Result<TaskPage>.Fail(Errors.NotFound("case", caseId.Value.ToString()));
         }
         if (status is not null && !Enum.TryParse<ProductionTaskStatus>(status, ignoreCase: true, out _))
@@ -165,9 +165,10 @@ public sealed class ProductionService(
         }
 
         var today = DateOnly.FromDateTime(clock.UtcNow.UtcDateTime);
+        var scopedBranch = Enterprise.BranchScope.IsScoped(ctx) ? ctx.BranchId : null;
         var result = await tasks.SearchAsync(ctx.OrgId, caseId, assigneeId, onlyUnassigned, status, kind,
             overdueOnly, today, priority, sort,
-            page <= 0 ? 1 : page, pageSize is < 1 or > 200 ? 50 : pageSize, ct, undatedOnly);
+            page <= 0 ? 1 : page, pageSize is < 1 or > 200 ? 50 : pageSize, ct, undatedOnly, scopedBranch);
         return Result<TaskPage>.Ok(result);
     }
 

@@ -268,15 +268,32 @@ export function RegisterPage() {
     setHelperBusy(true);
     setError(null);
     try {
-      const info = await api<{ confirmed: boolean; token?: string | null }>(
-        `/dev/confirmation/${createdUserId}`,
-      );
-      if (info.confirmed) {
-        navigate('/confirm-email');
-        return;
+      // Delivery is asynchronous (outbox + worker relay), so the first read
+      // can race the write. Poll briefly for the local confirmation artifact
+      // instead of failing the operator on the first 404.
+      const deadline = Date.now() + 8000;
+      let lastError: unknown = new Error(t.errConfirmToken);
+      for (;;) {
+        try {
+          const info = await api<{ confirmed: boolean; token?: string | null }>(
+            `/dev/confirmation/${createdUserId}`,
+          );
+          if (info.confirmed) {
+            navigate('/confirm-email');
+            return;
+          }
+          if (info.token) {
+            navigate(`/confirm-email?userId=${encodeURIComponent(createdUserId)}&token=${encodeURIComponent(info.token)}`);
+            return;
+          }
+          lastError = new Error(t.errConfirmToken);
+        } catch (err) {
+          if (!(err instanceof ApiError) || err.problem.status !== 404) throw err;
+          lastError = err;
+        }
+        if (Date.now() >= deadline) throw lastError;
+        await new Promise((resolve) => setTimeout(resolve, 300));
       }
-      if (!info.token) throw new Error(t.errConfirmToken);
-      navigate(`/confirm-email?userId=${encodeURIComponent(createdUserId)}&token=${encodeURIComponent(info.token)}`);
     } catch (err) {
       setError(err);
     } finally {

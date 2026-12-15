@@ -281,9 +281,22 @@ export function MeshIntelligencePage() {
     setSelectedId((current) => current && history.data!.items.some((i) => i.analysisId === current)
       ? current : first);
     const versions = history.data.versions;
-    setCompareA((current) => current || versions[Math.max(0, versions.length - 2)]?.assetId || '');
-    setCompareB((current) => current || versions[versions.length - 1]?.assetId || '');
+    const ids = new Set(versions.map((v) => v.assetId));
+    setCompareA((current) => current && ids.has(current)
+      ? current : versions[Math.max(0, versions.length - 2)]?.assetId || '');
+    setCompareB((current) => current && ids.has(current)
+      ? current : versions[versions.length - 1]?.assetId || '');
   }, [history.data?.assetId, history.data?.items.length, history.data?.versions.length]);
+
+  useEffect(() => {
+    // Derived-operation success banner and compare selections belong to the
+    // asset they were produced for, never the next navigated asset. Same-asset
+    // history refreshes (e.g. after deriving a new version) keep them visible.
+    setDerived(null);
+    setCompareA('');
+    setCompareB('');
+    setSelectedId(null);
+  }, [assetId]);
 
   const data = history.data;
   const current = detail.data;
@@ -725,7 +738,16 @@ export function MeshIntelligencePage() {
                   </Select>
                 </Field>
               </div>
-              {!metricsA || !metricsB ? <p className="mt-3 text-xs st-mute">{t.miCompareUnavailable}</p> : (
+              {compareAnalysisA.loading && !compareAnalysisA.data || compareAnalysisB.loading && !compareAnalysisB.data ? (
+                <div className="mt-3"><Skeleton lines={4} /></div>
+              ) : compareAnalysisA.error && !compareAnalysisA.data || compareAnalysisB.error && !compareAnalysisB.data ? (
+                <div className="mt-3">
+                  <ErrorBox
+                    error={compareAnalysisA.error ?? compareAnalysisB.error}
+                    onRetry={() => { compareAnalysisA.refresh(); compareAnalysisB.refresh(); }}
+                  />
+                </div>
+              ) : !metricsA || !metricsB ? <p className="mt-3 text-xs st-mute">{t.miCompareUnavailable}</p> : (
                 <div className="mt-3 overflow-x-auto">
                   <table className="w-full min-w-[420px] border-collapse text-xs">
                     <thead><tr className="border-b border-[var(--border)]">

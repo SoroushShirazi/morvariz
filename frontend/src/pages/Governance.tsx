@@ -345,12 +345,13 @@ export function RolesPage() {
                   <ScopeList scopes={r.permissions} separator=" · " />
                 </p>
                 <div className="mt-2.5 flex flex-wrap gap-1">
-                  {/* Renaming a built-in role is recoverable and stays available
-                      (existing flows rely on it); deleting one is not, so the
-                      delete action is the guarded one. */}
-                  <UiButton size="sm" variant="ghost" disabled={busy} onClick={() => openRename(r)}>
-                    {t.rename}
-                  </UiButton>
+                  {/* Built-in roles are load-bearing by name (portal ceiling,
+                      notification backfills): neither rename nor delete. */}
+                  {!isSystemRole(r) ? (
+                    <UiButton size="sm" variant="ghost" disabled={busy} onClick={() => openRename(r)}>
+                      {t.rename}
+                    </UiButton>
+                  ) : null}
                   <UiButton
                     size="sm"
                     variant={permsOpen === r.roleId ? 'secondary' : 'ghost'}
@@ -575,16 +576,16 @@ function OwnershipSection({ orgId, roles, rolesLoading }: { orgId: string; roles
   const isOwner = !!org.data && !!me && org.data.ownerMembershipId === me.membershipId;
   const ownerName = roster.data?.find((m) => m.membershipId === org.data?.ownerMembershipId)?.userName
     ?? org.data?.ownerMembershipId.slice(0, 8);
-  // The server transfer route is ownership-based. Any active member can be the
-  // target; picking someone without roles.manage is a warned case below, not a
-  // silent filter (an owner may hand over while setting up the new admin).
-  // Any active member can be the target; picking someone without roles.manage
-  // is warned about in the dialog rather than filtered away (an owner may be
-  // handing over to a new administrator whose role is being set up).
+  // Ownership is a full staff bypass: the server only accepts an active staff
+  // member already holding roles.manage, so the picker only offers those.
+  const manageRoleNames = new Set(
+    roles.filter((r) => (r.permissions ?? []).includes('roles.manage')).map((r) => r.name),
+  );
   const candidates = (roster.data ?? []).filter(
     (m) =>
       m.status === 'Active' &&
-      m.membershipId !== org.data?.ownerMembershipId,
+      m.membershipId !== org.data?.ownerMembershipId &&
+      (m.roles ?? []).some((name) => manageRoleNames.has(name)),
   );
   const targetName = candidates.find((m) => m.membershipId === target)?.userName ?? target.slice(0, 8);
 
@@ -841,7 +842,7 @@ export function InvitationsPage() {
   useDisplayPrefs();
   const { orgId } = useParams();
   const [params, setParams] = useSearchParams();
-  const list = useApi<Invitation[]>(`/orgs/${orgId}/invitations`);
+  const list = useApi<Invitation[]>(`/orgs/${orgId}/invitations?includeAll=true`);
   const { error, busy, run } = useMutation();
   const [revokeId, setRevokeId] = useState<string | null>(null);
   const [q, setQ] = useState(() => params.get('ivq') ?? '');

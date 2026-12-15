@@ -78,6 +78,19 @@ public static class PortalEndpoints
     {
         var portal = app.MapGroup("/api/v1/portal").WithTags("Portal").RequireAuthorization();
 
+        // Account gate consumed by the portal shell and order page (closed /
+        // read-only customer accounts). Clinic scope comes from the caller's
+        // server-side PortalClinicId; never from a client parameter.
+        portal.MapGet("/account", async (
+                PortalService service, HttpContext http, CancellationToken ct) =>
+            {
+                var ctx = Ctx(http);
+                if (ctx is null) return Fail(DomainErrors.AuthenticationFailed(), http);
+                var outcome = await service.GetMyAccountAsync(ctx, ct);
+                return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
+            })
+            .WithName("PortalGetAccount").RequireAuthorization("perm:portal.read");
+
         portal.MapGet("/cases", async (
                 PortalService service, HttpContext http, CancellationToken ct,
                 string? status = null, int page = 1, int pageSize = 50) =>

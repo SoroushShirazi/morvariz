@@ -8,6 +8,7 @@ import { api } from '../api/client';
 import { useLang, tx } from '../i18n/lang';
 import { Page, Section, Pill, Button, SecondaryButton, Dialog, Empty, ErrorBox, Skeleton, Field, TextInput, Select, useMutation } from '../components/ui';
 import { useApi } from '../components/useApi';
+import { usePermissions } from '../auth/usePermissions';
 
 interface OrgUnit {
   orgUnitId: string;
@@ -43,6 +44,8 @@ function kindLabel(kind: string, t: Record<string, string>): string {
 export function OrgStructurePage() {
   const { t } = useLang();
   const { orgId, unitId } = useParams<{ orgId: string; unitId?: string }>();
+  const permissions = usePermissions(orgId);
+  const canManage = permissions.ready && permissions.can('org.structure.manage');
 
   const units = useApi<OrgUnit[]>(orgId ? `/orgs/${orgId}/org-units` : null);
   const positions = useApi<JobPosition[]>(orgId ? `/orgs/${orgId}/job-positions` : null);
@@ -182,7 +185,7 @@ export function OrgStructurePage() {
           </div>
         )}
         <div className="mt-4 flex items-center gap-2">
-          <Button onClick={() => setOpenUnit(true)}>{t.ouAddUnit}</Button>
+          {canManage ? <Button onClick={() => setOpenUnit(true)}>{t.ouAddUnit}</Button> : null}
         </div>
       </Section>
 
@@ -215,7 +218,7 @@ export function OrgStructurePage() {
           </div>
         )}
         <div className="mt-4 flex items-center gap-2">
-          <Button onClick={() => setOpenPosition(true)}>{t.ouAddPosition}</Button>
+          {canManage ? <Button onClick={() => setOpenPosition(true)}>{t.ouAddPosition}</Button> : null}
         </div>
       </Section>
 

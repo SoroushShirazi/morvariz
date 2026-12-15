@@ -251,8 +251,8 @@ function shortHash(hash: string): string { return hash.length > 16 ? `${hash.sli
 export function DocumentIntelligencePage() {
   const { orgId, documentId } = useParams();
   return documentId
-    ? <DocumentDetailPanel orgId={orgId ?? ''} documentId={documentId} />
-    : <DocumentWorkspace orgId={orgId ?? ''} />;
+    ? <DocumentDetailPanel key={documentId} orgId={orgId ?? ''} documentId={documentId} />
+    : <DocumentWorkspace key={orgId ?? ''} orgId={orgId ?? ''} />;
 }
 
 function DocumentWorkspace({ orgId }: { orgId: string }) {
@@ -378,25 +378,25 @@ function DocumentWorkspace({ orgId }: { orgId: string }) {
                 <TextInput value={q} onChange={(e) => setQ(e.target.value)} maxLength={100} aria-label={t.docSearchPh} />
               </Field>
               <Field label={t.docFilterFamily}>
-                <Select value={family} onChange={(e) => setFamily(e.target.value)}>
+                <Select value={family} onChange={(e) => { setFamily(e.target.value); setPage(1); }}>
                   <option value="">{t.docAll}</option>
                   {FAMILIES.map((f) => <option key={f} value={f}>{familyLabel(t, f)}</option>)}
                 </Select>
               </Field>
               <Field label={t.docFilterProcessing}>
-                <Select value={processing} onChange={(e) => setProcessing(e.target.value)}>
+                <Select value={processing} onChange={(e) => { setProcessing(e.target.value); setPage(1); }}>
                   <option value="">{t.docAll}</option>
                   {PROCESSING.map((p) => <option key={p} value={p}>{procLabel(t, p)}</option>)}
                 </Select>
               </Field>
               <Field label={t.docFilterVerification}>
-                <Select value={verification} onChange={(e) => setVerification(e.target.value)}>
+                <Select value={verification} onChange={(e) => { setVerification(e.target.value); setPage(1); }}>
                   <option value="">{t.docAll}</option>
                   {VERIFICATION.map((v) => <option key={v} value={v}>{verifLabel(t, v)}</option>)}
                 </Select>
               </Field>
               <Field label={t.docFilterSort}>
-                <Select value={sort} onChange={(e) => setSort(e.target.value)}>
+                <Select value={sort} onChange={(e) => { setSort(e.target.value); setPage(1); }}>
                   <option value="createdAtUtc">{t.docColCreated}</option>
                   <option value="title">{t.docColTitle}</option>
                   <option value="processingState">{t.docColProcessing}</option>

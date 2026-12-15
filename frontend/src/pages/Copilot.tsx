@@ -162,6 +162,12 @@ function sourceLabel(t: Dict, kind: string): string {
     case 'equipment-list': return t.copSourceEquipment;
     case 'navigation': return t.copSourceNavigation;
     case 'cases': return t.copSourceCase;
+    case 'workflow-intelligence': return t.copSourceJob;
+    case 'quality-intelligence': return t.copSourceInspection;
+    case 'forecast': return t.copSourceJob;
+    case 'document': return t.copSourceAsset;
+    case 'inventory': return t.copSourceMaterial;
+    case 'production': return t.copSourceJob;
     case 'quality-center': return t.copSourceInspection;
     default: return kind.replace(/[-_]/g, ' ');
   }
@@ -217,10 +223,13 @@ export function CopilotPage() {
   const isExternalEngine = capabilities.data?.engine.externalModel === true;
   const lastReply = [...messages].reverse().find((m) => m.reply)?.reply ?? null;
   const lastUserText = [...messages].reverse().find((m) => m.role === 'user')?.text ?? '';
-  const activeContext = lastReply?.context
-    ?? (caseId ? { kind: 'case', id: caseId, label: t.copContextCase, route: null }
-      : jobId ? { kind: 'productionJob', id: jobId, label: t.copContextJob, route: null }
-        : null);
+  // Context shown in the header reflects what the NEXT question will carry
+  // (URL params), never a previous reply's context after "Remove context".
+  const activeContext = caseId
+    ? { kind: 'case', id: caseId, label: t.copContextCase, route: null }
+    : jobId
+      ? { kind: 'productionJob', id: jobId, label: t.copContextJob, route: null }
+      : null;
 
   useEffect(() => {
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -266,7 +275,8 @@ export function CopilotPage() {
   }
 
   async function sendFeedback(message: ChatMessage, helpful: boolean) {
-    if (!orgId || !message.reply || message.feedback) return;
+    if (!orgId || !message.reply || message.feedback === 'sent') return;
+    setMessages((m) => m.map((x) => (x.id === message.id ? { ...x, feedback: undefined } : x)));
     try {
       await api(`/orgs/${orgId}/copilot/feedback`, {
         method: 'POST',
@@ -751,7 +761,7 @@ function MessageRow({
               size="sm"
               className="min-h-[44px]"
               onClick={() => onFeedback(message, true)}
-              disabled={Boolean(message.feedback)}
+              disabled={message.feedback === 'sent'}
               aria-pressed={message.feedback === 'sent'}
             >
               {t.copFeedbackHelpful}
@@ -762,7 +772,7 @@ function MessageRow({
               size="sm"
               className="min-h-[44px]"
               onClick={() => onFeedback(message, false)}
-              disabled={Boolean(message.feedback)}
+              disabled={message.feedback === 'sent'}
             >
               {t.copFeedbackNotHelpful}
             </Button>

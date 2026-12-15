@@ -10,11 +10,12 @@
 import { Link, useParams } from 'react-router';
 import { ArrowUpRight, FileText, Layers, Printer } from 'lucide-react';
 import { tx, useLang } from '../i18n/lang';
-import { formatDateTime } from '../i18n/format';
+import { formatDate, formatDateTime } from '../i18n/format';
 import { Empty, ErrorBox, Pill, Section, Skeleton, StatusText } from '../components/ui';
 import { Button as ModernButton } from '@/components/ui/button';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 import { useApi } from '../components/useApi';
+import { usePermissions } from '../auth/usePermissions';
 import { isParsableModel } from '../studio/formats';
 
 interface PackCase {
@@ -165,17 +166,29 @@ function PackTimeline({ items }: { items: { key: string; title: string; meta: st
 export function JobPackPage() {
   const { t, lang } = useLang();
   const { orgId, caseId } = useParams();
+  const permissions = usePermissions(orgId);
+  const can = permissions.can;
   const kase = useApi<PackCase>(`/cases/${caseId}`);
-  const tasks = useApi<{ items: PackTask[]; total: number }>(`/cases/${caseId}/tasks?page=1&pageSize=100`);
+  const tasks = useApi<{ items: PackTask[]; total: number }>(
+    permissions.ready && can('tasks.read') ? `/cases/${caseId}/tasks?page=1&pageSize=100` : null,
+  );
   const approvals = useApi<{ items: PackApproval[]; pinnedApprovalId: string | null }>(`/cases/${caseId}/approvals`);
-  const files = useApi<PackAsset[]>(`/cases/${caseId}/attachments`);
+  const files = useApi<PackAsset[]>(
+    permissions.ready && can('assets.read') ? `/cases/${caseId}/attachments` : null,
+  );
   const reservations = useApi<{ items: PackReservation[]; total: number }>(
-    `/orgs/${orgId}/inventory/reservations?caseId=${caseId}&page=1&pageSize=50`);
+    permissions.ready && can('inventory.read')
+      ? `/orgs/${orgId}/inventory/reservations?caseId=${caseId}&page=1&pageSize=50` : null);
   const movements = useApi<{ items: PackMovement[]; total: number }>(
-    `/orgs/${orgId}/inventory/movements?caseId=${caseId}&page=1&pageSize=20`);
-  const inspections = useApi<PackInspection[]>(`/cases/${caseId}/inspections`);
+    permissions.ready && can('inventory.read')
+      ? `/orgs/${orgId}/inventory/movements?caseId=${caseId}&page=1&pageSize=20` : null);
+  const inspections = useApi<PackInspection[]>(
+    permissions.ready && can('quality.read') ? `/cases/${caseId}/inspections` : null,
+  );
   const events = useApi<PackEvent[]>(`/cases/${caseId}/events`);
-  const roster = useApi<{ membershipId: string; userName: string }[]>(`/orgs/${orgId}/members`);
+  const roster = useApi<{ membershipId: string; userName: string }[]>(
+    permissions.ready && can('users.read') ? `/orgs/${orgId}/members` : null,
+  );
   const memberName = (id?: string | null) =>
     (roster.data ?? []).find((m) => m.membershipId === id)?.userName ?? (id ? id.slice(0, 8) : t.unassigned);
   // Lifecycle codes render as translated labels (same contract as the case
@@ -190,7 +203,23 @@ export function JobPackPage() {
       case 'case.cancelled': return t.evCancelled;
       case 'case.completed': return t.evCompleted;
       case 'case.revised': return t.evRevised;
+      case 'case.draft-updated': return t.evDraftUpdated;
       case 'case.assigned': return t.evAssigned;
+      case 'case.task-created': return t.pvEvTaskCreated;
+      case 'case.task-started': return t.pvEvTaskStarted;
+      case 'case.task-completed': return t.pvEvTaskCompleted;
+      case 'case.task-blocked': return t.taskBlocked;
+      case 'case.task-cancelled': return t.taskCancelled;
+      case 'case.asset-uploaded': return t.pvEvAssetUploaded;
+      case 'case.asset-versioned': return t.pvEvAssetVersioned;
+      case 'case.asset-attached': return t.pvEvAssetAttached;
+      case 'case.qc-failed': return t.pvEvQcFailed;
+      case 'case.qc-passed': return t.pvEvQcPassed;
+      case 'case.rework-created': return t.pvEvReworkCreated;
+      case 'case.operation-recorded': return t.pvEvOperationRecorded;
+      case 'case.operation-started': return t.pvEvOperationStarted;
+      case 'case.operation-completed': return t.pvEvOperationCompleted;
+      case 'case.operation-skipped': return t.pvEvOperationSkipped;
       case 'case.line-added': return t.evLineAdded;
       case 'case.line-cancelled': return t.evLineCancelled;
       case 'case.handoff-created': return t.evHandoffCreated;
@@ -309,6 +338,7 @@ export function JobPackPage() {
               </ul>
             </Section>
 
+            {can('tasks.read') ? (
             <Section title={t.tasks} hint={`${tasks.data?.total ?? '—'}`}>
               {tasks.loading && !tasks.data ? <Skeleton lines={2} /> : tasks.error && !tasks.data ? (
                 <ErrorBox error={tasks.error} onRetry={tasks.refresh} />
@@ -328,11 +358,11 @@ export function JobPackPage() {
                           </Pill>
                         </div>
                         <span className="tnum mt-0.5 flex flex-wrap items-center gap-1.5 text-xs st-faint">
-                          <span>{x.priority}</span>
+                          <span><StatusText code={x.priority} /></span>
                           <span aria-hidden>·</span>
                           <span>{memberName(x.assignedMembershipId)}</span>
                           {x.kind === 'Rework' ? <><span aria-hidden>·</span><span>{t.kindRework}</span></> : null}
-                          {x.dueDate ? <><span aria-hidden>·</span><span dir="ltr">{x.dueDate}</span></> : null}
+                          {x.dueDate ? <><span aria-hidden>—</span><span className="tnum">{formatDate(x.dueDate, lang)}</span></> : null}
                         </span>
                         {x.notes ? <p className="mt-1 text-xs leading-relaxed">{x.notes}</p> : null}
                       </li>
@@ -342,6 +372,7 @@ export function JobPackPage() {
                 </>
               )}
             </Section>
+            ) : null}
 
             <Section title={t.jobDesign} hint={pinned ? `v${pinned.assetVersion}` : t.jobMissing}>
               {approvals.loading && !approvals.data ? <Skeleton lines={2} /> : approvals.error && !approvals.data ? (
@@ -358,7 +389,7 @@ export function JobPackPage() {
                       <div className="tnum min-w-0 text-sm">
                         <p className="truncate font-semibold" dir="ltr">{pinnedFile?.fileName ?? pinned.assetId.slice(0, 8)} · v{pinned.assetVersion}</p>
                         <p className="mt-0.5 text-xs st-faint">
-                          {pinned.decision} · {formatDateTime(pinned.createdAtUtc, lang)}
+                          <StatusText code={pinned.decision} /> · {formatDateTime(pinned.createdAtUtc, lang)}
                         </p>
                         <p className="mt-2 flex flex-wrap gap-2">
                           {pinnedFile ? (
@@ -387,6 +418,7 @@ export function JobPackPage() {
               )}
             </Section>
 
+            {can('assets.read') ? (
             <Section title={t.jobFiles} hint={`${files.data?.length ?? '—'}`}>
               {files.loading && !files.data ? <Skeleton lines={2} /> : files.error && !files.data ? (
                 <ErrorBox error={files.error} onRetry={files.refresh} />
@@ -421,7 +453,9 @@ export function JobPackPage() {
                 </>
               )}
             </Section>
+            ) : null}
 
+            {can('inventory.read') ? (
             <Section title={t.jobMaterials} hint={`${reservations.data?.total ?? '—'}`}>
               {reservations.loading && !reservations.data ? <Skeleton lines={2} /> : reservations.error && !reservations.data ? (
                 <ErrorBox error={reservations.error} onRetry={reservations.refresh} />
@@ -444,11 +478,13 @@ export function JobPackPage() {
               )}
               {movements.loading && !movements.data ? <Skeleton lines={1} /> : null}
               {(movements.data?.items.length ?? 0) > 0 ? (
-                <p className="tnum mt-2 text-xs st-mute">{t.movements}: {movements.data!.total} · {t.jobLatest}: {movements.data!.items[0].type} {movements.data!.items[0].quantity}</p>
+                <p className="tnum mt-2 text-xs st-mute">{t.movements}: {movements.data!.total} · {t.jobLatest}: <StatusText code={movements.data!.items[0].type} /> {movements.data!.items[0].quantity}</p>
               ) : null}
               {movements.error ? <div className="mt-2"><ErrorBox error={movements.error} onRetry={movements.refresh} /></div> : null}
             </Section>
+            ) : null}
 
+            {can('quality.read') ? (
             <Section title={t.jobQc} hint={`${inspections.data?.length ?? '—'}`}>
               {inspections.loading && !inspections.data ? <Skeleton lines={2} /> : inspections.error && !inspections.data ? (
                 <ErrorBox error={inspections.error} onRetry={inspections.refresh} />
@@ -476,6 +512,7 @@ export function JobPackPage() {
                 </>
               )}
             </Section>
+            ) : null}
 
             <Section title={t.jobTimeline} hint={t.jobTimelineHint}>
               {events.loading && !events.data ? <Skeleton lines={2} /> : events.error && !events.data ? (

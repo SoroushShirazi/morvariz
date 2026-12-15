@@ -259,7 +259,7 @@ test('mp24 evidence: document intelligence ingestion, search, provenance, versio
 
   // Unsupported format is explicit; the original is retained.
   await page.goto(`/org/${seed.orgId}/documents/${image.document.documentId}`);
-  await expect(page.getByText('This format is not processed', { exact: false })).toBeVisible({ timeout: 20000 });
+  await expect(page.getByText(/This format isn't processed/)).toBeVisible({ timeout: 20000 });
   await expect(page.getByText('Not supported').first()).toBeVisible({ timeout: 20000 });
   await shot(page, 'doc-unsupported-en.png');
 
