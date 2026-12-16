@@ -5,6 +5,7 @@ using DentalLab.Api.Authorization;
 using DentalLab.Api.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.RateLimiting;
 using DentalLab.Application.Automation;
 using DentalLab.Domain.Common;
 using DomainErrors = DentalLab.Domain.Common.Errors;
@@ -59,7 +60,8 @@ public static class AutomationEndpoints
                 var outcome = service.GenerateDraft(ctx, dto);
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
             })
-            .WithName("GenerateAutomationDraft").RequireAuthorization("perm:automation.manage");
+            .WithName("GenerateAutomationDraft").RequireAuthorization("perm:automation.manage")
+            .RequireRateLimiting(RateLimitPolicies.Expensive);
 
         orgs.MapGet("/{orgId:guid}/automations/{automationId:guid}", async (
                 Guid orgId, Guid automationId, AutomationService service, HttpContext http, CancellationToken ct) =>

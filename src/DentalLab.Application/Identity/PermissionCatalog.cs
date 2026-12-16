@@ -35,7 +35,7 @@ public static class PermissionCatalog
         "notifications.read", "notifications.manage-templates", "notifications.broadcast",
         "automation.read", "automation.manage", "automation.disable", "automation.approve-gate", "automation.export",
         "ai.read", "ai.execute", "ai.approve-actions",
-        "reports.view", "reports.schedule", "reports.export",
+        "reports.view", "reports.schedule", "reports.export", "reports.manage",
         "knowledge.read", "knowledge.manage", "knowledge.verify", "knowledge.approve",
         "subscription.view", "billing.manage",
         "saas.read", "saas.manage",

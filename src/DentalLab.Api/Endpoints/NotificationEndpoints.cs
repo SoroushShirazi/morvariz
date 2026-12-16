@@ -4,6 +4,7 @@
 
 using DentalLab.Api.Errors;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.Query;
 using DentalLab.Application.Identity;
 using DentalLab.Application.Notifications;
 using DentalLab.Domain.Common;
@@ -25,8 +26,9 @@ public static class NotificationEndpoints
             {
                 var ctx = Ctx(http);
                 if (ctx is null) return Fail(DomainErrors.Forbidden(), http);
+                (page, pageSize) = Paged.Of(page, pageSize);
                 var outcome = await service.ListAsync(ctx, category, unreadOnly, from, to,
-                    page <= 0 ? 1 : page, pageSize is < 1 or > 200 ? 50 : pageSize, ct);
+                    page, pageSize, ct);
                 return outcome.IsSuccess
                     ? Results.Ok(new
                     {
@@ -43,6 +45,9 @@ public static class NotificationEndpoints
                             readAtUtc = i.ReadAtUtc,
                         }),
                         total = outcome.Value.Total,
+                        page,
+                        pageSize,
+                        max = Paged.DefaultMax,
                     })
                     : Fail(outcome.Error, http);
             })

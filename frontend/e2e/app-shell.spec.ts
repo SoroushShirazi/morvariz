@@ -29,13 +29,13 @@ test('sidebar items do not move on hover and survive main scroll', async ({ page
     page.evaluate(() =>
       Array.from(document.querySelectorAll('aside a.sidebar-link')).map((a) => (a as HTMLElement).offsetTop));
   const before = await tops();
-  // Pinned to the audited nav size (49 dests in layout.tsx NAV_GROUPS, incl.
-  // Production, Control Tower and Subscription): catches accidental
-  // additions/removals; geometry assertions below are the point. Batch107
-  // re-architected the sidebar into 8 workflow groups exposing every permitted
-  // route; later phases added Automations and the Production Control Tower.
-  // See docs/engineering/batch-107/.
-  expect(before.length).toBe(49);
+  // Pinned to the audited nav size (58 dests for an owner in layout.tsx
+  // NAV_GROUPS, incl. Production, Control Tower, Subscription and — Phase 2
+  // P1-6 — Studio Home): catches accidental additions/removals; geometry
+  // assertions below are the point. Batch107 re-architected the sidebar into 8
+  // workflow groups exposing every permitted route; later phases added
+  // Automations and the Production Control Tower. See docs/engineering/batch-107/.
+  expect(before.length).toBe(58);
   // Hover without scroll-into-view: neighbors must keep their layout position.
   const target = page.locator('aside a.sidebar-link').nth(6);
   const box = await target.boundingBox();
@@ -107,11 +107,10 @@ test('sidebar links keep pixel geometry while hovered', async ({ page, request }
   expect(errors, 'console pageerrors').toEqual([]);
 });
 
-test('unknown nested route funnels safely to the org home', async ({ page, request }) => {
-  // BUG-103 follow-up (verified by navigation trace): an unmatched section
-  // slug never renders the workspace — the top-level catch-all funnels it to
-  // /gate, which returns it to the org home. So no section can ever be
-  // mislabeled; pin the safe landing (genuine Home context, no dead page).
+test('unknown nested route shows the not-found state without a crash', async ({ page, request }) => {
+  // Current App.tsx keeps the unmatched section inside the org shell and
+  // renders OrgNotFound (one honest h1 + links back), never a blank page or a
+  // mislabeled workspace section.
   await page.addInitScript(() => {
     localStorage.setItem('dl.lang', 'en');
     localStorage.setItem('dl.theme', 'light');
@@ -122,9 +121,9 @@ test('unknown nested route funnels safely to the org home', async ({ page, reque
   await loginUI(page, seed.email, seed.password);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`/org/${seed.orgId}/no-such-section-xyz`);
-  await expect(page).toHaveURL(new RegExp(`/org/${seed.orgId}$`), { timeout: 15000 });
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(page.locator('div.sticky.top-0 p').first()).toHaveText('Home');
+  await expect(page.getByRole('heading', { name: /not found/i })).toBeVisible({ timeout: 15000 });
+  await expect(page).toHaveURL(new RegExp(`/org/${seed.orgId}/no-such-section-xyz$`));
+  await expect(page.getByRole('link', { name: /^Home$/i }).last()).toBeVisible();
   expect(errors, 'console pageerrors').toEqual([]);
 });
 
@@ -137,7 +136,7 @@ test('unknown org id shows an access wall, never the workspace', async ({ page, 
   // QA49 BUG-001: an org outside the session's memberships rendered the full
   // workspace (nav + case wizard) with only per-query errors. Now a wall.
   await page.goto('/org/00000000-0000-0000-0000-000000000000/cases');
-  await expect(page.getByRole('heading', { name: /do not have permission/i })).toBeVisible({ timeout: 15000 });
+  await expect(page.getByRole('heading', { name: /don'?t have permission/i })).toBeVisible({ timeout: 15000 });
   await expect(page.locator('aside a.sidebar-link')).toHaveCount(0);
   await expect(page.getByText('00000000-0000-0000-0000-000000000000')).toBeVisible();
   await page.getByRole('link', { name: /Select organization/i }).click();

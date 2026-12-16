@@ -147,6 +147,7 @@ export const PERMISSION_LABELS: Record<string, string> = {
   'reports.view': 'perm_reports_view',
   'reports.schedule': 'perm_reports_schedule',
   'reports.export': 'perm_reports_export',
+  'reports.manage': 'perm_reports_manage',
   'knowledge.read': 'perm_knowledge_read',
   'knowledge.manage': 'perm_knowledge_manage',
   'knowledge.verify': 'perm_knowledge_verify',

@@ -166,7 +166,7 @@ public sealed class ExceptionTests : IClassFixture<TestDatabase>
             var fin = s5.ServiceProvider.GetRequiredService<FinanceService>();
             var invoice = Ok(await fin.CreateInvoiceAsync(ctx, billCase,
                 DateOnly.FromDateTime(DateTime.UtcNow.AddDays(-2)), 0m));
-            Assert.True((await fin.IssueInvoiceAsync(ctx, invoice.InvoiceId)).IsSuccess);
+            Assert.True((await fin.IssueInvoiceAsync(ctx, invoice.Details.InvoiceId)).IsSuccess);
         }
 
         // Failed delivery on another completed case.

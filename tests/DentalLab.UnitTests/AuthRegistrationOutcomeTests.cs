@@ -121,6 +121,8 @@ public sealed class AuthRegistrationOutcomeTests
 
         public Task RecordFailedLoginAsync(Guid userId, CancellationToken ct = default) => Task.CompletedTask;
 
+        public Task ResetFailedLoginAsync(Guid userId, CancellationToken ct = default) => Task.CompletedTask;
+
         public Task<bool> IsLockedOutAsync(Guid userId, CancellationToken ct = default) => Task.FromResult(false);
 
         public Task<Result> ResetPasswordAsync(Guid userId, string newPassword, CancellationToken ct = default) =>

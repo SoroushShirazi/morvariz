@@ -31,6 +31,7 @@ import {
   type WorkspaceColumnDef,
 } from '../components/dataWorkspace';
 import { downloadCsvFile } from '../utils/csv';
+import { isValidFdiTooth } from '../utils/tooth';
 
 export interface CaseSummary {
   caseId: string;
@@ -401,7 +402,10 @@ export function CasesPage() {
   const [assignee, setAssignee] = useState(() => params.get('assignedTo') ?? '');
   const [due, setDue] = useState(() => params.get('due') ?? '');
   const [sort, setSort] = useState(() => params.get('sort') ?? 'due');
-  const [showClosed, setShowClosed] = useState(() => params.get('includeClosed') === '1');
+  const [showClosed, setShowClosed] = useState(() => {
+    const v = params.get('includeClosed');
+    return v === '1' || v === 'true';
+  });
   const [error, setError] = useState<unknown>(null);
   const [serverFieldErrors, setServerFieldErrors] = useState<ServerFieldError[]>([]);
   const [busy, setBusy] = useState(false);
@@ -422,16 +426,23 @@ export function CasesPage() {
   const page = rawPage !== null && /^[1-9]\d*$/.test(rawPage) ? Number(rawPage) : 1;
   const [size, setSize] = useState(() => parsePageSize(params.get('size')));
 
+  const CLOSED_STATUSES = ['Rejected', 'Cancelled', 'Completed'];
+
   function commitFilters(nextPage = 1, overrides?: { q?: string; status?: string; priority?: string; clinicId?: string; assignedTo?: string; due?: string; sort?: string; includeClosed?: boolean; size?: number }) {
+    const nextStatus = overrides?.status !== undefined ? overrides.status : status;
     const v = {
       q: overrides?.q !== undefined ? overrides.q : q,
-      status: overrides?.status !== undefined ? overrides.status : status,
+      status: nextStatus,
       priority: overrides?.priority !== undefined ? overrides.priority : priority,
       clinicId: overrides?.clinicId !== undefined ? overrides.clinicId : clinicFilter,
       assignedTo: overrides?.assignedTo !== undefined ? overrides.assignedTo : assignee,
       due: overrides?.due !== undefined ? overrides.due : due,
       sort: overrides?.sort !== undefined ? overrides.sort : sort,
-      includeClosed: overrides?.includeClosed !== undefined ? overrides.includeClosed : showClosed,
+      // The server excludes closed cases unless includeClosed is set; picking a
+      // closed-status pill must therefore imply it instead of returning empty.
+      includeClosed: CLOSED_STATUSES.includes(nextStatus)
+        ? true
+        : overrides?.includeClosed !== undefined ? overrides.includeClosed : showClosed,
       size: overrides?.size !== undefined ? overrides.size : size,
     };
     const next = new URLSearchParams();
@@ -454,7 +465,10 @@ export function CasesPage() {
   }
 
   function applySelect(patch: { status?: string; priority?: string; clinicId?: string; assignedTo?: string; due?: string; sort?: string }) {
-    if (patch.status !== undefined) setStatus(patch.status);
+    if (patch.status !== undefined) {
+      setStatus(patch.status);
+      if (CLOSED_STATUSES.includes(patch.status)) setShowClosed(true);
+    }
     if (patch.priority !== undefined) setPriority(patch.priority);
     if (patch.clinicId !== undefined) setClinicFilter(patch.clinicId);
     if (patch.assignedTo !== undefined) setAssignee(patch.assignedTo);
@@ -555,6 +569,7 @@ export function CasesPage() {
 
   // G07: pre-submit gap summary from the local draft (server still
   // validates). One entry per kind — a summary, not per-row nagging.
+  // Mirrors rowErrors exactly (FDI + 1-32) so submit never enables then 422s.
   const gaps: string[] = [];
   if (!clinicId) gaps.push(tx(t.intakeGapMissing, { item: t.clinic }));
   if (!patientRef.trim()) gaps.push(tx(t.intakeGapMissing, { item: t.patientRef }));
@@ -635,12 +650,13 @@ export function CasesPage() {
     activeMembershipId ? `/memberships/${activeMembershipId}/effective-permissions` : null,
   );
   const scopeDenied = effPerms.error instanceof ApiError && effPerms.error.problem.status === 403;
+  const permsReady = !!effPerms.data || !!effPerms.error;
   const hasPerm = (perm: string) => {
     if (effPerms.data) return effPerms.data.isOwner || effPerms.data.permissions.some((p) => p.permission === perm);
     if (scopeDenied) return false;
-    return true;
+    return false;
   };
-  const canCreate = hasPerm('cases.create');
+  const canCreate = permsReady && hasPerm('cases.create');
   const roster = useApi<RosterMember[]>(hasPerm('users.read') ? `/orgs/${orgId}/members` : null);
   const memberName = (id?: string | null) =>
     roster.data?.find((m) => m.membershipId === id)?.userName
@@ -983,7 +999,7 @@ export function CasesPage() {
   };
   // Sticky, blurred header inside the table's own scroll region so the column
   // labels stay readable without depending on the app-bar height.
-  const thClass = 'sticky top-0 z-[1] border-b border-[var(--border-strong)] bg-[var(--surface)]/90 px-3 py-2.5 text-start text-xs font-semibold st-mute backdrop-blur-md';
+  const thClass = 'sticky top-0 z-[1] border-b border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2.5 text-start text-xs font-semibold st-mute';
 
   function setLine(index: number, patch: Partial<DraftLine>) {
     setServerFieldErrors([]);
@@ -1180,17 +1196,17 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
           body: JSON.stringify({
             clinicId,
             dentistId: null,
-            patientRef,
+            patientRef: patientRef.trim(),
             priority: prio,
             dueDate: dueDate || null,
-            notes: notes || null,
+            notes: notes.trim() || null,
             lines: lines.map((l) => ({
               catalogItemId: l.itemId,
               // The value validated (and shown) is the trimmed FDI code: padded
               // input must never travel to the API.
               tooth: l.tooth.trim(),
-              shade: l.shade,
-              material: l.material || null,
+              shade: l.shade.trim(),
+              material: l.material.trim() || null,
               quantity: Number(l.quantity),
               notes: null,
             })),
@@ -1456,7 +1472,8 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                           </select>
                         </LineIsland>
                         <LineIsland label={t.tooth}>
-                          <input dir="ltr" className={cn(islandInput, 'tnum')} placeholder="11" value={l.tooth} onChange={(e) => setLine(i, { tooth: e.target.value })} required maxLength={8} />
+                          <input dir="ltr" className={cn(islandInput, 'tnum')} placeholder="11–48 · 51–85" value={l.tooth} onChange={(e) => setLine(i, { tooth: e.target.value })} required maxLength={2} aria-invalid={attemptedNext && (!l.tooth.trim() || !isValidFdiTooth(l.tooth.trim())) ? true : undefined} aria-describedby={`tooth-hint-${i}`} />
+                          <span id={`tooth-hint-${i}`} className="sr-only">FDI 11–48 · 51–85</span>
                         </LineIsland>
                         <LineIsland label={t.shade}>
                           <input dir="ltr" className={cn(islandInput, 'tnum')} placeholder="A2" value={l.shade} onChange={(e) => setLine(i, { shade: e.target.value })} required maxLength={50} />
@@ -1608,7 +1625,7 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                     </div>
                   ) : null}
                 </motion.div>
-                <div className="mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3">
+                <div className="sticky bottom-0 z-20 mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface)] px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[var(--shadow-2)]">
                   <UiButton type="button" variant="secondary" disabled={busy} onClick={() => goStep(step - 1)}>
                     {t.intakeBack}
                   </UiButton>
@@ -1618,7 +1635,7 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                 </div>
               </form>
             ) : (
-              <div className="mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3">
+              <div className="sticky bottom-0 mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface)]/95 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
                 <UiButton type="button" variant="secondary" disabled={busy || step === 0} onClick={() => goStep(step - 1)}>
                   {t.intakeBack}
                 </UiButton>
@@ -1985,9 +2002,9 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
           ) : pageItems.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-2 rounded-[var(--r-md)] border border-dashed border-[var(--border-strong)] bg-[var(--surface-tint)] px-4 py-10 text-center">
               <Inbox aria-hidden className="h-7 w-7 text-[var(--ink-3)]" />
-              <p className="max-w-md text-sm st-mute">{hasActiveFilters || (list.data?.total ?? 0) > 0 ? t.noCasesMatch : t.noCasesYet}</p>
+              <p className="max-w-md text-sm st-mute" role="status">{!permsReady ? t.loading : !canCreate ? t.noCasesPermission : hasActiveFilters ? t.noCasesMatch : t.noCasesYet}</p>
               {hasActiveFilters ? (
-                <UiButton type="button" variant="secondary" size="sm" onClick={resetFilters}>
+                <UiButton type="button" variant="secondary" size="sm" className="min-h-[44px]" onClick={resetFilters}>
                   {t.resetFilters}
                 </UiButton>
               ) : null}

@@ -81,6 +81,7 @@ test('Journey E: invoice from snapshots, issue, partial + full payment, persiste
   page,
   request,
 }) => {
+  await page.addInitScript(() => localStorage.setItem('dl.lang', 'en'));
   const seed = await seedOrg(request, `fine2e-${Date.now()}`);
   const auth = { Authorization: `Bearer ${await tokenFor(request, seed.email, seed.password, seed.orgId)}` };
   const { caseId } = await acceptedCase(request, auth, seed.orgId, `e${Date.now() % 100000}`);
@@ -100,9 +101,7 @@ test('Journey E: invoice from snapshots, issue, partial + full payment, persiste
   await finance.getByLabel(/تخفیف|Discount|الخصم|Rabatt/).fill('10');
   await finance.getByRole('button', { name: /صورتحساب جدید|New invoice|فاتورة جديدة|Neue Rechnung/ }).click();
   await expect(finance.getByText(/^(Draft|پیش‌نویس)$/)).toBeVisible({ timeout: 15000 });
-  await expect(
-    finance.getByText(/جمع کل: 230 USD|Total: 230 USD|الإجمالي: 230 USD|Gesamt: 230 USD/),
-  ).toBeVisible();
+  await expect(finance.getByText(/Total: \$230\.00/)).toBeVisible();
 
   // Issue → record a partial payment of 100 → PartiallyPaid with 130 balance.
   await finance.getByRole('button', { name: /صدور صورتحساب|Issue invoice|إصدار الفاتورة|Rechnung freigeben/ }).click();
@@ -116,9 +115,7 @@ test('Journey E: invoice from snapshots, issue, partial + full payment, persiste
   await finance.getByLabel(/شماره پیگیری|Reference|المرجع|Referenz/).fill('E2E-1');
   await finance.getByRole('button', { name: /ثبت پرداخت|Record payment|تسجيل دفعة|Zahlung erfassen/ }).last().click();
   await expect(finance.getByText(/^(Partially paid|نیمه‌پرداخت)$/)).toBeVisible({ timeout: 15000 });
-  await expect(
-    finance.getByText(/مانده قابل پرداخت: 130 USD|Balance due: 130 USD|الرصيد المستحق: 130 USD|Offener Betrag: 130 USD/),
-  ).toBeVisible();
+  await expect(finance.getByText(/Balance due: \$130\.00/)).toBeVisible();
 
   // Overpayment is honestly rejected (localized validation, no state change).
   await finance.getByRole('button', { name: /ثبت پرداخت|Record payment|تسجيل دفعة|Zahlung erfassen/ }).first().click();
@@ -132,17 +129,13 @@ test('Journey E: invoice from snapshots, issue, partial + full payment, persiste
   await finance.getByLabel(/مبلغ پرداخت|Payment amount|مبلغ الدفعة|Zahlungsbetrag/).fill('130');
   await finance.getByRole('button', { name: /ثبت پرداخت|Record payment|تسجيل دفعة|Zahlung erfassen/ }).last().click();
   await expect(finance.getByText(/^(Paid|پرداخت‌شده)$/)).toBeVisible({ timeout: 15000 });
-  await expect(
-    finance.getByText(/مانده قابل پرداخت: 0 USD|Balance due: 0 USD|الرصيد المستحق: 0 USD|Offener Betrag: 0 USD/),
-  ).toBeVisible();
+  await expect(finance.getByText(/Balance due: \$0\.00/)).toBeVisible();
   await page.reload();
   const financeAfter = page.locator('section', {
     has: page.getByRole('heading', { name: /صورتحساب‌ها|Invoices|الفواتير|Rechnungen/ }),
   });
   await expect(financeAfter.getByText(/^(Paid|پرداخت‌شده)$/)).toBeVisible({ timeout: 15000 });
-  await expect(
-    financeAfter.getByText(/جمع کل: 230 USD|Total: 230 USD|الإجمالي: 230 USD|Gesamt: 230 USD/),
-  ).toBeVisible();
+  await expect(financeAfter.getByText(/Total: \$230\.00/)).toBeVisible();
   expect(errors, 'console pageerrors').toEqual([]);
 });
 
@@ -177,8 +170,8 @@ test('Journey E: clinic statement aggregates receivables with CSV export', async
   const statement = page.locator('section', {
     has: page.getByRole('heading', { name: /Clinic statement|صورتحساب/ }),
   });
-  await expect(statement.getByText(invoice.invoiceNumber)).toBeVisible({ timeout: 15000 });
-  await expect(statement.getByText(/Outstanding: 140 USD/)).toBeVisible({ timeout: 15000 });
+  await expect(statement.getByText(invoice.invoiceNumber).filter({ visible: true }).first()).toBeVisible({ timeout: 15000 });
+  await expect(statement.getByText(/Outstanding: \$140\.00/).filter({ visible: true }).first()).toBeVisible({ timeout: 15000 });
 
   const downloadPromise = page.waitForEvent('download', { timeout: 15000 });
   await statement.getByRole('button', { name: /Download CSV|دانلود CSV/ }).click();

@@ -6,6 +6,8 @@
 using DentalLab.Api.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.Query;
+using DentalLab.Api.RateLimiting;
 using DentalLab.Application.Catalog;
 using DentalLab.Application.Identity;
 using DentalLab.Application.Portal;
@@ -78,15 +80,29 @@ public static class PortalEndpoints
     {
         var portal = app.MapGroup("/api/v1/portal").WithTags("Portal").RequireAuthorization();
 
+        // Account gate consumed by the portal shell and order page (closed /
+        // read-only customer accounts). Clinic scope comes from the caller's
+        // server-side PortalClinicId; never from a client parameter.
+        portal.MapGet("/account", async (
+                PortalService service, HttpContext http, CancellationToken ct) =>
+            {
+                var ctx = Ctx(http);
+                if (ctx is null) return Fail(DomainErrors.AuthenticationFailed(), http);
+                var outcome = await service.GetMyAccountAsync(ctx, ct);
+                return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
+            })
+            .WithName("PortalGetAccount").RequireAuthorization("perm:portal.read");
+
         portal.MapGet("/cases", async (
                 PortalService service, HttpContext http, CancellationToken ct,
                 string? status = null, int page = 1, int pageSize = 50) =>
             {
                 var ctx = Ctx(http);
                 if (ctx is null) return Fail(DomainErrors.AuthenticationFailed(), http);
+                (page, pageSize) = Paged.Of(page, pageSize);
                 var outcome = await service.SearchMyCasesAsync(ctx, status, page, pageSize, ct);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("PortalListCases").RequireAuthorization("perm:portal.read");
@@ -142,15 +158,18 @@ public static class PortalEndpoints
             {
                 var ctx = Ctx(http);
                 if (ctx is null) return Fail(DomainErrors.AuthenticationFailed(), http);
+                var idempotencyKey = http.Request.Headers.TryGetValue("Idempotency-Key", out var keyValues)
+                    ? keyValues.ToString() : null;
                 var outcome = await service.CreateMyOrderAsync(ctx, dto.PatientRef ?? string.Empty,
                     dto.Priority ?? "Normal", dto.DueDate, dto.Notes, dto.DentistId,
                     (dto.Lines ?? []).Select(l => new PortalOrderLineInput(
                         l.CatalogItemId, l.Tooth, l.Shade, l.Material, l.Quantity,
-                        l.ShadeSystem, l.ImplantSystem, l.ImplantComponentRef, l.Notes)).ToList(), ct);
-                return outcome.IsSuccess
-                    ? Results.Created($"/api/v1/portal/cases/{outcome.Value.CaseId}",
-                        new { caseId = outcome.Value.CaseId, duplicateWarnings = outcome.Value.DuplicateWarnings })
-                    : Fail(outcome.Error, http);
+                        l.ShadeSystem, l.ImplantSystem, l.ImplantComponentRef, l.Notes)).ToList(), idempotencyKey, ct);
+                if (outcome.IsFailure) return Fail(outcome.Error, http);
+                var body = new { caseId = outcome.Value.CaseId, duplicateWarnings = outcome.Value.DuplicateWarnings };
+                return outcome.Value.Replay
+                    ? Results.Ok(body)
+                    : Results.Created($"/api/v1/portal/cases/{outcome.Value.CaseId}", body);
             })
             .WithName("PortalCreateOrder").RequireAuthorization("perm:portal.orders.create")
             .AddEndpointFilter<ValidationFilter<PortalOrderRequest>>();
@@ -235,8 +254,9 @@ public static class PortalEndpoints
                     ? Results.Created($"/api/v1/portal/cases/{caseId}/files/{outcome.Value.AssetId}", outcome.Value)
                     : Fail(outcome.Error, http);
             })
-            .WithName("PortalUploadFile").RequireAuthorization("perm:portal.read")
-            .DisableAntiforgery();
+            .WithName("PortalUploadFile").RequireAuthorization("perm:portal.orders.create")
+            .DisableAntiforgery()
+            .RequireRateLimiting(RateLimitPolicies.Uploads);
 
         portal.MapGet("/cases/{caseId:guid}/files", async (
                 Guid caseId, PortalService service, HttpContext http, CancellationToken ct) =>

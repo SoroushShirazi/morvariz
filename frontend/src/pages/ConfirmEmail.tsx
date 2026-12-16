@@ -173,9 +173,8 @@ function ResendConfirmForm() {
             <Button
               type="button"
               variant="ghost"
-              size="sm"
               disabled={busy}
-              className={pressable}
+              className={`${pressable} min-h-[44px]`}
               onClick={() => {
                 setDone(false);
                 setError(null);

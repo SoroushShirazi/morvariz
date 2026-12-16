@@ -11,10 +11,11 @@ public interface IInvoiceStore
 {
     Task<Invoice?> GetAsync(Guid invoiceId, CancellationToken ct = default);
     Task<InvoicePage> SearchAsync(Guid orgId, Guid? caseId, Guid? clinicId, string? status,
-        int page, int pageSize, CancellationToken ct = default, string? number = null);
+        int page, int pageSize, CancellationToken ct = default, string? number = null, Guid? branchId = null);
     Task<int> CountForNumberPrefixAsync(Guid orgId, string prefix, CancellationToken ct = default);
     Task<bool> NumberExistsAsync(Guid orgId, string invoiceNumber, CancellationToken ct = default);
     Task<Invoice?> FindActiveByCaseAsync(Guid orgId, Guid caseId, CancellationToken ct = default);
+    Task<Invoice?> FindByIdempotencyKeyAsync(Guid orgId, string key, CancellationToken ct = default);
     Task AddAsync(Invoice invoice, CancellationToken ct = default);
     Task UpdateAsync(Invoice invoice, CancellationToken ct = default);
 }

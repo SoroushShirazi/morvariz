@@ -225,10 +225,15 @@ function initials(name: string) {
 }
 
 function VerificationChip({ state }: { state?: string | null }) {
+  const { t } = useLang();
   if (!state) return null;
   const Icon = state === 'Verified' ? ShieldCheck : state === 'Rejected' ? ShieldX : ShieldQuestion;
   const tone: ChipTone = state === 'Verified' ? 'ok' : state === 'Rejected' ? 'err' : 'warn';
-  return <Chip tone={tone} icon={Icon}>{state}</Chip>;
+  const label = state === 'Verified' ? t.stVerified
+    : state === 'Rejected' ? t.stRejected
+    : state === 'PendingVerification' ? t.stAwaitingVerification
+    : state === 'Unverified' ? t.stUnverified : state;
+  return <Chip tone={tone} icon={Icon}>{label}</Chip>;
 }
 
 /** Shared quiet metadata strip used by document cards and the reader. */
@@ -688,6 +693,9 @@ function DocDetail({ docId, onBack }: { docId: string; onBack: () => void }) {
 
   const d = detail.data?.doc;
   const frozen = d && !['Draft', 'InReview'].includes(d.status);
+  // Approved/Released documents still accept a new revision (the server
+  // resets the document to Draft when one is added).
+  const canAddRevision = d && !['Superseded', 'Archived'].includes(d.status);
 
   return (
     <Section
@@ -744,7 +752,7 @@ function DocDetail({ docId, onBack }: { docId: string; onBack: () => void }) {
                 <li key={r.revisionId} className="rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] p-3 text-xs shadow-[var(--shadow-1)]">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <Chip tone="accent">r{r.revisionNumber}</Chip>
-                    <Chip tone="mute">{r.sourceType}</Chip>
+                    <Chip tone="mute">{tmLabel(t, r.sourceType)}</Chip>
                     <VerificationChip state={r.verification} />
                     {r.revisionId === d.currentRevisionId ? <Chip tone="ok">{t.kb_current}</Chip> : null}
                   </div>
@@ -768,7 +776,7 @@ function DocDetail({ docId, onBack }: { docId: string; onBack: () => void }) {
             </ul>
           )}
 
-          {!frozen ? (
+          {canAddRevision ? (
             <form onSubmit={addRevision} className="mb-4 grid gap-2 rounded-[var(--r-md)] border border-dashed border-[var(--border-strong)] bg-[var(--surface-tint)] p-3 md:grid-cols-2">
               <Field label={t.kb_assetId}>
                 <TextInput value={assetId} onChange={(e) => setAssetId(e.target.value)} dir="ltr" className="tnum" placeholder={t.kb_assetIdPh} />
@@ -778,7 +786,7 @@ function DocDetail({ docId, onBack }: { docId: string; onBack: () => void }) {
               </Field>
               <Field label={t.kb_sourceType}>
                 <Select value={sourceType} onChange={(e) => setSourceType(e.target.value)} aria-label={t.kb_sourceType}>
-                  {['OfficialManufacturer', 'AuthorizedDistributor', 'Internal', 'UserUpload', 'PublicReference', 'Unverified'].map((s) => <option key={s} value={s}>{s}</option>)}
+                  {['OfficialManufacturer', 'AuthorizedDistributor', 'Internal', 'UserUpload', 'PublicReference', 'Unverified'].map((s) => <option key={s} value={s}>{tmLabel(t, s)}</option>)}
                 </Select>
               </Field>
               <Field label={t.kb_reason}>

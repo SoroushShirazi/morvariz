@@ -158,10 +158,14 @@ export function OpsPage() {
                     </Pill>
                   ) : null}
                 </div>
-                <p className="text-xs st-faint">{opsNote(t, health.data.database.noteCode, health.data.database.note, {
-                  applied: formatCount(health.data.database.appliedCount, lang),
-                  pending: formatCount(health.data.database.pending.length, lang),
-                })}</p>
+                <p className="text-xs st-faint">
+                  {health.data.database.connected
+                    ? opsNote(t, health.data.database.noteCode, health.data.database.note, {
+                        applied: formatCount(health.data.database.appliedCount, lang),
+                        pending: formatCount(health.data.database.pending.length, lang),
+                      })
+                    : t.opsDatabaseOfflineNote}
+                </p>
                 {health.data.database.pending.length > 0 ? (
                   <ul className="mt-2 flex flex-col gap-1">
                     {health.data.database.pending.map((m) => (
@@ -220,8 +224,10 @@ export function OpsPage() {
                 <div className="mb-2">
                   <Pill tone={statusTone(health.data.backup.status)}><StatusText code={health.data.backup.status} /></Pill>
                 </div>
-                <p className="rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 py-1.5 text-xs st-faint">
-                  {opsNote(t, health.data.backup.verificationPathCode, health.data.backup.verificationPath, {})}
+                <p className="tnum break-all rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 py-1.5 text-xs st-faint" dir="auto">
+                  {health.data.backup.status === 'unverified'
+                    ? opsNote(t, health.data.backup.verificationPathCode, health.data.backup.verificationPath, {})
+                    : health.data.backup.verificationPath}
                 </p>
               </OpsCard>
 

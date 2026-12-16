@@ -82,8 +82,8 @@ public sealed class InvoicePdfTests : IClassFixture<ApiFactory>, IClassFixture<T
         var fin = sp.GetRequiredService<FinanceService>();
         var invoice = await fin.CreateInvoiceAsync(ctx, created.Value.CaseId, null, 0m);
         Assert.True(invoice.IsSuccess);
-        Assert.True((await fin.IssueInvoiceAsync(ctx, invoice.Value.InvoiceId)).IsSuccess);
-        return invoice.Value.InvoiceId;
+        Assert.True((await fin.IssueInvoiceAsync(ctx, invoice.Value.Details.InvoiceId)).IsSuccess);
+        return invoice.Value.Details.InvoiceId;
     }
 
     private async Task<string> LoginAsync(HttpClient client, string user, Guid orgId)

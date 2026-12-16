@@ -7,7 +7,7 @@
 
 import type { ReactNode } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
-import { apiDownload } from '../api/client';
+import { ApiError, apiDownload } from '../api/client';
 import { useLang } from '../i18n/lang';
 import { formatCount, formatDate, formatDateOnly, formatMoney } from '../i18n/format';
 import {
@@ -21,9 +21,17 @@ import {
   Select,
   Skeleton,
   StatusText,
+  TableCaption,
   useMutation,
 } from '../components/ui';
 import { useApi } from '../components/useApi';
+
+/** A 403 from a reports endpoint is a permission denial, never a generic fetch
+ *  failure. Callers render the denied copy inside an Empty instead of an
+ *  ErrorBox. */
+function isForbidden(error: unknown): boolean {
+  return error instanceof ApiError && error.problem.status === 403;
+}
 import { downloadCsvFile } from '../utils/csv';
 
 interface PagedTotal {
@@ -338,13 +346,17 @@ function StatementSection({ orgId }: { orgId: string }) {
         ) : null}
       </div>
       {!clinicId ? (
-        <Empty>{t.selectClinic}</Empty>
+        <Empty title={t.statements}>{t.selectClinic}</Empty>
       ) : statement.loading ? (
         <Skeleton lines={4} />
       ) : statement.error ? (
-        <ErrorBox error={statement.error} onRetry={statement.refresh} />
+        isForbidden(statement.error) ? (
+          <Empty title={t.statements}>{t.errForbidden}</Empty>
+        ) : (
+          <ErrorBox error={statement.error} onRetry={statement.refresh} />
+        )
       ) : !statement.data ? (
-        <Empty>{t.clinicStatement}</Empty>
+        <Empty title={t.statements}>{t.clinicStatement}</Empty>
       ) : (
         <>
           <p className="mb-2 text-sm st-mute">
@@ -385,10 +397,11 @@ function StatementSection({ orgId }: { orgId: string }) {
             ))}
           </div>
           {statement.data.lines.length === 0 ? (
-            <Empty>{t.noInvoices}</Empty>
+            <Empty title={t.invoices}>{t.noInvoices}</Empty>
           ) : (
             <div className="table-scroll max-h-[65vh] overflow-y-auto" role="region" tabIndex={0} aria-label={t.invoices}>
               <table className="w-full min-w-[720px] text-sm">
+                <TableCaption>{t.invoices}</TableCaption>
                 <thead>
                   <tr>
                     <th scope="col" className="px-3 py-2.5 text-start font-semibold">{t.invoices}</th>
@@ -476,13 +489,18 @@ function StockSection({ orgId }: { orgId: string }) {
       {balances.loading ? (
         <Skeleton lines={4} />
       ) : balances.error ? (
-        <ErrorBox error={balances.error} onRetry={balances.refresh} />
+        isForbidden(balances.error) ? (
+          <Empty title={t.stockReport}>{t.errForbidden}</Empty>
+        ) : (
+          <ErrorBox error={balances.error} onRetry={balances.refresh} />
+        )
       ) : !balances.data || balances.data.length === 0 ? (
-        <Empty>{t.noRecords}</Empty>
+        <Empty title={t.stockReport}>{t.noRecords}</Empty>
       ) : (
         <>
           <div className="table-scroll max-h-[70vh] overflow-y-auto" role="region" tabIndex={0} aria-label={t.stockReport}>
             <table className="w-full min-w-[640px] text-sm">
+              <TableCaption>{t.stockReport}</TableCaption>
               <thead>
                 <tr>
                   <th scope="col" className="px-3 py-2.5 text-start font-semibold">SKU</th>
@@ -518,7 +536,7 @@ function StockSection({ orgId }: { orgId: string }) {
 }
 
 const CASE_STATUSES = ['Draft', 'Submitted', 'Accepted', 'Rejected', 'Cancelled', 'Completed'];
-const TASK_STATUSES = ['Open', 'InProgress', 'Blocked', 'Completed'];
+const TASK_STATUSES = ['Open', 'InProgress', 'Blocked', 'Completed', 'Cancelled'];
 const SHIPMENT_STATUSES = ['Draft', 'Ready', 'HandedOver', 'Delivered', 'Failed', 'Returned'];
 const INVOICE_STATUSES = ['Draft', 'Issued', 'PartiallyPaid', 'Paid', 'Cancelled'];
 // Batch72 T4: desk ticket lifecycle (support.manage-gated server-side; the count
@@ -560,10 +578,10 @@ export function ReportsPage() {
           title={t.tasks}
           items={withAll(
             `${base}/tasks?page=1&pageSize=1`,
-            `${ui}/queue`,
+            `${ui}/queue?view=tasks`,
             TASK_STATUSES,
             (s) => `${base}/tasks?status=${s}&page=1&pageSize=1`,
-            (s) => `${ui}/queue?taskStatus=${s}`,
+            (s) => `${ui}/queue?view=tasks&taskStatus=${s}`,
           )}
         />
         <StatusCounts

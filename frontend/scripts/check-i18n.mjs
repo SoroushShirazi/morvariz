@@ -2,7 +2,7 @@
 // consistency across fa/en/ar/de. Run: npm run check:i18n
 // Exit non-zero on missing/extra/empty keys or {placeholder} mismatches.
 // Identical wording across locales is allowed (shared terms, codes, names).
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -29,7 +29,7 @@ function keysOf(block) {
   // keys may share one source line.
   const code = block
     .replace(/\/\/[^\n]*/g, '')
-    .replace(/'(?:[^'\\]|\\.)*'/g, "''");
+    .replace(/'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"/g, "''");
   const keys = [];
   for (const m of code.matchAll(/(?:^|[,{])\s*([A-Za-z_][A-Za-z0-9_]*)\s*:/gm)) {
     keys.push(m[1]);
@@ -39,13 +39,24 @@ function keysOf(block) {
 
 function valueOf(block, key) {
   // Keys may share a source line; locate `key:` then take the first quoted
-  // literal after it on the same line (values are single-line).
+  // literal after it on the same line. Values may also sit on the next line
+  // (`key:\n  'value',`) or use double quotes when the text contains an
+  // apostrophe.
   const lines = block.split('\n');
-  for (const line of lines) {
-    const idx = line.search(new RegExp(`(^|[,{\\s])${key}\\s*:`));
-    if (idx < 0) continue;
-    const tail = line.slice(idx + key.length + 1);
-    const m = tail.match(/'((?:[^'\\]|\\.)*)'/);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const m0 = line.match(new RegExp(`(?:^|[,{\\s])${key}\\s*:`));
+    if (!m0) continue;
+    const tail = line.slice(m0.index + m0[0].length);
+    let m = tail.match(/'((?:[^'\\]|\\.)*)'/) || tail.match(/"((?:[^"\\]|\\.)*)"/);
+    if (!m) {
+      for (let j = i + 1; j < Math.min(lines.length, i + 4); j++) {
+        const t = lines[j].trim();
+        m = t.match(/^'((?:[^'\\]|\\.)*)',?$/) || t.match(/^"((?:[^"\\]|\\.)*)",?$/);
+        if (m) break;
+        if (/^[A-Za-z_][A-Za-z0-9_]*\s*:/.test(t) || t.startsWith('}')) break;
+      }
+    }
     if (m) return m[1];
   }
   return null;
@@ -206,4 +217,52 @@ if (ctBody) {
 
 const total = faKeys.length;
 console.log(`i18n: ${total} base keys + assistant/automation keys × ${LOCALES.length} locales checked, ${failures} problem(s).`);
+
+// Generic satellite parity: every *Strings.ts with fa/en/ar/de blocks gets the
+// same missing/extra/empty/placeholder checks. Files with a different shape
+// (no locale blocks) are skipped — they are covered by their own gate or by
+// type-check parity (Dict = Record<keyof typeof fa>).
+try {
+  const i18nDir = resolve(root, 'src/i18n');
+  const skip = new Set(['strings.ts', 'automationStrings.ts', 'controlTowerStrings.ts']);
+  for (const file of readdirSync(i18nDir)) {
+    if (!file.endsWith('Strings.ts') || skip.has(file)) continue;
+    const body = readFileSync(resolve(i18nDir, file), 'utf8');
+    const blocks = new Map();
+    for (const locale of LOCALES) {
+      const m = body.match(new RegExp(`\\n  ${locale}: \\{([\\s\\S]*?)\\n  \\},`));
+      if (m) blocks.set(locale, m[1]);
+    }
+    if (!blocks.has('fa')) continue;
+    const faBlock = blocks.get('fa');
+    const faKeys = [...keysOf(faBlock)];
+    for (const locale of ['en', 'ar', 'de']) {
+      const block = blocks.get(locale);
+      if (!block) { fail(`satellite ${file}: block missing for '${locale}'`); continue; }
+      const set = new Set(keysOf(block));
+      for (const k of faKeys) if (!set.has(k)) fail(`satellite ${file}: missing key '${k}' in '${locale}'`);
+      for (const k of set) if (!faKeys.includes(k)) fail(`satellite ${file}: extra key '${k}' in '${locale}'`);
+    }
+    for (const locale of LOCALES) {
+      const block = blocks.get(locale);
+      if (!block) continue;
+      for (const k of keysOf(block)) {
+        const v = valueOf(block, k);
+        if (v === null) { fail(`satellite ${file}: unparsable value for '${k}' in '${locale}'`); continue; }
+        if (v.trim().length === 0) fail(`satellite ${file}: empty value for '${k}' in '${locale}'`);
+        if (locale !== 'fa') {
+          const faPh = placeholders(valueOf(faBlock, k) ?? '');
+          const other = placeholders(v);
+          if (JSON.stringify(other) !== JSON.stringify(faPh)) {
+            fail(`satellite ${file}: placeholder mismatch for '${k}' in '${locale}'`);
+          }
+        }
+      }
+    }
+  }
+} catch (e) {
+  fail(`satellite loop failed: ${e instanceof Error ? e.message : String(e)}`);
+}
+
+console.log(`i18n satellites: generic parity loop done, ${failures} problem(s) total.`);
 process.exit(failures === 0 ? 0 : 1);

@@ -109,7 +109,8 @@ test('mp34 evidence: readiness overview, blocked workspace, execution unknowns, 
   await shot(page, 'execution-material-shortage-en.png');
 
   await page.getByRole('tab', { name: 'Blockers' }).click();
-  await expect(page.getByText('P34 synthetic readiness hold', { exact: true }).first()).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole('button', { name: /Held execution task/ }).first()).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText(/quality hold/i).first()).toBeVisible({ timeout: 20_000 });
   await shot(page, 'execution-blockers-en.png');
 
   await page.getByRole('tab', { name: 'All work' }).click();

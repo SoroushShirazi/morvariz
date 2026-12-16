@@ -21,21 +21,29 @@ namespace DentalLab.Infrastructure.Cases.Stores;
 public sealed class ProductionVisualizationStore(OperationsDbContext db) : IProductionVisualizationStore
 {
     public async Task<ProductionVisualizationOverview> GetOverviewAsync(
-        Guid orgId, CancellationToken ct = default)
+        Guid orgId, Guid? branchId = null, CancellationToken ct = default)
     {
-        var counts = await db.ProductionTasks.IgnoreQueryFilters().AsNoTracking()
-            .Where(t => t.OrgId == orgId)
+        var countsQuery = db.ProductionTasks.IgnoreQueryFilters().AsNoTracking()
+            .Where(t => t.OrgId == orgId);
+        if (branchId.HasValue)
+            countsQuery = countsQuery.Where(t => db.Cases.IgnoreQueryFilters()
+                .Any(c => c.OrgId == orgId && c.CaseId == t.CaseId && c.BranchId == branchId.Value));
+        var counts = await countsQuery
             .GroupBy(t => t.Status)
             .Select(g => new { Status = g.Key, Count = g.Count() })
             .ToListAsync(ct);
         int Count(ProductionTaskStatus status) =>
             counts.FirstOrDefault(c => c.Status == status)?.Count ?? 0;
         var total = counts.Sum(c => c.Count);
-        var rework = await db.ProductionTasks.IgnoreQueryFilters().AsNoTracking()
-            .CountAsync(t => t.OrgId == orgId && t.Kind == ProductionTaskKind.Rework
+        var reworkQuery = db.ProductionTasks.IgnoreQueryFilters().AsNoTracking()
+            .Where(t => t.OrgId == orgId && t.Kind == ProductionTaskKind.Rework
                 && (t.Status == ProductionTaskStatus.Open
                     || t.Status == ProductionTaskStatus.InProgress
-                    || t.Status == ProductionTaskStatus.Blocked), ct);
+                    || t.Status == ProductionTaskStatus.Blocked));
+        if (branchId.HasValue)
+            reworkQuery = reworkQuery.Where(t => db.Cases.IgnoreQueryFilters()
+                .Any(c => c.OrgId == orgId && c.CaseId == t.CaseId && c.BranchId == branchId.Value));
+        var rework = await reworkQuery.CountAsync(ct);
         return new ProductionVisualizationOverview(
             total,
             Count(ProductionTaskStatus.Open),
@@ -52,6 +60,9 @@ public sealed class ProductionVisualizationStore(OperationsDbContext db) : IProd
     {
         var q = db.ProductionTasks.IgnoreQueryFilters().AsNoTracking()
             .Where(t => t.OrgId == orgId);
+        if (scope.BranchId.HasValue)
+            q = q.Where(t => db.Cases.IgnoreQueryFilters()
+                .Any(c => c.OrgId == orgId && c.CaseId == t.CaseId && c.BranchId == scope.BranchId.Value));
 
         if (!string.IsNullOrWhiteSpace(query.Status)
             && Enum.TryParse<ProductionTaskStatus>(query.Status, ignoreCase: true, out var status))
@@ -129,6 +140,12 @@ public sealed class ProductionVisualizationStore(OperationsDbContext db) : IProd
         var task = await db.ProductionTasks.IgnoreQueryFilters().AsNoTracking()
             .FirstOrDefaultAsync(t => t.OrgId == orgId && t.TaskId == taskId, ct);
         if (task is null) return null;
+        if (scope.BranchId.HasValue)
+        {
+            var inBranch = await db.Cases.IgnoreQueryFilters().AsNoTracking()
+                .AnyAsync(c => c.OrgId == orgId && c.CaseId == task.CaseId && c.BranchId == scope.BranchId.Value, ct);
+            if (!inBranch) return null;
+        }
 
         var data = await LoadDataAsync(orgId, [task], scope, detail: true, ct);
         var summary = BuildSummary(orgId, task, data, scope);

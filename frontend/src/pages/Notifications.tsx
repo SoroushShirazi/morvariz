@@ -483,7 +483,7 @@ function NotifDetail({ orgId, notif: n, actor }: {
 }) {
   const { t, lang } = useLang();
   const copy = eventCopy(n.eventType, t);
-  const actorLabel = n.eventType.startsWith('review-') ? t.notifActor : t.uploader;
+  const actorLabel = t.notifActor;
   // Lazy, authorized resolution of the related case. A failed lookup (removed
   // access, deleted record) renders an honest unavailable state — never a link.
   const caseRef = useApi<CaseRef>(n.caseId ? `/cases/${n.caseId}` : null);

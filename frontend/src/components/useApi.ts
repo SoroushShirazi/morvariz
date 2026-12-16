@@ -2,7 +2,7 @@
 // and then refresh() — a successful write always refreshes the displayed data (§7.2).
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { api } from '../api/client';
+import { api, isAbortError } from '../api/client';
 
 interface UseApi<T> {
   data: T | null;
@@ -31,31 +31,37 @@ export function useApi<T>(path: string | null): UseApi<T> {
       setLoading(false);
       return;
     }
-    let cancelled = false;
-    // A new path is a new entity: drop the previous result immediately so a
-    // failed lookup can never leave another record's data (and its actions) on
-    // screen under the new id. `refresh()` keeps the current data while the
-    // same path re-reads.
+    // A new resource must never show the previous record while its own request
+    // is in flight (or after it fails). A refresh of the same path keeps the
+    // current data visible until the new response settles.
     if (lastPath.current !== path) {
       lastPath.current = path;
       setData(null);
+      setError(null);
     }
+    // The request is owned by this effect: a path change, a refresh, or an
+    // unmount aborts it instead of leaving a late response to race the next
+    // read. `cancelled` still guards already-resolved promises so a response
+    // that slipped in before the abort can never overwrite newer state.
+    const controller = new AbortController();
+    let cancelled = false;
     setLoading(true);
     setError(null);
-    api<T>(path)
+    api<T>(path, { signal: controller.signal })
       .then((value) => {
         // Empty 200 / 204 bodies arrive as `undefined`; normalise to null so the
         // declared `T | null` contract holds and callers never see undefined data.
         if (!cancelled) setData(value === undefined ? null : value);
       })
       .catch((err: unknown) => {
-        if (!cancelled) setError(err);
+        if (!cancelled && !isAbortError(err)) setError(err);
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
       });
     return () => {
       cancelled = true;
+      controller.abort();
     };
   }, [path, nonce]);
 

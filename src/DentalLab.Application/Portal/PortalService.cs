@@ -394,16 +394,16 @@ public sealed class PortalService(ICaseStore cases, ICaseLineStore lines, ICaseH
         return ctx.Has("portal.orders.create") && ctx.PortalClinicId.HasValue;
     }
 
-    public async Task<Result<(Guid CaseId, IReadOnlyList<string> DuplicateWarnings)>> CreateMyOrderAsync(MembershipContext ctx, string patientRef, string priority, DateOnly? dueDate, string? notes, Guid? dentistId, IReadOnlyList<PortalOrderLineInput> lines, CancellationToken ct = default(CancellationToken))
+    public async Task<Result<(Guid CaseId, IReadOnlyList<string> DuplicateWarnings, bool Replay)>> CreateMyOrderAsync(MembershipContext ctx, string patientRef, string priority, DateOnly? dueDate, string? notes, Guid? dentistId, IReadOnlyList<PortalOrderLineInput> lines, string? idempotencyKey = null, CancellationToken ct = default(CancellationToken))
     {
         if (!TryPortalOrders(ctx, out var clinicId))
         {
-            return Result<(Guid, IReadOnlyList<string>)>.Fail(Errors.Forbidden("Portal orders require a clinic-scoped membership with order permission."));
+            return Result<(Guid, IReadOnlyList<string>, bool)>.Fail(Errors.Forbidden("Portal orders require a clinic-scoped membership with order permission."));
         }
         Result accountGate = await EnsurePortalAccountAccessAsync(ctx, clinicId, write: true, ct);
         if (accountGate.IsFailure)
         {
-            return Result<(Guid, IReadOnlyList<string>)>.Fail(accountGate.Error);
+            return Result<(Guid, IReadOnlyList<string>, bool)>.Fail(accountGate.Error);
         }
         Guid? guid = dentistId;
         Guid? guid2;
@@ -419,12 +419,12 @@ public sealed class PortalService(ICaseStore cases, ICaseLineStore lines, ICaseH
         }
         _ = guid2;
         List<CaseLineInput> mapped = lines.Select((PortalOrderLineInput l) => new CaseLineInput(l.CatalogItemId, l.Tooth, l.Shade, l.Material, l.Quantity, l.Notes, l.ShadeSystem, l.ImplantSystem, l.ImplantComponentRef)).ToList();
-        Result<(Guid CaseId, IReadOnlyList<DuplicateSuspicion> Warnings)> outcome = await caseSvc.CreateAsync(ctx, clinicId, dentistId, patientRef, priority, dueDate, notes, mapped, null, ct);
+        Result<(Guid CaseId, IReadOnlyList<DuplicateSuspicion> Warnings, bool Replay)> outcome = await caseSvc.CreateAsync(ctx, clinicId, dentistId, patientRef, priority, dueDate, notes, mapped, null, idempotencyKey, ct);
         if (outcome.IsFailure)
         {
-            return Result<(Guid, IReadOnlyList<string>)>.Fail(outcome.Error);
+            return Result<(Guid, IReadOnlyList<string>, bool)>.Fail(outcome.Error);
         }
-        return Result<(Guid, IReadOnlyList<string>)>.Ok((outcome.Value.CaseId, outcome.Value.Warnings.Select((DuplicateSuspicion w) => w.CaseNumber).ToList()));
+        return Result<(Guid, IReadOnlyList<string>, bool)>.Ok((outcome.Value.CaseId, outcome.Value.Warnings.Select((DuplicateSuspicion w) => w.CaseNumber).ToList(), outcome.Value.Replay));
     }
 
     public async Task<Result> UpdateMyDraftAsync(MembershipContext ctx, Guid caseId, string patientRef, string priority, DateOnly? dueDate, string? notes, Guid? dentistId, IReadOnlyList<PortalOrderLineInput> lines, CancellationToken ct = default(CancellationToken))

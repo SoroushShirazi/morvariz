@@ -10,6 +10,7 @@
 using System.Data;
 using DentalLab.Application.Audit;
 using DentalLab.Application.Cases.Ports;
+using DentalLab.Application.Enterprise;
 using DentalLab.Application.Identity;
 using DentalLab.Application.Identity.Ports;
 using DentalLab.Application.Inventory.Ports;
@@ -242,6 +243,8 @@ public sealed class InventoryService(
             return Result<StockLocationDetails>.Fail(Errors.Validation("Location code must be 1-32 characters (letters, digits, dashes)."));
         if (await locations.NameExistsAsync(ctx.OrgId, name, ct))
             return Result<StockLocationDetails>.Fail(Errors.Conflict($"Location '{name}' already exists."));
+        var scopeDenied = BranchScope.RequireBranchAccess(ctx, branchId);
+        if (scopeDenied is not null) return Result<StockLocationDetails>.Fail(scopeDenied);
         if (branchId.HasValue)
         {
             var branch = await orgs.GetBranchAsync(branchId.Value, ct);
@@ -333,6 +336,10 @@ public sealed class InventoryService(
         var location = await locations.GetAsync(locationId, ct);
         if (location is null || location.OrgId != ctx.OrgId)
             return Result<StockLocationDetails>.Fail(Errors.NotFound("location", locationId.ToString()));
+        var currentScope = BranchScope.RequireBranchAccess(ctx, location.BranchId);
+        if (currentScope is not null) return Result<StockLocationDetails>.Fail(currentScope);
+        var targetScope = BranchScope.RequireBranchAccess(ctx, branchId);
+        if (targetScope is not null) return Result<StockLocationDetails>.Fail(targetScope);
         if (branchId.HasValue)
         {
             var branch = await orgs.GetBranchAsync(branchId.Value, ct);
@@ -429,7 +436,9 @@ public sealed class InventoryService(
         if (writable.IsFailure) return Result<StockMovementDetails>.Fail(writable.Error);
         var check = await RequireActiveItemLocationAsync(ctx.OrgId, itemId, locationId, ct);
         if (check.IsFailure) return Result<StockMovementDetails>.Fail(check.Error);
-        var (item, _) = check.Value;
+        var (item, receiptLocation) = check.Value;
+        var scopeDenied = BranchScope.RequireBranchAccess(ctx, receiptLocation.BranchId);
+        if (scopeDenied is not null) return Result<StockMovementDetails>.Fail(scopeDenied);
         if (quantity <= 0)
             return Result<StockMovementDetails>.Fail(Errors.Validation("Receipt quantity must be positive."));
         if (!string.IsNullOrWhiteSpace(unit) && UnitsOfMeasure.Normalize(unit) != item.Unit)
@@ -566,7 +575,9 @@ public sealed class InventoryService(
         if (writable.IsFailure) return Result<StockMovementDetails>.Fail(writable.Error);
         var check = await RequireActiveItemLocationAsync(ctx.OrgId, itemId, locationId, ct);
         if (check.IsFailure) return Result<StockMovementDetails>.Fail(check.Error);
-        var (item, _) = check.Value;
+        var (item, adjustLocation) = check.Value;
+        var adjustScope = BranchScope.RequireBranchAccess(ctx, adjustLocation.BranchId);
+        if (adjustScope is not null) return Result<StockMovementDetails>.Fail(adjustScope);
         if (item.TrackingMode == InventoryTrackingMode.Lot)
             return Result<StockMovementDetails>.Fail(Errors.Validation(
                 "Lot-tracked stock requires a lot-specific correction workflow; generic location adjustment is blocked."));
@@ -673,8 +684,12 @@ public sealed class InventoryService(
             }
             var source = await RequireActiveItemLocationAsync(ctx.OrgId, itemId, fromLocationId, ct);
             if (source.IsFailure) return Result<(StockMovementDetails, StockMovementDetails)>.Fail(source.Error);
+            var sourceScope = BranchScope.RequireBranchAccess(ctx, source.Value.Location.BranchId);
+            if (sourceScope is not null) return Result<(StockMovementDetails, StockMovementDetails)>.Fail(sourceScope);
             var dest = await RequireActiveItemLocationAsync(ctx.OrgId, itemId, toLocationId, ct);
             if (dest.IsFailure) return Result<(StockMovementDetails, StockMovementDetails)>.Fail(dest.Error);
+            var destScope = BranchScope.RequireBranchAccess(ctx, dest.Value.Location.BranchId);
+            if (destScope is not null) return Result<(StockMovementDetails, StockMovementDetails)>.Fail(destScope);
             var (item, _) = source.Value;
             // Lot-less corrections on an item that already holds lot stock are attributed
             // to its single lot: otherwise the ledger grows a phantom "no lot" bucket that
@@ -922,7 +937,9 @@ public sealed class InventoryService(
         {
             var check = await RequireActiveItemLocationAsync(ctx.OrgId, itemId, locationId, ct);
             if (check.IsFailure) return Result<StockMovementDetails>.Fail(check.Error);
-            var (item, _) = check.Value;
+            var (item, consumeLocation) = check.Value;
+            var consumeScope = BranchScope.RequireBranchAccess(ctx, consumeLocation.BranchId);
+            if (consumeScope is not null) return Result<StockMovementDetails>.Fail(consumeScope);
             var refs = await RequireCaseTaskRefsAsync(ctx.OrgId, null, taskId, ct);
             if (refs.IsFailure) return Result<StockMovementDetails>.Fail(refs.Error);
             var task = await tasks.GetAsync(taskId, ct);

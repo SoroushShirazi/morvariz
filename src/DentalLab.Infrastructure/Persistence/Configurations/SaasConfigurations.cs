@@ -33,7 +33,7 @@ public sealed class SaasSubscriptionConfiguration : IEntityTypeConfiguration<Saa
         b.Property(x => x.Status).HasMaxLength(32).IsRequired();
         b.Property(x => x.ExternalRef).HasMaxLength(200);
         b.Property(x => x.Reason).HasMaxLength(500);
-        b.Property(x => x.PriceAmount).HasPrecision(18, 4);
+        b.Property(x => x.PriceAmount).HasPrecision(19, 4);
         b.Property(x => x.Currency).HasMaxLength(3);
         b.Property(x => x.BillingInterval).HasMaxLength(16);
         b.Property(x => x.RowVersion).IsRowVersion();
@@ -89,7 +89,7 @@ public sealed class SaasPlanPriceConfiguration : IEntityTypeConfiguration<SaasPl
         b.Property(x => x.PlanCode).HasMaxLength(64).IsRequired();
         b.Property(x => x.Interval).HasMaxLength(16).IsRequired();
         b.Property(x => x.Currency).HasMaxLength(3).IsRequired();
-        b.Property(x => x.Amount).HasPrecision(18, 4);
+        b.Property(x => x.Amount).HasPrecision(19, 4);
         b.Property(x => x.RowVersion).IsRowVersion();
         // Non-unique by design: history rows share the (plan, interval,
         // currency) prefix. The single-effective-window invariant lives in
@@ -110,7 +110,7 @@ public sealed class SaasBillingIntentConfiguration : IEntityTypeConfiguration<Sa
         b.Property(x => x.PlanCode).HasMaxLength(64).IsRequired();
         b.Property(x => x.Interval).HasMaxLength(16).IsRequired();
         b.Property(x => x.Currency).HasMaxLength(3).IsRequired();
-        b.Property(x => x.Amount).HasPrecision(18, 4);
+        b.Property(x => x.Amount).HasPrecision(19, 4);
         b.Property(x => x.Status).HasMaxLength(16).IsRequired();
         b.Property(x => x.Provider).HasMaxLength(32).IsRequired();
         b.Property(x => x.ProviderSessionRef).HasMaxLength(200);
@@ -130,7 +130,7 @@ public sealed class SaasPaymentConfiguration : IEntityTypeConfiguration<SaasPaym
         b.Property(x => x.Provider).HasMaxLength(32).IsRequired();
         b.Property(x => x.ProviderPaymentId).HasMaxLength(200);
         b.Property(x => x.Kind).HasMaxLength(16).IsRequired();
-        b.Property(x => x.Amount).HasPrecision(18, 4);
+        b.Property(x => x.Amount).HasPrecision(19, 4);
         b.Property(x => x.Currency).HasMaxLength(3).IsRequired();
         b.Property(x => x.Status).HasMaxLength(16).IsRequired();
         b.Property(x => x.RowVersion).IsRowVersion();

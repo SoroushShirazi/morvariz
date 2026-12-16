@@ -19,6 +19,7 @@ public interface ICaseStore
     Task<List<Case>> ListOpenByClinicPatientAsync(Guid orgId, Guid clinicId, string patientRef,
         CancellationToken ct = default);
     Task<int> CountOpenByClinicAsync(Guid orgId, Guid clinicId, CancellationToken ct = default);
+    Task<Case?> FindByIdempotencyKeyAsync(Guid orgId, string key, CancellationToken ct = default);
     Task AddAsync(Case kase, CancellationToken ct = default);
     Task UpdateAsync(Case kase, CancellationToken ct = default);
 }

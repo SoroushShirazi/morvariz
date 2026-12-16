@@ -37,12 +37,13 @@ beforeEach(() => {
 });
 
 describe('registry', () => {
-  it('has 6 journeys of 3 lessons with unique ids and valid references', () => {
-    expect(JOURNEYS).toHaveLength(6);
+  it('has 12 journeys of 2-3 lessons with unique ids and valid references', () => {
+    expect(JOURNEYS).toHaveLength(12);
     const lessonIds = new Set(LESSONS.map((l) => l.id));
     expect(lessonIds.size).toBe(LESSONS.length);
     for (const j of JOURNEYS) {
-      expect(j.lessonIds).toHaveLength(3);
+      expect(j.lessonIds.length).toBeGreaterThanOrEqual(2);
+      expect(j.lessonIds.length).toBeLessThanOrEqual(3);
       for (const id of j.lessonIds) expect(lessonIds.has(id)).toBe(true);
     }
   });

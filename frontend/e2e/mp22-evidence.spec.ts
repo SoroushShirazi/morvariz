@@ -7,7 +7,7 @@ import { expect, test } from './error-telemetry';
 import { mkdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { getInboxDir, loginUI, loginWithRetry, seedOrg } from './helpers';
+import { loginUI, loginWithRetry, seedOrg, waitForInboxFileMatching } from './helpers';
 
 const API = process.env.E2E_API_URL ?? 'http://127.0.0.1:5199/api/v1';
 const EVIDENCE = '../docs/evidence/intake';
@@ -16,11 +16,11 @@ async function inviteToken(
   request: import('@playwright/test').APIRequestContext,
   invitationId: string,
 ): Promise<string> {
-  const inbox = await getInboxDir(request);
-  const file = `invite-${invitationId.replace(/-/g, '')}.txt`;
-  const text = await readFile(path.join(inbox, file), 'utf8');
+  const prefix = `invite-${invitationId.replace(/-/g, '')}`;
+  const { text } = await waitForInboxFileMatching(request, (name, body) =>
+    name.startsWith(prefix) && /Accept-Token: (\S+)/.test(body) ? body : null);
   const match = /Accept-Token: (\S+)/.exec(text);
-  if (!match) throw new Error(`No accept token in ${file}`);
+  if (!match) throw new Error(`No accept token in ${prefix}`);
   return match[1];
 }
 
@@ -164,7 +164,7 @@ test('mp22 evidence: clinic intake, extraction, conflict, clarification and acce
   await expect(page.getByText('Saved.')).toBeVisible({ timeout: 20000 });
   await shot(page, 'intake-conflict-en.png');
 
-  await page.getByRole('button', { name: 'Apply verified changes' }).click();
+  await page.getByRole('button', { name: 'Apply verified changes' }).filter({ visible: true }).first().click();
   await expect(page.getByText('Verified changes applied to the case.')).toBeVisible({ timeout: 20000 });
   const afterApply = await request.get(`${API}/cases/${caseId}`, { headers: auth });
   expect((await afterApply.json()).priority).toBe('Rush');
@@ -174,15 +174,16 @@ test('mp22 evidence: clinic intake, extraction, conflict, clarification and acce
   await page.getByLabel('Note', { exact: true }).fill('Header note verified during intake review.');
   await expect(page.getByLabel('Note', { exact: true })).toHaveValue('Header note verified during intake review.');
   await page.getByLabel('Correction reason (optional)').fill('Header correction confirmed by the reviewer');
-  await page.getByRole('button', { name: 'Apply verified changes' }).click();
+  await page.getByRole('button', { name: 'Apply verified changes' }).filter({ visible: true }).first().click();
   await expect(page.getByText('Verified changes applied to the case.')).toBeVisible({ timeout: 20000 });
   const afterHeader = await (await request.get(`${API}/cases/${caseId}`, { headers: auth })).json();
   expect(afterHeader.notes).toBe('Header note verified during intake review.');
   expect(afterHeader.revisionCount).toBe(2);
 
-  await page.getByLabel('Question').fill('Please confirm the shade system for tooth 16.');
-  await page.getByLabel('Related fields').fill('shade, tooth');
   await page.getByRole('button', { name: 'Send question' }).click();
+  await page.getByRole('dialog').getByLabel('Question').fill('Please confirm the shade system for tooth 16.');
+  await page.getByRole('dialog').getByLabel('Related fields').fill('shade, tooth');
+  await page.getByRole('dialog').getByRole('button', { name: 'Send question' }).click();
   await expect(page.getByText('Clarification sent.')).toBeVisible({ timeout: 20000 });
   await shot(page, 'intake-clarification-en.png');
 
@@ -200,8 +201,8 @@ test('mp22 evidence: clinic intake, extraction, conflict, clarification and acce
   await page.getByRole('button', { name: 'Resolve', exact: true }).click();
   await expect(page.getByText('Resolved', { exact: true }).first()).toBeVisible({ timeout: 20000 });
   await shot(page, 'intake-resolved-en.png');
-  await page.getByRole('button', { name: 'Accept case' }).click();
-  await page.getByRole('button', { name: 'Confirm acceptance' }).click();
+  await page.getByRole('button', { name: 'Accept case' }).filter({ visible: true }).first().click();
+  await page.getByRole('button', { name: 'Confirm acceptance' }).filter({ visible: true }).first().click();
   await expect(page.getByText('Case accepted.')).toBeVisible({ timeout: 20000 });
   await shot(page, 'intake-accepted-en.png');
 

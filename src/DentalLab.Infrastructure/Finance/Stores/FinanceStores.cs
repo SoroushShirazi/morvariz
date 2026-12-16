@@ -14,7 +14,7 @@ public sealed class InvoiceStore(OperationsDbContext db) : IInvoiceStore
         await db.Invoices.IgnoreQueryFilters().SingleOrDefaultAsync(i => i.InvoiceId == invoiceId, ct);
 
     public async Task<InvoicePage> SearchAsync(Guid orgId, Guid? caseId, Guid? clinicId, string? status,
-        int page, int pageSize, CancellationToken ct = default, string? number = null)
+        int page, int pageSize, CancellationToken ct = default, string? number = null, Guid? branchId = null)
     {
         var query = db.Invoices.IgnoreQueryFilters().AsNoTracking().Where(i => i.OrgId == orgId);
         if (caseId.HasValue) query = query.Where(i => i.CaseId == caseId.Value);
@@ -25,6 +25,8 @@ public sealed class InvoiceStore(OperationsDbContext db) : IInvoiceStore
             var needle = number.Trim();
             query = query.Where(i => i.InvoiceNumber.Contains(needle));
         }
+        if (branchId.HasValue) query = query.Where(i =>
+            db.Cases.IgnoreQueryFilters().Any(c => c.CaseId == i.CaseId && c.BranchId == branchId.Value));
         var total = await query.CountAsync(ct);
         var items = await query.OrderByDescending(i => i.CreatedAtUtc)
             .Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(ct);
@@ -38,15 +40,23 @@ public sealed class InvoiceStore(OperationsDbContext db) : IInvoiceStore
         await db.Invoices.IgnoreQueryFilters().AsNoTracking().AnyAsync(i => i.OrgId == orgId && i.InvoiceNumber == invoiceNumber, ct);
 
     public async Task<Invoice?> FindActiveByCaseAsync(Guid orgId, Guid caseId, CancellationToken ct = default) =>
-        await db.Invoices.IgnoreQueryFilters().SingleOrDefaultAsync(
+        await db.Invoices.IgnoreQueryFilters().AsNoTracking().SingleOrDefaultAsync(
             i => i.OrgId == orgId && i.CaseId == caseId && i.Status != InvoiceStatus.Cancelled, ct);
+
+    public async Task<Invoice?> FindByIdempotencyKeyAsync(Guid orgId, string key, CancellationToken ct = default) =>
+        await db.Invoices.IgnoreQueryFilters().AsNoTracking().SingleOrDefaultAsync(
+            i => i.OrgId == orgId && i.IdempotencyKey == key, ct);
 
     public async Task AddAsync(Invoice invoice, CancellationToken ct = default) =>
         await db.Invoices.AddAsync(invoice, ct);
 
     public Task UpdateAsync(Invoice invoice, CancellationToken ct = default)
     {
-        db.Invoices.Update(invoice);
+        var tracked = db.Invoices.Local.FirstOrDefault(x => x.InvoiceId == invoice.InvoiceId);
+        if (tracked is not null && !ReferenceEquals(tracked, invoice))
+            db.Entry(tracked).CurrentValues.SetValues(invoice);
+        else if (db.Entry(invoice).State == EntityState.Detached)
+            db.Invoices.Update(invoice);
         return Task.CompletedTask;
     }
 }
@@ -65,7 +75,7 @@ public sealed class InvoiceLineStore(OperationsDbContext db) : IInvoiceLineStore
 public sealed class PaymentStore(OperationsDbContext db) : IPaymentStore
 {
     public async Task<Payment?> GetAsync(Guid paymentId, CancellationToken ct = default) =>
-        await db.Payments.IgnoreQueryFilters().SingleOrDefaultAsync(p => p.PaymentId == paymentId, ct);
+        await db.Payments.IgnoreQueryFilters().AsNoTracking().SingleOrDefaultAsync(p => p.PaymentId == paymentId, ct);
 
     public async Task<List<Payment>> ListByInvoiceAsync(Guid orgId, Guid invoiceId, CancellationToken ct = default) =>
         await db.Payments.IgnoreQueryFilters().AsNoTracking()
@@ -76,7 +86,7 @@ public sealed class PaymentStore(OperationsDbContext db) : IPaymentStore
     // collation (default SQL Server CI collations conflate case), so callers must
     // re-compare Method/Reference/Amount with Ordinal after this lookup.
     public async Task<Payment?> FindByIdempotencyKeyAsync(Guid orgId, string key, CancellationToken ct = default) =>
-        await db.Payments.IgnoreQueryFilters().SingleOrDefaultAsync(p => p.OrgId == orgId && p.IdempotencyKey == key, ct);
+        await db.Payments.IgnoreQueryFilters().AsNoTracking().SingleOrDefaultAsync(p => p.OrgId == orgId && p.IdempotencyKey == key, ct);
 
     public async Task AddAsync(Payment payment, CancellationToken ct = default) =>
         await db.Payments.AddAsync(payment, ct);

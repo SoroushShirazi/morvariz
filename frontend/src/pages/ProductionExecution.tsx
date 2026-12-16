@@ -21,11 +21,13 @@ import {
 } from '../components/ui';
 import { useApi } from '../components/useApi';
 import { auditActionLabel } from '../i18n/eventLabels';
-import { formatDateTime } from '../i18n/format';
+import { formatCount, formatDateTime } from '../i18n/format';
 import { tx, useLang } from '../i18n/lang';
 import { serverTextList } from '../i18n/serverText';
 import type { Dict } from '../i18n/strings';
 
+/** Server data-limitation notes are stable English sentences; show them in
+ *  the active locale and keep unknown future notes visible as-is. */
 type Tab = 'overview' | 'my' | 'all' | 'blockers';
 type Stage = 'Preparation' | 'Execution';
 const TABS: Tab[] = ['overview', 'my', 'all', 'blockers'];
@@ -554,17 +556,17 @@ function WorkspaceView({ workspace, orgId, stage, headingRef }: {
 
       <Section title={t.exMaterialRequirements} hint={t.exMaterialSource}>
         {workspace.materials.length === 0 ? <p className="text-sm st-mute">{t.exNoRequirements}</p> : (
-          <div className="table-scroll">
+          <div className="table-scroll" role="region" tabIndex={0} aria-label={t.exMaterialRequirements}>
             <table className="w-full min-w-[46rem] text-sm">
               <thead>
                 <tr className="text-xs st-mute">
                   <th scope="col" className="p-2 text-start">{t.exItem}</th>
-                  <th scope="col" className="p-2 text-start">{t.exRequiredQty}</th>
+                  <th scope="col" className="p-2 text-end tabular-nums">{t.exRequiredQty}</th>
                   <th scope="col" className="p-2 text-start">{t.exLotPolicy}</th>
-                  <th scope="col" className="p-2 text-start">{t.exAvailable}</th>
-                  <th scope="col" className="p-2 text-start">{t.exReserved}</th>
-                  <th scope="col" className="p-2 text-start">{t.exIssued}</th>
-                  <th scope="col" className="p-2 text-start">{t.exEligibleLots}</th>
+                  <th scope="col" className="p-2 text-end tabular-nums">{t.exAvailable}</th>
+                  <th scope="col" className="p-2 text-end tabular-nums">{t.exReserved}</th>
+                  <th scope="col" className="p-2 text-end tabular-nums">{t.exIssued}</th>
+                  <th scope="col" className="p-2 text-end tabular-nums">{t.exEligibleLots}</th>
                   <th scope="col" className="p-2 text-start">{t.exMaterialStatus}</th>
                 </tr>
               </thead>
@@ -576,12 +578,12 @@ function WorkspaceView({ workspace, orgId, stage, headingRef }: {
                       <span className="block text-xs st-mute">{m.itemName}</span>
                       <span className="block text-xs st-faint" dir="ltr">{m.requirementId}</span>
                     </td>
-                    <td className="tnum p-2">{m.requiredQuantity} {m.unit}</td>
+                    <td className="tnum p-2 text-end tabular-nums">{formatCount(m.requiredQuantity, lang)} {m.unit}</td>
                     <td className="p-2 text-xs">{m.lotPolicy}</td>
-                    <td className="tnum p-2">{m.stockAvailable}</td>
-                    <td className="tnum p-2">{m.reservedForTask}</td>
-                    <td className="tnum p-2">{m.issuedForTask}</td>
-                    <td className="tnum p-2">{m.eligibleLotCount}{m.earliestEligibleExpiry ? <span className="block text-xs st-faint">{m.earliestEligibleExpiry}</span> : null}</td>
+                    <td className="tnum p-2 text-end tabular-nums">{formatCount(m.stockAvailable, lang)}</td>
+                    <td className="tnum p-2 text-end tabular-nums">{formatCount(m.reservedForTask, lang)}</td>
+                    <td className="tnum p-2 text-end tabular-nums">{formatCount(m.issuedForTask, lang)}</td>
+                    <td className="tnum p-2 text-end tabular-nums">{formatCount(m.eligibleLotCount, lang)}{m.earliestEligibleExpiry ? <span className="block text-xs st-faint">{m.earliestEligibleExpiry}</span> : null}</td>
                     <td className="p-2">
                       <Pill tone={materialTone(m.coverageCode)}>{materialLabel(t, m.coverageCode)}</Pill>
                       {m.blockingReason ? <span className="mt-1 block text-xs st-err">{m.blockingReason}</span> : null}

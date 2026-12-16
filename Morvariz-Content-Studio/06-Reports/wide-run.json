@@ -1,0 +1,45 @@
+{
+  "captured": [
+    {
+      "name": "wide-01-landing-hero.png",
+      "bytes": 841309,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "wide-02-home.png",
+      "bytes": 167727,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "wide-03-case-dental-chart.png",
+      "bytes": 165495,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "wide-04-quality-release.png",
+      "bytes": 214297,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "wide-05-control-tower.png",
+      "bytes": 193069,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    }
+  ],
+  "consoleErrors": []
+}

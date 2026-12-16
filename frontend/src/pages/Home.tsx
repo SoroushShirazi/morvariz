@@ -1704,7 +1704,7 @@ function DashboardBody(props: {
         initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={reduceMotion ? { duration: 0 } : { duration: 0.5, ease: [0.2, 0.7, 0.3, 1] }}
-        aria-label={t.attention}
+        aria-label={calm ? t.overview : t.attention}
         className={`relative overflow-hidden ps-1.5 ${CARD_CHROME} shadow-[0_1px_2px_rgb(29_33_38/0.06),0_18px_40px_-28px_rgb(29_33_38/0.35)]`}
       >
         <span
@@ -1718,7 +1718,7 @@ function DashboardBody(props: {
         />
         <div className="relative flex flex-wrap items-center justify-between gap-5 p-5 sm:p-6">
           <div className="min-w-0">
-            <p className="eyebrow">{t.attention}</p>
+            <p className="eyebrow">{calm ? t.overview : t.attention}</p>
             <p className="font-display tnum mt-1.5 flex flex-wrap items-baseline gap-x-2.5 text-[2.5rem] font-bold leading-none tracking-[-0.02em] sm:text-[2.875rem]">
               <AnimatedNumber value={attention} />
               <span className="text-base font-semibold tracking-normal st-mute">
@@ -1755,7 +1755,7 @@ function DashboardBody(props: {
                   className="tnum flex max-w-full min-h-[44px] items-center gap-2.5 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-3 text-sm font-medium shadow-[var(--shadow-1)] transition-[border-color,background-color,transform] duration-200 hover:-translate-y-px hover:border-[var(--accent)] hover:bg-[var(--surface-tint)]"
                 >
                   <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: 'var(--info)' }} />
-                  <span className="min-w-0 flex-1 truncate" dir="ltr">{inv.email}</span>
+                  <span className="min-w-0 flex-1 truncate" dir="ltr" title={inv.email}>{inv.email}</span>
                 </Link>
               ))}
               {props.pendingInvites.length > 0 ? (

@@ -136,6 +136,7 @@ public sealed class BranchAnalyticsService(
     IProductionTaskStore tasks,
     INonconformanceStore ncrs,
     IStockMovementStore movements,
+    IStockLocationStore locations,
     IClock clock)
 {
     private const int Cap = 10;
@@ -154,6 +155,14 @@ public sealed class BranchAnalyticsService(
         if (branchId.HasValue)
             branches = branches.Where(b => b.BranchId == branchId.Value).ToList();
         var since = clock.UtcNow.AddDays(-30);
+        var openNcrs = ctx.Has("quality.read") ? await ncrs.ListOpenAsync(ctx.OrgId, 200, ct) : [];
+        var openNcrBranch = new Dictionary<Guid, Guid?>();
+        foreach (var n in openNcrs)
+        {
+            if (!openNcrBranch.ContainsKey(n.CaseId))
+                openNcrBranch[n.CaseId] = (await cases.GetAsync(n.CaseId, ct))?.BranchId;
+        }
+        var allLocations = ctx.Has("inventory.read") ? await locations.ListAsync(ctx.OrgId, null, ct) : [];
         var out_ = new List<BranchComparison>();
         foreach (var b in branches)
         {
@@ -164,12 +173,16 @@ public sealed class BranchAnalyticsService(
             var doneTasks = await tasks.SearchAsync(ctx.OrgId, null, null, false, "Completed", null,
                 false, default, null, null, 1, 200, ct, branchId: b.BranchId);
             var done30 = doneTasks.Items.Count(t => t.CompletedAtUtc.HasValue && t.CompletedAtUtc.Value >= since);
-            var ncr = ctx.Has("quality.read") ? await ncrs.ListOpenAsync(ctx.OrgId, 200, ct) : new List<Domain.Quality.Nonconformance>();
-            var moves = ctx.Has("inventory.read")
-                ? await movements.CountAsync(ctx.OrgId, null, null, null, null, null, ct)
-                : 0;
+            var branchNcr = openNcrs.Count(n => openNcrBranch.GetValueOrDefault(n.CaseId) == b.BranchId);
+            var branchLocations = allLocations.Where(l => l.BranchId == b.BranchId).ToList();
+            var moves = 0;
+            if (ctx.Has("inventory.read"))
+            {
+                foreach (var loc in branchLocations)
+                    moves += await movements.CountAsync(ctx.OrgId, null, loc.LocationId, null, null, null, ct);
+            }
             out_.Add(new BranchComparison(b.BranchId, b.Name, activeCases.Total, openTasks.Total,
-                done30, ncr.Count, moves,
+                done30, branchNcr, moves,
                 "Raw counts; not comparable across differently-sized branches — no rankings."));
         }
         return Result<IReadOnlyList<BranchComparison>>.Ok(out_);

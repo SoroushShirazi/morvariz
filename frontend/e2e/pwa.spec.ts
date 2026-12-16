@@ -72,7 +72,13 @@ test('service worker ships with an API bypass and versioned caches', async ({
   // Static guard: API/health traffic must never enter CacheStorage.
   expect(body).toContain('/api/');
   expect(body).toContain('skipWaiting');
-  expect(body).toContain('dentallab-os-v');
+  // Branded, release-bumped cache namespace. The exact number changes every
+  // release, so assert the contract (brand + monotonic suffix) and that both
+  // caches derive from it — never a stale literal from a previous rename.
+  const version = /const CACHE_VERSION = '([^']+)'/.exec(body)?.[1] ?? '';
+  expect(version).toMatch(/^morvariz-v\d+$/);
+  expect(body).toContain('${CACHE_VERSION}-static');
+  expect(body).toContain('${CACHE_VERSION}-shell');
 });
 
 test('offline reload serves the cached shell, API is never served stale', async ({

@@ -39,6 +39,7 @@ public interface IAssessmentStore
 {
     Task<Assessment?> GetAsync(Guid assessmentId, CancellationToken ct = default);
     Task<List<Assessment>> ListForMemberAsync(Guid orgId, Guid membershipId, int cap, CancellationToken ct = default);
+    Task<List<Assessment>> ListForOrgAsync(Guid orgId, bool pendingOnly, int cap, CancellationToken ct = default);
     Task AddAsync(Assessment row, CancellationToken ct = default);
     Task UpdateAsync(Assessment row, CancellationToken ct = default);
 }

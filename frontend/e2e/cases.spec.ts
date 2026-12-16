@@ -402,22 +402,34 @@ test('case intake validation surfaces problem errors', async ({ page, request })
   await page.getByRole('button', { name: /ایجاد|Create/ }).click();
   await expect(page.getByText(code)).toBeVisible();
 
-  // Invalid tooth passes the local draft (non-empty) but the server rejects it (alert).
+  // Invalid tooth is blocked locally with an inline problem error (never reaches
+  // the server): Continue stays on step 2 and explains the problem. Correcting
+  // the tooth lets the draft complete and submit.
   await page.goto(`/org/${seed.orgId}/cases`);
   const intakeVal = page.locator('section', {
     has: page.getByRole('heading', { name: /^New case$|^پرونده‌ی جدید$/ }),
   });
+  const patient = `V-${Date.now()}`;
   await intakeVal.getByLabel(/کلینیک|Clinic/).first().selectOption({ label: clinicName });
-  await intakeVal.getByLabel(/کد بیمار|Patient ref/).fill(`V-${Date.now()}`);
+  await intakeVal.getByLabel(/کد بیمار|Patient ref/).fill(patient);
   await intakeVal.getByRole('button', { name: /ادامه|Continue/ }).click();
   // Batch73: combobox role (the per-line validation <ul> shares the label text).
   await intakeVal.getByRole('combobox', { name: /قلم کاتالوگ|Catalog item/ }).selectOption({ label: `${code} · Val Crown` });
   await intakeVal.getByLabel(/دندان|Tooth/).fill('99');
   await intakeVal.getByLabel(/رنگ|Shade/).fill('A2');
   await intakeVal.getByRole('button', { name: /ادامه|Continue/ }).click();
+  // Still on step 2 with a visible inline problem (invalid FDI never submits).
+  await expect(intakeVal.getByText(/2 از 4|2 of 4/).first()).toBeVisible({ timeout: 15000 });
+  // Two alerts share the role: the Continue-blocked banner (div) and the
+  // per-line problem list (ul). Pin both explicitly instead of taking .first().
+  await expect(intakeVal.locator('div[role="alert"]')).toBeVisible({ timeout: 15000 });
+  await expect(intakeVal.locator('ul[role="alert"]')).toBeVisible();
+  // Correct the tooth and the draft completes through submit.
+  await intakeVal.getByLabel(/دندان|Tooth/).fill('11');
+  await intakeVal.getByRole('button', { name: /ادامه|Continue/ }).click();
   await intakeVal.getByRole('button', { name: /ادامه|Continue/ }).click();
   await intakeVal.getByRole('button', { name: /ثبت پرونده|Submit case/ }).click();
-  await expect(page.getByRole('alert')).toBeVisible();
+  await expect(page.getByText(patient).first()).toBeVisible({ timeout: 15000 });
 });
 
 test('revision history shows who changed what and why', async ({ page, request }) => {
@@ -818,7 +830,7 @@ test('cases filters compose, persist in the URL, reset, and sort', async ({ page
   const auth = { Authorization: `Bearer ${loginBody.tokens.accessToken}` };
   const membershipId = loginBody.memberships[0].membershipId as string;
 
-  async function makeCase(clinicName: string, patientRef: string): Promise<{ caseId: string; caseNumber: string }> {
+  async function makeCase(clinicName: string, patientRef: string): Promise<{ caseId: string; caseNumber: string; clinicName: string }> {
     const clinic = (await (await request.post(`${CASE_API}/orgs/${seed.orgId}/clinics`, {
       headers: auth,
       data: { name: clinicName, contactName: null, email: null, phone: null, address: null, preferences: null, contactConsent: true, preferredChannel: null },
@@ -837,7 +849,7 @@ test('cases filters compose, persist in the URL, reset, and sort', async ({ page
     expect(await (await request.post(`${CASE_API}/cases/${created.caseId}/submit`, { headers: auth })).status()).toBe(200);
     expect(await (await request.post(`${CASE_API}/cases/${created.caseId}/accept`, { headers: auth })).status()).toBe(200);
     const fetched = (await (await request.get(`${CASE_API}/cases/${created.caseId}`, { headers: auth })).json()) as { caseNumber: string };
-    return { caseId: created.caseId, caseNumber: fetched.caseNumber };
+    return { caseId: created.caseId, caseNumber: fetched.caseNumber, clinicName };
   }
 
   const caseA = await makeCase(`Clinic A ${Date.now() % 100000}`, 'FILTER-A');
@@ -858,15 +870,21 @@ test('cases filters compose, persist in the URL, reset, and sort', async ({ page
   // The extra filters live behind the Filters disclosure; selects still apply
   // immediately, exactly like the previous flat form.
   await list.getByRole('button', { name: 'Filters' }).click();
-  // Clinic filter narrows to one case and lands in the URL (index 2 = Clinic B).
-  await list.getByLabel('Clinic').selectOption({ index: 2 });
+  // The Clinic select is populated by an async query, so index-based selection
+  // raced the option list (index 2 did not exist yet). Wait for the intended
+  // clinic by name, then select exactly that option.
+  const moreFilters = list.locator('#case-more-filters');
+  const clinicSelect = moreFilters.getByLabel('Clinic');
+  await expect(clinicSelect.locator('option', { hasText: caseB.clinicName }))
+    .toBeAttached({ timeout: 15000 });
+  await clinicSelect.selectOption({ label: caseB.clinicName });
   const onlyB = visibleRows.getByText(caseB.caseNumber, { exact: false });
   await expect(onlyB.first()).toBeVisible({ timeout: 15000 });
   await expect(visibleRows.getByText(caseA.caseNumber, { exact: false })).toHaveCount(0);
   await expect(page).toHaveURL(/clinicId=/);
 
   // Assignee filter composes: assigned-to-me finds only the assigned case.
-  await list.getByLabel('Clinic').selectOption({ index: 0 });
+  await clinicSelect.selectOption('');
   await list.getByLabel('Assignee').selectOption('me');
   await expect(visibleRows.getByText(caseA.caseNumber, { exact: false }).first()).toBeVisible({ timeout: 15000 });
   await expect(visibleRows.getByText(caseB.caseNumber, { exact: false })).toHaveCount(0);
@@ -888,11 +906,11 @@ test('cases filters compose, persist in the URL, reset, and sort', async ({ page
   // Sort by case number orders oldest first (creation order).
   await list.getByLabel('Sort by').selectOption('number');
   await expect(page).toHaveURL(/sort=number/);
-  const rows = list.locator('li');
+  const rows = visibleRows.locator('tbody tr, li');
   await expect(rows.first()).toContainText('FILTER-A');
 
   // Reload preserves the filtered URL state.
-  await list.getByLabel('Clinic').selectOption({ index: 2 });
+  await clinicSelect.selectOption({ label: caseB.clinicName });
   await expect(page).toHaveURL(/clinicId=/);
   await page.reload();
   await expect(visibleRows.getByText(caseB.caseNumber, { exact: false }).first()).toBeVisible({ timeout: 15000 });
@@ -1062,9 +1080,12 @@ test('task management controls disclose progressively and cancel with confirmati
   const row = production.locator('li', { hasText: title }).first();
   await expect(row).toBeVisible({ timeout: 15000 });
   // Execution stays one click away; management hides behind a disclosure.
+  // Scope the disclosure by its visible copy (the summary has no stable
+  // accessible name of its own; a bare <summary> would retarget silently if a
+  // second disclosure is added to the row).
   await expect(row.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
   await expect(row.getByRole('button', { name: 'Cancel task', exact: true })).toHaveCount(0);
-  await row.getByText('Manage task', { exact: true }).click();
+  await row.locator('summary', { hasText: 'Assignment and options' }).click();
   await expect(row.getByRole('button', { name: 'Cancel task', exact: true })).toBeVisible({ timeout: 15000 });
   await row.getByRole('button', { name: 'Cancel task', exact: true }).click();
   const dialog = page.getByRole('dialog');

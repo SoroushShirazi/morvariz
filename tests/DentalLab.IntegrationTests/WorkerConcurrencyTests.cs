@@ -134,7 +134,7 @@ public sealed class WorkerConcurrencyTests : IClassFixture<TestDatabase>
             // delta-based: the failed payment must add nothing.
             var before = await scope.ServiceProvider.GetRequiredService<OperationsDbContext>()
                 .OutboxMessages.IgnoreQueryFilters().CountAsync();
-            var bad = await fin.RecordPaymentAsync(ctx, inv.Value.InvoiceId, 999999m, null, null, "paytx-key-1");
+            var bad = await fin.RecordPaymentAsync(ctx, inv.Value.Details.InvoiceId, 999999m, null, null, "paytx-key-1");
             Assert.True(bad.IsFailure);
             var after = await scope.ServiceProvider.GetRequiredService<OperationsDbContext>()
                 .OutboxMessages.IgnoreQueryFilters().CountAsync();

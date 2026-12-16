@@ -7,6 +7,7 @@ using DentalLab.Api.Authorization;
 using DentalLab.Api.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.RateLimiting;
 using DentalLab.Application.Integration;
 using DentalLab.Domain.Common;
 using DomainErrors = DentalLab.Domain.Common.Errors;
@@ -128,6 +129,7 @@ public static class IntegrationEndpoints
                     : Fail(outcome.Error, http);
             })
             .WithName("CreateExportPackage").RequireAuthorization("perm:integrations.manage")
+            .RequireRateLimiting(RateLimitPolicies.Expensive)
             .AddEndpointFilter<ValidationFilter<Integration.CreateExportPackageRequest>>();
 
         orgs.MapPost("/{orgId:guid}/integration/packages/validate-import", async (
@@ -143,6 +145,7 @@ public static class IntegrationEndpoints
                     : Fail(outcome.Error, http);
             })
             .WithName("ValidateImportPackage").RequireAuthorization("perm:imports.execute")
+            .RequireRateLimiting(RateLimitPolicies.Expensive)
             .AddEndpointFilter<ValidationFilter<Integration.ValidateImportRequest>>();
 
         ix.MapGet("/packages/{id:guid}", async (

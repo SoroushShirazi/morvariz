@@ -6,18 +6,26 @@
 
 import { useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
-import { useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import { Activity, Building, Cpu, Layers, MapPin, Network, Warehouse } from 'lucide-react';
-import { api } from '../api/client';
+import { ApiError, api } from '../api/client';
 import { useAuth } from '../auth/session';
 import { useLang } from '../i18n/lang';
+import { formatDateTime } from '../i18n/format';
 import {
   ConfirmDialog, Empty, ErrorBox, Field, Page, Pill, ReasonDialog, SecondaryButton, Section, Select,
-  Skeleton, TextInput, useMutation,
+  Skeleton, TableCaption, TextInput, useMutation,
 } from '../components/ui';
 import { DateInput } from '../components/DateInput';
 import { useApi } from '../components/useApi';
 import { serverText } from '../i18n/serverText';
+
+/** A 403 from an enterprise endpoint is a permission denial, never a generic
+ *  fetch failure. Callers render the denied copy inside an Empty instead of
+ *  an ErrorBox. */
+function isForbidden(error: unknown): boolean {
+  return error instanceof ApiError && error.problem.status === 403;
+}
 
 interface Branch {
   branchId: string; name: string; code?: string | null; contactName?: string | null;
@@ -114,11 +122,13 @@ const TD = 'px-2 py-2 align-middle';
  * warehouse locations. */
 const CARD = 'rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-1)] transition-[border-color,box-shadow] duration-[var(--dur-std)] hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-2)]';
 
-/** Compact read-only directory table used by the network tab. */
-function DirectoryTable({ columns, rows }: { columns: string[]; rows: { key: string; cells: ReactNode[] }[] }) {
+/** Compact read-only directory table used by the network tab. `label` names the
+ *  table for assistive tech (caption + scroll-region label). */
+function DirectoryTable({ columns, rows, label }: { columns: string[]; rows: { key: string; cells: ReactNode[] }[]; label: string }) {
   return (
-    <div className="mb-3 overflow-x-auto rounded-[var(--r-md)] border border-[var(--border)]">
+    <div className="mb-3 overflow-x-auto rounded-[var(--r-md)] border border-[var(--border)]" role="region" tabIndex={0} aria-label={label}>
       <table className="tnum w-full border-collapse text-xs">
+        <TableCaption>{label}</TableCaption>
         <thead className="bg-[var(--surface-tint)]">
           <tr>
             {columns.map((c, i) => (
@@ -198,11 +208,18 @@ export function EnterpriseCenterPage() {
 }
 
 function OverviewSection({ orgId }: { orgId: string }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const data = useApi<Overview>(`/orgs/${orgId}/enterprise/overview`);
+  const generatedHint = data.data ? formatDateTime(data.data.generatedAtUtc, lang) : undefined;
   return (
-    <Section title={t.ex_overview} hint={data.data ? new Date(data.data.generatedAtUtc).toLocaleString() : undefined}>
-      {data.loading && !data.data ? <Skeleton lines={4} /> : data.error && !data.data ? <ErrorBox error={data.error} onRetry={data.refresh} /> : data.data ? (
+    <Section title={t.ex_overview} hint={generatedHint}>
+      {data.loading && !data.data ? <Skeleton lines={4} /> : data.error && !data.data ? (
+        isForbidden(data.error) ? (
+          <Empty title={t.ex_overview}>{t.errForbidden}</Empty>
+        ) : (
+          <ErrorBox error={data.error} onRetry={data.refresh} />
+        )
+      ) : data.data ? (
         <>
           {data.data.unavailable.length > 0 ? (
             <ul className="mb-2 flex flex-col gap-1">
@@ -214,7 +231,7 @@ function OverviewSection({ orgId }: { orgId: string }) {
             </ul>
           ) : null}
           <h3 className="mb-2 text-sm font-semibold">{t.ex_branches} ({data.data.branches.length})</h3>
-          {data.data.branches.length === 0 ? <p className="mb-2 text-xs st-mute">{t.ex_noBranches}</p> : (
+          {data.data.branches.length === 0 ? <Empty title={t.ex_branches}>{t.ex_noBranches}</Empty> : (
             <ul className="mb-3 grid gap-2 md:grid-cols-2 xl:grid-cols-3">
               {data.data.branches.map((b) => (
                 <li key={b.branchId} className={CARD}>
@@ -270,9 +287,10 @@ function OverviewSection({ orgId }: { orgId: string }) {
             <p className="tnum mb-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-2.5 py-1.5 text-xs st-mute">{t.ex_equipment}: <strong>{data.data.equipment.active}</strong> {t.ex_active} · <strong>{data.data.equipment.outOfService}</strong> {t.ex_outOfService} · <strong>{data.data.equipment.retired}</strong> {t.ex_retired} · {t.ex_overdue}: <strong>{data.data.equipment.overdueMaintenance}</strong></p>
           ) : null}
           <h3 className="mb-1.5 text-sm font-semibold">{t.ex_finance}</h3>
-          {data.data.finance.length === 0 ? <p className="mb-2 text-xs st-mute">{t.ex_noFinance}</p> : (
-            <div className="mb-2 overflow-x-auto rounded-[var(--r-md)] border border-[var(--border)]">
+          {data.data.finance.length === 0 ? <Empty title={t.ex_finance}>{t.ex_noFinance}</Empty> : (
+            <div className="mb-2 overflow-x-auto rounded-[var(--r-md)] border border-[var(--border)]" role="region" tabIndex={0} aria-label={t.ex_finance}>
               <table className="tnum w-full border-collapse text-xs">
+                <TableCaption>{t.ex_finance}</TableCaption>
                 <thead className="bg-[var(--surface-tint)]">
                   <tr>
                     <th scope="col" className={TH}>{t.ex_branches}</th>
@@ -343,7 +361,13 @@ function BranchSection({ orgId }: { orgId: string }) {
   return (
     <Section title={t.ex_branches} hint={list.data ? `${list.data.length}` : undefined}>
       {mutation.error ? <div className="mb-2"><ErrorBox error={mutation.error} /></div> : null}
-      {list.loading && !list.data ? <Skeleton lines={3} /> : list.error && !list.data ? <ErrorBox error={list.error} onRetry={list.refresh} /> : !list.data || list.data.length === 0 ? <Empty>{t.ex_noBranches}</Empty> : (
+      {list.loading && !list.data ? <Skeleton lines={3} /> : list.error && !list.data ? (
+        isForbidden(list.error) ? (
+          <Empty title={t.ex_branches}>{t.errForbidden}</Empty>
+        ) : (
+          <ErrorBox error={list.error} onRetry={list.refresh} />
+        )
+      ) : !list.data || list.data.length === 0 ? <Empty title={t.ex_branches}>{t.ex_noBranches}</Empty> : (
         <ul className="mb-3 grid gap-2 md:grid-cols-2 xl:grid-cols-3">
           {list.data.map((b) => (
             <li key={b.branchId} className={CARD}>
@@ -444,12 +468,18 @@ function WorkcellSection({ orgId }: { orgId: string }) {
   return (
     <Section title={t.ex_workcells} hint={list.data ? `${list.data.length}` : undefined}>
       {mutation.error ? <div className="mb-2"><ErrorBox error={mutation.error} /></div> : null}
-      {list.loading && !list.data ? <Skeleton lines={3} /> : list.error && !list.data ? <ErrorBox error={list.error} onRetry={list.refresh} /> : !list.data || list.data.length === 0 ? <Empty>{t.ex_noWorkcells}</Empty> : (
+      {list.loading && !list.data ? <Skeleton lines={3} /> : list.error && !list.data ? (
+        isForbidden(list.error) ? (
+          <Empty title={t.ex_workcells}>{t.errForbidden}</Empty>
+        ) : (
+          <ErrorBox error={list.error} onRetry={list.refresh} />
+        )
+      ) : !list.data || list.data.length === 0 ? <Empty title={t.ex_workcells}>{t.ex_noWorkcells}</Empty> : (
         <ul className="mb-3 grid gap-2 md:grid-cols-2 xl:grid-cols-3">
           {list.data.map((w) => (
             <li key={w.workcellId} className={CARD}>
               <button type="button" onClick={() => setSelected(selected?.workcellId === w.workcellId ? null : w)} aria-expanded={selected?.workcellId === w.workcellId}
-                className="flex w-full flex-col gap-2 p-3 text-start">
+                className="flex min-h-[44px] w-full flex-col gap-2 p-3 text-start">
                 <span className="flex w-full items-start justify-between gap-2">
                   <span className="flex min-w-0 items-center gap-2.5">
                     <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-[var(--r-sm)] bg-[var(--surface-2)] st-mute">
@@ -547,7 +577,13 @@ function InventorySection({ orgId }: { orgId: string }) {
   return (
     <Section title={t.ex_warehouses} hint={t.ex_warehousesHint}>
       {mutation.error ? <div className="mb-2"><ErrorBox error={mutation.error} /></div> : null}
-      {list.loading && !list.data ? <Skeleton lines={2} /> : list.error && !list.data ? <ErrorBox error={list.error} onRetry={list.refresh} /> : (list.data ?? []).length === 0 ? <Empty /> : (
+      {list.loading && !list.data ? <Skeleton lines={2} /> : list.error && !list.data ? (
+        isForbidden(list.error) ? (
+          <Empty title={t.ex_warehouses}>{t.errForbidden}</Empty>
+        ) : (
+          <ErrorBox error={list.error} onRetry={list.refresh} />
+        )
+      ) : (list.data ?? []).length === 0 ? <Empty title={t.ex_warehouses}>{t.empty}</Empty> : (
         <ul className="mb-3 grid gap-2 md:grid-cols-2 xl:grid-cols-3">
           {(list.data ?? []).map((l) => (
             <li key={l.locationId} className={`${CARD} flex items-center gap-2.5 p-3`}>
@@ -658,7 +694,7 @@ function ProcurementSection({ orgId }: { orgId: string }) {
 // Feature 43: pending transfer inbox — the receiving branch (or an org-wide
 // member) accepts, moving the case only on acceptance; declines keep it put.
 function TransferSection({ orgId }: { orgId: string }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const list = useApi<PendingTransfer[]>(`/orgs/${orgId}/enterprise/branch-transfers/pending`);
   const accept = useMutation();
   const decline = useMutation();
@@ -669,7 +705,13 @@ function TransferSection({ orgId }: { orgId: string }) {
     <Section title={t.br43_pendingTransfers} hint={t.br43_pendingHint}>
       {accept.error ? <div className="mb-2"><ErrorBox error={accept.error} /></div> : null}
       {decline.error ? <div className="mb-2"><ErrorBox error={decline.error} /></div> : null}
-      {list.loading && !list.data ? <Skeleton lines={3} /> : list.error && !list.data ? <ErrorBox error={list.error} onRetry={list.refresh} /> : !list.data || list.data.length === 0 ? <Empty>{t.br43_noPendingTransfers}</Empty> : (
+      {list.loading && !list.data ? <Skeleton lines={3} /> : list.error && !list.data ? (
+        isForbidden(list.error) ? (
+          <Empty title={t.br43_pendingTransfers}>{t.errForbidden}</Empty>
+        ) : (
+          <ErrorBox error={list.error} onRetry={list.refresh} />
+        )
+      ) : !list.data || list.data.length === 0 ? <Empty title={t.br43_pendingTransfers}>{t.br43_noPendingTransfers}</Empty> : (
         <ul className="flex flex-col gap-1.5">
           {list.data.map((x) => (
             <li key={x.transferId} className={`${CARD} overflow-hidden`}>
@@ -677,7 +719,7 @@ function TransferSection({ orgId }: { orgId: string }) {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="tnum flex min-w-0 items-center gap-1.5 text-sm font-semibold">
                     <span className="shrink-0 rounded-full bg-[var(--surface-2)] px-2 py-0.5 text-[0.62rem] font-bold uppercase tracking-[0.06em] st-mute">{t.br43_case}</span>
-                    <span className="truncate font-mono text-[0.72rem]" dir="ltr">{x.caseId.slice(0, 8)}</span>
+                    <Link to={`/org/${orgId}/cases/${x.caseId}`} className="truncate font-mono text-[0.72rem] underline-offset-4 hover:underline" dir="ltr">{x.caseId.slice(0, 8)}</Link>
                   </p>
                   <Pill tone="warn">{t.br43_pending}</Pill>
                 </div>
@@ -687,7 +729,7 @@ function TransferSection({ orgId }: { orgId: string }) {
                   <span className="rounded-full border border-[var(--accent)] bg-[var(--accent-soft)] px-2 py-0.5 font-semibold text-[var(--accent-ink)] dark:text-[var(--accent)]">{x.toBranchName ?? '—'}</span>
                 </p>
                 <p className="mt-1.5 line-clamp-2 text-xs st-mute">{x.reason}</p>
-                <p className="tnum mt-1 font-mono text-[0.65rem] st-faint" dir="ltr">{t.br43_requestedAt}: {new Date(x.createdAtUtc).toLocaleString()}</p>
+                <p className="tnum mt-1 text-[0.65rem] st-faint" dir="ltr">{t.br43_requestedAt}: {formatDateTime(x.createdAtUtc, lang)}</p>
               </div>
               <div className="flex flex-wrap gap-1.5 border-t border-[var(--border)] bg-[var(--surface-tint)] p-2">
                 <SecondaryButton type="button" disabled={accept.busy} onClick={() => void accept.run(() => api(`/branch-transfers/${x.transferId}/accept`, { method: 'POST' }), list.refresh)}>{t.br43_accept}</SecondaryButton>
@@ -723,7 +765,7 @@ function TransferSection({ orgId }: { orgId: string }) {
 // Feature 43: cross-branch capacity — real rows only (active cases, active
 // workcells, scheduled allocations inside the window). No targets/rankings.
 function CapacitySection({ orgId }: { orgId: string }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
   const query = new URLSearchParams();
@@ -743,10 +785,17 @@ function CapacitySection({ orgId }: { orgId: string }) {
         </div>
         <SecondaryButton type="button" onClick={data.refresh}>{t.br43_apply}</SecondaryButton>
       </div>
-      {data.loading && !data.data ? <Skeleton lines={3} /> : data.error && !data.data ? <ErrorBox error={data.error} onRetry={data.refresh} /> : !data.data || data.data.branches.length === 0 ? <Empty>{t.ex_noBranches}</Empty> : (
+      {data.loading && !data.data ? <Skeleton lines={3} /> : data.error && !data.data ? (
+        isForbidden(data.error) ? (
+          <Empty title={t.br43_capacity}>{t.errForbidden}</Empty>
+        ) : (
+          <ErrorBox error={data.error} onRetry={data.refresh} />
+        )
+      ) : !data.data || data.data.branches.length === 0 ? <Empty title={t.br43_capacity}>{t.ex_noBranches}</Empty> : (
         <>
-          <div className="mb-2 overflow-x-auto rounded-[var(--r-md)] border border-[var(--border)]">
+          <div className="mb-2 overflow-x-auto rounded-[var(--r-md)] border border-[var(--border)]" role="region" tabIndex={0} aria-label={t.br43_capacity}>
             <table className="tnum w-full border-collapse text-xs">
+              <TableCaption>{t.br43_capacity}</TableCaption>
               <thead className="bg-[var(--surface-tint)]">
                 <tr>
                   <th scope="col" className={TH}>{t.ex_branches}</th>
@@ -782,7 +831,7 @@ function CapacitySection({ orgId }: { orgId: string }) {
               </tbody>
             </table>
           </div>
-          <p className="tnum text-xs st-faint">{serverText(t, data.data.noteCode, data.data.note)} · {t.br43_asOf} {new Date(data.data.asOfUtc).toLocaleString()}</p>
+          <p className="tnum text-xs st-faint">{serverText(t, data.data.noteCode, data.data.note)} · {t.br43_asOf} {formatDateTime(data.data.asOfUtc, lang)}</p>
         </>
       )}
     </Section>
@@ -790,16 +839,23 @@ function CapacitySection({ orgId }: { orgId: string }) {
 }
 
 function FinanceSection({ orgId }: { orgId: string }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const overview = useApi<Overview>(`/orgs/${orgId}/enterprise/overview`);
   const consolidated = useApi<BranchFinanceSummary>(`/orgs/${orgId}/enterprise/branch-finance`);
   return (
     <Section title={t.ex_finance} hint={t.ex_financeHint}>
-      {overview.loading && !overview.data ? <Skeleton lines={3} /> : overview.error && !overview.data ? <ErrorBox error={overview.error} onRetry={overview.refresh} /> : overview.data ? (
+      {overview.loading && !overview.data ? <Skeleton lines={3} /> : overview.error && !overview.data ? (
+        isForbidden(overview.error) ? (
+          <Empty title={t.ex_finance}>{t.errForbidden}</Empty>
+        ) : (
+          <ErrorBox error={overview.error} onRetry={overview.refresh} />
+        )
+      ) : overview.data ? (
         <>
-          {overview.data.finance.length === 0 ? <Empty>{t.ex_noFinance}</Empty> : (
-            <div className="mb-2 overflow-x-auto rounded-[var(--r-md)] border border-[var(--border)]">
+          {overview.data.finance.length === 0 ? <Empty title={t.ex_finance}>{t.ex_noFinance}</Empty> : (
+            <div className="mb-2 overflow-x-auto rounded-[var(--r-md)] border border-[var(--border)]" role="region" tabIndex={0} aria-label={t.ex_finance}>
               <table className="tnum w-full border-collapse text-xs">
+                <TableCaption>{t.ex_finance}</TableCaption>
                 <thead className="bg-[var(--surface-tint)]">
                   <tr>
                     <th scope="col" className={TH}>{t.ex_branches}</th>
@@ -830,10 +886,17 @@ function FinanceSection({ orgId }: { orgId: string }) {
       ) : null}
       <div className="mt-4 border-t border-[var(--border)] pt-3">
         <h3 className="mb-2 text-sm font-semibold">{t.br43_consolidated}</h3>
-        {consolidated.loading && !consolidated.data ? <Skeleton lines={2} /> : consolidated.error && !consolidated.data ? <ErrorBox error={consolidated.error} onRetry={consolidated.refresh} /> : !consolidated.data || consolidated.data.branches.length === 0 ? <Empty>{t.ex_noFinance}</Empty> : (
+        {consolidated.loading && !consolidated.data ? <Skeleton lines={2} /> : consolidated.error && !consolidated.data ? (
+          isForbidden(consolidated.error) ? (
+            <Empty title={t.br43_consolidated}>{t.errForbidden}</Empty>
+          ) : (
+            <ErrorBox error={consolidated.error} onRetry={consolidated.refresh} />
+          )
+        ) : !consolidated.data || consolidated.data.branches.length === 0 ? <Empty title={t.br43_consolidated}>{t.ex_noFinance}</Empty> : (
           <>
-            <div className="mb-2 overflow-x-auto rounded-[var(--r-md)] border border-[var(--border)]">
+            <div className="mb-2 overflow-x-auto rounded-[var(--r-md)] border border-[var(--border)]" role="region" tabIndex={0} aria-label={t.br43_consolidated}>
               <table className="tnum w-full border-collapse text-xs">
+                <TableCaption>{t.br43_consolidated}</TableCaption>
                 <thead className="bg-[var(--surface-tint)]">
                   <tr>
                     <th scope="col" className={TH}>{t.ex_branches}</th>
@@ -879,7 +942,7 @@ function FinanceSection({ orgId }: { orgId: string }) {
               ))}
             </div>
             {consolidated.data.truncated ? <p className="mt-1 text-xs st-faint">{t.br43_truncated}</p> : null}
-            <p className="tnum mt-1 text-xs st-faint">{serverText(t, consolidated.data.noteCode, consolidated.data.note)} · {t.br43_asOf} {new Date(consolidated.data.asOfUtc).toLocaleString()}</p>
+            <p className="tnum mt-1 text-xs st-faint">{serverText(t, consolidated.data.noteCode, consolidated.data.note)} · {t.br43_asOf} {formatDateTime(consolidated.data.asOfUtc, lang)}</p>
           </>
         )}
       </div>
@@ -893,11 +956,18 @@ function NetworkSection({ orgId }: { orgId: string }) {
 
   return (
     <Section title={t.ex_network} hint={t.ex_networkHint}>
-      {overview.loading && !overview.data ? <Skeleton lines={3} /> : overview.error && !overview.data ? <ErrorBox error={overview.error} onRetry={overview.refresh} /> : overview.data ? (
+      {overview.loading && !overview.data ? <Skeleton lines={3} /> : overview.error && !overview.data ? (
+        isForbidden(overview.error) ? (
+          <Empty title={t.ex_network}>{t.errForbidden}</Empty>
+        ) : (
+          <ErrorBox error={overview.error} onRetry={overview.refresh} />
+        )
+      ) : overview.data ? (
         <>
           <GroupHeading icon={<Building className="size-3.5" aria-hidden />} label={t.ex_branches} count={overview.data.branchesNetwork.length} />
-          {overview.data.branchesNetwork.length === 0 ? <p className="mb-2 text-xs st-mute">{t.empty}</p> : (
+          {overview.data.branchesNetwork.length === 0 ? <Empty title={t.ex_branches}>{t.empty}</Empty> : (
             <DirectoryTable
+              label={t.ex_branches}
               columns={[t.ex_branches, t.ex_members]}
               rows={overview.data.branchesNetwork.map((b, i) => ({
                 key: `${b.name}-${i}`,
@@ -906,22 +976,25 @@ function NetworkSection({ orgId }: { orgId: string }) {
             />
           )}
           <GroupHeading icon={<Activity className="size-3.5" aria-hidden />} label={t.ex_suppliersNet} count={overview.data.suppliers.length} />
-          {overview.data.suppliers.length === 0 ? <p className="mb-2 text-xs st-mute">{t.empty}</p> : (
+          {overview.data.suppliers.length === 0 ? <Empty title={t.ex_suppliersNet}>{t.empty}</Empty> : (
             <DirectoryTable
+              label={t.ex_suppliersNet}
               columns={[t.ex_suppliersNet, t.ex_orders]}
               rows={overview.data.suppliers.map((s, i) => ({ key: `${s.name}-${i}`, cells: [<span className="font-semibold">{s.name}</span>, s.orderCount] }))}
             />
           )}
           <GroupHeading icon={<MapPin className="size-3.5" aria-hidden />} label={t.ex_clinicsNet} count={overview.data.clinics.length} />
-          {overview.data.clinics.length === 0 ? <p className="mb-2 text-xs st-mute">{t.empty}</p> : (
+          {overview.data.clinics.length === 0 ? <Empty title={t.ex_clinicsNet}>{t.empty}</Empty> : (
             <DirectoryTable
+              label={t.ex_clinicsNet}
               columns={[t.ex_clinicsNet, t.ex_dentists, t.ex_activeCases]}
               rows={overview.data.clinics.map((c, i) => ({ key: `${c.name}-${i}`, cells: [<span className="font-semibold">{c.name}</span>, c.dentistCount, c.activeCaseCount] }))}
             />
           )}
           <GroupHeading icon={<Network className="size-3.5" aria-hidden />} label={t.ex_manufacturersNet} count={overview.data.manufacturers.length} />
-          {overview.data.manufacturers.length === 0 ? <p className="text-xs st-mute">{t.empty}</p> : (
+          {overview.data.manufacturers.length === 0 ? <Empty title={t.ex_manufacturersNet}>{t.empty}</Empty> : (
             <DirectoryTable
+              label={t.ex_manufacturersNet}
               columns={[t.ex_manufacturersNet]}
               rows={overview.data.manufacturers.map((m, i) => ({ key: `${m.name}-${i}`, cells: [<span className="font-semibold">{m.name}</span>] }))}
             />

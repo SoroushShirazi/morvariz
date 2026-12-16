@@ -296,7 +296,7 @@ public static class TenantIsolationFixture
             .RecordInspectionAsync(ctx, caseId, taskId, "Fail", inspectionMarker)).InspectionId;
 
         var invoiceId = Need(await sp.GetRequiredService<FinanceService>()
-            .CreateInvoiceAsync(ctx, caseId, null, 0m)).InvoiceId;
+            .CreateInvoiceAsync(ctx, caseId, null, 0m)).Details.InvoiceId;
         Need(await sp.GetRequiredService<FinanceService>().IssueInvoiceAsync(ctx, invoiceId));
 
         var locationId = Need(await sp.GetRequiredService<InventoryService>()

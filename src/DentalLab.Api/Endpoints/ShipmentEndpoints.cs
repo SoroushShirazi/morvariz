@@ -6,6 +6,7 @@ using DentalLab.Api.Dispatch;
 using DentalLab.Api.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.Query;
 using DentalLab.Application.Dispatch;
 using DentalLab.Application.Identity;
 using DentalLab.Domain.Common;
@@ -39,12 +40,13 @@ public static class ShipmentEndpoints
             {
                 var ctx = Ctx(http);
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
+                (page, pageSize) = Paged.Of(page, pageSize);
                 var query = new ShipmentQuery(status, clinicId, q,
-                    page <= 0 ? 1 : page, pageSize is < 1 or > 200 ? 50 : pageSize);
+                    page, pageSize);
                 var outcome = await service.SearchAsync(ctx, query.Status, query.ClinicId, query.Q,
                     query.Page, query.PageSize, ct);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("SearchShipments").RequireAuthorization("perm:shipping.read")

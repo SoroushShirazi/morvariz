@@ -106,9 +106,13 @@ const fa = {
   coDecisionReason: 'دلیل تصمیم',
   coDimension: 'معیار',
   coDimPriceChangePercent: 'تغییر قیمت (٪)',
+
   coDimPriceChangeAbsolute: 'تغییر قیمت (مبلغ)',
+
   coDimNegotiatedDeviationPercent: 'انحراف قیمت توافقی (٪)',
+
   coDimDiscountPercent: 'درصد تخفیف',
+
   coThreshold: 'آستانه',
   coEnabled: 'فعال',
   coCreatePolicy: 'ایجاد قاعده تأیید',
@@ -134,6 +138,7 @@ const fa = {
   coCasePreview: 'برآورد پرونده',
   coCaseId: 'شناسه پرونده',
   coPreviewHint: 'برآورد مبتنی بر پیکربندی تجاری زنده است؛ صورتحساب واقعی همیشه از اسنپ‌شات زمان پذیرش استفاده می‌کند.',
+  coPreviewNote: 'برآورد مبتنی بر پیکربندی تجاری زنده است؛ صورتحساب‌های صادرشده از اسنپ‌شات زمان پذیرش استفاده می‌کنند.',
   coPreviewEstimate: 'برآورد',
   coNoCases: 'برآوردی در دسترس نیست.',
   coIneligible: 'واجد شرایط نیست',
@@ -264,6 +269,7 @@ const en: Record<keyof typeof fa, string> = {
   coDimPriceChangePercent: 'Price change (%)',
   coDimPriceChangeAbsolute: 'Price change (amount)',
   coDimNegotiatedDeviationPercent: 'Negotiated price deviation (%)',
+
   coDimDiscountPercent: 'Discount (%)',
   coThreshold: 'Threshold',
   coEnabled: 'Enabled',
@@ -290,6 +296,7 @@ const en: Record<keyof typeof fa, string> = {
   coCasePreview: 'Case estimate',
   coCaseId: 'Case id',
   coPreviewHint: 'Estimate from the live commercial configuration; real invoices always use accept-time snapshots.',
+  coPreviewNote: 'Estimate only: live commercial configuration. Issued invoices use accept-time case snapshots.',
   coPreviewEstimate: 'Estimate',
   coNoCases: 'No estimate available.',
   coIneligible: 'Not eligible',
@@ -419,9 +426,13 @@ const ar: Record<keyof typeof fa, string> = {
   coDecisionReason: 'سبب القرار',
   coDimension: 'البعد',
   coDimPriceChangePercent: 'تغيير السعر (٪)',
+
   coDimPriceChangeAbsolute: 'تغيير السعر (مبلغ)',
+
   coDimNegotiatedDeviationPercent: 'انحراف السعر المتفاوض عليه (٪)',
+
   coDimDiscountPercent: 'نسبة الخصم',
+
   coThreshold: 'العتبة',
   coEnabled: 'مفعّل',
   coCreatePolicy: 'إنشاء قاعدة اعتماد',
@@ -447,6 +458,7 @@ const ar: Record<keyof typeof fa, string> = {
   coCasePreview: 'تقدير الحالة',
   coCaseId: 'معرف الحالة',
   coPreviewHint: 'تقدير من التكوين التجاري الحالي؛ الفواتير الحقيقية تستخدم دائمًا لقطات وقت القبول.',
+  coPreviewNote: 'تقدير فقط: التكوين التجاري الحالي. الفواتير الصادرة تستخدم لقطات وقت القبول.',
   coPreviewEstimate: 'تقدير',
   coNoCases: 'لا يتوفر تقدير.',
   coIneligible: 'غير مؤهل',
@@ -578,6 +590,7 @@ const de: Record<keyof typeof fa, string> = {
   coDimPriceChangePercent: 'Preisänderung (%)',
   coDimPriceChangeAbsolute: 'Preisänderung (Betrag)',
   coDimNegotiatedDeviationPercent: 'Abweichung des ausgehandelten Preises (%)',
+
   coDimDiscountPercent: 'Rabatt (%)',
   coThreshold: 'Schwelle',
   coEnabled: 'Aktiviert',
@@ -604,6 +617,7 @@ const de: Record<keyof typeof fa, string> = {
   coCasePreview: 'Fallschätzung',
   coCaseId: 'Fall-ID',
   coPreviewHint: 'Schätzung aus der aktuellen Konfiguration; echte Rechnungen nutzen immer Annahme-Snapshots.',
+  coPreviewNote: 'Nur Schätzung: aktuelle kommerzielle Konfiguration. Ausgestellte Rechnungen nutzen Annahme-Snapshots.',
   coPreviewEstimate: 'Schätzung',
   coNoCases: 'Keine Schätzung verfügbar.',
   coIneligible: 'Nicht berechtigt',

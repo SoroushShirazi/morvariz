@@ -14,7 +14,8 @@ public sealed record ProductionVisualizationOverview(
     int Total, int Open, int InProgress, int Blocked, int Completed, int Cancelled, int ReworkActive);
 
 public sealed record ProductionVisualizationScope(
-    bool Cases, bool Assets, bool Quality, bool Inventory, bool Equipment);
+    bool Cases, bool Assets, bool Quality, bool Inventory, bool Equipment,
+    Guid? BranchId = null);
 
 public sealed record ProductionVisualizationQuery(
     string? Search, string? Status, string? Kind, string? Priority,
@@ -115,7 +116,8 @@ public sealed record ProductionJobDetail(
 /// must apply OrgId explicitly (tenant isolation) and must not mutate state.</summary>
 public interface IProductionVisualizationStore
 {
-    Task<ProductionVisualizationOverview> GetOverviewAsync(Guid orgId, CancellationToken ct = default);
+    Task<ProductionVisualizationOverview> GetOverviewAsync(
+        Guid orgId, Guid? branchId = null, CancellationToken ct = default);
     Task<(IReadOnlyList<ProductionJobSummary> Items, int Total)> ListJobsAsync(
         Guid orgId, ProductionVisualizationScope scope, ProductionVisualizationQuery query,
         CancellationToken ct = default);
@@ -133,7 +135,8 @@ public sealed class ProductionVisualizationService(IProductionVisualizationStore
         Assets: ctx.Has("assets.read"),
         Quality: ctx.Has("quality.read"),
         Inventory: ctx.Has("inventory.read"),
-        Equipment: ctx.Has("equipment.read"));
+        Equipment: ctx.Has("equipment.read"),
+        BranchId: ctx.BranchId);
 
     private static IReadOnlyList<string> UnavailableOf(ProductionVisualizationScope s)
     {
@@ -176,7 +179,7 @@ public sealed class ProductionVisualizationService(IProductionVisualizationStore
             search, status, kind, priority, assignedTo, workcellId, equipmentId,
             sortKey, page, pageSize);
         var jobs = await store.ListJobsAsync(orgId, scope, query, ct);
-        var overview = await store.GetOverviewAsync(orgId, ct);
+        var overview = await store.GetOverviewAsync(orgId, scope.BranchId, ct);
         return Result<ProductionVisualizationPage>.Ok(new ProductionVisualizationPage(
             overview, jobs.Items, jobs.Total, page, pageSize,
             DateTimeOffset.UtcNow, UnavailableOf(scope)));

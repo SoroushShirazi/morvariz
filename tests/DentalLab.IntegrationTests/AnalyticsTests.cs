@@ -177,8 +177,8 @@ public sealed class AnalyticsTests : IClassFixture<TestDatabase>
             Ok(await cases.AcceptAsync(ctx, caseId, default));
             var fin = sp.GetRequiredService<DentalLab.Application.Finance.FinanceService>();
             var inv = Ok(await fin.CreateInvoiceAsync(ctx, caseId, null, 0m, default));
-            Ok(await fin.IssueInvoiceAsync(ctx, inv.InvoiceId, default));
-            Ok(await fin.RecordPaymentAsync(ctx, inv.InvoiceId, 5m, null, null, null, default));
+            Ok(await fin.IssueInvoiceAsync(ctx, inv.Details.InvoiceId, default));
+            Ok(await fin.RecordPaymentAsync(ctx, inv.Details.InvoiceId, 5m, null, null, null, default));
         }
         using (var scope = root.CreateScope())
         {

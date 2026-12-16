@@ -25,7 +25,13 @@ test('forecast window persists in the URL across reload', async ({ page, request
   await summary.click();
   const grid = page.getByRole('grid');
   await expect(grid).toBeVisible();
-  for (let i = 0; i < 8; i++) await page.getByRole('button', { name: 'Previous month' }).click();
+  // Navigate back to March 2026 relative to the real current month (the
+  // calendar opens on today's month).
+  for (let i = 0; i < 36; i++) {
+    const label = await grid.getAttribute('aria-label');
+    if (/March 2026/.test(label ?? '')) break;
+    await page.getByRole('button', { name: 'Previous month' }).click();
+  }
   await expect(grid).toHaveAccessibleName(/March 2026/);
   await grid.getByRole('button', { name: '1', exact: true }).click();
   await grid.getByRole('button', { name: '31', exact: true }).click();

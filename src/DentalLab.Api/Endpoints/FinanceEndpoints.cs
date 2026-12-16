@@ -8,6 +8,7 @@ using DomainErrors = DentalLab.Domain.Common.Errors;
 using DentalLab.Api.Finance;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.Query;
 using DentalLab.Application.Finance;
 using DentalLab.Application.Finance.Ports;
 using DentalLab.Application.Identity;
@@ -24,16 +25,17 @@ public static class FinanceEndpoints
         orgs.MapGet("/{orgId:guid}/invoices", async (
                 Guid orgId, FinanceService service, HttpContext http, CancellationToken ct,
                 Guid? caseId = null, Guid? clinicId = null, string? status = null,
-                string? number = null, int page = 1, int pageSize = 50) =>
+                string? number = null, int page = 1, int pageSize = 50, Guid? branchId = null) =>
             {
                 var ctx = Ctx(http);
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
+                (page, pageSize) = Paged.Of(page, pageSize);
                 var query = new Finance.InvoiceQuery(caseId, clinicId, status,
-                    page <= 0 ? 1 : page, pageSize is < 1 or > 200 ? 50 : pageSize, number);
+                    page, pageSize, number);
                 var outcome = await service.SearchAsync(ctx, query.CaseId, query.ClinicId, query.Status,
-                    query.Page, query.PageSize, ct, query.Number);
+                    query.Page, query.PageSize, ct, query.Number, branchId);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("SearchInvoices").RequireAuthorization("perm:finance.read")
@@ -44,10 +46,13 @@ public static class FinanceEndpoints
             {
                 var ctx = Ctx(http);
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
-                var outcome = await service.CreateInvoiceAsync(ctx, dto.CaseId, dto.DueDate, dto.DiscountAmount, ct);
-                return outcome.IsSuccess
-                    ? Results.Created($"/api/v1/invoices/{outcome.Value.InvoiceId}", outcome.Value)
-                    : Fail(outcome.Error, http);
+                var idempotencyKey = http.Request.Headers.TryGetValue("Idempotency-Key", out var keyValues)
+                    ? keyValues.ToString() : null;
+                var outcome = await service.CreateInvoiceAsync(ctx, dto.CaseId, dto.DueDate, dto.DiscountAmount, idempotencyKey, ct);
+                if (outcome.IsFailure) return Fail(outcome.Error, http);
+                return outcome.Value.Replay
+                    ? Results.Ok(outcome.Value.Details)
+                    : Results.Created($"/api/v1/invoices/{outcome.Value.Details.InvoiceId}", outcome.Value.Details);
             })
             .WithName("CreateInvoice").RequireAuthorization("perm:finance.invoice.issue")
             .AddEndpointFilter<ValidationFilter<Finance.CreateInvoiceRequest>>();
@@ -109,8 +114,13 @@ public static class FinanceEndpoints
             {
                 var ctx = Ctx(http);
                 if (ctx is null) return Fail(DomainErrors.AuthenticationFailed(), http);
+                // Header wins over the body key: retried clients send Idempotency-Key
+                // uniformly across creates (cases/invoices/portal-orders/payments);
+                // a body-only key is still honored for backward compatibility.
+                var headerKey = http.Request.Headers.TryGetValue("Idempotency-Key", out var keyValues)
+                    ? keyValues.ToString() : null;
                 var outcome = await service.RecordPaymentAsync(ctx, id, dto.Amount, dto.Method,
-                    dto.Reference, dto.IdempotencyKey, ct);
+                    dto.Reference, string.IsNullOrWhiteSpace(headerKey) ? dto.IdempotencyKey : headerKey, ct);
                 if (outcome.IsFailure) return Fail(outcome.Error, http);
                 // Idempotent replay answers 200 with the original row; a new payment is 201.
                 return outcome.Value.Replay
@@ -139,6 +149,10 @@ public static class FinanceEndpoints
             {
                 var ctx = Ctx(http);
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
+                if (from is not null && !DateOnly.TryParse(from, out _))
+                    return Fail(DomainErrors.Validation("from must be a valid date (YYYY-MM-DD)."), http);
+                if (to is not null && !DateOnly.TryParse(to, out _))
+                    return Fail(DomainErrors.Validation("to must be a valid date (YYYY-MM-DD)."), http);
                 var query = new Finance.ForecastQuery(from, to, clinicId);
                 var outcome = await service.ForecastAsync(ctx,
                     from is null ? null : DateOnly.TryParse(from, out var f) ? f : null,

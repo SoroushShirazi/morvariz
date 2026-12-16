@@ -35,7 +35,7 @@ async function createAutomation(request: import('@playwright/test').APIRequestCo
 test('blueprint visualizes the real graph with real catalog copy', async ({ page, request }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(String(error)));
-  const seed = await seedOrg(request, 'bp');
+  const seed = await seedOrg(request, `bp-${Date.now()}`);
   const login = await loginWithRetry(request, { userOrEmail: seed.email, password: seed.password, organizationId: seed.orgId });
   const token = (login as { tokens: { accessToken: string } }).tokens.accessToken;
   const automationId = await createAutomation(request, seed.orgId, token);
@@ -87,7 +87,7 @@ test('blueprint stepper list carries the same graph on mobile', async ({ page, r
   await page.setViewportSize({ width: 390, height: 844 });
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(String(error)));
-  const seed = await seedOrg(request, 'bpm');
+  const seed = await seedOrg(request, `bpm-${Date.now()}`);
   const login = await loginWithRetry(request, { userOrEmail: seed.email, password: seed.password, organizationId: seed.orgId });
   const token = (login as { tokens: { accessToken: string } }).tokens.accessToken;
   const automationId = await createAutomation(request, seed.orgId, token);

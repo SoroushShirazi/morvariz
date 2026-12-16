@@ -19,7 +19,7 @@ public sealed class OutboxMessageConfiguration : IEntityTypeConfiguration<Outbox
         b.Property(x => x.LastError).HasMaxLength(2000);
         b.Property(x => x.RowVersion).IsRowVersion();
         b.HasIndex(x => x.EventId).IsUnique();
-        b.HasIndex(x => new { x.DispatchedAtUtc, x.NextAttemptUtc, x.CreatedAtUtc })
+        b.HasIndex(x => new { x.TenantId, x.DispatchedAtUtc, x.NextAttemptUtc, x.CreatedAtUtc })
             .HasFilter("[DispatchedAtUtc] IS NULL AND [IsDeadLetter] = 0")
             .HasDatabaseName("IX_Outbox_Pending");
     }
@@ -41,9 +41,9 @@ public sealed class JobQueueItemConfiguration : IEntityTypeConfiguration<JobQueu
         b.Property(x => x.Priority).HasDefaultValue(DeliveryQueueDefaults.Priority);
         b.Property(x => x.RowVersion).IsRowVersion();
         b.HasIndex(x => new { x.TenantId, x.IdempotencyKey }).IsUnique();
-        b.HasIndex(x => new { x.State, x.NextAttemptUtc, x.NotBeforeUtc })
+        b.HasIndex(x => new { x.TenantId, x.State, x.NextAttemptUtc, x.NotBeforeUtc })
             .HasDatabaseName("IX_Jobs_Due");
-        b.HasIndex(x => new { x.State, x.Priority, x.CreatedAtUtc })
+        b.HasIndex(x => new { x.TenantId, x.State, x.Priority, x.CreatedAtUtc })
             .HasDatabaseName("IX_Jobs_Priority");
     }
 }

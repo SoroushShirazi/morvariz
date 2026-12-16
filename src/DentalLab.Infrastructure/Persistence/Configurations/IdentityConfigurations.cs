@@ -176,7 +176,7 @@ public sealed class BranchConfiguration : IEntityTypeConfiguration<Branch>
         b.Property(x => x.Address).HasMaxLength(500);
         b.Property(x => x.RowVersion).IsRowVersion();
         b.HasIndex(x => new { x.OrgId, x.Name }).IsUnique().HasDatabaseName("UX_Branch_Org_Name");
-        b.HasIndex(x => new { x.OrgId, x.Code }).IsUnique().HasDatabaseName("UX_Branch_Org_Code");
+        b.HasIndex(x => new { x.OrgId, x.Code }).IsUnique().HasDatabaseName("UX_Branch_Org_Code").HasFilter("[Code] IS NOT NULL");
     }
 }
 

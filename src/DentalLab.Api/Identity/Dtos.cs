@@ -22,7 +22,7 @@ public sealed record EmailOtpVerifyRequest(string Email, string Code, Guid? Orga
 public sealed record EmailChangeRequestRequest(string NewEmail);
 public sealed record EmailChangeVerifyRequest(string NewEmail, string Code);
 public sealed record CreateOrganizationRequest(string LegalName, string TimeZone);
-public sealed record CreateBranchRequest(string Name);
+public sealed record CreateBranchRequest(string Name, string? Code = null);
 
 public sealed record UpdateBranchRequest(string Name, string? Code, string? ContactName, string? Phone, string? Address);
 public sealed record TransferOwnershipRequest(Guid TargetMembershipId);

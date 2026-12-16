@@ -44,7 +44,7 @@ public sealed class StockLocationConfiguration : IEntityTypeConfiguration<StockL
         b.Property(x => x.Code).HasMaxLength(32);
         b.Property(x => x.LocationType).HasConversion<string>().HasMaxLength(16);
         b.HasIndex(x => new { x.OrgId, x.Name }).IsUnique().HasDatabaseName("UX_StockLocation_Org_Name");
-        b.HasIndex(x => new { x.OrgId, x.Code }).IsUnique().HasDatabaseName("UX_StockLocation_Org_Code");
+        b.HasIndex(x => new { x.OrgId, x.Code }).IsUnique().HasDatabaseName("UX_StockLocation_Org_Code").HasFilter("[Code] IS NOT NULL");
         b.HasIndex(x => new { x.OrgId, x.BranchId }).HasDatabaseName("IX_StockLocation_Org_Branch");
         b.HasIndex(x => new { x.OrgId, x.ParentLocationId }).HasDatabaseName("IX_StockLocation_Org_Parent");
         b.HasIndex(x => new { x.OrgId, x.IsQuarantine }).HasDatabaseName("IX_StockLocation_Org_Quarantine");

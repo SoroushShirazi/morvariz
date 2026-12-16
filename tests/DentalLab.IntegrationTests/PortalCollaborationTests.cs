@@ -121,7 +121,8 @@ public sealed class PortalCollaborationTests : IClassFixture<ApiFactory>, IClass
     }
 
     private async Task<HttpClient> InvitePortalWithPermissionsAsync(
-        HttpClient owner, Guid orgId, Guid clinicId, string email, string user, string roleName, string[] permissions)
+        HttpClient owner, Guid orgId, Guid clinicId, string email, string user, string roleName, string[] permissions,
+        HttpStatusCode expectedInviteStatus = HttpStatusCode.Created)
     {
         await owner.PostAsJsonAsync($"/api/v1/clinics/{clinicId}/dentists",
             new { fullName = "Collab Dentist", email, phone = (string?)null, specialty = (string?)null });
@@ -133,7 +134,8 @@ public sealed class PortalCollaborationTests : IClassFixture<ApiFactory>, IClass
         Assert.Equal(HttpStatusCode.OK, widened.StatusCode);
         var invite = await owner.PostAsJsonAsync($"/api/v1/orgs/{orgId}/invitations",
             new { email, roleIds = new[] { roleId }, clinicId });
-        Assert.Equal(HttpStatusCode.Created, invite.StatusCode);
+        Assert.Equal(expectedInviteStatus, invite.StatusCode);
+        if (expectedInviteStatus != HttpStatusCode.Created) return null!;
         var accept = await Anonymous.PostAsJsonAsync("/api/v1/invitations/accept",
             new { token = _factory.MailBox.GetToken("invite", email), userName = user, password = Pw });
         Assert.Equal(HttpStatusCode.Created, accept.StatusCode);

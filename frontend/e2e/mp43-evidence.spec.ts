@@ -91,7 +91,7 @@ test('mp43 evidence: branch scope, transfers, capacity, consolidated statements,
   await shot(page, 'enterprise-overview-en.png');
 
   // Transfers tab: pending row → accept (the case then moves).
-  await page.getByRole('button', { name: 'Branch transfers' }).click();
+  await page.getByRole('tab', { name: 'Branch transfers' }).click();
   await expect(page.getByText('Transfers awaiting receipt')).toBeVisible({ timeout: 20_000 });
   await expect(page.getByText('Capacity balancing')).toBeVisible({ timeout: 20_000 });
   await shot(page, 'enterprise-transfers-en.png');
@@ -99,13 +99,13 @@ test('mp43 evidence: branch scope, transfers, capacity, consolidated statements,
   await expect(page.getByText('No transfers are awaiting receipt.')).toBeVisible({ timeout: 20_000 });
 
   // Capacity tab: real rows per branch.
-  await page.getByRole('button', { name: 'Cross-branch capacity' }).click();
-  await expect(page.getByText('Active cases:', { exact: false }).first()).toBeVisible({ timeout: 20_000 });
+  await page.getByRole('tab', { name: 'Cross-branch capacity' }).click();
+  await expect(page.getByRole('columnheader', { name: 'Active cases', exact: true })).toBeVisible({ timeout: 20_000 });
   await expect(page.getByText(`Branch A ${tag}`).first()).toBeVisible({ timeout: 20_000 });
   await shot(page, 'enterprise-capacity-en.png');
 
   // Finance tab: consolidated branch statements + org total.
-  await page.getByRole('button', { name: 'Finance', exact: true }).click();
+  await page.getByRole('tab', { name: 'Finance', exact: true }).click();
   await expect(page.getByText('Consolidated branch statements')).toBeVisible({ timeout: 20_000 });
   await expect(page.getByText(/Organization total/).first()).toBeVisible({ timeout: 20_000 });
   await shot(page, 'enterprise-finance-en.png');
@@ -114,7 +114,7 @@ test('mp43 evidence: branch scope, transfers, capacity, consolidated statements,
   await page.evaluate(() => localStorage.setItem('dl.lang', 'fa'));
   await page.reload();
   await expect(page.locator('h1').first()).toBeVisible({ timeout: 20_000 });
-  await page.getByRole('button', { name: 'انتقال‌های شعبه' }).click();
+  await page.getByRole('tab', { name: 'انتقال‌های شعبه' }).click();
   await expect(page.getByText('انتقال‌های در انتظار دریافت')).toBeVisible({ timeout: 20_000 });
   await shot(page, 'enterprise-transfers-fa.png');
 

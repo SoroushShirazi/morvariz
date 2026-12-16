@@ -6,7 +6,7 @@ import { mkdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { expect, test } from './error-telemetry';
-import { getInboxDir, loginUI, loginWithRetry, seedOrg } from './helpers';
+import { loginUI, loginWithRetry, seedOrg, waitForInboxFileMatching } from './helpers';
 
 const API = process.env.E2E_API_URL;
 const DB = process.env.E2E_DB_NAME;
@@ -79,8 +79,9 @@ async function inviteDentist(
   const invitation = await (await request.post(`${API}/orgs/${orgId}/invitations`, {
     headers: auth, data: { email, roleIds: [dentistRole], clinicId },
   })).json() as { invitationId: string };
-  const inbox = await getInboxDir(request);
-  const inviteText = await readFile(path.join(inbox, `invite-${invitation.invitationId.replace(/-/g, '')}.txt`), 'utf8');
+  const invitePrefix = `invite-${invitation.invitationId.replace(/-/g, '')}`;
+  const { text: inviteText } = await waitForInboxFileMatching(request, (name, body) =>
+    name.startsWith(invitePrefix) && /Accept-Token: (\S+)/.test(body) ? body : null);
   const inviteToken = /Accept-Token: (\S+)/.exec(inviteText)?.[1];
   expect(inviteToken).toBeTruthy();
   expect((await request.post(`${API}/invitations/accept`, {

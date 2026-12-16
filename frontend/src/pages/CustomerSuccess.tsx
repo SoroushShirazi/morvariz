@@ -4,14 +4,22 @@
 // browser; charts are accessible SVG bars over the returned trend points.
 
 import { useMemo, useState } from 'react';
-import { useParams } from 'react-router';
+import { Link, useParams, useSearchParams } from 'react-router';
 import { useLang, type Lang } from '../i18n/lang';
-import { formatCount, formatDateOnly, formatDateTime } from '../i18n/format';
+import { formatCount, formatDate, formatDateOnly, formatDateTime } from '../i18n/format';
+import { ApiError } from '../api/client';
 import {
-  Empty, ErrorBox, Field, Page, Pill, SecondaryButton, Section, Select, Skeleton,
+  Empty, ErrorBox, Field, Page, Pill, SecondaryButton, Section, Select, Skeleton, TableCaption,
 } from '../components/ui';
 import { DateInput } from '../components/DateInput';
 import { useApi } from '../components/useApi';
+
+/** A 403 from a customer-success endpoint is a permission denial, never a
+ *  generic fetch failure. Callers render the denied copy inside an Empty
+ *  instead of an ErrorBox. */
+function isForbidden(error: unknown): boolean {
+  return error instanceof ApiError && error.problem.status === 403;
+}
 
 interface TrendPoint {
   periodStart: string; submitted: number; completed: number; complaints: number; feedback: number;
@@ -116,7 +124,18 @@ export function CustomerSuccessWorkspace() {
     `/orgs/${orgId}/analytics/customer-success/clinics?from=${range.from}&to=${range.to}` +
     `${segment ? `&segment=${encodeURIComponent(segment)}` : ''}&page=1&pageSize=200`;
   const clinics = useApi<ClinicRow[]>(orgId ? clinicsQuery : null);
-  const [selected, setSelected] = useState<string | null>(null);
+  // Clinic selection lives in the URL (Reports stmtClinic pattern):
+  // refresh- and share-safe, and the analytics detail reloads from the same
+  // address. State-only selection would break the back button and could not
+  // be deep-linked.
+  const [params, setParams] = useSearchParams();
+  const selected = params.get('csClinic');
+  function setSelected(next: string | null) {
+    const draft = new URLSearchParams(params);
+    if (next) draft.set('csClinic', next);
+    else draft.delete('csClinic');
+    setParams(draft);
+  }
   const detail = useApi<ClinicDetail>(selected
     ? `/orgs/${orgId}/analytics/customer-success/clinics/${selected}?from=${range.from}&to=${range.to}`
     : null);
@@ -157,7 +176,13 @@ export function CustomerSuccessWorkspace() {
       </div>
 
       {overview.loading && !overview.data ? <Skeleton lines={6} /> : null}
-      {overview.error && !overview.data ? <ErrorBox error={overview.error} onRetry={overview.refresh} /> : null}
+      {overview.error && !overview.data ? (
+        isForbidden(overview.error) ? (
+          <Empty title={t.csTitle}>{t.errForbidden}</Empty>
+        ) : (
+          <ErrorBox error={overview.error} onRetry={overview.refresh} />
+        )
+      ) : null}
       {overview.data ? (
         <OverviewSections
           o={overview.data} trendMax={trendMax}
@@ -166,12 +191,16 @@ export function CustomerSuccessWorkspace() {
       ) : null}
 
       <Section title={t.csClinics} hint={t.csWindowDays.replace('{days}', formatCount(overview.data?.windowDays ?? 90, lang))}>
-        {clinics.loading && !clinics.data ? <Skeleton lines={3} /> : null}
-        {clinics.error && !clinics.data ? <ErrorBox error={clinics.error} onRetry={clinics.refresh} /> : null}
-        {clinics.data && clinics.data.length === 0 ? <Empty>{t.csClinicEmpty}</Empty> : null}
-        {clinics.data && clinics.data.length > 0 ? (
-          <div className="overflow-x-auto">
+        {clinics.loading && !clinics.data ? <Skeleton lines={3} /> : clinics.error && !clinics.data ? (
+          isForbidden(clinics.error) ? (
+            <Empty title={t.csClinics}>{t.errForbidden}</Empty>
+          ) : (
+            <ErrorBox error={clinics.error} onRetry={clinics.refresh} />
+          )
+        ) : !clinics.data || clinics.data.length === 0 ? <Empty title={t.csClinics}>{t.csClinicEmpty}</Empty> : (
+          <div className="overflow-x-auto" role="region" tabIndex={0} aria-label={t.csClinics}>
             <table className="w-full border-collapse text-xs">
+              <TableCaption>{t.csClinics}</TableCaption>
               <thead>
                 <tr className="border-b border-[var(--border)] text-start">
                   <th scope="col" className="pe-2 py-1 text-start">{t.csClinic}</th>
@@ -191,7 +220,8 @@ export function CustomerSuccessWorkspace() {
                   <tr key={c.clinicId} className="border-b border-[var(--border)] align-top">
                     <td className="pe-2 py-1.5">
                       <button type="button" onClick={() => setSelected(c.clinicId)}
-                        className="font-semibold underline decoration-dotted underline-offset-2 hover:text-[var(--accent-ink)]">
+                        aria-expanded={selected === c.clinicId}
+                        className="inline-flex min-h-[44px] items-center font-semibold underline decoration-dotted underline-offset-2 hover:text-[var(--accent-ink)]">
                         {c.clinicName}
                       </button>
                     </td>
@@ -209,32 +239,37 @@ export function CustomerSuccessWorkspace() {
               </tbody>
             </table>
           </div>
-        ) : null}
+        )}
       </Section>
 
       {selected ? (
         <Section title={t.csClinicDetail} hint={t.csClinicDetailHint}>
           {detail.loading && !detail.data ? <Skeleton lines={3} /> : null}
-          {detail.error && !detail.data ? <ErrorBox error={detail.error} onRetry={detail.refresh} /> : null}
+          {detail.error && !detail.data ? (
+            isForbidden(detail.error) ? (
+              <Empty title={t.csClinicDetail}>{t.errForbidden}</Empty>
+            ) : (
+              <ErrorBox error={detail.error} onRetry={detail.refresh} />
+            )
+          ) : null}
           {detail.data ? (
             <div className="flex flex-col gap-3">
               <p className="text-sm">
-                <strong>{detail.data.summary.clinicName}</strong>
+                <Link to={`/org/${orgId}/clinics/${selected}`} className="font-semibold underline-offset-4 hover:underline">
+                  {detail.data.summary.clinicName}
+                </Link>
                 {' · '}<Pill tone="info">{segLabel(t, detail.data.summary.segment)}</Pill>
               </p>
               <p className="text-xs st-mute">{t.csClinicContributing}: {
                 detail.data.contributingRecords.map((r) => reasonLabel(t, r)).join(' · ') || '—'}</p>
               {detail.data.trend.length > 0 ? <MiniBars points={detail.data.trend} max={trendMax} /> : null}
               <p className="text-xs font-bold">{t.csClinicHistory}</p>
-              {detail.data.segmentHistory.length === 0 ? <Empty>{t.csNoHistory}</Empty> : (
+              {detail.data.segmentHistory.length === 0 ? <Empty title={t.csClinicHistory}>{t.csNoHistory}</Empty> : (
                 <ul className="flex flex-col gap-1">
                   {detail.data.segmentHistory.map((h, i) => (
                     <li key={`${h.evaluatedOn}-${i}`} className="tnum flex items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] px-2 py-1 text-xs">
                       <Pill tone="mute">{segLabel(t, h.segment)}</Pill>
-                      <span className="st-faint">
-                        <span>{formatDateOnly(h.evaluatedOn, lang)}</span>
-                        {h.reasonFlags ? ` · ${h.reasonFlags.split(/[;,]/).map((r) => reasonLabel(t as unknown as Record<string, string>, r.trim())).join(' · ')}` : ''}
-                      </span>
+                      <span className="st-faint"><span dir="ltr">{formatDate(h.evaluatedOn, lang)}</span>{h.reasonFlags ? ` · ${h.reasonFlags.split(';').map((r) => reasonLabel(t, r.trim())).join(' · ')}` : ''}</span>
                     </li>
                   ))}
                 </ul>
@@ -296,7 +331,7 @@ function OverviewSections({ o, trendMax, onOpenClinic }: {
             hint={o.quality.onTimeCompletionSamples > 0 ? `n=${formatCount(o.quality.onTimeCompletionSamples, lang)}` : undefined} />
           <Kpi label={t.csOnTimeDelivery} value={fmtPct(o.quality.onTimeDeliveryPercent, lang)}
             hint={o.quality.onTimeDeliverySamples > 0 ? `n=${formatCount(o.quality.onTimeDeliverySamples, lang)}` : undefined} />
-          <p className="text-[11px] st-faint">{t.csQualityNote}</p>
+          {o.quality.note ? <p className="text-[11px] st-faint">{t.csQualityNote}</p> : null}
         </KpiSection>
         <KpiSection title={t.csDelays}>
           <Kpi label={t.csOverdueNow} value={formatCount(o.delays.currentlyOverdue, lang)} tone="warn" />
@@ -335,15 +370,19 @@ function OverviewSections({ o, trendMax, onOpenClinic }: {
         <Section title={t.csTrend} hint={t.csTrendHint}>
           <MiniBars points={o.trend} max={trendMax} />
         </Section>
-      ) : null}
+      ) : (
+        <Section title={t.csTrend} hint={t.csTrendHint}>
+          <Empty title={t.csTrend}>{t.empty}</Empty>
+        </Section>
+      )}
 
       <Section title={t.csFollowUps} hint={t.csFollowUpsHint}>
-        {o.followUps.length === 0 ? <Empty>{t.csFollowUpEmpty}</Empty> : (
+        {o.followUps.length === 0 ? <Empty title={t.csFollowUps}>{t.csFollowUpEmpty}</Empty> : (
           <ul className="flex flex-col gap-2">
             {o.followUps.map((f) => (
               <li key={f.clinicId} className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-tint)] px-2.5 py-2 text-sm">
                 <button type="button" onClick={() => onOpenClinic(f.clinicId)}
-                  className="min-w-0 truncate font-semibold underline decoration-dotted underline-offset-2 hover:text-[var(--accent-ink)]">
+                  className="inline-flex min-h-[44px] min-w-0 items-center truncate font-semibold underline decoration-dotted underline-offset-2 hover:text-[var(--accent-ink)]">
                   {f.clinicName}
                 </button>
                 <span className="flex flex-wrap items-center gap-1.5">

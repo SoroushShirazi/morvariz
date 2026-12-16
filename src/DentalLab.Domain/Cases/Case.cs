@@ -62,6 +62,10 @@ public sealed class Case
     public Guid? BranchId { get; set; }
     /// <summary>Accept-time snapshot: clinic/dentist/catalog/price/tooth JSON (REQ-CSE-04).</summary>
     public string? AcceptedSnapshotJson { get; set; }
+    /// <summary>Client idempotency key for intake retries (A10 pattern: per-org
+    /// unique, nulls excluded). Same key returns the existing case; a reused key
+    /// with different order content is a 409.</summary>
+    public string? IdempotencyKey { get; set; }
     public DateTimeOffset CreatedAtUtc { get; set; }
     public DateTimeOffset? SubmittedAtUtc { get; set; }
     public DateTimeOffset? DecidedAtUtc { get; set; }

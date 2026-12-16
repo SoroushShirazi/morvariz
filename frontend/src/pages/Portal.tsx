@@ -9,10 +9,11 @@ import { CalendarDays, Check, ChevronRight, Download, Eye, FileText, ListChecks,
 import { ApiError, api, apiDownload, apiUpload } from '../api/client';
 import { useAuth } from '../auth/session';
 import { useLang } from '../i18n/lang';
-import { formatDateTime } from '../i18n/format';
+import { formatDate, formatDateTime } from '../i18n/format';
 import { Button, type PillTone, Empty, ErrorBox, Field, FilePreviewDialog, Page, Pill, SecondaryButton, Section, Select, Skeleton, StatusText, TextInput } from '../components/ui';
 import { Button as PrimaryButton } from '@/components/ui/button';
 import { useApi } from '../components/useApi';
+import { useBranding } from '../branding/BrandingContext';
 import { PortalCollaborationSection } from './PortalCollaboration';
 import { PortalPrescriptionSection } from './PortalPrescription';
 import { PortalTrackingPanel } from './PortalTracking';
@@ -171,7 +172,7 @@ function PortalTabBar() {
   return (
     <nav
       aria-label={t.portal}
-      className="fixed inset-x-0 bottom-0 z-[var(--z-nav)] border-t border-[var(--border)] bg-[var(--surface)]/95 shadow-[0_-8px_24px_-18px_rgb(0_0_0/0.45)] backdrop-blur-md md:hidden"
+      className="fixed inset-x-0 bottom-0 z-[var(--z-nav)] border-t border-[var(--border)] bg-[var(--surface)] shadow-[0_-8px_24px_-18px_rgb(0_0_0/0.45)] md:hidden"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       <ul className="mx-auto flex max-w-md items-stretch gap-1 px-2 py-1.5">
@@ -204,24 +205,31 @@ export function PortalShell() {
   const { logout } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const { branding, logoUrl } = useBranding();
+  const brand = branding && !branding.isFallback ? branding : null;
   // Persistent clinic identity from the server-forced scope (one cheap call;
   // every row carries the same clinic). No switcher: switching is unsupported.
   const ctx = useApi<{ items: PortalCase[]; total: number }>('/portal/cases?page=1&pageSize=1');
   const clinicName = ctx.data?.items[0]?.clinicName;
-  const initial = (clinicName ?? t.portal).trim().charAt(0).toUpperCase();
+  const displayName = brand?.displayName?.trim() || t.portal;
+  const initial = (brand?.shortName?.trim() || displayName).trim().charAt(0).toUpperCase();
   const showTabs = pathname === '/portal' || pathname === '/portal/';
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-4xl flex-col gap-3 px-3 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-[max(0.5rem,env(safe-area-inset-top))] sm:gap-4 sm:px-4 md:pb-4">
-      <header className="sticky top-0 z-[var(--z-sticky)] -mx-3 flex min-h-[56px] items-center justify-between gap-2 border-b border-[var(--border)]/70 bg-[var(--bg)]/85 px-3 py-2 backdrop-blur-md sm:-mx-4 sm:px-4 md:static md:mx-0 md:rounded-[var(--r-lg)] md:border md:border-[var(--border)] md:bg-[var(--surface)] md:px-4 md:shadow-[var(--shadow-1)]">
-        <Link to="/portal" className="flex min-h-[44px] min-w-0 items-center gap-2.5 rounded-[var(--r-md)] pr-1">
-          <span
-            aria-hidden
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-[var(--r-md)] bg-[var(--accent)] text-sm font-bold text-[var(--on-accent)] shadow-[var(--shadow-1)]"
-          >
-            {initial}
-          </span>
+      <header className="sticky top-0 z-[var(--z-sticky)] -mx-3 flex min-h-[56px] items-center justify-between gap-2 border-b border-[var(--border)]/70 bg-[var(--bg)] px-3 py-2 sm:-mx-4 sm:px-4 md:static md:mx-0 md:rounded-[var(--r-lg)] md:border md:border-[var(--border)] md:bg-[var(--surface)] md:px-4 md:shadow-[var(--shadow-1)]">
+        <Link to="/portal" className="flex min-h-[44px] min-w-0 items-center gap-2.5 rounded-[var(--r-md)] pe-1">
+          {logoUrl ? (
+            <img src={logoUrl} alt="" className="h-9 w-9 shrink-0 rounded-[var(--r-md)] object-contain" />
+          ) : (
+            <span
+              aria-hidden
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-[var(--r-md)] bg-[var(--accent)] text-sm font-bold text-[var(--on-accent)] shadow-[var(--shadow-1)]"
+            >
+              {initial}
+            </span>
+          )}
           <span className="min-w-0">
-            <span className="block truncate text-sm font-bold leading-tight">{t.portal}</span>
+            <span className="block truncate text-sm font-bold leading-tight">{displayName}</span>
             {clinicName ? (
               <span className="tnum block truncate text-xs st-mute">{clinicName}</span>
             ) : null}
@@ -238,6 +246,11 @@ export function PortalShell() {
         </span>
       </header>
       <main className={`min-w-0 flex-1 ${showTabs ? 'pb-20 md:pb-0' : ''}`}>
+        {brand?.welcomeText ? (
+          <p className="mb-3 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm st-mute">
+            {brand.welcomeText}
+          </p>
+        ) : null}
         <Outlet />
       </main>
       {showTabs ? <PortalTabBar /> : null}
@@ -246,7 +259,7 @@ export function PortalShell() {
 }
 
 function PortalCaseRow({ c }: { c: PortalCase }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const terminal = TERMINAL.includes(c.status);
   return (
     <li>
@@ -262,7 +275,7 @@ function PortalCaseRow({ c }: { c: PortalCase }) {
           {c.dueDate ? (
             <span className="tnum ms-auto inline-flex min-h-7 items-center gap-1 rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--bg)] px-2.5 text-[0.6875rem] font-semibold st-mute">
               <CalendarDays aria-hidden className="h-3.5 w-3.5" />
-              {c.dueDate}
+              {c.dueDate ? formatDate(c.dueDate, lang) : ''}
             </span>
           ) : null}
         </span>
@@ -288,7 +301,7 @@ function PortalCaseRow({ c }: { c: PortalCase }) {
 }
 
 function PortalAttentionRow({ c, rush }: { c: PortalCase; rush: boolean }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   return (
     <li>
       <Link
@@ -302,7 +315,7 @@ function PortalAttentionRow({ c, rush }: { c: PortalCase; rush: boolean }) {
         <span className="min-w-0 flex-1">
           <span className="block truncate font-semibold">{c.patientRef}</span>
           <span className="tnum mt-0.5 block truncate text-xs st-mute">
-            {c.caseNumber}{c.dueDate ? ` · ${t.dueDate}: ${c.dueDate}` : ''}
+            {c.caseNumber}{c.dueDate ? ` · ${t.dueDate}: ${formatDate(c.dueDate, lang)}` : ''}
           </span>
         </span>
         <Pill tone={rush ? 'warn' : 'info'}>{rush ? t.rush : <StatusText code={c.status} />}</Pill>
@@ -324,6 +337,11 @@ export function PortalCasesPage() {
   const list = useApi<{ items: PortalCase[]; total: number }>(
     `/portal/cases?${status ? `status=${status}&` : ''}page=${page}&pageSize=25`,
   );
+  const account = useApi<PortalAccount>(`/portal/account`);
+  const accountCanWrite = account.data ? (account.data.canWrite ?? account.data.CanWrite ?? true) : true;
+  const accountClosed = account.data ? (account.data.accountStatus === 'Closed') : false;
+  const gateUnknown = account.loading && !account.data;
+  const writesBlocked = !accountCanWrite || accountClosed || gateUnknown;
   const items = summary.data?.items ?? [];
   const active = items.filter((c) => isActive(c.status));
   const rushActive = active.filter((c) => c.priority === 'Rush');
@@ -343,12 +361,18 @@ export function PortalCasesPage() {
       eyebrow={summary.data?.items[0]?.clinicName ?? t.portal}
       description={summary.data ? `${t.pMyCases} · ${summary.data.total}` : undefined}
       actions={
-        <PrimaryButton type="button" onClick={() => navigate('/portal/order')} className="shadow-[var(--shadow-2)]">
+        <PrimaryButton type="button" disabled={writesBlocked} aria-disabled={writesBlocked || undefined} title={writesBlocked ? t.pAcct_readOnlyHint : undefined} onClick={() => navigate('/portal/order')} className="shadow-[var(--shadow-2)]">
           <Plus aria-hidden />
           {t.pOrderNew}
         </PrimaryButton>
       }
     >
+      {writesBlocked ? (
+        <div className="mb-3 rounded-[var(--r-md)] border border-[var(--warn)] bg-[var(--warn-soft)] p-3" role="status">
+          <p className="text-sm font-bold">{accountClosed ? t.pAcct_closedTitle : t.pAcct_readOnlyTitle}</p>
+          <p className="mt-1 text-xs st-mute">{accountClosed ? t.pAcct_closedHint : t.pAcct_readOnlyHint}</p>
+        </div>
+      ) : null}
       {summary.loading ? (
         <Skeleton lines={3} />
       ) : summary.error ? (
@@ -744,7 +768,7 @@ export function PortalCasePage() {
               {detail.data.priority === 'Rush' ? <Pill tone="warn">{t.rush}</Pill> : null}
               <span className="tnum ms-auto inline-flex min-h-7 items-center gap-1 rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--bg)] px-2.5 text-xs font-semibold st-mute">
                 <CalendarDays aria-hidden className="h-3.5 w-3.5" />
-                {t.dueDate}: {detail.data.dueDate ?? '—'}
+                {t.dueDate}: {detail.data.dueDate ? formatDate(detail.data.dueDate, lang) : '—'}
               </span>
             </div>
             <div className="mt-2.5">
@@ -771,7 +795,13 @@ export function PortalCasePage() {
             caseId={caseId ?? ''}
             refreshKey={trackTick}
             canWrite={effectiveCanWrite}
-            onLive={() => detail.refresh()}
+            onLive={() => {
+        // SSE is a hint; reconcile every panel fed by the same case record.
+        detail.refresh();
+        notes.refresh();
+        files.refresh();
+        shipments.refresh();
+      }}
           />
           <Section title={`${t.caseLines} (${detail.data.lines.length})`} hint={t.portalLinesHint}>
             {detail.data.lines.length === 0 ? (

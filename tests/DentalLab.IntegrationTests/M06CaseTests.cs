@@ -259,6 +259,37 @@ public sealed class M06CaseTests : IClassFixture<TestDatabase>
     }
 
     [Fact]
+    public async Task Idempotent_Create_Replay_Returns_Original_Case()
+    {
+        await TestDatabaseSetup.ResetAsync();
+        var (root, mail) = New();
+        var userId = await SignupAsync(root, mail, "caseidem", "caseidem@lab.test");
+        var orgId = await CreateOrgAsync(root, userId, "Case Idem Lab");
+        var ctx = await CtxAsync(root, userId, orgId);
+        var (clinicId, dentistId, itemId) = await FixturesAsync(root, ctx, "idem1");
+        var future = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(7));
+
+        using var scope = root.CreateScope();
+        var svc = scope.ServiceProvider.GetRequiredService<CaseService>();
+        const string key = "case-key-001";
+        var first = await svc.CreateAsync(ctx, clinicId, dentistId, "IDEM-1", "Normal", future, null,
+            [Line(itemId, "11", "A2")], null, key);
+        Assert.True(first.IsSuccess, first.Error?.ToString());
+        Assert.False(first.Value.Replay);
+
+        // Retry with the same key and same content: same case, no duplicate intake.
+        var replay = await svc.CreateAsync(ctx, clinicId, dentistId, "IDEM-1", "Normal", future, null,
+            [Line(itemId, "11", "A2")], null, key);
+        Assert.True(replay.IsSuccess, replay.Error?.ToString());
+        Assert.True(replay.Value.Replay);
+        Assert.Equal(first.Value.CaseId, replay.Value.CaseId);
+
+        // Same key with different order content: crossed request, never a silent replay.
+        FailCode(await svc.CreateAsync(ctx, clinicId, dentistId, "IDEM-OTHER", "Normal", future, null,
+            [Line(itemId, "11", "A2")], null, key), "conflict");
+    }
+
+    [Fact]
     public async Task Accept_Snapshot_Survives_Catalog_Changes()
     {
         await TestDatabaseSetup.ResetAsync();

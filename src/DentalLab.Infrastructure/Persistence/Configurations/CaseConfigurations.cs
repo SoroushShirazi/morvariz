@@ -20,6 +20,12 @@ public sealed class CaseConfiguration : IEntityTypeConfiguration<Case>
         b.Property(x => x.Notes).HasMaxLength(2000);
         b.Property(x => x.NumberingSystem).HasMaxLength(16).IsRequired();
         b.Property(x => x.AcceptedSnapshotJson).HasColumnType("nvarchar(max)");
+        b.Property(x => x.IdempotencyKey).HasMaxLength(100);
+        // Intake idempotency keys are per-org unique (nulls excluded — keyless intakes repeat freely).
+        b.HasIndex(x => new { x.OrgId, x.IdempotencyKey })
+            .IsUnique()
+            .HasFilter("[IdempotencyKey] IS NOT NULL")
+            .HasDatabaseName("UX_Case_Org_Key");
         b.Property(x => x.RowVersion).IsRowVersion();
         b.HasIndex(x => new { x.OrgId, x.CaseNumber }).IsUnique().HasDatabaseName("UX_Case_Org_Number");
         b.HasIndex(x => new { x.OrgId, x.Status }).HasDatabaseName("IX_Case_Org_Status");
@@ -119,7 +125,7 @@ public sealed class CaseDesignPinConfiguration : IEntityTypeConfiguration<CaseDe
         b.HasKey(x => x.PinId);
         b.Property(x => x.RowVersion).IsRowVersion();
         // At most one pin per case: re-pin mutates this row, never adds a second.
-        b.HasIndex(x => x.CaseId).IsUnique().HasDatabaseName("UX_CaseDesignPin_Case");
+        b.HasIndex(x => new { x.OrgId, x.CaseId }).IsUnique().HasDatabaseName("UX_CaseDesignPin_Case");
     }
 }
 

@@ -392,7 +392,7 @@ function VolumePanel({ mode, target, setTarget, horizon, setHorizon, forecast, g
           <Button onClick={() => void generate(activeTarget, horizon)} disabled={busy}>{t.forecastGenerate}</Button>
         </div>}>
         {readinessRow ? <p className="mb-2 text-xs st-mute">{t.forecastReadiness}: <Pill tone={toneFor(readinessRow.state)}>{readinessLabel(t, readinessRow.state)}</Pill></p> : null}
-        {!forecast || forecast.targetKey !== activeTarget ? (
+        {!forecast || forecast.targetKey !== activeTarget || forecast.horizonDays !== horizon ? (
           <Empty>{t.forecastGenerateHint}</Empty>
         ) : (
           <ForecastResult forecast={forecast} />

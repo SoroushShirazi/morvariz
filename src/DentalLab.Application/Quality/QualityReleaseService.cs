@@ -453,6 +453,8 @@ public sealed class QualityReleaseService(
         var kase = await cases.GetAsync(release.CaseId, ct);
         if (kase is null || kase.OrgId != ctx.OrgId)
             return Result<QualityReleaseDetails>.Fail(Errors.NotFound("case", release.CaseId.ToString()));
+        var branchDenialRelease = Enterprise.BranchScope.RequireBranchAccess(ctx, kase.BranchId);
+        if (branchDenialRelease is not null) return Result<QualityReleaseDetails>.Fail(branchDenialRelease);
         note = string.IsNullOrWhiteSpace(note) ? null : note.Trim();
         if (note is { Length: > 1000 })
             return Result<QualityReleaseDetails>.Fail(Errors.Validation("Decision note is limited to 1000 characters."));

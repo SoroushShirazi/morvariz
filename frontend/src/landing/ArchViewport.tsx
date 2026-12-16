@@ -309,7 +309,7 @@ export function ArchViewport({ markerT = null, compact = false, controls = PRESE
       const pmrem = new THREE.PMREMGenerator(renderer);
       const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
       scene.environment = env;
-      scene.environmentIntensity = 0.5;
+      scene.environmentIntensity = 0.65;
       disposables.push(pmrem, { dispose: () => env.dispose() });
 
       const key = new THREE.DirectionalLight(0xffffff, 1.2);
@@ -939,7 +939,7 @@ export function ArchViewport({ markerT = null, compact = false, controls = PRESE
           <p className="px-6 pb-4 text-center text-xs text-[var(--m-night-body)]">{t.sampleNote}</p>
           <p className="px-6 pb-6 text-center text-xs text-[var(--m-night-body)]">
             <a
-              className="underline decoration-dotted underline-offset-2"
+              className="inline-flex min-h-[44px] items-center underline decoration-dotted underline-offset-2 hover:text-[var(--m-teal-deep)]"
               href="https://creativecommons.org/licenses/by-sa/2.1/jp/"
               target="_blank"
               rel="noreferrer"
@@ -1089,7 +1089,7 @@ export function ArchViewport({ markerT = null, compact = false, controls = PRESE
             <p className="mt-2 text-xs text-[var(--m-night-body)]">{t.sampleNote}</p>
             <p className="mt-1 text-xs text-[var(--m-night-body)]">
               <a
-                className="underline decoration-dotted underline-offset-2"
+                className="inline-flex min-h-[44px] items-center underline decoration-dotted underline-offset-2 hover:text-[var(--m-teal-deep)]"
                 href="https://creativecommons.org/licenses/by-sa/2.1/jp/"
                 target="_blank"
                 rel="noreferrer"

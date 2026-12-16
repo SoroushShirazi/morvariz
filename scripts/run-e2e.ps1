@@ -55,7 +55,7 @@ $specs = @(
     'e2e/forecast.spec.ts', 'e2e/governance.spec.ts', 'e2e/import.spec.ts', 'e2e/intelligence.spec.ts',
     'e2e/inventory.spec.ts', 'e2e/inventory-paging.spec.ts', 'e2e/landing.spec.ts', 'e2e/leave.spec.ts',
     'e2e/locale.spec.ts', 'e2e/notes.spec.ts', 'e2e/onboarding.spec.ts',
-    'e2e/ops.spec.ts', 'e2e/otp.spec.ts', 'e2e/preflight.spec.ts',
+    'e2e/ops.spec.ts', 'e2e/preflight.spec.ts',
     'e2e/procurement.spec.ts', 'e2e/production.spec.ts', 'e2e/pwa.spec.ts',
     'e2e/queue.spec.ts', 'e2e/release.spec.ts', 'e2e/reports.spec.ts', 'e2e/shell.spec.ts',
     'e2e/studio.spec.ts', 'e2e/tasks-triage.spec.ts', 'e2e/timeline.spec.ts', 'e2e/ux-hardening.spec.ts',

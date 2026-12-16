@@ -74,7 +74,7 @@ test('mp28 evidence: deterministic draft, visual designer, simulation, governanc
 
   await page.getByRole('button', { name: 'Run manually' }).click();
   await expect(page.getByText('Succeeded').first()).toBeVisible({ timeout: 30000 });
-  await page.getByRole('button', { name: /case\.created/ }).first().click();
+  await page.getByRole('button', { name: /Case created.*manual|Case created.*Succeeded/i }).first().click();
   await expect(page.getByText('Execution detail')).toBeVisible({ timeout: 20000 });
   await page.getByRole('heading', { name: 'Executions' }).scrollIntoViewIfNeeded();
   await shot(page, 'auto-execution-en.png');

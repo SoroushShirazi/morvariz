@@ -70,7 +70,7 @@ function CapCard({
             ? undefined
             : { rotateX, rotateY, transformStyle: 'preserve-3d' }
         }
-        className="m-will-transform m-3d-plane m-origin-center relative flex h-full min-w-0 flex-col overflow-hidden rounded-[1.25rem] border border-[var(--m-line)] bg-[var(--m-paper)] p-6 shadow-[var(--shadow-1)] transition-[border-color,box-shadow] duration-300 ease-out hover:border-[var(--m-teal)] hover:shadow-[0_36px_80px_-32px_rgb(4_38_46/0.35)] sm:p-7"
+        className="m-will-transform m-3d-plane m-origin-center relative flex h-full min-w-0 flex-col overflow-hidden rounded-[1.25rem] border border-[var(--m-line)] bg-[var(--m-paper)] p-6 shadow-[var(--shadow-1)] transition-[border-color] duration-300 ease-out hover:border-[var(--m-teal)] sm:p-7"
       >
         <div className="flex items-start justify-between gap-3">
           <span dir="ltr" className="tnum text-[0.72rem] font-bold tracking-[0.14em] text-[var(--m-teal-deep)]">

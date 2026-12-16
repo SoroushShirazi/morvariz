@@ -8,6 +8,7 @@ using DomainErrors = DentalLab.Domain.Common.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Inventory;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.Query;
 using DentalLab.Application.Inventory;
 using DentalLab.Domain.Common;
 
@@ -28,12 +29,13 @@ public static class InventoryEndpoints
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
                 if (!Query.BoolQuery.TryParseNullable(isActive, out var isActiveValue))
                     return Fail(DomainErrors.Validation("isActive must be true, false, 1, or 0."), http);
+                (page, pageSize) = Paged.Of(page, pageSize);
                 var query = new Inventory.ItemQuery(q, category, isActiveValue,
-                    page <= 0 ? 1 : page, pageSize is < 1 or > 200 ? 50 : pageSize, sort);
+                    page, pageSize, sort);
                 var outcome = await service.SearchItemsAsync(ctx, query.Q, query.Category, query.IsActive,
                     query.Page, query.PageSize, ct, query.Sort);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("SearchInventoryItems").RequireAuthorization("perm:inventory.read")
@@ -120,13 +122,14 @@ public static class InventoryEndpoints
             {
                 var ctx = Ctx(http);
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
+                (page, pageSize) = Paged.Of(page, pageSize);
                 var query = new Inventory.MovementQuery(itemId, locationId, caseId, taskId, type,
-                    page <= 0 ? 1 : page, pageSize is < 1 or > 200 ? 50 : pageSize, reservationId);
+                    page, pageSize, reservationId);
                 var outcome = await service.ListMovementsAsync(ctx, query.ItemId, query.LocationId,
                     query.CaseId, query.TaskId, query.Type, query.Page, query.PageSize, ct,
                     reservationId: query.ReservationId);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("ListStockMovements").RequireAuthorization("perm:inventory.read")
@@ -212,12 +215,13 @@ public static class InventoryEndpoints
             {
                 var ctx = Ctx(http);
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
+                (page, pageSize) = Paged.Of(page, pageSize);
                 var query = new Inventory.ReservationQuery(itemId, caseId, taskId, status,
-                    page <= 0 ? 1 : page, pageSize is < 1 or > 200 ? 50 : pageSize);
+                    page, pageSize);
                 var outcome = await service.SearchReservationsAsync(ctx, query.ItemId, query.CaseId,
                     query.TaskId, query.Status, query.Page, query.PageSize, ct);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("SearchReservations").RequireAuthorization("perm:inventory.read")

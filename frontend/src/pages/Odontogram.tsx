@@ -317,7 +317,7 @@ export function Odontogram({
   }
 
   return (
-    <div ref={containerRef} className="flex min-w-max flex-col gap-2" dir="ltr">
+    <div ref={containerRef} role="region" tabIndex={0} aria-label={t.dentalChart} className="flex min-w-max flex-col gap-2" dir="ltr">
       <div className="flex items-center justify-between px-1 text-[0.62rem] font-semibold uppercase tracking-[0.14em] st-faint">
         <span dir="auto">{t.chartPatientRight}</span>
         <span dir="auto" className="text-[var(--ink-3)]">{upperLabel}</span>
@@ -484,7 +484,38 @@ export function ToothTable({
   }
 
   return (
-    <div className="overflow-x-auto">
+    <>
+    <ul className="flex flex-col gap-2 md:hidden">
+      {teeth.map((tooth) => {
+        const active = activeLineCount(tooth);
+        const cancelled = cancelledLineCount(tooth);
+        return (
+          <li key={tooth.code} className={`rounded-[var(--r-md)] border border-[var(--border)] p-3 ${selected === tooth.code ? 'bg-[var(--craft-soft)]' : ''}`}>
+            <button
+              type="button"
+              onClick={() => onSelect(tooth.code)}
+              aria-pressed={selected === tooth.code}
+              aria-label={`${notation} ${notationValue(tooth, notation)} · ${toothKindLabel(t, tooth.kind)}`}
+              className="flex min-h-[44px] w-full flex-col justify-center rounded-[var(--r-sm)] text-start"
+            >
+              <bdi dir="ltr" className="tnum text-base font-bold">{notationValue(tooth, notation)}</bdi>
+              <span dir="ltr" className="tnum flex flex-wrap gap-x-2 text-[0.65rem] st-faint">
+                <bdi>FDI {tooth.code}</bdi>
+                <bdi>U {tooth.universal}</bdi>
+                <bdi>P {tooth.palmer}</bdi>
+              </span>
+            </button>
+            <dl className="mt-2 grid grid-cols-2 gap-2 text-xs">
+              <div><dt className="st-faint">{t.chartTableKind}</dt><dd className="st-mute">{toothKindLabel(t, tooth.kind)}</dd></div>
+              <div><dt className="st-faint">{t.chartTableArch}</dt><dd className="st-mute">{tooth.arch === 'maxilla' ? t.jawUpper : t.jawLower} · {formatCount(tooth.quadrant, lang)}</dd></div>
+              <div><dt className="st-faint">{t.chartTableItems}</dt><dd className="tnum">{formatCount(tooth.lines.length, lang)}</dd></div>
+              <div><dt className="st-faint">{t.chartTableStatus}</dt><dd>{tooth.lines.length === 0 ? <span className="st-faint">{t.chartLegendEmpty}</span> : <span>{active > 0 ? <span className="text-[var(--ok)]">{formatCount(active, lang)} {t.chartActiveShort}</span> : null} {cancelled > 0 ? <span className="st-faint">{formatCount(cancelled, lang)} {t.chartCancelledShort}</span> : null}</span>}</dd></div>
+            </dl>
+          </li>
+        );
+      })}
+    </ul>
+    <div className="hidden overflow-x-auto md:block" role="region" tabIndex={0} aria-label={t.chartTableCaption}>
       <table className="w-full min-w-[540px] border-collapse text-sm">
         <caption className="sr-only">{t.chartTableCaption}</caption>
         <thead>
@@ -523,8 +554,8 @@ export function ToothTable({
                     aria-label={`${notation} ${notationValue(tooth, notation)} · ${toothKindLabel(t, tooth.kind)}`}
                     className="flex min-h-[44px] w-full flex-col justify-center rounded-[var(--r-sm)] px-1 text-start"
                   >
-                    <bdi className="tnum text-base font-bold">{notationValue(tooth, notation)}</bdi>
-                    <span className="tnum flex flex-wrap gap-x-2 text-[0.65rem] st-faint">
+                    <bdi dir="ltr" className="tnum text-base font-bold">{notationValue(tooth, notation)}</bdi>
+                    <span dir="ltr" className="tnum flex flex-wrap gap-x-2 text-[0.65rem] st-faint">
                       <bdi>FDI {tooth.code}</bdi>
                       <bdi>U {tooth.universal}</bdi>
                       <bdi>P {tooth.palmer}</bdi>
@@ -552,5 +583,6 @@ export function ToothTable({
         </tbody>
       </table>
     </div>
+    </>
   );
 }

@@ -48,7 +48,11 @@ test.describe('batch94 analytics (isolated E2E)', () => {
     const saved = await api<{ reportId: string; metricVersion: number }>(request, auth, 'POST', `/orgs/${org.orgId}/analytics/reports`, {
       name: 'Weekly', reportType: 'executive', dimension: null, filtersJson: '{}',
     });
-    expect(saved.metricVersion).toBe(1);
+    // A saved definition records the metric-catalog version it was written
+    // against. Current is v2 (Feature 41 added customer-success segments);
+    // a deliberate catalog bump must update this expectation, never silently
+    // reinterpret older reports.
+    expect(saved.metricVersion).toBe(2);
 
     await page.addInitScript(() => localStorage.setItem('dl.lang', 'en'));
     await loginUI(page, org.email, org.password);

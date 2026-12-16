@@ -8,7 +8,7 @@ import { mkdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { expect, test } from './error-telemetry';
-import { getInboxDir, loginUI, loginWithRetry, seedOrg } from './helpers';
+import { approveQualityRelease, loginUI, loginWithRetry, seedOrg, waitForInboxFileMatching } from './helpers';
 
 const API = process.env.E2E_API_URL;
 const DB = process.env.E2E_DB_NAME;
@@ -78,8 +78,9 @@ async function invitePortalDentist(request: import('@playwright/test').APIReques
   const invitation = await (await request.post(`${API}/orgs/${orgId}/invitations`, {
     headers: auth, data: { email, roleIds: [dentistRole], clinicId },
   })).json() as { invitationId: string };
-  const inbox = await getInboxDir(request);
-  const inviteText = await readFile(path.join(inbox, `invite-${invitation.invitationId.replace(/-/g, '')}.txt`), 'utf8');
+  const invitePrefix = `invite-${invitation.invitationId.replace(/-/g, '')}`;
+  const { text: inviteText } = await waitForInboxFileMatching(request, (name, body) =>
+    name.startsWith(invitePrefix) && /Accept-Token: (\S+)/.test(body) ? body : null);
   const inviteToken = /Accept-Token: (\S+)/.exec(inviteText)?.[1];
   expect(inviteToken).toBeTruthy();
   const accepted = await request.post(`${API}/invitations/accept`, {
@@ -192,6 +193,7 @@ test('mp37 evidence: production journey, timeline, comments, attachment, live up
     headers: auth, data: { taskId, verdict: 'Pass', reason: null },
   })).json() as { inspectionId: string };
   expect(inspection.inspectionId).toBeTruthy();
+  await approveQualityRelease(request, auth, caseId);
   expect((await request.post(`${API}/cases/${caseId}/complete`, { headers: auth })).ok()).toBeTruthy();
   const draft = await (await request.post(`${API}/orgs/${seed.orgId}/shipments`, {
     headers: auth, data: { caseId },
@@ -221,7 +223,7 @@ test('mp37 evidence: honest unavailable estimate, delay, RTL, mobile and cross-c
   await createTask(request, auth, seed.orgId, mine.caseId, seed.email);
   // Real target-date breach: the due date moves into the past on the Test DB.
   execSync(
-    `sqlcmd -S localhost -E -d ${DB} -Q "UPDATE cases.Cases SET DueDate='2020-01-01' WHERE CaseId='${mine.caseId}'"`,
+    `sqlcmd -S localhost -E -I -b -d ${DB} -Q "UPDATE cases.Cases SET DueDate='2020-01-01' WHERE CaseId='${mine.caseId}'"`,
     { stdio: 'pipe' },
   );
 

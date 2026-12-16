@@ -8,6 +8,7 @@ using DomainErrors = DentalLab.Domain.Common.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Cases;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.Query;
 using DentalLab.Application.Cases;
 using DentalLab.Application.Common;
 using DentalLab.Domain.Common;
@@ -30,13 +31,14 @@ public static class CaseEndpoints
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
                 if (!Query.BoolQuery.TryParse(includeClosed, false, out var includeClosedValue))
                     return Fail(DomainErrors.Validation("includeClosed must be true, false, 1, or 0."), http);
+                (page, pageSize) = Paged.Of(page, pageSize);
                 var query = new Cases.CaseQuery(q, status, priority, clinicId, includeClosedValue, sort,
-                    page <= 0 ? 1 : page, pageSize is < 1 or > 200 ? 50 : pageSize, assignedTo, due);
+                    page, pageSize, assignedTo, due);
                 var outcome = await service.SearchAsync(ctx, query.Q, query.Status, query.Priority,
                     query.ClinicId, query.IncludeClosed, query.Sort, query.Page, query.PageSize,
                     query.AssignedTo, query.Due, ct);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("SearchCases").RequireAuthorization("perm:cases.read")
@@ -55,11 +57,12 @@ public static class CaseEndpoints
                     return Fail(DomainErrors.Validation("overdueOnly must be true, false, 1, or 0."), http);
                 if (!Query.BoolQuery.TryParse(undatedOnly, false, out var undatedOnlyValue))
                     return Fail(DomainErrors.Validation("undatedOnly must be true, false, 1, or 0."), http);
+                (page, pageSize) = Paged.Of(page, pageSize);
                 var outcome = await service.SearchTasksAsync(ctx, caseId, assignedTo, status, kind, overdueOnlyValue, priority, sort,
                     page <= 0 ? 1 : page, pageSize is < 1 or > 200 ? 50 : pageSize, ct, undatedOnlyValue,
                     query: q);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items.Select(t => ToTaskEntityDto(t)), total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items.Select(ToTaskEntityDto), outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("SearchTasks").RequireAuthorization("perm:tasks.read");
@@ -128,13 +131,14 @@ public static class CaseEndpoints
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
                 if (!Query.BoolQuery.TryParse(overdueOnly, false, out var overdueOnlyValue))
                     return Fail(DomainErrors.Validation("overdueOnly must be true, false, 1, or 0."), http);
+                (page, pageSize) = Paged.Of(page, pageSize);
                 var query = new Cases.TicketQuery(caseId, clinicId, owner, status, category,
-                    priority, overdueOnlyValue, page <= 0 ? 1 : page, pageSize is < 1 or > 200 ? 50 : pageSize, q);
+                    priority, overdueOnlyValue, page, pageSize, q);
                 var outcome = await service.SearchAsync(ctx, query.CaseId, query.ClinicId, query.Owner,
                     query.Status, query.Category, query.Priority, query.OverdueOnly,
                     query.Page, query.PageSize, ct, query.Q);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items.Select(t => ToTicketEntityDto(t)), total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items.Select(ToTicketEntityDto), outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("SearchTickets").RequireAuthorization("perm:support.manage")
@@ -158,9 +162,10 @@ public static class CaseEndpoints
             {
                 var ctx = Ctx(http);
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
+                (page, pageSize) = Paged.Of(page, pageSize);
                 var outcome = await service.PendingInspectionsAsync(ctx, page, pageSize, ct);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("QualityPendingInspections").RequireAuthorization("perm:quality.read");
@@ -194,15 +199,18 @@ public static class CaseEndpoints
             {
                 var ctx = Ctx(http);
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
+                var idempotencyKey = http.Request.Headers.TryGetValue("Idempotency-Key", out var keyValues)
+                    ? keyValues.ToString() : null;
                 var outcome = await service.CreateAsync(ctx, dto.ClinicId, dto.DentistId, dto.PatientRef,
                     dto.Priority, dto.DueDate, dto.Notes,
                     dto.Lines.Select(l => new CaseLineInput(l.CatalogItemId, l.Tooth, l.Shade,
                         l.Material, l.Quantity, l.Notes, l.ShadeSystem, l.ImplantSystem,
-                        l.ImplantComponentRef, l.ProsthesisGroupId, l.UnitRole)).ToList(), dto.BranchId, ct);
-                return outcome.IsSuccess
-                    ? Results.Created($"/api/v1/cases/{outcome.Value.CaseId}",
-                        new { caseId = outcome.Value.CaseId, duplicateWarnings = outcome.Value.Warnings })
-                    : Fail(outcome.Error, http);
+                        l.ImplantComponentRef, l.ProsthesisGroupId, l.UnitRole)).ToList(), dto.BranchId, idempotencyKey, ct);
+                if (outcome.IsFailure) return Fail(outcome.Error, http);
+                var body = new { caseId = outcome.Value.CaseId, duplicateWarnings = outcome.Value.Warnings };
+                return outcome.Value.Replay
+                    ? Results.Ok(body)
+                    : Results.Created($"/api/v1/cases/{outcome.Value.CaseId}", body);
             })
             .WithName("CreateCase").RequireAuthorization("perm:cases.create")
             .AddEndpointFilter<ValidationFilter<Cases.CreateCaseRequest>>();
@@ -524,10 +532,11 @@ public static class CaseEndpoints
                     return Fail(DomainErrors.Validation("overdueOnly must be true, false, 1, or 0."), http);
                 if (!Query.BoolQuery.TryParse(undatedOnly, false, out var undatedOnlyValue))
                     return Fail(DomainErrors.Validation("undatedOnly must be true, false, 1, or 0."), http);
+                (page, pageSize) = Paged.Of(page, pageSize);
                 var outcome = await service.SearchTasksAsync(ctx, id, assignedTo, status, kind, overdueOnlyValue, priority, sort,
-                    page <= 0 ? 1 : page, pageSize is < 1 or > 200 ? 50 : pageSize, ct, undatedOnlyValue);
+                    page, pageSize, ct, undatedOnlyValue);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items.Select(t => ToTaskEntityDto(t)), total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items.Select(ToTaskEntityDto), outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("ListCaseTasks").RequireAuthorization("perm:tasks.read");
@@ -558,11 +567,12 @@ public static class CaseEndpoints
                 if (ctx is null) return Fail(DomainErrors.AuthenticationFailed(), http);
                 if (!Query.BoolQuery.TryParse(overdueOnly, false, out var overdueOnlyValue))
                     return Fail(DomainErrors.Validation("overdueOnly must be true, false, 1, or 0."), http);
+                (page, pageSize) = Paged.Of(page, pageSize);
                 var outcome = await service.SearchAsync(ctx, id, null, owner, status, category,
-                    priority, overdueOnlyValue, page <= 0 ? 1 : page,
-                    pageSize is < 1 or > 200 ? 50 : pageSize, ct);
+                    priority, overdueOnlyValue, page,
+                    pageSize, ct);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items.Select(t => ToTicketEntityDto(t)), total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items.Select(ToTicketEntityDto), outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("ListCaseTickets").RequireAuthorization("perm:support.manage");

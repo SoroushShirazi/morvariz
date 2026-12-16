@@ -129,14 +129,21 @@ public sealed class RoleAdminTests : IClassFixture<TestDatabase>
             var list = (await roles.ListAsync(ctx)).Value;
             var memberRole = list.Single(r => r.Name == "Member");
 
-            Assert.True((await roles.RenameAsync(ctx, memberRole.RoleId, "Technician")).IsSuccess);
-            var renamed = (await roles.ListAsync(ctx)).Value.Single(r => r.RoleId == memberRole.RoleId);
+            // Built-in roles are identity anchors and cannot be renamed.
+            Assert.Equal("conflict",
+                (await roles.RenameAsync(ctx, memberRole.RoleId, "Technician")).Error!.Code);
+
+            // Custom roles rename freely, but never onto an existing name.
+            var custom = await roles.CreateAsync(ctx, "Field Tech", []);
+            Assert.True(custom.IsSuccess, custom.Error?.ToString());
+            Assert.True((await roles.RenameAsync(ctx, custom.Value, "Technician")).IsSuccess);
+            var renamed = (await roles.ListAsync(ctx)).Value.Single(r => r.RoleId == custom.Value);
             Assert.Equal("Technician", renamed.Name);
 
             Assert.Equal("conflict",
-                (await roles.RenameAsync(ctx, memberRole.RoleId, "Administrator")).Error!.Code);
+                (await roles.RenameAsync(ctx, custom.Value, "Administrator")).Error!.Code);
             Assert.Equal("validation",
-                (await roles.RenameAsync(ctx, memberRole.RoleId, "  ")).Error!.Code);
+                (await roles.RenameAsync(ctx, custom.Value, "  ")).Error!.Code);
         }
 
         // Foreign org role id is a blind 404; members without roles.manage are forbidden.

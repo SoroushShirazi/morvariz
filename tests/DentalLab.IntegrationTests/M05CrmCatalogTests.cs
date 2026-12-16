@@ -409,7 +409,7 @@ public sealed class M05CrmCatalogTests : IClassFixture<TestDatabase>
         {
             var fin = scope.ServiceProvider.GetRequiredService<DentalLab.Application.Finance.FinanceService>();
             var invoice = Need(await fin.CreateInvoiceAsync(ctx, doneId, today.AddDays(-5), 0m));
-            Need(await fin.IssueInvoiceAsync(ctx, invoice.InvoiceId));
+            Need(await fin.IssueInvoiceAsync(ctx, invoice.Details.InvoiceId));
         }
 
         ClinicIntelligence Intel(MembershipContext c)

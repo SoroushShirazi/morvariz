@@ -5,6 +5,7 @@
 using DentalLab.Api.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.Query;
 using DentalLab.Application.Identity;
 using DentalLab.Application.Workflows;
 using DentalLab.Domain.Common;
@@ -38,9 +39,10 @@ public static class WorkflowIntelligenceEndpoints
             {
                 var ctx = Ctx(http);
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
+                (page, pageSize) = Paged.Of(page, pageSize, max: 100);
                 var outcome = await service.ListInstancesAsync(
                     ctx, workflow, status, kind, assignedTo, workcell, q,
-                    page <= 0 ? 1 : page, pageSize <= 0 ? 25 : pageSize,
+                    page, pageSize,
                     days <= 0 ? 30 : days, ct);
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
             })

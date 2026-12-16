@@ -59,69 +59,91 @@ public sealed class CaseService(
     private static bool CanPortalIntake(MembershipContext ctx, Guid clinicId) =>
         ctx.Has("portal.orders.create") && ctx.PortalClinicId.HasValue && ctx.PortalClinicId.Value == clinicId;
 
-    public async Task<Result<(Guid CaseId, IReadOnlyList<DuplicateSuspicion> Warnings)>> CreateAsync(
+    public async Task<Result<(Guid CaseId, IReadOnlyList<DuplicateSuspicion> Warnings, bool Replay)>> CreateAsync(
         MembershipContext ctx, Guid clinicId, Guid? dentistId, string patientRef,
         string priority, DateOnly? dueDate, string? notes,
-        IReadOnlyList<CaseLineInput> lineInputs, Guid? branchId = null, CancellationToken ct = default)
+        IReadOnlyList<CaseLineInput> lineInputs, Guid? branchId = null, string? idempotencyKey = null, CancellationToken ct = default)
     {
         if (!ctx.Has("cases.create") && !CanPortalIntake(ctx, clinicId))
-            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>)>.Fail(Errors.Forbidden());
+            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(Errors.Forbidden());
         var writable = await EnsureWritableAsync(ctx.OrgId, ct);
-        if (writable.IsFailure) return Result<(Guid, IReadOnlyList<DuplicateSuspicion>)>.Fail(writable.Error);
+        if (writable.IsFailure) return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(writable.Error);
+        // A10: client idempotency keys are opaque, trimmed, max 100 chars.
+        idempotencyKey = string.IsNullOrWhiteSpace(idempotencyKey) ? null : idempotencyKey.Trim();
+        if (idempotencyKey is not null && idempotencyKey.Length > 100)
+            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(Errors.Validation("Idempotency key is limited to 100 characters."));
 
         var clinic = await clinics.GetAsync(clinicId, ct);
         if (clinic is null || clinic.OrgId != ctx.OrgId)
-            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>)>.Fail(Errors.NotFound("clinic", clinicId.ToString()));
+            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(Errors.NotFound("clinic", clinicId.ToString()));
         if (!clinic.IsActive)
-            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>)>.Fail(Errors.Validation("Cases cannot be opened for a deactivated clinic."));
+            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(Errors.Validation("Cases cannot be opened for a deactivated clinic."));
 
         if (dentistId.HasValue)
         {
             var dentist = await dentists.GetAsync(dentistId.Value, ct);
             if (dentist is null || dentist.OrgId != ctx.OrgId || dentist.ClinicId != clinicId)
-                return Result<(Guid, IReadOnlyList<DuplicateSuspicion>)>.Fail(Errors.NotFound("dentist", dentistId.Value.ToString()));
+                return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(Errors.NotFound("dentist", dentistId.Value.ToString()));
             if (!dentist.IsActive)
-                return Result<(Guid, IReadOnlyList<DuplicateSuspicion>)>.Fail(Errors.Validation("Cases cannot reference a deactivated dentist."));
+                return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(Errors.Validation("Cases cannot reference a deactivated dentist."));
         }
 
         if (branchId.HasValue)
         {
             var branch = await orgs.GetBranchAsync(branchId.Value, ct);
             if (branch is null || branch.OrgId != ctx.OrgId)
-                return Result<(Guid, IReadOnlyList<DuplicateSuspicion>)>.Fail(Errors.NotFound("branch", branchId.Value.ToString()));
+                return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(Errors.NotFound("branch", branchId.Value.ToString()));
             if (!branch.IsActive)
-                return Result<(Guid, IReadOnlyList<DuplicateSuspicion>)>.Fail(Errors.Validation("Cases cannot be assigned to an inactive branch."));
+                return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(Errors.Validation("Cases cannot be assigned to an inactive branch."));
         }
         // Feature 43: branch-scoped members can only create cases in their own branch.
         if (BranchScope.IsScoped(ctx) && branchId != ctx.BranchId)
-            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>)>.Fail(Errors.Forbidden(
+            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(Errors.Forbidden(
                 "Branch-scoped members can only create cases in their own branch."));
 
         patientRef = (patientRef ?? string.Empty).Trim();
         if (patientRef.Length < 1 || patientRef.Length > 100)
-            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>)>.Fail(Errors.Validation("Patient reference is required (1-100 characters, opaque)."));
+            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(Errors.Validation("Patient reference is required (1-100 characters, opaque)."));
 
         if (!Enum.TryParse<CasePriority>(priority, ignoreCase: true, out var prio))
-            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>)>.Fail(Errors.Validation("Priority must be Normal or Rush."));
+            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(Errors.Validation("Priority must be Normal or Rush."));
 
         var today = DateOnly.FromDateTime(clock.UtcNow.UtcDateTime);
         if (dueDate.HasValue && dueDate.Value < today)
-            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>)>.Fail(Errors.Validation("Due date cannot be in the past."));
+            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(Errors.Validation("Due date cannot be in the past."));
 
         notes = BlankToNull(notes);
         if (notes is not null && notes.Length > 2000)
-            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>)>.Fail(Errors.Validation("Notes are limited to 2000 characters."));
+            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(Errors.Validation("Notes are limited to 2000 characters."));
 
         if (lineInputs is null || lineInputs.Count == 0)
-            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>)>.Fail(Errors.Validation("At least one case line is required."));
+            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(Errors.Validation("At least one case line is required."));
         if (lineInputs.Count > 64)
-            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>)>.Fail(Errors.Validation("A case holds at most 64 lines."));
+            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(Errors.Validation("A case holds at most 64 lines."));
 
         foreach (var input in lineInputs)
         {
             var lineError = await ValidateLineAsync(ctx.OrgId, input, ct);
             if (lineError is not null)
-                return Result<(Guid, IReadOnlyList<DuplicateSuspicion>)>.Fail(lineError);
+                return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(lineError);
+        }
+
+        // A10: idempotent intake — a retried request with a known key returns the
+        // original case instead of a duplicate. A reused key with different order
+        // content is a crossed request (409), never a silent replay.
+        if (idempotencyKey is not null)
+        {
+            var prior = await cases.FindByIdempotencyKeyAsync(ctx.OrgId, idempotencyKey, ct);
+            if (prior is not null)
+            {
+                var priorCheck = await VerifyIdempotencySignatureAsync(
+                    ctx.OrgId, prior, clinicId, dentistId, patientRef, lineInputs, branchId, priority, dueDate, ct);
+                if (priorCheck.IsFailure)
+                    return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(priorCheck.Error);
+                var priorTeeth = lineInputs.Select(l => l.Tooth.Trim()).ToList();
+                var priorWarnings = await FindDuplicatesAsync(ctx.OrgId, prior.CaseId, clinicId, patientRef, priorTeeth, ct);
+                return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Ok((prior.CaseId, priorWarnings, true));
+            }
         }
 
         var kase = new Case
@@ -136,6 +158,7 @@ public sealed class CaseService(
             DueDate = dueDate,
             Notes = notes,
             BranchId = branchId,
+            IdempotencyKey = idempotencyKey,
             CreatedByMembershipId = ctx.MembershipId,
             WorkflowVersion = CurrentWorkflowVersion,
             CreatedAtUtc = clock.UtcNow
@@ -160,13 +183,34 @@ public sealed class CaseService(
         }
 
         try { await uow.SaveChangesAsync(ct); }
-        catch (ConcurrencyConflictException)
+        catch (UniqueIndexConflictException ex) when (ex.IndexName == "UX_Case_Org_Key")
+        {
+            // Idempotency-key race: a duplicate request committed first. Re-read
+            // by key — a missing row here means the index report was stale, so
+            // fail closed instead of inventing a case id.
+            if (idempotencyKey is null)
+                return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(Errors.Conflict("Case changed concurrently; refresh and retry."));
+            var raced = await cases.FindByIdempotencyKeyAsync(ctx.OrgId, idempotencyKey, ct);
+            if (raced is null)
+                return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(Errors.Conflict("Case changed concurrently; refresh and retry."));
+            var racedCheck = await VerifyIdempotencySignatureAsync(
+                ctx.OrgId, raced, clinicId, dentistId, patientRef, lineInputs, branchId, priority, dueDate, ct);
+            if (racedCheck.IsFailure)
+                return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(racedCheck.Error);
+            var racedTeeth = lineInputs.Select(l => l.Tooth.Trim()).ToList();
+            var racedWarnings = await FindDuplicatesAsync(ctx.OrgId, raced.CaseId, clinicId, patientRef, racedTeeth, ct);
+            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Ok((raced.CaseId, racedWarnings, true));
+        }
+        catch (UniqueIndexConflictException ex) when (ex.IndexName == "UX_Case_Org_Number")
         {
             // Case-number race (unique index): retry with a freshly counted number.
             // One retry covered 2-way races; bursts need a bounded loop. Each attempt
             // re-reads the count, so colliding writers spread across numbers instead
             // of piling on the same candidate. The budget stays small and failure
             // stays an explicit, actionable 409 — never a silent duplicate.
+            // (UniqueIndexConflictException derives from ConcurrencyConflictException,
+            // so the old generic catch already fired — this explicit branch documents
+            // the index contract and keeps RowVersion losses on the path below.)
             const int MaxNumberAttempts = 8;
             var saved = false;
             for (var attempt = 1; attempt < MaxNumberAttempts && !saved; attempt++)
@@ -177,10 +221,15 @@ public sealed class CaseService(
                 await Task.Delay(TimeSpan.FromMilliseconds(20 * attempt), ct);
                 kase.CaseNumber = await NextCaseNumberAsync(ctx.OrgId, ct, attempt);
                 try { await uow.SaveChangesAsync(ct); saved = true; }
-                catch (ConcurrencyConflictException) { /* next attempt recounts */ }
+                catch (UniqueIndexConflictException inner) when (inner.IndexName == "UX_Case_Org_Number") { /* next attempt recounts */ }
+                catch (ConcurrencyConflictException) { break; }
             }
             if (!saved)
-                return Result<(Guid, IReadOnlyList<DuplicateSuspicion>)>.Fail(Errors.Conflict("Case number collided concurrently; retry the intake."));
+                return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(Errors.Conflict("Case number collided concurrently; retry the intake."));
+        }
+        catch (ConcurrencyConflictException)
+        {
+            return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Fail(Errors.Conflict("Case changed concurrently; refresh and retry."));
         }
 
         var teeth = lineInputs.Select(l => l.Tooth.Trim()).ToList();
@@ -189,7 +238,33 @@ public sealed class CaseService(
             warnings.Count > 0 ? $"duplicate-suspicion: {warnings.Count} open case(s)" : null, ct);
         await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "case.created",
             "case", kase.CaseId.ToString(), "success", detail: kase.CaseNumber, ct: ct);
-        return Result<(Guid, IReadOnlyList<DuplicateSuspicion>)>.Ok((kase.CaseId, warnings));
+        return Result<(Guid, IReadOnlyList<DuplicateSuspicion>, bool)>.Ok((kase.CaseId, warnings, false));
+    }
+
+    /// <summary>Idempotency signature: a replayed key must describe the same
+    /// order (clinic + dentist + branch + priority + due-date + opaque patient
+    /// ref + line identity). Notes are free text and excluded. Anything else is
+    /// a crossed request and fails instead of returning the wrong case.</summary>
+    private async Task<Result> VerifyIdempotencySignatureAsync(
+        Guid orgId, Case prior, Guid clinicId, Guid? dentistId, string patientRef,
+        IReadOnlyList<CaseLineInput> lineInputs, Guid? branchId, string priority,
+        DateOnly? dueDate, CancellationToken ct)
+    {
+        if (prior.ClinicId != clinicId
+            || prior.DentistId != dentistId
+            || prior.BranchId != branchId
+            || !string.Equals(prior.Priority.ToString(), (priority ?? string.Empty).Trim(), StringComparison.OrdinalIgnoreCase)
+            || prior.DueDate != dueDate
+            || !string.Equals(prior.PatientRef, (patientRef ?? string.Empty).Trim(), StringComparison.Ordinal))
+            return Result.Fail(Errors.Conflict("This idempotency key was already used for a different order."));
+        var priorLines = await lines.ListByCaseAsync(orgId, prior.CaseId, ct);
+        string Sig(CaseLine l) => $"{l.CatalogItemId:N}|{l.Tooth}|{l.Quantity}";
+        string InSig(CaseLineInput l) => $"{l.CatalogItemId:N}|{l.Tooth.Trim()}|{l.Quantity}";
+        var want = lineInputs.Select(InSig).OrderBy(s => s, StringComparer.Ordinal).ToList();
+        var have = priorLines.Where(l => l.Status == CaseLineStatus.Active).Select(Sig).OrderBy(s => s, StringComparer.Ordinal).ToList();
+        if (!want.SequenceEqual(have, StringComparer.Ordinal))
+            return Result.Fail(Errors.Conflict("This idempotency key was already used for a different order."));
+        return Result.Ok();
     }
 
     public async Task<Result> SubmitAsync(MembershipContext ctx, Guid caseId, CancellationToken ct = default)
@@ -197,6 +272,8 @@ public sealed class CaseService(
         var kase = await cases.GetAsync(caseId, ct);
         if (kase is null || kase.OrgId != ctx.OrgId)
             return Result.Fail(Errors.NotFound("case", caseId.ToString()));
+        var branchDenial = BranchScope.RequireBranchAccess(ctx, kase.BranchId);
+        if (branchDenial is not null) return Result.Fail(branchDenial);
         if (!ctx.Has("cases.update") && !CanPortalIntake(ctx, kase.ClinicId))
             return Result.Fail(Errors.Forbidden());
         var writable = await EnsureWritableAsync(ctx.OrgId, ct);
@@ -207,12 +284,12 @@ public sealed class CaseService(
         kase.Status = CaseStatus.Submitted;
         kase.SubmittedAtUtc = clock.UtcNow;
         await cases.UpdateAsync(kase, ct);
-        await partnerEvents.FanOutAsync(ctx.OrgId,
-            Domain.Integration.PartnerEventTypes.PrescriptionSubmitted, $"case:{caseId:N}:Submitted", kase.CaseNumber,
-            JsonSerializer.Serialize(new { caseNumber = kase.CaseNumber, status = "Submitted" }), ct);
         try { await uow.SaveChangesAsync(ct); }
         catch (ConcurrencyConflictException)
         { return Result.Fail(Errors.Conflict("Case changed concurrently; refresh and retry.")); }
+        await partnerEvents.FanOutAsync(ctx.OrgId,
+            Domain.Integration.PartnerEventTypes.PrescriptionSubmitted, $"case:{caseId:N}:Submitted", kase.CaseNumber,
+            JsonSerializer.Serialize(new { caseNumber = kase.CaseNumber, status = "Submitted" }), ct);
         await AddEventAsync(ctx, caseId, "case.submitted", null, ct);
         await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "case.submitted",
             "case", caseId.ToString(), "success", ct: ct);
@@ -227,6 +304,8 @@ public sealed class CaseService(
         var kase = await cases.GetAsync(caseId, ct);
         if (kase is null || kase.OrgId != ctx.OrgId)
             return Result.Fail(Errors.NotFound("case", caseId.ToString()));
+        var branchDenialAccept = BranchScope.RequireBranchAccess(ctx, kase.BranchId);
+        if (branchDenialAccept is not null) return Result.Fail(branchDenialAccept);
         if (kase.Status != CaseStatus.Submitted)
             return Result.Fail(Errors.Conflict($"Only submitted cases can be accepted (current: {kase.Status})."));
 
@@ -273,12 +352,12 @@ public sealed class CaseService(
         kase.Status = CaseStatus.Accepted;
         kase.DecidedAtUtc = clock.UtcNow;
         await cases.UpdateAsync(kase, ct);
-        await partnerEvents.FanOutAsync(ctx.OrgId,
-            Domain.Integration.PartnerEventTypes.CaseStatusChanged, $"case:{caseId:N}:Accepted", kase.CaseNumber,
-            JsonSerializer.Serialize(new { caseNumber = kase.CaseNumber, status = "Accepted" }), ct);
         try { await uow.SaveChangesAsync(ct); }
         catch (ConcurrencyConflictException)
         { return Result.Fail(Errors.Conflict("Case changed concurrently; refresh and retry.")); }
+        await partnerEvents.FanOutAsync(ctx.OrgId,
+            Domain.Integration.PartnerEventTypes.CaseStatusChanged, $"case:{caseId:N}:Accepted", kase.CaseNumber,
+            JsonSerializer.Serialize(new { caseNumber = kase.CaseNumber, status = "Accepted" }), ct);
         await AddEventAsync(ctx, caseId, "case.accepted", $"workflow v{CurrentWorkflowVersion}, {active.Count} line(s)", ct);
         await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "case.accepted",
             "case", caseId.ToString(), "success", ct: ct);
@@ -296,18 +375,20 @@ public sealed class CaseService(
         var kase = await cases.GetAsync(caseId, ct);
         if (kase is null || kase.OrgId != ctx.OrgId)
             return Result.Fail(Errors.NotFound("case", caseId.ToString()));
+        var branchDenialReject = BranchScope.RequireBranchAccess(ctx, kase.BranchId);
+        if (branchDenialReject is not null) return Result.Fail(branchDenialReject);
         if (kase.Status != CaseStatus.Submitted)
             return Result.Fail(Errors.Conflict($"Only submitted cases can be rejected (current: {kase.Status})."));
 
         kase.Status = CaseStatus.Rejected;
         kase.DecidedAtUtc = clock.UtcNow;
         await cases.UpdateAsync(kase, ct);
-        await partnerEvents.FanOutAsync(ctx.OrgId,
-            Domain.Integration.PartnerEventTypes.CaseStatusChanged, $"case:{caseId:N}:Rejected", kase.CaseNumber,
-            JsonSerializer.Serialize(new { caseNumber = kase.CaseNumber, status = "Rejected" }), ct);
         try { await uow.SaveChangesAsync(ct); }
         catch (ConcurrencyConflictException)
         { return Result.Fail(Errors.Conflict("Case changed concurrently; refresh and retry.")); }
+        await partnerEvents.FanOutAsync(ctx.OrgId,
+            Domain.Integration.PartnerEventTypes.CaseStatusChanged, $"case:{caseId:N}:Rejected", kase.CaseNumber,
+            JsonSerializer.Serialize(new { caseNumber = kase.CaseNumber, status = "Rejected" }), ct);
         await AddEventAsync(ctx, caseId, "case.rejected", reason.Trim(), ct);
         await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "case.rejected",
             "case", caseId.ToString(), "success", reason: reason.Trim(), ct: ct);
@@ -333,6 +414,8 @@ public sealed class CaseService(
         var kase = await cases.GetAsync(caseId, ct);
         if (kase is null || kase.OrgId != ctx.OrgId)
             return Result<CaseLineDetails>.Fail(Errors.NotFound("case", caseId.ToString()));
+        var branchDenialAddLine = BranchScope.RequireBranchAccess(ctx, kase.BranchId);
+        if (branchDenialAddLine is not null) return Result<CaseLineDetails>.Fail(branchDenialAddLine);
         if (kase.Status != CaseStatus.Draft)
             return Result<CaseLineDetails>.Fail(Errors.Conflict("Only draft cases can accept new lines (use revision after submit)."));
 
@@ -394,6 +477,8 @@ public sealed class CaseService(
         var kase = await cases.GetAsync(caseId, ct);
         if (kase is null || kase.OrgId != ctx.OrgId)
             return Result.Fail(Errors.NotFound("case", caseId.ToString()));
+        var branchDenialDraft = BranchScope.RequireBranchAccess(ctx, kase.BranchId);
+        if (branchDenialDraft is not null) return Result.Fail(branchDenialDraft);
         if (!ctx.Has("cases.update") && !CanPortalIntake(ctx, kase.ClinicId))
             return Result.Fail(Errors.Forbidden());
         var writable = await EnsureWritableAsync(ctx.OrgId, ct);
@@ -491,6 +576,8 @@ public sealed class CaseService(
         var kase = await cases.GetAsync(caseId, ct);
         if (kase is null || kase.OrgId != ctx.OrgId)
             return Result.Fail(Errors.NotFound("case", caseId.ToString()));
+        var branchDenialCorrect = BranchScope.RequireBranchAccess(ctx, kase.BranchId);
+        if (branchDenialCorrect is not null) return Result.Fail(branchDenialCorrect);
         if (kase.Status != CaseStatus.Submitted)
             return Result.Fail(Errors.Conflict("Intake corrections apply only to Submitted cases."));
 
@@ -615,6 +702,8 @@ public sealed class CaseService(
         var kase = await cases.GetAsync(caseId, ct);
         if (kase is null || kase.OrgId != ctx.OrgId)
             return Result.Fail(Errors.NotFound("case", caseId.ToString()));
+        var branchDenialRevise = BranchScope.RequireBranchAccess(ctx, kase.BranchId);
+        if (branchDenialRevise is not null) return Result.Fail(branchDenialRevise);
         if (!ctx.Has("cases.update") && !CanPortalIntake(ctx, kase.ClinicId))
             return Result.Fail(Errors.Forbidden());
         if (kase.Status != CaseStatus.Accepted && kase.Status != CaseStatus.Submitted)
@@ -708,6 +797,8 @@ public sealed class CaseService(
         var kase = await cases.GetAsync(caseId, ct);
         if (kase is null || kase.OrgId != ctx.OrgId)
             return Result<CaseCancelPreview>.Fail(Errors.NotFound("case", caseId.ToString()));
+        var branchDenialCancel = BranchScope.RequireBranchAccess(ctx, kase.BranchId);
+        if (branchDenialCancel is not null) return Result<CaseCancelPreview>.Fail(branchDenialCancel);
         if (kase.Status is CaseStatus.Rejected or CaseStatus.Cancelled or CaseStatus.Completed)
             return Result<CaseCancelPreview>.Fail(Errors.Conflict($"Case is already {kase.Status} and cannot be cancelled."));
 
@@ -715,12 +806,12 @@ public sealed class CaseService(
         kase.Status = CaseStatus.Cancelled;
         kase.DecidedAtUtc = clock.UtcNow;
         await cases.UpdateAsync(kase, ct);
-        await partnerEvents.FanOutAsync(ctx.OrgId,
-            Domain.Integration.PartnerEventTypes.CaseStatusChanged, $"case:{caseId:N}:Cancelled", kase.CaseNumber,
-            JsonSerializer.Serialize(new { caseNumber = kase.CaseNumber, status = "Cancelled" }), ct);
         try { await uow.SaveChangesAsync(ct); }
         catch (ConcurrencyConflictException)
         { return Result<CaseCancelPreview>.Fail(Errors.Conflict("Case changed concurrently; refresh and retry.")); }
+        await partnerEvents.FanOutAsync(ctx.OrgId,
+            Domain.Integration.PartnerEventTypes.CaseStatusChanged, $"case:{caseId:N}:Cancelled", kase.CaseNumber,
+            JsonSerializer.Serialize(new { caseNumber = kase.CaseNumber, status = "Cancelled" }), ct);
         await AddEventAsync(ctx, caseId, "case.cancelled",
             $"{reason.Trim()} | compensation preview: {preview.Amount} {preview.Currency}", ct);
         await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "case.cancelled",
@@ -744,6 +835,8 @@ public sealed class CaseService(
         var kase = await cases.GetAsync(caseId, ct);
         if (kase is null || kase.OrgId != ctx.OrgId)
             return Result<CaseCancelPreview>.Fail(Errors.NotFound("case", caseId.ToString()));
+        var branchDenialCancelLine = BranchScope.RequireBranchAccess(ctx, kase.BranchId);
+        if (branchDenialCancelLine is not null) return Result<CaseCancelPreview>.Fail(branchDenialCancelLine);
         if (kase.Status != CaseStatus.Accepted)
             return Result<CaseCancelPreview>.Fail(Errors.Conflict("Lines can only be cancelled on accepted cases."));
         var line = await lines.GetAsync(caseLineId, ct);
@@ -777,18 +870,20 @@ public sealed class CaseService(
         var kase = await cases.GetAsync(caseId, ct);
         if (kase is null || kase.OrgId != ctx.OrgId)
             return Result.Fail(Errors.NotFound("case", caseId.ToString()));
+        var branchDenialComplete = BranchScope.RequireBranchAccess(ctx, kase.BranchId);
+        if (branchDenialComplete is not null) return Result.Fail(branchDenialComplete);
         if (kase.Status != CaseStatus.Accepted)
             return Result.Fail(Errors.Conflict($"Only accepted cases can be completed (current: {kase.Status})."));
 
         kase.Status = CaseStatus.Completed;
         kase.DecidedAtUtc = clock.UtcNow;
         await cases.UpdateAsync(kase, ct);
-        await partnerEvents.FanOutAsync(ctx.OrgId,
-            Domain.Integration.PartnerEventTypes.CaseStatusChanged, $"case:{caseId:N}:Completed", kase.CaseNumber,
-            JsonSerializer.Serialize(new { caseNumber = kase.CaseNumber, status = "Completed" }), ct);
         try { await uow.SaveChangesAsync(ct); }
         catch (ConcurrencyConflictException)
         { return Result.Fail(Errors.Conflict("Case changed concurrently; refresh and retry.")); }
+        await partnerEvents.FanOutAsync(ctx.OrgId,
+            Domain.Integration.PartnerEventTypes.CaseStatusChanged, $"case:{caseId:N}:Completed", kase.CaseNumber,
+            JsonSerializer.Serialize(new { caseNumber = kase.CaseNumber, status = "Completed" }), ct);
         await AddEventAsync(ctx, caseId, "case.completed", null, ct);
         await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "case.completed",
             "case", caseId.ToString(), "success", ct: ct);

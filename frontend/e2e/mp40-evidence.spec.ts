@@ -5,7 +5,7 @@
 
 import { mkdirSync } from 'node:fs';
 import { expect, test } from './error-telemetry';
-import { getInboxDir, loginUI, loginWithRetry, seedOrg } from './helpers';
+import { loginUI, loginWithRetry, seedOrg, waitForInboxFileMatching } from './helpers';
 
 const API = process.env.E2E_API_URL;
 const DB = process.env.E2E_DB_NAME;
@@ -197,8 +197,9 @@ test('mp40 evidence: branded portal integration, read-only access and tablet', a
   })).json() as { invitationId: string };
   const { readFile } = await import('node:fs/promises');
   const { default: path } = await import('node:path');
-  const inbox = await getInboxDir(request);
-  const inviteText = await readFile(path.join(inbox, `invite-${invitation.invitationId.replace(/-/g, '')}.txt`), 'utf8');
+  const invitePrefix = `invite-${invitation.invitationId.replace(/-/g, '')}`;
+  const { text: inviteText } = await waitForInboxFileMatching(request, (name, body) =>
+    name.startsWith(invitePrefix) && /Accept-Token: (\S+)/.test(body) ? body : null);
   const inviteToken = /Accept-Token: (\S+)/.exec(inviteText)?.[1];
   expect(inviteToken).toBeTruthy();
   expect((await request.post(`${API}/invitations/accept`, {
@@ -224,7 +225,9 @@ test('mp40 evidence: branded portal integration, read-only access and tablet', a
   const invite2 = await (await request.post(`${API}/orgs/${seed.orgId}/invitations`, {
     headers: auth, data: { email: viewerEmail, roleIds: [role.roleId] },
   })).json() as { invitationId: string };
-  const inviteText2 = await readFile(path.join(inbox, `invite-${invite2.invitationId.replace(/-/g, '')}.txt`), 'utf8');
+  const invitePrefix2 = `invite-${invite2.invitationId.replace(/-/g, '')}`;
+  const { text: inviteText2 } = await waitForInboxFileMatching(request, (name, body) =>
+    name.startsWith(invitePrefix2) && /Accept-Token: (\S+)/.test(body) ? body : null);
   const inviteToken2 = /Accept-Token: (\S+)/.exec(inviteText2)?.[1];
   await request.post(`${API}/invitations/accept`, {
     data: { token: inviteToken2, userName: `p40view${tag}`, password: seed.password },

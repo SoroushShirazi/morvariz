@@ -122,8 +122,8 @@ test('invite flow shows the pending invitation honestly', async ({ page, request
   await expect(page.getByLabel(/ایمیل دعوت|Invitee email/i)).toHaveValue('');
   await page.goto(`/org/${seed.orgId}/invitations`);
   // Card (mobile) and table (desktop) variants render the same server row;
-  // both match the text locator, so assert on the first visible instance.
-  await expect(page.getByText(inviteEmail).first()).toBeVisible();
+  // assert on the visible one for the current viewport.
+  await expect(page.getByText(inviteEmail).filter({ visible: true }).first()).toBeVisible();
 });
 
 test('skills and credentials shape the roster with expiry facts', async ({ page, request }) => {

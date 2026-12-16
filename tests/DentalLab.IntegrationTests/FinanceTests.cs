@@ -139,17 +139,17 @@ public sealed class FinanceTests : IClassFixture<TestDatabase>
         var caseId = await AcceptedCaseAsync(root, ctx, clinicId, dentistId, itemId);
 
         var invoice = Ok(await Fin(root).CreateInvoiceAsync(ctx, caseId, null, 0m));
-        Assert.Equal("Draft", invoice.Status);
-        Assert.StartsWith("INV-", invoice.InvoiceNumber);
-        Assert.Equal("USD", invoice.Currency);
-        Assert.Equal(120m, invoice.Subtotal);
-        Assert.Equal(120m, invoice.Total);
-        Assert.Equal(0m, invoice.PaidAmount);
-        Assert.Equal(120m, invoice.Balance);
-        var line = Assert.Single(invoice.Lines);
+        Assert.Equal("Draft", invoice.Details.Status);
+        Assert.StartsWith("INV-", invoice.Details.InvoiceNumber);
+        Assert.Equal("USD", invoice.Details.Currency);
+        Assert.Equal(120m, invoice.Details.Subtotal);
+        Assert.Equal(120m, invoice.Details.Total);
+        Assert.Equal(0m, invoice.Details.PaidAmount);
+        Assert.Equal(120m, invoice.Details.Balance);
+        var line = Assert.Single(invoice.Details.Lines);
         Assert.Equal(120m, line.UnitPrice);
         Assert.Equal(1, line.Quantity);
-        Assert.Empty(invoice.Payments);
+        Assert.Empty(invoice.Details.Payments);
     }
 
     [Fact]
@@ -171,9 +171,9 @@ public sealed class FinanceTests : IClassFixture<TestDatabase>
         }
 
         var invoice = Ok(await Fin(root).CreateInvoiceAsync(ctx, caseId, null, 0m));
-        Assert.Equal(120m, invoice.Subtotal);
-        Assert.Equal(120m, invoice.Total);
-        Assert.Equal(120m, Assert.Single(invoice.Lines).UnitPrice);
+        Assert.Equal(120m, invoice.Details.Subtotal);
+        Assert.Equal(120m, invoice.Details.Total);
+        Assert.Equal(120m, Assert.Single(invoice.Details.Lines).UnitPrice);
     }
 
     [Fact]
@@ -232,11 +232,11 @@ public sealed class FinanceTests : IClassFixture<TestDatabase>
         }
 
         var invoice = Ok(await Fin(root).CreateInvoiceAsync(ctx, caseId, null, 30m));
-        Assert.Equal(300m, invoice.Subtotal);
-        Assert.Equal(30m, invoice.DiscountAmount);
-        Assert.Equal(270m, invoice.Total);
-        Assert.Equal(270m, invoice.Balance);
-        Assert.Equal(2, invoice.Lines.Count);
+        Assert.Equal(300m, invoice.Details.Subtotal);
+        Assert.Equal(30m, invoice.Details.DiscountAmount);
+        Assert.Equal(270m, invoice.Details.Total);
+        Assert.Equal(270m, invoice.Details.Balance);
+        Assert.Equal(2, invoice.Details.Lines.Count);
 
         // Discount beyond the subtotal is rejected.
         using (var scope = root.CreateScope())
@@ -268,10 +268,10 @@ public sealed class FinanceTests : IClassFixture<TestDatabase>
         // client can map to actionable copy (the detail names the blocking invoice).
         FailCode(await fin.CreateInvoiceAsync(ctx, caseId, null, 0m), "invoice.exists");
         // Cancel (void) then re-issue: allowed, and the old number is history.
-        Ok(await fin.CancelInvoiceAsync(ctx, first.InvoiceId, "billed wrong case"));
+        Ok(await fin.CancelInvoiceAsync(ctx, first.Details.InvoiceId, "billed wrong case"));
         var second = Ok(await fin.CreateInvoiceAsync(ctx, caseId, null, 0m));
-        Assert.NotEqual(first.InvoiceId, second.InvoiceId);
-        Assert.Equal("Draft", second.Status);
+        Assert.NotEqual(first.Details.InvoiceId, second.Details.InvoiceId);
+        Assert.Equal("Draft", second.Details.Status);
     }
 
     private static async Task<Guid> IssuedInvoiceAsync(
@@ -279,9 +279,9 @@ public sealed class FinanceTests : IClassFixture<TestDatabase>
     {
         var fin = Fin(root);
         var invoice = Ok(await fin.CreateInvoiceAsync(ctx, caseId, null, discount));
-        var issued = Ok(await fin.IssueInvoiceAsync(ctx, invoice.InvoiceId));
+        var issued = Ok(await fin.IssueInvoiceAsync(ctx, invoice.Details.InvoiceId));
         Assert.Equal("Issued", issued.Status);
-        return invoice.InvoiceId;
+        return invoice.Details.InvoiceId;
     }
 
     [Fact]
@@ -338,7 +338,7 @@ public sealed class FinanceTests : IClassFixture<TestDatabase>
         // Draft invoices cannot take payments.
         var draftCase = await AcceptedCaseAsync(root, ctx, clinicId, dentistId, itemId, "DRAFT-7");
         var draft = Ok(await fin.CreateInvoiceAsync(ctx, draftCase, null, 0m));
-        FailCode(await fin.RecordPaymentAsync(ctx, draft.InvoiceId, 10m, null, null, null), "conflict");
+        FailCode(await fin.RecordPaymentAsync(ctx, draft.Details.InvoiceId, 10m, null, null, null), "conflict");
     }
 
     [Fact]
@@ -366,6 +366,29 @@ public sealed class FinanceTests : IClassFixture<TestDatabase>
         Assert.Single(details.Payments);
         Assert.Equal(40m, details.PaidAmount);
         Assert.Equal(60m, details.Balance);
+    }
+
+    [Fact]
+    public async Task Idempotent_Invoice_Create_Replay_Returns_Original()
+    {
+        await TestDatabaseSetup.ResetAsync();
+        var (root, mail) = New();
+        var userId = await SignupAsync(root, mail, "finowneridem", "finowneridem@lab.test");
+        var orgId = await CreateOrgAsync(root, userId, "Fin Idem Lab");
+        var ctx = await CtxAsync(root, userId, orgId);
+        var (clinicId, dentistId, itemId) = await FixturesAsync(root, ctx, "idem", price: 100m);
+        var caseId = await AcceptedCaseAsync(root, ctx, clinicId, dentistId, itemId);
+
+        var fin = Fin(root);
+        const string key = "inv-key-001";
+        var first = Ok(await fin.CreateInvoiceAsync(ctx, caseId, null, 0m, key));
+        Assert.False(first.Replay);
+        // Retry with the same key and same billing content: same invoice, no duplicate.
+        var replay = Ok(await fin.CreateInvoiceAsync(ctx, caseId, null, 0m, key));
+        Assert.True(replay.Replay);
+        Assert.Equal(first.Details.InvoiceId, replay.Details.InvoiceId);
+        // Same key with different billing content: crossed request, never a silent replay.
+        FailCode(await fin.CreateInvoiceAsync(ctx, caseId, null, 5m, key), "conflict");
     }
 
     [Fact]
@@ -420,23 +443,23 @@ public sealed class FinanceTests : IClassFixture<TestDatabase>
 
         var fin = Fin(root);
         var draft = Ok(await fin.CreateInvoiceAsync(ctx, caseId, null, 0m));
-        Ok(await fin.IssueInvoiceAsync(ctx, draft.InvoiceId));
+        Ok(await fin.IssueInvoiceAsync(ctx, draft.Details.InvoiceId));
         // Double issue is rejected.
-        FailCode(await fin.IssueInvoiceAsync(ctx, draft.InvoiceId), "conflict");
+        FailCode(await fin.IssueInvoiceAsync(ctx, draft.Details.InvoiceId), "conflict");
         // Full payment then cancel is rejected (refunds out of scope, A6).
-        Ok(await fin.RecordPaymentAsync(ctx, draft.InvoiceId, 100m, null, null, null));
-        FailCode(await fin.CancelInvoiceAsync(ctx, draft.InvoiceId, "changed mind"), "conflict");
+        Ok(await fin.RecordPaymentAsync(ctx, draft.Details.InvoiceId, 100m, null, null, null));
+        FailCode(await fin.CancelInvoiceAsync(ctx, draft.Details.InvoiceId, "changed mind"), "conflict");
         // Cancel without a reason is rejected.
         var case2 = await AcceptedCaseAsync(root, ctx, clinicId, dentistId, itemId, "TR-2");
         var draft2 = Ok(await fin.CreateInvoiceAsync(ctx, case2, null, 0m));
-        FailCode(await fin.CancelInvoiceAsync(ctx, draft2.InvoiceId, "x"), "validation");
+        FailCode(await fin.CancelInvoiceAsync(ctx, draft2.Details.InvoiceId, "x"), "validation");
         // Cancelled invoices take no payments and issue no more.
-        Ok(await fin.CancelInvoiceAsync(ctx, draft2.InvoiceId, "duplicate billing"));
-        var cancelled = Ok(await fin.GetAsync(ctx, draft2.InvoiceId));
+        Ok(await fin.CancelInvoiceAsync(ctx, draft2.Details.InvoiceId, "duplicate billing"));
+        var cancelled = Ok(await fin.GetAsync(ctx, draft2.Details.InvoiceId));
         Assert.Equal("Cancelled", cancelled.Status);
-        FailCode(await fin.RecordPaymentAsync(ctx, draft2.InvoiceId, 10m, null, null, null), "conflict");
-        FailCode(await fin.IssueInvoiceAsync(ctx, draft2.InvoiceId), "conflict");
-        FailCode(await fin.CancelInvoiceAsync(ctx, draft2.InvoiceId, "again"), "conflict");
+        FailCode(await fin.RecordPaymentAsync(ctx, draft2.Details.InvoiceId, 10m, null, null, null), "conflict");
+        FailCode(await fin.IssueInvoiceAsync(ctx, draft2.Details.InvoiceId), "conflict");
+        FailCode(await fin.CancelInvoiceAsync(ctx, draft2.Details.InvoiceId, "again"), "conflict");
     }
 
     private static async Task<MembershipContext> ClerkCtxAsync(
@@ -617,8 +640,8 @@ public sealed class FinanceTests : IClassFixture<TestDatabase>
         {
             var caseId = await AcceptedCaseAsync(root, ctx, clinicId, dentistId, itemId, patient);
             var invoice = Ok(await fin.CreateInvoiceAsync(ctx, caseId, due, 0m));
-            Ok(await fin.IssueInvoiceAsync(ctx, invoice.InvoiceId));
-            return invoice.InvoiceId;
+            Ok(await fin.IssueInvoiceAsync(ctx, invoice.Details.InvoiceId));
+            return invoice.Details.InvoiceId;
         }
 
         // Expected in period (due +10d, balance 100).
@@ -654,7 +677,7 @@ public sealed class FinanceTests : IClassFixture<TestDatabase>
         Assert.Equal(overdueId, overdue.InvoiceId);
         Assert.Equal(70m, overdue.Balance);
         // Draft/paid/undated invoices never appear in buckets or overdue.
-        Assert.DoesNotContain(fc.Buckets.SelectMany(b => b.Lines), l => l.InvoiceId == draft.InvoiceId);
+        Assert.DoesNotContain(fc.Buckets.SelectMany(b => b.Lines), l => l.InvoiceId == draft.Details.InvoiceId);
         Assert.DoesNotContain(fc.Buckets.SelectMany(b => b.Lines), l => l.InvoiceId == paidId);
         Assert.DoesNotContain(fc.Buckets.SelectMany(b => b.Lines), l => l.InvoiceId == undatedId);
         Assert.DoesNotContain(fc.Overdue, l => l.InvoiceId == undatedId);
@@ -709,17 +732,17 @@ public sealed class FinanceTests : IClassFixture<TestDatabase>
 
         var caseA = await AcceptedCaseAsync(root, ctx, clinicId, dentistId, itemId, "MIX-1");
         var invA = Ok(await fin.CreateInvoiceAsync(ctx, caseA, due, 0m));
-        Ok(await fin.IssueInvoiceAsync(ctx, invA.InvoiceId));
+        Ok(await fin.IssueInvoiceAsync(ctx, invA.Details.InvoiceId));
         var caseB = await AcceptedCaseAsync(root, ctx, clinicId, dentistId, itemId, "MIX-2");
         var invB = Ok(await fin.CreateInvoiceAsync(ctx, caseB, due, 0m));
-        Ok(await fin.IssueInvoiceAsync(ctx, invB.InvoiceId));
+        Ok(await fin.IssueInvoiceAsync(ctx, invB.Details.InvoiceId));
 
         // Simulate a mixed-case legacy row: lowercase the second invoice currency.
         using (var scope = root.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<OperationsDbContext>();
             var row = await db.Invoices.IgnoreQueryFilters()
-                .SingleAsync(i => i.InvoiceId == invB.InvoiceId);
+                .SingleAsync(i => i.InvoiceId == invB.Details.InvoiceId);
             row.Currency = "usd";
             await db.SaveChangesAsync();
         }

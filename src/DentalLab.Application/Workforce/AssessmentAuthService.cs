@@ -53,6 +53,14 @@ public sealed class AssessmentService(
         return Result<IReadOnlyList<AssessmentDetails>>.Ok(rows.Select(ToDetails).ToList());
     }
 
+    public async Task<Result<IReadOnlyList<AssessmentDetails>>> ListAsync(
+        MembershipContext ctx, bool pendingOnly, CancellationToken ct = default)
+    {
+        if (!ctx.Has("users.read")) return Result<IReadOnlyList<AssessmentDetails>>.Fail(Errors.Forbidden());
+        var rows = await assessments.ListForOrgAsync(ctx.OrgId, pendingOnly, 200, ct);
+        return Result<IReadOnlyList<AssessmentDetails>>.Ok(rows.Select(ToDetails).ToList());
+    }
+
     public async Task<Result<AssessmentDetails>> CreateAsync(
         MembershipContext ctx, Guid membershipId, Guid? skillId, string kind, Guid assessorMembershipId,
         Guid? courseId, Guid? enrollmentId, Guid? procedureDocId, int? procedureRevision,
@@ -125,6 +133,12 @@ public sealed class AssessmentService(
         var row = await assessments.GetAsync(assessmentId, ct);
         if (row is null || row.OrgId != ctx.OrgId)
             return Result<AssessmentDetails>.Fail(Errors.NotFound("assessment", assessmentId.ToString()));
+        // Same human-integrity guard as creation: a member cannot decide their
+        // own assessment, and only the assigned assessor may record a decision.
+        if (row.MembershipId == ctx.MembershipId)
+            return Result<AssessmentDetails>.Fail(Errors.Forbidden("Self-assessment decisions are not allowed."));
+        if (row.AssessorMembershipId != ctx.MembershipId)
+            return Result<AssessmentDetails>.Fail(Errors.Forbidden("Only the assigned assessor can decide this assessment."));
         result = (result ?? string.Empty).Trim();
         if (result is not AssessmentResult.Pass and not AssessmentResult.Fail)
             return Result<AssessmentDetails>.Fail(Errors.Validation("Decision must be Pass or Fail."));
@@ -538,15 +552,18 @@ public sealed class TeamCapabilityService(
     IEquipmentAuthorizationStore authorizations,
     IAssessmentStore assessments,
     IProcedureAcknowledgmentStore acks,
-    ITrainingRequirementStore requirements)
+    ITrainingRequirementStore requirements,
+    IUserAccounts users)
 {
     public async Task<Result<IReadOnlyList<TeamMemberCapability>>> GetTeamAsync(
         MembershipContext ctx, Guid? branchId, CancellationToken ct = default)
     {
         if (!ctx.Has("users.read")) return Result<IReadOnlyList<TeamMemberCapability>>.Fail(Errors.Forbidden());
+        var filterError = Enterprise.BranchScope.ResolveBranchFilter(ctx, branchId, out var effectiveBranch);
+        if (filterError is not null) return Result<IReadOnlyList<TeamMemberCapability>>.Fail(filterError);
         var members = (await memberships.ListByOrgAsync(ctx.OrgId, ct))
             .Where(m => m.Status == Domain.Identity.MembershipStatus.Active)
-            .Where(m => !branchId.HasValue || m.BranchId == branchId.Value)
+            .Where(m => !effectiveBranch.HasValue || m.BranchId == effectiveBranch.Value)
             .Take(50).ToList();
         var reqs = await requirements.ListActiveAsync(ctx.OrgId, 100, ct);
         var out_ = new List<TeamMemberCapability>();
@@ -560,8 +577,9 @@ public sealed class TeamCapabilityService(
             var acked = await acks.ListForMemberAsync(ctx.OrgId, m.MembershipId, 200, ct);
             var missing = reqs.Count(r => r.IsActive && r.IsMandatory && r.ProcedureDocId.HasValue
                 && !acked.Any(a => a.DocId == r.ProcedureDocId.Value));
+            var account = await users.FindByIdAsync(m.UserId, ct);
             out_.Add(new TeamMemberCapability(m.MembershipId,
-                m.BranchId?.ToString("N")[..8] ?? m.MembershipId.ToString("N")[..8],
+                account?.UserName ?? account?.Email ?? m.UserId.ToString("N")[..8],
                 m.BranchId, verified, auths, pending, missing));
         }
         return Result<IReadOnlyList<TeamMemberCapability>>.Ok(out_);

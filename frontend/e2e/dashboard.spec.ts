@@ -3,9 +3,7 @@
 // sections render from live data, blocked work lists real rows with reasons. No invented figures.
 
 import { expect, test } from './error-telemetry';
-import { readdir, readFile } from 'node:fs/promises';
-import path from 'node:path';
-import { getInboxDir, loginUI, loginWithRetry, seedOrg } from './helpers';
+import { loginUI, loginWithRetry, seedOrg, waitForInboxFileMatching } from './helpers';
 
 const API = (process.env.E2E_API_URL ?? 'http://127.0.0.1:5199/api/v1');
 
@@ -26,15 +24,11 @@ async function inboxToken(
   email: string,
   marker: 'Accept-Token' | 'Token',
 ): Promise<string> {
-  const inbox = await getInboxDir(request);
-  const files = (await readdir(inbox)).filter((f) => f.startsWith(prefix)).sort();
-  for (let i = files.length - 1; i >= 0; i--) {
-    const text = await readFile(path.join(inbox, files[i]), 'utf8');
-    if (!text.includes(`To: ${email}`)) continue;
-    const match = new RegExp(`${marker}: (\\S+)`).exec(text);
-    if (match) return match[1];
-  }
-  throw new Error(`No ${prefix} token for ${email}`);
+  const { text } = await waitForInboxFileMatching(request, (name, body) =>
+    name.startsWith(prefix) && body.includes(`To: ${email}`) ? body : null);
+  const match = new RegExp(`${marker}: (\\S+)`).exec(text);
+  if (!match) throw new Error(`No ${marker} token for ${email}`);
+  return match[1];
 }
 
 
@@ -521,9 +515,9 @@ test('dashboard activity window filters the real sampled trail', async ({ page, 
   await expect(activity).toBeVisible({ timeout: 15000 });
   const bars = activity.locator('div[role="img"] > div');
   await expect(bars).toHaveCount(14, { timeout: 20000 });
-  await activity.getByRole('tab', { name: '7d' }).click();
+  await activity.getByRole('tab', { name: '7 days' }).click();
   await expect(bars).toHaveCount(7);
-  await activity.getByRole('tab', { name: '30d' }).click();
+  await activity.getByRole('tab', { name: '30 days' }).click();
   await expect(bars).toHaveCount(30);
   expect(errors, 'console pageerrors').toEqual([]);
 });
@@ -570,15 +564,7 @@ test('dashboard shows a restricted operational view for technician members', asy
     email: techEmail, roleIds: [role.body.roleId], clinicId: null,
   });
   expect(invite.status).toBe(201);
-  const inbox = await getInboxDir(request);
-  const inviteFiles = (await readdir(inbox)).filter((f) => f.startsWith('invite-')).sort();
-  let token = '';
-  for (let i = inviteFiles.length - 1; i >= 0; i--) {
-    const text = await readFile(path.join(inbox, inviteFiles[i]), 'utf8');
-    if (!text.includes(`To: ${techEmail}`)) continue;
-    const m = /Accept-Token: (\S+)/.exec(text);
-    if (m) { token = m[1]; break; }
-  }
+  const token = await inboxToken(request, 'invite-', techEmail, 'Accept-Token');
   expect(token).not.toBe('');
   expect((await api('POST', '/invitations/accept', { token, userName: `techdash${Date.now() % 100000}`, password: seed.password })).status).toBe(201);
 

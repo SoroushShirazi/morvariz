@@ -16,7 +16,7 @@ test('clinic-bound invite creates a portal-scoped pending invitation', async ({ 
   // Clinic through the UI.
   const clinicName = `Portal Clinic ${Date.now() % 100000}`;
   await page.goto(`/org/${seed.orgId}/clinics`);
-  await page.getByLabel('Clinic').first().fill(clinicName);
+  await page.getByLabel(/^Clinic$/).first().fill(clinicName);
   await page.getByRole('button', { name: 'Create', exact: true }).click();
   await expect(page.getByText(clinicName).first()).toBeVisible({ timeout: 15000 });
   await page.getByText(clinicName).first().click();
@@ -28,8 +28,8 @@ test('clinic-bound invite creates a portal-scoped pending invitation', async ({ 
   await dentists.getByLabel('Full name').fill('Portal Dentist');
   await dentists.getByLabel('Email').fill(dentistEmail);
   await dentists.getByRole('button', { name: 'Create', exact: true }).click();
-  await expect(dentists.getByText('Portal Dentist')).toBeVisible({ timeout: 15000 });
-  await expect(dentists.getByText(dentistEmail)).toBeVisible({ timeout: 15000 });
+  await expect(dentists.getByText('Portal Dentist').filter({ visible: true }).first()).toBeVisible({ timeout: 15000 });
+  await expect(dentists.getByText(dentistEmail).filter({ visible: true }).first()).toBeVisible({ timeout: 15000 });
 
   // Clinic-bound invite through the Members UI.
   await page.goto(`/org/${seed.orgId}/members`);
@@ -41,7 +41,7 @@ test('clinic-bound invite creates a portal-scoped pending invitation', async ({ 
 
   // Pending list shows the portal badge for the bound invite.
   await page.goto(`/org/${seed.orgId}/invitations`);
-  const row = page.locator('li', { hasText: dentistEmail }).first();
+  const row = page.locator('main tr, main li').filter({ hasText: dentistEmail }).filter({ visible: true }).first();
   await expect(row).toBeVisible({ timeout: 15000 });
   await expect(row.getByText('Portal access', { exact: true })).toBeVisible();
 

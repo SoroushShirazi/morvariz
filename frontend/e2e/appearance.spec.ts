@@ -75,12 +75,12 @@ test('density switches spacing without touching type, persists, and isolates per
   await page.getByRole('tab', { name: /Compact/ }).click();
   await expect(page.locator('html[data-density="compact"]')).toBeAttached();
   expect(await sectionPad(), 'section padding shrinks').not.toBe(padStandard);
-  expect(await navH(), 'nav rows shrink').not.toBe(navStandard);
+  expect(await navH(), 'compact density never shrinks interactive nav targets').toBe(navStandard);
   expect(await page.locator('main section').first().evaluate((el) => getComputedStyle(el).fontSize),
     'font size untouched by density').toBe(fontBefore);
-  // Touch targets stay operable.
+  // Touch targets stay operable (>=44px in every density mode).
   const navPx = Number.parseFloat(await navH());
-  expect(navPx, 'compact nav rows stay operable').toBeGreaterThanOrEqual(36);
+  expect(navPx, 'compact nav rows stay operable').toBeGreaterThanOrEqual(44);
   await page.reload();
   await expect(page.locator('html[data-density="compact"]')).toBeAttached();
   expect(errors, 'console pageerrors').toEqual([]);

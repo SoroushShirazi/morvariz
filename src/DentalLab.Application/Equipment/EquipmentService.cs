@@ -6,6 +6,7 @@
 // maintenance.execute. Every mutation is audited. Cross-org ids are blind 404s.
 
 using DentalLab.Application.Audit;
+using DentalLab.Application.Enterprise;
 using DentalLab.Application.Equipment.Ports;
 using DentalLab.Application.Files.Ports;
 using DentalLab.Application.Identity;
@@ -89,10 +90,12 @@ public sealed class EquipmentService(
     }
 
     public async Task<Result<IReadOnlyList<EquipmentDetails>>> ListAsync(
-        MembershipContext ctx, CancellationToken ct = default)
+        MembershipContext ctx, Guid? branchId = null, CancellationToken ct = default)
     {
         if (!ctx.Has("equipment.read")) return Result<IReadOnlyList<EquipmentDetails>>.Fail(Errors.Forbidden());
-        var rows = await equipment.ListByOrgAsync(ctx.OrgId, ct);
+        var branchDenial = BranchScope.ResolveBranchFilter(ctx, branchId, out var effectiveBranch);
+        if (branchDenial is not null) return Result<IReadOnlyList<EquipmentDetails>>.Fail(branchDenial);
+        var rows = await equipment.ListByOrgAsync(ctx.OrgId, ct, effectiveBranch);
         return Result<IReadOnlyList<EquipmentDetails>>.Ok(
             rows.OrderBy(e => e.Name).Select(ToDetails).ToList());
     }
@@ -103,6 +106,8 @@ public sealed class EquipmentService(
         if (!ctx.Has("equipment.read")) return Result<EquipmentDetails>.Fail(Errors.Forbidden());
         var row = await equipment.GetAsync(equipmentId, ct);
         if (row is null || row.OrgId != ctx.OrgId)
+            return Result<EquipmentDetails>.Fail(Errors.NotFound("equipment", equipmentId.ToString()));
+        if (!BranchScope.CanAccess(ctx, row.BranchId))
             return Result<EquipmentDetails>.Fail(Errors.NotFound("equipment", equipmentId.ToString()));
         return Result<EquipmentDetails>.Ok(ToDetails(row));
     }
@@ -138,6 +143,8 @@ public sealed class EquipmentService(
         var row = await equipment.GetAsync(equipmentId, ct);
         if (row is null || row.OrgId != ctx.OrgId)
             return Result<EquipmentDetails>.Fail(Errors.NotFound("equipment", equipmentId.ToString()));
+        var branchDenialCal = BranchScope.RequireBranchAccess(ctx, row.BranchId);
+        if (branchDenialCal is not null) return Result<EquipmentDetails>.Fail(branchDenialCal);
         note = string.IsNullOrWhiteSpace(note) ? null : note.Trim();
         if (note is not null && note.Length > 500)
             return Result<EquipmentDetails>.Fail(Errors.Validation("Calibration note is limited to 500 characters."));
@@ -168,6 +175,8 @@ public sealed class EquipmentService(
         var row = await equipment.GetAsync(equipmentId, ct);
         if (row is null || row.OrgId != ctx.OrgId)
             return Result.Fail(Errors.NotFound("equipment", equipmentId.ToString()));
+        var branchDenialStatus = BranchScope.RequireBranchAccess(ctx, row.BranchId);
+        if (branchDenialStatus is not null) return Result.Fail(branchDenialStatus);
         if (row.Status == EquipmentStatus.Retired)
             return Result.Fail(Errors.Conflict("Retired equipment cannot change status."));
         if (row.Status == target)
@@ -204,6 +213,8 @@ public sealed class EquipmentService(
         var machine = await equipment.GetAsync(equipmentId, ct);
         if (machine is null || machine.OrgId != ctx.OrgId)
             return Result<MaintenanceOrderDetails>.Fail(Errors.NotFound("equipment", equipmentId.ToString()));
+        var branchDenialSched = BranchScope.RequireBranchAccess(ctx, machine.BranchId);
+        if (branchDenialSched is not null) return Result<MaintenanceOrderDetails>.Fail(branchDenialSched);
         if (machine.Status == EquipmentStatus.Retired)
             return Result<MaintenanceOrderDetails>.Fail(Errors.Validation("Retired equipment takes no maintenance."));
 
@@ -240,17 +251,22 @@ public sealed class EquipmentService(
         var machine = await equipment.GetAsync(equipmentId, ct);
         if (machine is null || machine.OrgId != ctx.OrgId)
             return Result<IReadOnlyList<MaintenanceOrderDetails>>.Fail(Errors.NotFound("equipment", equipmentId.ToString()));
+        if (!BranchScope.CanAccess(ctx, machine.BranchId))
+            return Result<IReadOnlyList<MaintenanceOrderDetails>>.Fail(Errors.NotFound("equipment", equipmentId.ToString()));
         var rows = await orders.ListByEquipmentAsync(ctx.OrgId, equipmentId, ct);
         return Result<IReadOnlyList<MaintenanceOrderDetails>>.Ok(rows.Select(r => ToOrderDetails(r, machine.Name)).ToList());
     }
 
     /// <summary>B75: org-scoped registry search (name/serial/model substring +
-    /// optional status/location). Unfiltered callers keep legacy full-list behavior.</summary>
+    /// optional status/location). Unfiltered callers keep legacy full-list behavior.
+    /// Branch-scoped members are restricted to their own branch.</summary>
     public async Task<Result<IReadOnlyList<EquipmentDetails>>> SearchAsync(
         MembershipContext ctx, string? query, string? status, string? location,
-        CancellationToken ct = default)
+        CancellationToken ct = default, Guid? branchId = null)
     {
         if (!ctx.Has("equipment.read")) return Result<IReadOnlyList<EquipmentDetails>>.Fail(Errors.Forbidden());
+        var branchDenial = BranchScope.ResolveBranchFilter(ctx, branchId, out var effectiveBranch);
+        if (branchDenial is not null) return Result<IReadOnlyList<EquipmentDetails>>.Fail(branchDenial);
         EquipmentStatus? parsed = null;
         if (!string.IsNullOrWhiteSpace(status))
         {
@@ -265,8 +281,8 @@ public sealed class EquipmentService(
         if (loc.Length > 200)
             return Result<IReadOnlyList<EquipmentDetails>>.Fail(Errors.Validation("Location search must be 200 characters or fewer."));
         var rows = string.IsNullOrEmpty(q) && parsed is null && loc.Length == 0
-            ? await equipment.ListByOrgAsync(ctx.OrgId, ct)
-            : await equipment.SearchAsync(ctx.OrgId, q, parsed, loc, ct);
+            ? await equipment.ListByOrgAsync(ctx.OrgId, ct, effectiveBranch)
+            : await equipment.SearchAsync(ctx.OrgId, q, parsed, loc, ct, effectiveBranch);
         return Result<IReadOnlyList<EquipmentDetails>>.Ok(
             rows.OrderBy(e => e.Name).Select(ToDetails).ToList());
     }
@@ -276,8 +292,9 @@ public sealed class EquipmentService(
     {
         if (!ctx.Has("equipment.read")) return Result<IReadOnlyList<MaintenanceOrderDetails>>.Fail(Errors.Forbidden());
         var today = DateOnly.FromDateTime(clock.UtcNow.UtcDateTime);
-        var rows = await orders.ListOverdueAsync(ctx.OrgId, today, 50, ct);
-        var machines = await equipment.ListByOrgAsync(ctx.OrgId, ct);
+        var effectiveBranch = BranchScope.IsScoped(ctx) ? ctx.BranchId : null;
+        var rows = await orders.ListOverdueAsync(ctx.OrgId, today, 50, ct, effectiveBranch);
+        var machines = await equipment.ListByOrgAsync(ctx.OrgId, ct, effectiveBranch);
         var names = machines.ToDictionary(m => m.EquipmentId, m => m.Name);
         return Result<IReadOnlyList<MaintenanceOrderDetails>>.Ok(rows
             .Where(r => names.ContainsKey(r.EquipmentId))
@@ -300,8 +317,9 @@ public sealed class EquipmentService(
         }
         if (dueFrom.HasValue && dueTo.HasValue && dueFrom.Value > dueTo.Value)
             return Result<IReadOnlyList<MaintenanceOrderDetails>>.Fail(Errors.Validation("Due-from must not be after due-to."));
-        var rows = await orders.ListByOrgAsync(ctx.OrgId, parsed, dueFrom, dueTo, 200, ct);
-        var machines = await equipment.ListByOrgAsync(ctx.OrgId, ct);
+        var rows = await orders.ListByOrgAsync(ctx.OrgId, parsed, dueFrom, dueTo, 200, ct,
+            BranchScope.IsScoped(ctx) ? ctx.BranchId : null);
+        var machines = await equipment.ListByOrgAsync(ctx.OrgId, ct, BranchScope.IsScoped(ctx) ? ctx.BranchId : null);
         var names = machines.ToDictionary(m => m.EquipmentId, m => m.Name);
         return Result<IReadOnlyList<MaintenanceOrderDetails>>.Ok(rows
             .Where(r => names.ContainsKey(r.EquipmentId))
@@ -325,6 +343,8 @@ public sealed class EquipmentService(
         var machine = await equipment.GetAsync(equipmentId, ct);
         if (machine is null || machine.OrgId != ctx.OrgId)
             return Result.Fail(Errors.NotFound("equipment", equipmentId.ToString()));
+        var branchDenialLink = BranchScope.RequireBranchAccess(ctx, machine.BranchId);
+        if (branchDenialLink is not null) return Result.Fail(branchDenialLink);
         var asset = await assets.GetAsync(assetId, ct);
         if (asset is null || asset.OrgId != ctx.OrgId || asset.IsDeleted)
             return Result.Fail(Errors.NotFound("asset", assetId.ToString()));
@@ -358,6 +378,8 @@ public sealed class EquipmentService(
         var machine = await equipment.GetAsync(equipmentId, ct);
         if (machine is null || machine.OrgId != ctx.OrgId)
             return Result.Fail(Errors.NotFound("equipment", equipmentId.ToString()));
+        var branchDenialUnlink = BranchScope.RequireBranchAccess(ctx, machine.BranchId);
+        if (branchDenialUnlink is not null) return Result.Fail(branchDenialUnlink);
         if (!await assetLinks.ExistsAsync(ctx.OrgId, equipmentId, assetId, ct))
             return Result.Fail(Errors.NotFound("attachment", assetId.ToString()));
         await assetLinks.RemoveAsync(ctx.OrgId, equipmentId, assetId, ct);
@@ -373,6 +395,8 @@ public sealed class EquipmentService(
         if (!ctx.Has("equipment.read")) return Result<IReadOnlyList<EquipmentAssetDetails>>.Fail(Errors.Forbidden());
         var machine = await equipment.GetAsync(equipmentId, ct);
         if (machine is null || machine.OrgId != ctx.OrgId)
+            return Result<IReadOnlyList<EquipmentAssetDetails>>.Fail(Errors.NotFound("equipment", equipmentId.ToString()));
+        if (!BranchScope.CanAccess(ctx, machine.BranchId))
             return Result<IReadOnlyList<EquipmentAssetDetails>>.Fail(Errors.NotFound("equipment", equipmentId.ToString()));
         var rows = await assetLinks.ListAssetsForEquipmentAsync(ctx.OrgId, equipmentId, ct);
         return Result<IReadOnlyList<EquipmentAssetDetails>>.Ok(rows
@@ -399,6 +423,9 @@ public sealed class EquipmentService(
             return Result.Fail(Errors.NotFound("maintenance", orderId.ToString()));
         if (order.Status != MaintenanceStatus.Open)
             return Result.Fail(Errors.Conflict($"This order is already {order.Status}."));
+        var orderMachine = await equipment.GetAsync(order.EquipmentId, ct);
+        var branchDenialClose = BranchScope.RequireBranchAccess(ctx, orderMachine?.BranchId);
+        if (branchDenialClose is not null) return Result.Fail(branchDenialClose);
 
         note = (note ?? string.Empty).Trim();
         if (note.Length < 3 || note.Length > 1000)

@@ -9,11 +9,9 @@
 // the page's own WebGL/download fallback, so a headless GPU-less runner proves
 // the honest fallback instead of demanding WebGL.
 
-import { readFile } from 'node:fs/promises';
-import path from 'node:path';
 import type { APIRequestContext, Page } from '@playwright/test';
 import { expect, test } from './error-telemetry';
-import { getInboxDir, loginUI, loginWithRetry, seedOrg } from './helpers';
+import { loginUI, loginWithRetry, seedOrg, waitForInboxFileMatching } from './helpers';
 
 const API = process.env.E2E_API_URL ?? 'http://127.0.0.1:5199/api/v1';
 
@@ -199,9 +197,9 @@ async function inviteDentist(
     roleIds: [dentistRole.roleId],
     clinicId,
   });
-  const inbox = await getInboxDir(request);
-  const file = `invite-${invite.invitationId.replace(/-/g, '')}.txt`;
-  const text = await readFile(path.join(inbox, file), 'utf8');
+  const prefix = `invite-${invite.invitationId.replace(/-/g, '')}`;
+  const { file, text } = await waitForInboxFileMatching(request, (name, body) =>
+    name.startsWith(prefix) && /Accept-Token: (\S+)/.test(body) ? body : null);
   const token = /Accept-Token: (\S+)/.exec(text)?.[1];
   if (!token) throw new Error(`No accept token in ${file}`);
   await apiJson(request, session, 'POST', '/invitations/accept', {

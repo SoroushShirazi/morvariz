@@ -88,10 +88,10 @@ test('studio workflow integration: assets, case files, compare, review, back-nav
   const backHref = await page.getByRole('link', { name: 'Back to case' }).getAttribute('href');
   expect(backHref).toBe(`/org/${seed.orgId}/cases/${caseId}`);
   await page.goto(backHref!);
-  await expect(page.getByRole('heading', { name: 'Files' })).toBeVisible({ timeout: 30000 });
+  await expect(page.getByRole('heading', { name: 'Files', exact: true })).toBeVisible({ timeout: 30000 });
 
   // DS-WF-03: Case 360 file opens the exact version in the Studio.
-  const files = page.locator('section', { has: page.getByRole('heading', { name: 'Files' }) });
+  const files = page.locator('section', { has: page.getByRole('heading', { name: 'Files', exact: true }) });
   await files.getByRole('link', { name: 'Studio' }).first().click();
   await expect(page.getByRole('heading', { name: 'Model info' })).toBeVisible({ timeout: 30000 });
 
@@ -102,12 +102,27 @@ test('studio workflow integration: assets, case files, compare, review, back-nav
   // DS-WF-02/05: asset-anchored review note posts and persists per model.
   await page.goto(`/org/${seed.orgId}/studio?caseId=${caseId}&assetId=${v1}`);
   await expect(page.getByRole('heading', { name: 'Model info' })).toBeVisible({ timeout: 30000 });
-  await page.getByRole('heading', { name: 'Review notes' }).scrollIntoViewIfNeeded();
-  await page.getByLabel('Write a review note…').fill('WF review note');
+  const noteHeading = page.getByRole('heading', { name: 'Review notes' });
+  await noteHeading.scrollIntoViewIfNeeded();
+  const noteList = noteHeading.locator('..').locator('ul');
+  const savedNote = noteList.locator('li', { hasText: 'WF review note' });
+  const composer = page.getByLabel('Write a review note…');
+  await composer.fill('WF review note');
+  // The persistence contract is the POST, not any text on the page: asserting
+  // `getByText` could resolve against the composer before the request finished,
+  // and the reload below would then abort the in-flight POST (observed: trace
+  // status -1, no row written, note gone after reload).
+  const posted = page.waitForResponse(
+    (response) =>
+      response.request().method() === 'POST' &&
+      new URL(response.url()).pathname.endsWith(`/cases/${caseId}/notes`),
+  );
   await page.getByRole('button', { name: 'Post note' }).click();
-  await expect(page.getByText('WF review note')).toBeVisible({ timeout: 15000 });
+  expect((await posted).status(), 'review note POST').toBe(201);
+  await expect(savedNote).toBeVisible({ timeout: 15000 });
+  await expect(composer).toHaveValue('');
   await page.reload();
-  await expect(page.getByText('WF review note')).toBeVisible({ timeout: 15000 });
+  await expect(savedNote).toBeVisible({ timeout: 15000 });
 
   expect(errors, 'console pageerrors').toEqual([]);
 });

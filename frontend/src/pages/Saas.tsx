@@ -12,7 +12,7 @@ import type { Dict } from '../i18n/strings';
 import { formatCount, formatDateTime } from '../i18n/format';
 import {
   Button, ConfirmDialog, Empty, ErrorBox, Field, Page, Pill, SecondaryButton, Section, SegmentedControl, Select,
-  Skeleton, StatusText, TextInput, useMutation,
+  Skeleton, StatusText, TableCaption, TextInput, useMutation,
 } from '../components/ui';
 import { useApi } from '../components/useApi';
 
@@ -133,6 +133,13 @@ function isMissing(error: unknown): boolean {
   return error instanceof ApiError && error.problem.status === 404;
 }
 
+/** A 403 from a SaaS endpoint is a permission denial, never a generic fetch
+ *  failure. Callers render the denied copy inside an Empty instead of an
+ *  ErrorBox. */
+function isForbidden(error: unknown): boolean {
+  return error instanceof ApiError && error.problem.status === 403;
+}
+
 function SubscriptionTab({ orgId }: { orgId: string }) {
   const { t, lang } = useLang();
   const tenant = useApi<Tenant>(`/orgs/${orgId}/saas/tenant`);
@@ -176,7 +183,7 @@ function SubscriptionTab({ orgId }: { orgId: string }) {
   if (isMissing(tenant.error) && !tenant.data) {
     return (
       <Section title={t.sa_subscription}>
-        <Empty>{t.sa_notProvisioned}</Empty>
+        <Empty title={t.sa_subscription}>{t.sa_notProvisioned}</Empty>
         <form onSubmit={provision} className="mt-3">
           <Button type="submit" disabled={mutation.busy}>{t.sa_provision}</Button>
         </form>
@@ -261,18 +268,18 @@ function SubscriptionTab({ orgId }: { orgId: string }) {
             />
           ) : null}
         </>
-      ) : <Empty>{t.sa_noSubscription}</Empty>}
+      ) : <Empty title={t.sa_subscription}>{t.sa_noSubscription}</Empty>}
 
       <p className="mb-1.5 text-xs font-semibold st-mute">{t.sa_pendingChanges}</p>
       {changes.error ? <ErrorBox error={changes.error} onRetry={changes.refresh} /> : changes.loading && !changes.data ? <Skeleton lines={1} /> : (changes.data ?? []).length === 0 ? (
-        <p className="mb-3 text-xs st-faint">{t.sa_noPendingChanges}</p>
+        <Empty title={t.sa_pendingChanges}>{t.sa_noPendingChanges}</Empty>
       ) : (
         <ul className="mb-3 grid gap-1.5">
           {(changes.data ?? []).map((c) => (
             <li key={c.requestId} className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs">
               <span className="min-w-0"><span className="tnum font-semibold" dir="ltr">{c.fromPlanCode} → {c.toPlanCode}</span> · {c.effectiveMode === 'Immediate' ? t.sa_immediate : t.sa_atPeriodEnd}</span>
               <span className="flex items-center gap-2">
-                <Pill tone={saasTone(c.status)}>{c.status}</Pill>
+                <Pill tone={saasTone(c.status)}><StatusText code={c.status} /></Pill>
                 {c.status === 'Pending' ? <SecondaryButton type="button" className="text-[0.68rem]" onClick={() => void cancelRequest(c.requestId)}>{t.sa_cancelRequest}</SecondaryButton> : null}
               </span>
             </li>
@@ -365,7 +372,7 @@ function PlansTab({ orgId }: { orgId: string }) {
     <Section title={t.sa_plans} hint={t.sa_entitlementNote}>
       {mutation.error ? <div className="mb-2"><ErrorBox error={mutation.error} /></div> : null}
       {notice ? <p className="mb-2 text-xs font-semibold" style={{ color: 'var(--ok)' }}>{notice}</p> : null}
-      {(catalog.data ?? []).length === 0 ? <Empty>{t.empty}</Empty> : (
+      {(catalog.data ?? []).length === 0 ? <Empty title={t.sa_plans}>{t.empty}</Empty> : (
         <ul className="grid gap-2 lg:grid-cols-3">
           {(catalog.data ?? []).map((p) => {
             const isCurrent = current.data?.planCode === p.code;
@@ -373,7 +380,7 @@ function PlansTab({ orgId }: { orgId: string }) {
               <li key={p.code} className="min-w-0 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-1)]">
                 <div className="flex items-center justify-between gap-2">
                   <span className="min-w-0 truncate text-sm font-semibold">{p.displayName}</span>
-                  {isCurrent ? <Pill tone="ok">{t.sa_status}</Pill> : <span className="tnum text-[0.68rem] st-faint" dir="ltr">{p.code}</span>}
+                  {isCurrent ? <Pill tone="ok">{t.sa_currentPlan}</Pill> : <span className="tnum text-[0.68rem] st-faint" dir="ltr">{p.code}</span>}
                 </div>
                 {p.description ? <p className="mt-1 text-xs st-faint">{p.description}</p> : null}
                 <PriceList plan={p} />
@@ -454,7 +461,15 @@ function BillingTab({ orgId }: { orgId: string }) {
   }
 
   if (billing.loading && !billing.data) return <Section title={t.sa_billing}><Skeleton lines={3} /></Section>;
-  if (billing.error && !billing.data) return <Section title={t.sa_billing}><ErrorBox error={billing.error} onRetry={billing.refresh} /></Section>;
+  if (billing.error && !billing.data) return (
+    <Section title={t.sa_billing}>
+      {isForbidden(billing.error) ? (
+        <Empty title={t.sa_billing}>{t.errForbidden}</Empty>
+      ) : (
+        <ErrorBox error={billing.error} onRetry={billing.refresh} />
+      )}
+    </Section>
+  );
   if (!billing.data) return <Section title={t.sa_billing}><Skeleton lines={3} /></Section>;
   const data = billing.data;
   return (
@@ -511,9 +526,10 @@ function BillingTab({ orgId }: { orgId: string }) {
       ) : null}
 
       <p className="mb-1.5 text-xs font-semibold st-mute">{t.sa_paymentHistory}</p>
-      {data.payments.length === 0 ? <p className="mb-3 text-xs st-faint">{t.sa_noPayments}</p> : (
-        <div className="table-scroll mb-3 overflow-x-auto">
+      {data.payments.length === 0 ? <Empty title={t.sa_paymentHistory}>{t.sa_noPayments}</Empty> : (
+        <div className="table-scroll mb-3 overflow-x-auto" role="region" tabIndex={0} aria-label={t.sa_paymentHistory}>
           <table className="w-full min-w-[520px] text-sm">
+            <TableCaption>{t.sa_paymentHistory}</TableCaption>
             <thead><tr>
               <th scope="col" className="px-2 py-2 text-start font-semibold">{t.sa_amount}</th>
               <th scope="col" className="px-2 py-2 text-start font-semibold">{t.sa_kind}</th>
@@ -525,7 +541,7 @@ function BillingTab({ orgId }: { orgId: string }) {
                 <tr key={p.paymentId} className="border-t border-[var(--border)]">
                   <td className="tnum px-2 py-2 font-semibold" dir="ltr">{money(p.amount, p.currency, lang)}</td>
                   <td className="px-2 py-2">{p.kind}</td>
-                  <td className="px-2 py-2"><Pill tone={saasTone(p.status)}>{p.status}</Pill></td>
+                  <td className="px-2 py-2"><Pill tone={saasTone(p.status)}><StatusText code={p.status} /></Pill></td>
                   <td className="tnum px-2 py-2 text-xs" dir="ltr">{formatDateTime(p.occurredAtUtc, lang)}</td>
                 </tr>
               ))}
@@ -535,7 +551,7 @@ function BillingTab({ orgId }: { orgId: string }) {
       )}
 
       <p className="mb-1.5 text-xs font-semibold st-mute">{t.sa_checkouts}</p>
-      {data.checkouts.length === 0 ? <p className="text-xs st-faint">{t.empty}</p> : (
+      {data.checkouts.length === 0 ? <Empty title={t.sa_checkouts}>{t.empty}</Empty> : (
         <ul className="grid gap-1.5">
           {data.checkouts.map((c) => (
             <li key={c.checkoutId} className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs">
@@ -562,8 +578,16 @@ function EntitlementsTab({ orgId }: { orgId: string }) {
   const { t } = useLang();
   const list = useApi<Entitlement[]>(`/orgs/${orgId}/saas/entitlements`);
   if (list.loading && !list.data) return <Section title={t.sa_entitlements} hint={t.sa_entitlementNote}><Skeleton lines={5} /></Section>;
-  if (list.error && !list.data) return <Section title={t.sa_entitlements} hint={t.sa_entitlementNote}><ErrorBox error={list.error} onRetry={list.refresh} /></Section>;
-  if ((list.data ?? []).length === 0) return <Section title={t.sa_entitlements} hint={t.sa_entitlementNote}><Empty>{t.empty}</Empty></Section>;
+  if (list.error && !list.data) return (
+    <Section title={t.sa_entitlements} hint={t.sa_entitlementNote}>
+      {isForbidden(list.error) ? (
+        <Empty title={t.sa_entitlements}>{t.errForbidden}</Empty>
+      ) : (
+        <ErrorBox error={list.error} onRetry={list.refresh} />
+      )}
+    </Section>
+  );
+  if ((list.data ?? []).length === 0) return <Section title={t.sa_entitlements} hint={t.sa_entitlementNote}><Empty title={t.sa_entitlements}>{t.empty}</Empty></Section>;
   return (
     <Section title={t.sa_entitlements} hint={t.sa_entitlementNote}>
       {list.error ? <div className="mb-2"><ErrorBox error={list.error} onRetry={list.refresh} /></div> : null}
@@ -587,7 +611,15 @@ function UsageTab({ orgId }: { orgId: string }) {
   const list = useApi<Meter[]>(`/orgs/${orgId}/saas/usage`);
   const quota = useApi<Quota>(`/orgs/${orgId}/saas/quota`);
   if (list.loading && !list.data) return <Section title={t.sa_usage} hint={t.sa_usageHint}><Skeleton lines={5} /></Section>;
-  if (list.error && !list.data) return <Section title={t.sa_usage} hint={t.sa_usageHint}><ErrorBox error={list.error} onRetry={list.refresh} /></Section>;
+  if (list.error && !list.data) return (
+    <Section title={t.sa_usage} hint={t.sa_usageHint}>
+      {isForbidden(list.error) ? (
+        <Empty title={t.sa_usage}>{t.errForbidden}</Empty>
+      ) : (
+        <ErrorBox error={list.error} onRetry={list.refresh} />
+      )}
+    </Section>
+  );
   const rows = quota.data?.meters ?? [];
   const q = (key: string) => rows.find((r) => r.meterKey === key);
   const statusLabel = (status: string) => status === 'limit-reached' ? t.sa_usageLimitReached
@@ -644,9 +676,16 @@ function ExportsTab({ orgId }: { orgId: string }) {
           <Button type="submit" disabled={mutation.busy}>{t.sa_request}</Button>
         </div>
       </form>
-      {list.loading && !list.data ? <Skeleton lines={3} /> : list.error && !list.data ? <ErrorBox error={list.error} onRetry={list.refresh} /> : (list.data ?? []).length === 0 ? <Empty>{t.sa_noExports}</Empty> : (
-        <div className="table-scroll max-h-[60vh] overflow-y-auto">
+      {list.loading && !list.data ? <Skeleton lines={3} /> : list.error && !list.data ? (
+        isForbidden(list.error) ? (
+          <Empty title={t.sa_exports}>{t.errForbidden}</Empty>
+        ) : (
+          <ErrorBox error={list.error} onRetry={list.refresh} />
+        )
+      ) : (list.data ?? []).length === 0 ? <Empty title={t.sa_exports}>{t.sa_noExports}</Empty> : (
+        <div className="table-scroll max-h-[60vh] overflow-y-auto" role="region" tabIndex={0} aria-label={t.sa_exports}>
           <table className="w-full min-w-[560px] text-sm">
+            <TableCaption>{t.sa_exports}</TableCaption>
             <thead><tr>
               <th scope="col" className="px-3 py-2.5 text-start font-semibold">{t.sa_scope}</th>
               <th scope="col" className="px-3 py-2.5 text-start font-semibold">{t.sa_status}</th>
@@ -694,7 +733,7 @@ function PlatformTab() {
     const ok = await mutation.run(() => api(`/platform/saas/plan-change-requests/${requestId}/decision`, {
       method: 'POST', body: JSON.stringify({ approve, note: null }),
     }), () => { pending.refresh(); overview.refresh(); });
-    if (ok) setNotice(t.sa_requestSubmitted);
+    if (ok) setNotice(t.sa_decisionSaved);
   }
   async function publish(event: FormEvent) {
     event.preventDefault();
@@ -709,7 +748,7 @@ function PlatformTab() {
         storageLimitBytes: null, effectiveFromUtc: null,
       }),
     }));
-    if (ok) setNotice(t.sa_status);
+    if (ok) setNotice(t.sa_pricePublished);
   }
 
   return (
@@ -725,9 +764,10 @@ function PlatformTab() {
               <StatTile label={t.sa_billingEvents} value={formatCount(overview.data.recentBillingEvents, lang)} tone="mute" />
               <StatTile label={t.sa_contractedMonthly} value={overview.data.revenue.contractedMonthly.length === 0 ? t.sa_notConfigured : overview.data.revenue.contractedMonthly.map((c) => money(c.amount, c.currency, lang)).join(' · ')} />
             </div>
-            {overview.data.tenants.length === 0 ? <Empty>{t.sa_noTenants}</Empty> : (
-              <div className="table-scroll overflow-x-auto">
+            {overview.data.tenants.length === 0 ? <Empty title={t.sa_platformTenants}>{t.sa_noTenants}</Empty> : (
+              <div className="table-scroll overflow-x-auto" role="region" tabIndex={0} aria-label={t.sa_platformTenants}>
                 <table className="w-full min-w-[720px] text-sm">
+                  <TableCaption>{t.sa_platformTenants}</TableCaption>
                   <thead><tr>
                     <th scope="col" className="px-2 py-2 text-start font-semibold">{t.organization}</th>
                     <th scope="col" className="px-2 py-2 text-start font-semibold">{t.sa_plan}</th>
@@ -739,7 +779,7 @@ function PlatformTab() {
                       <tr key={row.orgId} className="border-t border-[var(--border)]">
                         <td className="min-w-0 truncate px-2 py-2">{row.displayName}</td>
                         <td className="tnum px-2 py-2" dir="ltr">{row.planCode ?? '—'}</td>
-                        <td className="px-2 py-2">{row.subscriptionStatus ? <Pill tone={saasTone(row.subscriptionStatus)}>{row.subscriptionStatus}</Pill> : '—'}</td>
+                        <td className="px-2 py-2">{row.subscriptionStatus ? <Pill tone={saasTone(row.subscriptionStatus)}><StatusText code={row.subscriptionStatus} /></Pill> : '—'}</td>
                         <td className="tnum px-2 py-2" dir="ltr">{row.priceAmount != null && row.currency ? money(row.priceAmount, row.currency, lang) : '—'}</td>
                       </tr>
                     ))}
@@ -753,13 +793,13 @@ function PlatformTab() {
       </Section>
 
       <Section title={t.sa_pendingApprovals} hint={t.sa_pendingApprovalsHint}>
-        {pending.error ? <ErrorBox error={pending.error} onRetry={pending.refresh} /> : pending.loading && !pending.data ? <Skeleton lines={2} /> : (pending.data ?? []).length === 0 ? <p className="text-xs st-faint">{t.sa_noPendingChanges}</p> : (
+        {pending.error ? <ErrorBox error={pending.error} onRetry={pending.refresh} /> : pending.loading && !pending.data ? <Skeleton lines={2} /> : (pending.data ?? []).length === 0 ? <Empty title={t.sa_pendingApprovals}>{t.sa_noPendingChanges}</Empty> : (
           <ul className="grid gap-1.5">
             {(pending.data ?? []).map((c) => (
               <li key={c.requestId} className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs">
                 <span className="min-w-0">
                   <span className="tnum font-semibold" dir="ltr">{c.fromPlanCode} → {c.toPlanCode}</span>
-                  {' · '}{c.effectiveMode}{' · '}{c.reason}
+                  {' · '}{c.effectiveMode === 'Immediate' ? t.sa_immediate : c.effectiveMode === 'NextCycle' ? t.sa_atPeriodEnd : c.effectiveMode}{' · '}{c.reason}
                   <span className="tnum ms-2 st-faint" dir="ltr" title={c.orgId}>{c.orgId.slice(0, 8)}</span>
                 </span>
                 <span className="flex items-center gap-2">
@@ -797,12 +837,12 @@ function PlatformTab() {
       </Section>
 
       <Section title={t.sa_billingEvents} hint={t.sa_billingEventsHint}>
-        {events.error ? <ErrorBox error={events.error} onRetry={events.refresh} /> : events.loading && !events.data ? <Skeleton lines={2} /> : (events.data ?? []).length === 0 ? <p className="text-xs st-faint">{t.empty}</p> : (
+        {events.error ? <ErrorBox error={events.error} onRetry={events.refresh} /> : events.loading && !events.data ? <Skeleton lines={2} /> : (events.data ?? []).length === 0 ? <Empty title={t.sa_billingEvents}>{t.empty}</Empty> : (
           <ul className="grid gap-1">
             {(events.data ?? []).map((e) => (
               <li key={e.providerEventId} className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-2 py-1.5 text-xs">
                 <span className="tnum min-w-0 truncate" dir="ltr">{e.eventType}</span>
-                <span className="flex items-center gap-2"><Pill tone={saasTone(e.status)}>{e.status}</Pill><span className="tnum st-faint" dir="ltr">{formatDateTime(e.receivedAtUtc, lang)}</span></span>
+                <span className="flex items-center gap-2"><Pill tone={saasTone(e.status)}><StatusText code={e.status} /></Pill><span className="tnum st-faint" dir="ltr">{formatDateTime(e.receivedAtUtc, lang)}</span></span>
               </li>
             ))}
           </ul>

@@ -7,6 +7,7 @@ using DentalLab.Api.Errors;
 using DomainErrors = DentalLab.Domain.Common.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.Query;
 using DentalLab.Application.Catalog;
 using DentalLab.Application.Crm;
 using DentalLab.Domain.Common;
@@ -27,14 +28,14 @@ public static class CrmEndpoints
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
                 if (!Query.BoolQuery.TryParse(includeInactive, false, out var includeInactiveValue))
                     return Fail(DomainErrors.Validation("includeInactive must be true, false, 1, or 0."), http);
-                var query = new Crm.ClinicQuery(q, includeInactiveValue, page <= 0 ? 1 : page,
-                    pageSize is < 1 or > 200 ? 50 : pageSize);
+                (page, pageSize) = Paged.Of(page, pageSize);
+                var query = new Crm.ClinicQuery(q, includeInactiveValue, page, pageSize);
                 var items = await service.SearchClinicsAsync(ctx, query.Q, query.IncludeInactive,
                     query.Page, query.PageSize, ct);
                 if (items.IsFailure) return Fail(items.Error, http);
                 var total = await service.CountClinicsAsync(ctx, query.Q, query.IncludeInactive, ct);
                 return total.IsSuccess
-                    ? Results.Ok(new { items = items.Value, total = total.Value })
+                    ? Results.Ok(Paged.Of(items.Value, total.Value, page, pageSize))
                     : Fail(total.Error, http);
             })
             .WithName("SearchClinics").RequireAuthorization("perm:crm.read")
@@ -75,11 +76,13 @@ public static class CrmEndpoints
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
                 if (!Query.BoolQuery.TryParse(includeInactive, false, out var includeInactiveValue))
                     return Fail(DomainErrors.Validation("includeInactive must be true, false, 1, or 0."), http);
-                var query = new Crm.CatalogQuery(q, category, includeInactiveValue, page <= 0 ? 1 : page,
-                    pageSize is < 1 or > 200 ? 50 : pageSize);
+                (page, pageSize) = Paged.Of(page, pageSize);
+                var query = new Crm.CatalogQuery(q, category, includeInactiveValue, page, pageSize);
                 var outcome = await service.SearchItemsAsync(ctx, query.Q, query.Category,
                     query.IncludeInactive, query.Page, query.PageSize, ct);
-                return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
+                return outcome.IsSuccess
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
+                    : Fail(outcome.Error, http);
             })
             .WithName("SearchCatalogItems").RequireAuthorization("perm:catalog.read")
             .AddEndpointFilter<ValidationFilter<Crm.CatalogQuery>>();

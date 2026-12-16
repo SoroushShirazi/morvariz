@@ -8,13 +8,16 @@ using DentalLab.Application.AI;
 using DentalLab.Application.Audit;
 using DentalLab.Application.Cases;
 using DentalLab.Application.Cases.Ports;
+using DentalLab.Application.Crm.Ports;
 using DentalLab.Application.Files;
 using DentalLab.Application.Identity;
 using DentalLab.Application.Identity.Ports;
 using DentalLab.Application.Intake.Ports;
 using DentalLab.Domain.Cases;
 using DentalLab.Domain.Common;
+using DentalLab.Domain.Crm;
 using DentalLab.Domain.Intake;
+using DentalLab.Domain.Organization;
 
 namespace DentalLab.Application.Intake;
 
@@ -106,7 +109,8 @@ public sealed class IntakeReviewService(
                 CanReview: ctx.Has("cases.update"),
                 CanAccept: ctx.Has("orders.approve"),
                 CanClarify: ctx.Has("cases.update"),
-                CanViewAssets: ctx.Has("assets.read"))));
+                CanViewAssets: ctx.Has("assets.read"),
+                CanDownloadAssets: ctx.Has("assets.download"))));
     }
 
     public async Task<Result> AnalyzeAsync(
@@ -450,15 +454,29 @@ public sealed class IntakeReviewService(
 public sealed class PortalIntakeService(
     ICaseStore cases,
     ICaseIntakeStore store,
+    ICustomerAccountStore customerAccounts,
+    IOrganizationStore orgs,
     IAuditWriter audit,
     IUnitOfWork uow,
     IClock clock)
 {
+    private async Task<Result> EnsurePortalReadAsync(MembershipContext ctx, Guid clinicId, bool write, CancellationToken ct)
+    {
+        var status = (await customerAccounts.GetByClinicAsync(ctx.OrgId, clinicId, ct))?.Status;
+        if (!CustomerAccountPolicy.AllowsPortalRead(status))
+            return Result.Fail(Errors.Forbidden("This customer account is closed. Contact the laboratory for assistance."));
+        if (write && !CustomerAccountPolicy.AllowsPortalWrite(status))
+            return Result.Fail(Errors.Forbidden("This customer account is read-only. New orders, messages and uploads are disabled."));
+        return Result.Ok();
+    }
+
     public async Task<Result<PortalIntakeView>> GetMyAsync(
         MembershipContext ctx, Guid caseId, CancellationToken ct = default)
     {
         if (!ctx.Has("portal.read") || ctx.PortalClinicId is null)
             return Result<PortalIntakeView>.Fail(Errors.Forbidden());
+        var gate = await EnsurePortalReadAsync(ctx, ctx.PortalClinicId.Value, write: false, ct);
+        if (gate.IsFailure) return Result<PortalIntakeView>.Fail(gate.Error);
         var kase = await cases.GetAsync(caseId, ct);
         if (kase is null || kase.OrgId != ctx.OrgId || kase.ClinicId != ctx.PortalClinicId.Value)
             return Result<PortalIntakeView>.Fail(Errors.NotFound("case", caseId.ToString()));
@@ -477,9 +495,16 @@ public sealed class PortalIntakeService(
     {
         if (!ctx.Has("portal.read") || ctx.PortalClinicId is null)
             return Result.Fail(Errors.Forbidden());
+        var gate = await EnsurePortalReadAsync(ctx, ctx.PortalClinicId.Value, write: true, ct);
+        if (gate.IsFailure) return Result.Fail(gate.Error);
+        var org = await orgs.GetAsync(ctx.OrgId, ct);
+        if (org is null || org.Status != OrgStatus.Active)
+            return Result.Fail(Errors.Forbidden("This organization is suspended; writes are blocked."));
         var kase = await cases.GetAsync(caseId, ct);
         if (kase is null || kase.OrgId != ctx.OrgId || kase.ClinicId != ctx.PortalClinicId.Value)
             return Result.Fail(Errors.NotFound("case", caseId.ToString()));
+        if (kase.Status is CaseStatus.Completed or CaseStatus.Cancelled or CaseStatus.Rejected)
+            return Result.Fail(Errors.Conflict("This case is closed; clarifications can no longer be answered."));
         var clarification = await store.GetClarificationAsync(ctx.OrgId, caseId, clarificationId, ct);
         if (clarification is null)
             return Result.Fail(Errors.NotFound("clarification", clarificationId.ToString()));

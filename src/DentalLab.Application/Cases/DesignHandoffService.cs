@@ -226,12 +226,12 @@ public sealed class DesignHandoffService(
             Detail = $"v{assetVersion}{(task is null ? " (incoming)" : $" → {task.Title}")}",
             CreatedAtUtc = clock.UtcNow
         }, ct);
-        await partnerEvents.FanOutAsync(ctx.OrgId,
-            Domain.Integration.PartnerEventTypes.HandoffCreated, $"handoff:{handoff.HandoffId:N}", kase.CaseNumber,
-            System.Text.Json.JsonSerializer.Serialize(new { caseNumber = kase.CaseNumber, assetVersion }), ct);
         try { await uow.SaveChangesAsync(ct); }
         catch (ConcurrencyConflictException)
         { return Result<HandoffDetails>.Fail(Errors.Conflict("Handoff changed concurrently; refresh and retry.")); }
+        await partnerEvents.FanOutAsync(ctx.OrgId,
+            Domain.Integration.PartnerEventTypes.HandoffCreated, $"handoff:{handoff.HandoffId:N}", kase.CaseNumber,
+            System.Text.Json.JsonSerializer.Serialize(new { caseNumber = kase.CaseNumber, assetVersion }), ct);
         await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "handoff.created",
             "case", caseId.ToString(), "success", detail: $"v{assetVersion}", ct: ct);
         return Result<HandoffDetails>.Ok(ToDetails(handoff));

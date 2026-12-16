@@ -178,7 +178,6 @@ export function AcceptInvitePage() {
               name="username"
               required
               disabled={busy}
-              autoFocus={token.trim().length > 0}
               aria-invalid={touched && !userName.trim()}
               aria-describedby={showGate ? gateId : undefined}
               className="aria-invalid:border-[var(--err)]"

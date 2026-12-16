@@ -891,6 +891,10 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                     b.Property<DateOnly?>("DueDate")
                         .HasColumnType("date");
 
+                    b.Property<string>("IdempotencyKey")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
                     b.Property<string>("Notes")
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(2000)");
@@ -944,6 +948,11 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("OrgId", "DueDate")
                         .HasDatabaseName("IX_Case_Org_Due");
+
+                    b.HasIndex("OrgId", "IdempotencyKey")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Case_Org_Key")
+                        .HasFilter("[IdempotencyKey] IS NOT NULL");
 
                     b.HasIndex("OrgId", "Status")
                         .HasDatabaseName("IX_Case_Org_Status");
@@ -1030,7 +1039,7 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
 
                     b.HasKey("PinId");
 
-                    b.HasIndex("CaseId")
+                    b.HasIndex("OrgId", "CaseId")
                         .IsUnique()
                         .HasDatabaseName("UX_CaseDesignPin_Case");
 
@@ -5570,6 +5579,10 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                     b.Property<DateOnly?>("DueDate")
                         .HasColumnType("date");
 
+                    b.Property<string>("IdempotencyKey")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
                     b.Property<string>("InvoiceNumber")
                         .IsRequired()
                         .HasMaxLength(32)
@@ -5610,6 +5623,11 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("OrgId", "ClinicId")
                         .HasDatabaseName("IX_Invoice_Org_Clinic");
+
+                    b.HasIndex("OrgId", "IdempotencyKey")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Invoice_Org_Key")
+                        .HasFilter("[IdempotencyKey] IS NOT NULL");
 
                     b.HasIndex("OrgId", "InvoiceNumber")
                         .IsUnique()
@@ -11550,8 +11568,8 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<decimal>("Amount")
-                        .HasPrecision(18, 4)
-                        .HasColumnType("decimal(18,4)");
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
 
                     b.Property<int?>("BranchLimit")
                         .HasColumnType("int");
@@ -11637,8 +11655,8 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<decimal>("Amount")
-                        .HasPrecision(18, 4)
-                        .HasColumnType("decimal(18,4)");
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
 
                     b.Property<Guid?>("CheckoutId")
                         .HasColumnType("uniqueidentifier");
@@ -11778,8 +11796,8 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<decimal>("Amount")
-                        .HasPrecision(18, 4)
-                        .HasColumnType("decimal(18,4)");
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
 
                     b.Property<int?>("BranchLimit")
                         .HasColumnType("int");
@@ -11897,8 +11915,8 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                         .HasColumnType("nvarchar(64)");
 
                     b.Property<decimal?>("PriceAmount")
-                        .HasPrecision(18, 4)
-                        .HasColumnType("decimal(18,4)");
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
 
                     b.Property<string>("ProviderRef")
                         .HasMaxLength(200)
@@ -14059,10 +14077,10 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                     b.HasIndex("TenantId", "IdempotencyKey")
                         .IsUnique();
 
-                    b.HasIndex("State", "NextAttemptUtc", "NotBeforeUtc")
+                    b.HasIndex("TenantId", "State", "NextAttemptUtc", "NotBeforeUtc")
                         .HasDatabaseName("IX_Jobs_Due");
 
-                    b.HasIndex("State", "Priority", "CreatedAtUtc")
+                    b.HasIndex("TenantId", "State", "Priority", "CreatedAtUtc")
                         .HasDatabaseName("IX_Jobs_Priority");
 
                     b.ToTable("JobQueueItems", "platform");
@@ -14130,7 +14148,7 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                     b.HasIndex("EventId")
                         .IsUnique();
 
-                    b.HasIndex("DispatchedAtUtc", "NextAttemptUtc", "CreatedAtUtc")
+                    b.HasIndex("TenantId", "DispatchedAtUtc", "NextAttemptUtc", "CreatedAtUtc")
                         .HasDatabaseName("IX_Outbox_Pending")
                         .HasFilter("[DispatchedAtUtc] IS NULL AND [IsDeadLetter] = 0");
 

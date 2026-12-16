@@ -69,7 +69,8 @@ public sealed class StockLocationStore(OperationsDbContext db) : IStockLocationS
     {
         var q = db.StockLocations.IgnoreQueryFilters().AsNoTracking().Where(l => l.OrgId == orgId);
         if (isActive.HasValue) q = q.Where(l => l.IsActive == isActive.Value);
-        return q.OrderBy(l => l.Name).ToListAsync(ct);
+        // Master data (dozens of rows): hard cap instead of open-ended growth.
+        return q.OrderBy(l => l.Name).Take(1000).ToListAsync(ct);
     }
 
     public Task<bool> NameExistsAsync(Guid orgId, string name, CancellationToken ct = default) =>
@@ -104,14 +105,14 @@ public sealed class StockMovementStore(OperationsDbContext db) : IStockMovementS
     ];
 
     public Task<StockMovement?> GetAsync(Guid movementId, CancellationToken ct = default) =>
-        db.StockMovements.IgnoreQueryFilters().FirstOrDefaultAsync(m => m.MovementId == movementId, ct);
+        db.StockMovements.IgnoreQueryFilters().AsNoTracking().FirstOrDefaultAsync(m => m.MovementId == movementId, ct);
 
     public Task<bool> LotReceivedAsync(Guid orgId, Guid itemId, string lot, CancellationToken ct = default) =>
         db.StockMovements.IgnoreQueryFilters().AsNoTracking().AnyAsync(
             m => m.OrgId == orgId && m.ItemId == itemId && m.Type == StockMovementType.Receipt && m.Lot == lot, ct);
 
     public Task<StockMovement?> FindByOpKeyAsync(Guid orgId, string opKey, CancellationToken ct = default) =>
-        db.StockMovements.IgnoreQueryFilters()
+        db.StockMovements.IgnoreQueryFilters().AsNoTracking()
             .FirstOrDefaultAsync(m => m.OrgId == orgId && m.OpKey == opKey, ct);
 
     public async Task<List<StockMovement>> ListAsync(Guid orgId, Guid? itemId, Guid? locationId,
@@ -258,7 +259,7 @@ public sealed class ReservationStore(OperationsDbContext db) : IReservationStore
         db.Reservations.IgnoreQueryFilters().FirstOrDefaultAsync(r => r.ReservationId == reservationId, ct);
 
     public Task<Reservation?> FindByOpKeyAsync(Guid orgId, string opKey, CancellationToken ct = default) =>
-        db.Reservations.IgnoreQueryFilters()
+        db.Reservations.IgnoreQueryFilters().AsNoTracking()
             .FirstOrDefaultAsync(r => r.OrgId == orgId && r.OpKey == opKey, ct);
 
     public async Task<ReservationPage> SearchAsync(Guid orgId, Guid? itemId, Guid? caseId, Guid? taskId,
@@ -302,7 +303,11 @@ public sealed class ReservationStore(OperationsDbContext db) : IReservationStore
 
     public Task UpdateAsync(Reservation reservation, CancellationToken ct = default)
     {
-        db.Reservations.Update(reservation);
+        var tracked = db.Reservations.Local.FirstOrDefault(x => x.ReservationId == reservation.ReservationId);
+        if (tracked is not null && !ReferenceEquals(tracked, reservation))
+            db.Entry(tracked).CurrentValues.SetValues(reservation);
+        else if (db.Entry(reservation).State == EntityState.Detached)
+            db.Reservations.Update(reservation);
         return Task.CompletedTask;
     }
 }
@@ -361,13 +366,18 @@ public sealed class InventoryUnitConversionStore(OperationsDbContext db) : IInve
 
     public Task UpdateAsync(InventoryUnitConversion conversion, CancellationToken ct = default)
     {
-        if (db.Entry(conversion).State == EntityState.Detached) db.InventoryUnitConversions.Update(conversion);
+        var tracked = db.InventoryUnitConversions.Local.FirstOrDefault(x => x.ConversionId == conversion.ConversionId);
+        if (tracked is not null && !ReferenceEquals(tracked, conversion))
+            db.Entry(tracked).CurrentValues.SetValues(conversion);
+        else if (db.Entry(conversion).State == EntityState.Detached)
+            db.InventoryUnitConversions.Update(conversion);
         return Task.CompletedTask;
     }
 
     public Task DeleteAsync(InventoryUnitConversion conversion, CancellationToken ct = default)
     {
-        db.InventoryUnitConversions.Remove(conversion);
+        var tracked = db.InventoryUnitConversions.Local.FirstOrDefault(x => x.ConversionId == conversion.ConversionId);
+        db.InventoryUnitConversions.Remove(tracked ?? conversion);
         return Task.CompletedTask;
     }
 }
@@ -379,7 +389,7 @@ public sealed class InventoryLotStore(OperationsDbContext db) : IInventoryLotSto
 
     public Task<InventoryLot?> GetByNumberAsync(Guid orgId, Guid itemId, string lotNumber,
         CancellationToken ct = default) =>
-        db.InventoryLots.IgnoreQueryFilters()
+        db.InventoryLots.IgnoreQueryFilters().AsNoTracking()
             .FirstOrDefaultAsync(l => l.OrgId == orgId && l.ItemId == itemId && l.LotNumber == lotNumber, ct);
 
     public async Task<LotPage> SearchAsync(Guid orgId, Guid? itemId, string? status, string? query,
@@ -426,7 +436,11 @@ public sealed class InventoryLotStore(OperationsDbContext db) : IInventoryLotSto
 
     public Task UpdateAsync(InventoryLot lot, CancellationToken ct = default)
     {
-        if (db.Entry(lot).State == EntityState.Detached) db.InventoryLots.Update(lot);
+        var tracked = db.InventoryLots.Local.FirstOrDefault(x => x.LotId == lot.LotId);
+        if (tracked is not null && !ReferenceEquals(tracked, lot))
+            db.Entry(tracked).CurrentValues.SetValues(lot);
+        else if (db.Entry(lot).State == EntityState.Detached)
+            db.InventoryLots.Update(lot);
         return Task.CompletedTask;
     }
 }
@@ -437,7 +451,7 @@ public sealed class MaterialIssueStore(OperationsDbContext db) : IMaterialIssueS
         db.MaterialIssues.IgnoreQueryFilters().FirstOrDefaultAsync(i => i.IssueId == issueId, ct);
 
     public Task<MaterialIssue?> FindByOpKeyAsync(Guid orgId, string opKey, CancellationToken ct = default) =>
-        db.MaterialIssues.IgnoreQueryFilters()
+        db.MaterialIssues.IgnoreQueryFilters().AsNoTracking()
             .FirstOrDefaultAsync(i => i.OrgId == orgId && i.OpKey == opKey, ct);
 
     public async Task<MaterialIssuePage> SearchAsync(Guid orgId, Guid? itemId, Guid? lotId,
@@ -465,7 +479,11 @@ public sealed class MaterialIssueStore(OperationsDbContext db) : IMaterialIssueS
 
     public Task UpdateAsync(MaterialIssue issue, CancellationToken ct = default)
     {
-        if (db.Entry(issue).State == EntityState.Detached) db.MaterialIssues.Update(issue);
+        var tracked = db.MaterialIssues.Local.FirstOrDefault(x => x.IssueId == issue.IssueId);
+        if (tracked is not null && !ReferenceEquals(tracked, issue))
+            db.Entry(tracked).CurrentValues.SetValues(issue);
+        else if (db.Entry(issue).State == EntityState.Detached)
+            db.MaterialIssues.Update(issue);
         return Task.CompletedTask;
     }
 
@@ -483,7 +501,7 @@ public sealed class MaterialIssueStore(OperationsDbContext db) : IMaterialIssueS
 
     public Task<MaterialIssueTransaction?> FindTransactionByOpKeyAsync(Guid orgId, string opKey,
         CancellationToken ct = default) =>
-        db.MaterialIssueTransactions.IgnoreQueryFilters()
+        db.MaterialIssueTransactions.IgnoreQueryFilters().AsNoTracking()
             .FirstOrDefaultAsync(t => t.OrgId == orgId && t.OpKey == opKey, ct);
 }
 
@@ -556,7 +574,7 @@ public sealed class InventoryDisposalStore(OperationsDbContext db) : IInventoryD
 {
     public Task<InventoryDisposal?> FindByOpKeyAsync(Guid orgId, string opKey,
         CancellationToken ct = default) =>
-        db.InventoryDisposals.IgnoreQueryFilters()
+        db.InventoryDisposals.IgnoreQueryFilters().AsNoTracking()
             .FirstOrDefaultAsync(d => d.OrgId == orgId && d.OpKey == opKey, ct);
 
     public Task<List<InventoryDisposal>> ListByLotAsync(Guid orgId, Guid lotId, int cap,

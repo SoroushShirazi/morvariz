@@ -173,8 +173,11 @@ public sealed class CustomerSuccessService(
             startDate, endDate, windowDays, raw.Orders, raw.Interactions,
             raw.Satisfaction, raw.Complaints, raw.Quality, raw.Delays, retention,
             segments, trend, followUps, raw.DataQuality);
-        await PersistSegmentsAsync(ctx, raw.Evals,
-            DateOnly.FromDateTime(clock.UtcNow.UtcDateTime.Date), ct);
+        // Segment history is today's classification only: persisting a historical
+        // window under today's date would poison the recorded history.
+        var today = DateOnly.FromDateTime(clock.UtcNow.UtcDateTime.Date);
+        if (endDate == today)
+            await PersistSegmentsAsync(ctx, raw.Evals, today, ct);
         return Result<CustomerSuccessOverview>.Ok(overview);
     }
 
@@ -280,15 +283,16 @@ public sealed class CustomerSuccessService(
         MembershipContext ctx, DateOnly startDate, DateOnly endDate, CancellationToken ct)
     {
         var since = startDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
+        var until = endDate.AddDays(1).ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
         var today = DateOnly.FromDateTime(clock.UtcNow.UtcDateTime.Date);
         var clinics = await store.ListClinicsAsync(ctx.OrgId, ClinicCap, ct);
         var cases = await store.ListCasePointsAsync(ctx.OrgId, since, PointCap, ct);
-        var events = await store.ListCaseEventPointsAsync(ctx.OrgId, since, PointCap, ct);
-        var notes = await store.ListNotePointsAsync(ctx.OrgId, since, PointCap, ct);
-        var tickets = await store.ListTicketPointsAsync(ctx.OrgId, since, PointCap, ct);
-        var feedback = await store.ListFeedbackPointsAsync(ctx.OrgId, since, PointCap, ct);
-        var shipments = await store.ListShipmentPointsAsync(ctx.OrgId, since, PointCap, ct);
-        var rework = await store.CountReworkAsync(ctx.OrgId, since, ct);
+        var events = await store.ListCaseEventPointsAsync(ctx.OrgId, since, until, PointCap, ct);
+        var notes = await store.ListNotePointsAsync(ctx.OrgId, since, until, PointCap, ct);
+        var tickets = await store.ListTicketPointsAsync(ctx.OrgId, since, until, PointCap, ct);
+        var feedback = await store.ListFeedbackPointsAsync(ctx.OrgId, since, until, PointCap, ct);
+        var shipments = await store.ListShipmentPointsAsync(ctx.OrgId, since, until, PointCap, ct);
+        var rework = await store.CountReworkAsync(ctx.OrgId, since, until, ct);
 
         var portalScoped = new HashSet<Guid>();
         var authors = notes.Select(n => n.AuthorMembershipId)
@@ -510,7 +514,7 @@ public sealed class CustomerSuccessService(
                 var key = WeekStart(UtcDate(s));
                 if (weeks.TryGetValue(key, out var p)) weeks[key] = p with { Submitted = p.Submitted + 1 };
             }
-            if (c.DecidedAtUtc is { } d)
+            if (c.Status == "Completed" && c.DecidedAtUtc is { } d)
             {
                 var key = WeekStart(UtcDate(d));
                 if (weeks.TryGetValue(key, out var p)) weeks[key] = p with { Completed = p.Completed + 1 };
@@ -518,6 +522,7 @@ public sealed class CustomerSuccessService(
         }
         foreach (var t in tickets)
         {
+            if (t.Category != "Complaint") continue;
             var key = WeekStart(UtcDate(t.CreatedAtUtc));
             if (weeks.TryGetValue(key, out var p)) weeks[key] = p with { Complaints = p.Complaints + 1 };
         }

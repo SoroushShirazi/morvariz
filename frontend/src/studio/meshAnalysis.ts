@@ -22,6 +22,61 @@ export interface MeshDiagnostics {
 /** Upper bound for the boundary-edge pass (edge map is O(E) memory). */
 export const BOUNDARY_EDGE_VERTEX_CAP = 2_000_000;
 
+export interface WeldedTopology {
+  faceCount: number;
+  corners: Uint32Array;
+  indexOf(face: number): [number, number, number];
+  /** Representative source vertex index for each welded vertex. */
+  representatives: number[];
+  sourceToWelded: Int32Array;
+}
+
+/**
+ * Position-welded topology for geometry that stores unique vertices per face
+ * (STL and the OBJ/GLB/3MF non-indexed loader output). Two corners at the same
+ * quantized position share a welded vertex id, so boundary-edge, shell and
+ * component analyses describe the surface instead of counting every triangle
+ * edge as open and every triangle as its own shell.
+ */
+export function weldedTopology(geometry: THREE.BufferGeometry): WeldedTopology | null {
+  const position = geometry.getAttribute('position') as unknown as {
+    count: number; getX(i: number): number; getY(i: number): number; getZ(i: number): number;
+  } | undefined;
+  if (!position || position.count === 0) return null;
+  const vertices = position.count;
+  const index = geometry.getIndex();
+  const indexArray = index?.array as ArrayLike<number> | undefined;
+  const faceCount = Math.floor((indexArray ? indexArray.length : vertices) / 3);
+  if (faceCount === 0) return null;
+  const EPS = 1e-5;
+  const q = (v: number) => Math.round(v / EPS);
+  const map = new Map<string, number>();
+  const sourceToWelded = new Int32Array(vertices);
+  const representatives: number[] = [];
+  for (let i = 0; i < vertices; i++) {
+    const key = `${q(position.getX(i))},${q(position.getY(i))},${q(position.getZ(i))}`;
+    let id = map.get(key);
+    if (id === undefined) {
+      id = representatives.length;
+      map.set(key, id);
+      representatives.push(i);
+    }
+    sourceToWelded[i] = id;
+  }
+  const corners = new Uint32Array(faceCount * 3);
+  for (let c = 0; c < faceCount * 3; c++) {
+    const src = indexArray ? Number(indexArray[c]) : c;
+    corners[c] = src >= 0 && src < vertices ? sourceToWelded[src] : 0;
+  }
+  return {
+    faceCount,
+    corners,
+    indexOf: (f) => [corners[f * 3], corners[f * 3 + 1], corners[f * 3 + 2]],
+    representatives,
+    sourceToWelded,
+  };
+}
+
 export function analyzeMesh(geometry: THREE.BufferGeometry): MeshDiagnostics {
   const position = geometry.getAttribute('position') as unknown as { count: number; getX(i: number): number; getY(i: number): number; getZ(i: number): number } | undefined;
   const vertices = position?.count ?? 0;
@@ -67,7 +122,10 @@ export function analyzeMesh(geometry: THREE.BufferGeometry): MeshDiagnostics {
 
   let boundaryEdges: number | null = null;
   let boundaryEdgeList: [number, number][] | undefined;
-  if (position && vertices > 0 && vertices <= BOUNDARY_EDGE_VERTEX_CAP) {
+  const topology = position && vertices > 0 && vertices <= BOUNDARY_EDGE_VERTEX_CAP
+    ? weldedTopology(geometry)
+    : null;
+  if (position && vertices > 0 && vertices <= BOUNDARY_EDGE_VERTEX_CAP && topology) {
     const counts = new Map<number, number>();
     const firstSeen = new Map<number, [number, number]>();
     // Cantor-style pairing on sorted vertex ids keeps the key space collision-free
@@ -83,12 +141,8 @@ export function analyzeMesh(geometry: THREE.BufferGeometry): MeshDiagnostics {
       counts.set(k, (counts.get(k) ?? 0) + 1);
       if (!firstSeen.has(k)) firstSeen.set(k, [a, b]);
     };
-    const total = indexArray ? indexArray.length : vertices;
-    const at = (f: number) => (indexArray ? indexArray[f] : f);
-    for (let f = 0; f + 2 < total; f += 3) {
-      const i0 = at(f);
-      const i1 = at(f + 1);
-      const i2 = at(f + 2);
+    for (let f = 0; f < topology.faceCount; f++) {
+      const [i0, i1, i2] = topology.indexOf(f);
       push(i0, i1);
       push(i1, i2);
       push(i2, i0);
@@ -98,7 +152,8 @@ export function analyzeMesh(geometry: THREE.BufferGeometry): MeshDiagnostics {
     for (const [k, c] of counts.entries()) {
       if (c === 1) {
         boundary += 1;
-        boundaryEdgeList.push(firstSeen.get(k)!);
+        const [a, b] = firstSeen.get(k)!;
+        boundaryEdgeList.push([topology.representatives[a], topology.representatives[b]]);
       }
     }
     boundaryEdges = boundary;

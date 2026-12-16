@@ -104,9 +104,9 @@ public sealed class FinanceReportingTests : IClassFixture<TestDatabase>, IClassF
         var fin = scope.ServiceProvider.GetRequiredService<FinanceService>();
         var created = await fin.CreateInvoiceAsync(ctx, caseId, dueDate, 0m);
         Assert.True(created.IsSuccess, created.Error?.ToString());
-        var issued = await fin.IssueInvoiceAsync(ctx, created.Value.InvoiceId);
+        var issued = await fin.IssueInvoiceAsync(ctx, created.Value.Details.InvoiceId);
         Assert.True(issued.IsSuccess, issued.Error?.ToString());
-        return created.Value.InvoiceId;
+        return created.Value.Details.InvoiceId;
     }
 
     [Fact]
@@ -239,21 +239,21 @@ public sealed class FinanceReportingTests : IClassFixture<TestDatabase>, IClassF
         // 100 - 0.004 would store 99.996; money is quantized to the minor unit.
         var created = await fin.CreateInvoiceAsync(ctx, caseId, null, 0.004m);
         Assert.True(created.IsSuccess, created.Error?.ToString());
-        Assert.Equal(100m, created.Value.Total);
-        Assert.Equal(100m, created.Value.Balance);
-        var line = Assert.Single(created.Value.Lines);
+        Assert.Equal(100m, created.Value.Details.Total);
+        Assert.Equal(100m, created.Value.Details.Balance);
+        var line = Assert.Single(created.Value.Details.Lines);
         // Data-only composition: no English connectives leak into fa/ar/de UI or PDFs.
         Assert.Equal("Zirconia Crown · 11 · A2", line.Description);
         Assert.DoesNotContain("tooth", line.Description, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("shade", line.Description, StringComparison.OrdinalIgnoreCase);
 
-        var issued = await fin.IssueInvoiceAsync(ctx, created.Value.InvoiceId);
+        var issued = await fin.IssueInvoiceAsync(ctx, created.Value.Details.InvoiceId);
         Assert.True(issued.IsSuccess, issued.Error?.ToString());
         // The displayed total is accepted (it used to be rejected as above the balance).
-        var payment = await fin.RecordPaymentAsync(ctx, created.Value.InvoiceId, 100m,
+        var payment = await fin.RecordPaymentAsync(ctx, created.Value.Details.InvoiceId, 100m,
             "bank-transfer", null, null);
         Assert.True(payment.IsSuccess, payment.Error?.ToString());
-        var settled = await fin.GetAsync(ctx, created.Value.InvoiceId);
+        var settled = await fin.GetAsync(ctx, created.Value.Details.InvoiceId);
         Assert.Equal("Paid", settled.Value.Status);
         Assert.Equal(0m, settled.Value.Balance);
     }

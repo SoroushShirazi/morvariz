@@ -189,8 +189,13 @@ public sealed class TechDocService(
         if (!CanSeeRestricted(ctx)) rows = rows.Where(d => d.Status == TechDocStatus.Released && d.Access == TechDocAccess.Internal).ToList();
         else if (s is null) rows = rows.Where(d => d.Status != TechDocStatus.Archived).ToList();
         else if (s == TechDocStatus.Archived) { /* explicit archive listing */ }
-        var revCounts = new Dictionary<Guid, List<TechDocRevision>>();
-        return Result<IReadOnlyList<TechDocDetails>>.Ok(rows.Select(d => ToDetails(d, null)).ToList());
+        var details = new List<TechDocDetails>();
+        foreach (var d in rows)
+        {
+            var revs = await revisions.ListForDocAsync(ctx.OrgId, d.DocId, ct);
+            details.Add(ToDetails(d, revs));
+        }
+        return Result<IReadOnlyList<TechDocDetails>>.Ok(details);
     }
 
     public async Task<Result<IReadOnlyList<TechDocDetails>>> VerificationQueueAsync(
@@ -200,7 +205,13 @@ public sealed class TechDocService(
         if (!CanSeeRestricted(ctx))
             return Result<IReadOnlyList<TechDocDetails>>.Fail(Errors.Forbidden());
         var rows = await docs.ListVerificationQueueAsync(ctx.OrgId, 50, ct);
-        return Result<IReadOnlyList<TechDocDetails>>.Ok(rows.Select(d => ToDetails(d, null)).ToList());
+        var details = new List<TechDocDetails>();
+        foreach (var d in rows)
+        {
+            var revs = await revisions.ListForDocAsync(ctx.OrgId, d.DocId, ct);
+            details.Add(ToDetails(d, revs));
+        }
+        return Result<IReadOnlyList<TechDocDetails>>.Ok(details);
     }
 
     public async Task<Result<TechDocDetails>> CreateAsync(

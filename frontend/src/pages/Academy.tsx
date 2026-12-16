@@ -14,7 +14,7 @@ import { useLang, tx } from '../i18n/lang';
 import type { Dict, Lang } from '../i18n/strings';
 import { useAuth } from '../auth/session';
 import {
-  BackArrow, Empty, ErrorBox, Field, Page, Section, Skeleton, TextInput, useMutation,
+  BackArrow, Empty, ErrorBox, Field, Page, Section, Select, Skeleton, StatusText, TextInput, useMutation,
 } from '../components/ui';
 import { Button } from '@/components/ui/button';
 import { useApi } from '../components/useApi';
@@ -298,26 +298,65 @@ function CoursesTab({ orgId }: { orgId: string }) {
   );
 }
 
+interface AssessmentRow {
+  assessmentId: string; membershipId: string; skillId?: string | null; kind: string;
+  result: string; assessorMembershipId: string; decidedAtUtc?: string | null;
+}
+
 function AssessmentsTab({ orgId }: { orgId: string }) {
   const { t } = useLang();
-  void orgId;
+  const { memberships } = useAuth();
+  const me = memberships.find((m) => m.orgId === orgId)?.membershipId ?? null;
   const reqs = useApi<{ requirementId: string; source: string; isMandatory: boolean; reason: string }[]>('/workforce/requirements');
+  const assessments = useApi<AssessmentRow[]>('/workforce/assessments?pendingOnly=true');
+  const members = useApi<{ membershipId: string; userName: string; status: string }[]>(`/orgs/${orgId}/members`);
+  const skills = useApi<{ skillId: string; name: string }[]>(`/orgs/${orgId}/skills?q=`);
   const mutation = useMutation();
-  const [skillId, setSkillId] = useState('');
+  const [reqSkillId, setReqSkillId] = useState('');
+  const [reqReason, setReqReason] = useState('');
   const [memberId, setMemberId] = useState('');
+  const [skillId, setSkillId] = useState('');
   const [assessorId, setAssessorId] = useState('');
-  const [reason, setReason] = useState('');
+  const [kind, setKind] = useState('Knowledge');
+  const [evidence, setEvidence] = useState('');
+
+  const activeMembers = (members.data ?? []).filter((m) => m.status === 'Active');
+  const memberName = (id: string) => activeMembers.find((m) => m.membershipId === id)?.userName ?? id.slice(0, 8);
+  const skillName = (id?: string | null) => (skills.data ?? []).find((sk) => sk.skillId === id)?.name ?? (id ? id.slice(0, 8) : '—');
 
   async function createReq(event: FormEvent) {
     event.preventDefault();
     await mutation.run(() =>
       api('/workforce/requirements', {
         method: 'POST',
-        body: JSON.stringify({ skillId: skillId.trim() || null, procedureDocId: null, equipmentId: null, courseId: null, source: 'Organization', isMandatory: true, reason }),
+        body: JSON.stringify({ skillId: reqSkillId || null, procedureDocId: null, equipmentId: null, courseId: null, source: 'Organization', isMandatory: true, reason: reqReason }),
       }).then(() => {
-        setSkillId('');
-        setReason('');
+        setReqSkillId('');
+        setReqReason('');
       }), reqs.refresh);
+  }
+
+  async function createAssessment(event: FormEvent) {
+    event.preventDefault();
+    if (!memberId || !assessorId) return;
+    await mutation.run(() =>
+      api('/workforce/assessments', {
+        method: 'POST',
+        body: JSON.stringify({
+          membershipId: memberId, skillId: skillId || null, kind, assessorMembershipId: assessorId,
+          courseId: null, enrollmentId: null, procedureDocId: null, procedureRevision: null,
+          equipmentId: null, evidence: evidence.trim() || null,
+        }),
+      }).then(() => {
+        setEvidence('');
+        setSkillId('');
+      }), assessments.refresh);
+  }
+
+  async function decide(id: string, result: 'Pass' | 'Fail') {
+    await mutation.run(() =>
+      api(`/workforce/assessments/${id}/decision`, { method: 'POST', body: JSON.stringify({ result }) }),
+      assessments.refresh);
   }
 
   return (
@@ -339,28 +378,76 @@ function AssessmentsTab({ orgId }: { orgId: string }) {
         </ul>
         </>
       )}
-      <form onSubmit={createReq} className="grid max-w-2xl gap-2 rounded-[var(--r-md)] border border-dashed border-[var(--border-strong)] bg-[var(--surface-tint)] p-3 sm:grid-cols-2">
+      <form onSubmit={createReq} className="mb-4 grid max-w-2xl gap-2 rounded-[var(--r-md)] border border-dashed border-[var(--border-strong)] bg-[var(--surface-tint)] p-3 sm:grid-cols-2">
         <Field label={t.ac_skillId}>
-          <TextInput value={skillId} onChange={(e) => setSkillId(e.target.value)} dir="ltr" className="tnum" maxLength={64} />
-        </Field>
-        <Field label={t.ac_memberId}>
-          <TextInput value={memberId} onChange={(e) => setMemberId(e.target.value)} dir="ltr" className="tnum" maxLength={64} />
-        </Field>
-        <Field label={t.ac_assessorId}>
-          <TextInput value={assessorId} onChange={(e) => setAssessorId(e.target.value)} dir="ltr" className="tnum" maxLength={64} />
+          <Select value={reqSkillId} onChange={(e) => setReqSkillId(e.target.value)} aria-label={t.ac_skillId}>
+            <option value="">—</option>
+            {(skills.data ?? []).map((sk) => <option key={sk.skillId} value={sk.skillId}>{sk.name}</option>)}
+          </Select>
         </Field>
         <Field label={t.reason}>
-          <TextInput value={reason} onChange={(e) => setReason(e.target.value)} maxLength={1000} />
+          <TextInput value={reqReason} onChange={(e) => setReqReason(e.target.value)} maxLength={1000} />
         </Field>
         <div className="sm:col-span-2">
-          <Button type="submit" size="sm" disabled={mutation.busy || reason.trim().length < 3}>{t.ac_addRequirement}</Button>
+          <Button type="submit" size="sm" disabled={mutation.busy || reqReason.trim().length < 3}>{t.ac_addRequirement}</Button>
         </div>
       </form>
+
+      <h3 className="mb-2 text-sm font-semibold">{t.ac_createAssessment}</h3>
+      <form onSubmit={createAssessment} className="mb-4 grid max-w-3xl gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] p-3 sm:grid-cols-2">
+        <Field label={t.ac_memberId}>
+          <Select value={memberId} onChange={(e) => { setMemberId(e.target.value); if (assessorId === e.target.value) setAssessorId(''); }} aria-label={t.ac_memberId}>
+            <option value="">—</option>
+            {activeMembers.map((m) => <option key={m.membershipId} value={m.membershipId}>{m.userName}</option>)}
+          </Select>
+        </Field>
+        <Field label={t.ac_assessorId}>
+          <Select value={assessorId} onChange={(e) => setAssessorId(e.target.value)} aria-label={t.ac_assessorId}>
+            <option value="">—</option>
+            {activeMembers.filter((m) => m.membershipId !== memberId).map((m) => <option key={m.membershipId} value={m.membershipId}>{m.userName}</option>)}
+          </Select>
+        </Field>
+        <Field label={t.ac_skillId}>
+          <Select value={skillId} onChange={(e) => setSkillId(e.target.value)} aria-label={t.ac_skillId}>
+            <option value="">—</option>
+            {(skills.data ?? []).map((sk) => <option key={sk.skillId} value={sk.skillId}>{sk.name}</option>)}
+          </Select>
+        </Field>
+        <Field label={t.ac_kind}>
+          <Select value={kind} onChange={(e) => setKind(e.target.value)} aria-label={t.ac_kind}>
+            {['Knowledge', 'ProcedureAck', 'Practical', 'Equipment', 'Workflow', 'Quality'].map((k) => <option key={k} value={k}>{k}</option>)}
+          </Select>
+        </Field>
+        <Field label={t.ac_evidence}>
+          <TextInput value={evidence} onChange={(e) => setEvidence(e.target.value)} maxLength={2000} />
+        </Field>
+        <div className="flex items-end">
+          <Button type="submit" size="sm" disabled={mutation.busy || !memberId || !assessorId}>{t.ac_createAssessment}</Button>
+        </div>
+      </form>
+
+      <h3 className="mb-2 text-sm font-semibold">{t.ac_pendingAssessments}</h3>
+      {assessments.loading && !assessments.data ? <Skeleton lines={2} /> : assessments.error && !assessments.data ? <ErrorBox error={assessments.error} onRetry={assessments.refresh} /> : !assessments.data || assessments.data.length === 0 ? <Empty>{t.ac_noAssessments}</Empty> : (
+        <ul className="mb-3 grid gap-2 sm:grid-cols-2">
+          {assessments.data.map((a) => (
+            <li key={a.assessmentId} className="rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] p-3 text-xs shadow-[var(--shadow-1)]">
+              <p className="font-semibold">{memberName(a.membershipId)} · {skillName(a.skillId)}</p>
+              <p className="mt-1 st-mute">{a.kind} · <StatusText code={a.result} /></p>
+              <p className="mt-0.5 st-faint">{t.ac_assessorId}: {memberName(a.assessorMembershipId)}</p>
+              {a.result === 'Pending' && a.assessorMembershipId === me ? (
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  <Button type="button" size="sm" disabled={mutation.busy} onClick={() => void decide(a.assessmentId, 'Pass')}>{t.verdictPass}</Button>
+                  <Button type="button" size="sm" variant="secondary" disabled={mutation.busy} onClick={() => void decide(a.assessmentId, 'Fail')}>{t.verdictFail}</Button>
+                </div>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      )}
       <p className="mt-2 text-xs st-faint">{t.ac_assessmentNote}</p>
     </Section>
   );
 }
-
 function EquipmentTab({ orgId }: { orgId: string }) {
   const { t } = useLang();
   void orgId;

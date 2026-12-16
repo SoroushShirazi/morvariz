@@ -5,6 +5,7 @@
 using DentalLab.Api.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.Query;
 using DentalLab.Application.Identity;
 using DentalLab.Application.Procurement;
 using DentalLab.Domain.Common;
@@ -40,10 +41,11 @@ public static class ProcurementEndpoints
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
                 if (!Query.BoolQuery.TryParse(includeInactive, false, out var includeInactiveValue))
                     return Fail(DomainErrors.Validation("includeInactive must be true, false, 1, or 0."), http);
+                (page, pageSize) = Paged.Of(page, pageSize);
                 var outcome = await service.SearchSuppliersAsync(ctx, q,
-                    includeInactiveValue, page <= 0 ? 1 : page, pageSize is < 1 or > 200 ? 50 : pageSize, ct);
+                    includeInactiveValue, page, pageSize, ct);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("SearchSuppliers").RequireAuthorization("perm:procurement.request")
@@ -79,10 +81,11 @@ public static class ProcurementEndpoints
             {
                 var ctx = Ctx(http);
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
+                (page, pageSize) = Paged.Of(page, pageSize);
                 var outcome = await service.SearchRequestsAsync(ctx, status, itemId,
-                    page <= 0 ? 1 : page, pageSize is < 1 or > 200 ? 50 : pageSize, ct);
+                    page, pageSize, ct);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("SearchPurchaseRequests").RequireAuthorization("perm:procurement.request")
@@ -107,10 +110,11 @@ public static class ProcurementEndpoints
             {
                 var ctx = Ctx(http);
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
+                (page, pageSize) = Paged.Of(page, pageSize);
                 var outcome = await service.SearchOrdersAsync(ctx, status, supplierId,
-                    page <= 0 ? 1 : page, pageSize is < 1 or > 200 ? 50 : pageSize, ct, itemId);
+                    page, pageSize, ct, itemId);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("SearchPurchaseOrders").RequireAuthorization("perm:procurement.request")

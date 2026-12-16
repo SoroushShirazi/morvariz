@@ -15,6 +15,7 @@ import { DisplayPrefsProvider } from './theme/display';
 import { AppShell } from './components/layout';
 import { LoadingScreen } from './components/ui/loading-screen';
 import { RouteErrorBoundary } from './components/RouteErrorBoundary';
+import { BrandingProvider } from './branding/BrandingContext';
 
 /**
  * Turns a named export into a lazy route component.
@@ -170,6 +171,14 @@ const CasePresentationPage = page(() => import('./pages/CasePresentation'), 'Cas
 const CadCamPage = page(() => import('./pages/CadCam'), 'CadCamPage');
 
 const StudioPage = page(() => import('./pages/Studio'), 'StudioPage');
+const StudioCommandCenterPage = page(
+  () => import('./pages/StudioCommandCenter'),
+  'StudioCommandCenterPage',
+);
+const ToothSelectionPage = page(
+  () => import('./pages/ToothSelection'),
+  'ToothSelectionPage',
+);
 const DesignWorkspacePage = page(() => import('./pages/Design'), 'DesignWorkspacePage');
 const MeshIntelligencePage = page(() => import('./pages/MeshIntelligence'), 'MeshIntelligencePage');
 const PrecisionMeasurementPage = page(
@@ -187,7 +196,9 @@ export function App() {
             <BrowserRouter>
               {/* Boundary sits outside Suspense so a failed page chunk (or a
                   crash inside a page) shows a recoverable message, not a blank
-                  document. It remounts per route, clearing the error on nav. */}
+                  document. It clears on nav without remounting the shell; the
+                  shell also wraps its own outlet boundary so a page crash keeps
+                  navigation usable. */}
               <RouteErrorBoundary>
                 <Suspense fallback={<LoadingScreen variant="boot" />}>
                   <Routes>
@@ -208,7 +219,9 @@ export function App() {
                     element={
                       <RequireSession>
                         <RequirePortal>
-                          <PortalShell />
+                          <BrandingProvider>
+                            <PortalShell />
+                          </BrandingProvider>
                         </RequirePortal>
                       </RequireSession>
                     }
@@ -309,6 +322,8 @@ export function App() {
                     <Route path="audit" element={<AuditPage />} />
                     <Route path="records" element={<RecordsPage />} />
                     <Route path="studio" element={<StudioPage />} />
+                    <Route path="studio-home" element={<StudioCommandCenterPage />} />
+                    <Route path="tooth-map" element={<ToothSelectionPage />} />
                     <Route path="design/:caseId" element={<DesignWorkspacePage />} />
                     <Route
                       path="assets/:assetId/intelligence"

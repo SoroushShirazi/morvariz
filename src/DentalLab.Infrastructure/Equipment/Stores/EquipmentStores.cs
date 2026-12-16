@@ -15,22 +15,30 @@ public sealed class EquipmentStore(OperationsDbContext db) : IEquipmentStore
     public Task<DomainEquipment?> GetAsync(Guid equipmentId, CancellationToken ct = default) =>
         db.Equipment.IgnoreQueryFilters().FirstOrDefaultAsync(e => e.EquipmentId == equipmentId, ct);
 
-    public Task<List<DomainEquipment>> ListByOrgAsync(Guid orgId, CancellationToken ct = default) =>
-        db.Equipment.IgnoreQueryFilters().Where(e => e.OrgId == orgId)
-            .OrderBy(e => e.Name).ToListAsync(ct);
+    // Unbounded registry search: master data (tens of rows per org), but never
+    // return an open-ended set to the caller. The 1000-row cap is 10x headroom
+    // over any realistic fleet; the UI filters client-side on the returned set.
+    public Task<List<DomainEquipment>> ListByOrgAsync(Guid orgId, CancellationToken ct = default, Guid? branchId = null)
+    {
+        var q = db.Equipment.IgnoreQueryFilters().AsNoTracking().Where(e => e.OrgId == orgId);
+        if (branchId.HasValue) q = q.Where(e => e.BranchId == branchId.Value);
+        return q.OrderBy(e => e.Name).Take(1000).ToListAsync(ct);
+    }
 
     public Task<List<DomainEquipment>> SearchAsync(Guid orgId, string? query, EquipmentStatus? status,
-        string? location, CancellationToken ct = default)
+        string? location, CancellationToken ct = default, Guid? branchId = null)
     {
         var q = (query ?? string.Empty).Trim();
         var loc = (location ?? string.Empty).Trim();
-        return db.Equipment.IgnoreQueryFilters()
+        var rows = db.Equipment.IgnoreQueryFilters().AsNoTracking()
             .Where(e => e.OrgId == orgId
+                && (!branchId.HasValue || e.BranchId == branchId.Value)
                 && (!status.HasValue || e.Status == status.Value)
                 && (loc.Length == 0 || (e.Location != null && e.Location.Contains(loc)))
                 && (q.Length == 0 || e.Name.Contains(q) || e.Serial.Contains(q)
-                    || (e.Model != null && e.Model.Contains(q))))
-            .OrderBy(e => e.Name).ToListAsync(ct);
+                    || (e.Model != null && e.Model.Contains(q))));
+        return rows
+            .OrderBy(e => e.Name).Take(1000).ToListAsync(ct);
     }
 
     public Task<bool> SerialExistsAsync(Guid orgId, string serial, Guid? excludeId = null, CancellationToken ct = default) =>
@@ -49,7 +57,11 @@ public sealed class EquipmentStore(OperationsDbContext db) : IEquipmentStore
 
     public Task UpdateAsync(DomainEquipment equipment, CancellationToken ct = default)
     {
-        if (db.Entry(equipment).State == EntityState.Detached) db.Equipment.Update(equipment);
+        var tracked = db.Equipment.Local.FirstOrDefault(x => x.EquipmentId == equipment.EquipmentId);
+        if (tracked is not null && !ReferenceEquals(tracked, equipment))
+            db.Entry(tracked).CurrentValues.SetValues(equipment);
+        else if (db.Entry(equipment).State == EntityState.Detached)
+            db.Equipment.Update(equipment);
         return Task.CompletedTask;
     }
 }
@@ -60,22 +72,30 @@ public sealed class MaintenanceOrderStore(OperationsDbContext db) : IMaintenance
         db.MaintenanceOrders.IgnoreQueryFilters().FirstOrDefaultAsync(o => o.OrderId == orderId, ct);
 
     public Task<List<MaintenanceOrder>> ListByEquipmentAsync(Guid orgId, Guid equipmentId, CancellationToken ct = default) =>
-        db.MaintenanceOrders.IgnoreQueryFilters().Where(o => o.OrgId == orgId && o.EquipmentId == equipmentId)
+        db.MaintenanceOrders.IgnoreQueryFilters().AsNoTracking().Where(o => o.OrgId == orgId && o.EquipmentId == equipmentId)
             .OrderBy(o => o.DueDate).ToListAsync(ct);
 
-    public Task<List<MaintenanceOrder>> ListOverdueAsync(Guid orgId, DateOnly today, int cap, CancellationToken ct = default) =>
-        db.MaintenanceOrders.IgnoreQueryFilters()
-            .Where(o => o.OrgId == orgId && o.Status == MaintenanceStatus.Open && o.DueDate < today)
-            .OrderBy(o => o.DueDate).Take(cap).ToListAsync(ct);
+    public Task<List<MaintenanceOrder>> ListOverdueAsync(Guid orgId, DateOnly today, int cap, CancellationToken ct = default, Guid? branchId = null)
+    {
+        var q = db.MaintenanceOrders.IgnoreQueryFilters().AsNoTracking()
+            .Where(o => o.OrgId == orgId && o.Status == MaintenanceStatus.Open && o.DueDate < today);
+        if (branchId.HasValue) q = q.Where(o =>
+            db.Equipment.IgnoreQueryFilters().Any(e => e.EquipmentId == o.EquipmentId && e.BranchId == branchId.Value));
+        return q.OrderBy(o => o.DueDate).Take(cap).ToListAsync(ct);
+    }
 
     public Task<List<MaintenanceOrder>> ListByOrgAsync(Guid orgId, MaintenanceStatus? status,
-        DateOnly? dueFrom, DateOnly? dueTo, int cap, CancellationToken ct = default) =>
-        db.MaintenanceOrders.IgnoreQueryFilters()
+        DateOnly? dueFrom, DateOnly? dueTo, int cap, CancellationToken ct = default, Guid? branchId = null)
+    {
+        var q = db.MaintenanceOrders.IgnoreQueryFilters().AsNoTracking()
             .Where(o => o.OrgId == orgId
                 && (!status.HasValue || o.Status == status.Value)
                 && (!dueFrom.HasValue || o.DueDate >= dueFrom.Value)
-                && (!dueTo.HasValue || o.DueDate <= dueTo.Value))
-            .OrderBy(o => o.DueDate).Take(cap).ToListAsync(ct);
+                && (!dueTo.HasValue || o.DueDate <= dueTo.Value));
+        if (branchId.HasValue) q = q.Where(o =>
+            db.Equipment.IgnoreQueryFilters().Any(e => e.EquipmentId == o.EquipmentId && e.BranchId == branchId.Value));
+        return q.OrderBy(o => o.DueDate).Take(cap).ToListAsync(ct);
+    }
 
     public Task<List<MaintenanceOrder>> ListByEquipmentIdsAsync(Guid orgId,
         IReadOnlyCollection<Guid> equipmentIds, int cap, CancellationToken ct = default)
@@ -94,7 +114,11 @@ public sealed class MaintenanceOrderStore(OperationsDbContext db) : IMaintenance
 
     public Task UpdateAsync(MaintenanceOrder order, CancellationToken ct = default)
     {
-        if (db.Entry(order).State == EntityState.Detached) db.MaintenanceOrders.Update(order);
+        var tracked = db.MaintenanceOrders.Local.FirstOrDefault(x => x.OrderId == order.OrderId);
+        if (tracked is not null && !ReferenceEquals(tracked, order))
+            db.Entry(tracked).CurrentValues.SetValues(order);
+        else if (db.Entry(order).State == EntityState.Detached)
+            db.MaintenanceOrders.Update(order);
         return Task.CompletedTask;
     }
 }
@@ -107,11 +131,11 @@ public sealed class EquipmentAssetLinkStore(OperationsDbContext db) : IEquipment
 
     public async Task<List<DigitalAsset>> ListAssetsForEquipmentAsync(Guid orgId, Guid equipmentId, CancellationToken ct = default)
     {
-        var ids = await db.EquipmentAssetLinks.IgnoreQueryFilters()
+        var ids = await db.EquipmentAssetLinks.IgnoreQueryFilters().AsNoTracking()
             .Where(l => l.OrgId == orgId && l.EquipmentId == equipmentId)
             .Select(l => l.AssetId).ToListAsync(ct);
         if (ids.Count == 0) return [];
-        return await db.DigitalAssets.IgnoreQueryFilters()
+        return await db.DigitalAssets.IgnoreQueryFilters().AsNoTracking()
             .Where(a => a.OrgId == orgId && ids.Contains(a.AssetId) && !a.IsDeleted)
             .OrderByDescending(a => a.CreatedAtUtc).ToListAsync(ct);
     }

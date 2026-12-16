@@ -52,9 +52,10 @@ test('mp36 evidence: customer account lifecycle, verification, duplicate warning
   await page.goto(`/org/${seed.orgId}/customer-accounts`);
   await page.getByLabel('Search accounts').fill(clinicName);
   await page.getByRole('button', { name: 'Search', exact: true }).click();
-  await expect(page.getByRole('link', { name: new RegExp(clinicName) })).toBeVisible({ timeout: 20_000 });
+  const clinicLink = page.getByRole('link', { name: new RegExp(clinicName) }).first();
+  await expect(clinicLink).toBeVisible({ timeout: 20_000 });
   await shot(page, 'customer-accounts-en.png');
-  await page.getByRole('link', { name: new RegExp(clinicName) }).click();
+  await clinicLink.click();
   await expect(page.getByText('Account lifecycle', { exact: true })).toBeVisible({ timeout: 20_000 });
 
   await page.getByLabel('Customer code').fill(`P36-${tag}`);
@@ -98,5 +99,12 @@ test('mp36 evidence: customer accounts are tenant-scoped and require authenticat
     headers: authB,
   })).status()).toBe(404);
   expect((await request.get(`${API}/customer-accounts/${account.accountId}`)).status()).toBe(401);
-  expect((await request.get(`${API}/orgs/${seedB.orgId}/customer-accounts?q=P36`)).status()).toBe(401);
+  // Another org's ledger is forbidden; the caller's own org list is blind to
+  // org A's accounts (tenant-scoped, empty).
+  expect((await request.get(`${API}/orgs/${seedA.orgId}/customer-accounts?q=P36`, {
+    headers: authB,
+  })).status()).toBe(403);
+  const ownList = await request.get(`${API}/orgs/${seedB.orgId}/customer-accounts?q=P36`, { headers: authB });
+  expect(ownList.ok()).toBeTruthy();
+  expect(((await ownList.json()) as { total: number }).total).toBe(0);
 });

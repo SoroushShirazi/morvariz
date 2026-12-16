@@ -20,6 +20,14 @@ public static class BranchScope
     public static bool CanAccess(MembershipContext ctx, Guid? recordBranchId) =>
         !ctx.BranchId.HasValue || recordBranchId == ctx.BranchId;
 
+    /// <summary>Fail-closed branch guard for mutations. Returns a Forbidden
+    /// error when a branch-scoped member touches another branch's record;
+    /// null when access is granted. Call immediately after the OrgId check.</summary>
+    public static Error? RequireBranchAccess(MembershipContext ctx, Guid? recordBranchId) =>
+        CanAccess(ctx, recordBranchId)
+            ? null
+            : Errors.Forbidden("Branch-scoped members may only mutate their own branch.");
+
     /// <summary>Feature 44b: reject-or-default for branch-aware analytics.
     /// A scoped member asking for another branch is forbidden; a null filter
     /// defaults to their own branch. Org-wide members keep the filter as-is.

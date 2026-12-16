@@ -12,8 +12,8 @@
     "check:permissions": "node scripts/check-permissions.mjs",
     "check:encoding": "node scripts/check-encoding.mjs",
     "fix:encoding": "node scripts/check-encoding.mjs --fix-bom",
-    "verify": "npm run check:encoding && npm run check:i18n && npm run typecheck",
-    "test:unit": "vitest run src/studio src/landing src/i18n"
+    "verify": "npm run check:encoding && npm run check:i18n && npm run typecheck && npm run test:unit && npm run build",
+    "test:unit": "vitest run src/studio src/landing src/i18n src/api src/components src/notifications.ts src/utils"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

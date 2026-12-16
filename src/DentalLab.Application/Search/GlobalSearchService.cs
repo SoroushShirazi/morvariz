@@ -5,6 +5,7 @@
 
 using DentalLab.Application.Cases.Ports;
 using DentalLab.Application.Crm.Ports;
+using DentalLab.Application.Enterprise;
 using DentalLab.Application.Identity;
 using DentalLab.Application.Identity.Ports;
 using DentalLab.Domain.Crm;
@@ -26,7 +27,8 @@ public sealed class GlobalSearchService(
     ICaseStore cases,
     ICustomerAccountStore customers,
     IMembershipStore memberships,
-    IRoleStore roles)
+    IRoleStore roles,
+    IUserAccounts users)
 {
     public async Task<GlobalSearchResult> SearchAsync(
         MembershipContext ctx, string query, int page, int pageSize,
@@ -47,14 +49,16 @@ public sealed class GlobalSearchService(
         var canMembers = ctx.Has("users.read");
 
         // Bounded per-entity searches so total work stays predictable.
+        var scopedBranch = BranchScope.IsScoped(ctx) ? ctx.BranchId : null;
         var casePage = canCases
-            ? await cases.SearchAsync(ctx.OrgId, q, null, null, null, false, "updatedDesc", page, pageSize, ct: ct)
+            ? await cases.SearchAsync(ctx.OrgId, q, null, null, null, false, "updatedDesc", page, pageSize, ct: ct, branchId: scopedBranch)
             : new DentalLab.Application.Cases.Ports.CasePage([], 0);
         var customerPage = canCustomers
             ? await customers.SearchAsync(ctx.OrgId, q, null, page, pageSize, ct)
             : new DentalLab.Application.Crm.Ports.CustomerAccountPage([], 0);
         var members = canMembers
-            ? await memberships.SearchAsync(ctx.OrgId, q, null, ct)
+            ? (await memberships.SearchAsync(ctx.OrgId, q, null, ct))
+                .Where(m => BranchScope.CanAccess(ctx, m.BranchId)).ToList()
             : new List<Membership>();
 
         var roleById = new Dictionary<Guid, string>();
@@ -70,8 +74,10 @@ public sealed class GlobalSearchService(
                 var roleNames = string.Join(", ", roleById
                     .Where(kv => roleIds.Contains(kv.Key))
                     .Select(kv => kv.Value));
+                var account = await users.FindByIdAsync(m.UserId, ct);
                 memberViews.Add(new GlobalSearchMember(m.MembershipId,
-                    m.MembershipId.ToString(), null, roleNames));
+                    account?.UserName ?? m.MembershipId.ToString(),
+                    account?.Email, roleNames));
             }
         }
 

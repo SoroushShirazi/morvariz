@@ -5,14 +5,21 @@
 import { useMemo, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
-import { api } from '../api/client';
-import { useAuth } from '../auth/session';
-import { ConfirmDialog, Dialog, Empty, ErrorBox, Field, Page, Pager, Pill, ReasonDialog, SecondaryButton, Section, Select, Skeleton, TextInput } from '../components/ui';
+import { ApiError, api } from '../api/client';
+import { usePermissions } from '../auth/usePermissions';
+import { ConfirmDialog, Dialog, Empty, ErrorBox, Field, Page, Pager, Pill, ReasonDialog, SecondaryButton, Section, Select, Skeleton, TableCaption, TextInput } from '../components/ui';
 import { DateTimeInput } from '../components/DateTimeInput';
 import { DateInput } from '../components/DateInput';
 import { Button } from '../components/ui/button';
 import { useApi } from '../components/useApi';
 import { formatDateOnly, formatDateTime } from '../i18n/format';
+
+/** A 403 from an equipment endpoint is a permission denial, never a generic
+ *  fetch failure. Callers render the denied copy inside an Empty instead of
+ *  an ErrorBox. */
+function isForbidden(error: unknown): boolean {
+  return error instanceof ApiError && error.problem.status === 403;
+}
 import { tx, useLang } from '../i18n/lang';
 import type { Lang } from '../i18n/lang';
 import { serverText, serverTextList } from '../i18n/serverText';
@@ -21,6 +28,10 @@ import { LinkedDocs } from './Knowledge';
 
 type Tab = 'overview' | 'registry' | 'workcells' | 'maintenance' | 'incidents' | 'calibration' | 'usage' | 'analytics';
 
+/** The API returns its five data-limitation notes as stable English
+ *  sentences (persisted contract). Render them through the active dictionary
+ *  so a Persian/Arabic screen never shows English-only caveats; an unknown
+ *  future note stays visible as-is rather than being dropped. */
 interface ApiState<T> { data: T | null; error: unknown; loading: boolean; refresh: () => void }
 interface NamedCount { key: string; count: number }
 interface AvailabilityReason {
@@ -270,15 +281,8 @@ function useAction() {
 }
 
 function useEffectivePermissions(orgId: string | undefined) {
-  const { memberships } = useAuth();
-  const membershipId = memberships.find((m) => m.orgId === orgId)?.membershipId;
-  const eff = useApi<{ membershipId: string; isOwner: boolean; permissions: { permission: string }[] }>(
-    membershipId ? `/memberships/${membershipId}/effective-permissions` : null,
-  );
-  return (permission: string) => {
-    if (!eff.data) return true;
-    return eff.data.isOwner || eff.data.permissions.some((p) => p.permission === permission);
-  };
+  const { can } = usePermissions(orgId);
+  return can;
 }
 
 function CountList({ title, items }: { title: string; items: NamedCount[] }) {
@@ -584,21 +588,46 @@ function RegistryTab({ orgId, branches, canManage, onRegister }: {
         </div>
       </form>
 
-      {list.loading ? <Skeleton lines={5} /> : list.error ? <ErrorBox error={list.error} onRetry={list.refresh} /> : !list.data || list.data.items.length === 0 ? (
-        <Empty>{t.ecNoEquipment}</Empty>
+      {list.loading ? <Skeleton lines={5} /> : list.error ? (
+        isForbidden(list.error) ? (
+          <Empty title={t.ecTabRegistry}>{t.errForbidden}</Empty>
+        ) : (
+          <ErrorBox error={list.error} onRetry={list.refresh} />
+        )
+      ) : !list.data || list.data.items.length === 0 ? (
+        <Empty title={t.ecTabRegistry}>{t.ecNoEquipment}</Empty>
       ) : (
         <>
           {list.data.warning ? <p className="mb-2 text-xs text-[var(--warn)]" role="status">{list.data.warning}</p> : null}
-          <div className="table-scroll" role="region" aria-label={t.ecTabRegistry} tabIndex={0}>
+          <ul className="flex flex-col gap-2 md:hidden">
+            {list.data.items.map((e) => (
+              <li key={e.equipmentId} className="rounded-[var(--r-md)] border border-[var(--border)] p-3">
+                <p className="flex min-w-0 items-start gap-2">
+                  <span aria-hidden className={`mt-1 h-8 w-1 shrink-0 rounded-[var(--r-pill)] ${stateTone(e.availabilityState) === 'ok' ? 'bg-[var(--ok)]' : stateTone(e.availabilityState) === 'err' ? 'bg-[var(--err)]' : stateTone(e.availabilityState) === 'warn' ? 'bg-[var(--warn)]' : 'bg-[var(--info)]'}`} />
+                  <span className="min-w-0 flex-1">
+                    <Link className="font-semibold underline-offset-4 hover:underline min-h-[44px] inline-flex items-center" to={`/org/${orgId}/equipment-center/${e.equipmentId}`}>
+                      {e.name}
+                    </Link>
+                    <span className="tnum block text-xs st-faint">{e.serial}{e.model ? ` · ${e.model}` : ''}</span>
+                  </span>
+                  <Pill tone={stateTone(e.availabilityState)}>{stateLabel(t, e.availabilityState)}</Pill>
+                </p>
+                <p className="mt-1 text-xs st-mute">{e.branchName ?? '—'} · {e.primaryWorkcellName ?? '—'}</p>
+                <p className="mt-1 flex flex-wrap gap-1.5"><Pill tone={lifecycleTone(e.lifecycle)}>{e.lifecycle}</Pill><span className="text-xs st-faint">{e.status}</span></p>
+              </li>
+            ))}
+          </ul>
+          <div className="table-scroll hidden md:block" role="region" aria-label={t.ecTabRegistry} tabIndex={0}>
             <table className="w-full min-w-[52rem] border-collapse text-start text-sm">
+              <TableCaption>{t.ecTabRegistry}</TableCaption>
               <thead>
                 <tr>
-                  <th className="p-2 text-start">{t.ecEquipment}</th>
-                  <th className="p-2 text-start">{t.ecBranch} / {t.ecWorkcell}</th>
-                  <th className="p-2 text-start">{t.ecLifecycle}</th>
-                  <th className="p-2 text-start">{t.ecCalibrationApp}</th>
-                  <th className="p-2 text-start">{t.ecAvailability}</th>
-                  <th className="p-2 text-start">{t.ecUpdated}</th>
+                  <th scope="col" className="p-2 text-start">{t.ecEquipment}</th>
+                  <th scope="col" className="p-2 text-start">{t.ecBranch} / {t.ecWorkcell}</th>
+                  <th scope="col" className="p-2 text-start">{t.ecLifecycle}</th>
+                  <th scope="col" className="p-2 text-start">{t.ecCalibrationApp}</th>
+                  <th scope="col" className="p-2 text-start">{t.ecAvailability}</th>
+                  <th scope="col" className="p-2 text-start">{t.ecUpdated}</th>
                 </tr>
               </thead>
               <tbody>
@@ -623,7 +652,7 @@ function RegistryTab({ orgId, branches, canManage, onRegister }: {
                     </td>
                     <td className="p-2 align-top">
                       <Pill tone={lifecycleTone(e.lifecycle)}>{e.lifecycle}</Pill>
-                      <span className="mt-1 block text-xs st-faint">{e.status}</span>
+                      <span className="mt-1 block text-xs st-faint"><Pill tone="mute">{e.status}</Pill></span>
                     </td>
                     <td className="p-2 align-top text-xs">{e.calibrationApplicability}</td>
                     <td className="p-2 align-top">
@@ -738,7 +767,7 @@ function MaintenanceQueueTab({ orgId, canExecute }: { orgId: string; canExecute:
                   <Pill tone={stateTone(row.equipment.availabilityState)}>{stateLabel(t, row.equipment.availabilityState)}</Pill>
                   {canExecute ? (
                     <Link
-                      className="inline-flex min-h-[32px] items-center rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 text-xs font-semibold transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-ink)]"
+                      className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 text-xs font-semibold transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-ink)]"
                       to={`/org/${orgId}/equipment-center/${row.equipment.equipmentId}`}
                     >
                       {t.ecView}
@@ -859,7 +888,7 @@ function CalibrationQueueTab({ orgId, canApprove }: { orgId: string; canApprove:
                   <Pill tone={row.calibration.result === 'Passed' ? 'ok' : row.calibration.result === 'Failed' || row.calibration.result === 'OutOfTolerance' ? 'err' : 'mute'}>{row.calibration.result}</Pill>
                   {canApprove && row.calibration.reviewStatus === 'Pending' ? (
                     <Link
-                      className="inline-flex min-h-[32px] items-center rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 text-xs font-semibold transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-ink)]"
+                      className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 text-xs font-semibold transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-ink)]"
                       to={`/org/${orgId}/equipment-center/${row.equipment.equipmentId}`}
                     >
                       {t.ecView}
@@ -885,16 +914,36 @@ function UsageTab({ orgId }: { orgId: string }) {
         <p className="mt-1 st-mute">{t.ecPlannedNote}</p>
       </div>
       <div className="mt-3">
-        {list.loading ? <Skeleton lines={4} /> : list.error ? <ErrorBox error={list.error} onRetry={list.refresh} /> : !list.data || list.data.items.length === 0 ? (
-          <Empty>{t.ecNoEquipment}</Empty>
+        {list.loading ? <Skeleton lines={4} /> : list.error ? (
+          isForbidden(list.error) ? (
+            <Empty title={t.ecUsageTitle}>{t.errForbidden}</Empty>
+          ) : (
+            <ErrorBox error={list.error} onRetry={list.refresh} />
+          )
+        ) : !list.data || list.data.items.length === 0 ? (
+          <Empty title={t.ecUsageTitle}>{t.ecNoEquipment}</Empty>
         ) : (
-          <div className="table-scroll" role="region" aria-label={t.ecUsageTitle} tabIndex={0}>
+          <>
+          <ul className="flex flex-col gap-2 md:hidden">
+            {list.data.items.map((e) => (
+              <li key={e.equipmentId} className="rounded-[var(--r-md)] border border-[var(--border)] p-3">
+                <p className="flex min-w-0 items-center justify-between gap-2">
+                  <Link className="font-semibold underline-offset-4 hover:underline min-h-[44px] inline-flex items-center truncate" to={`/org/${orgId}/equipment-center/${e.equipmentId}`}>{e.name}</Link>
+                  <Pill tone={stateTone(e.availabilityState)}>{stateLabel(t, e.availabilityState)}</Pill>
+                </p>
+                <p className="tnum mt-1 block text-xs st-faint">{e.serial} · {e.primaryWorkcellName ?? '—'}</p>
+                <p className="tnum mt-1 text-xs st-mute">{formatDateTime(e.updatedAtUtc ?? e.createdAtUtc, lang)}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="table-scroll hidden md:block" role="region" aria-label={t.ecUsageTitle} tabIndex={0}>
             <table className="w-full min-w-[36rem] border-collapse text-sm">
+              <TableCaption>{t.ecUsageTitle}</TableCaption>
               <thead><tr>
-                <th className="p-2 text-start">{t.ecEquipment}</th>
-                <th className="p-2 text-start">{t.ecWorkcell}</th>
-                <th className="p-2 text-start">{t.ecAvailability}</th>
-                <th className="p-2 text-start">{t.ecUpdated}</th>
+                <th scope="col" className="p-2 text-start">{t.ecEquipment}</th>
+                <th scope="col" className="p-2 text-start">{t.ecWorkcell}</th>
+                <th scope="col" className="p-2 text-start">{t.ecAvailability}</th>
+                <th scope="col" className="p-2 text-start">{t.ecUpdated}</th>
               </tr></thead>
               <tbody>
                 {list.data.items.map((e) => (
@@ -908,6 +957,7 @@ function UsageTab({ orgId }: { orgId: string }) {
               </tbody>
             </table>
           </div>
+          </>
         )}
       </div>
     </Section>
@@ -1363,13 +1413,14 @@ function LocationPanel({ data, workcells, branches, roster, canManage }: {
       ) : (
         <div className="mt-3 overflow-x-auto" role="region" aria-label={t.ecLocationHistory} tabIndex={0}>
           <table className="w-full min-w-[30rem] border-collapse text-xs">
+            <TableCaption>{t.ecLocationHistory}</TableCaption>
             <thead><tr className="border-b border-[var(--border)] st-mute">
-              <th className="p-1.5 text-start">{t.ecChangedAt}</th>
-              <th className="p-1.5 text-start">{t.ecBranch}</th>
-              <th className="p-1.5 text-start">{t.ecWorkcell}</th>
-              <th className="p-1.5 text-start">{t.ecLocation}</th>
-              <th className="p-1.5 text-start">{t.ecReason}</th>
-              <th className="p-1.5 text-start">{t.ecChangedBy}</th>
+              <th scope="col" className="p-1.5 text-start">{t.ecChangedAt}</th>
+              <th scope="col" className="p-1.5 text-start">{t.ecBranch}</th>
+              <th scope="col" className="p-1.5 text-start">{t.ecWorkcell}</th>
+              <th scope="col" className="p-1.5 text-start">{t.ecLocation}</th>
+              <th scope="col" className="p-1.5 text-start">{t.ecReason}</th>
+              <th scope="col" className="p-1.5 text-start">{t.ecChangedBy}</th>
             </tr></thead>
             <tbody>
               {data.locationHistory.map((h) => (
@@ -2080,6 +2131,12 @@ function PartsEditor({ orgId, orderId, onChanged }: { orgId: string; orderId: st
   );
 }
 
+/** Format a Date as the local `datetime-local` input value (no UTC shift). */
+function localDateTimeInput(d: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+
 function CalibrationPanel({ orgId, equipmentId, calibrations, canManage, canApprove, onChanged }: {
   orgId: string; equipmentId: string; calibrations: Calibration[]; canManage: boolean;
   canApprove: boolean; onChanged: () => void;
@@ -2088,7 +2145,7 @@ function CalibrationPanel({ orgId, equipmentId, calibrations, canManage, canAppr
   const mutation = useAction();
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState('ExternalCalibration');
-  const [performedAt, setPerformedAt] = useState(new Date().toISOString().slice(0, 19));
+  const [performedAt, setPerformedAt] = useState(() => localDateTimeInput(new Date()));
   const [performedBy, setPerformedBy] = useState('');
   const [provider, setProvider] = useState('');
   const [certificateReference, setCertificateReference] = useState('');
@@ -2115,7 +2172,7 @@ function CalibrationPanel({ orgId, equipmentId, calibrations, canManage, canAppr
         procedureVersion: procedureVersion.trim() || null, deviations: deviations.trim() || null,
         validFrom: validFrom || null, dueAt: dueAt || null,
       }),
-    }), () => { setOpen(false); setPerformedAt(new Date().toISOString().slice(0, 19)); setPerformedBy(''); setProvider(''); setCertificateReference(''); setMeasurements(''); setDeviations(''); setDueAt(''); onChanged(); });
+    }), () => { setOpen(false); setPerformedAt(localDateTimeInput(new Date())); setPerformedBy(''); setProvider(''); setCertificateReference(''); setMeasurements(''); setDeviations(''); setDueAt(''); onChanged(); });
   }
 
   return (
@@ -2332,15 +2389,16 @@ function UsagePanelDetail({ data }: { data: EquipmentDetail }) {
         <p className="mt-1 st-mute">{t.ecPlannedNote}</p>
       </div>
       <p className="mb-2 mt-3 text-sm font-semibold">{t.ecPlannedWorkcell}</p>
-      {data.plannedWorkcellAllocations.length === 0 ? <Empty>{t.ecNoItems}</Empty> : (
+      {data.plannedWorkcellAllocations.length === 0 ? <Empty title={t.ecPlannedWorkcell}>{t.ecNoItems}</Empty> : (
         <div className="overflow-x-auto" role="region" aria-label={t.ecPlannedWorkcell} tabIndex={0}>
           <table className="w-full min-w-[36rem] border-collapse text-xs">
+            <TableCaption>{t.ecPlannedWorkcell}</TableCaption>
             <thead><tr className="border-b border-[var(--border)] st-mute">
-              <th className="p-1.5 text-start">{t.ecPlan}</th>
-              <th className="p-1.5 text-start">{t.ecWorkcell}</th>
-              <th className="p-1.5 text-start">{t.ecTask}</th>
-              <th className="p-1.5 text-start">{t.ecTimeWindow}</th>
-              <th className="p-1.5 text-start">{t.ecDurationSource}</th>
+              <th scope="col" className="p-1.5 text-start">{t.ecPlan}</th>
+              <th scope="col" className="p-1.5 text-start">{t.ecWorkcell}</th>
+              <th scope="col" className="p-1.5 text-start">{t.ecTask}</th>
+              <th scope="col" className="p-1.5 text-start">{t.ecTimeWindow}</th>
+              <th scope="col" className="p-1.5 text-start">{t.ecDurationSource}</th>
             </tr></thead>
             <tbody>
               {data.plannedWorkcellAllocations.map((a) => (

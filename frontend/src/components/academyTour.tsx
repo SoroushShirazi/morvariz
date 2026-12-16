@@ -35,7 +35,7 @@ export function TourPanel({ orgId }: { orgId: string }) {
       data-tour-panel
       role="region"
       aria-label={t.learnStartTour}
-      className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-[var(--r-md)] border border-[var(--accent)] bg-[var(--surface)] p-4 shadow-[var(--shadow-2)] sm:inset-x-auto sm:end-6 sm:bottom-6 sm:w-[26rem]"
+      className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-xl rounded-[var(--r-md)] border border-[var(--accent)] bg-[var(--surface)] p-4 shadow-[var(--shadow-2)] sm:inset-x-auto sm:bottom-6 sm:end-6 sm:w-[26rem]"
     >
       <p className="text-xs font-bold uppercase tracking-wide st-mute">{t.learnStartTour} · <span className="tnum" dir="ltr">{ix + 1}/{FIRST_STEPS_TOUR.length}</span></p>
       <p className="mt-1 text-sm font-bold">{t[step.titleKey as keyof typeof t] as string}</p>

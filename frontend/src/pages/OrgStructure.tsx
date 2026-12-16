@@ -8,6 +8,7 @@ import { api } from '../api/client';
 import { useLang, tx } from '../i18n/lang';
 import { Page, Section, Pill, Button, SecondaryButton, Dialog, Empty, ErrorBox, Skeleton, Field, TextInput, Select, useMutation } from '../components/ui';
 import { useApi } from '../components/useApi';
+import { usePermissions } from '../auth/usePermissions';
 
 interface OrgUnit {
   orgUnitId: string;
@@ -43,6 +44,8 @@ function kindLabel(kind: string, t: Record<string, string>): string {
 export function OrgStructurePage() {
   const { t } = useLang();
   const { orgId, unitId } = useParams<{ orgId: string; unitId?: string }>();
+  const permissions = usePermissions(orgId);
+  const canManage = permissions.ready && permissions.can('org.structure.manage');
 
   const units = useApi<OrgUnit[]>(orgId ? `/orgs/${orgId}/org-units` : null);
   const positions = useApi<JobPosition[]>(orgId ? `/orgs/${orgId}/job-positions` : null);
@@ -182,7 +185,7 @@ export function OrgStructurePage() {
           </div>
         )}
         <div className="mt-4 flex items-center gap-2">
-          <Button onClick={() => setOpenUnit(true)}>{t.ouAddUnit}</Button>
+          {canManage ? <Button onClick={() => setOpenUnit(true)}>{t.ouAddUnit}</Button> : null}
         </div>
       </Section>
 
@@ -195,9 +198,9 @@ export function OrgStructurePage() {
             <div className="border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--surface-tint)_84%,transparent)] px-3 py-2">
               <div className="flex gap-4 text-xs font-semibold">
                 <span className="flex-1">{t.posTitle}</span>
-                <span className="tnum text-right w-[8rem]">{t.posCode}</span>
-                <span className="tnum text-right w-[6rem]">{t.wfeTask}</span>
-                <span className="text-right w-[6rem]">{t.status}</span>
+                <span className="tnum text-end w-[8rem]">{t.posCode}</span>
+                <span className="tnum text-end w-[6rem]">{t.wfeTask}</span>
+                <span className="text-end w-[6rem]">{t.status}</span>
               </div>
             </div>
             <div className="divide-y divide-[var(--border)]">
@@ -205,9 +208,9 @@ export function OrgStructurePage() {
                 <div key={p.jobPositionId} className="px-3 py-2.5 text-sm">
                   <div className="flex gap-4 items-center">
                     <span className="flex-1 truncate">{p.title}</span>
-                    <span className="tnum text-right w-[8rem] text-[var(--ink-3)]" dir="ltr">{p.code ?? '—'}</span>
-                    <span className="tnum text-right w-[6rem] text-[var(--ink-3)]">{p.assignedCount}</span>
-                    <span className="text-right w-[6rem]">{p.isActive ? <span className="text-[var(--ok)]">{t.ouActive}</span> : <span className="text-[var(--err)]">{t.ouInactive}</span>}</span>
+                    <span className="tnum text-end w-[8rem] text-[var(--ink-3)]" dir="ltr">{p.code ?? '—'}</span>
+                    <span className="tnum text-end w-[6rem] text-[var(--ink-3)]">{p.assignedCount}</span>
+                    <span className="text-end w-[6rem]">{p.isActive ? <span className="text-[var(--ok)]">{t.ouActive}</span> : <span className="text-[var(--err)]">{t.ouInactive}</span>}</span>
                   </div>
                 </div>
               ))}
@@ -215,7 +218,7 @@ export function OrgStructurePage() {
           </div>
         )}
         <div className="mt-4 flex items-center gap-2">
-          <Button onClick={() => setOpenPosition(true)}>{t.ouAddPosition}</Button>
+          {canManage ? <Button onClick={() => setOpenPosition(true)}>{t.ouAddPosition}</Button> : null}
         </div>
       </Section>
 

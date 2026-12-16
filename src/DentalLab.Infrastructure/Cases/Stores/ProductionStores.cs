@@ -18,7 +18,7 @@ public sealed class ProductionTaskStore(OperationsDbContext db) : IProductionTas
         int page = 1, int pageSize = 50, CancellationToken ct = default, bool undatedOnly = false,
         Guid? branchId = null, string? query = null)
     {
-        var q = db.ProductionTasks.IgnoreQueryFilters().Where(t => t.OrgId == orgId);
+        var q = db.ProductionTasks.IgnoreQueryFilters().AsNoTracking().Where(t => t.OrgId == orgId);
         if (caseId.HasValue) q = q.Where(t => t.CaseId == caseId.Value);
         if (branchId.HasValue)
             q = q.Where(t => db.Cases.IgnoreQueryFilters()
@@ -81,7 +81,11 @@ public sealed class ProductionTaskStore(OperationsDbContext db) : IProductionTas
 
     public Task UpdateAsync(ProductionTask task, CancellationToken ct = default)
     {
-        if (db.Entry(task).State == EntityState.Detached) db.ProductionTasks.Update(task);
+        var tracked = db.ProductionTasks.Local.FirstOrDefault(x => x.TaskId == task.TaskId);
+        if (tracked is not null && !ReferenceEquals(tracked, task))
+            db.Entry(tracked).CurrentValues.SetValues(task);
+        else if (db.Entry(task).State == EntityState.Detached)
+            db.ProductionTasks.Update(task);
         return Task.CompletedTask;
     }
 }
@@ -122,13 +126,18 @@ public sealed class TaskChecklistStore(OperationsDbContext db) : ITaskChecklistS
 
     public Task UpdateAsync(TaskChecklistItem item, CancellationToken ct = default)
     {
-        if (db.Entry(item).State == EntityState.Detached) db.TaskChecklistItems.Update(item);
+        var tracked = db.TaskChecklistItems.Local.FirstOrDefault(x => x.ItemId == item.ItemId);
+        if (tracked is not null && !ReferenceEquals(tracked, item))
+            db.Entry(tracked).CurrentValues.SetValues(item);
+        else if (db.Entry(item).State == EntityState.Detached)
+            db.TaskChecklistItems.Update(item);
         return Task.CompletedTask;
     }
 
     public Task RemoveAsync(TaskChecklistItem item, CancellationToken ct = default)
     {
-        db.TaskChecklistItems.Remove(item);
+        var tracked = db.TaskChecklistItems.Local.FirstOrDefault(x => x.ItemId == item.ItemId);
+        db.TaskChecklistItems.Remove(tracked ?? item);
         return Task.CompletedTask;
     }
 }
@@ -180,25 +189,25 @@ public sealed class QualityInspectionStore(OperationsDbContext db) : IQualityIns
         db.QualityInspections.IgnoreQueryFilters().FirstOrDefaultAsync(i => i.InspectionId == inspectionId, ct);
 
     public Task<List<QualityInspection>> ListForCaseAsync(Guid orgId, Guid caseId, CancellationToken ct = default) =>
-        db.QualityInspections.IgnoreQueryFilters().Where(i => i.OrgId == orgId && i.CaseId == caseId)
+        db.QualityInspections.IgnoreQueryFilters().AsNoTracking().Where(i => i.OrgId == orgId && i.CaseId == caseId)
             .OrderBy(i => i.CreatedAtUtc).ToListAsync(ct);
 
     public Task<List<QualityInspection>> ListRecentFailsAsync(Guid orgId, int cap, CancellationToken ct = default) =>
-        db.QualityInspections.IgnoreQueryFilters()
+        db.QualityInspections.IgnoreQueryFilters().AsNoTracking()
             .Where(i => i.OrgId == orgId && i.Verdict == InspectionVerdict.Fail)
             .OrderByDescending(i => i.CreatedAtUtc).Take(cap).ToListAsync(ct);
 
     public Task<List<QualityInspection>> ListRecentAsync(Guid orgId, int cap, CancellationToken ct = default) =>
-        db.QualityInspections.IgnoreQueryFilters().Where(i => i.OrgId == orgId)
+        db.QualityInspections.IgnoreQueryFilters().AsNoTracking().Where(i => i.OrgId == orgId)
             .OrderByDescending(i => i.CreatedAtUtc).Take(cap).ToListAsync(ct);
 
     public Task<List<Guid>> ListInspectedCaseIdsAsync(Guid orgId, CancellationToken ct = default) =>
-        db.QualityInspections.IgnoreQueryFilters().Where(i => i.OrgId == orgId)
+        db.QualityInspections.IgnoreQueryFilters().AsNoTracking().Where(i => i.OrgId == orgId)
             .Select(i => i.CaseId).Distinct().ToListAsync(ct);
 
     public Task<List<QualityInspection>> ListPendingReviewAsync(Guid orgId, int cap,
         CancellationToken ct = default) =>
-        db.QualityInspections.IgnoreQueryFilters()
+        db.QualityInspections.IgnoreQueryFilters().AsNoTracking()
             .Where(i => i.OrgId == orgId
                 && (i.ReviewStatus == InspectionReviewStatus.PendingReview
                     || i.ReviewStatus == InspectionReviewStatus.ChangesRequested))
@@ -212,7 +221,10 @@ public sealed class QualityInspectionStore(OperationsDbContext db) : IQualityIns
 
     public Task UpdateAsync(QualityInspection inspection, CancellationToken ct = default)
     {
-        if (db.Entry(inspection).State == EntityState.Detached)
+        var tracked = db.QualityInspections.Local.FirstOrDefault(x => x.InspectionId == inspection.InspectionId);
+        if (tracked is not null && !ReferenceEquals(tracked, inspection))
+            db.Entry(tracked).CurrentValues.SetValues(inspection);
+        else if (db.Entry(inspection).State == EntityState.Detached)
             db.QualityInspections.Update(inspection);
         return Task.CompletedTask;
     }
@@ -259,7 +271,11 @@ public sealed class DesignHandoffStore(OperationsDbContext db) : IDesignHandoffS
 
     public Task UpdateAsync(DesignHandoff handoff, CancellationToken ct = default)
     {
-        if (db.Entry(handoff).State == EntityState.Detached) db.DesignHandoffs.Update(handoff);
+        var tracked = db.DesignHandoffs.Local.FirstOrDefault(x => x.HandoffId == handoff.HandoffId);
+        if (tracked is not null && !ReferenceEquals(tracked, handoff))
+            db.Entry(tracked).CurrentValues.SetValues(handoff);
+        else if (db.Entry(handoff).State == EntityState.Detached)
+            db.DesignHandoffs.Update(handoff);
         return Task.CompletedTask;
     }
 }
@@ -291,7 +307,11 @@ public sealed class ProductionOperationStore(OperationsDbContext db) : IProducti
 
     public Task UpdateAsync(ProductionOperation operation, CancellationToken ct = default)
     {
-        if (db.Entry(operation).State == EntityState.Detached) db.ProductionOperations.Update(operation);
+        var tracked = db.ProductionOperations.Local.FirstOrDefault(x => x.OperationId == operation.OperationId);
+        if (tracked is not null && !ReferenceEquals(tracked, operation))
+            db.Entry(tracked).CurrentValues.SetValues(operation);
+        else if (db.Entry(operation).State == EntityState.Detached)
+            db.ProductionOperations.Update(operation);
         return Task.CompletedTask;
     }
 }
@@ -330,7 +350,10 @@ public sealed class ProductionMaterialRequirementStore(OperationsDbContext db)
     public Task UpdateAsync(ProductionMaterialRequirement requirement,
         CancellationToken ct = default)
     {
-        if (db.Entry(requirement).State == EntityState.Detached)
+        var tracked = db.ProductionMaterialRequirements.Local.FirstOrDefault(x => x.RequirementId == requirement.RequirementId);
+        if (tracked is not null && !ReferenceEquals(tracked, requirement))
+            db.Entry(tracked).CurrentValues.SetValues(requirement);
+        else if (db.Entry(requirement).State == EntityState.Detached)
             db.ProductionMaterialRequirements.Update(requirement);
         return Task.CompletedTask;
     }
@@ -374,13 +397,18 @@ public sealed class TaskSavedViewStore(OperationsDbContext db) : ITaskSavedViewS
 
     public Task UpdateAsync(TaskSavedView view, CancellationToken ct = default)
     {
-        if (db.Entry(view).State == EntityState.Detached) db.TaskSavedViews.Update(view);
+        var tracked = db.TaskSavedViews.Local.FirstOrDefault(x => x.ViewId == view.ViewId);
+        if (tracked is not null && !ReferenceEquals(tracked, view))
+            db.Entry(tracked).CurrentValues.SetValues(view);
+        else if (db.Entry(view).State == EntityState.Detached)
+            db.TaskSavedViews.Update(view);
         return Task.CompletedTask;
     }
 
     public Task RemoveAsync(TaskSavedView view, CancellationToken ct = default)
     {
-        db.TaskSavedViews.Remove(view);
+        var tracked = db.TaskSavedViews.Local.FirstOrDefault(x => x.ViewId == view.ViewId);
+        db.TaskSavedViews.Remove(tracked ?? view);
         return Task.CompletedTask;
     }
 }

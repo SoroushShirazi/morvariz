@@ -8,7 +8,7 @@ import { ChevronRight, Package, PackageSearch } from 'lucide-react';
 import { Button as ActionButton } from '@/components/ui/button';
 import { api } from '../api/client';
 import { useLang, tx } from '../i18n/lang';
-import { formatCount } from '../i18n/format';
+import { formatCount, formatMoney } from '../i18n/format';
 import { ErrorBox, Field, Page, Pill, SecondaryButton, Section, Skeleton, TextInput } from '../components/ui';
 import { useApi } from '../components/useApi';
 
@@ -24,7 +24,7 @@ export interface CatalogItem {
 }
 
 export function CatalogPage() {
-  const { t, lang, locale } = useLang();
+  const { t, lang } = useLang();
   const { orgId } = useParams();
   const [q, setQ] = useState('');
   const [category, setCategory] = useState('');
@@ -240,7 +240,7 @@ export function CatalogPage() {
                     </span>
                     <span className="ms-auto flex shrink-0 items-center gap-2">
                       <span className="inline-flex items-center gap-1.5 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-2.5 py-1 shadow-[var(--shadow-1)]">
-                        <span dir="ltr" className="tnum text-sm font-bold">{new Intl.NumberFormat(locale).format(i.basePrice)}</span>
+                        <span dir="ltr" className="tnum text-sm font-bold">{formatMoney(i.basePrice, i.currency, lang)}</span>
                         <span dir="ltr" className="rounded-[var(--r-pill)] bg-[var(--accent-soft)] px-1.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-[var(--accent-ink)]">{i.currency}</span>
                       </span>
                       <Pill tone={i.isActive ? 'ok' : 'mute'}>{i.isActive ? t.connected : t.retired}</Pill>

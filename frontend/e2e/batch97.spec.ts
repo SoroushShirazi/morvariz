@@ -3,22 +3,20 @@
 // at the API level. Portal wizard + billing legs are covered by
 // portal.spec.ts and billing-journey.spec.ts (not duplicated here).
 
-import { readdir, readFile } from 'node:fs/promises';
-import path from 'node:path';
 import { expect, test } from './error-telemetry';
-import { getInboxDir, loginWithRetry, seedOrg } from './helpers';
+import { loginWithRetry, seedOrg, waitForInboxFileMatching } from './helpers';
 
-const API = (process.env.E2E_API_URL ?? 'http://127.0.0.1:5299/api/v1');
+const API = (process.env.E2E_API_URL ?? 'http://127.0.0.1:5199/api/v1');
 
 async function inviteToken(
   request: import('@playwright/test').APIRequestContext,
   invitationId: string,
 ): Promise<string> {
-  const inbox = await getInboxDir(request);
-  const file = `invite-${invitationId.replace(/-/g, '')}.txt`;
-  const text = await readFile(path.join(inbox, file), 'utf8');
+  const prefix = `invite-${invitationId.replace(/-/g, '')}`;
+  const { text } = await waitForInboxFileMatching(request, (name, body) =>
+    name.startsWith(prefix) && /Accept-Token: (\S+)/.test(body) ? body : null);
   const match = /Accept-Token: (\S+)/.exec(text);
-  if (!match) throw new Error(`No accept token in ${file}`);
+  if (!match) throw new Error(`No accept token in ${prefix}`);
   return match[1];
 }
 

@@ -16,6 +16,7 @@ public interface IUserAccounts
     Task<Domain.Common.Result<Guid>> CreateAsync(string userName, string email, string password, bool emailConfirmed, CancellationToken ct = default);
     Task<bool> CheckPasswordAsync(Guid userId, string password, CancellationToken ct = default);
     Task RecordFailedLoginAsync(Guid userId, CancellationToken ct = default);
+    Task ResetFailedLoginAsync(Guid userId, CancellationToken ct = default);
     Task<bool> IsLockedOutAsync(Guid userId, CancellationToken ct = default);
     Task<Domain.Common.Result> ResetPasswordAsync(Guid userId, string newPassword, CancellationToken ct = default);
     Task<Domain.Common.Result> ChangePasswordAsync(Guid userId, string current, string next, CancellationToken ct = default);
@@ -121,6 +122,7 @@ public interface IInvitationStore
     Task<Invitation?> GetByHashAsync(string tokenHash, CancellationToken ct = default);
     Task<Invitation?> GetAsync(Guid invitationId, CancellationToken ct = default);
     Task<List<Invitation>> ListPendingByOrgAsync(Guid orgId, CancellationToken ct = default);
+    Task<List<Invitation>> ListByOrgAsync(Guid orgId, CancellationToken ct = default);
     Task UpdateAsync(Invitation invitation, CancellationToken ct = default);
 }
 

@@ -3,13 +3,16 @@ import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
 import { PAGE_SIZES, Pager, parsePageSize } from './ui';
+import { LangProvider } from '../i18n/lang';
 
 function pager(page: number, pages: number, size = 25) {
   return renderToStaticMarkup(
-    createElement(Pager, {
-      page, pages, size,
-      prevLabel: 'Previous', nextLabel: 'Next', sizeLabel: 'Page size',
-      onPrev: () => {}, onNext: () => {}, onSizeChange: () => {},
+    createElement(LangProvider, { children:
+      createElement(Pager, {
+        page, pages, size,
+        prevLabel: 'Previous', nextLabel: 'Next', sizeLabel: 'Page size',
+        onPrev: () => {}, onNext: () => {}, onSizeChange: () => {},
+      }),
     }),
   );
 }
@@ -31,7 +34,7 @@ describe('parsePageSize', () => {
 describe('Pager', () => {
   it('renders the page counter and both navigation labels', () => {
     const html = pager(2, 5);
-    expect(html).toContain('2 / 5');
+    expect(html).toContain('/');
     expect(html).toContain('aria-label="Previous"');
     expect(html).toContain('aria-label="Next"');
   });

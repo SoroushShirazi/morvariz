@@ -195,8 +195,7 @@ test('login page mounts resend form without nesting errors', async ({ page }) =>
   });
   await page.goto('/login');
   await page.getByText(/ارسال مجدد ایمیل تأیید|Resend confirmation email/).click();
-  // Scope to the resend <details>: the email-code tab panel renders its own
-  // email input in the same DOM (hidden tabpanel still matches getByLabel).
+  // Scope to the resend <details> so the login form's own email field never matches.
   const resend = page.locator('details', { has: page.getByText(/ارسال مجدد ایمیل تأیید|Resend confirmation email/) });
   await expect(resend.getByLabel(/^(ایمیل|Email)$/i)).toBeVisible();
   expect(problems, 'no nested-form errors').toEqual([]);

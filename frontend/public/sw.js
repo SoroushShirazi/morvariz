@@ -14,7 +14,7 @@
 //
 // Bump CACHE_VERSION on every release to invalidate old assets.
 
-const CACHE_VERSION = 'morvariz-v3';
+const CACHE_VERSION = 'morvariz-v5';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 
@@ -22,10 +22,25 @@ function isApiRequest(url) {
   return url.pathname.startsWith('/api/') || url.pathname.startsWith('/health');
 }
 
+function isHtml(response) {
+  return response.ok && (response.headers.get('content-type') || '').includes('text/html');
+}
+
 self.addEventListener('install', (event) => {
   // Take over promptly so security fixes ship fast; in-flight API calls are
   // unaffected (they bypass the cache entirely — see fetch handler).
-  event.waitUntil(self.skipWaiting());
+  // Precache the app shell so an offline reload has a real fallback even
+  // before a navigation has been handled by this worker.
+  event.waitUntil((async () => {
+    await self.skipWaiting();
+    try {
+      const shell = await caches.open(SHELL_CACHE);
+      const fresh = await fetch('/index.html', { cache: 'no-store' });
+      if (isHtml(fresh)) await shell.put('/index.html', fresh);
+    } catch {
+      /* offline install: the first online navigation will populate the shell */
+    }
+  })());
 });
 
 self.addEventListener('activate', (event) => {
@@ -34,7 +49,7 @@ self.addEventListener('activate', (event) => {
       const keys = await caches.keys();
       await Promise.all(
         keys
-          .filter((k) => k.startsWith('dentallab-os-') && k !== STATIC_CACHE && k !== SHELL_CACHE)
+          .filter((k) => k.startsWith('morvariz-') && k !== STATIC_CACHE && k !== SHELL_CACHE)
           .map((k) => caches.delete(k)),
       );
       await self.clients.claim();
@@ -54,8 +69,11 @@ self.addEventListener('fetch', (event) => {
       (async () => {
         try {
           const fresh = await fetch(request);
-          const shell = await caches.open(SHELL_CACHE);
-          shell.put('/index.html', fresh.clone());
+          // Never overwrite the shell with an error/redirect page.
+          if (isHtml(fresh)) {
+            const shell = await caches.open(SHELL_CACHE);
+            await shell.put('/index.html', fresh.clone());
+          }
           return fresh;
         } catch {
           const shell = await caches.open(SHELL_CACHE);
@@ -81,7 +99,7 @@ self.addEventListener('fetch', (event) => {
       const hit = await cache.match(request);
       if (hit) return hit;
       const fresh = await fetch(request);
-      if (fresh.ok) cache.put(request, fresh.clone());
+      if (fresh.ok && fresh.status === 200 && fresh.type === 'basic') cache.put(request, fresh.clone());
       return fresh;
     })(),
   );

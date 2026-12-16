@@ -222,7 +222,8 @@ public sealed record WorkflowInstancePage(
     int Page,
     int PageSize,
     DateTimeOffset GeneratedAtUtc,
-    IReadOnlyList<string> LimitationKeys);
+    IReadOnlyList<string> LimitationKeys,
+    int Max = 100);
 
 public sealed record WorkflowInsightReviewRequest(
     string? Workflow,

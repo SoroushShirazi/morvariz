@@ -88,7 +88,8 @@ test('release migration rows never crush and copy works', async ({ page, request
   // Rows show short migration names (timestamp prefix stripped for reading;
   // the full id stays in the tooltip and the Copy button output), so select
   // the applied-migration list directly — never filter on the raw `M…_` prefix.
-  const rows = page.locator('ol li');
+  // Migration rows carry the full id as title; this excludes breadcrumb list items.
+  const rows = page.locator('main ol li[title]');
   const n = await rows.count();
   expect(n).toBeGreaterThan(0);
   for (let i = 0; i < Math.min(n, 8); i++) {

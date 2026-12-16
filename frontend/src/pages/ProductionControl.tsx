@@ -267,7 +267,8 @@ export function ProductionControlPage() {
       actions={
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <Pill tone="info">{activeBranchName}</Pill>
-          <Pill tone="mute">{t.ctLive}</Pill>
+          <Pill tone="info"><span title={data.refreshMode}>{t.ctLive}</span></Pill>
+          <span className="tnum st-mute" dir="ltr">{data.dataSource} · {data.definitionVersion}</span>
           {stale ? <Pill tone="warn">{t.ctStale}</Pill> : null}
           <span className="st-mute">{t.ctUpdated}: {formatDateTime(data.generatedAtUtc, lang)}</span>
           <Button type="button" variant="secondary" size="sm" onClick={() => overview.refresh()} className="min-h-[44px]">
@@ -555,14 +556,14 @@ export function ProductionControlPage() {
       </div>
 
       {drill ? (
-        <div className="fixed inset-0 z-40 bg-[color-mix(in_srgb,black_42%,transparent)] backdrop-blur-[2px]" role="presentation" onClick={() => setDrill(null)}>
+        <div className="fixed inset-0 z-40 bg-[color-mix(in_srgb,black_42%,transparent)]" role="presentation" onClick={() => setDrill(null)}>
           <aside
             ref={drawerPanelRef}
             className="absolute inset-y-0 end-0 flex w-full max-w-2xl flex-col overflow-hidden rounded-s-[var(--r-lg)] border-s border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-2)]"
             role="dialog" aria-modal="true" aria-label={drillTitle}
             onClick={(e) => e.stopPropagation()}
           >
-            <header className="sticky top-0 z-20 flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface)]/95 p-3 backdrop-blur">
+            <header className="sticky top-0 z-20 flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface)] p-3">
               <div className="min-w-0">
                 <p className="eyebrow">{t.ctOpenWork}</p>
                 <h2 className="truncate text-lg font-semibold">{drillTitle}</h2>

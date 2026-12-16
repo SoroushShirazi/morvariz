@@ -103,9 +103,9 @@ test('forecast buckets expected dues, lists overdue, and exports CSV', async ({ 
   // not one string: assert each label beside its figure (100 expected, 70
   // overdue, 30 collected).
   const totals = page.locator('dl').filter({ hasText: 'Expected in period' });
-  await expect(totals).toContainText(/Expected in period\s*100\s*USD/, { timeout: 15000 });
-  await expect(totals).toContainText(/Overdue outstanding\s*70\s*USD/);
-  await expect(totals).toContainText(/Collected in period\s*30\s*USD/);
+  await expect(totals).toContainText(/Expected in period\s*\$100\.00/, { timeout: 15000 });
+  await expect(totals).toContainText(/Overdue outstanding\s*\$70\.00/);
+  await expect(totals).toContainText(/Collected in period\s*\$30\.00/);
 
   // Weekly bucket drills down to the real invoice.
   await page.getByRole('button', { name: /Week starting/ }).first().click();
@@ -126,7 +126,7 @@ test('forecast buckets expected dues, lists overdue, and exports CSV', async ({ 
   const forecastForm = page.locator('form').filter({ has: page.locator('summary') });
   await forecastForm.getByLabel(/Clinics|کلینیک/).selectOption({ index: 1 });
   await forecastForm.getByRole('button', { name: /Apply|اعمال/ }).click();
-  await expect(totals).toContainText(/Expected in period\s*100\s*USD/, { timeout: 15000 });
+  await expect(totals).toContainText(/Expected in period\s*\$100\.00/, { timeout: 15000 });
   expect(errors, 'console pageerrors').toEqual([]);
 });
 

@@ -263,9 +263,9 @@ public sealed class BranchAccessTests : IClassFixture<TestDatabase>
             var fin = scope1.ServiceProvider.GetRequiredService<FinanceService>();
             var invA = Ok(await fin.CreateInvoiceAsync(owner, caseA, null, 0m));
             var invB = Ok(await fin.CreateInvoiceAsync(owner, caseB, null, 0m));
-            Ok(await fin.IssueInvoiceAsync(owner, invA.InvoiceId));
-            Ok(await fin.IssueInvoiceAsync(owner, invB.InvoiceId));
-            Ok(await fin.RecordPaymentAsync(owner, invA.InvoiceId, 40m, null, null, null));
+            Ok(await fin.IssueInvoiceAsync(owner, invA.Details.InvoiceId));
+            Ok(await fin.IssueInvoiceAsync(owner, invB.Details.InvoiceId));
+            Ok(await fin.RecordPaymentAsync(owner, invA.Details.InvoiceId, 40m, null, null, null));
         }
 
         var enterprise = root.GetRequiredService<EnterpriseService>();

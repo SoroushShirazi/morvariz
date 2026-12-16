@@ -15,7 +15,7 @@ public sealed class WorkcellStore(OperationsDbContext db) : IWorkcellStore
         db.Workcells.IgnoreQueryFilters().FirstOrDefaultAsync(w => w.WorkcellId == workcellId, ct);
 
     public Task<Workcell?> GetByCodeAsync(Guid orgId, string code, CancellationToken ct = default) =>
-        db.Workcells.IgnoreQueryFilters().FirstOrDefaultAsync(w => w.OrgId == orgId && w.Code == code, ct);
+        db.Workcells.IgnoreQueryFilters().AsNoTracking().FirstOrDefaultAsync(w => w.OrgId == orgId && w.Code == code, ct);
 
     public Task<List<Workcell>> SearchAsync(Guid orgId, string? query, Guid? branchId, bool? isActive, int cap, CancellationToken ct = default)
     {
@@ -38,7 +38,11 @@ public sealed class WorkcellStore(OperationsDbContext db) : IWorkcellStore
 
     public Task UpdateAsync(Workcell workcell, CancellationToken ct = default)
     {
-        if (db.Entry(workcell).State == EntityState.Detached) db.Workcells.Update(workcell);
+        var tracked = db.Workcells.Local.FirstOrDefault(x => x.WorkcellId == workcell.WorkcellId);
+        if (tracked is not null && !ReferenceEquals(tracked, workcell))
+            db.Entry(tracked).CurrentValues.SetValues(workcell);
+        else if (db.Entry(workcell).State == EntityState.Detached)
+            db.Workcells.Update(workcell);
         return Task.CompletedTask;
     }
 }
@@ -107,7 +111,11 @@ public sealed class CaseBranchTransferStore(OperationsDbContext db) : ICaseBranc
 
     public Task UpdateAsync(CaseBranchTransfer transfer, CancellationToken ct = default)
     {
-        db.CaseBranchTransfers.Update(transfer);
+        var tracked = db.CaseBranchTransfers.Local.FirstOrDefault(x => x.TransferId == transfer.TransferId);
+        if (tracked is not null && !ReferenceEquals(tracked, transfer))
+            db.Entry(tracked).CurrentValues.SetValues(transfer);
+        else if (db.Entry(transfer).State == EntityState.Detached)
+            db.CaseBranchTransfers.Update(transfer);
         return Task.CompletedTask;
     }
 }

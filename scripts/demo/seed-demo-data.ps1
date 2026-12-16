@@ -4,7 +4,7 @@
 #
 # Safety: loopback API URLs only; refuses names suggesting Dev/Test/Prod.
 # Credentials are generated, printed ONCE, and stored OUTSIDE the repo
-# ($env:TEMP/demo-credentials.json) — never in source, never committed.
+# ($env:TEMP/demo-credentials.json) - never in source, never committed.
 #
 # Usage (Demo stack must be up):
 #   powershell -ExecutionPolicy Bypass -File scripts/demo/seed-demo-data.ps1 -ApiUrl http://127.0.0.1:5399
@@ -174,7 +174,7 @@ if (-not $techMember) {
 }
 
 # Persist credentials EARLY (before data seeding): a later failure must not
-# lose the passwords — otherwise the next run cannot log in (409 on register).
+# lose the passwords - otherwise the next run cannot log in (409 on register).
 # BOM-less UTF-8: plain Out-File writes a BOM that breaks JSON.parse.
 $noBom = New-Object Text.UTF8Encoding $false
 [IO.File]::WriteAllText($credFile, (@{ ownerEmail = $ownerEmail; ownerPassword = $ownerPass; techEmail = $techEmail; techPassword = $techPass; orgId = $orgId } | ConvertTo-Json), $noBom)
@@ -246,7 +246,7 @@ function New-DemoCase([string]$Ref, [string]$Clinic, [string]$ItemCode, [string]
 function Step-Case([string]$CaseId, [string]$Step) {
     # Idempotent progression: each step runs only from its expected prior
     # state; an already-advanced case is left untouched. The server remains
-    # the authority — unexpected states still surface its 409 honestly.
+    # the authority - unexpected states still surface its 409 honestly.
     $from = @{ submit = @('Draft'); accept = @('Submitted'); revise = @('Accepted'); complete = @('Accepted') }
     if ($from.ContainsKey($Step)) {
         try { $status = (Invoke-DemoApi 'GET' "/cases/$CaseId" -Token $ownerToken).Body.status }
@@ -301,7 +301,7 @@ $taskMill = Ensure-Task $caseAccepted 'Mill zirconia coping' 'demo.tech@demo.lab
 $taskStain = Ensure-Task $caseTech 'Stain and glaze implant crown' 'demo.tech@demo.lab'
 $comments = As-Items (Invoke-DemoApi 'GET' "/tasks/$taskMill/comments" -Token $ownerToken).Body
 if ($comments.Count -eq 0) {
-    $r = Invoke-DemoApi 'POST' "/tasks/$taskMill/comments" @{ body = 'Margin verified under loupe — ready for sintering.' } -Token $ownerToken
+    $r = Invoke-DemoApi 'POST' "/tasks/$taskMill/comments" @{ body = 'Margin verified under loupe - ready for sintering.' } -Token $ownerToken
     if ($r.Status -ge 300) { throw "Comment failed: $($r.Error)" }
     Note $true
 } else { Note $false }
@@ -314,7 +314,7 @@ if ($noteItems.Count -eq 0) {
 
 # --- 8. Design asset + revision request on DEMO-1004 -----------------------------------
 # Real synthetic mesh: repo fixture bodyParts3D-teeth.stl (CC BY-SA 2.1 JP,
-# BodyParts3D/DBCLS — explicitly a non-patient illustrative sample).
+# BodyParts3D/DBCLS - explicitly a non-patient illustrative sample).
 $stlPath = Join-Path $repoRoot 'frontend/public/models/bodyParts3D-teeth.stl'
 $existingAttachments = As-Items (Invoke-DemoApi 'GET' "/cases/$caseReview/attachments" -Token $ownerToken).Body
 $reviewAssetId = ($existingAttachments | Select-Object -First 1).assetId
@@ -331,7 +331,7 @@ if (-not $reviewAssetId) {
 } else { Note $false }
 $revItems = As-Items (Invoke-DemoApi 'GET' "/cases/$caseReview/revision-requests" -Token $ownerToken).Body
 if ($revItems.Count -eq 0) {
-    $r = Invoke-DemoApi 'POST' "/cases/$caseReview/revision-requests" @{ assetId = $reviewAssetId; body = 'Demo: pontic contour too bulky at 14 — please slim buccal face.' } -Token $ownerToken
+    $r = Invoke-DemoApi 'POST' "/cases/$caseReview/revision-requests" @{ assetId = $reviewAssetId; body = 'Demo: pontic contour too bulky at 14 - please slim buccal face.' } -Token $ownerToken
     if ($r.Status -ge 300) { throw "Revision request failed: $($r.Error)" }
     Note $true
 } else { Note $false }

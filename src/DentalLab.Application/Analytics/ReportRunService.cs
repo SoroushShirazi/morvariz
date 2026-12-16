@@ -57,7 +57,19 @@ public sealed class ReportRunService(
     public async Task<Result<ReportExecutionOutcome>> ExecuteNowAsync(
         MembershipContext ctx, Guid reportId, CancellationToken ct = default)
     {
-        if (!ctx.Has("reports.view")) return Result<ReportExecutionOutcome>.Fail(Errors.Forbidden());
+        if (!ctx.Has("reports.manage")) return Result<ReportExecutionOutcome>.Fail(Errors.Forbidden());
+        return await ExecuteCoreAsync(ctx, reportId, ct);
+    }
+
+    /// <summary>Execution core without the mutation-permission gate. The explicit
+    /// execute route requires <c>reports.manage</c> (H3); CSV export keeps its
+    /// established <c>reports.export</c> contract, because "does export imply
+    /// execute?" is an open product decision and silently 403ing existing
+    /// exports would be a regression. Scheduled runs keep their own liveness
+    /// gates in <see cref="RunScheduledAsync"/>.</summary>
+    private async Task<Result<ReportExecutionOutcome>> ExecuteCoreAsync(
+        MembershipContext ctx, Guid reportId, CancellationToken ct = default)
+    {
         var access = await execution.LoadReadableAsync(ctx, reportId, ct);
         if (access.IsFailure) return Result<ReportExecutionOutcome>.Fail(access.Error);
         var (report, filters) = access.Value;
@@ -115,7 +127,7 @@ public sealed class ReportRunService(
         MembershipContext ctx, Guid reportId, CancellationToken ct = default)
     {
         if (!ctx.Has("reports.export")) return Result<ReportExport>.Fail(Errors.Forbidden());
-        var executed = await ExecuteNowAsync(ctx, reportId, ct);
+        var executed = await ExecuteCoreAsync(ctx, reportId, ct);
         if (executed.IsFailure) return Result<ReportExport>.Fail(executed.Error);
         var export = ReportCsvExporter.ToCsv(executed.Value.Report, clock.UtcNow);
         await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(),

@@ -1,4 +1,4 @@
-// Hero 3D tooth: a procedural upper incisor in a dark studio environment. Lazy-loaded
+// Hero 3D tooth: a procedural upper first molar (crown + three roots) in a dark studio environment. Lazy-loaded
 // so the three.js chunk never blocks the landing document. A one-shot "specimen
 // reveal" (camera settle + tooth emergence + ring pulse) plays on first visibility,
 // then a slow pendulum float + pointer parallax on fine-pointer desktops; a single
@@ -38,7 +38,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { useLang } from '../i18n/lang';
 import { webglAvailable } from '../studio/ModelViewport';
-import { buildToothGeometry } from './toothGeometry';
+import { buildMolarGeometry } from './molarGeometry';
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - clamp01(t), 3);
@@ -197,7 +197,7 @@ export function HeroTooth({ label, progress }: { label: string; progress?: numbe
       // keeps form (no blown-out white) from the default camera on all DPRs;
       // ACES rolls the porcelain specular off gracefully.
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 0.82;
+      renderer.toneMappingExposure = 0.88;
 
       const key = new THREE.DirectionalLight(0xffffff, 1.6);
       key.position.set(10, 14, 12);
@@ -231,24 +231,26 @@ export function HeroTooth({ label, progress }: { label: string; progress?: numbe
       const group = new THREE.Group();
       scene.add(group);
 
-      const geometry = buildToothGeometry();
+      const geometry = buildMolarGeometry();
       disposables.push(geometry);
+      // Enamel PBR: near-white porcelain, wet clearcoat, low base roughness so
+      // the RoomEnvironment paints long soft window reflections instead of a
+      // chalky diffuse — the glossy molar look. Crown authored upright
+      // (occlusal table up, roots down), so no presentation flip is applied.
       const toothMaterial = new THREE.MeshPhysicalMaterial({
-        color: 0xf4eedf,
-        roughness: 0.26,
+        color: 0xf7f3e8,
+        roughness: 0.15,
         metalness: 0,
-        ior: 1.45,
-        clearcoat: 0.85,
-        clearcoatRoughness: 0.28,
-        sheen: 0.85,
-        sheenColor: 0xfff2dc,
-        sheenRoughness: 0.45,
-        envMapIntensity: 0.9,
+        ior: 1.5,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.1,
+        sheen: 0.6,
+        sheenColor: 0xfff6e2,
+        sheenRoughness: 0.35,
+        envMapIntensity: 1.3,
       });
       disposables.push(toothMaterial);
       const tooth = new THREE.Mesh(geometry, toothMaterial);
-      // Upper-incisor presentation: crown down, root up.
-      tooth.rotation.x = Math.PI;
       tooth.castShadow = true;
       group.add(tooth);
 
@@ -274,19 +276,20 @@ export function HeroTooth({ label, progress }: { label: string; progress?: numbe
       });
       disposables.push(shellMaterial);
       const shell = new THREE.Mesh(shellGeometry, shellMaterial);
-      shell.rotation.x = Math.PI;
       shell.renderOrder = 1;
       group.add(shell);
 
       // Measurement ring around the crown: a crisp cyan line + a soft halo.
+      // Seated at the crown's cervical third so it reads as a dimension line,
+      // not a floating orbit.
       const ringMaterial = new THREE.MeshBasicMaterial({
         color: 0x67e8f9,
         transparent: true,
         opacity: 0.55,
       });
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(4.9, 0.032, 12, 180), ringMaterial);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(5.4, 0.032, 12, 180), ringMaterial);
       ring.geometry.rotateX(Math.PI / 2);
-      ring.position.y = -4.4;
+      ring.position.y = 2.6;
       ring.castShadow = true;
       ring.renderOrder = 2;
       disposables.push(ring.geometry, ringMaterial);
@@ -300,11 +303,11 @@ export function HeroTooth({ label, progress }: { label: string; progress?: numbe
         depthWrite: false,
       });
       const ringHalo = new THREE.Mesh(
-        new THREE.TorusGeometry(4.9, 0.22, 12, 180),
+        new THREE.TorusGeometry(5.4, 0.22, 12, 180),
         ringHaloMaterial,
       );
       ringHalo.geometry.rotateX(Math.PI / 2);
-      ringHalo.position.y = -4.4;
+      ringHalo.position.y = 2.6;
       ringHalo.renderOrder = 2;
       disposables.push(ringHalo.geometry, ringHaloMaterial);
       group.add(ringHalo);

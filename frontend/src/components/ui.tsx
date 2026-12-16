@@ -279,6 +279,21 @@ const STATUS_KEYS: Record<string, string> = {
   Adjust: 'stAdjust',
   TransferOut: 'stTransferOut',
   TransferIn: 'stTransferIn',
+  UnderInvestigation: 'stUnderInvestigation',
+  ActionRequired: 'stActionRequired',
+  InRework: 'stInRework',
+  AwaitingVerification: 'stAwaitingVerification',
+  Verified: 'stVerified',
+  Live: 'stLive',
+  RequiresReview: 'stRequiresReview',
+  EvidenceAvailable: 'stEvidenceAvailable',
+  EvidenceMissing: 'stEvidenceMissing',
+  UnderReview: 'stUnderReview',
+  Mitigated: 'stMitigated',
+  Observation: 'stObservation',
+  Confirmed: 'stConfirmed',
+  Suspected: 'stSuspected',
+  Monitoring: 'stMonitoring',
 };
 
 export function StatusText({ code }: { code: string }) {
@@ -933,7 +948,7 @@ export function Dialog({
   return (
     <motion.div
       ref={rootRef}
-      className="fixed inset-0 z-[var(--z-modal)] flex items-end justify-center overscroll-contain bg-black/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
+      className="fixed inset-0 z-[var(--z-modal)] flex items-end justify-center overscroll-contain bg-black/50 p-0 sm:items-center sm:p-4"
       initial={reduce ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={reduce ? { opacity: 1 } : { opacity: 0 }}
@@ -1311,12 +1326,17 @@ export function useMutation(): {
   run: (action: () => Promise<unknown>, refresh?: () => void) => Promise<boolean>;
   clearError: () => void;
 } {
-  const [error, setError] = useState<unknown>(null);
+  const [, setError] = useState<unknown>(null);
+  const errorRef = useRef<unknown>(null);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<MutationStatusValue>('idle');
+  const busyRef = useRef(false);
   async function run(action: () => Promise<unknown>, refresh?: () => void) {
+    if (busyRef.current) return false;
+    busyRef.current = true;
     setBusy(true);
     setStatus('pending');
+    errorRef.current = null;
     setError(null);
     try {
       await action();
@@ -1324,14 +1344,26 @@ export function useMutation(): {
       setStatus('success');
       return true;
     } catch (err) {
+      // Update the ref synchronously so `const ok = await mutation.run(...)`
+      // callers reading `mutation.error` right after the await see the
+      // failure on the first attempt (not the next render's closure value).
+      errorRef.current = err;
       setError(err);
       setStatus('error');
       return false;
     } finally {
+      busyRef.current = false;
       setBusy(false);
     }
   }
-  return { error, busy, status, run, clearError: () => setError(null) };
+  const clearError = () => {
+    errorRef.current = null;
+    setError(null);
+  };
+  return {
+    get error() { return errorRef.current; },
+    busy, status, run, clearError,
+  };
 }
 
 /** Polite live region for a mutation's success channel. Render it once per

@@ -379,6 +379,7 @@ function PartnerDetail({ orgId, partner, onChanged }: {
   const [label, setLabel] = useState('');
   const [callbackUrl, setCallbackUrl] = useState('');
   const [eventType, setEventType] = useState('case.status.changed');
+  const [testOnly, setTestOnly] = useState(true);
   const [decision, setDecision] = useState<'Approved' | 'Suspended' | 'Revoked' | null>(null);
   const [approvedScopes, setApprovedScopes] = useState<string[]>([]);
   const [confirmRevoke, setConfirmRevoke] = useState<string | null>(null);
@@ -475,7 +476,7 @@ function PartnerDetail({ orgId, partner, onChanged }: {
       const res = await api<{ subscription: Subscription; signingSecret: string; secretVersion: number }>(
         `/orgs/${orgId}/partners/${partner.partnerId}/subscriptions`, {
         method: 'POST',
-        body: JSON.stringify({ eventType, callbackUrl, isTestOnly: true }),
+        body: JSON.stringify({ eventType, callbackUrl, isTestOnly: testOnly }),
       });
       setIssuedSecret({ secret: res.signingSecret, version: res.secretVersion });
       setSubSecrets((prev) => ({ ...prev, [res.subscription.subscriptionId]: { secret: res.signingSecret, version: res.secretVersion } }));
@@ -695,6 +696,7 @@ function PartnerDetail({ orgId, partner, onChanged }: {
                 <span className="rounded-full bg-[var(--surface-2)] px-2 py-0.5 font-mono text-[0.65rem] font-semibold">{s.eventType}</span>
                 <span aria-hidden className="st-faint rtl:rotate-180">→</span>
                 <span className="min-w-0 flex-1 break-all font-mono text-[0.65rem] st-mute" dir="ltr">{s.callbackUrl}</span>
+                {s.isTestOnly ? <StatusChip status="Simulated" label={t.pt_simulated} /> : null}
                 {!s.isActive ? <StatusChip status="Retired" label={t.retired} /> : null}
               </span>
               <span className="mt-1.5 flex flex-wrap gap-1.5">
@@ -720,6 +722,10 @@ function PartnerDetail({ orgId, partner, onChanged }: {
           <TextInput value={callbackUrl} onChange={(e) => setCallbackUrl(e.target.value)} maxLength={1000} dir="ltr" placeholder="https://…" />
         </Field>
         <div><SecondaryButton type="submit" disabled={mutation.busy || !callbackUrl.trim()}>{t.pt_subscribe}</SecondaryButton></div>
+        <label className="flex min-h-[44px] items-center gap-2 text-xs st-mute sm:col-span-3">
+          <input type="checkbox" checked={testOnly} onChange={(e) => setTestOnly(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
+          {t.pt_testOnly}
+        </label>
       </form>
       <p className="tnum mt-1 text-xs st-faint">{t.pt_liveNote}</p>
     </div>
@@ -738,8 +744,7 @@ function DeliveriesTab({ orgId }: { orgId: string }) {
     openId ? `/orgs/${orgId}/partners/deliveries/${openId}` : null,
   );
 
-  async function process(event: FormEvent) {
-    event.preventDefault();
+  async function process() {
     await mutation.run(() =>
       api(`/orgs/${orgId}/partners/deliveries/process`, { method: 'POST', body: '{}' }), deliveries.refresh);
   }
@@ -753,14 +758,14 @@ function DeliveriesTab({ orgId }: { orgId: string }) {
   return (
     <Section title={t.pt_deliveries} hint={t.pt_deliveriesHint}>
       {mutation.error ? <div className="mb-2"><ErrorBox error={mutation.error} /></div> : null}
-      <form onSubmit={process} className="mb-2 flex max-w-md flex-col gap-2 sm:flex-row sm:items-end">
+      <div className="mb-2 flex max-w-md flex-col gap-2 sm:flex-row sm:items-end">
         <div className="min-w-0 flex-1">
           <Field label={t.pt_subscriptionId}>
             <TextInput value={subscriptionId} onChange={(e) => setSubscriptionId(e.target.value)} dir="ltr" className="tnum" maxLength={64} />
           </Field>
         </div>
-        <Button type="submit" disabled={mutation.busy || !subscriptionId.trim()}>{t.pt_process}</Button>
-      </form>
+        <Button type="button" onClick={() => void process()} disabled={mutation.busy}>{t.pt_process}</Button>
+      </div>
       {!subscriptionId.trim() ? <Empty /> : deliveries.loading ? <Skeleton lines={2} /> : deliveries.error ? <ErrorBox error={deliveries.error} onRetry={deliveries.refresh} /> : !deliveries.data || deliveries.data.length === 0 ? <Empty>{t.pt_noDeliveries}</Empty> : (
         <ul className="flex flex-col gap-1.5">
           {deliveries.data.map((d) => (

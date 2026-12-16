@@ -109,7 +109,7 @@ export function PortalUpdates() {
           <div
             aria-hidden
             onClick={() => setOpen(false)}
-            className="fixed inset-0 z-[var(--z-overlay)] bg-black/35 backdrop-blur-[2px] sm:hidden"
+            className="fixed inset-0 z-[var(--z-overlay)] bg-black/35 sm:hidden"
           />
           <div
             id="portal-updates-panel"

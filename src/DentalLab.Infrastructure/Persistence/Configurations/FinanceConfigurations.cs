@@ -29,6 +29,12 @@ public sealed class InvoiceConfiguration : IEntityTypeConfiguration<Invoice>
         b.Property(x => x.Total).HasColumnType("decimal(19,4)");
         b.Property(x => x.Status).HasConversion<string>().HasMaxLength(16);
         b.Property(x => x.CancelReason).HasMaxLength(1000);
+        b.Property(x => x.IdempotencyKey).HasMaxLength(100);
+        // A10: idempotency keys are per-org unique (nulls excluded — keyless invoices repeat freely).
+        b.HasIndex(x => new { x.OrgId, x.IdempotencyKey })
+            .IsUnique()
+            .HasFilter("[IdempotencyKey] IS NOT NULL")
+            .HasDatabaseName("UX_Invoice_Org_Key");
         b.Property(x => x.RowVersion).IsRowVersion();
         b.HasIndex(x => new { x.OrgId, x.InvoiceNumber }).IsUnique().HasDatabaseName("UX_Invoice_Org_Number");
         // A5: one live invoice per case — cancelled rows may repeat the case, live ones may not.

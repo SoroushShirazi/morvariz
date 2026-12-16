@@ -33,6 +33,10 @@ public sealed class Invoice
     public DateTimeOffset? IssuedAtUtc { get; set; }
     public DateOnly? DueDate { get; set; }
     public string? CancelReason { get; set; }
+    /// <summary>Client idempotency key for create retries (A10 pattern: per-org
+    /// unique, nulls excluded). Same key returns the existing invoice; a reused
+    /// key with different billing content is a 409.</summary>
+    public string? IdempotencyKey { get; set; }
     public Guid CreatedByMembershipId { get; set; }
     public DateTimeOffset CreatedAtUtc { get; set; }
     /// <summary>Bumped on every payment (A10): concurrent payments serialize on RowVersion.</summary>

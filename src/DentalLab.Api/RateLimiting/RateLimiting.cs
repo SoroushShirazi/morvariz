@@ -41,6 +41,16 @@ public static class RateLimitPolicies
     /// (daily cap + monthly chars, audit-backed) remains the real quota;
     /// this only blunts floods with the standard 429 problem+json contract.</summary>
     public const string AiAsk = "ai-ask";
+
+    /// <summary>Multipart uploads (200 MB Kestrel cap): per-IP brake so one
+    /// abusive client cannot saturate upload buffers. Business uploads stay
+    /// generous; Import has its own 10 MB API cap.</summary>
+    public const string Uploads = "uploads";
+
+    /// <summary>Expensive endpoints (LLM-backed AI, report execute/export,
+    /// import execute, intake analyze): per-IP brake on the highest per-request
+    /// cost paths. Business reads stay unthrottled.</summary>
+    public const string Expensive = "expensive";
 }
 
 public sealed class RateLimitOptions
@@ -68,6 +78,14 @@ public sealed class RateLimitOptions
     /// conversational use never hits it; floods get a typed 429.</summary>
     [Range(1, 100_000)]
     public int AiAskPerMinute { get; set; } = 120;
+
+    /// <summary>Multipart uploads per minute per IP (generous: legitimate bulk asset flows).</summary>
+    [Range(1, 10_000)]
+    public int UploadsPerMinute { get; set; } = 30;
+
+    /// <summary>Expensive (LLM/report/import/analyze) requests per minute per IP.</summary>
+    [Range(1, 10_000)]
+    public int ExpensivePerMinute { get; set; } = 60;
 }
 
 public static class RateLimitingSetup
@@ -139,6 +157,10 @@ public static class RateLimitingSetup
                 GetPartition(http, o => o.DeliveryWebhookPerMinute));
             limiter.AddPolicy(RateLimitPolicies.AiAsk, http =>
                 GetAiAskPartition(http, o => o.AiAskPerMinute));
+            limiter.AddPolicy(RateLimitPolicies.Uploads, http =>
+                GetPartition(http, o => o.UploadsPerMinute));
+            limiter.AddPolicy(RateLimitPolicies.Expensive, http =>
+                GetPartition(http, o => o.ExpensivePerMinute));
         });
         return services;
     }

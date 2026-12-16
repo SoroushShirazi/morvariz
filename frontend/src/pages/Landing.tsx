@@ -269,7 +269,7 @@ function Faq({ q, a }: { q: string; a: string }) {
     // No overflow-hidden here: it would clip the keyboard focus ring that the
     // shared marketing focus style draws 3px outside the toggle.
     <div
-      className={`rounded-2xl border bg-white transition-[border-color,box-shadow] motion-safe:duration-300 ${
+      className={`rounded-2xl border bg-white transition-[border-color] motion-safe:duration-300 ${
         open
           ? 'border-[var(--m-teal-mid)] shadow-[0_1px_2px_rgb(10_10_10/0.04),0_22px_48px_-28px_rgb(0_116_119/0.45)]'
           : 'border-[var(--m-line)] shadow-[0_1px_2px_rgb(10_10_10/0.03)] hover:border-[var(--m-teal-mid)] hover:shadow-[0_16px_34px_-26px_rgb(8_38_59/0.4)]'
@@ -287,7 +287,7 @@ function Faq({ q, a }: { q: string; a: string }) {
           <span>{q}</span>
           <span
             aria-hidden
-            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-[background-color,border-color,color,rotate,box-shadow] motion-safe:duration-300 ${
+            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-[background-color,border-color,color,rotate] motion-safe:duration-300 ${
               open
                 ? 'rotate-180 border-transparent bg-[var(--m-teal)] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25)]'
                 : 'border-[var(--m-line)] bg-[var(--m-cream)] text-[var(--m-teal-deep)] group-hover:border-[var(--m-teal-mid)] group-hover:bg-[var(--m-teal-soft)]'
@@ -304,14 +304,12 @@ function Faq({ q, a }: { q: string; a: string }) {
         role="region"
         aria-labelledby={`${id}-button`}
         aria-hidden={!open}
-        className={`grid transition-[grid-template-rows,visibility] motion-safe:duration-300 motion-safe:ease-out ${
-          // Opening: visibility flips instantly so the reveal is pure height.
-          // Closing: delay the visibility flip until the collapse finishes —
-          // without the delay, visibility changes mid-transition and the
-          // answer visibly "jumps" out before the row finishes closing.
+        className={`grid transition-[opacity,visibility] motion-safe:duration-300 motion-safe:ease-out ${
+          // Opening: visibility flips instantly so the reveal is opacity-only.
+          // Closing: delay the visibility flip until the fade finishes.
           open ? '' : 'motion-safe:[transition-delay:0s,0.3s]'
         }`}
-        style={{ gridTemplateRows: open ? '1fr' : '0fr', visibility: open ? 'visible' : 'hidden' }}
+        style={{ opacity: open ? 1 : 0, visibility: open ? 'visible' : 'hidden' }}
       >
         <div className="overflow-hidden rounded-b-2xl">
           <p className="border-t border-[var(--m-line)] bg-[var(--m-cream)]/40 px-5 py-4 text-[0.94rem] leading-7 text-[var(--m-body)]">{a}</p>
@@ -785,7 +783,7 @@ function Tour() {
                   <motion.span
                     aria-hidden
                     layoutId="tour-tab-indicator"
-                    className="absolute inset-0 -z-10 rounded-full bg-[linear-gradient(180deg,color-mix(in_srgb,var(--m-teal)_88%,white)_0%,var(--m-teal)_55%,var(--m-teal-deep)_100%)] shadow-[0_10px_24px_-12px_rgb(0_116_119/0.7),inset_0_1px_0_rgb(255_255_255/0.28)]"
+                    className="absolute inset-0 -z-10 rounded-full bg-[var(--m-teal)] shadow-[inset_0_1px_0_rgb(255_255_255/0.28)]"
                     transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 38 }}
                   />
                 ) : null}
@@ -800,7 +798,7 @@ function Tour() {
         id="tour-panel"
         aria-labelledby={`tour-tab-${active}`}
         aria-live="polite"
-        className="m-frame mt-5 overflow-hidden shadow-[0_1px_2px_rgb(10_10_10/0.04),0_28px_64px_-36px_rgb(8_59_61/0.3)]"
+        className="m-frame mt-5 min-h-[22rem] overflow-hidden shadow-[0_1px_2px_rgb(10_10_10/0.04),0_28px_64px_-36px_rgb(8_59_61/0.3)] sm:min-h-[20rem] lg:min-h-[340px]"
       >
         <motion.div
           key={active}
@@ -865,7 +863,7 @@ function Tour() {
                   key={tooth}
                   className={`tnum inline-flex min-w-[2.1rem] items-center justify-center rounded-lg border px-2 py-1.5 text-[0.68rem] font-bold ${
                     tooth === '21' || tooth === '22'
-                      ? 'border-[rgb(0_116_119/0.4)] bg-[linear-gradient(180deg,color-mix(in_srgb,var(--m-teal)_82%,white),var(--m-teal-deep))] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_6px_14px_-8px_rgb(0_116_119/0.8)]'
+                      ? 'border-[rgb(0_116_119/0.4)] bg-[var(--m-teal-deep)] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35)]'
                       : 'border-[var(--m-line)] bg-[var(--m-cream)]/70 text-[var(--m-body)]'
                   }`}
                 >
@@ -995,7 +993,7 @@ function CasePreview() {
               return (
                 <span
                   key={tooth}
-                  className={`tnum relative inline-flex min-w-[2.5rem] items-center justify-center rounded-xl border px-2.5 py-2 text-center text-[0.72rem] font-extrabold transition-[border-color,box-shadow,color,background-color] motion-safe:duration-200 ${
+                  className={`tnum relative inline-flex min-w-[2.5rem] items-center justify-center rounded-xl border px-2.5 py-2 text-center text-[0.72rem] font-extrabold transition-[border-color,color,background-color] motion-safe:duration-200 ${
                     selected
                       ? 'border-[rgb(0_116_119/0.45)] bg-[var(--m-teal-deep)] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25)]'
                       : 'border-[var(--m-line)] bg-[var(--m-cream)]/70 text-[var(--m-body)]'
@@ -1027,7 +1025,7 @@ function CasePreview() {
           </div>
 
           <p className="mt-5 text-[0.68rem] font-extrabold uppercase tracking-[0.12em] st-faint">{t.files}</p>
-          <div className="mt-2 flex items-center justify-between gap-2 rounded-xl border border-[var(--m-line)] bg-white px-3 py-2.5 text-[0.75rem] shadow-[0_1px_2px_rgb(10_10_10/0.03)] transition-[border-color,box-shadow] motion-safe:duration-200 hover:border-[var(--m-teal-mid)] hover:shadow-[0_10px_22px_-18px_rgb(8_38_59/0.5)]">
+          <div className="mt-2 flex items-center justify-between gap-2 rounded-xl border border-[var(--m-line)] bg-white px-3 py-2.5 text-[0.75rem] shadow-[0_1px_2px_rgb(10_10_10/0.03)] transition-[border-color] motion-safe:duration-200 hover:border-[var(--m-teal-mid)] hover:shadow-[0_10px_22px_-18px_rgb(8_38_59/0.5)]">
             <span className="flex min-w-0 items-center gap-2">
               <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--m-teal-soft)] text-[var(--m-teal-deep)]">
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.7} className="h-4 w-4 shrink-0">
@@ -1742,7 +1740,7 @@ export function LandingPage() {
                   hidden: { opacity: 0, y: 16 },
                   show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
                 }}
-                className="m-display relative mt-5 text-balance text-[2.6rem] font-extrabold leading-[1.08] text-white sm:text-[3.4rem] lg:text-[3.9rem]"
+                className="m-display relative mt-5 text-balance text-[2.15rem] font-extrabold leading-[1.08] text-white sm:text-[3.4rem] lg:text-[3.9rem]"
               >
                 {t.heroTitle}
               </motion.h1>
@@ -1928,7 +1926,7 @@ export function LandingPage() {
               {showcases.map((showcase, index) => (
                 <article
                   key={showcase.title}
-                  className="group relative overflow-hidden rounded-[var(--r-lg)] border border-[var(--m-line)] bg-white shadow-[0_1px_2px_rgb(10_10_10/0.04),0_26px_60px_-42px_rgb(8_59_61/0.35)] transition-[box-shadow,border-color] duration-[var(--dur-panel)] ease-[var(--ease-out)] hover:border-[var(--m-teal-mid)]"
+                  className="group relative overflow-hidden rounded-[var(--r-lg)] border border-[var(--m-line)] bg-white shadow-[0_1px_2px_rgb(10_10_10/0.04),0_26px_60px_-42px_rgb(8_59_61/0.35)] transition-[border-color] duration-[var(--dur-panel)] ease-[var(--ease-out)] hover:border-[var(--m-teal-mid)]"
                 >
                   <div className="grid min-w-0 items-center gap-6 p-4 sm:p-6 md:grid-cols-2 md:gap-10 lg:p-7">
                     <div className={`min-w-0 ${index % 2 === 1 ? 'md:order-2' : ''}`}>
@@ -2128,7 +2126,7 @@ export function LandingPage() {
               {integrations.map((row) => (
                 <li
                   key={row.name}
-                  className="group flex min-w-0 items-center justify-between gap-3 rounded-[var(--m-radius)] border border-[var(--m-line)] bg-white px-4 py-3.5 shadow-[0_1px_2px_rgb(10_10_10/0.03)] transition-[border-color,box-shadow] motion-safe:duration-300 hover:border-[var(--m-teal-mid)]"
+                  className="group flex min-w-0 items-center justify-between gap-3 rounded-[var(--m-radius)] border border-[var(--m-line)] bg-white px-4 py-3.5 shadow-[0_1px_2px_rgb(10_10_10/0.03)] transition-[border-color] motion-safe:duration-300 hover:border-[var(--m-teal-mid)]"
                 >
                   <span className="min-w-0 truncate text-sm font-bold">{row.name}</span>
                   <svg aria-hidden viewBox="0 0 20 20" className="h-4 w-4 shrink-0 text-[var(--m-teal-mid)]" fill="none" stroke="currentColor" strokeWidth={1.7}>
@@ -2209,7 +2207,7 @@ export function LandingPage() {
             {roles.map((role) => (
               <li
                 key={role.title}
-                className="group relative flex flex-col gap-1.5 rounded-[var(--m-radius)] border border-[var(--m-line)] bg-white p-5 shadow-[0_1px_2px_rgb(10_10_10/0.03)] transition-[border-color,box-shadow] motion-safe:duration-300 hover:border-[var(--m-teal-mid)]"
+                className="group relative flex flex-col gap-1.5 rounded-[var(--m-radius)] border border-[var(--m-line)] bg-white p-5 shadow-[0_1px_2px_rgb(10_10_10/0.03)] transition-[border-color] motion-safe:duration-300 hover:border-[var(--m-teal-mid)]"
               >
                 <span
                   aria-hidden
@@ -2303,7 +2301,7 @@ export function LandingPage() {
                 <article
                   key={tier.name}
                   data-testid="pricing-tier"
-                  className={`flex flex-col rounded-[var(--m-radius)] border bg-white p-6 shadow-[0_1px_2px_rgb(10_10_10/0.03)] transition-[border-color,box-shadow] motion-safe:duration-300 ${
+                  className={`flex flex-col rounded-[var(--m-radius)] border bg-white p-6 shadow-[0_1px_2px_rgb(10_10_10/0.03)] transition-[border-color] motion-safe:duration-300 ${
                     tier.featured
                       ? 'border-[1.5px] border-[var(--m-teal-deep)] shadow-[0_1px_2px_rgb(10_10_10/0.04),0_28px_60px_-40px_rgb(8_59_61/0.45)]'
                       : 'border-[var(--m-line)] hover:border-[var(--m-teal-mid)]'
@@ -2318,6 +2316,7 @@ export function LandingPage() {
                   <ul className="mt-2 flex flex-col gap-1.5">
                     {tier.features.map((feature) => {
                       const label = planFeatureName(t, feature);
+                      if (!label) return null;
                       return (
                         <li key={feature} className="flex items-start gap-2 text-[0.82rem] leading-6">
                           <span
@@ -2328,16 +2327,7 @@ export function LandingPage() {
                               <path d="M4.5 10.5l3.5 3.5 7-8" strokeLinecap="round" strokeLinejoin="round" />
                             </svg>
                           </span>
-                          {label ? (
-                            <span className="min-w-0 break-words text-[var(--m-body)]">{label}</span>
-                          ) : (
-                            <code
-                              dir="ltr"
-                              className="tnum min-w-0 break-all rounded-md border border-[var(--m-line)] bg-[var(--m-cream)] px-2 py-0.5 text-[0.75rem] font-semibold text-[var(--m-teal-deep)]"
-                            >
-                              {feature}
-                            </code>
-                          )}
+                          <span className="min-w-0 break-words text-[var(--m-body)]">{label}</span>
                         </li>
                       );
                     })}

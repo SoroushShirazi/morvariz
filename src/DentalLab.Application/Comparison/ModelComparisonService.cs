@@ -490,14 +490,16 @@ public sealed class ModelComparisonService(
             if (opened.IsFailure)
                 return Result<(byte[], MeshDetection, MeshData?, MeshAnalysisOutcome?)>.Fail(opened.Error);
             await using var stream = opened.Value.Content;
-            using var buffer = new MemoryStream();
-            await stream.CopyToAsync(buffer, ct);
-            bytes = buffer.ToArray();
+            var read = await MeshIo.ReadBoundedAsync(stream, (int)MeshLimits.MaxFileBytes, ct);
+            if (read.IsFailure)
+                return Result<(byte[], MeshDetection, MeshData?, MeshAnalysisOutcome?)>.Fail(read.Error);
+            bytes = read.Value;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
+            // Storage outage (not a missing key: that is the store's not-found above).
             return Result<(byte[], MeshDetection, MeshData?, MeshAnalysisOutcome?)>.Fail(
-                Errors.NotFound("asset-file", asset.AssetId.ToString()));
+                Errors.DependencyUnavailable("file storage"));
         }
         var actualSha = Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
         if (!string.Equals(actualSha, asset.Sha256, StringComparison.OrdinalIgnoreCase))

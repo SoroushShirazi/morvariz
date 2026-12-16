@@ -7,7 +7,8 @@ import { Link, useParams } from 'react-router';
 import { Check, FolderKanban, Mail, MapPin, Minus, Phone, Star, Users, Wallet } from 'lucide-react';
 import { ApiError, api } from '../api/client';
 import { tmLabel, useLang } from '../i18n/lang';
-import { formatCount, formatDateOnly, formatDateTime, formatMoney } from '../i18n/format';
+import { formatCount, formatDate, formatDateOnly, formatDateTime, formatMoney } from '../i18n/format';
+import type { Dict } from '../i18n/strings';
 import { useDisplayPrefs } from '../theme/display';
 import { ConfirmDialog, Dialog, Empty, ErrorBox, Field, FwdArrow, Page, Pill, ReasonDialog, Section, Select, Skeleton, StatusText, SecondaryButton, TextInput, useMutation } from '../components/ui';
 import { Button } from '@/components/ui/button';
@@ -458,7 +459,33 @@ export function ClinicDetailBody() {
           ) : !dentists.data || dentists.data.length === 0 ? (
             <Empty>{t.noDentists}</Empty>
           ) : (
-            <div className="table-scroll">
+            <>
+            <ul className="flex flex-col gap-2 md:hidden">
+              {dentists.data.map((d) => (
+                <li key={d.dentistId} className="rounded-[var(--r-md)] border border-[var(--border)] p-3">
+                  <p className="flex min-w-0 items-center gap-2.5">
+                    <Avatar name={d.fullName} size="md" tone={d.isActive ? 'accent' : 'mute'} />
+                    <span className="min-w-0">
+                      <span className="block truncate font-semibold">{d.fullName}</span>
+                      {d.specialty ? <span className="block truncate text-xs st-faint">{d.specialty}</span> : null}
+                    </span>
+                    <span className="ms-auto"><Pill tone={d.isActive ? 'ok' : 'mute'}>{d.isActive ? t.connected : t.retired}</Pill></span>
+                  </p>
+                  {d.email ? <p dir="ltr" className="tnum mt-2 block max-w-full truncate text-xs st-mute">{d.email}</p> : null}
+                  {d.email ? (
+                    <a
+                      href={`mailto:${d.email}`}
+                      aria-label={`${t.email}: ${d.fullName}`}
+                      title={t.email}
+                      className="mt-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--r-sm)] text-[var(--ink-2)] transition-colors hover:bg-[var(--surface-tint)] hover:text-[var(--accent-ink)] dark:hover:text-[var(--accent)]"
+                    >
+                      <Mail aria-hidden className="h-4 w-4" />
+                    </a>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+            <div className="table-scroll hidden md:block" role="region" tabIndex={0} aria-label={t.fullName}>
               <table className="w-full text-sm">
                 <thead>
                   <tr>
@@ -496,7 +523,7 @@ export function ClinicDetailBody() {
                             href={`mailto:${d.email}`}
                             aria-label={`${t.email}: ${d.fullName}`}
                             title={t.email}
-                            className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-[var(--r-sm)] text-[var(--ink-2)] transition-colors hover:bg-[var(--surface-tint)] hover:text-[var(--accent-ink)] dark:hover:text-[var(--accent)]"
+                            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--r-sm)] text-[var(--ink-2)] transition-colors hover:bg-[var(--surface-tint)] hover:text-[var(--accent-ink)] dark:hover:text-[var(--accent)]"
                           >
                             <Mail aria-hidden className="h-4 w-4" />
                           </a>
@@ -507,6 +534,7 @@ export function ClinicDetailBody() {
                 </tbody>
               </table>
             </div>
+            </>
           )}
         </Section>
 
@@ -559,7 +587,22 @@ export function ClinicDetailBody() {
           ) : !overrides.data || overrides.data.length === 0 ? (
             <Empty>{t.noOverrides}</Empty>
           ) : (
-            <div className="table-scroll">
+            <>
+            <ul className="flex flex-col gap-2 md:hidden">
+              {overrides.data.map((o) => (
+                <li key={o.itemId} className="rounded-[var(--r-md)] border border-[var(--border)] p-3">
+                  <p className="flex min-w-0 items-baseline gap-2">
+                    <span className="tnum shrink-0 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-tint)] px-1.5 py-0.5 text-[0.6875rem] st-mute">
+                      {o.itemCode}
+                    </span>
+                    <span className="truncate font-medium">{o.itemName}</span>
+                    <span className="tnum ms-auto text-end font-bold">{o.unitPrice}</span>
+                  </p>
+                  {o.note ? <p className="mt-0.5 truncate text-xs st-faint">{o.note}</p> : null}
+                </li>
+              ))}
+            </ul>
+            <div className="table-scroll hidden md:block" role="region" tabIndex={0} aria-label={t.overrides}>
               <table className="w-full text-sm">
                 <thead>
                   <tr>
@@ -585,6 +628,7 @@ export function ClinicDetailBody() {
                 </tbody>
               </table>
             </div>
+            </>
           )}
         </Section>
 
@@ -1147,7 +1191,32 @@ function ContactsSection({ clinicId, canEdit }: { clinicId: string; canEdit: boo
     <Section title={t.cx_contacts} hint={t.cx_contactsHint}>
       {error ? <div className="mb-2"><ErrorBox error={error} /></div> : null}
       {list.loading ? <Skeleton lines={2} /> : list.error ? <ErrorBox error={list.error} onRetry={list.refresh} /> : !list.data || list.data.length === 0 ? <Empty>{t.cx_noContacts}</Empty> : (
-        <div className="table-scroll mb-3">
+        <>
+        <ul className="mb-3 flex flex-col gap-2 md:hidden">
+          {list.data.map((c) => (
+            <li key={c.contactId} className="rounded-[var(--r-md)] border border-[var(--border)] p-3">
+              <p className="flex min-w-0 items-center gap-2.5">
+                <Avatar name={c.fullName} size="md" tone={c.isActive ? 'accent' : 'mute'} />
+                <span className="min-w-0">
+                  <span className="block truncate font-semibold">{c.fullName}</span>
+                  <span className="block truncate text-xs st-faint">{tmLabel(t, c.category)}</span>
+                </span>
+                <span className="ms-auto"><Pill tone={c.isActive ? 'ok' : 'mute'}>{c.isActive ? t.connected : t.retired}</Pill></span>
+              </p>
+              {c.email ? <p dir="ltr" className="tnum mt-2 block max-w-full truncate text-xs st-mute">{c.email}</p> : null}
+              {c.phone ? <p dir="ltr" className="tnum block max-w-full truncate text-xs st-faint">{c.phone}</p> : null}
+              <Button
+                variant="ghost"
+                disabled={busy}
+                className="mt-2 min-h-[44px]"
+                onClick={() => void setActive(c.contactId, !c.isActive)}
+              >
+                {c.isActive ? t.deactivate : t.reactivate}
+              </Button>
+            </li>
+          ))}
+        </ul>
+        <div className="table-scroll mb-3 hidden md:block" role="region" tabIndex={0} aria-label={t.cx_contacts}>
           <table className="w-full text-sm">
             <thead>
               <tr>
@@ -1180,8 +1249,8 @@ function ContactsSection({ clinicId, canEdit }: { clinicId: string; canEdit: boo
                   <td className={`${TD} text-end`}>
                     <Button
                       variant="ghost"
-                      size="sm"
                       disabled={busy}
+                      className="min-h-[44px]"
                       onClick={() => void setActive(c.contactId, !c.isActive)}
                     >
                       {c.isActive ? t.deactivate : t.reactivate}
@@ -1192,6 +1261,7 @@ function ContactsSection({ clinicId, canEdit }: { clinicId: string; canEdit: boo
             </tbody>
           </table>
         </div>
+        </>
       )}
       <form onSubmit={add} className="grid gap-2.5 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-3 sm:grid-cols-[1fr_160px_auto] sm:items-end">
         <Field label={t.cx_fullName}>
@@ -1269,9 +1339,25 @@ function NotesSection({ clinicId }: { clinicId: string }) {
   );
 }
 
-function timelineKindLabel(t: Record<string, string>, kind: string): string {
-  const key = `cx_kind_${kind}`;
-  return t[key] ?? kind.replace(/[.-]/g, ' ');
+const TIMELINE_LABEL_KEYS: Record<string, keyof Dict> = {
+  'Clinic record': 'cx_evClinicRecord',
+  'Contact added': 'cx_evContactAdded',
+  'Dentist linked': 'cx_evDentistLinked',
+  'Agreement reference': 'cx_evAgreementReference',
+  'Prescription submitted': 'cx_evPrescriptionSubmitted',
+  'Feedback recorded': 'cx_evFeedbackRecorded',
+  'Case delivered': 'cx_evCaseDelivered',
+  'Delivery failed': 'cx_evDeliveryFailed',
+  'Ticket opened': 'cx_evTicketOpened',
+  'Ticket resolved': 'cx_evTicketResolved',
+  'Invoice issued': 'cx_evInvoiceIssued',
+  'Payment recorded': 'cx_evPaymentRecorded',
+  'Internal note': 'cx_evInternalNote',
+};
+
+function timelineLabel(t: Dict, label: string): string {
+  const key = TIMELINE_LABEL_KEYS[label.trim()];
+  return key ? (t[key] as string) : label;
 }
 
 function TimelineSection({ clinicId }: { clinicId: string }) {
@@ -1298,13 +1384,18 @@ function TimelineSection({ clinicId }: { clinicId: string }) {
                   aria-hidden
                   className={`absolute -start-6 top-1 h-3.5 w-3.5 rounded-full border-2 border-[var(--surface)] ${dotFor(e.kind)}`}
                 />
-                <p className="truncate text-sm font-semibold">{e.label}</p>
-                {e.detail ? <p className="mt-0.5 text-sm st-mute">{e.detail}</p> : null}
-                <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs st-faint">
-                  <span className="tnum">{formatDateTime(e.at, lang)}</span>
-                  <span aria-hidden>·</span>
-                  <span title={e.source}>{timelineKindLabel(t as unknown as Record<string, string>, e.kind)}</span>
-                </p>
+                <p className="truncate text-sm font-semibold">{timelineLabel(t, e.label)}</p>
+                {e.detail ? (
+                  <p className="mt-0.5 text-sm st-mute">
+                    {(() => {
+                      const score = /^Score (\d+)$/.exec(e.detail);
+                      return score
+                        ? (t.cx_feedbackScore as string).replace('{score}', formatCount(Number(score[1]), lang))
+                        : e.detail;
+                    })()}
+                  </p>
+                ) : null}
+                <p className="tnum mt-1 text-xs st-faint">{formatDateTime(e.at, lang)}</p>
               </li>
             ))}
           </ol>
@@ -1360,7 +1451,7 @@ function CommercialSection({ clinicId }: { clinicId: string }) {
               </ul>
             </>
           )}
-          <p className="text-xs st-faint">{commercial.data.note}</p>
+          <p className="text-xs st-faint">{t.cx_commercialNote}</p>
           <p className="mt-1 text-xs st-faint">{t.cx_reorderHint}</p>
         </>
       )}
@@ -1403,16 +1494,32 @@ function StatementSection({ orgId, clinicId }: { orgId: string; clinicId: string
             <div className="flex flex-wrap items-center gap-1.5">
               {statement.data.totals.map((x) => (
                 <Pill key={x.currency} tone={x.outstanding > 0 ? 'warn' : 'ok'}>
-                  <span className="tnum">{t.outstanding}: {formatMoney(x.outstanding, x.currency, lang)}</span>
+                  <span className="tnum" dir="ltr">{t.outstanding}: {formatMoney(x.outstanding, x.currency, lang)}</span>
                 </Pill>
               ))}
             </div>
-            <Button variant="outline" size="sm" onClick={downloadCsv}>{t.exportCsv}</Button>
+            <Button variant="outline" className="min-h-[44px]" onClick={downloadCsv}>{t.exportCsv}</Button>
           </div>
           {statement.data.lines.length === 0 ? (
             <Empty>{t.noStatementLines}</Empty>
           ) : (
-            <div className="table-scroll max-h-[32rem] overflow-y-auto">
+            <>
+            <ul className="flex flex-col gap-2 md:hidden">
+              {statement.data.lines.map((l) => (
+                <li key={l.invoiceId} className="rounded-[var(--r-md)] border border-[var(--border)] p-3">
+                  <p className="flex min-w-0 items-center justify-between gap-2">
+                    <span className="tnum truncate font-semibold" dir="ltr">{l.invoiceNumber}</span>
+                    <StatusText code={l.status} />
+                  </p>
+                  <dl className="tnum mt-2 grid grid-cols-2 gap-2 text-xs" dir="ltr">
+                    <div><dt className="st-faint">{t.invoiceTotal}</dt><dd className="font-semibold">{formatMoney(l.total, l.currency, lang)}</dd></div>
+                    <div><dt className="st-faint">{t.balanceDue}</dt><dd className="font-semibold">{formatMoney(l.balance, l.currency, lang)}</dd></div>
+                  </dl>
+                  <p className="tnum mt-1 text-xs st-mute" dir="ltr">{t.paidAmount}: {formatMoney(l.paid, l.currency, lang)} · {l.dueDate ? formatDate(l.dueDate, lang) : '—'}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="table-scroll hidden max-h-[32rem] overflow-y-auto md:block" role="region" tabIndex={0} aria-label={t.statement}>
               <table className="w-full text-sm">
                 <thead>
                   <tr>
@@ -1435,11 +1542,11 @@ function StatementSection({ orgId, clinicId }: { orgId: string; clinicId: string
                       <td className={`${TD} tnum hidden st-mute md:table-cell`}>
                         {l.dueDate ? formatDateOnly(l.dueDate, lang) : '—'}
                       </td>
-                      <td className={`${TD} tnum text-end`}>
+                      <td className={`${TD} tnum text-end`} dir="ltr">
                         {formatMoney(l.total, l.currency, lang)}
                       </td>
-                      <td className={`${TD} tnum hidden text-end st-mute sm:table-cell`}>{formatMoney(l.paid, l.currency, lang)}</td>
-                      <td className={`${TD} tnum text-end font-semibold`}>
+                      <td className={`${TD} tnum hidden text-end st-mute sm:table-cell`} dir="ltr">{formatMoney(l.paid, l.currency, lang)}</td>
+                      <td className={`${TD} tnum text-end font-semibold`} dir="ltr">
                         <span className={l.balance > 0 && l.status !== 'Draft' && l.status !== 'Cancelled' ? 'st-warn' : undefined}>
                           {formatMoney(l.balance, l.currency, lang)}
                         </span>
@@ -1449,6 +1556,7 @@ function StatementSection({ orgId, clinicId }: { orgId: string; clinicId: string
                 </tbody>
               </table>
             </div>
+            </>
           )}
           {statement.data.truncated ? (
             <p className="mt-2 text-xs st-faint">… ({statement.data.lines.length})</p>

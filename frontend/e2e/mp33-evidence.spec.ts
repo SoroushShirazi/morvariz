@@ -90,7 +90,7 @@ test('mp33 evidence: item, conversion, receipt, inspection, issue, consumption, 
   await itemDialog.getByLabel('Requires inspection').check();
   await shot(page, 'inventory-catalog-create-en.png');
   await itemDialog.getByRole('button', { name: 'Create material' }).click();
-  await expect(page.getByText(sku, { exact: true }).first()).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText(sku, { exact: true }).filter({ visible: true }).first()).toBeVisible({ timeout: 20_000 });
   await shot(page, 'inventory-catalog-en.png');
 
   // 2. Proposed conversion: 1 box = 100 pc. The create form posts
@@ -303,7 +303,7 @@ test('mp33 evidence: item, conversion, receipt, inspection, issue, consumption, 
   await expect(page.getByRole('heading', { level: 1, name: 'Smart Inventory & Material Traceability' })).toBeVisible({ timeout: 20_000 });
   await shot(page, 'inventory-tablet-receiving-en.png');
   await page.goto(`/org/${seed.orgId}/inventory-center?tab=issues`);
-  await expect(page.getByText(sku, { exact: true }).first()).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText(sku, { exact: true }).filter({ visible: true }).first()).toBeVisible({ timeout: 20_000 });
   await shot(page, 'inventory-tablet-issue-en.png');
 
   // 12. Persian RTL catalog + lot detail.
@@ -313,7 +313,7 @@ test('mp33 evidence: item, conversion, receipt, inspection, issue, consumption, 
   await page.getByRole('menuitemradio', { name: 'فارسی' }).click();
   await page.goto(`/org/${seed.orgId}/inventory-center?tab=catalog`);
   await expect(page.getByRole('heading', { level: 1, name: 'انبار هوشمند و ردیابی مواد' })).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByText(sku, { exact: true }).first()).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText(sku, { exact: true }).filter({ visible: true }).first()).toBeVisible({ timeout: 20_000 });
   await shot(page, 'inventory-catalog-fa.png');
   await page.getByRole('tab', { name: 'لات‌ها' }).click();
   await page.getByText(lotNumber).first().click();

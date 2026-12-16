@@ -24,11 +24,12 @@ public static class EquipmentEndpoints
         orgs.MapGet("/{orgId:guid}/equipment", async (
                 Guid orgId, EquipmentService service, HttpContext http,
                 string? q = null, string? status = null, string? location = null,
+                Guid? branchId = null,
                 CancellationToken ct = default) =>
             {
                 var ctx = Ctx(http);
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
-                var outcome = await service.SearchAsync(ctx, q, status, location, ct);
+                var outcome = await service.SearchAsync(ctx, q, status, location, ct, branchId);
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
             })
             .WithName("ListEquipment").RequireAuthorization("perm:equipment.read");

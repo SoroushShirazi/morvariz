@@ -11,7 +11,7 @@ public sealed class RegisterRequestValidator : AbstractValidator<RegisterRequest
     {
         RuleFor(x => x.UserName).NotEmpty().MinimumLength(3).MaximumLength(100);
         RuleFor(x => x.Email).NotEmpty().EmailAddress().MaximumLength(320);
-        RuleFor(x => x.Password).NotEmpty().MinimumLength(10)
+        RuleFor(x => x.Password).NotEmpty().MinimumLength(10).MaximumLength(128)
             .Matches("[0-9]").WithMessage("Password must contain a digit.")
             .Matches("[a-z]").WithMessage("Password must contain a lowercase letter.")
             .Matches("[A-Z]").WithMessage("Password must contain an uppercase letter.");
@@ -38,7 +38,7 @@ public sealed class PasswordResetConfirmValidator : AbstractValidator<PasswordRe
     {
         RuleFor(x => x.Email).NotEmpty().EmailAddress();
         RuleFor(x => x.Token).NotEmpty();
-        RuleFor(x => x.NewPassword).NotEmpty().MinimumLength(10)
+        RuleFor(x => x.NewPassword).NotEmpty().MinimumLength(10).MaximumLength(128)
             .Matches("[0-9]").Matches("[a-z]").Matches("[A-Z]");
     }
 }
@@ -125,7 +125,7 @@ public sealed class ChangePasswordValidator : AbstractValidator<ChangePasswordRe
     public ChangePasswordValidator()
     {
         RuleFor(x => x.CurrentPassword).NotEmpty();
-        RuleFor(x => x.NewPassword).NotEmpty().MinimumLength(10)
+        RuleFor(x => x.NewPassword).NotEmpty().MinimumLength(10).MaximumLength(128)
             .Matches("[0-9]").Matches("[a-z]").Matches("[A-Z]")
             .NotEqual(x => x.CurrentPassword).WithMessage("New password must differ.");
     }
@@ -188,7 +188,7 @@ public sealed class AcceptInviteValidator : AbstractValidator<AcceptInviteReques
     {
         RuleFor(x => x.Token).NotEmpty();
         RuleFor(x => x.UserName).NotEmpty().MinimumLength(3).MaximumLength(100);
-        RuleFor(x => x.Password).NotEmpty().MinimumLength(10)
+        RuleFor(x => x.Password).NotEmpty().MinimumLength(10).MaximumLength(128)
             .Matches("[0-9]").Matches("[a-z]").Matches("[A-Z]");
     }
 }

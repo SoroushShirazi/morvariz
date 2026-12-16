@@ -5,6 +5,8 @@
 using DentalLab.Api.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.Query;
+using DentalLab.Api.RateLimiting;
 using DentalLab.Application.Identity;
 using DentalLab.Application.Intake;
 using DentalLab.Domain.Common;
@@ -22,12 +24,13 @@ public static class IntakeEndpoints
         var portal = app.MapGroup("/api/v1/portal").WithTags("CaseIntake").RequireAuthorization();
 
         orgs.MapGet("/{orgId:guid}/intake", async (
-                Guid orgId, string? q, string? status, int page, int pageSize,
+                Guid orgId, string? q, string? status, int? page, int? pageSize,
                 IntakeReviewService service, HttpContext http, CancellationToken ct) =>
             {
                 var ctx = Ctx(http);
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
-                var outcome = await service.ListAsync(ctx, q, status, page, pageSize, ct);
+                var (p, ps) = Paged.Of(page ?? 1, pageSize ?? 50);
+                var outcome = await service.ListAsync(ctx, q, status, p, ps, ct);
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
             })
             .WithName("ListIntakeQueue").RequireAuthorization("perm:cases.read");
@@ -52,7 +55,8 @@ public static class IntakeEndpoints
                 var outcome = await service.AnalyzeAsync(ctx, caseId, dto?.Reprocess ?? false, ct);
                 return outcome.IsSuccess ? Results.Ok() : Fail(outcome.Error, http);
             })
-            .WithName("AnalyzeIntake").RequireAuthorization("perm:cases.update");
+            .WithName("AnalyzeIntake").RequireAuthorization("perm:cases.update")
+            .RequireRateLimiting(RateLimitPolicies.Expensive);
 
         orgs.MapPost("/{orgId:guid}/intake/{caseId:guid}/candidates/{candidateId:guid}/review", async (
                 Guid orgId, Guid caseId, Guid candidateId, IntakeCandidateDecision dto,

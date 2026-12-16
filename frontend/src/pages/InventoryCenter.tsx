@@ -6,8 +6,8 @@
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
-import { api } from '../api/client';
-import { useAuth } from '../auth/session';
+import { ApiError, api } from '../api/client';
+import { usePermissions } from '../auth/usePermissions';
 import {
   ConfirmDialog,
   Dialog,
@@ -20,12 +20,23 @@ import {
   Section,
   Select,
   Skeleton,
+  TableCaption,
   TextInput,
   useMutation,
 } from '../components/ui';
 import { DateInput } from '../components/DateInput';
 import { Button } from '../components/ui/button';
 import { useApi } from '../components/useApi';
+
+/** A 403 from an inventory endpoint is a permission denial, never a generic
+ *  fetch failure. Callers render the denied copy inside an Empty instead of
+ *  an ErrorBox. */
+function isForbidden(error: unknown): boolean {
+  return error instanceof ApiError && error.problem.status === 403;
+}
+
+/** Server data-limitation notes are stable English sentences; show them in
+ *  the active locale and keep unknown future notes visible as-is. */
 import { formatDate, formatDateTime } from '../i18n/format';
 import { useLang, tx } from '../i18n/lang';
 import { serverTextList } from '../i18n/serverText';
@@ -187,15 +198,8 @@ function uuid(): string {
 }
 
 function useEffectivePermissions(orgId: string | undefined) {
-  const { memberships } = useAuth();
-  const membershipId = memberships.find((m) => m.orgId === orgId)?.membershipId;
-  const eff = useApi<{ membershipId: string; isOwner: boolean; permissions: { permission: string }[] }>(
-    membershipId ? `/memberships/${membershipId}/effective-permissions` : null,
-  );
-  return (permission: string) => {
-    if (!eff.data) return true;
-    return eff.data.isOwner || eff.data.permissions.some((p) => p.permission === permission);
-  };
+  const { can } = usePermissions(orgId);
+  return can;
 }
 
 function Metric({ label, value, tone, onClick }: {
@@ -319,9 +323,27 @@ function OverviewTab({ orgId, overview, items, onOpen }: {
           {shortages.loading ? <Skeleton lines={3} /> : shortages.error ? <ErrorBox error={shortages.error} onRetry={shortages.refresh} /> : (shortages.data ?? []).length === 0 ? (
             <Empty>{t.icNoShortages}</Empty>
           ) : (
-            <div className="table-scroll">
+            <>
+            <ul className="flex flex-col gap-2 md:hidden">
+              {(shortages.data ?? []).map((row) => (
+                <li key={row.itemId} className="rounded-[var(--r-md)] border border-[var(--border)] p-3">
+                  <p className="flex min-w-0 items-center gap-2">
+                    <span aria-hidden className={`h-5 w-1 shrink-0 rounded-[var(--r-pill)] ${row.available <= 0 ? 'bg-[var(--err)]' : row.belowReorder ? 'bg-[var(--warn)]' : 'bg-[var(--ok)]'}`} />
+                    <span className="tnum truncate font-semibold" dir="ltr">{row.sku}</span>
+                    <span className={`tnum ms-auto text-end font-semibold ${row.available <= 0 ? 'text-[var(--err)]' : row.belowReorder ? 'text-[var(--warn)]' : ''}`}>{qty(row.available, row.unit, lang)}</span>
+                  </p>
+                  <p className="mt-1 truncate text-sm">{row.name}</p>
+                  <dl className="tnum mt-2 grid grid-cols-2 gap-2 text-xs">
+                    <div><dt className="st-faint">{t.icOnHand}</dt><dd>{qty(row.onHand, row.unit, lang)}</dd></div>
+                    <div><dt className="st-faint">{t.icReserved}</dt><dd>{qty(row.reserved, row.unit, lang)}</dd></div>
+                  </dl>
+                </li>
+              ))}
+            </ul>
+            <div className="table-scroll hidden md:block" role="region" tabIndex={0} aria-label={t.icShortages}>
               <table className="w-full min-w-[32rem] text-sm">
-                <thead><tr><th className="p-2 text-start">{t.sku}</th><th className="p-2 text-start">{t.icItem}</th><th className="p-2 text-end">{t.icOnHand}</th><th className="p-2 text-end">{t.icReserved}</th><th className="p-2 text-end">{t.icAvailable}</th></tr></thead>
+                <TableCaption>{t.icShortages}</TableCaption>
+                <thead><tr><th scope="col" className="p-2 text-start">{t.sku}</th><th scope="col" className="p-2 text-start">{t.icItem}</th><th scope="col" className="p-2 text-end">{t.icOnHand}</th><th scope="col" className="p-2 text-end">{t.icReserved}</th><th scope="col" className="p-2 text-end">{t.icAvailable}</th></tr></thead>
                 <tbody>
                   {(shortages.data ?? []).map((row) => (
                     <tr key={row.itemId}>
@@ -344,6 +366,7 @@ function OverviewTab({ orgId, overview, items, onOpen }: {
                 </tbody>
               </table>
             </div>
+            </>
           )}
         </Section>
 
@@ -423,17 +446,35 @@ function CatalogTab({ orgId, items, canManage, canApproveConversions }: {
         action={canManage ? <Button type="button" onClick={() => setOpen(true)}>{t.icNewItem}</Button> : null}
       >
         {(items.data?.items ?? []).length === 0 ? <Empty>{t.icNoData}</Empty> : (
-          <div className="table-scroll">
+          <>
+          <ul className="flex flex-col gap-2 md:hidden">
+            {(items.data?.items ?? []).map((item) => (
+              <li key={item.itemId} className="rounded-[var(--r-md)] border border-[var(--border)] p-3">
+                <p className="flex min-w-0 items-center justify-between gap-2">
+                  <span className="tnum truncate font-semibold" dir="ltr">{item.sku}</span>
+                  <Pill tone={item.isActive ? 'ok' : 'mute'}>{item.isActive ? t.stActive : t.stInactive}</Pill>
+                </p>
+                <p className="mt-1 truncate text-sm">{item.name}</p>
+                <p className="text-xs st-faint">{item.category}{item.manufacturer ? ` · ${item.manufacturer}` : ''} · <UnitChip unit={item.unit} /></p>
+                <p className="tnum mt-1 text-xs st-faint" dir="ltr">{item.barcode ?? '—'}</p>
+                <SecondaryButton type="button" onClick={() => setSelected(selected === item.itemId ? null : item.itemId)} className="mt-2 min-h-[44px]">
+                  {t.icConversions}
+                </SecondaryButton>
+              </li>
+            ))}
+          </ul>
+          <div className="table-scroll hidden md:block" role="region" tabIndex={0} aria-label={t.icTabCatalog}>
             <table className="w-full min-w-[46rem] text-sm">
+              <TableCaption>{t.icTabCatalog}</TableCaption>
               <thead>
                 <tr>
-                  <th className="p-2 text-start">{t.sku}</th>
-                  <th className="p-2 text-start">{t.icItem}</th>
-                  <th className="p-2 text-start">{t.icTrackingMode}</th>
-                  <th className="p-2 text-start">{t.icUnit}</th>
-                  <th className="p-2 text-start">{t.icItemStatus}</th>
-                  <th className="p-2 text-start">{t.icBarcode}</th>
-                  <th className="p-2 text-end">{t.icActions}</th>
+                  <th scope="col" className="p-2 text-start">{t.sku}</th>
+                  <th scope="col" className="p-2 text-start">{t.icItem}</th>
+                  <th scope="col" className="p-2 text-start">{t.icTrackingMode}</th>
+                  <th scope="col" className="p-2 text-start">{t.icUnit}</th>
+                  <th scope="col" className="p-2 text-start">{t.icItemStatus}</th>
+                  <th scope="col" className="p-2 text-start">{t.icBarcode}</th>
+                  <th scope="col" className="p-2 text-end">{t.icActions}</th>
                 </tr>
               </thead>
               <tbody>
@@ -462,10 +503,10 @@ function CatalogTab({ orgId, items, canManage, canApproveConversions }: {
                       </span>
                     </td>
                     <td className="p-2"><UnitChip unit={item.unit} /></td>
-                    <td className="p-2"><Pill tone={item.isActive ? 'ok' : 'mute'}>{item.itemStatus ?? (item.isActive ? 'Active' : 'Inactive')}</Pill></td>
+                    <td className="p-2"><Pill tone={item.isActive ? 'ok' : 'mute'}>{item.isActive ? t.stActive : t.stInactive}</Pill></td>
                     <td className="p-2 tnum text-xs" dir="ltr">{item.barcode ?? '—'}</td>
                     <td className="p-2 text-end">
-                      <SecondaryButton type="button" onClick={() => setSelected(selected === item.itemId ? null : item.itemId)}>
+                      <SecondaryButton type="button" onClick={() => setSelected(selected === item.itemId ? null : item.itemId)} className="min-h-[44px]">
                         {t.icConversions}
                       </SecondaryButton>
                     </td>
@@ -474,6 +515,7 @@ function CatalogTab({ orgId, items, canManage, canApproveConversions }: {
               </tbody>
             </table>
           </div>
+          </>
         )}
       </Section>
 
@@ -1404,14 +1446,23 @@ function LotDetail({ orgId, lot, unit, canInspect, canRelease, canAdjust, onChan
 function TracePanel({ state, title, unit }: { state: ApiState<ForwardTrace | BackwardTrace>; title: string; unit: string }) {
   const { t, lang } = useLang();
   if (state.loading) return <Skeleton lines={4} />;
-  if (state.error) return <ErrorBox error={state.error} onRetry={state.refresh} />;
-  if (!state.data) return <Empty>{t.icNoData}</Empty>;
+  if (state.error) {
+    return isForbidden(state.error) ? (
+      <Section title={title} hint={t.icTraceabilityHint}>
+        <Empty title={title}>{t.errForbidden}</Empty>
+      </Section>
+    ) : (
+      <ErrorBox error={state.error} onRetry={state.refresh} />
+    );
+  }
+  if (!state.data) return <Empty title={title}>{t.icNoData}</Empty>;
   const movements = 'movements' in state.data ? state.data.movements : state.data.receipts;
   return (
     <Section title={title} hint={t.icTraceabilityHint}>
-      <div className="table-scroll">
+      <div className="table-scroll" role="region" tabIndex={0} aria-label={title}>
         <table className="w-full min-w-[40rem] text-sm">
-          <thead><tr><th className="p-2 text-start">{t.icMovements}</th><th className="p-2 text-start">{t.icLocation}</th><th className="p-2 text-end">{t.icQuantity}</th><th className="p-2 text-start">{t.icCaseLabel}</th><th className="p-2 text-start">{t.icSource}</th></tr></thead>
+          <TableCaption>{title}</TableCaption>
+          <thead><tr><th scope="col" className="p-2 text-start">{t.icMovements}</th><th scope="col" className="p-2 text-start">{t.icLocation}</th><th scope="col" className="p-2 text-end">{t.icQuantity}</th><th scope="col" className="p-2 text-start">{t.caseId}</th><th scope="col" className="p-2 text-start">{t.icSource}</th></tr></thead>
           <tbody>
             {movements.map((m) => (
               <tr key={m.movementId}>
@@ -1612,18 +1663,19 @@ function CountsTab({ orgId, itemsState, locations, canPerform, canApprove }: {
               <p className="mb-2 rounded-[var(--r-sm)] bg-[var(--surface-tint)] p-2 text-xs st-mute">{t.icCountBlindHint}</p>
             ) : null}
             <p className="mb-3 text-xs st-mute">{t.icCountStaleHint}</p>
-            {current.lines.length === 0 ? <Empty>{t.icCountNoLines}</Empty> : (
-              <div className="table-scroll">
+            {current.lines.length === 0 ? <Empty title={t.icCountDetail}>{t.icCountNoLines}</Empty> : (
+              <div className="table-scroll" role="region" tabIndex={0} aria-label={t.icCountDetail}>
                 <table className="w-full min-w-[42rem] text-sm">
+                  <TableCaption>{t.icCountDetail}</TableCaption>
                   <thead>
                     <tr>
-                      <th className="p-2 text-start">{t.icItem}</th>
-                      <th className="p-2 text-start">{t.icLot}</th>
-                      <th className="p-2 text-end">{t.icExpectedQuantity}</th>
-                      <th className="p-2 text-start">{t.icCountedQuantity}</th>
-                      <th className="p-2 text-end">{t.icVariance}</th>
-                      <th className="p-2 text-start">{t.icCountReason}</th>
-                      {current.status === 'Counting' ? <th className="p-2 text-end">{t.icActions}</th> : null}
+                      <th scope="col" className="p-2 text-start">{t.icItem}</th>
+                      <th scope="col" className="p-2 text-start">{t.icLot}</th>
+                      <th scope="col" className="p-2 text-end">{t.icExpectedQuantity}</th>
+                      <th scope="col" className="p-2 text-start">{t.icCountedQuantity}</th>
+                      <th scope="col" className="p-2 text-end">{t.icVariance}</th>
+                      <th scope="col" className="p-2 text-start">{t.icCountReason}</th>
+                      {current.status === 'Counting' ? <th scope="col" className="p-2 text-end">{t.icActions}</th> : null}
                     </tr>
                   </thead>
                   <tbody>
@@ -1716,7 +1768,18 @@ function IssuesTab({ orgId, itemsState, locations, canIssue, canInspect }: {
   canIssue: boolean; canInspect: boolean;
 }) {
   const { t, lang } = useLang();
+  const permissions = usePermissions(orgId);
+  const can = permissions.can;
   const issues = useApi<{ items: Issue[]; total: number }>(`/orgs/${orgId}/inventory-center/issues?page=1&pageSize=50`);
+  const caseOptions = useApi<{ items: { caseId: string; caseNumber: string }[]; total: number }>(
+    permissions.ready && can('cases.read') ? `/orgs/${orgId}/cases?includeClosed=false&page=1&pageSize=100` : null,
+  );
+  const taskOptions = useApi<{ items: { taskId: string; title: string }[]; total: number }>(
+    permissions.ready && can('tasks.read') ? `/orgs/${orgId}/tasks?page=1&pageSize=100` : null,
+  );
+  const reservationOptions = useApi<{ items: { reservationId: string; itemSku?: string }[]; total: number }>(
+    permissions.ready && can('inventory.read') ? `/orgs/${orgId}/inventory/reservations?status=Active&page=1&pageSize=100` : null,
+  );
   const activeItems = (itemsState.data?.items ?? []).filter((i) => i.isActive);
   const locationRows = (locations.data ?? []).filter((l) => l.isActive);
   const [form, setForm] = useState({
@@ -1800,9 +1863,30 @@ function IssuesTab({ orgId, itemsState, locations, canIssue, canInspect }: {
                 </Select>
                 {lots.error ? <div className="mt-1.5"><ErrorBox error={lots.error} onRetry={lots.refresh} /></div> : null}
               </Field>
-              <Field label={t.icCaseId}><TextInput value={form.caseId} onChange={(e) => set('caseId', e.target.value)} dir="ltr" /></Field>
-              <Field label={t.icTaskId}><TextInput value={form.taskId} onChange={(e) => set('taskId', e.target.value)} dir="ltr" /></Field>
-              <Field label={t.icReservationId}><TextInput value={form.reservationId} onChange={(e) => set('reservationId', e.target.value)} dir="ltr" /></Field>
+              {permissions.ready && can('cases.read') ? (
+                <Field label={t.caseId}>
+                  <Select value={form.caseId} onChange={(e) => set('caseId', e.target.value)}>
+                    <option value="">—</option>
+                    {(caseOptions.data?.items ?? []).map((c) => <option key={c.caseId} value={c.caseId}>{c.caseNumber}</option>)}
+                  </Select>
+                </Field>
+              ) : null}
+              {permissions.ready && can('tasks.read') ? (
+                <Field label={t.task}>
+                  <Select value={form.taskId} onChange={(e) => set('taskId', e.target.value)}>
+                    <option value="">—</option>
+                    {(taskOptions.data?.items ?? []).map((task) => <option key={task.taskId} value={task.taskId}>{task.title}</option>)}
+                  </Select>
+                </Field>
+              ) : null}
+              {permissions.ready && can('inventory.read') ? (
+                <Field label={t.reservations}>
+                  <Select value={form.reservationId} onChange={(e) => set('reservationId', e.target.value)}>
+                    <option value="">—</option>
+                    {(reservationOptions.data?.items ?? []).map((r) => <option key={r.reservationId} value={r.reservationId}>{r.itemSku ? `${r.itemSku} · ${r.reservationId.slice(0, 8)}` : r.reservationId.slice(0, 8)}</option>)}
+                  </Select>
+                </Field>
+              ) : null}
               <Field label={t.icReference}><TextInput value={form.reference} onChange={(e) => set('reference', e.target.value)} maxLength={100} /></Field>
               <Field label={t.icNotes}><TextInput value={form.notes} onChange={(e) => set('notes', e.target.value)} maxLength={1000} /></Field>
             </div>

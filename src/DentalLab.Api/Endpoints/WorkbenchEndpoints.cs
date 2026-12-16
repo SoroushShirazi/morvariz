@@ -3,6 +3,7 @@
 
 using DentalLab.Api.Errors;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.Query;
 using DentalLab.Application.Identity;
 using DentalLab.Application.Workbench;
 using DentalLab.Domain.Common;
@@ -33,10 +34,11 @@ public static class WorkbenchEndpoints
             {
                 var ctx = Ctx(http);
                 if (ctx is null) return Fail(DomainErrors.Forbidden(), http);
+                (page, pageSize) = Paged.Of(page, pageSize);
                 var outcome = await service.GetItemsAsync(ctx, bucket ?? "task-open",
-                    page <= 0 ? 1 : page, pageSize is < 1 or > 200 ? 50 : pageSize, ct);
+                    page, pageSize, ct);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("WorkbenchItems");

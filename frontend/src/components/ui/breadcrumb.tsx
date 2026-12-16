@@ -2,6 +2,7 @@ import * as React from 'react';
 import { ChevronRight, MoreHorizontal } from 'lucide-react';
 import { Slot as SlotPrimitive } from 'radix-ui';
 import { cn } from '@/lib/utils';
+import { useLang } from '../../i18n/lang';
 
 /**
  * Breadcrumb — shadcn-compatible, RTL-aware.
@@ -9,10 +10,18 @@ import { cn } from '@/lib/utils';
  * keep the flow correct in both directions.
  */
 function Breadcrumb({ className, ...props }: React.ComponentProps<'nav'>) {
+  let fallback: string | undefined;
+  try {
+    // Localized default so fa/ar/de never fall back to English.
+    // If rendered outside LangProvider, keep the English fallback.
+    fallback = useLang().t.breadcrumb as string;
+  } catch {
+    fallback = 'breadcrumb';
+  }
   return (
     <nav
       data-slot="breadcrumb"
-      aria-label={props['aria-label'] ?? 'breadcrumb'}
+      aria-label={props['aria-label'] ?? fallback ?? 'breadcrumb'}
       className={cn('w-full text-[var(--ink-2)]', className)}
       {...props}
     />
@@ -52,7 +61,7 @@ function BreadcrumbLink({
     <Comp
       data-slot="breadcrumb-link"
       className={cn(
-        'inline-flex min-h-[40px] items-center gap-1.5 rounded-[var(--r-sm)] px-1.5 transition-colors hover:text-[var(--accent-ink)] hover:underline hover:decoration-dotted hover:underline-offset-4 dark:hover:text-[var(--accent)]',
+        'inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--r-sm)] px-1.5 transition-colors hover:text-[var(--accent-ink)] hover:underline hover:decoration-dotted hover:underline-offset-4 dark:hover:text-[var(--accent)]',
         className,
       )}
       {...props}
@@ -65,7 +74,7 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<'span'>) {
     <span
       data-slot="breadcrumb-page"
       aria-current="page"
-      className={cn('min-w-0 truncate px-1.5 font-semibold text-[var(--ink)]', className)}
+      className={cn('inline-flex min-h-[44px] min-w-0 items-center truncate px-1.5 font-semibold text-[var(--ink)]', className)}
       {...props}
     />
   );
@@ -91,7 +100,7 @@ function BreadcrumbEllipsis({ className, ...props }: React.ComponentProps<'span'
       data-slot="breadcrumb-ellipsis"
       role="presentation"
       aria-hidden="true"
-      className={cn('flex h-9 w-9 items-center justify-center', className)}
+      className={cn('flex min-h-[44px] min-w-[44px] items-center justify-center', className)}
       {...props}
     >
       <MoreHorizontal className="h-4 w-4" />

@@ -59,8 +59,8 @@ test.describe('batch89 customer platform (isolated E2E)', () => {
     await loginUI(page, org.email, org.password);
     await page.goto(`/org/${org.orgId}/clinics/${clinic.clinicId}`);
     await expect(page.getByText('Authorized contacts').first()).toBeVisible({ timeout: 15000 });
-    await expect(page.getByText('Mina Finance').first()).toBeVisible();
-    await expect(page.getByText('Prefers morning calls').first()).toBeVisible();
+    await expect(page.getByText('Mina Finance').filter({ visible: true }).first()).toBeVisible();
+    await expect(page.getByText('Prefers morning calls').filter({ visible: true }).first()).toBeVisible();
     await expect(page.getByText('Relationship timeline').first()).toBeVisible();
   });
 });

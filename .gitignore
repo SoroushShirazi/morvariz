@@ -81,3 +81,6 @@ tools/social-studio/config/accounts.local.json
 
 test-reg-out.txt
 
+
+# Imported agent conversations (session data, not project content)
+.cloud-attachments/

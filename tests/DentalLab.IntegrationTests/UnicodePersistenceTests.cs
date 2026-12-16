@@ -122,11 +122,11 @@ public sealed class UnicodePersistenceTests : IClassFixture<TestDatabase>
             var fin = scope.ServiceProvider.GetRequiredService<FinanceService>();
             var invoice = await fin.CreateInvoiceAsync(ctx, caseId, null, 0m);
             Assert.True(invoice.IsSuccess, invoice.Error?.ToString());
-            var line = Assert.Single(invoice.Value.Lines);
+            var line = Assert.Single(invoice.Value.Details.Lines);
             Assert.Contains("Zirconia Crown", line.Description, StringComparison.Ordinal);
             // The separator is plain ASCII by convention (server-authored persisted strings
             // stay in the portable subset); the assertion that matters is exact round-trip.
-            var reread = await fin.GetAsync(ctx, invoice.Value.InvoiceId);
+            var reread = await fin.GetAsync(ctx, invoice.Value.Details.InvoiceId);
             Assert.True(reread.IsSuccess);
             Assert.Equal(line.Description, Assert.Single(reread.Value.Lines).Description);
         }

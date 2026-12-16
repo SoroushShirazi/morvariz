@@ -8,6 +8,7 @@
 import { useParams } from 'react-router';
 import { useState } from 'react';
 import { useLang } from '../i18n/lang';
+import { formatCount } from '../i18n/format';
 import { Empty, ErrorBox, Page, Pill, SecondaryButton, Section, Skeleton } from '../components/ui';
 import { useApi } from '../components/useApi';
 import { displayVersion } from '../utils/version';
@@ -25,10 +26,17 @@ interface OpsHealth {
 }
 
 export function ReleasePage() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { orgId } = useParams();
   const info = useApi<ServiceInfo>('/info');
   const health = useApi<OpsHealth>(`/orgs/${orgId}/ops/health`);
+  const dbNote = health.data
+    ? health.data.database.connected
+      ? (t.opsDatabaseNote as string)
+          .replace('{applied}', formatCount(health.data.database.appliedCount, lang))
+          .replace('{pending}', formatCount(health.data.database.pending.length, lang))
+      : t.opsDatabaseOfflineNote
+    : '';
 
   return (
     <Page title={t.release} eyebrow={t.navGroupGovernance} description={t.releaseHint}>
@@ -85,7 +93,7 @@ export function ReleasePage() {
                 <CopyButton value={health.data.database.applied.join('\n')} />
               </div>
               {health.data.database.applied.length === 0 ? (
-                <Empty />
+                <Empty title={t.releaseApplied}>{dbNote}</Empty>
               ) : (
                 <ol className="flex max-h-72 flex-col gap-0.5 overflow-auto rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--bg)] p-1.5">
                   {health.data.database.applied.map((m) => (
@@ -100,7 +108,7 @@ export function ReleasePage() {
                   ))}
                 </ul>
               ) : null}
-              <p className="mt-2 text-xs st-faint">{health.data.database.note}</p>
+              <p className="mt-2 text-xs st-faint">{dbNote}</p>
             </>
           )}
         </Section>
@@ -127,7 +135,7 @@ export function ReleasePage() {
               {['/health/live', '/health/ready'].map((path) => (
                 <span
                   key={path}
-                  className="tnum inline-flex min-h-[36px] items-center gap-1.5 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] py-0.5 ps-2.5 pe-0.5 font-mono text-xs font-semibold"
+                  className="tnum inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] py-0.5 ps-2.5 pe-0.5 font-mono text-xs font-semibold"
                 >
                   {path}
                   <CopyButton value={path} compact />
@@ -149,13 +157,18 @@ function shortMigrationName(full: string): string {
 }
 
 function MigrationRow({ short, full, pending = false }: { short: string; full: string; pending?: boolean }) {
+  const { t } = useLang();
   return (
     <li
       title={full}
+      aria-label={pending ? `${short} — ${t.releasePending}` : short}
       className={`tnum relative shrink-0 overflow-hidden rounded-[var(--r-sm)] px-2 py-1 text-xs ${pending ? 'border border-[var(--warn)] bg-[var(--warn-soft)] ps-2.5' : 'hover:bg-[var(--surface-tint)]'}`}
     >
       {pending ? <span aria-hidden className="absolute inset-y-0 start-0 w-[3px] bg-[var(--warn)]" /> : null}
-      <span className="block truncate">{short}</span>
+      <span className="flex flex-wrap items-center justify-between gap-2">
+        <span className="block min-w-0 flex-1 truncate">{short}</span>
+        {pending ? <Pill tone="warn">{t.releasePending}</Pill> : null}
+      </span>
     </li>
   );
 }

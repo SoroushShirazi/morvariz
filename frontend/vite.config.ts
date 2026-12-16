@@ -26,6 +26,23 @@ export default defineConfig({
       '@': path.resolve(__dirname, 'src'),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        // React and the router rarely change between releases; pinning them in
+        // their own chunk keeps that vendor code cached while the app entry
+        // (which carries the i18n dictionaries) is re-fetched on a deploy.
+        // three.js is deliberately NOT pinned: it is only reached through the
+        // Studio's dynamic import, so Vite already ships it as one lazy chunk.
+        manualChunks(id: string) {
+          if (!id.includes('node_modules')) return undefined;
+          if (/[\\/]node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/.test(id))
+            return 'vendor-react';
+          return undefined;
+        },
+      },
+    },
+  },
   server: {
     // Explicit IPv4 loopback + strict port: `localhost` may resolve to a dead ::1 on
     // some hosts, which breaks both page loads and proxying with misleading errors.

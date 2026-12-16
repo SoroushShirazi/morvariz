@@ -7,6 +7,8 @@ import { Tag } from 'lucide-react';
 import { Button as ActionButton } from '@/components/ui/button';
 import { api } from '../api/client';
 import { useLang } from '../i18n/lang';
+import { formatMoney } from '../i18n/format';
+import type { Dict } from '../i18n/strings';
 import { ConfirmDialog, ErrorBox, Field, Page, Pill, ReasonDialog, Section, Select, Skeleton, TextInput, SecondaryButton, useMutation } from '../components/ui';
 import { useApi } from '../components/useApi';
 
@@ -31,13 +33,24 @@ interface EffectivePrice {
   fromOverride: boolean;
 }
 
+/** The pricing engine returns a stable basis sentence ("base price",
+ *  "list <name>", "override (clinic <name>)"); render it in the active locale. */
+function basisLabel(t: Dict, basis: string): string {
+  if (basis === 'base price') return t.basePrice;
+  const override = /^override \(clinic (.+)\)$/.exec(basis);
+  if (override) return (t.basisOverrideClinic as string).replace('{clinic}', override[1]);
+  const list = /^list (.+)$/.exec(basis);
+  if (list) return (t.basisList as string).replace('{name}', list[1]);
+  return basis;
+}
+
 interface Clinic {
   clinicId: string;
   name: string;
 }
 
 export function CatalogItemBody() {
-  const { t, locale } = useLang();
+  const { t, lang } = useLang();
   const { orgId, itemId } = useParams();
   const detail = useApi<ItemDetail>(`/catalog/items/${itemId}`);
   const [clinicId, setClinicId] = useState('');
@@ -74,7 +87,7 @@ export function CatalogItemBody() {
       </Page>
     );
   const item = detail.data;
-  const money = (value: number) => new Intl.NumberFormat(locale).format(value);
+  const money = (value: number) => formatMoney(value, item.currency, lang);
   const nameValue = name ?? item.name;
   const nameDirty = name !== null && name !== item.name;
   const nameInvalid = nameDirty && nameValue.trim().length < 2;
@@ -246,11 +259,11 @@ export function CatalogItemBody() {
               <div className="min-w-0">
                 <p className="text-[0.7rem] font-semibold uppercase tracking-wide st-faint">{t.unitPrice}</p>
                 <p className="mt-1 flex flex-wrap items-baseline gap-2">
-                  <span dir="ltr" className="tnum font-display text-3xl font-bold">{money(price.data.unitPrice)}</span>
+                  <span dir="ltr" className="tnum font-display text-3xl font-bold">{formatMoney(price.data.unitPrice, price.data.currency, lang)}</span>
                   <span dir="ltr" className="rounded-[var(--r-pill)] bg-[var(--accent-soft)] px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-[var(--accent-ink)]">{price.data.currency}</span>
                 </p>
               </div>
-              <Pill tone={price.data.fromOverride ? 'warn' : 'info'}>{price.data.basis}</Pill>
+              <Pill tone={price.data.fromOverride ? 'warn' : 'info'}>{basisLabel(t, price.data.basis)}</Pill>
             </div>
           ) : (
             <div className="flex items-center gap-3 rounded-[var(--r-md)] border border-dashed border-[var(--border-strong)] bg-[var(--surface-tint)] px-4 py-6">

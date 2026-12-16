@@ -191,8 +191,8 @@ test('mp27 evidence: source search, evidence answer, citations, conflicts, compa
 
   await page.getByRole('button', { name: 'Evidence answer' }).click();
   await expect(page.getByText('Partially supported')).toBeVisible({ timeout: 30000 });
-  await expect(page.getByText('Differences requiring review')).toBeVisible();
-  await reveal(page, page.getByRole('heading', { name: 'Evidence answer' }));
+  await expect(page.getByText('Differences to review')).toBeVisible();
+  await reveal(page, page.getByText('Partially supported').first());
   await shot(page, 'ka-answer-en.png');
 
   await page.getByRole('button', { name: 'Citation', exact: true }).first().click();

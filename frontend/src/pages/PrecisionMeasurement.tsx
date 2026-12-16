@@ -348,6 +348,13 @@ export function PrecisionMeasurementPage() {
   const applyTool = (next: Tool) => {
     setTool(next);
     setPending([]);
+    // Starting a new measurement tool must not inherit the previously
+    // selected saved measurement's metadata into the new-measurement form.
+    setSelectedId(null);
+    setName('');
+    setFeatureKey('');
+    setNote('');
+    setTooth('');
     setActionError(null);
     setSection(null);
     setSectionError(null);

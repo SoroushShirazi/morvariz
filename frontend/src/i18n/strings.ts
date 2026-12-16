@@ -2491,6 +2491,7 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   navGroupWorkspace: 'فضای کاری',
 
   navPrimary: 'ناوبری اصلی',
+  navMobile: 'ناوبری اصلی موبایل',
 
   tm_DataSheet: 'برگه اطلاعات',
 
@@ -2531,6 +2532,17 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   tm_Clinical: 'بالینی',
 
   tm_Order: 'سفارش',
+  tm_Observation: 'مشاهده',
+
+  tm_Question: 'سؤال',
+
+  tm_Concern: 'دغدغه',
+
+  tm_Measurement: 'اندازه‌گیری',
+
+  tm_Finding: 'یافته',
+
+  tm_Comparison: 'مقایسه',
 
   tm_Admin: 'اداری',
 
@@ -2575,6 +2587,17 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   tm_Shipment: 'محموله',
 
   tm_NCR: 'NCR',
+  tm_OfficialManufacturer: 'سازنده رسمی',
+
+  tm_AuthorizedDistributor: 'توزیع‌کننده مجاز',
+
+  tm_Internal: 'داخلی',
+
+  tm_UserUpload: 'بارگذاری کاربر',
+
+  tm_PublicReference: 'مرجع عمومی',
+
+  tm_Unverified: 'تأییدنشده',
 
   navGroupCases: 'پرونده‌های دندان‌پزشکی',
 
@@ -2643,6 +2666,7 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   collapseView: 'بستن نمایش بزرگ',
 
   studio: 'استودیو دیجیتال',
+  studioHome: 'مرکز فرمان استودیو',
 
   modelUnits: 'واحد مدل',
 
@@ -2959,10 +2983,38 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   cx_commercial: 'روابط تجاری',
 
   cx_commercialHint: 'توافق‌ها مرجع هستند؛ قیمت‌ها از پیکربندی می‌آیند.',
+  cx_commercialNote: 'توافق‌نامه‌ها فقط مرجع‌اند. قیمت‌ها از بازنویسی ← فهرست فعال پوشاننده ← پایه حل می‌شوند. اسنپ‌شات‌های فاکتور هرگز تغییر نمی‌کنند.',
 
   cx_noAgreements: 'توافقی ثبت نشده است.',
 
   cx_reorderHint: 'فقط انتخاب خدمت؛ جزئیات بالینی باید دوباره وارد شود.',
+  cx_evClinicRecord: 'پروندهٔ کلینیک',
+
+  cx_evContactAdded: 'مخاطب افزوده شد',
+
+  cx_evDentistLinked: 'دندان‌پزشک متصل شد',
+
+  cx_evAgreementReference: 'مرجع توافق‌نامه',
+
+  cx_evPrescriptionSubmitted: 'نسخه ارسال شد',
+
+  cx_evFeedbackRecorded: 'بازخورد ثبت شد',
+
+  cx_evCaseDelivered: 'پرونده تحویل شد',
+
+  cx_evDeliveryFailed: 'تحویل ناموفق',
+
+  cx_evTicketOpened: 'تیکت باز شد',
+
+  cx_evTicketResolved: 'تیکت حل شد',
+
+  cx_evInvoiceIssued: 'فاکتور صادر شد',
+
+  cx_evPaymentRecorded: 'پرداخت ثبت شد',
+
+  cx_evInternalNote: 'یادداشت داخلی',
+
+  cx_feedbackScore: 'امتیاز {score}',
 
   cx_portalAgreements: 'توافق‌های فعال شما',
 
@@ -3019,6 +3071,17 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   ac_addRequirement: 'افزودن الزام',
 
   ac_assessmentNote: 'ارزیابی‌ها توسط انسان تصمیم‌گیری می‌شوند؛ قبولی مهارت را تأیید می‌کند.',
+  ac_kind: 'نوع ارزیابی',
+
+  ac_evidence: 'شواهد',
+
+  ac_createAssessment: 'ایجاد ارزیابی',
+
+  ac_pendingAssessments: 'ارزیابی‌های در انتظار',
+
+  ac_noAssessments: 'ارزیابی ثبت نشده.',
+
+  ac_decision: 'تصمیم',
 
   ac_equipmentHint: 'مجوز صریح با شواهد؛ مهارت به‌تنهایی کافی نیست.',
 
@@ -3229,6 +3292,25 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   gov_recordsHint: 'شواهد سازمان‌یافته؛ نه گواهی انطباق.',
 
   gov_evidence: 'شواهد',
+  gov_evDocuments: 'اسناد کنترل‌شده (منتشرشده)',
+
+  gov_evNonconformances: 'عدم‌انطباق‌های باز',
+
+  gov_evRisks: 'سوابق ریسک باز',
+
+  gov_evChanges: 'تغییرات در حال بررسی',
+
+  gov_evIncidents: 'حوادث امنیتی باز',
+
+  gov_evSuppliers: 'تأمین‌کنندگان تأییدشده',
+
+  gov_evEquipment: 'تجهیزات ثبت‌شده',
+
+  gov_evTraining: 'دوره‌های منتشرشده',
+
+  gov_evReviews: 'بازبینی‌های داخلی باز',
+
+  gov_evDataRequests: 'درخواست‌های دادهٔ باز',
 
   gov_risks: 'ریسک‌ها',
 
@@ -3487,6 +3569,9 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   pt_guideVerify: 'تأیید امضا و عیب‌یابی',
 
   pt_liveNote: 'ارسال زنده با HMAC-SHA256 امضا می‌شود؛ اشتراک آزمایشی شبیه‌سازی است.',
+  pt_testOnly: 'فقط آزمایشی (تحویل شبیه‌سازی‌شده)',
+
+  pt_simulated: 'شبیه‌سازی‌شده',
 
   pt_tipsTitle: 'نکته‌های کاربردی',
 
@@ -3581,6 +3666,11 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   sa_plan: 'طرح',
 
   sa_status: 'وضعیت',
+  sa_pricePublished: 'قیمت منتشر شد.',
+
+  sa_decisionSaved: 'تصمیم ذخیره شد.',
+
+  sa_currentPlan: 'طرح فعلی',
 
   sa_revision: 'نسخه',
 
@@ -3840,6 +3930,9 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   effectivePrice: 'قیمت مؤثر',
 
   basis: 'مبنا',
+  basisOverrideClinic: 'بازنویسی ({clinic})',
+
+  basisList: 'فهرست {name}',
 
   deactivate: 'غیرفعال‌سازی',
 
@@ -4366,8 +4459,9 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   sampleFetchFailed: 'دریافت نمونه ناموفق بود:',
 
   webglUnavailable: 'WebGL در این دستگاه یا مرورگر در دسترس نیست.',
+  viewerCrashed: 'نمایشگر از کار افتاد.',
 
-  viewerCrashed: 'نمایشگر از کار افتاد. برای تلاش مجدد، صفحه را تازه‌سازی کن.',
+  viewerRetry: 'تلاش دوباره',
 
   viewportLabel: 'نمای مدل سه‌بعدی',
 
@@ -6480,6 +6574,25 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   chartLegend: 'راهنما',
 
   chartLegendRecorded: 'دارای قلم فعال',
+  toothAnatomical: 'آناتومیک — بدون قلم پرونده',
+
+  toothRestoration: 'ترمیم تخصیص‌یافته',
+
+  toothPendingDesign: 'طراحی در انتظار',
+
+  toothBlocked: 'مسدود — فقط خواندنی',
+
+  toothSyncModelOnly: 'انتخاب سه‌بعدی در سطح مدل است: نمایشگر یک مش کامل قوس دارد و بخش‌بندی بالینی ندارد، بنابراین دندان انتخاب‌شده هرگز قطعه‌ای از مش را برجسته نمی‌کند.',
+
+  toothNoTreatment: 'انتخاب به معنای درمان نیست. انتخاب دندان هیچ قلم پرونده، اندازه‌گیری یا درخواست بازبینی ایجاد نمی‌کند.',
+
+  toothProvenance: 'برچسب‌های ذخیره‌شدهٔ دندان فقط از فیلدهای موجود استفاده می‌کنند (CaseLine.Tooth، DesignRevisionRequest.Tooth، CaseMeasurement.Tooth). هیچ موجودیت بالینی جدیدی ایجاد نمی‌شود.',
+
+  toothSelectHint: 'برای دیدن جزئیات، دندانی را روی نقشه انتخاب کنید. نگه‌داشتن نشانگر موقتی است و هرگز ذخیره نمی‌شود.',
+
+  toothClearSelection: 'پاک کردن انتخاب',
+
+  toothSelectedCount: '{count} انتخاب‌شده',
 
   chartLegendCancelled: 'فقط لغوشده',
 
@@ -8280,6 +8393,77 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   opsBlocking: 'مسدودکننده',
 
   opsAttention: 'توجه',
+  opsStageIntake: 'پذیرش',
+
+  opsStageClosed: 'بسته‌شده',
+
+  opsStageDone: 'انجام‌شده',
+
+  opsStageRework: 'بازکاری',
+
+  opsStageQualityAttention: 'نیاز به توجه کیفیت',
+
+  opsStageProduction: 'تولید',
+
+  opsStageReadyForProduction: 'آماده تولید',
+
+  opsStageLogistics: 'لجستیک',
+
+  opsStageDesign: 'طراحی',
+
+  opsBlockerTaskBlocked: 'وظیفه {subject} مسدود است.',
+
+  opsBlockerTaskBlockedDetail: 'وظیفه {subject} مسدود است: {detail}.',
+
+  opsBlockerReworkMissing: 'بازرسی ناموفق هنوز وظیفه بازکاری ندارد.',
+
+  opsBlockerReworkMissingDetail: 'بازرسی ناموفق ({detail}) هنوز وظیفه بازکاری ندارد.',
+
+  opsBlockerShipmentFailed: 'محموله {subject} ناموفق شد.',
+
+  opsBlockerReviewOpen: '{count} درخواست بازبینی طراحی هنوز باز است.',
+
+  opsBlockerNoSourceAsset: 'پرونده پذیرفته‌شده هنوز فایل منبع پیوندشده ندارد.',
+
+  opsBlockerProductionWithoutHandoff: 'وظایف تولید باز است اما هیچ تحویل طراحی فعالی نسخه ورودی را تثبیت نکرده است.',
+
+  opsBlockerNewerVersion: 'نسخه دارایی جدیدتر (v{count}) فراتر از همه تحویل‌های فعال وجود دارد.',
+
+  opsBlockerTicketsOpen: '{count} تیک پشتیبانی روی این پرونده باز است.',
+
+  opsActionSubmit: 'ارسال پرونده',
+
+  opsActionDecide: 'پذیرش یا رد',
+
+  opsActionUploadAsset: 'بارگذاری فایل منبع',
+
+  opsActionCreateHandoff: 'ایجاد تحویل طراحی',
+
+  opsActionStart: 'شروع {subject}',
+
+  opsActionComplete: 'تکمیل {subject}',
+
+  opsActionRecordInspection: 'ثبت بازرسی',
+
+  opsActionCreateRework: 'ایجاد وظیفه بازکاری',
+
+  opsReasonRequires: 'نیازمند {permission} است.',
+
+  opsReasonOrgSuspended: 'سازمان معلق است؛ نوشتن مسدود است.',
+
+  opsReasonSubmitDraft: 'فقط پرونده‌های پیش‌نویس قابل ارسال هستند.',
+
+  opsReasonDecideSubmitted: 'فقط پرونده‌های ارسال‌شده منتظر تصمیم هستند.',
+
+  opsReasonCaseTerminal: 'پرونده بسته شده است.',
+
+  opsReasonHandoffRequires: 'نیازمند پرونده پذیرفته‌شده با حداقل یک دارایی پیوندشده است.',
+
+  opsReasonStartRequires: 'نیازمند مسئول و پیش‌نیازهای برآورده‌شده است.',
+
+  opsReasonTaskStatus: 'وضعیت وظیفه {status} است.',
+
+  opsReasonInspectionAccepted: 'نیازمند پرونده پذیرفته‌شده است.',
 
   evAssigned: 'پرونده ارجاع شد',
 
@@ -8636,6 +8820,7 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   su_receiveHint: 'تأیید تأمین‌کننده رسید نیست؛ فقط حرکت ثبت‌شده.',
 
   su_receiveAndMatch: 'دریافت و تطبیق',
+  su_line: 'قلم سفارش',
 
   noSuppliers: 'تأمین‌کننده‌ای ثبت نشده است.',
 
@@ -8742,6 +8927,7 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   noCasesYet: 'هنوز پرونده‌ای ثبت نشده. اولین پرونده را با فرم بالا ایجاد کن.',
 
   noCasesMatch: 'پرونده‌ای با این فیلترها پیدا نشد. جست‌وجو یا فیلترها را پاک کن.',
+  noCasesPermission: 'دسترسی ایجاد پرونده نداری. فقط می‌توانی پرونده‌ها را ببینی.',
 
   noClinicsYet: 'هنوز کلینیکی ثبت نشده. اولین کلینیک را با فرم بالا اضافه کن.',
 
@@ -9194,6 +9380,15 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   opsFailures: 'خطاهای اخیر',
 
   noFailures: 'خطای ثبت‌شده‌ای نیست.',
+  opsDatabaseNote: '{applied} اعمال‌شده، {pending} در انتظار.',
+
+  opsDatabaseOfflineNote: 'پایگاه داده در دسترس نیست؛ وضعیت مهاجرت‌ها خوانده نشد.',
+
+  opsQueuesNote: 'عمق صف‌های زنده به ازای هر سازمان. جعبهٔ خروجی و اجراکننده‌های کار در پس‌زمینه ارسال می‌کنند؛ نامه‌های مرده نیاز به بررسی اپراتور دارند.',
+
+  opsStorageNote: 'بایت‌های زنده از فرادادهٔ فایل‌های ذخیره‌شده در برابر سقف پیکربندی‌شده ({files} فایل).',
+
+  opsBackupNote: 'هنوز سازوکار پشتیبان‌گیری وجود ندارد (فاز 509 اجرا نشده). با یک آزمون بازیابی ایزوله روی پایگاه دادهٔ آزمایشی — هرگز روی محیط توسعه یا تولید — تأیید کنید، سپس RPO/RTO و شواهد را ثبت کنید.',
 
   onboarding: 'راه‌اندازی کلینیک',
 
@@ -9400,8 +9595,9 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   stReceived: 'دریافت‌شده',
 
   stApproved: 'تأییدشده',
-
   stActive: 'فعال',
+
+  stInactive: 'غیرفعال',
 
   stConsumed: 'مصرف‌شده',
 
@@ -11852,6 +12048,37 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   unknownWidget: 'ویجت نامشخص',
 
   skipToContent: 'پرش به محتوا',
+  breadcrumb: 'مسیر راهنما',
+
+  stUnderInvestigation: 'در حال بررسی',
+
+  stActionRequired: 'نیازمند اقدام',
+
+  stInRework: 'در بازکاری',
+
+  stAwaitingVerification: 'در انتظار تأیید',
+
+  stVerified: 'تأییدشده',
+
+  stLive: 'زنده',
+
+  stRequiresReview: 'نیازمند بازبینی',
+
+  stEvidenceAvailable: 'شواهد موجود',
+
+  stEvidenceMissing: 'شواهد ناقص',
+
+  stUnderReview: 'در حال بازبینی',
+
+  stMitigated: 'کاهش‌یافته',
+
+  stObservation: 'مشاهده',
+
+  stConfirmed: 'تأییدشده',
+
+  stSuspected: 'مشکوک',
+
+  stMonitoring: 'در پایش',
 
   // Shared status codes, permission scopes and enum labels consumed by
 
@@ -12092,6 +12319,7 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   perm_reports_schedule: 'زمان‌بندی گزارش‌ها',
 
   perm_reports_export: 'خروجی گزارش‌ها',
+  perm_reports_manage: 'مدیریت گزارش‌ها',
 
   perm_knowledge_read: 'مشاهدهٔ دانشنامه',
 
@@ -12708,6 +12936,7 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   navGroupWorkspace: 'Workspace',
 
   navPrimary: 'Primary navigation',
+  navMobile: 'Primary navigation – mobile',
 
   tm_DataSheet: 'Datasheet',
 
@@ -12748,6 +12977,17 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   tm_Clinical: 'Clinical',
 
   tm_Order: 'Order',
+  tm_Observation: 'Observation',
+
+  tm_Question: 'Question',
+
+  tm_Concern: 'Concern',
+
+  tm_Measurement: 'Measurement',
+
+  tm_Finding: 'Finding',
+
+  tm_Comparison: 'Comparison',
 
   tm_Admin: 'Admin',
 
@@ -12792,6 +13032,17 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   tm_Shipment: 'Shipment',
 
   tm_NCR: 'NCR',
+  tm_OfficialManufacturer: 'Official manufacturer',
+
+  tm_AuthorizedDistributor: 'Authorized distributor',
+
+  tm_Internal: 'Internal',
+
+  tm_UserUpload: 'User upload',
+
+  tm_PublicReference: 'Public reference',
+
+  tm_Unverified: 'Unverified',
 
   navGroupCases: 'Dental cases',
 
@@ -12860,6 +13111,7 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   collapseView: 'Collapse viewer',
 
   studio: 'Digital Studio',
+  studioHome: 'Studio command center',
 
   modelUnits: 'model units',
 
@@ -12936,8 +13188,7 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   overviewHint: 'Live workspace state — only real, authorized data.',
 
   attention: 'Needs attention',
-
-  attentionItems: 'items need action',
+  attentionItems: 'needing action',
 
   workloadMix: 'Workload mix',
 
@@ -13176,10 +13427,38 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   cx_commercial: 'Commercial relationships',
 
   cx_commercialHint: 'Agreements are references; prices come from configuration.',
+  cx_commercialNote: 'Agreements are references only. Prices resolve override → covering active list → base. Invoice snapshots never change.',
 
   cx_noAgreements: 'No agreements recorded.',
 
   cx_reorderHint: 'Service selection only — you\'ll need to re-enter the clinical details.',
+  cx_evClinicRecord: 'Clinic record',
+
+  cx_evContactAdded: 'Contact added',
+
+  cx_evDentistLinked: 'Dentist linked',
+
+  cx_evAgreementReference: 'Agreement reference',
+
+  cx_evPrescriptionSubmitted: 'Prescription submitted',
+
+  cx_evFeedbackRecorded: 'Feedback recorded',
+
+  cx_evCaseDelivered: 'Case delivered',
+
+  cx_evDeliveryFailed: 'Delivery failed',
+
+  cx_evTicketOpened: 'Ticket opened',
+
+  cx_evTicketResolved: 'Ticket resolved',
+
+  cx_evInvoiceIssued: 'Invoice issued',
+
+  cx_evPaymentRecorded: 'Payment recorded',
+
+  cx_evInternalNote: 'Internal note',
+
+  cx_feedbackScore: 'Score {score}',
 
   cx_portalAgreements: 'Your active agreements',
 
@@ -13236,6 +13515,17 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   ac_addRequirement: 'Add requirement',
 
   ac_assessmentNote: 'A human decides each assessment; a pass verifies the skill.',
+  ac_kind: 'Assessment kind',
+
+  ac_evidence: 'Evidence',
+
+  ac_createAssessment: 'Create assessment',
+
+  ac_pendingAssessments: 'Pending assessments',
+
+  ac_noAssessments: 'No assessments recorded.',
+
+  ac_decision: 'Decision',
 
   ac_equipmentHint: 'Explicit authorization with evidence — skill alone isn\'t enough.',
 
@@ -13446,6 +13736,25 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   gov_recordsHint: 'Organized evidence; not a compliance certificate.',
 
   gov_evidence: 'Evidence',
+  gov_evDocuments: 'Controlled documents (Released)',
+
+  gov_evNonconformances: 'Open nonconformances',
+
+  gov_evRisks: 'Open risk records',
+
+  gov_evChanges: 'Changes under review',
+
+  gov_evIncidents: 'Open security incidents',
+
+  gov_evSuppliers: 'Approved suppliers',
+
+  gov_evEquipment: 'Registered equipment',
+
+  gov_evTraining: 'Published courses',
+
+  gov_evReviews: 'Open internal reviews',
+
+  gov_evDataRequests: 'Open data requests',
 
   gov_risks: 'Risks',
 
@@ -13624,6 +13933,9 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   pt_guideVerify: 'Verify signatures and diagnose failures',
 
   pt_liveNote: 'Live delivery is HMAC-SHA256 signed; test-only subscriptions simulate.',
+  pt_testOnly: 'Test only (simulated delivery)',
+
+  pt_simulated: 'Simulated',
 
   pt_tipsTitle: 'Practical tips',
 
@@ -13718,6 +14030,11 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   sa_plan: 'Plan',
 
   sa_status: 'Status',
+  sa_pricePublished: 'Price published.',
+
+  sa_decisionSaved: 'Decision saved.',
+
+  sa_currentPlan: 'Current plan',
 
   sa_revision: 'revision',
 
@@ -14057,6 +14374,9 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   effectivePrice: 'Effective price',
 
   basis: 'Basis',
+  basisOverrideClinic: 'override ({clinic})',
+
+  basisList: 'list {name}',
 
   deactivate: 'Deactivate',
 
@@ -14583,8 +14903,9 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   sampleFetchFailed: 'Sample fetch failed:',
 
   webglUnavailable: 'WebGL is unavailable on this device or browser.',
+  viewerCrashed: 'Viewer crashed.',
 
-  viewerCrashed: 'Viewer crashed. Reload to retry.',
+  viewerRetry: 'Try again',
 
   viewportLabel: '3D model viewport',
 
@@ -16699,6 +17020,25 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   chartLegend: 'Legend',
 
   chartLegendRecorded: 'Recorded (active)',
+  toothAnatomical: 'Anatomical — no case item',
+
+  toothRestoration: 'Assigned restoration',
+
+  toothPendingDesign: 'Pending design',
+
+  toothBlocked: 'Blocked — read only',
+
+  toothSyncModelOnly: '3D selection is model-level: the viewport holds a whole-arch mesh with no clinical segmentation, so a selected tooth never highlights a mesh fragment.',
+
+  toothNoTreatment: 'Selection is not treatment. Selecting a tooth creates no case line, measurement, or revision request.',
+
+  toothProvenance: 'Saved tooth labels reuse existing fields only (CaseLine.Tooth, DesignRevisionRequest.Tooth, CaseMeasurement.Tooth). No new clinical entity is created here.',
+
+  toothSelectHint: 'Select a tooth on the map to see its details. Hover is temporary and is never saved.',
+
+  toothClearSelection: 'Clear selection',
+
+  toothSelectedCount: '{count} selected',
 
   chartLegendCancelled: 'Cancelled only',
 
@@ -18499,6 +18839,77 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   opsBlocking: 'Blocking',
 
   opsAttention: 'Attention',
+  opsStageIntake: 'Intake',
+
+  opsStageClosed: 'Closed',
+
+  opsStageDone: 'Done',
+
+  opsStageRework: 'Rework',
+
+  opsStageQualityAttention: 'Quality attention',
+
+  opsStageProduction: 'Production',
+
+  opsStageReadyForProduction: 'Ready for production',
+
+  opsStageLogistics: 'Logistics',
+
+  opsStageDesign: 'Design',
+
+  opsBlockerTaskBlocked: 'Task {subject} is blocked.',
+
+  opsBlockerTaskBlockedDetail: 'Task {subject} is blocked: {detail}.',
+
+  opsBlockerReworkMissing: 'Failed inspection has no rework task yet.',
+
+  opsBlockerReworkMissingDetail: 'Failed inspection ({detail}) has no rework task yet.',
+
+  opsBlockerShipmentFailed: 'Shipment {subject} failed.',
+
+  opsBlockerReviewOpen: '{count} design review request(s) still open.',
+
+  opsBlockerNoSourceAsset: 'Accepted case has no linked source files yet.',
+
+  opsBlockerProductionWithoutHandoff: 'Production tasks are open but no active design handoff pins the input version.',
+
+  opsBlockerNewerVersion: 'A newer asset version (v{count}) exists beyond every active handoff.',
+
+  opsBlockerTicketsOpen: '{count} support ticket(s) open on this case.',
+
+  opsActionSubmit: 'Submit case',
+
+  opsActionDecide: 'Accept or reject',
+
+  opsActionUploadAsset: 'Upload source file',
+
+  opsActionCreateHandoff: 'Create design handoff',
+
+  opsActionStart: 'Start {subject}',
+
+  opsActionComplete: 'Complete {subject}',
+
+  opsActionRecordInspection: 'Record inspection',
+
+  opsActionCreateRework: 'Create rework task',
+
+  opsReasonRequires: 'Requires {permission}.',
+
+  opsReasonOrgSuspended: 'Organization is suspended; writes are blocked.',
+
+  opsReasonSubmitDraft: 'Only draft cases can be submitted.',
+
+  opsReasonDecideSubmitted: 'Only submitted cases await decision.',
+
+  opsReasonCaseTerminal: 'Case is terminal.',
+
+  opsReasonHandoffRequires: 'Requires an accepted case with at least one linked asset.',
+
+  opsReasonStartRequires: 'Requires an assignee and satisfied dependencies.',
+
+  opsReasonTaskStatus: 'Task is {status}.',
+
+  opsReasonInspectionAccepted: 'Requires an accepted case.',
 
   evAssigned: 'Case assigned',
 
@@ -18855,6 +19266,7 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   su_receiveHint: 'A supplier confirmation isn\'t a receipt. Only the posted movement counts.',
 
   su_receiveAndMatch: 'Receive and match',
+  su_line: 'Order line',
 
   noSuppliers: 'No suppliers yet.',
 
@@ -18963,6 +19375,7 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   noCasesYet: 'No cases yet. Create the first one with the form above.',
 
   noCasesMatch: 'No cases match these filters. Clear the search or filters to see everything.',
+  noCasesPermission: 'You do not have permission to create cases. You can only view them.',
 
   noClinicsYet: 'No clinics yet. Add the first one with the form above.',
 
@@ -19415,6 +19828,15 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   opsFailures: 'Recent failures',
 
   noFailures: 'No recorded failures.',
+  opsDatabaseNote: '{applied} applied, {pending} pending.',
+
+  opsDatabaseOfflineNote: 'Database is not reachable; migration state could not be read.',
+
+  opsQueuesNote: 'Live per-organization depths. Outbox and job runners dispatch in the background; dead-letters need operator review.',
+
+  opsStorageNote: 'Live bytes from stored file metadata vs the configured cap ({files} files).',
+
+  opsBackupNote: 'No backup mechanism exists yet (phase 509 not started). Verify with an isolated restore test on a scratch database - never against Dev or production - then record RPO/RTO and evidence.',
 
   onboarding: 'Clinic onboarding',
 
@@ -19621,8 +20043,9 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   stReceived: 'Received',
 
   stApproved: 'Approved',
-
   stActive: 'Active',
+
+  stInactive: 'Inactive',
 
   stConsumed: 'Consumed',
 
@@ -22073,6 +22496,37 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   unknownWidget: 'Unknown widget',
 
   skipToContent: 'Skip to content',
+  breadcrumb: 'Breadcrumb',
+
+  stUnderInvestigation: 'Under investigation',
+
+  stActionRequired: 'Action required',
+
+  stInRework: 'In rework',
+
+  stAwaitingVerification: 'Awaiting verification',
+
+  stVerified: 'Verified',
+
+  stLive: 'Live',
+
+  stRequiresReview: 'Requires review',
+
+  stEvidenceAvailable: 'Evidence available',
+
+  stEvidenceMissing: 'Evidence missing',
+
+  stUnderReview: 'Under review',
+
+  stMitigated: 'Mitigated',
+
+  stObservation: 'Observation',
+
+  stConfirmed: 'Confirmed',
+
+  stSuspected: 'Suspected',
+
+  stMonitoring: 'Monitoring',
 
   stSuspended: 'Suspended', stTerminated: 'Terminated', stArchived: 'Archived', stTrialing: 'Trialing',
 
@@ -22307,6 +22761,7 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   perm_reports_schedule: 'Schedule reports',
 
   perm_reports_export: 'Export reports',
+  perm_reports_manage: 'Manage reports',
 
   perm_knowledge_read: 'View knowledge base',
 
@@ -22927,6 +23382,7 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   navGroupWorkspace: 'مساحة العمل',
 
   navPrimary: 'التنقل الرئيسي',
+  navMobile: 'التنقل الرئيسي – الجوال',
 
   tm_DataSheet: 'ورقة البيانات',
 
@@ -22967,6 +23423,17 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   tm_Clinical: 'سريري',
 
   tm_Order: 'طلب',
+  tm_Observation: 'ملاحظة',
+
+  tm_Question: 'سؤال',
+
+  tm_Concern: 'قلق',
+
+  tm_Measurement: 'قياس',
+
+  tm_Finding: 'نتيجة',
+
+  tm_Comparison: 'مقارنة',
 
   tm_Admin: 'إداري',
 
@@ -23011,6 +23478,17 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   tm_Shipment: 'شحنة',
 
   tm_NCR: 'NCR',
+  tm_OfficialManufacturer: 'الشركة المصنعة الرسمية',
+
+  tm_AuthorizedDistributor: 'موزع معتمد',
+
+  tm_Internal: 'داخلي',
+
+  tm_UserUpload: 'رفع المستخدم',
+
+  tm_PublicReference: 'مرجع عام',
+
+  tm_Unverified: 'غير موثق',
 
   navGroupCases: 'ملفات الأسنان',
 
@@ -23079,6 +23557,7 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   collapseView: 'إغلاق العرض المكبر',
 
   studio: 'الاستوديو الرقمي',
+  studioHome: 'مركز أوامر الاستوديو',
 
   modelUnits: 'وحدات النموذج',
 
@@ -23155,8 +23634,7 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   overviewHint: 'حالة مساحة العمل لحظة بلحظة — من بيانات حقيقية ومصرّح بها فقط.',
 
   attention: 'يحتاج إلى إجراء',
-
-  attentionItems: 'عناصر تحتاج إلى إجراء',
+  attentionItems: 'بحاجة إلى إجراء',
 
   workloadMix: 'مزيج عبء العمل',
 
@@ -23395,10 +23873,38 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   cx_commercial: 'العلاقات التجارية',
 
   cx_commercialHint: 'الاتفاقيات مراجع؛ الأسعار من الإعدادات.',
+  cx_commercialNote: 'الاتفاقيات مراجع فقط. تُحل الأسعار من التجاوز ← القائمة النشطة المغطية ← الأساس. لقطات الفواتير لا تتغير أبداً.',
 
   cx_noAgreements: 'لا توجد اتفاقيات مسجلة.',
 
   cx_reorderHint: 'اختيار الخدمة فقط؛ يجب إعادة إدخال التفاصيل السريرية.',
+  cx_evClinicRecord: 'سجل العيادة',
+
+  cx_evContactAdded: 'إضافة جهة اتصال',
+
+  cx_evDentistLinked: 'ربط طبيب الأسنان',
+
+  cx_evAgreementReference: 'مرجع الاتفاقية',
+
+  cx_evPrescriptionSubmitted: 'تقديم الوصفة',
+
+  cx_evFeedbackRecorded: 'تسجيل الملاحظات',
+
+  cx_evCaseDelivered: 'تسليم الحالة',
+
+  cx_evDeliveryFailed: 'فشل التسليم',
+
+  cx_evTicketOpened: 'فتح تذكرة',
+
+  cx_evTicketResolved: 'حل التذكرة',
+
+  cx_evInvoiceIssued: 'إصدار فاتورة',
+
+  cx_evPaymentRecorded: 'تسجيل دفعة',
+
+  cx_evInternalNote: 'ملاحظة داخلية',
+
+  cx_feedbackScore: 'النتيجة {score}',
 
   cx_portalAgreements: 'اتفاقياتك النشطة',
 
@@ -23455,6 +23961,17 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   ac_addRequirement: 'إضافة متطلب',
 
   ac_assessmentNote: 'التقييمات بشرية القرار؛ النجاح يوثق المهارة.',
+  ac_kind: 'نوع التقييم',
+
+  ac_evidence: 'الأدلة',
+
+  ac_createAssessment: 'إنشاء تقييم',
+
+  ac_pendingAssessments: 'التقييمات المعلقة',
+
+  ac_noAssessments: 'لا توجد تقييمات مسجلة.',
+
+  ac_decision: 'القرار',
 
   ac_equipmentHint: 'ترخيص صريح بدليل؛ المهارة وحدها لا تكفي.',
 
@@ -23665,6 +24182,25 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   gov_recordsHint: 'أدلة منظمة؛ ليست شهادة امتثال.',
 
   gov_evidence: 'الأدلة',
+  gov_evDocuments: 'وثائق خاضعة للرقابة (منشورة)',
+
+  gov_evNonconformances: 'حالات عدم المطابقة المفتوحة',
+
+  gov_evRisks: 'سجلات المخاطر المفتوحة',
+
+  gov_evChanges: 'التغييرات قيد المراجعة',
+
+  gov_evIncidents: 'الحوادث الأمنية المفتوحة',
+
+  gov_evSuppliers: 'المورّدون المعتمدون',
+
+  gov_evEquipment: 'المعدات المسجّلة',
+
+  gov_evTraining: 'الدورات المنشورة',
+
+  gov_evReviews: 'المراجعات الداخلية المفتوحة',
+
+  gov_evDataRequests: 'طلبات البيانات المفتوحة',
 
   gov_risks: 'المخاطر',
 
@@ -23923,6 +24459,9 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   pt_guideVerify: 'التحقق من التوقيعات وتشخيص الأعطال',
 
   pt_liveNote: 'التسليم الحي موقّع بـ HMAC-SHA256؛ اشتراكات الاختبار تحاكي فقط.',
+  pt_testOnly: 'اختبار فقط (تسليم محاكى)',
+
+  pt_simulated: 'محاكى',
 
   pt_tipsTitle: 'نصائح عملية',
 
@@ -24017,6 +24556,11 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   sa_plan: 'الخطة',
 
   sa_status: 'الحالة',
+  sa_pricePublished: 'تم نشر السعر.',
+
+  sa_decisionSaved: 'تم حفظ القرار.',
+
+  sa_currentPlan: 'الخطة الحالية',
 
   sa_revision: 'مراجعة',
 
@@ -24276,6 +24820,9 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   effectivePrice: 'السعر الفعلي',
 
   basis: 'الأساس',
+  basisOverrideClinic: 'تجاوز ({clinic})',
+
+  basisList: 'قائمة {name}',
 
   deactivate: 'إلغاء التفعيل',
 
@@ -24802,8 +25349,9 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   sampleFetchFailed: 'فشل جلب العينة:',
 
   webglUnavailable: 'WebGL غير متاح على هذا الجهاز أو المتصفح.',
+  viewerCrashed: 'تعطل العارض.',
 
-  viewerCrashed: 'تعطل العارض. حدّث الصفحة وحاول مجددًا.',
+  viewerRetry: 'إعادة المحاولة',
 
   viewportLabel: 'عارض النموذج ثلاثي الأبعاد',
 
@@ -26916,6 +27464,25 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   chartLegend: 'مفتاح',
 
   chartLegendRecorded: 'مسجل (نشط)',
+  toothAnatomical: 'تشريحي — بلا بند حالة',
+
+  toothRestoration: 'ترميم مخصّص',
+
+  toothPendingDesign: 'تصميم معلّق',
+
+  toothBlocked: 'محظور — للقراءة فقط',
+
+  toothSyncModelOnly: 'اختيار ثلاثي الأبعاد على مستوى النموذج: يعرض العارض قوساً كاملاً بلا تقسيم سريري، لذا لا يُبرز السن المختار أي جزء من الشبكة.',
+
+  toothNoTreatment: 'الاختيار ليس علاجاً. اختيار السن لا ينشئ بند حالة أو قياساً أو طلب مراجعة.',
+
+  toothProvenance: 'تستخدم تسميات الأسنان المحفوظة الحقول الموجودة فقط (CaseLine.Tooth و DesignRevisionRequest.Tooth و CaseMeasurement.Tooth). لا تُنشأ كيان سريري جديد.',
+
+  toothSelectHint: 'اختر سناً على الخريطة لعرض تفاصيله. التمرير مؤقت ولا يُحفظ أبداً.',
+
+  toothClearSelection: 'مسح الاختيار',
+
+  toothSelectedCount: '{count} محدد',
 
   chartLegendCancelled: 'ملغي فقط',
 
@@ -28716,6 +29283,77 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   opsBlocking: 'حاجب',
 
   opsAttention: 'انتباه',
+  opsStageIntake: 'الاستقبال',
+
+  opsStageClosed: 'مغلق',
+
+  opsStageDone: 'منجز',
+
+  opsStageRework: 'إعادة عمل',
+
+  opsStageQualityAttention: 'يتطلب انتباه الجودة',
+
+  opsStageProduction: 'الإنتاج',
+
+  opsStageReadyForProduction: 'جاهز للإنتاج',
+
+  opsStageLogistics: 'الخدمات اللوجستية',
+
+  opsStageDesign: 'التصميم',
+
+  opsBlockerTaskBlocked: 'المهمة {subject} محظورة.',
+
+  opsBlockerTaskBlockedDetail: 'المهمة {subject} محظورة: {detail}.',
+
+  opsBlockerReworkMissing: 'الفحص الفاشل ليس له مهمة إعادة عمل بعد.',
+
+  opsBlockerReworkMissingDetail: 'الفحص الفاشل ({detail}) ليس له مهمة إعادة عمل بعد.',
+
+  opsBlockerShipmentFailed: 'فشلت الشحنة {subject}.',
+
+  opsBlockerReviewOpen: '{count} طلب مراجعة تصميم ما زال مفتوحًا.',
+
+  opsBlockerNoSourceAsset: 'الحالة المقبولة ليس لها ملفات مصدر مرتبطة بعد.',
+
+  opsBlockerProductionWithoutHandoff: 'مهام الإنتاج مفتوحة لكن لا يوجد تسليم تصميم نشط يثبت نسخة الإدخال.',
+
+  opsBlockerNewerVersion: 'توجد نسخة أصل أحدث (v{count}) تتجاوز كل عمليات التسليم النشطة.',
+
+  opsBlockerTicketsOpen: '{count} تذكرة دعم مفتوحة على هذه الحالة.',
+
+  opsActionSubmit: 'إرسال الحالة',
+
+  opsActionDecide: 'قبول أو رفض',
+
+  opsActionUploadAsset: 'رفع ملف مصدر',
+
+  opsActionCreateHandoff: 'إنشاء تسليم تصميم',
+
+  opsActionStart: 'بدء {subject}',
+
+  opsActionComplete: 'إكمال {subject}',
+
+  opsActionRecordInspection: 'تسجيل فحص',
+
+  opsActionCreateRework: 'إنشاء مهمة إعادة عمل',
+
+  opsReasonRequires: 'يتطلب {permission}.',
+
+  opsReasonOrgSuspended: 'المؤسسة موقوفة؛ الكتابة محظورة.',
+
+  opsReasonSubmitDraft: 'فقط الحالات المسودة يمكن إرسالها.',
+
+  opsReasonDecideSubmitted: 'فقط الحالات المرسلة تنتظر القرار.',
+
+  opsReasonCaseTerminal: 'الحالة مغلقة.',
+
+  opsReasonHandoffRequires: 'يتطلب حالة مقبولة مع أصل مرتبط واحد على الأقل.',
+
+  opsReasonStartRequires: 'يتطلب مسؤولًا ومتطلبات سابقة مستوفاة.',
+
+  opsReasonTaskStatus: 'حالة المهمة {status}.',
+
+  opsReasonInspectionAccepted: 'يتطلب حالة مقبولة.',
 
   evAssigned: 'أُسند الملف',
 
@@ -29072,6 +29710,7 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   su_receiveHint: 'تأكيد المورّد ليس استلامًا؛ فقط الحركة المسجلة تُحتسب.',
 
   su_receiveAndMatch: 'استلام ومطابقة',
+  su_line: 'بند الطلب',
 
   noSuppliers: 'لا يوجد مورّدون بعد.',
 
@@ -29180,6 +29819,7 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   noCasesYet: 'لا توجد ملفات بعد. أنشئ الأول باستخدام النموذج أعلاه.',
 
   noCasesMatch: 'لا توجد ملفات مطابقة لهذه المرشحات. امسح البحث أو المرشحات لعرض الكل.',
+  noCasesPermission: 'ليس لديك صلاحية إنشاء الملفات. يمكنك عرضها فقط.',
 
   noClinicsYet: 'لا توجد عيادات بعد. أضف الأولى باستخدام النموذج أعلاه.',
 
@@ -29632,6 +30272,15 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   opsFailures: 'الأخطاء الأخيرة',
 
   noFailures: 'لا أخطاء مسجلة.',
+  opsDatabaseNote: '{applied} مطبّق، {pending} معلّق.',
+
+  opsDatabaseOfflineNote: 'قاعدة البيانات غير متاحة؛ تعذّرت قراءة حالة الترحيلات.',
+
+  opsQueuesNote: 'أعماق حيّة لكل مؤسسة. يرسل صندوق الصادر ومشغّلات المهام في الخلفية؛ الرسائل الميتة تحتاج مراجعة المشغّل.',
+
+  opsStorageNote: 'بايتات حيّة من بيانات الملفات المخزّنة مقابل السقف المضبوط ({files} ملف).',
+
+  opsBackupNote: 'لا توجد آلية نسخ احتياطي بعد (المرحلة 509 لم تبدأ). تحقّق باختبار استرداد معزول على قاعدة بيانات تجريبية — لا على التطوير أو الإنتاج أبداً — ثم سجّل RPO/RTO والأدلة.',
 
   onboarding: 'تأهيل العيادة',
 
@@ -29838,8 +30487,9 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   stReceived: 'مستلم',
 
   stApproved: 'معتمد',
-
   stActive: 'نشط',
+
+  stInactive: 'غير نشط',
 
   stConsumed: 'مستهلك',
 
@@ -32290,6 +32940,37 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   unknownWidget: 'أداة غير معروفة',
 
   skipToContent: 'تخطَّ إلى المحتوى',
+  breadcrumb: 'مسار التنقل',
+
+  stUnderInvestigation: 'قيد التحقيق',
+
+  stActionRequired: 'يتطلب إجراءً',
+
+  stInRework: 'قيد إعادة العمل',
+
+  stAwaitingVerification: 'بانتظار التحقق',
+
+  stVerified: 'تم التحقق',
+
+  stLive: 'مباشر',
+
+  stRequiresReview: 'يتطلب مراجعة',
+
+  stEvidenceAvailable: 'الأدلة متاحة',
+
+  stEvidenceMissing: 'الأدلة مفقودة',
+
+  stUnderReview: 'قيد المراجعة',
+
+  stMitigated: 'تم التخفيف',
+
+  stObservation: 'ملاحظة',
+
+  stConfirmed: 'مؤكد',
+
+  stSuspected: 'مشتبه به',
+
+  stMonitoring: 'قيد الرصد',
 
   stSuspended: 'موقوف', stTerminated: 'منتهٍ', stArchived: 'مؤرشف', stTrialing: 'فترة تجريبية',
 
@@ -32524,6 +33205,7 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   perm_reports_schedule: 'جدولة التقارير',
 
   perm_reports_export: 'تصدير التقارير',
+  perm_reports_manage: 'إدارة التقارير',
 
   perm_knowledge_read: 'عرض قاعدة المعرفة',
 
@@ -33140,6 +33822,7 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   navGroupWorkspace: 'Arbeitsbereich',
 
   navPrimary: 'Hauptnavigation',
+  navMobile: 'Hauptnavigation – mobil',
 
   tm_DataSheet: 'Datenblatt',
 
@@ -33180,6 +33863,17 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   tm_Clinical: 'Klinisch',
 
   tm_Order: 'Bestellung',
+  tm_Observation: 'Beobachtung',
+
+  tm_Question: 'Frage',
+
+  tm_Concern: 'Bedenken',
+
+  tm_Measurement: 'Messung',
+
+  tm_Finding: 'Befund',
+
+  tm_Comparison: 'Vergleich',
 
   tm_Admin: 'Administration',
 
@@ -33224,6 +33918,17 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   tm_Shipment: 'Sendung',
 
   tm_NCR: 'NCR',
+  tm_OfficialManufacturer: 'Offizieller Hersteller',
+
+  tm_AuthorizedDistributor: 'Autorisierter Händler',
+
+  tm_Internal: 'Intern',
+
+  tm_UserUpload: 'Benutzer-Upload',
+
+  tm_PublicReference: 'Öffentliche Referenz',
+
+  tm_Unverified: 'Unbestätigt',
 
   navGroupCases: 'Zahnfälle',
 
@@ -33292,6 +33997,7 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   collapseView: 'Viewer verkleinern',
 
   studio: 'Digitales Studio',
+  studioHome: 'Studio-Kommandozentrale',
 
   modelUnits: 'Modelleinheiten',
 
@@ -33368,8 +34074,7 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   overviewHint: 'Live-Zustand des Arbeitsbereichs — nur echte, freigegebene Daten.',
 
   attention: 'Handlungsbedarf',
-
-  attentionItems: 'Einträge erfordern Maßnahmen',
+  attentionItems: 'mit Handlungsbedarf',
 
   workloadMix: 'Arbeitslast-Mix',
 
@@ -33608,10 +34313,38 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   cx_commercial: 'Geschäftsbeziehungen',
 
   cx_commercialHint: 'Vereinbarungen sind Referenzen. Preise kommen aus der Konfiguration.',
+  cx_commercialNote: 'Vereinbarungen sind nur Referenzen. Preise lösen über Zuordnung → geltende Liste → Basis auf. Rechnungs-Snapshots ändern sich nie.',
 
   cx_noAgreements: 'Keine Vereinbarungen erfasst.',
 
   cx_reorderHint: 'Nur die Leistungsauswahl. Klinische Details musst du neu erfassen.',
+  cx_evClinicRecord: 'Klinikdatensatz',
+
+  cx_evContactAdded: 'Kontakt hinzugefügt',
+
+  cx_evDentistLinked: 'Zahnarzt verknüpft',
+
+  cx_evAgreementReference: 'Vereinbarungsreferenz',
+
+  cx_evPrescriptionSubmitted: 'Rezept eingereicht',
+
+  cx_evFeedbackRecorded: 'Feedback erfasst',
+
+  cx_evCaseDelivered: 'Fall geliefert',
+
+  cx_evDeliveryFailed: 'Lieferung fehlgeschlagen',
+
+  cx_evTicketOpened: 'Ticket geöffnet',
+
+  cx_evTicketResolved: 'Ticket gelöst',
+
+  cx_evInvoiceIssued: 'Rechnung ausgestellt',
+
+  cx_evPaymentRecorded: 'Zahlung erfasst',
+
+  cx_evInternalNote: 'Interne Notiz',
+
+  cx_feedbackScore: 'Punktzahl {score}',
 
   cx_portalAgreements: 'Deine aktiven Vereinbarungen',
 
@@ -33668,6 +34401,17 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   ac_addRequirement: 'Anforderung hinzufügen',
 
   ac_assessmentNote: 'Bewertungen entscheidet ein Mensch. Bestehen verifiziert die Fähigkeit.',
+  ac_kind: 'Bewertungsart',
+
+  ac_evidence: 'Nachweis',
+
+  ac_createAssessment: 'Bewertung erstellen',
+
+  ac_pendingAssessments: 'Ausstehende Bewertungen',
+
+  ac_noAssessments: 'Keine Bewertungen erfasst.',
+
+  ac_decision: 'Entscheidung',
 
   ac_equipmentHint: 'Explizite Genehmigung mit Nachweis. Die Fähigkeit allein genügt nicht.',
 
@@ -33878,6 +34622,25 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   gov_recordsHint: 'Organisierte Nachweise; kein Compliance-Zertifikat.',
 
   gov_evidence: 'Nachweise',
+  gov_evDocuments: 'Kontrollierte Dokumente (veröffentlicht)',
+
+  gov_evNonconformances: 'Offene Nichtkonformitäten',
+
+  gov_evRisks: 'Offene Risikoeinträge',
+
+  gov_evChanges: 'Änderungen in Prüfung',
+
+  gov_evIncidents: 'Offene Sicherheitsvorfälle',
+
+  gov_evSuppliers: 'Zugelassene Lieferanten',
+
+  gov_evEquipment: 'Registrierte Geräte',
+
+  gov_evTraining: 'Veröffentlichte Kurse',
+
+  gov_evReviews: 'Offene interne Prüfungen',
+
+  gov_evDataRequests: 'Offene Datenanfragen',
 
   gov_risks: 'Risiken',
 
@@ -34136,6 +34899,9 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   pt_guideVerify: 'Signaturen prüfen und Fehler diagnostizieren',
 
   pt_liveNote: 'Live-Zustellung ist HMAC-SHA256-signiert; Test-Abos simulieren nur.',
+  pt_testOnly: 'Nur Test (simulierte Zustellung)',
+
+  pt_simulated: 'Simuliert',
 
   pt_tipsTitle: 'Praxistipps',
 
@@ -34230,6 +34996,11 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   sa_plan: 'Plan',
 
   sa_status: 'Status',
+  sa_pricePublished: 'Preis veröffentlicht.',
+
+  sa_decisionSaved: 'Entscheidung gespeichert.',
+
+  sa_currentPlan: 'Aktueller Tarif',
 
   sa_revision: 'Revision',
 
@@ -34489,6 +35260,9 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   effectivePrice: 'Effektivpreis',
 
   basis: 'Grundlage',
+  basisOverrideClinic: 'Zuordnung ({clinic})',
+
+  basisList: 'Liste {name}',
 
   deactivate: 'Deaktivieren',
 
@@ -35015,8 +35789,9 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   sampleFetchFailed: 'Muster konnte nicht geladen werden:',
 
   webglUnavailable: 'WebGL ist auf diesem Gerät oder Browser nicht verfügbar.',
+  viewerCrashed: 'Viewer abgestürzt.',
 
-  viewerCrashed: 'Viewer abgestürzt. Lade die Seite neu.',
+  viewerRetry: 'Erneut versuchen',
 
   viewportLabel: '3D-Modellansicht',
 
@@ -37129,6 +37904,25 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   chartLegend: 'Legende',
 
   chartLegendRecorded: 'Erfasst (aktiv)',
+  toothAnatomical: 'Anatomisch — kein Fallposten',
+
+  toothRestoration: 'Zugewiesene Versorgung',
+
+  toothPendingDesign: 'Design ausstehend',
+
+  toothBlocked: 'Gesperrt — schreibgeschützt',
+
+  toothSyncModelOnly: 'Die 3D-Auswahl ist modellbezogen: Der Viewer enthält ein Vollbogen-Mesh ohne klinische Segmentierung, daher hebt ein ausgewählter Zahn nie ein Mesh-Fragment hervor.',
+
+  toothNoTreatment: 'Auswahl ist keine Behandlung. Ein ausgewählter Zahn erzeugt keinen Fallposten, keine Messung und keine Revisionsanfrage.',
+
+  toothProvenance: 'Gespeicherte Zahnbezeichnungen nutzen nur vorhandene Felder (CaseLine.Tooth, DesignRevisionRequest.Tooth, CaseMeasurement.Tooth). Es wird keine neue klinische Entität erstellt.',
+
+  toothSelectHint: 'Wähle einen Zahn auf der Karte für Details. Hover ist temporär und wird nie gespeichert.',
+
+  toothClearSelection: 'Auswahl löschen',
+
+  toothSelectedCount: '{count} ausgewählt',
 
   chartLegendCancelled: 'Nur storniert',
 
@@ -38929,6 +39723,77 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   opsBlocking: 'Blockierend',
 
   opsAttention: 'Hinweis',
+  opsStageIntake: 'Eingang',
+
+  opsStageClosed: 'Geschlossen',
+
+  opsStageDone: 'Erledigt',
+
+  opsStageRework: 'Nacharbeit',
+
+  opsStageQualityAttention: 'Qualitätsprüfung',
+
+  opsStageProduction: 'Produktion',
+
+  opsStageReadyForProduction: 'Bereit für Produktion',
+
+  opsStageLogistics: 'Logistik',
+
+  opsStageDesign: 'Design',
+
+  opsBlockerTaskBlocked: 'Aufgabe {subject} ist blockiert.',
+
+  opsBlockerTaskBlockedDetail: 'Aufgabe {subject} ist blockiert: {detail}.',
+
+  opsBlockerReworkMissing: 'Fehlgeschlagene Prüfung hat noch keine Nacharbeitsaufgabe.',
+
+  opsBlockerReworkMissingDetail: 'Fehlgeschlagene Prüfung ({detail}) hat noch keine Nacharbeitsaufgabe.',
+
+  opsBlockerShipmentFailed: 'Sendung {subject} ist fehlgeschlagen.',
+
+  opsBlockerReviewOpen: '{count} Design-Review-Anfrage(n) sind noch offen.',
+
+  opsBlockerNoSourceAsset: 'Angenommener Fall hat noch keine verknüpften Quelldateien.',
+
+  opsBlockerProductionWithoutHandoff: 'Produktionsaufgaben sind offen, aber kein aktiver Design-Handoff fixiert die Eingabeversion.',
+
+  opsBlockerNewerVersion: 'Eine neuere Dateiversion (v{count}) existiert jenseits aller aktiven Handoffs.',
+
+  opsBlockerTicketsOpen: '{count} Support-Ticket(s) sind für diesen Fall offen.',
+
+  opsActionSubmit: 'Fall einreichen',
+
+  opsActionDecide: 'Annehmen oder ablehnen',
+
+  opsActionUploadAsset: 'Quelldatei hochladen',
+
+  opsActionCreateHandoff: 'Design-Handoff erstellen',
+
+  opsActionStart: '{subject} starten',
+
+  opsActionComplete: '{subject} abschließen',
+
+  opsActionRecordInspection: 'Prüfung erfassen',
+
+  opsActionCreateRework: 'Nacharbeitsaufgabe erstellen',
+
+  opsReasonRequires: 'Erfordert {permission}.',
+
+  opsReasonOrgSuspended: 'Organisation ist gesperrt; Schreibzugriffe sind blockiert.',
+
+  opsReasonSubmitDraft: 'Nur Entwürfe können eingereicht werden.',
+
+  opsReasonDecideSubmitted: 'Nur eingereichte Fälle warten auf eine Entscheidung.',
+
+  opsReasonCaseTerminal: 'Fall ist abgeschlossen.',
+
+  opsReasonHandoffRequires: 'Erfordert einen angenommenen Fall mit mindestens einem verknüpften Asset.',
+
+  opsReasonStartRequires: 'Erfordert einen Verantwortlichen und erfüllte Abhängigkeiten.',
+
+  opsReasonTaskStatus: 'Aufgabe ist {status}.',
+
+  opsReasonInspectionAccepted: 'Erfordert einen angenommenen Fall.',
 
   evAssigned: 'Fall zugewiesen',
 
@@ -39285,6 +40150,7 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   su_receiveHint: 'Eine Lieferantenbestätigung ist kein Wareneingang. Nur die gebuchte Bewegung zählt.',
 
   su_receiveAndMatch: 'Eingang buchen und zuordnen',
+  su_line: 'Bestellposition',
 
   noSuppliers: 'Noch keine Lieferanten.',
 
@@ -39393,6 +40259,7 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   noCasesYet: 'Noch keine Fälle. Lege den ersten über das obige Formular an.',
 
   noCasesMatch: 'Keine Fälle für diese Filter. Lösche Suche oder Filter, um alles zu sehen.',
+  noCasesPermission: 'Du hast keine Berechtigung, Fälle zu erstellen. Du kannst sie nur ansehen.',
 
   noClinicsYet: 'Noch keine Praxen. Füge die erste über das obige Formular hinzu.',
 
@@ -39845,6 +40712,15 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   opsFailures: 'Aktuelle Fehler',
 
   noFailures: 'Keine erfassten Fehler.',
+  opsDatabaseNote: '{applied} angewendet, {pending} ausstehend.',
+
+  opsDatabaseOfflineNote: 'Datenbank nicht erreichbar; der Migrationsstand konnte nicht gelesen werden.',
+
+  opsQueuesNote: 'Live-Tiefen je Organisation. Outbox und Job-Runner verteilen im Hintergrund; Dead-Letters brauchen eine Operator-Prüfung.',
+
+  opsStorageNote: 'Live-Bytes aus gespeicherten Dateimetadaten im Vergleich zur konfigurierten Obergrenze ({files} Dateien).',
+
+  opsBackupNote: 'Es gibt noch keinen Sicherungsmechanismus (Phase 509 nicht gestartet). Mit einem isolierten Wiederherstellungstest auf einer Scratch-Datenbank prüfen - niemals gegen Dev oder Produktion - und dann RPO/RTO sowie Nachweise erfassen.',
 
   onboarding: 'Klinik-Einführung',
 
@@ -40051,8 +40927,9 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   stReceived: 'Erhalten',
 
   stApproved: 'Genehmigt',
-
   stActive: 'Aktiv',
+
+  stInactive: 'Inaktiv',
 
   stConsumed: 'Verbraucht',
 
@@ -42503,6 +43380,37 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   unknownWidget: 'Unbekanntes Widget',
 
   skipToContent: 'Zum Inhalt springen',
+  breadcrumb: 'Brotkrumenpfad',
+
+  stUnderInvestigation: 'In Untersuchung',
+
+  stActionRequired: 'Maßnahme erforderlich',
+
+  stInRework: 'In Nacharbeit',
+
+  stAwaitingVerification: 'Wartet auf Verifizierung',
+
+  stVerified: 'Verifiziert',
+
+  stLive: 'Live',
+
+  stRequiresReview: 'Prüfung erforderlich',
+
+  stEvidenceAvailable: 'Nachweis vorhanden',
+
+  stEvidenceMissing: 'Nachweis fehlt',
+
+  stUnderReview: 'In Prüfung',
+
+  stMitigated: 'Abgeschwächt',
+
+  stObservation: 'Beobachtung',
+
+  stConfirmed: 'Bestätigt',
+
+  stSuspected: 'Verdacht',
+
+  stMonitoring: 'Überwachung',
 
   stSuspended: 'Gesperrt', stTerminated: 'Beendet', stArchived: 'Archiviert', stTrialing: 'Testphase',
 
@@ -42737,6 +43645,7 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   perm_reports_schedule: 'Berichte planen',
 
   perm_reports_export: 'Berichte exportieren',
+  perm_reports_manage: 'Berichte verwalten',
 
   perm_knowledge_read: 'Wissensdatenbank ansehen',
 

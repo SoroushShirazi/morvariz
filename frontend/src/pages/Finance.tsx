@@ -691,8 +691,56 @@ function InvoicesSection({ orgId }: { orgId: string }) {
         <Empty>{t.noInvoices}</Empty>
       ) : (
         <>
+          <ul className="flex flex-col gap-2 md:hidden">
+            {ledger.data.items.map((r) => (
+              <li key={r.invoiceId} className="rounded-[var(--r-md)] border border-[var(--border)] p-3">
+                <p className="flex min-w-0 items-center justify-between gap-2">
+                  <Link
+                    to={`/org/${orgId}/cases/${r.caseId}`}
+                    className="tnum min-h-[44px] inline-flex items-center truncate font-semibold underline-offset-4 hover:underline"
+                    dir="ltr"
+                  >
+                    {r.invoiceNumber}
+                  </Link>
+                  <Pill tone={ledgerTone(r.status)}><StatusText code={r.status} /></Pill>
+                </p>
+                <p className="mt-1 truncate text-xs">
+                  <Link to={`/org/${orgId}/clinics/${r.clinicId}`} className="min-h-[44px] inline-flex items-center underline-offset-4 hover:underline">
+                    {r.clinicName}
+                  </Link>
+                  <span className="tnum st-faint" dir="ltr"> · {r.caseNumber}</span>
+                </p>
+                <dl className="tnum mt-2 grid grid-cols-3 gap-2 text-xs" dir="ltr">
+                  <div><dt className="st-faint">{t.invoiceTotal}</dt><dd className="font-semibold">{formatMoney(r.total, r.currency, lang)}</dd></div>
+                  <div><dt className="st-faint">{t.paidAmount}</dt><dd>{formatMoney(r.paidAmount, r.currency, lang)}</dd></div>
+                  <div><dt className="st-faint">{t.balanceDue}</dt><dd className="font-bold">{formatMoney(r.balance, r.currency, lang)}</dd></div>
+                </dl>
+                <p className="tnum mt-1 text-[0.7rem] st-mute" dir="ltr">{formatDateTime(r.createdAtUtc, lang)}</p>
+                <span className="mt-2 flex flex-wrap gap-2">
+                  <SecondaryButton
+                    type="button"
+                    onClick={() => setSelectedId(selectedId === r.invoiceId ? null : r.invoiceId)}
+                    aria-expanded={selectedId === r.invoiceId}
+                    aria-controls={`inv-detail-${r.invoiceId}`}
+                    aria-label={`${t.viewDetails}: ${r.invoiceNumber}`}
+                    className="min-h-[44px]"
+                  >
+                    {t.viewDetails}
+                  </SecondaryButton>
+                  <SecondaryButton disabled={pdf.busy} onClick={() => void pdf.run(() => downloadPdf(r))} className="min-h-[44px]">
+                    {t.invoicePdf}
+                  </SecondaryButton>
+                </span>
+                {selectedId === r.invoiceId ? (
+                  <div id={`inv-detail-${r.invoiceId}`} role="region" aria-label={`${t.viewDetails}: ${r.invoiceNumber}`} className="mt-2 border-t border-[var(--border)] pt-2">
+                    <InvoiceDetail orgId={orgId} invoiceId={r.invoiceId} onClose={() => setSelectedId(null)} />
+                  </div>
+                ) : null}
+              </li>
+            ))}
+          </ul>
           <div
-            className="table-scroll max-h-[68vh] overflow-y-auto"
+            className="table-scroll hidden max-h-[68vh] overflow-y-auto md:block"
             role="region"
             tabIndex={0}
             aria-label={t.invoices}
@@ -757,10 +805,11 @@ function InvoicesSection({ orgId }: { orgId: string }) {
                             aria-expanded={selectedId === r.invoiceId}
                             aria-controls={`inv-detail-${r.invoiceId}`}
                             aria-label={`${t.viewDetails}: ${r.invoiceNumber}`}
+                            className="min-h-[44px]"
                           >
                             {t.viewDetails}
                           </SecondaryButton>
-                          <SecondaryButton disabled={pdf.busy} onClick={() => void pdf.run(() => downloadPdf(r))}>
+                          <SecondaryButton disabled={pdf.busy} onClick={() => void pdf.run(() => downloadPdf(r))} className="min-h-[44px]">
                             {t.invoicePdf}
                           </SecondaryButton>
                         </div>
@@ -782,7 +831,7 @@ function InvoicesSection({ orgId }: { orgId: string }) {
               </tbody>
             </table>
           </div>
-          <div className="mt-2.5 flex items-center justify-between gap-2">
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
             <button
               type="button"
               disabled={page <= 1}

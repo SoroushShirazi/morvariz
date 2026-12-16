@@ -105,6 +105,12 @@ public sealed class UserAccounts(UserManager<LabUser> users, OperationsDbContext
         if (user is not null) await users.AccessFailedAsync(user);
     }
 
+    public async Task ResetFailedLoginAsync(Guid userId, CancellationToken ct = default)
+    {
+        var user = await users.FindByIdAsync(userId.ToString());
+        if (user is not null) await users.ResetAccessFailedCountAsync(user);
+    }
+
     public async Task<bool> IsLockedOutAsync(Guid userId, CancellationToken ct = default)
     {
         var user = await users.FindByIdAsync(userId.ToString());
@@ -586,6 +592,10 @@ public sealed class InvitationStore(OperationsDbContext db) : IInvitationStore
     public Task<List<Invitation>> ListPendingByOrgAsync(Guid orgId, CancellationToken ct = default) =>
         db.Invitations.IgnoreQueryFilters().Where(i => i.OrgId == orgId && i.State == InvitationState.Pending)
             .OrderBy(i => i.CreatedAtUtc).ToListAsync(ct);
+
+    public Task<List<Invitation>> ListByOrgAsync(Guid orgId, CancellationToken ct = default) =>
+        db.Invitations.IgnoreQueryFilters().Where(i => i.OrgId == orgId)
+            .OrderByDescending(i => i.CreatedAtUtc).ToListAsync(ct);
 
     public Task UpdateAsync(Invitation invitation, CancellationToken ct = default)
     {

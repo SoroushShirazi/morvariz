@@ -183,7 +183,18 @@ public sealed class MembershipService(
             if (created.IsFailure) return created;
             userId = created.Value;
         }
-        else userId = user.UserId;
+        else
+        {
+            // Existing account accepting an invite: the typed credentials must
+            // match the account (otherwise anyone holding the link could ride
+            // on someone else's session identity), and the invitation proves
+            // email ownership, so a previously unconfirmed account becomes usable.
+            if (!await users.CheckPasswordAsync(user.UserId, password, ct))
+                return Result<Guid>.Fail(Errors.Validation("Invalid username or password."));
+            if (!user.EmailConfirmed)
+                await users.SetEmailConfirmedAsync(user.UserId, ct);
+            userId = user.UserId;
+        }
 
         if (await memberships.FindActiveAsync(userId, invitation.OrgId, ct) is not null)
         {
@@ -532,10 +543,28 @@ public sealed class MembershipService(
         var target = await memberships.GetAsync(membershipId, ct);
         if (target is null || target.OrgId != ctx.OrgId)
             return Result<EffectivePermissionsDetails>.Fail(Errors.NotFound("membership", membershipId.ToString()));
-        var roleIds = await roles.GetMemberRoleIdsAsync(target.MembershipId, ct);
-        var orgRoles = await roles.ListByOrgAsync(ctx.OrgId, ct);
+        return Result<EffectivePermissionsDetails>.Ok(await BuildEffectivePermissionsAsync(ctx.OrgId, target.MembershipId, ct));
+    }
+
+    /// <summary>Own effective permissions for UI gating. Requires only an
+    /// authenticated membership context, never users.read; returns the same
+    /// owner/role resolution the authorization middleware applies.</summary>
+    public async Task<Result<EffectivePermissionsDetails>> GetOwnPermissionsAsync(
+        MembershipContext ctx, CancellationToken ct = default)
+    {
+        var target = await memberships.GetAsync(ctx.MembershipId, ct);
+        if (target is null || target.OrgId != ctx.OrgId)
+            return Result<EffectivePermissionsDetails>.Fail(Errors.NotFound("membership", ctx.MembershipId.ToString()));
+        return Result<EffectivePermissionsDetails>.Ok(await BuildEffectivePermissionsAsync(ctx.OrgId, target.MembershipId, ct));
+    }
+
+    private async Task<EffectivePermissionsDetails> BuildEffectivePermissionsAsync(
+        Guid orgId, Guid membershipId, CancellationToken ct)
+    {
+        var roleIds = await roles.GetMemberRoleIdsAsync(membershipId, ct);
+        var orgRoles = await roles.ListByOrgAsync(orgId, ct);
         var held = orgRoles.Where(r => roleIds.Contains(r.RoleId)).ToList();
-        var isOwner = await memberships.IsOwnerAsync(target.MembershipId, ct);
+        var isOwner = await memberships.IsOwnerAsync(membershipId, ct);
         var grants = new Dictionary<string, List<EffectivePermissionGrant>>(StringComparer.Ordinal);
         foreach (var role in held)
             foreach (var p in await roles.GetPermissionsAsync(role.RoleId, ct))
@@ -550,8 +579,7 @@ public sealed class MembershipService(
                     ? list.OrderBy(g => g.RoleName, StringComparer.Ordinal).ToList()
                     : new List<EffectivePermissionGrant>(),
                 isOwner)).ToList();
-        return Result<EffectivePermissionsDetails>.Ok(
-            new EffectivePermissionsDetails(target.MembershipId, isOwner, entries));
+        return new EffectivePermissionsDetails(membershipId, isOwner, entries);
     }
 
     public async Task<Result<IReadOnlyList<MemberDetails>>> ListMembersAsync(
@@ -592,10 +620,16 @@ public sealed class MembershipService(
 
     public async Task<Result<IReadOnlyList<InvitationDetails>>> ListPendingInvitationsAsync(
         MembershipContext ctx, CancellationToken ct = default)
+        => await ListInvitationsAsync(ctx, includeAll: false, ct);
+
+    public async Task<Result<IReadOnlyList<InvitationDetails>>> ListInvitationsAsync(
+        MembershipContext ctx, bool includeAll, CancellationToken ct = default)
     {
         if (!ctx.Has("users.invite")) return Result<IReadOnlyList<InvitationDetails>>.Fail(Errors.Forbidden());
-        var pending = await invitations.ListPendingByOrgAsync(ctx.OrgId, ct);
-        return Result<IReadOnlyList<InvitationDetails>>.Ok(pending
+        var rows = includeAll
+            ? await invitations.ListByOrgAsync(ctx.OrgId, ct)
+            : await invitations.ListPendingByOrgAsync(ctx.OrgId, ct);
+        return Result<IReadOnlyList<InvitationDetails>>.Ok(rows
             .Select(i => new InvitationDetails(i.InvitationId, i.Email, i.State.ToString(),
                 i.ExpiresAtUtc, i.CreatedAtUtc, i.ClinicId)).ToList());
     }

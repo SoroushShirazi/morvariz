@@ -9,7 +9,7 @@ import { Button as ActionButton } from '@/components/ui/button';
 import { CalendarRangeSelect } from '@/components/ui/calendar-range-select';
 import { api } from '../api/client';
 import { useLang } from '../i18n/lang';
-import { formatDate } from '../i18n/format';
+import { formatDate, formatMoney } from '../i18n/format';
 import { ErrorBox, Field, Page, Pill, ReasonDialog, Section, Skeleton, TextInput, SecondaryButton, useMutation } from '../components/ui';
 import { useApi } from '../components/useApi';
 
@@ -53,7 +53,7 @@ function fromIsoDate(value: string): Date | undefined {
 }
 
 export function PriceListsPage() {
-  const { t, lang, locale } = useLang();
+  const { t, lang } = useLang();
   const { orgId } = useParams();
   const lists = useApi<PriceList[]>(`/orgs/${orgId}/price-lists`);
   const items = useApi<{ items: CatalogItem[]; total: number }>(
@@ -355,7 +355,7 @@ export function PriceListsPage() {
                               </span>
                               <span className="min-w-0 flex-1 truncate font-medium">{p.itemName}</span>
                               <span className="ms-auto inline-flex shrink-0 items-center gap-1.5 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5">
-                                <span dir="ltr" className="tnum text-sm font-bold">{new Intl.NumberFormat(locale).format(p.unitPrice)}</span>
+                                <span dir="ltr" className="tnum text-sm font-bold">{formatMoney(p.unitPrice, l.currency, lang)}</span>
                                 <span dir="ltr" className="rounded-[var(--r-pill)] bg-[var(--accent-soft)] px-1.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-[var(--accent-ink)]">{l.currency}</span>
                               </span>
                             </li>

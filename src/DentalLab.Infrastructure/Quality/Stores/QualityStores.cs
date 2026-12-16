@@ -13,7 +13,7 @@ public sealed class QualityTemplateStore(OperationsDbContext db) : IQualityTempl
         db.QualityTemplates.IgnoreQueryFilters().FirstOrDefaultAsync(t => t.TemplateId == templateId, ct);
 
     public Task<QualityTemplate?> GetByTitleAsync(Guid orgId, string title, CancellationToken ct = default) =>
-        db.QualityTemplates.IgnoreQueryFilters().FirstOrDefaultAsync(t => t.OrgId == orgId && t.Title == title, ct);
+        db.QualityTemplates.IgnoreQueryFilters().AsNoTracking().FirstOrDefaultAsync(t => t.OrgId == orgId && t.Title == title, ct);
 
     public Task<List<QualityTemplate>> SearchAsync(Guid orgId, string? query, string? category, int cap, CancellationToken ct = default)
     {
@@ -63,7 +63,7 @@ public sealed class NonconformanceStore(OperationsDbContext db) : INonconformanc
         db.Nonconformances.IgnoreQueryFilters().FirstOrDefaultAsync(n => n.NcrId == ncrId, ct);
 
     public Task<Nonconformance?> GetByOpKeyAsync(Guid orgId, string opKey, CancellationToken ct = default) =>
-        db.Nonconformances.IgnoreQueryFilters().FirstOrDefaultAsync(n => n.OrgId == orgId && n.OpKey == opKey, ct);
+        db.Nonconformances.IgnoreQueryFilters().AsNoTracking().FirstOrDefaultAsync(n => n.OrgId == orgId && n.OpKey == opKey, ct);
 
     public Task<List<Nonconformance>> ListForCaseAsync(Guid orgId, Guid caseId, CancellationToken ct = default) =>
         db.Nonconformances.IgnoreQueryFilters().AsNoTracking()
@@ -88,7 +88,11 @@ public sealed class NonconformanceStore(OperationsDbContext db) : INonconformanc
 
     public Task UpdateAsync(Nonconformance ncr, CancellationToken ct = default)
     {
-        if (db.Entry(ncr).State == EntityState.Detached) db.Nonconformances.Update(ncr);
+        var tracked = db.Nonconformances.Local.FirstOrDefault(x => x.NcrId == ncr.NcrId);
+        if (tracked is not null && !ReferenceEquals(tracked, ncr))
+            db.Entry(tracked).CurrentValues.SetValues(ncr);
+        else if (db.Entry(ncr).State == EntityState.Detached)
+            db.Nonconformances.Update(ncr);
         return Task.CompletedTask;
     }
 }
@@ -99,7 +103,7 @@ public sealed class QualityInvestigationStore(OperationsDbContext db) : IQuality
         db.QualityInvestigations.IgnoreQueryFilters().FirstOrDefaultAsync(i => i.InvestigationId == investigationId, ct);
 
     public Task<QualityInvestigation?> GetByNcrAsync(Guid orgId, Guid ncrId, CancellationToken ct = default) =>
-        db.QualityInvestigations.IgnoreQueryFilters().FirstOrDefaultAsync(i => i.OrgId == orgId && i.NcrId == ncrId, ct);
+        db.QualityInvestigations.IgnoreQueryFilters().AsNoTracking().FirstOrDefaultAsync(i => i.OrgId == orgId && i.NcrId == ncrId, ct);
 
     public Task AddAsync(QualityInvestigation investigation, CancellationToken ct = default)
     {
@@ -109,7 +113,11 @@ public sealed class QualityInvestigationStore(OperationsDbContext db) : IQuality
 
     public Task UpdateAsync(QualityInvestigation investigation, CancellationToken ct = default)
     {
-        if (db.Entry(investigation).State == EntityState.Detached) db.QualityInvestigations.Update(investigation);
+        var tracked = db.QualityInvestigations.Local.FirstOrDefault(x => x.InvestigationId == investigation.InvestigationId);
+        if (tracked is not null && !ReferenceEquals(tracked, investigation))
+            db.Entry(tracked).CurrentValues.SetValues(investigation);
+        else if (db.Entry(investigation).State == EntityState.Detached)
+            db.QualityInvestigations.Update(investigation);
         return Task.CompletedTask;
     }
 }
@@ -138,7 +146,11 @@ public sealed class CorrectiveActionStore(OperationsDbContext db) : ICorrectiveA
 
     public Task UpdateAsync(CorrectiveAction action, CancellationToken ct = default)
     {
-        if (db.Entry(action).State == EntityState.Detached) db.CorrectiveActions.Update(action);
+        var tracked = db.CorrectiveActions.Local.FirstOrDefault(x => x.ActionId == action.ActionId);
+        if (tracked is not null && !ReferenceEquals(tracked, action))
+            db.Entry(tracked).CurrentValues.SetValues(action);
+        else if (db.Entry(action).State == EntityState.Detached)
+            db.CorrectiveActions.Update(action);
         return Task.CompletedTask;
     }
 }
@@ -195,7 +207,10 @@ public sealed class QualityReleaseStore(OperationsDbContext db) : IQualityReleas
 
     public Task UpdateAsync(QualityRelease release, CancellationToken ct = default)
     {
-        if (db.Entry(release).State == EntityState.Detached)
+        var tracked = db.QualityReleases.Local.FirstOrDefault(x => x.ReleaseId == release.ReleaseId);
+        if (tracked is not null && !ReferenceEquals(tracked, release))
+            db.Entry(tracked).CurrentValues.SetValues(release);
+        else if (db.Entry(release).State == EntityState.Detached)
             db.QualityReleases.Update(release);
         return Task.CompletedTask;
     }
@@ -225,7 +240,11 @@ public sealed class QualityHoldStore(OperationsDbContext db) : IQualityHoldStore
 
     public Task UpdateAsync(QualityHold hold, CancellationToken ct = default)
     {
-        if (db.Entry(hold).State == EntityState.Detached) db.QualityHolds.Update(hold);
+        var tracked = db.QualityHolds.Local.FirstOrDefault(x => x.HoldId == hold.HoldId);
+        if (tracked is not null && !ReferenceEquals(tracked, hold))
+            db.Entry(tracked).CurrentValues.SetValues(hold);
+        else if (db.Entry(hold).State == EntityState.Detached)
+            db.QualityHolds.Update(hold);
         return Task.CompletedTask;
     }
 }

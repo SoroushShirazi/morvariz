@@ -94,6 +94,14 @@ export function MembersPage() {
   // G06-S1: optional clinic binding turns the invite into a dentist-portal
   // login (Dentist role + portal scope). The server validates the roster match.
   const [inviteClinic, setInviteClinic] = useState('');
+  const [inviteRoleIds, setInviteRoleIds] = useState<string[]>([]);
+  const memberRoleId = (rolesList.data ?? []).find((r) => r.name === 'Member')?.roleId ?? '';
+  // Default staff invitations to the least-privilege built-in Member role so
+  // the form can never submit a zero-permission invitation; the inviter can
+  // still choose different roles explicitly.
+  useEffect(() => {
+    if (memberRoleId && inviteRoleIds.length === 0) setInviteRoleIds([memberRoleId]);
+  }, [memberRoleId, inviteRoleIds.length]);
   const [branchEditorId, setBranchEditorId] = useState<string | null>(null);
   const [branchValue, setBranchValue] = useState('');
 
@@ -163,7 +171,7 @@ export function MembersPage() {
           method: 'POST',
           body: JSON.stringify({
             email: email.trim(),
-            roleIds: inviteClinic && dentistRoleId ? [dentistRoleId] : [],
+            roleIds: inviteClinic ? (dentistRoleId ? [dentistRoleId] : []) : inviteRoleIds,
             clinicId: inviteClinic || null,
           }),
         }),
@@ -177,6 +185,7 @@ export function MembersPage() {
     if (ok) {
       setEmail('');
       setInviteClinic('');
+      setInviteRoleIds(memberRoleId ? [memberRoleId] : []);
       setInviteSent(true);
     }
   }
@@ -190,21 +199,8 @@ export function MembersPage() {
   if (roster.error)
     return (
       <Page title={t.members} eyebrow={t.navGroupOrganization}>
-        {delivery.emailAvailable === true ? (
-          <InviteForm
-            email={email} setEmail={setEmail} invite={invite} busy={busy} t={t} sent={inviteSent}
-            clinics={clinicsList.data?.items ?? []} inviteClinic={inviteClinic} setInviteClinic={setInviteClinic}
-          />
-        ) : (
-          <EmailDeliveryNotice
-            loading={delivery.loading}
-            failed={delivery.failed}
-            reason={delivery.capabilities?.email.reason}
-            onRetry={delivery.refresh}
-          />
-        )}
-        {clinicsList.error ? <ErrorBox error={clinicsList.error} onRetry={clinicsList.refresh} /> : null}
-        {actionError ? <ErrorBox error={actionError} /> : null}
+        {/* Roster is the primary permission surface; render one honest error
+            instead of stacking duplicate 403 boxes from secondary reads. */}
         <ErrorBox error={roster.error} onRetry={() => { roster.refresh(); invites.refresh(); }} />
       </Page>
     );
@@ -264,6 +260,7 @@ export function MembersPage() {
             <InviteForm
               email={email} setEmail={setEmail} invite={invite} busy={busy} t={t} sent={inviteSent}
               clinics={clinicsList.data?.items ?? []} inviteClinic={inviteClinic} setInviteClinic={setInviteClinic}
+              roles={rolesList.data ?? []} inviteRoleIds={inviteRoleIds} setInviteRoleIds={setInviteRoleIds}
             />
           ) : (
             <EmailDeliveryNotice
@@ -1357,28 +1354,36 @@ function InviteForm({
   clinics,
   inviteClinic,
   setInviteClinic,
+  roles,
+  inviteRoleIds,
+  setInviteRoleIds,
 }: {
   email: string;
   setEmail: (value: string) => void;
   invite: (event: FormEvent) => void;
   busy: boolean;
-  t: { inviteEmail: string; sendInvite: string; portalClinic: string; noPortalClinic: string; portalInviteHint: string; inviteSent: string; errValidation: string };
+  t: { inviteEmail: string; sendInvite: string; portalClinic: string; noPortalClinic: string; portalInviteHint: string; inviteSent: string; errValidation: string; roles: string };
   sent: boolean;
   clinics: { clinicId: string; name: string }[];
   inviteClinic: string;
   setInviteClinic: (value: string) => void;
+  roles: RoleRef[];
+  inviteRoleIds: string[];
+  setInviteRoleIds: (value: string[]) => void;
 }) {
   const [touched, setTouched] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+  const rolesValid = Boolean(inviteClinic) || inviteRoleIds.length > 0;
   // Inline validation replaces the browser bubble (which would be unlocalized);
   // the success state clears it, and typing a new address restarts the check.
   const showError = !sent && (touched || submitted) && !validEmail;
+  const showRolesError = !sent && submitted && !rolesValid;
   return (
     <form
       onSubmit={(event) => {
         setSubmitted(true);
-        if (!validEmail) {
+        if (!validEmail || !rolesValid) {
           event.preventDefault();
           return;
         }
@@ -1411,7 +1416,7 @@ function InviteForm({
             </p>
           ) : null}
         </div>
-        <Button type="submit" disabled={busy || !email.trim() || !validEmail}>
+        <Button type="submit" disabled={busy || !email.trim() || !validEmail || !rolesValid}>
           {t.sendInvite}
         </Button>
       </div>
@@ -1429,7 +1434,35 @@ function InviteForm({
           ))}
         </Select>
       </Field>
-      {inviteClinic ? <p className="text-xs leading-6 st-mute">{t.portalInviteHint}</p> : null}
+      {inviteClinic ? <p className="text-xs leading-6 st-mute">{t.portalInviteHint}</p> : (
+        <div className="flex flex-col gap-1">
+          <p className="text-xs font-semibold st-mute">{t.roles}</p>
+          <div className="flex flex-wrap gap-1.5">
+            {roles.map((role) => {
+              const checked = inviteRoleIds.includes(role.roleId);
+              return (
+                <label
+                  key={role.roleId}
+                  className="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs"
+                >
+                  <input
+                    type="checkbox"
+                    className="h-4 w-4 accent-[var(--accent)]"
+                    checked={checked}
+                    onChange={() => setInviteRoleIds(checked
+                      ? inviteRoleIds.filter((id) => id !== role.roleId)
+                      : [...inviteRoleIds, role.roleId])}
+                  />
+                  <span>{role.name}</span>
+                </label>
+              );
+            })}
+          </div>
+          {showRolesError ? (
+            <p role="alert" className="mt-1 text-xs st-err">{t.errValidation}</p>
+          ) : null}
+        </div>
+      )}
     </form>
   );
 }

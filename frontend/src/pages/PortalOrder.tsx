@@ -100,7 +100,7 @@ function StepRail({ labels, step }: { labels: string[]; step: number }) {
  * while the step scrolls; becomes a normal card from `sm` up. */
 function ActionBar({ children }: { children: ReactNode }) {
   return (
-    <div className="sticky bottom-0 z-10 -mb-1 flex items-center gap-2 rounded-t-[var(--r-lg)] border-t border-[var(--border)] bg-[var(--surface)]/95 px-1 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_28px_-22px_rgb(0_0_0/0.5)] backdrop-blur-md sm:static sm:rounded-[var(--r-lg)] sm:border sm:p-3 sm:shadow-[var(--shadow-1)]">
+    <div className="sticky bottom-0 z-10 -mb-1 flex items-center gap-2 rounded-t-[var(--r-lg)] border-t border-[var(--border)] bg-[var(--surface)] px-1 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_28px_-22px_rgb(0_0_0/0.5)] sm:static sm:rounded-[var(--r-lg)] sm:border sm:p-3 sm:shadow-[var(--shadow-1)]">
       {children}
     </div>
   );
@@ -136,6 +136,12 @@ export function PortalOrderPage() {
   const catalog = useApi<{ items: PortalCatalogItem[] }>('/portal/catalog/items');
   const draft = useApi<PortalDraftDetail>(draftId ? `/portal/cases/${draftId}` : null);
   const files = useApi<PortalDraftFile[]>(draftId ? `/portal/cases/${draftId}/files` : null);
+  const account = useApi<{ clinicId: string; clinicName: string; accountStatus?: string; canRead?: boolean; canWrite?: boolean; CanRead?: boolean; CanWrite?: boolean }>(`/portal/account`);
+  const accountCanRead = account.data ? (account.data.canRead ?? account.data.CanRead ?? true) : true;
+  const accountCanWrite = account.data ? (account.data.canWrite ?? account.data.CanWrite ?? true) : true;
+  const accountClosed = account.data ? (account.data.accountStatus === 'Closed' || !accountCanRead) : false;
+  const gateUnknown = account.loading && !account.data;
+  const writesBlocked = !accountCanWrite || accountClosed || gateUnknown;
 
   // Resume: prefill the wizard from an existing own-clinic draft.
   useEffect(() => {
@@ -295,6 +301,12 @@ export function PortalOrderPage() {
         </Link>
       }
     >
+      {writesBlocked ? (
+        <div className="mb-3 rounded-[var(--r-md)] border border-[var(--warn)] bg-[var(--warn-soft)] p-3" role="status">
+          <p className="text-sm font-bold">{accountClosed ? t.pAcct_closedTitle : t.pAcct_readOnlyTitle}</p>
+          <p className="mt-1 text-xs st-mute">{accountClosed ? t.pAcct_closedHint : t.pAcct_readOnlyHint}</p>
+        </div>
+      ) : null}
       {done ? (
         <Section title={t.pOrderSubmitted} hint={t.pOrderSubmittedHint}>
           <div className="flex flex-col items-center gap-2 px-2 py-8 text-center">
@@ -433,7 +445,8 @@ export function PortalOrderPage() {
                 </PrimaryButton>
                 <PrimaryButton
                   type="button"
-                  disabled={busy || validLines().length === 0}
+                  disabled={busy || writesBlocked || validLines().length === 0}
+                  title={writesBlocked ? t.pAcct_readOnlyHint : undefined}
                   onClick={() => void saveDraft(3)}
                   className="min-h-[48px] flex-[2] sm:flex-1"
                 >
@@ -603,7 +616,8 @@ export function PortalOrderPage() {
                 </PrimaryButton>
                 <PrimaryButton
                   type="button"
-                  disabled={busy || !draftId}
+                  disabled={busy || writesBlocked || !draftId}
+                  title={writesBlocked ? t.pAcct_readOnlyHint : undefined}
                   onClick={submit}
                   className="min-h-[48px] flex-[2] sm:flex-1"
                 >

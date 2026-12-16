@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { api, apiDownload, apiUpload, ApiError } from '../api/client';
-import { LANGS, LANG_NAMES, useLang } from '../i18n/lang';
+import { LANGS, LANG_NAMES, useLang, type Lang } from '../i18n/lang';
 import { formatCount, formatDateTime } from '../i18n/format';
 import { Button, ConfirmDialog, Empty, ErrorBox, Field, Page, Pill, SecondaryButton, Section, Select, Skeleton, TextInput } from '../components/ui';
 import { useApi } from '../components/useApi';
@@ -81,6 +81,7 @@ export function BrandingPage() {
   // reload/close gets the native beforeunload guard.
   const [dirtyParts, setDirtyParts] = useState({ identity: false, colors: false });
   const [pendingTo, setPendingTo] = useState<string | null>(null);
+  const [freshDraft, setFreshDraft] = useState<DraftView | null>(null);
   const dirty = dirtyParts.identity || dirtyParts.colors;
   const markDirty = useCallback(
     (part: 'identity' | 'colors', value: boolean) =>
@@ -134,6 +135,12 @@ export function BrandingPage() {
     );
   }
   if (!draft.data) return null;
+  // A mutation response carries the new draftVersion immediately; use it until
+  // the background refresh lands so a quick follow-up action never races the
+  // optimistic-version check with a stale version.
+  const draftData = freshDraft && freshDraft.draftVersion >= draft.data.draftVersion
+    ? freshDraft
+    : draft.data;
 
   async function mutate<T>(fn: () => Promise<T>): Promise<T | null> {
     setBusy(true);
@@ -141,6 +148,9 @@ export function BrandingPage() {
     setNotice(null);
     try {
       const out = await fn();
+      if (out && typeof out === 'object' && 'draftVersion' in (out as object)) {
+        setFreshDraft(out as unknown as DraftView);
+      }
       draft.refresh();
       domains.refresh();
       history.refresh();
@@ -168,12 +178,12 @@ export function BrandingPage() {
       <div className="flex flex-col gap-4">
         {notice ? <p role="status" className="text-sm st-ok">{notice}</p> : null}
         {error ? <ErrorBox error={error} /> : null}
-        <BrandingStatusCard draft={draft.data} />
-        <IdentitySection draft={draft.data} orgId={orgId!} mutate={mutate} busy={busy} onSaved={setNotice} onDirtyChange={markIdentityDirty} />
-        <LogoSection draft={draft.data} orgId={orgId!} mutate={mutate} busy={busy} />
-        <ColorSection draft={draft.data} orgId={orgId!} mutate={mutate} busy={busy} onDirtyChange={markColorsDirty} />
-        <PortalPreview draft={draft.data} />
-        <EmailSection draft={draft.data} orgId={orgId!} />
+        <BrandingStatusCard draft={draftData} />
+        <IdentitySection draft={draftData} orgId={orgId!} mutate={mutate} busy={busy} onSaved={setNotice} onDirtyChange={markIdentityDirty} />
+        <LogoSection draft={draftData} orgId={orgId!} mutate={mutate} busy={busy} />
+        <ColorSection draft={draftData} orgId={orgId!} mutate={mutate} busy={busy} onDirtyChange={markColorsDirty} />
+        <PortalPreview draft={draftData} />
+        <EmailSection draft={draftData} orgId={orgId!} />
         <DomainSection domains={domains.data ?? []} loading={domains.loading} orgId={orgId!} mutate={mutate} busy={busy} />
         <Section title={t.brSectionHistory} hint={t.brHistoryHint}>
           {history.loading && !history.data ? (
@@ -616,9 +626,11 @@ function PortalPreview({ draft }: { draft: DraftView }) {
 }
 
 function EmailSection({ draft, orgId }: { draft: DraftView; orgId: string }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [template, setTemplate] = useState('invite');
-  const [lang, setLang] = useState('en');
+  // Preview starts in the active UI language; the selector still lets staff
+  // inspect all four outgoing languages without changing the app language.
+  const [previewLang, setPreviewLang] = useState<Lang>(lang);
   const [useDraft, setUseDraft] = useState(true);
   const [preview, setPreview] = useState<{ subject: string; body: string; source: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -629,7 +641,7 @@ function EmailSection({ draft, orgId }: { draft: DraftView; orgId: string }) {
     setError(null);
     try {
       const p = await api<{ subject: string; body: string; source: string }>(
-        `/orgs/${orgId}/branding/email/preview?template=${template}&lang=${lang}&draft=${useDraft}`);
+        `/orgs/${orgId}/branding/email/preview?template=${template}&lang=${previewLang}&draft=${useDraft}`);
       setPreview(p);
     } catch (err) {
       setError(err);
@@ -641,7 +653,7 @@ function EmailSection({ draft, orgId }: { draft: DraftView; orgId: string }) {
   useEffect(() => {
     void load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [orgId, template, lang, useDraft, draft.draftVersion, draft.publishedVersion]);
+  }, [orgId, template, previewLang, useDraft, draft.draftVersion, draft.publishedVersion]);
 
   // Values are the API's template keys; the labels are localized (ACC-05).
   const templates = [
@@ -659,7 +671,7 @@ function EmailSection({ draft, orgId }: { draft: DraftView; orgId: string }) {
           </Select>
         </Field>
         <Field label={t.brEmailLang}>
-          <Select value={lang} onChange={(e) => setLang(e.target.value)} aria-label={t.brEmailLang}>
+          <Select value={previewLang} onChange={(e) => setPreviewLang(e.target.value as Lang)} aria-label={t.brEmailLang}>
             {LANGS.map((code) => <option key={code} value={code}>{LANG_NAMES[code]}</option>)}
           </Select>
         </Field>

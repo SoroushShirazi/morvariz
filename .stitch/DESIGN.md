@@ -57,9 +57,9 @@ measurement, RTL-first, professional.
 | `--accent-soft` | `#e3ecfd` | selected background |
 | `--accent-2` | `#0e7c74` | clinical teal secondary |
 | `--ok` / `--ok-soft` | `#177245` / `#e2f2e8` | pass, delivered, settled |
-| `--warn` / `--warn-soft` | `#a05e10` / `#f9ecd6` | due soon, partial, attention |
+| `--warn` / `--warn-soft` | `#95570f` / `#f9ecd6` | due soon, partial, attention |
 | `--err` / `--err-soft` | `#b03240` / `#f9e3e6` | rejected, failed, destructive |
-| `--craft` / `--craft-soft` | `#a06a12` / `#f7ecd4` | craft / material cues |
+| `--craft` / `--craft-soft` | `#8a5a0d` / `#f7ecd4` | craft / material cues |
 | `--info` / `--info-soft` | `#2764b6` / `#e3ecfd` | neutral information |
 
 **Navigation shell (constant in both themes):**
@@ -213,7 +213,7 @@ roomier display line-height (1.25). Use logical properties (`ms-*`, `me-*`,
 
 ### Buttons
 
-- Primary: solid accent (app) or `--m-btn` teal/cyan (marketing), white text.
+- Primary: solid accent (app) or `--m-teal` / `--m-cyan` teal/cyan (marketing), white text.
 - Secondary: transparent with 1.5px border; hover fills or darkens.
 - Ghost: text + optional icon; used for tertiary actions.
 - Danger: `--err` only for destructive actions, always with a confirmation.

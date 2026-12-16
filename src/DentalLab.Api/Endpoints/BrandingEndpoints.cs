@@ -6,6 +6,7 @@
 using DentalLab.Api.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.RateLimiting;
 using DentalLab.Application.Branding;
 using DentalLab.Application.Identity;
 using DomainErrors = DentalLab.Domain.Common.Errors;
@@ -28,9 +29,9 @@ public sealed class BrandingDraftValidator : AbstractValidator<BrandingDraftRequ
         RuleFor(x => x.DisplayName).MaximumLength(120);
         RuleFor(x => x.ShortName).MaximumLength(24);
         RuleFor(x => x.WelcomeText).MaximumLength(500);
-        RuleFor(x => x.PrimaryColor).MaximumLength(7);
-        RuleFor(x => x.SecondaryColor).MaximumLength(7);
-        RuleFor(x => x.AccentColor).MaximumLength(7);
+        RuleFor(x => x.PrimaryColor).MaximumLength(7).Matches("^#[0-9A-Fa-f]{6}$").When(x => !string.IsNullOrEmpty(x.PrimaryColor));
+        RuleFor(x => x.SecondaryColor).MaximumLength(7).Matches("^#[0-9A-Fa-f]{6}$").When(x => !string.IsNullOrEmpty(x.SecondaryColor));
+        RuleFor(x => x.AccentColor).MaximumLength(7).Matches("^#[0-9A-Fa-f]{6}$").When(x => !string.IsNullOrEmpty(x.AccentColor));
         RuleFor(x => x.EmailDisplayName).MaximumLength(120);
         RuleFor(x => x.EmailFooterText).MaximumLength(500);
     }
@@ -132,6 +133,7 @@ public static class BrandingEndpoints
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
             })
             .WithName("UploadBrandingLogo").RequireAuthorization("perm:branding.manage")
+            .RequireRateLimiting(RateLimitPolicies.Uploads)
             .DisableAntiforgery();
 
         orgs.MapDelete("/{orgId:guid}/branding/logos/{variant}", async (

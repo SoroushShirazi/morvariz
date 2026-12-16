@@ -20,7 +20,7 @@ public sealed class CaseStore(OperationsDbContext db) : ICaseStore
         DateOnly? dueFrom = null, DateOnly? dueTo = null,
         CancellationToken ct = default, Guid? branchId = null)
     {
-        var q = db.Cases.IgnoreQueryFilters().Where(c => c.OrgId == orgId);
+        var q = db.Cases.IgnoreQueryFilters().AsNoTracking().Where(c => c.OrgId == orgId);
         if (branchId.HasValue) q = q.Where(c => c.BranchId == branchId.Value);
         if (!includeClosed)
             q = q.Where(c => c.Status != CaseStatus.Cancelled && c.Status != CaseStatus.Completed && c.Status != CaseStatus.Rejected);
@@ -59,7 +59,7 @@ public sealed class CaseStore(OperationsDbContext db) : ICaseStore
 
     public Task<List<Case>> ListOpenByClinicPatientAsync(Guid orgId, Guid clinicId, string patientRef,
         CancellationToken ct = default) =>
-        db.Cases.IgnoreQueryFilters()
+        db.Cases.IgnoreQueryFilters().AsNoTracking()
             .Where(c => c.OrgId == orgId && c.ClinicId == clinicId && c.PatientRef == patientRef &&
                 (c.Status == CaseStatus.Draft || c.Status == CaseStatus.Submitted || c.Status == CaseStatus.Accepted))
             .OrderBy(c => c.CreatedAtUtc).ToListAsync(ct);
@@ -67,6 +67,10 @@ public sealed class CaseStore(OperationsDbContext db) : ICaseStore
     public Task<int> CountOpenByClinicAsync(Guid orgId, Guid clinicId, CancellationToken ct = default) =>
         db.Cases.IgnoreQueryFilters().CountAsync(c => c.OrgId == orgId && c.ClinicId == clinicId &&
             (c.Status == CaseStatus.Draft || c.Status == CaseStatus.Submitted || c.Status == CaseStatus.Accepted), ct);
+
+    public Task<Case?> FindByIdempotencyKeyAsync(Guid orgId, string key, CancellationToken ct = default) =>
+        db.Cases.IgnoreQueryFilters().AsNoTracking()
+            .FirstOrDefaultAsync(c => c.OrgId == orgId && c.IdempotencyKey == key, ct);
 
     public Task AddAsync(Case kase, CancellationToken ct = default)
     {
@@ -76,7 +80,11 @@ public sealed class CaseStore(OperationsDbContext db) : ICaseStore
 
     public Task UpdateAsync(Case kase, CancellationToken ct = default)
     {
-        db.Cases.Update(kase);
+        var tracked = db.Cases.Local.FirstOrDefault(x => x.CaseId == kase.CaseId);
+        if (tracked is not null && !ReferenceEquals(tracked, kase))
+            db.Entry(tracked).CurrentValues.SetValues(kase);
+        else if (db.Entry(kase).State == EntityState.Detached)
+            db.Cases.Update(kase);
         return Task.CompletedTask;
     }
 }
@@ -87,7 +95,7 @@ public sealed class CaseLineStore(OperationsDbContext db) : ICaseLineStore
         db.CaseLines.IgnoreQueryFilters().FirstOrDefaultAsync(l => l.CaseLineId == caseLineId, ct);
 
     public Task<List<CaseLine>> ListByCaseAsync(Guid orgId, Guid caseId, CancellationToken ct = default) =>
-        db.CaseLines.IgnoreQueryFilters().Where(l => l.OrgId == orgId && l.CaseId == caseId)
+        db.CaseLines.IgnoreQueryFilters().AsNoTracking().Where(l => l.OrgId == orgId && l.CaseId == caseId)
             .OrderBy(l => l.Tooth).ToListAsync(ct);
 
     public Task AddAsync(CaseLine line, CancellationToken ct = default)
@@ -98,13 +106,21 @@ public sealed class CaseLineStore(OperationsDbContext db) : ICaseLineStore
 
     public Task UpdateAsync(CaseLine line, CancellationToken ct = default)
     {
-        db.CaseLines.Update(line);
+        // The read side is AsNoTracking: when the caller's unit of work already
+        // tracks this row (created earlier in the same scope), merging into the
+        // tracked instance avoids an attach conflict; otherwise attach-if-detached.
+        var tracked = db.CaseLines.Local.FirstOrDefault(x => x.CaseLineId == line.CaseLineId);
+        if (tracked is not null && !ReferenceEquals(tracked, line))
+            db.Entry(tracked).CurrentValues.SetValues(line);
+        else if (db.Entry(line).State == EntityState.Detached)
+            db.CaseLines.Update(line);
         return Task.CompletedTask;
     }
 
     public Task RemoveAsync(CaseLine line, CancellationToken ct = default)
     {
-        db.CaseLines.Remove(line);
+        var tracked = db.CaseLines.Local.FirstOrDefault(x => x.CaseLineId == line.CaseLineId);
+        db.CaseLines.Remove(tracked ?? line);
         return Task.CompletedTask;
     }
 }
@@ -112,7 +128,7 @@ public sealed class CaseLineStore(OperationsDbContext db) : ICaseLineStore
 public sealed class CaseHistoryStore(OperationsDbContext db) : ICaseHistoryStore
 {
     public Task<List<CaseRevision>> ListRevisionsAsync(Guid orgId, Guid caseId, CancellationToken ct = default) =>
-        db.CaseRevisions.IgnoreQueryFilters().Where(r => r.OrgId == orgId && r.CaseId == caseId)
+        db.CaseRevisions.IgnoreQueryFilters().AsNoTracking().Where(r => r.OrgId == orgId && r.CaseId == caseId)
             .OrderBy(r => r.RevisionNumber).ToListAsync(ct);
 
     public Task<int> CountRevisionsAsync(Guid orgId, Guid caseId, CancellationToken ct = default) =>
@@ -125,7 +141,7 @@ public sealed class CaseHistoryStore(OperationsDbContext db) : ICaseHistoryStore
     }
 
     public Task<List<CaseEvent>> ListEventsAsync(Guid orgId, Guid caseId, CancellationToken ct = default) =>
-        db.CaseEvents.IgnoreQueryFilters().Where(e => e.OrgId == orgId && e.CaseId == caseId)
+        db.CaseEvents.IgnoreQueryFilters().AsNoTracking().Where(e => e.OrgId == orgId && e.CaseId == caseId)
             .OrderBy(e => e.CreatedAtUtc).ToListAsync(ct);
 
     public Task AddEventAsync(CaseEvent evt, CancellationToken ct = default)
@@ -137,7 +153,7 @@ public sealed class CaseHistoryStore(OperationsDbContext db) : ICaseHistoryStore
     public Task<List<CaseEventPoint>> ListByOrgActionsSinceAsync(
         Guid orgId, IReadOnlyList<string> actions, DateTimeOffset since,
         CancellationToken ct = default) =>
-        db.CaseEvents.IgnoreQueryFilters()
+        db.CaseEvents.IgnoreQueryFilters().AsNoTracking()
             .Where(e => e.OrgId == orgId && actions.Contains(e.Action) && e.CreatedAtUtc >= since)
             .OrderBy(e => e.CreatedAtUtc)
             .Take(10000)
@@ -145,11 +161,11 @@ public sealed class CaseHistoryStore(OperationsDbContext db) : ICaseHistoryStore
             .ToListAsync(ct);
 
     public Task<List<CaseNote>> ListNotesAsync(Guid orgId, Guid caseId, CancellationToken ct = default) =>
-        db.CaseNotes.IgnoreQueryFilters().Where(n => n.OrgId == orgId && n.CaseId == caseId)
+        db.CaseNotes.IgnoreQueryFilters().AsNoTracking().Where(n => n.OrgId == orgId && n.CaseId == caseId)
             .OrderBy(n => n.CreatedAtUtc).ToListAsync(ct);
 
     public Task<CaseNote?> GetNoteAsync(Guid noteId, CancellationToken ct = default) =>
-        db.CaseNotes.IgnoreQueryFilters().SingleOrDefaultAsync(n => n.CaseNoteId == noteId, ct);
+        db.CaseNotes.IgnoreQueryFilters().AsNoTracking().SingleOrDefaultAsync(n => n.CaseNoteId == noteId, ct);
 
     public Task AddNoteAsync(CaseNote note, CancellationToken ct = default)
     {
@@ -161,16 +177,16 @@ public sealed class CaseHistoryStore(OperationsDbContext db) : ICaseHistoryStore
 public sealed class DesignRevisionRequestStore(OperationsDbContext db) : IDesignRevisionRequestStore
 {
     public Task<List<DesignRevisionRequest>> ListByCaseAsync(Guid orgId, Guid caseId, CancellationToken ct = default) =>
-        db.DesignRevisionRequests.IgnoreQueryFilters().Where(r => r.OrgId == orgId && r.CaseId == caseId)
+        db.DesignRevisionRequests.IgnoreQueryFilters().AsNoTracking().Where(r => r.OrgId == orgId && r.CaseId == caseId)
             .OrderBy(r => r.CreatedAtUtc).ToListAsync(ct);
 
     public Task<List<DesignRevisionRequest>> ListOpenAsync(Guid orgId, int cap, CancellationToken ct = default) =>
-        db.DesignRevisionRequests.IgnoreQueryFilters().Where(r => r.OrgId == orgId && r.Status == RevisionRequestStatuses.Open)
+        db.DesignRevisionRequests.IgnoreQueryFilters().AsNoTracking().Where(r => r.OrgId == orgId && r.Status == RevisionRequestStatuses.Open)
             .OrderBy(r => r.CreatedAtUtc).Take(cap).ToListAsync(ct);
 
     public Task<List<DesignRevisionRequest>> ListOpenForCaseAssigneeAsync(Guid orgId, Guid assigneeMembershipId, int cap, CancellationToken ct = default) =>
-        (from r in db.DesignRevisionRequests.IgnoreQueryFilters()
-         join c in db.Cases.IgnoreQueryFilters() on r.CaseId equals c.CaseId
+        (from r in db.DesignRevisionRequests.IgnoreQueryFilters().AsNoTracking()
+         join c in db.Cases.IgnoreQueryFilters().AsNoTracking() on r.CaseId equals c.CaseId
          where r.OrgId == orgId && r.Status == RevisionRequestStatuses.Open
             && c.OrgId == orgId && c.AssignedMembershipId == assigneeMembershipId
          orderby r.CreatedAtUtc
@@ -187,7 +203,11 @@ public sealed class DesignRevisionRequestStore(OperationsDbContext db) : IDesign
 
     public Task UpdateAsync(DesignRevisionRequest request, CancellationToken ct = default)
     {
-        if (db.Entry(request).State == EntityState.Detached) db.DesignRevisionRequests.Update(request);
+        var tracked = db.DesignRevisionRequests.Local.FirstOrDefault(x => x.RequestId == request.RequestId);
+        if (tracked is not null && !ReferenceEquals(tracked, request))
+            db.Entry(tracked).CurrentValues.SetValues(request);
+        else if (db.Entry(request).State == EntityState.Detached)
+            db.DesignRevisionRequests.Update(request);
         return Task.CompletedTask;
     }
 }
@@ -195,7 +215,7 @@ public sealed class DesignRevisionRequestStore(OperationsDbContext db) : IDesign
 public sealed class RestorationDesignStore(OperationsDbContext db) : IRestorationDesignStore
 {
     public Task<RestorationDesign?> GetByCaseAsync(Guid orgId, Guid caseId, CancellationToken ct = default) =>
-        db.RestorationDesigns.IgnoreQueryFilters()
+        db.RestorationDesigns.IgnoreQueryFilters().AsNoTracking()
             .FirstOrDefaultAsync(d => d.OrgId == orgId && d.CaseId == caseId, ct);
 
     public Task AddAsync(RestorationDesign design, CancellationToken ct = default)
@@ -206,14 +226,23 @@ public sealed class RestorationDesignStore(OperationsDbContext db) : IRestoratio
 
     public Task UpdateAsync(RestorationDesign design, byte[] expectedRowVersion, CancellationToken ct = default)
     {
-        db.RestorationDesigns.Update(design);
-        db.Entry(design).Property(d => d.RowVersion).OriginalValue = expectedRowVersion;
+        var tracked = db.RestorationDesigns.Local.FirstOrDefault(x => x.DesignId == design.DesignId);
+        if (tracked is not null && !ReferenceEquals(tracked, design))
+        {
+            db.Entry(tracked).CurrentValues.SetValues(design);
+            db.Entry(tracked).Property(d => d.RowVersion).OriginalValue = expectedRowVersion;
+        }
+        else
+        {
+            if (db.Entry(design).State == EntityState.Detached) db.RestorationDesigns.Update(design);
+            db.Entry(design).Property(d => d.RowVersion).OriginalValue = expectedRowVersion;
+        }
         return Task.CompletedTask;
     }
 
     public Task<List<RestorationDesignRevision>> ListRevisionsAsync(
         Guid orgId, Guid caseId, CancellationToken ct = default) =>
-        db.RestorationDesignRevisions.IgnoreQueryFilters()
+        db.RestorationDesignRevisions.IgnoreQueryFilters().AsNoTracking()
             .Where(r => r.OrgId == orgId && r.CaseId == caseId)
             .OrderByDescending(r => r.RevisionNumber).ToListAsync(ct);
 
@@ -231,7 +260,7 @@ public sealed class RestorationDesignStore(OperationsDbContext db) : IRestoratio
 public sealed class DesignApprovalStore(OperationsDbContext db) : IDesignApprovalStore
 {
     public Task<List<DesignApproval>> ListByCaseAsync(Guid orgId, Guid caseId, CancellationToken ct = default) =>
-        db.DesignApprovals.IgnoreQueryFilters().Where(a => a.OrgId == orgId && a.CaseId == caseId)
+        db.DesignApprovals.IgnoreQueryFilters().AsNoTracking().Where(a => a.OrgId == orgId && a.CaseId == caseId)
             .OrderBy(a => a.CreatedAtUtc).ToListAsync(ct);
 
     public Task<DesignApproval?> GetAsync(Guid approvalId, CancellationToken ct = default) =>
@@ -244,7 +273,7 @@ public sealed class DesignApprovalStore(OperationsDbContext db) : IDesignApprova
     }
 
     public Task<CaseDesignPin?> GetPinAsync(Guid orgId, Guid caseId, CancellationToken ct = default) =>
-        db.CaseDesignPins.IgnoreQueryFilters()
+        db.CaseDesignPins.IgnoreQueryFilters().AsNoTracking()
             .FirstOrDefaultAsync(p => p.OrgId == orgId && p.CaseId == caseId, ct);
 
     public async Task SetPinAsync(CaseDesignPin pin, CancellationToken ct = default)

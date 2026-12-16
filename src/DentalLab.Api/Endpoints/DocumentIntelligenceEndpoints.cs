@@ -5,6 +5,7 @@
 using DentalLab.Api.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.RateLimiting;
 using DentalLab.Application.Documents;
 using DentalLab.Domain.Common;
 using DomainErrors = DentalLab.Domain.Common.Errors;
@@ -38,7 +39,8 @@ public static class DocumentIntelligenceEndpoints
             })
             .WithName("UploadDocument")
             .DisableAntiforgery()
-            .RequireAuthorization("perm:assets.upload");
+            .RequireAuthorization("perm:assets.upload")
+            .RequireRateLimiting(RateLimitPolicies.Uploads);
 
         files.MapPost("/{assetId:guid}/document-intelligence", async (
                 Guid assetId, DocumentIntelligenceService service, HttpContext http,

@@ -704,10 +704,10 @@ export function DesignWorkspacePage() {
     }
   }
 
-  if (ws.loading) {
+  if (ws.loading && !data) {
     return <Page title={t.designWorkspace}><Skeleton lines={6} /></Page>;
   }
-  if (ws.error) {
+  if (ws.error && !data) {
     return <Page title={t.designWorkspace}><ErrorBox error={ws.error} onRetry={ws.refresh} /></Page>;
   }
   if (!data) {

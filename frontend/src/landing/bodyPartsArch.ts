@@ -105,14 +105,19 @@ export async function loadRealArch(signal?: AbortSignal): Promise<RealArch> {
   // (and hence face orientation) is preserved.
   const place = (x: number, y: number, z: number): [number, number, number] => [x - cx, z - cz, -(y - cy)];
 
+  // Enamel PBR for the marketing stage: near-white porcelain with a wet
+  // clearcoat so the RoomEnvironment paints long soft reflections instead of
+  // a chalky diffuse. Geometry is untouched (real sliced scan surfaces);
+  // per-tooth clone so selection highlighting never bleeds across teeth.
   const enamel = new THREE.MeshPhysicalMaterial({
-    color: 0xece1cc,
-    roughness: 0.38,
+    color: 0xf3ecdd,
+    roughness: 0.22,
     metalness: 0,
-    clearcoat: 0.4,
-    clearcoatRoughness: 0.4,
-    sheen: 0.2,
+    clearcoat: 0.85,
+    clearcoatRoughness: 0.16,
+    sheen: 0.4,
     sheenColor: new THREE.Color(0xfff6e6),
+    envMapIntensity: 1.1,
   });
 
   const group = new THREE.Group();

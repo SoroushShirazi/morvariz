@@ -143,6 +143,7 @@ public sealed class EnterpriseService(
 
         var branches = (await orgs.ListBranchesAsync(ctx.OrgId, ct)).Take(BranchCap).ToList();
         // Feature 43: branch-scoped members see only their own branch's workload.
+        Guid? scopedBranch = BranchScope.IsScoped(ctx) ? ctx.BranchId : null;
         if (BranchScope.IsScoped(ctx))
             branches = branches.Where(b => b.BranchId == ctx.BranchId).ToList();
         var branchWorkloads = new List<BranchWorkload>();
@@ -172,11 +173,11 @@ public sealed class EnterpriseService(
         TaskWorkload? taskSummary = null;
         if (ctx.Has("tasks.read"))
         {
-            var all = await tasks.SearchAsync(ctx.OrgId, null, null, false, null, null, false, default, null, null, 1, 1, ct);
-            var un = await tasks.SearchAsync(ctx.OrgId, null, null, true, null, null, false, default, null, null, 1, 1, ct);
-            var bl = await tasks.SearchAsync(ctx.OrgId, null, null, false, "Blocked", null, false, default, null, null, 1, 1, ct);
-            var rw = await tasks.SearchAsync(ctx.OrgId, null, null, false, null, "Rework", false, default, null, null, 1, 1, ct);
-            var done = await tasks.SearchAsync(ctx.OrgId, null, null, false, "Completed", null, false, default, null, null, 1, 1, ct);
+            var all = await tasks.SearchAsync(ctx.OrgId, null, null, false, null, null, false, default, null, null, 1, 1, ct, branchId: scopedBranch);
+            var un = await tasks.SearchAsync(ctx.OrgId, null, null, true, null, null, false, default, null, null, 1, 1, ct, branchId: scopedBranch);
+            var bl = await tasks.SearchAsync(ctx.OrgId, null, null, false, "Blocked", null, false, default, null, null, 1, 1, ct, branchId: scopedBranch);
+            var rw = await tasks.SearchAsync(ctx.OrgId, null, null, false, null, "Rework", false, default, null, null, 1, 1, ct, branchId: scopedBranch);
+            var done = await tasks.SearchAsync(ctx.OrgId, null, null, false, "Completed", null, false, default, null, null, 1, 1, ct, branchId: scopedBranch);
             taskSummary = new TaskWorkload(all.Total, un.Total, bl.Total, rw.Total, done.Total);
         }
         else Need("tasks", "tasks.read");
@@ -186,7 +187,7 @@ public sealed class EnterpriseService(
         {
             var since = clock.UtcNow.AddDays(-30);
             var branchNames = branches.ToDictionary(b => b.BranchId, b => b.Name);
-            foreach (var w in (await workcells.SearchAsync(ctx.OrgId, null, null, true, 20, ct)))
+            foreach (var w in (await workcells.SearchAsync(ctx.OrgId, null, scopedBranch, true, 20, ct)))
             {
                 var linked = await workcellLinks.ListForWorkcellAsync(ctx.OrgId, w.WorkcellId, ct);
                 var opCount = 0;
@@ -205,7 +206,9 @@ public sealed class EnterpriseService(
         if (ctx.Has("inventory.read"))
         {
             var branchNames = branches.ToDictionary(b => b.BranchId, b => b.Name);
-            foreach (var l in (await locations.ListAsync(ctx.OrgId, null, ct)).Take(50))
+            var locationRows = (await locations.ListAsync(ctx.OrgId, null, ct))
+                .Where(l => BranchScope.CanAccess(ctx, l.BranchId));
+            foreach (var l in locationRows.Take(50))
             {
                 var moves = await movements.CountAsync(ctx.OrgId, null, l.LocationId, null, null, null, ct);
                 locationStocks.Add(new LocationStock(l.LocationId, l.Name, null,
@@ -264,7 +267,7 @@ public sealed class EnterpriseService(
         var financeNote = "Grouped by the case's processing branch and invoice currency; amounts are never converted or mixed across currencies. First page only (100 invoices).";
         if (ctx.Has("finance.read") && ctx.Has("cases.read"))
         {
-            var page = await invoices.SearchAsync(ctx.OrgId, null, null, null, 1, 100, ct);
+            var page = await invoices.SearchAsync(ctx.OrgId, null, null, null, 1, 100, ct, branchId: scopedBranch);
             var byKey = new Dictionary<(Guid?, string), (decimal Invoiced, decimal Paid, int Count)>();
             foreach (var inv in page.Items)
             {
@@ -272,6 +275,7 @@ public sealed class EnterpriseService(
                 Guid? branchId = null;
                 var kase = await cases.GetAsync(inv.CaseId, ct);
                 if (kase is not null && kase.OrgId == ctx.OrgId) branchId = kase.BranchId;
+                if (!BranchScope.CanAccess(ctx, branchId)) continue;
                 var paid = (await payments.ListByInvoiceAsync(ctx.OrgId, inv.InvoiceId, ct)).Sum(p => p.Amount);
                 var key = (branchId, inv.Currency);
                 byKey.TryGetValue(key, out var acc);
@@ -347,13 +351,16 @@ public sealed class EnterpriseService(
     {
         if (!ctx.Has("finance.read")) return Result<BranchFinanceSummary>.Fail(Errors.Forbidden());
         var branches = (await orgs.ListBranchesAsync(ctx.OrgId, ct)).ToList();
-        var result = await invoices.SearchAsync(ctx.OrgId, null, null, null, 1, 500, ct);
+        Guid? scopedBranch = BranchScope.IsScoped(ctx) ? ctx.BranchId : null;
+        var result = await invoices.SearchAsync(ctx.OrgId, null, null, null, 1, 500, ct, branchId: scopedBranch);
         var rows = new List<BranchFinanceRow>();
         var totals = new Dictionary<string, (decimal Invoiced, decimal Paid)>(StringComparer.Ordinal);
         foreach (var invoice in result.Items)
         {
+            if (invoice.Status == Domain.Finance.InvoiceStatus.Cancelled) continue;
             var kase = await cases.GetAsync(invoice.CaseId, ct);
             if (kase is null || kase.OrgId != ctx.OrgId) continue;
+            if (!BranchScope.CanAccess(ctx, kase.BranchId)) continue;
             var paid = 0m;
             foreach (var payment in await payments.ListByInvoiceAsync(ctx.OrgId, invoice.InvoiceId, ct))
                 paid += payment.Amount;

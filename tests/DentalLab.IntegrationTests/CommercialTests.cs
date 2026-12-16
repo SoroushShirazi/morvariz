@@ -664,7 +664,7 @@ public sealed class CommercialTests : IClassFixture<TestDatabase>
         var live = Ok(await com.EvaluateAsync(ctx, itemId, null, 1, null));
         Assert.Equal(220m, live.UnitPrice);
         Assert.Equal(209m, live.LineTotal);
-        var after = Ok(await fin.GetAsync(ctx, invoice.InvoiceId));
+        var after = Ok(await fin.GetAsync(ctx, invoice.Details.InvoiceId));
         Assert.Equal(150m, after.Lines.Single().UnitPrice);
 
         // Provenance on the issued line: the charged amount AND the commercial
@@ -674,7 +674,7 @@ public sealed class CommercialTests : IClassFixture<TestDatabase>
         {
             var db = scope.ServiceProvider.GetRequiredService<OperationsDbContext>();
             var line = await db.InvoiceLines.IgnoreQueryFilters()
-                .SingleAsync(l => l.OrgId == orgId && l.InvoiceId == invoice.InvoiceId);
+                .SingleAsync(l => l.OrgId == orgId && l.InvoiceId == invoice.Details.InvoiceId);
             var json = line.CommercialSnapshotJson!;
             Assert.Contains("accept-time-case-snapshot", json);
             Assert.Contains("price-list", json);          // the source that produced 150

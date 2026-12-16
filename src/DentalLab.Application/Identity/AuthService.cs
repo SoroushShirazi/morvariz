@@ -116,6 +116,9 @@ public sealed class AuthService(
             return Result<LoginOutcome>.Fail(Errors.EmailNotConfirmed());
         }
 
+        // A successful login clears the accumulated lockout strikes; otherwise
+        // sporadic past failures would lock the account on the next typo.
+        await users.ResetFailedLoginAsync(user.UserId, ct);
         return await IssueForUserAsync(user, organizationId, "password", ct);
     }
 

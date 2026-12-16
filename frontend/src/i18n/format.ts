@@ -21,10 +21,19 @@ export function formatDateTime(iso: string, lang: Lang): string {
   })).format(date);
 }
 
+const DATE_ONLY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
 export function formatDate(iso: string, lang: Lang): string {
-  const date = new Date(iso);
+  // Date-only values are calendar facts (due dates, validity windows), not
+  // instants: interpret them as UTC midnight and format in UTC so a western
+  // display timezone never shifts them to the previous day.
+  const dateOnly = DATE_ONLY_RE.test(iso);
+  const date = new Date(dateOnly ? `${iso}T00:00:00Z` : iso);
   if (Number.isNaN(date.getTime())) return iso;
-  return new Intl.DateTimeFormat(dateLocaleOf(lang), opts({ dateStyle: 'full' })).format(date);
+  return new Intl.DateTimeFormat(
+    dateLocaleOf(lang),
+    opts(dateOnly ? { dateStyle: 'full', timeZone: 'UTC' } : { dateStyle: 'full' }),
+  ).format(date);
 }
 
 /**

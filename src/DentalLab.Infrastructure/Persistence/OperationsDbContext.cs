@@ -516,6 +516,7 @@ public sealed class OperationsDbContext(
         modelBuilder.Entity<DentalLab.Domain.Organization.OrgUnitMember>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<DentalLab.Domain.Organization.JobPosition>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<DentalLab.Domain.Organization.MembershipPosition>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<DentalLab.Domain.Identity.DentistPortalScope>().HasQueryFilter(s => s.OrgId == _tenantScope.CurrentTenantId);
         // PriceListItems: always reached through org-checked service paths
         // (documented; service-level tests prove scoping), same rule as MembershipRoleGrants.
         // RefreshTokens: user-scoped by hash lookup; membership validity checked by services. No filter by design.

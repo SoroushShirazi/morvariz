@@ -9,6 +9,7 @@ import { useAuth } from '../auth/session';
 import { tx, useLang } from '../i18n/lang';
 import { auditActionLabel } from '../i18n/eventLabels';
 import { interpretApiError } from '../i18n/errors';
+import type { Dict } from '../i18n/strings';
 import { formatCount, formatDateTime, formatDateOnly, formatMoney } from '../i18n/format';
 import { BackArrow, Button, ConfirmDialog, Dialog, Empty, ErrorBox, Field, FilePreviewDialog, FwdArrow, Page, Pill, ReasonDialog, SecondaryButton, Section, Select, Skeleton, StatusText, TextInput, useMutation, type PillTone } from '../components/ui';
 import { DateInput } from '../components/DateInput';
@@ -17,6 +18,7 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbP
 import { useDisplayPrefs } from '../theme/display';
 import { readPref, usePrefsUser, writePref } from '../theme/prefs';
 import { useApi } from '../components/useApi';
+import { usePermissions } from '../auth/usePermissions';
 import { FavoriteButton } from '../components/FavoriteButton';
 import { isFavorite, toggleFavorite } from '../components/navMeta';
 import { ChartLegend, ChartToolbar, Odontogram, ToothTable, type CaseChart, type ChartTooth, type ChartView, type DentitionView, type Notation } from './Odontogram';
@@ -390,6 +392,8 @@ export function CaseDetailBody() {
   useDisplayPrefs();
   const { orgId, caseId } = useParams();
   const location = useLocation();
+  const permissions = usePermissions(orgId);
+  const can = permissions.can;
 
   // Effective permissions — the exact read the Cases list uses. Each mutating
   // control below is gated on the scope its endpoint declares, so a technician
@@ -487,7 +491,9 @@ export function CaseDetailBody() {
   }, [detail.data?.caseNumber, t.appName]);
   const lines = useApi<CaseLine[]>(`/cases/${caseId}/lines`);
   const events = useApi<CaseEvent[]>(`/cases/${caseId}/events`);
-  const attachments = useApi<CaseAsset[]>(`/cases/${caseId}/attachments`);
+  const attachments = useApi<CaseAsset[]>(
+    permissions.ready && can('assets.read') ? `/cases/${caseId}/attachments` : null,
+  );
   const preflight = useApi<Preflight>(`/cases/${caseId}/preflight`);
   const chart = useApi<CaseChart>(`/cases/${caseId}/chart`);
 
@@ -573,7 +579,9 @@ export function CaseDetailBody() {
   // History actor names resolve through the roster (persisted
   // ActorMembershipId on every case/task/QC event); without users.read the
   // trail still renders with dates only — the server stays authoritative.
-  const roster = useApi<RosterMember[]>(`/orgs/${orgId}/members`);
+  const roster = useApi<RosterMember[]>(
+    permissions.ready && can('users.read') ? `/orgs/${orgId}/members` : null,
+  );
   const actorName = (id?: string | null) =>
     roster.data?.find((m) => m.membershipId === id)?.userName ?? null;
   const eventMeta = (e: CaseEvent) => {
@@ -716,7 +724,7 @@ export function CaseDetailBody() {
     });
     return () => observer.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [detail.data?.caseId, status]);
+  }, [detail.data?.caseId, status, permissions.ready]);
 
   // Smooth in-page jumps while the case record is mounted. Scoped restore keeps
   // the rest of the app on its native scroll behavior; reduced-motion users
@@ -1009,7 +1017,7 @@ export function CaseDetailBody() {
                 </div>
                 <div className="flex flex-wrap items-center justify-end gap-1.5">
                   {summaryPrimary && summaryPrimary.allowed ? (
-                    <ModernButton disabled={busy} onClick={() => void act(summaryPrimary.path)}>
+                    <ModernButton disabled={busy || !!summaryTopBlocker} title={summaryTopBlocker ? findingText(summaryTopBlocker) : undefined} onClick={() => void act(summaryPrimary.path)}>
                       {summaryPrimary.label}
                     </ModernButton>
                   ) : null}
@@ -1122,7 +1130,7 @@ export function CaseDetailBody() {
 
           <nav
             aria-label={t.sectionNav}
-            className="scroll-fade-x sticky top-0 z-20 -mx-1 mt-4 overflow-x-auto rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface)]/95 p-1 shadow-[var(--shadow-1)] backdrop-blur md:top-[65px]"
+            className="scroll-fade-x sticky top-0 z-20 -mx-1 mt-4 overflow-x-auto rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface)] p-1 shadow-[var(--shadow-1)] lg:top-[65px]"
           >
             <ul className="flex min-w-max items-center gap-0.5 text-sm">
               {[
@@ -1142,7 +1150,15 @@ export function CaseDetailBody() {
                 { href: '#case-revisions', label: t.revisions },
                 { href: '#case-history', label: t.history },
                 { href: '#case-notes', label: t.notes },
-              ].filter((item) => item.href !== '#case-lines' || status === 'Accepted' || status === 'Completed').map((item) => {
+              ].filter((item) => {
+                if (item.href === '#case-lines' && status !== 'Accepted' && status !== 'Completed') return false;
+                if (item.href === '#case-production' && !(can('tasks.read') || can('quality.read'))) return false;
+                if (item.href === '#case-desk' && !can('support.manage')) return false;
+                if (item.href === '#case-invoices' && !can('finance.read')) return false;
+                if (item.href === '#case-shipments' && !can('shipping.read')) return false;
+                if (item.href === '#case-handoffs' && !can('tasks.read')) return false;
+                return true;
+              }).map((item) => {
                 const active = activeSection === item.href;
                 return (
                   <li key={item.href}>
@@ -1371,7 +1387,7 @@ export function CaseDetailBody() {
               title={t.treatmentPlan}
               hint={t.orderIsCase}
               action={
-                chart.data?.canAddItems ? (
+                chart.data?.canAddItems && can('cases.update') ? (
                   <ModernButton variant="secondary" size="sm" onClick={() => setAddOpen(true)}>{t.addTreatment}</ModernButton>
                 ) : undefined
               }
@@ -1577,19 +1593,19 @@ export function CaseDetailBody() {
             </Section>
             ) : null}
 
-            <ProductionSection caseId={caseId ?? ''} orgId={orgId ?? ''} caseStatus={status} onChanged={refreshAll} />
+            {(can('tasks.read') || can('quality.read')) ? <ProductionSection caseId={caseId ?? ''} orgId={orgId ?? ''} caseStatus={status} onChanged={refreshAll} /> : null}
 
-            <SupportSection caseId={caseId ?? ''} orgId={orgId ?? ''} onChanged={refreshAll} />
+            {can('support.manage') ? <SupportSection caseId={caseId ?? ''} orgId={orgId ?? ''} onChanged={refreshAll} /> : null}
 
-            <FinanceSection caseId={caseId ?? ''} orgId={orgId ?? ''} caseStatus={status} onChanged={refreshAll} />
+            {can('finance.read') ? <FinanceSection caseId={caseId ?? ''} orgId={orgId ?? ''} caseStatus={status} onChanged={refreshAll} /> : null}
 
-            <ShipmentSection caseId={caseId ?? ''} orgId={orgId ?? ''} caseStatus={status} onChanged={refreshAll} />
+            {can('shipping.read') ? <ShipmentSection caseId={caseId ?? ''} orgId={orgId ?? ''} caseStatus={status} onChanged={refreshAll} /> : null}
 
             <FeedbackSection caseId={caseId ?? ''} onChanged={refreshAll} />
 
-            <CaseMaterialsSection caseId={caseId ?? ''} />
+            {can('inventory.read') ? <CaseMaterialsSection caseId={caseId ?? ''} /> : null}
 
-            <CaseReservationsSection caseId={caseId ?? ''} orgId={orgId ?? ''} />
+            {can('inventory.read') ? <CaseReservationsSection caseId={caseId ?? ''} orgId={orgId ?? ''} /> : null}
 
             <Section title={t.status} anchor="case-status" hint={t.history}>
               {(() => {
@@ -1879,7 +1895,7 @@ export function CaseDetailBody() {
 
             <RevisionSection caseId={caseId ?? ''} files={attachments.data ?? []} onChanged={refreshAll} />
 
-            <HandoffsSection caseId={caseId ?? ''} orgId={orgId ?? ''} onChanged={refreshAll} />
+            {can('tasks.read') ? <HandoffsSection caseId={caseId ?? ''} orgId={orgId ?? ''} onChanged={refreshAll} /> : null}
 
             <RevisionsSection caseId={caseId ?? ''} orgId={orgId ?? ''} count={detail.data.revisionCount} />
 
@@ -1941,9 +1957,27 @@ export function CaseDetailBody() {
 
             <NotesSection caseId={caseId ?? ''} orgId={orgId ?? ''} files={attachments} onChanged={refreshAll} />
           </div>
+          {summaryPrimary || summaryNext ? (
+            <div className="sticky bottom-0 z-20 mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface)] px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[var(--shadow-2)]">
+              <p className="min-w-0 flex-1 text-sm" role="status">
+                {summaryFixTarget ? (
+                  <a href={`#${summaryFixTarget}`} className="font-semibold underline decoration-dotted underline-offset-2 hover:text-[var(--accent-ink)]">
+                    {summaryNext ?? summaryPrimary?.label}
+                  </a>
+                ) : (
+                  <span className="font-semibold">{summaryNext ?? summaryPrimary?.label}</span>
+                )}
+              </p>
+              {summaryPrimary && (summaryPrimary.path === '/accept' ? can('orders.approve') : can('cases.update')) ? (
+                <ModernButton disabled={busy || !!summaryTopBlocker} title={summaryTopBlocker ? findingText(summaryTopBlocker) : undefined} onClick={() => void act(summaryPrimary.path)}>
+                  {summaryPrimary.label}
+                </ModernButton>
+              ) : null}
+            </div>
+          ) : null}
         </>
       ) : (
-        <Empty />
+        <Empty title={t.errNotFound} action={<Link to={orgId ? `/org/${orgId}/cases` : '/gate'} className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[var(--border-strong)] px-4 py-2 text-sm font-semibold hover:border-[var(--accent)]">{t.cases}</Link>}>{t.errNotFound}</Empty>
       )}
     </div>
   );
@@ -2064,7 +2098,7 @@ function EditDraftForm({
                   <option key={c.itemId} value={c.itemId}>{c.code} · {c.name}</option>
                 ))}
               </Select>
-              <TextInput aria-label={t.tooth} value={l.tooth} onChange={(e) => setLine(i, { tooth: e.target.value })} required maxLength={8} />
+              <TextInput aria-label={t.tooth} value={l.tooth} onChange={(e) => setLine(i, { tooth: e.target.value })} required maxLength={2} />
               <TextInput aria-label={t.shade} value={l.shade} onChange={(e) => setLine(i, { shade: e.target.value })} required maxLength={50} />
               <TextInput aria-label={t.material} value={l.material} onChange={(e) => setLine(i, { material: e.target.value })} maxLength={100} />
               <TextInput aria-label={t.quantity} type="number" min={1} max={32} value={l.quantity} onChange={(e) => setLine(i, { quantity: Number(e.target.value) })} />
@@ -2152,7 +2186,7 @@ function AddTreatmentForm({
         </Field>
         <div className="grid grid-cols-2 gap-2.5">
           <Field label={t.shade}>
-            <TextInput value={shade} onChange={(e) => setShade(e.target.value)} required maxLength={20} />
+            <TextInput value={shade} onChange={(e) => setShade(e.target.value)} required maxLength={50} />
           </Field>
           <Field label={t.quantity}>
             <TextInput
@@ -2551,7 +2585,33 @@ function RevisionsSection({ caseId, orgId, count }: { caseId: string; orgId: str
 
   const fieldLabel = (field: string) =>
     field === 'notes' ? t.note : field === 'dueDate' ? t.dueDate
-      : field === 'priority' ? t.priority : field === 'dentistId' ? t.dentists : field;
+      : field === 'priority' ? t.priority : field === 'dentistId' ? t.dentists
+        : field === 'lines' ? t.caseLines : field === 'patientRef' ? t.patientRef : field;
+
+  function diffValueText(value: unknown): string {
+    if (value === null || value === undefined || value === '') return '—';
+    if (Array.isArray(value)) {
+      if (value.length === 0) return '—';
+      return value.map((entry) => {
+        if (entry && typeof entry === 'object') {
+          const row = entry as Record<string, unknown>;
+          const label = row.description ?? row.name ?? row.itemName ?? row.catalogName ?? row.tooth;
+          const shade = row.shade ? ` ${String(row.shade)}` : '';
+          const tooth = row.tooth && label !== row.tooth ? ` ${String(row.tooth)}` : '';
+          const qty = row.quantity != null ? ` ×${String(row.quantity)}` : '';
+          return `${label ?? t.caseLines}${tooth}${shade}${qty}`;
+        }
+        return String(entry);
+      }).join('; ');
+    }
+    if (typeof value === 'object') {
+      return Object.entries(value as Record<string, unknown>)
+        .filter(([, v]) => v !== null && v !== undefined && v !== '')
+        .map(([k, v]) => `${fieldLabel(k)}: ${diffValueText(v)}`)
+        .join(', ') || '—';
+    }
+    return String(value);
+  }
 
   function parseDiff(raw: string): [string, string, string][] {
     try {
@@ -2559,8 +2619,8 @@ function RevisionsSection({ caseId, orgId, count }: { caseId: string; orgId: str
       if (!parsed || typeof parsed !== 'object') return [];
       return Object.entries(parsed).map(([field, change]) => [
         field,
-        change?.from == null || change.from === '' ? '—' : String(change.from),
-        change?.to == null || change.to === '' ? '—' : String(change.to),
+        diffValueText(change?.from),
+        diffValueText(change?.to),
       ]);
     } catch {
       return [];
@@ -2923,12 +2983,16 @@ interface FinanceInvoice {
 
 function ShipmentSection({ caseId, orgId, caseStatus, onChanged }: { caseId: string; orgId: string; caseStatus?: string; onChanged: () => void }) {
   const { t } = useLang();
+  const permissions = usePermissions(orgId);
+  const can = permissions.can;
+  const canDispatch = can('shipping.dispatch');
+  const canConfirm = can('shipping.confirm');
   const mutation = useMutation();
   const list = useApi<{ shipmentId: string; shipmentNumber: string; status: string; method?: string | null; trackingRef?: string | null; receiverName?: string | null }[]>(
     `/orgs/${orgId}/cases/${caseId}/shipments`,
   );
   const [action, setAction] = useState<{ kind: string; shipment: { shipmentId: string; shipmentNumber: string } } | null>(null);
-  const canShip = caseStatus === 'Completed';
+  const canShip = caseStatus === 'Completed' && canDispatch;
   const [liveNotice, setLiveNotice] = useState<string | null>(null);
   const [createError, setCreateError] = useState<unknown>(null);
   const firstRowRef = useRef<HTMLLIElement | null>(null);
@@ -3056,21 +3120,21 @@ function ShipmentSection({ caseId, orgId, caseStatus, onChanged }: { caseId: str
                     {s.receiverName ? <span className="block text-xs st-faint">{s.receiverName}</span> : null}
                   </span>
                   <span className="flex flex-wrap gap-1.5">
-                    {s.status === 'Draft' ? (
+                    {s.status === 'Draft' && canDispatch ? (
                       <SecondaryButton disabled={mutation.busy} onClick={() => setAction({ kind: 'ready', shipment: s })}>{t.markReady}</SecondaryButton>
                     ) : null}
-                    {s.status === 'Ready' ? (
+                    {s.status === 'Ready' && canDispatch ? (
                       <SecondaryButton disabled={mutation.busy} onClick={() => setAction({ kind: 'handover', shipment: s })}>{t.handOver}</SecondaryButton>
                     ) : null}
                     {s.status === 'HandedOver' || s.status === 'Failed' ? (
                       <>
-                        {s.status === 'HandedOver' ? (
+                        {s.status === 'HandedOver' && canConfirm ? (
                           <>
                             <SecondaryButton disabled={mutation.busy} onClick={() => setAction({ kind: 'deliver', shipment: s })}>{t.markDelivered}</SecondaryButton>
                             <SecondaryButton disabled={mutation.busy} onClick={() => setAction({ kind: 'fail', shipment: s })}>{t.markFailed}</SecondaryButton>
                           </>
                         ) : null}
-                        <SecondaryButton disabled={mutation.busy} onClick={() => setAction({ kind: 'return', shipment: s })}>{t.markReturned}</SecondaryButton>
+                        {s.status === 'Failed' && canConfirm ? <SecondaryButton disabled={mutation.busy} onClick={() => setAction({ kind: 'return', shipment: s })}>{t.markReturned}</SecondaryButton> : null}
                       </>
                     ) : null}
                   </span>
@@ -3535,6 +3599,7 @@ function InvoiceCard(props: {
                   <>
                     {payOpen ? (
                       <form
+                        noValidate
                         className="flex flex-wrap items-end gap-1.5"
                         onSubmit={(e) => { void submitPay(e); }}
                       >
@@ -4382,6 +4447,98 @@ function TaskComments({ taskId, caseId, finished, authorName }: {
  *  permission-aware next actions composed from existing records.
  *  Read-only: actions navigate to the owning section; execution stays there
  *  (no duplicate transition paths). */
+function opsStageLabel(t: Dict, stage: string): string {
+  switch (stage) {
+    case 'Intake': return t.opsStageIntake;
+    case 'Closed': return t.opsStageClosed;
+    case 'Done': return t.opsStageDone;
+    case 'Rework': return t.opsStageRework;
+    case 'QualityAttention': return t.opsStageQualityAttention;
+    case 'Production': return t.opsStageProduction;
+    case 'ReadyForProduction': return t.opsStageReadyForProduction;
+    case 'Logistics': return t.opsStageLogistics;
+    case 'Design': return t.opsStageDesign;
+    default: return stage;
+  }
+}
+
+function opsTaskStatusLabel(t: Dict, status: string): string {
+  switch (status) {
+    case 'Open': return t.taskOpen;
+    case 'InProgress': return t.taskInProgress;
+    case 'Blocked': return t.taskBlocked;
+    case 'Completed': return t.taskCompleted;
+    case 'Cancelled': return t.taskCancelled;
+    default: return status;
+  }
+}
+
+function opsBlockerText(t: Dict, b: { code: string; message: string; subject?: string | null; detail?: string | null; count?: number | null }, lang: ReturnType<typeof useLang>['lang']): string {
+  switch (b.code) {
+    case 'task-blocked':
+      return b.detail
+        ? tx(t.opsBlockerTaskBlockedDetail, { subject: b.subject ?? '', detail: b.detail })
+        : tx(t.opsBlockerTaskBlocked, { subject: b.subject ?? '' });
+    case 'rework-missing':
+      return b.detail
+        ? tx(t.opsBlockerReworkMissingDetail, { detail: b.detail })
+        : t.opsBlockerReworkMissing;
+    case 'shipment-failed': return tx(t.opsBlockerShipmentFailed, { subject: b.subject ?? '' });
+    case 'review-open': return tx(t.opsBlockerReviewOpen, { count: formatCount(b.count ?? 0, lang) });
+    case 'no-source-asset': return t.opsBlockerNoSourceAsset;
+    case 'production-without-handoff': return t.opsBlockerProductionWithoutHandoff;
+    case 'newer-version': return tx(t.opsBlockerNewerVersion, { count: String(b.count ?? '') });
+    case 'tickets-open': return tx(t.opsBlockerTicketsOpen, { count: formatCount(b.count ?? 0, lang) });
+    default: return b.message;
+  }
+}
+
+function opsActionLabel(t: Dict, a: { key: string; label: string; subject?: string | null }): string {
+  if (a.key === 'submit') return t.opsActionSubmit;
+  if (a.key === 'decide') return t.opsActionDecide;
+  if (a.key === 'upload-asset') return t.opsActionUploadAsset;
+  if (a.key === 'create-handoff') return t.opsActionCreateHandoff;
+  if (a.key.startsWith('start-')) return tx(t.opsActionStart, { subject: a.subject ?? '' });
+  if (a.key.startsWith('complete-')) return tx(t.opsActionComplete, { subject: a.subject ?? '' });
+  if (a.key === 'record-inspection') return t.opsActionRecordInspection;
+  if (a.key.startsWith('rework-')) return t.opsActionCreateRework;
+  return a.label;
+}
+
+function opsActionReason(t: Dict, a: { key: string; reason: string | null; requiredPermission: string }): string | null {
+  if (!a.reason) return null;
+  if (a.reason.startsWith('Requires ') && a.reason.endsWith('.')) {
+    const generic = a.reason === `Requires ${a.requiredPermission}.`;
+    if (generic) return tx(t.opsReasonRequires, { permission: a.requiredPermission });
+    if (a.reason === 'Requires an accepted case with at least one linked asset.') return t.opsReasonHandoffRequires;
+    if (a.reason === 'Requires an assignee and satisfied dependencies.') return t.opsReasonStartRequires;
+    if (a.reason === 'Requires an accepted case.') return t.opsReasonInspectionAccepted;
+  }
+  if (a.reason.includes('suspended')) return t.opsReasonOrgSuspended;
+  if (a.reason === 'Only draft cases can be submitted.') return t.opsReasonSubmitDraft;
+  if (a.reason === 'Only submitted cases await decision.') return t.opsReasonDecideSubmitted;
+  if (a.reason === 'Case is terminal.') return t.opsReasonCaseTerminal;
+  if (a.reason.startsWith('Task is ') && a.reason.endsWith('.')) {
+    return tx(t.opsReasonTaskStatus, { status: opsTaskStatusLabel(t, a.reason.slice(8, -1)) });
+  }
+  return a.reason;
+}
+
+function opsSectionLabel(t: Dict, key: string): string {
+  switch (key) {
+    case 'assets': return t.files;
+    case 'handoffs': return t.handoffPanel;
+    case 'production': return t.production;
+    case 'quality': return t.quality;
+    case 'reviews': return t.reviewRequests;
+    case 'tickets': return t.tickets;
+    case 'shipments': return t.shipments;
+    case 'finance': return t.invoices;
+    case 'inventory': return t.inventory;
+    default: return key;
+  }
+}
+
 function OperationsSection({ caseId, orgId }: { caseId: string; orgId: string }) {
   const { t, lang } = useLang();
   const over = useApi<{
@@ -4395,18 +4552,18 @@ function OperationsSection({ caseId, orgId }: { caseId: string; orgId: string })
     shipments: { total: number } | null;
     finance: { total: number } | null;
     inventory: { movements: number; activeReservations: number } | null;
-    blockers: { code: string; severity: string; message: string; href: string; resolvableByMe: boolean }[];
-    nextActions: { key: string; label: string; allowed: boolean; reason: string | null; href: string }[];
+    blockers: { code: string; severity: string; message: string; href: string; resolvableByMe: boolean; subject?: string | null; detail?: string | null; count?: number | null }[];
+    nextActions: { key: string; label: string; allowed: boolean; reason: string | null; href: string; requiredPermission: string; subject?: string | null }[];
     unavailable: string[];
   }>(`/cases/${caseId}/operations/overview`);
   void orgId;
-  void lang;
+  const stage = over.data ? opsStageLabel(t, over.data.stage) : '';
   return (
     <Section
       title={t.opsOverview}
       anchor="case-operations"
-      hint={over.data ? `${t.opsStage}: ${over.data.stage}` : undefined}
-      action={over.data ? <Pill tone={over.data.writesBlocked ? 'warn' : 'ok'}>{over.data.stage}</Pill> : undefined}
+      hint={over.data ? `${t.opsStage}: ${stage}` : undefined}
+      action={over.data ? <Pill tone={over.data.writesBlocked ? 'warn' : 'ok'}>{stage}</Pill> : undefined}
     >
       {over.loading ? (
         <Skeleton lines={3} />
@@ -4431,7 +4588,7 @@ function OperationsSection({ caseId, orgId }: { caseId: string; orgId: string })
                           {b.severity === 'blocking' ? t.opsBlocking : t.opsAttention}
                         </Pill>
                         <span className="min-w-0 flex-1">
-                          {b.message}{' '}
+                          {opsBlockerText(t, b, lang)}{' '}
                           <a href={b.href} className="font-semibold underline decoration-dotted underline-offset-4 hover:text-[var(--accent-ink)]">
                             {t.openRecord}
                           </a>
@@ -4452,10 +4609,10 @@ function OperationsSection({ caseId, orgId }: { caseId: string; orgId: string })
                     <li key={a.key} className="rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-tint)] px-2.5 py-1.5 text-xs">
                       {a.allowed ? (
                         <a href={a.href} className="inline-flex min-h-[32px] items-center font-semibold underline decoration-dotted underline-offset-4 hover:text-[var(--accent-ink)]">
-                          {a.label}
+                          {opsActionLabel(t, a)}
                         </a>
                       ) : (
-                        <span className="st-faint">{a.label} — {a.reason}</span>
+                        <span className="st-faint">{opsActionLabel(t, a)}{opsActionReason(t, a) ? ` — ${opsActionReason(t, a)}` : ''}</span>
                       )}
                     </li>
                   ))}
@@ -4464,8 +4621,8 @@ function OperationsSection({ caseId, orgId }: { caseId: string; orgId: string })
             </div>
           </div>
           {over.data.unavailable.length > 0 ? (
-            <p className="tnum mt-3 text-xs st-faint">
-              {t.opsUnavailableSections}: {over.data.unavailable.join(', ')}
+            <p className="mt-3 text-xs st-faint">
+              {t.opsUnavailableSections}: {over.data.unavailable.map((k) => opsSectionLabel(t, k)).join(', ')}
             </p>
           ) : null}
         </>
@@ -4769,7 +4926,7 @@ function InspectionObservations({ caseId, inspectionId, canRecord }: {
                     <p>
                       <span className="font-semibold">{o.item}</span>: {o.observedValue}
                       {o.unit ? ` ${o.unit}` : ''}
-                      {o.result ? <span className="ms-1.5"><Pill tone={o.result === 'Pass' ? 'ok' : o.result === 'Fail' ? 'err' : 'mute'}>{o.result}</Pill></span> : null}
+                      {o.result ? <span className="ms-1.5"><Pill tone={o.result === 'Pass' ? 'ok' : o.result === 'Fail' ? 'err' : 'mute'}>{o.result === 'Pass' ? t.verdictPass : o.result === 'Fail' ? t.verdictFail : o.result}</Pill></span> : null}
                     </p>
                     {o.reference ? <p className="mt-0.5 text-xs st-faint">{t.opsReference}: {o.reference}</p> : null}
                     <p className="mt-0.5 text-xs st-faint">{formatDateTime(o.createdAtUtc, lang)}</p>
@@ -4797,6 +4954,13 @@ function InspectionObservations({ caseId, inspectionId, canRecord }: {
 
 function ProductionSection({ caseId, orgId, caseStatus, onChanged }: { caseId: string; orgId: string; caseStatus?: string; onChanged: () => void }) {
   const { t, lang } = useLang();
+  const permissions = usePermissions(orgId);
+  const can = permissions.can;
+  const canManageTasks = can('tasks.update');
+  const canCreateTasks = can('tasks.create');
+  const canCancelTasks = can('tasks.cancel');
+  const canInspect = can('quality.inspect');
+  const canReadQuality = can('quality.read');
   // G49: re-render formatted dates when the display timezone changes.
   useDisplayPrefs();
   const [title, setTitle] = useState('');
@@ -4889,10 +5053,18 @@ function ProductionSection({ caseId, orgId, caseStatus, onChanged }: { caseId: s
   const [verdict, setVerdict] = useState<'Pass' | 'Fail'>('Pass');
   const [reason, setReason] = useState('');
 
-  const tasks = useApi<{ items: ProdTask[]; total: number }>(`/cases/${caseId}/tasks?page=1&pageSize=100`);
-  const inspections = useApi<Inspection[]>(`/cases/${caseId}/inspections`);
-  const roster = useApi<RosterMember[]>(`/orgs/${orgId}/members`);
-  const skills = useApi<{ skillId: string; name: string }[]>(`/orgs/${orgId}/skills`);
+  const tasks = useApi<{ items: ProdTask[]; total: number }>(
+    permissions.ready && can('tasks.read') ? `/cases/${caseId}/tasks?page=1&pageSize=100` : null,
+  );
+  const inspections = useApi<Inspection[]>(
+    permissions.ready && canReadQuality ? `/cases/${caseId}/inspections` : null,
+  );
+  const roster = useApi<RosterMember[]>(
+    permissions.ready && can('users.read') ? `/orgs/${orgId}/members` : null,
+  );
+  const skills = useApi<{ skillId: string; name: string }[]>(
+    permissions.ready && can('users.read') ? `/orgs/${orgId}/skills` : null,
+  );
 
   // Per-task optimistic concurrency: the task read carries each row's RowVersion;
   // field edits echo it back so a stale editor gets a 409 instead of overwriting
@@ -4989,7 +5161,7 @@ function ProductionSection({ caseId, orgId, caseStatus, onChanged }: { caseId: s
     tasks.refresh();
   }
 
-  const canProduce = caseStatus === 'Accepted';
+  const canProduce = caseStatus === 'Accepted' && can('tasks.read');
 
   const statusLabel = (s: string) =>
     s === 'Open' ? t.taskOpen : s === 'InProgress' ? t.taskInProgress : s === 'Blocked' ? t.taskBlocked
@@ -5114,7 +5286,7 @@ function ProductionSection({ caseId, orgId, caseStatus, onChanged }: { caseId: s
           {tasks.data?.total ?? '—'}
         </span>
       </h3>
-      {canProduce ? (
+      {canProduce && canCreateTasks ? (
         <form
           className="mb-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-[1fr_170px_150px_150px_130px_auto]"
           onSubmit={(e) => {
@@ -5213,19 +5385,19 @@ function ProductionSection({ caseId, orgId, caseStatus, onChanged }: { caseId: s
                 </Pill>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                {task.status === 'Open' ? (
+                {canManageTasks && task.status === 'Open' ? (
                   <SecondaryButton disabled={busy} onClick={() => void run(() => api(`/tasks/${task.taskId}/start`, { method: 'POST' }))}>{t.taskStart}</SecondaryButton>
                 ) : null}
-                {(task.status === 'Open' || task.status === 'InProgress') && noteFor !== task.taskId && noteFor !== task.taskId + ':done' ? (
+                {canManageTasks && (task.status === 'Open' || task.status === 'InProgress') && noteFor !== task.taskId && noteFor !== task.taskId + ':done' ? (
                   <SecondaryButton disabled={busy} onClick={() => { setNoteFor(task.taskId); setNoteText(''); }}>{t.taskBlock}</SecondaryButton>
                 ) : null}
-                {task.status === 'Blocked' ? (
+                {canManageTasks && task.status === 'Blocked' ? (
                   <SecondaryButton disabled={busy} onClick={() => void run(() => api(`/tasks/${task.taskId}/unblock`, { method: 'POST' }))}>{t.taskUnblock}</SecondaryButton>
                 ) : null}
-                {(task.status === 'Open' || task.status === 'InProgress' || task.status === 'Blocked') && noteFor !== task.taskId && noteFor !== task.taskId + ':done' ? (
+                {canManageTasks && (task.status === 'Open' || task.status === 'InProgress' || task.status === 'Blocked') && noteFor !== task.taskId && noteFor !== task.taskId + ':done' ? (
                   <SecondaryButton disabled={busy} onClick={() => { setNoteFor(task.taskId + ':done'); setNoteText(''); }}>{t.taskComplete}</SecondaryButton>
                 ) : null}
-                <SecondaryButton disabled={busy} onClick={() => openEditor(task)}>{t.editTask}</SecondaryButton>
+                {canManageTasks ? <SecondaryButton disabled={busy} onClick={() => openEditor(task)}>{t.editTask}</SecondaryButton> : null}
                 <details className="inline-block rounded-[var(--r-sm)] border border-[var(--border)]">
                   <summary className="inline-flex min-h-[44px] cursor-pointer items-center px-2.5 text-xs font-semibold st-mute">
                     {t.manageTask}
@@ -5268,7 +5440,7 @@ function ProductionSection({ caseId, orgId, caseStatus, onChanged }: { caseId: s
                         ))}
                       </Select>
                     ) : null}
-                    {(task.status === 'Open' || task.status === 'Blocked') ? (
+                    {(canManageTasks || canCancelTasks) && (task.status === 'Open' || task.status === 'Blocked') ? (
                       <SecondaryButton disabled={busy} onClick={() => setCancelTaskId(task.taskId)}>{t.taskCancel}</SecondaryButton>
                     ) : null}
                   </div>
@@ -5504,13 +5676,13 @@ function ProductionSection({ caseId, orgId, caseStatus, onChanged }: { caseId: s
                       </SecondaryButton>
                     </div>
                   ) : null}
-                  <InspectionObservations caseId={caseId ?? ''} inspectionId={inspection.inspectionId} canRecord={canProduce} />
+                  <InspectionObservations caseId={caseId ?? ''} inspectionId={inspection.inspectionId} canRecord={canProduce && canInspect} />
                 </li>
                 );
               })}
             </ul>
           )}
-          {canProduce ? (
+          {canProduce && canInspect ? (
             <form
               className="grid gap-2 md:grid-cols-[160px_1fr_auto]"
               onSubmit={(e) => {

@@ -1,0 +1,483 @@
+{
+  "startedAt": "2026-12-13T17:23:16.119Z",
+  "base": "http://127.0.0.1:5390",
+  "viewport": {
+    "desktop": "1440x1000",
+    "mobile": "390x844"
+  },
+  "screenshots": [
+    {
+      "name": "desktop-01-landing-hero",
+      "file": "artifacts/instagram/raw/desktop-01-landing-hero.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 719905,
+      "capturedAt": "2026-12-13T17:23:24.101Z",
+      "note": "Public landing hero, real running app."
+    },
+    {
+      "name": "desktop-02-landing-studio-stage",
+      "file": "artifacts/instagram/raw/desktop-02-landing-studio-stage.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 252204,
+      "capturedAt": "2026-12-13T17:23:25.284Z",
+      "note": "Hero 3D tooth stage + product-gallery heading."
+    },
+    {
+      "name": "desktop-03-login",
+      "file": "artifacts/instagram/raw/desktop-03-login.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 1119651,
+      "capturedAt": "2026-12-13T17:23:27.986Z",
+      "note": "Sign-in page, Persian RTL."
+    },
+    {
+      "name": "desktop-04-home-top",
+      "file": "artifacts/instagram/raw/desktop-04-home-top.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 150601,
+      "capturedAt": "2026-12-13T17:23:35.027Z",
+      "note": "Home dashboard top: needs-action + onboarding cards."
+    },
+    {
+      "name": "desktop-05-home-operations",
+      "file": "artifacts/instagram/raw/desktop-05-home-operations.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 124881,
+      "capturedAt": "2026-12-13T17:23:36.118Z",
+      "note": "Home dashboard operational KPIs and live counts."
+    },
+    {
+      "name": "desktop-06-home-full",
+      "file": "artifacts/instagram/raw/desktop-06-home-full.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": true,
+      "bytes": 513131,
+      "capturedAt": "2026-12-13T17:23:37.171Z",
+      "note": "Full-page home dashboard."
+    },
+    {
+      "name": "desktop-07-cases-top",
+      "file": "artifacts/instagram/raw/desktop-07-cases-top.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 134024,
+      "capturedAt": "2026-12-13T17:23:39.988Z",
+      "note": "Cases page top (new-case form visible)."
+    },
+    {
+      "name": "desktop-08-cases-table",
+      "file": "artifacts/instagram/raw/desktop-08-cases-table.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 131271,
+      "capturedAt": "2026-12-13T17:23:41.039Z",
+      "note": "Cases table with lifecycle status."
+    },
+    {
+      "name": "desktop-09-case-detail-top",
+      "file": "artifacts/instagram/raw/desktop-09-case-detail-top.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 162612,
+      "capturedAt": "2026-12-13T17:23:44.836Z",
+      "note": "Case C-2026-0004 header, status and lifecycle."
+    },
+    {
+      "name": "desktop-10-case-dental-chart",
+      "file": "artifacts/instagram/raw/desktop-10-case-dental-chart.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 155975,
+      "capturedAt": "2026-12-13T17:23:45.863Z",
+      "note": "FDI dental chart for the same case."
+    },
+    {
+      "name": "desktop-11-quality-release",
+      "file": "artifacts/instagram/raw/desktop-11-quality-release.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 189581,
+      "capturedAt": "2026-12-13T17:23:49.320Z",
+      "note": "Quality release readiness for C-2026-0005 (7/8, warning)."
+    },
+    {
+      "name": "desktop-12-finance-top",
+      "file": "artifacts/instagram/raw/desktop-12-finance-top.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 138661,
+      "capturedAt": "2026-12-13T17:23:52.343Z",
+      "note": "Finance overview with cash-forecast framing."
+    },
+    {
+      "name": "desktop-13-finance-invoices",
+      "file": "artifacts/instagram/raw/desktop-13-finance-invoices.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 121758,
+      "capturedAt": "2026-12-13T17:23:53.377Z",
+      "note": "Invoice table with issued invoice."
+    },
+    {
+      "name": "desktop-14-control-tower",
+      "file": "artifacts/instagram/raw/desktop-14-control-tower.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 179510,
+      "capturedAt": "2026-12-13T17:23:56.185Z",
+      "note": "Production control tower with live-source metrics."
+    },
+    {
+      "name": "desktop-15-production-board",
+      "file": "artifacts/instagram/raw/desktop-15-production-board.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 138326,
+      "capturedAt": "2026-12-13T17:23:59.497Z",
+      "note": "Production board columns and task cards."
+    },
+    {
+      "name": "desktop-16-shipments",
+      "file": "artifacts/instagram/raw/desktop-16-shipments.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 112337,
+      "capturedAt": "2026-12-13T17:24:02.151Z",
+      "note": "Shipment tracking with manual courier and workflow states."
+    },
+    {
+      "name": "desktop-17-inventory-top",
+      "file": "artifacts/instagram/raw/desktop-17-inventory-top.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 123960,
+      "capturedAt": "2026-12-13T17:24:05.125Z",
+      "note": "Inventory command center with live counts."
+    },
+    {
+      "name": "desktop-18-inventory-balances",
+      "file": "artifacts/instagram/raw/desktop-18-inventory-balances.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 123960,
+      "capturedAt": "2026-12-13T17:24:06.173Z",
+      "note": "Inventory balances and receipt controls."
+    },
+    {
+      "name": "desktop-19-clinics-top",
+      "file": "artifacts/instagram/raw/desktop-19-clinics-top.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 127967,
+      "capturedAt": "2026-12-13T17:24:08.900Z",
+      "note": "Clinics page with new-clinic form and onboarding view."
+    },
+    {
+      "name": "desktop-20-clinics-list",
+      "file": "artifacts/instagram/raw/desktop-20-clinics-list.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 127967,
+      "capturedAt": "2026-12-13T17:24:09.956Z",
+      "note": "Clinic list and connection progress."
+    },
+    {
+      "name": "audit-studio-model-load-failure",
+      "file": "artifacts/instagram/raw/audit-studio-model-load-failure.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 58121,
+      "capturedAt": "2026-12-13T17:24:15.210Z",
+      "note": "Observed Studio crash: Maximum call stack size exceeded on model load."
+    },
+    {
+      "name": "mobile-01-landing-hero",
+      "file": "artifacts/instagram/raw/mobile-01-landing-hero.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "bytes": 802997,
+      "capturedAt": "2026-12-13T17:24:20.591Z",
+      "note": "Mobile landing hero."
+    },
+    {
+      "name": "mobile-02-landing-studio",
+      "file": "artifacts/instagram/raw/mobile-02-landing-studio.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "bytes": 465338,
+      "capturedAt": "2026-12-13T17:24:21.844Z",
+      "note": "Mobile landing 3D stage."
+    },
+    {
+      "name": "mobile-03-login",
+      "file": "artifacts/instagram/raw/mobile-03-login.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "bytes": 307551,
+      "capturedAt": "2026-12-13T17:24:24.435Z",
+      "note": "Mobile sign-in."
+    },
+    {
+      "name": "mobile-04-home",
+      "file": "artifacts/instagram/raw/mobile-04-home.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "bytes": 142967,
+      "capturedAt": "2026-12-13T17:24:31.269Z",
+      "note": "Mobile operational home."
+    },
+    {
+      "name": "mobile-05-home-stats",
+      "file": "artifacts/instagram/raw/mobile-05-home-stats.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "bytes": 131189,
+      "capturedAt": "2026-12-13T17:24:32.374Z",
+      "note": "Mobile home operational cards."
+    },
+    {
+      "name": "mobile-06-cases",
+      "file": "artifacts/instagram/raw/mobile-06-cases.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "bytes": 96560,
+      "capturedAt": "2026-12-13T17:24:35.076Z",
+      "note": "Mobile cases page."
+    },
+    {
+      "name": "mobile-08-case-detail",
+      "file": "artifacts/instagram/raw/mobile-08-case-detail.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "bytes": 98488,
+      "capturedAt": "2026-12-13T17:24:38.535Z",
+      "note": "Mobile case detail header."
+    },
+    {
+      "name": "mobile-09-case-dental-chart",
+      "file": "artifacts/instagram/raw/mobile-09-case-dental-chart.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "bytes": 132939,
+      "capturedAt": "2026-12-13T17:24:39.604Z",
+      "note": "Mobile FDI dental chart."
+    },
+    {
+      "name": "mobile-10-quality-release",
+      "file": "artifacts/instagram/raw/mobile-10-quality-release.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "bytes": 130639,
+      "capturedAt": "2026-12-13T17:24:42.963Z",
+      "note": "Mobile quality-release readiness summary."
+    },
+    {
+      "name": "mobile-11-finance",
+      "file": "artifacts/instagram/raw/mobile-11-finance.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "bytes": 131896,
+      "capturedAt": "2026-12-13T17:24:45.794Z",
+      "note": "Mobile finance overview."
+    },
+    {
+      "name": "mobile-12-shipments",
+      "file": "artifacts/instagram/raw/mobile-12-shipments.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "bytes": 131463,
+      "capturedAt": "2026-12-13T17:24:48.156Z",
+      "note": "Mobile shipment card."
+    },
+    {
+      "name": "desktop-21-landing-english",
+      "file": "artifacts/instagram/raw/desktop-21-landing-english.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 720283,
+      "capturedAt": "2026-12-13T17:24:55.507Z",
+      "note": "English landing (LTR) for locale evidence."
+    },
+    {
+      "name": "desktop-22-home-english",
+      "file": "artifacts/instagram/raw/desktop-22-home-english.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false,
+      "bytes": 173055,
+      "capturedAt": "2026-12-13T17:25:05.084Z",
+      "note": "English operational home (LTR) for locale evidence."
+    }
+  ],
+  "consoleErrors": [
+    {
+      "label": "desktop",
+      "text": "%o\n\n%s\n\n%s\n RangeError: Maximum call stack size exceeded\n    at _Matrix4.invert (http://127.0.0.1:5390/node_modules/.vite/deps/chunk-IFMAURMS.js?v=18fdf6ed:5767:9)\n    at PerspectiveCamera.updateWorldMatrix (http://127.0.0.1:5390/node_modules/.vite/deps/chunk-IFMAURMS.js?v=18fdf6ed:24606:54)\n    at PerspectiveCamera.lookAt (http://127.0.0.1:5390/node_modules/.vite/deps/chunk-IFMAURMS.js?v=18fdf6ed:7019:10)\n    at OrbitControls.update (http://127.0.0.1:5390/node_modules/.vite/deps/three_examples_jsm_controls_OrbitControls__js.js?v=18fdf6ed:327:17)\n    at OrbitControls.renderOnce (http://127.0.0.1:5390/src/studio/ModelViewport.tsx:248:16)\n    at OrbitControls.dispatchEvent (http://127.0.0.1:5390/node_modules/.vite/deps/chunk-IFMAURMS.js?v=18fdf6ed:412:18)\n    at OrbitControls.update (http://127.0.0.1:5390/node_modules/.vite/deps/three_examples_jsm_controls_OrbitControls__js.js?v=18fdf6ed:386:12)\n    at OrbitControls.renderOnce (http://127.0.0.1:5390/src/studio/ModelViewport.tsx:248:16)\n    at OrbitControls.dispatchEvent (http://127.0.0.1:5390/node_modules/.vite/deps/chunk-IFMAURMS.js?v=18fdf6ed:412:18)\n    at OrbitControls.update (http://127.0.0.1:5390/node_modules/.vite/deps/three_examples_jsm_controls_OrbitControls__js.js?v=18fdf6ed:386:12) The above error occurred in the <StudioPage> component. React will try to recreate this component tree from scratch using the error boundary you provided, Boundary."
+    },
+    {
+      "label": "desktop",
+      "text": "[route-boundary] RangeError: Maximum call stack size exceeded\n    at _Matrix4.invert (http://127.0.0.1:5390/node_modules/.vite/deps/chunk-IFMAURMS.js?v=18fdf6ed:5767:9)\n    at PerspectiveCamera.updateWorldMatrix (http://127.0.0.1:5390/node_modules/.vite/deps/chunk-IFMAURMS.js?v=18fdf6ed:24606:54)\n    at PerspectiveCamera.lookAt (http://127.0.0.1:5390/node_modules/.vite/deps/chunk-IFMAURMS.js?v=18fdf6ed:7019:10)\n    at OrbitControls.update (http://127.0.0.1:5390/node_modules/.vite/deps/three_examples_jsm_controls_OrbitControls__js.js?v=18fdf6ed:327:17)\n    at OrbitControls.renderOnce (http://127.0.0.1:5390/src/studio/ModelViewport.tsx:248:16)\n    at OrbitControls.dispatchEvent (http://127.0.0.1:5390/node_modules/.vite/deps/chunk-IFMAURMS.js?v=18fdf6ed:412:18)\n    at OrbitControls.update (http://127.0.0.1:5390/node_modules/.vite/deps/three_examples_jsm_controls_OrbitControls__js.js?v=18fdf6ed:386:12)\n    at OrbitControls.renderOnce (http://127.0.0.1:5390/src/studio/ModelViewport.tsx:248:16)\n    at OrbitControls.dispatchEvent (http://127.0.0.1:5390/node_modules/.vite/deps/chunk-IFMAURMS.js?v=18fdf6ed:412:18)\n    at OrbitControls.update (http://127.0.0.1:5390/node_modules/.vite/deps/three_examples_jsm_controls_OrbitControls__js.js?v=18fdf6ed:386:12) \n    at StudioPage (http://127.0.0.1:5390/src/pages/Studio.tsx:1341:23)\n    at RenderedRoute (http://127.0.0.1:5390/node_modules/.vite/deps/react-router.js?v=18fdf6ed:6783:26)\n    at Suspense (<anonymous>)\n    at div (<anonymous>)\n    at MotionDOMComponent (http://127.0.0.1:5390/node_modules/.vite/deps/motion_react.js?v=18fdf6ed:11318:40)\n    at PopChildMeasure (http://127.0.0.1:5390/node_modules/.vite/deps/motion_react.js?v=18fdf6ed:10435:23)\n    at PopChild (http://127.0.0.1:5390/node_modules/.vite/deps/motion_react.js?v=18fdf6ed:10463:21)\n    at PresenceChild (http://127.0.0.1:5390/node_modules/.vite/deps/motion_react.js?v=18fdf6ed:10516:24)\n    at AnimatePresence (http://127.0.0.1:5390/node_modules/.vite/deps/motion_react.js?v=18fdf6ed:10606:26)\n    at main (<anonymous>)\n    at div (<anonymous>)\n    at div (<anonymous>)\n    at div (<anonymous>)\n    at RequireSession (http://127.0.0.1:5390/src/auth/gate.tsx:66:34)\n    at AppShell (http://127.0.0.1:5390/src/components/layout.tsx:199:22)\n    at RenderedRoute (http://127.0.0.1:5390/node_modules/.vite/deps/react-router.js?v=18fdf6ed:6783:26)\n    at Routes (http://127.0.0.1:5390/node_modules/.vite/deps/react-router.js?v=18fdf6ed:7715:3)\n    at Suspense (<anonymous>)\n    at Boundary (http://127.0.0.1:5390/src/components/RouteErrorBoundary.tsx:8:1)\n    at RouteErrorBoundary (http://127.0.0.1:5390/src/components/RouteErrorBoundary.tsx:126:38)\n    at KeyedBoundary (http://127.0.0.1:5390/src/App.tsx:319:26)\n    at Router (http://127.0.0.1:5390/node_modules/.vite/deps/react-router.js?v=18fdf6ed:7654:13)\n    at BrowserRouter (http://127.0.0.1:5390/node_modules/.vite/deps/react-router.js?v=18fdf6ed:10987:3)\n    at AuthProvider (http://127.0.0.1:5390/src/auth/session.tsx:41:32)\n    at DisplayPrefsProvider (http://127.0.0.1:5390/src/theme/display.tsx:49:40)\n    at ThemeProvider (http://127.0.0.1:5390/src/theme/theme.tsx:35:33)\n    at LangProvider (http://127.0.0.1:5390/src/i18n/lang.tsx:54:32)\n    at App (<anonymous>)"
+    }
+  ],
+  "failedRequests": [
+    {
+      "label": "desktop",
+      "url": "http://127.0.0.1:5390/models/bodyParts3D-teeth.stl",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "label": "desktop",
+      "url": "http://127.0.0.1:5390/models/bodyParts3D-teeth.mapping.json",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "label": "mobile",
+      "url": "http://127.0.0.1:5390/models/bodyParts3D-teeth.stl",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "label": "mobile",
+      "url": "http://127.0.0.1:5390/models/bodyParts3D-teeth.mapping.json",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "label": "english",
+      "url": "http://127.0.0.1:5390/models/bodyParts3D-teeth.stl",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "label": "english",
+      "url": "http://127.0.0.1:5390/models/bodyParts3D-teeth.mapping.json",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "label": "english",
+      "url": "http://127.0.0.1:5390/models/bodyParts3D-teeth.stl",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "label": "english",
+      "url": "http://127.0.0.1:5390/models/bodyParts3D-teeth.mapping.json",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "label": "english",
+      "url": "http://127.0.0.1:5390/models/bodyParts3D-teeth.stl",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "label": "english",
+      "url": "http://127.0.0.1:5390/models/bodyParts3D-teeth.mapping.json",
+      "failure": "net::ERR_ABORTED"
+    }
+  ],
+  "notes": [],
+  "finishedAt": "2026-12-13T17:25:05.092Z",
+  "ok": true
+}

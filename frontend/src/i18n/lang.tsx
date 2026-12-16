@@ -44,7 +44,7 @@ export function localeOf(lang: Lang): string {
 export function tx(template: string, vars: Record<string, string | number>): string {
   let out = template;
   for (const [key, value] of Object.entries(vars)) {
-    out = out.replace(`{${key}}`, String(value));
+    out = out.split(`{${key}}`).join(String(value));
   }
   return out;
 }

@@ -85,7 +85,7 @@ test('mp30 evidence: plan, optimize, unscheduled hold, lock, scenario, publish',
   await expect(page.getByText('Quality hold').first()).toBeVisible();
   await shot(page, 'sched-workbench-en.png');
 
-  await page.locator('button[title*="' + caseNumber + '"]').first().click();
+  await page.getByRole('button', { name: new RegExp(caseNumber) }).first().click();
   await expect(page.getByText(/Workcell:/)).toBeVisible();
   await page.getByRole('button', { name: 'Lock for optimization' }).click();
   await expect(page.getByRole('button', { name: 'Unlock' })).toBeVisible({ timeout: 20000 });

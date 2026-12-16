@@ -76,6 +76,7 @@ function criterionLabel(t: Dict, status: string): string {
   if (status === 'Fail') return t.qi_fail;
   if (status === 'Invalid') return t.qi_invalid;
   if (status === 'Missing') return t.qi_missing;
+  if (status === 'Info') return (t as unknown as Record<string, string>).qi_info ?? status;
   return t.qi_skipped;
 }
 

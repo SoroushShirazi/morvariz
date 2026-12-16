@@ -9,8 +9,8 @@
 // Angles and pins are browser-local annotations (never case data); view preferences are
 // browser-local too. Transforms are visual-only: the stored asset never changes.
 
-import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import { Component, Fragment, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { ErrorInfo, ReactNode } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import * as THREE from 'three';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
@@ -28,7 +28,7 @@ import { useTheme } from '../theme/theme';
 import { ModelViewport, ViewerFallback, webglAvailable } from '../studio/ModelViewport';
 import type { MeasurementSegment, Vec3, ViewportHandle, ViewPreset, ViewportModel, RenderMode, LightPreset } from '../studio/ModelViewport';
 import { FORMATS, formatOf, isParsableModel } from '../studio/formats';
-import { analyzeMesh, angleAt, BOUNDARY_EDGE_VERTEX_CAP, chainLength, closedVolume, connectedComponents, faceArea, shellCount, totalArea } from '../studio/meshAnalysis';
+import { analyzeMesh, angleAt, BOUNDARY_EDGE_VERTEX_CAP, chainLength, closedVolume, connectedComponents, faceArea, shellCount, totalArea, weldedTopology } from '../studio/meshAnalysis';
 import { circumcircle, kabsch, sampledDeviation } from '../studio/alignment';
 import type { RigidTransform } from '../studio/alignment';
 import { formatExtents, largestExtent, normalizeExtents } from '../studio/dimensions';
@@ -44,16 +44,24 @@ import {
 } from '../studio/ViewerChrome';
 
 class StudioErrorBoundary extends Component<
-  { children: ReactNode; fallback: string; title: string; body: string },
-  { failed: unknown }
+  { children: ReactNode; fallback: string; title: string; body: string; retryLabel: string },
+  { failed: unknown; attempt: number }
 > {
-  state = { failed: null as unknown };
+  state = { failed: null as unknown, attempt: 0 };
   static getDerivedStateFromError(error: unknown) {
     return { failed: error };
   }
-  componentDidCatch() {
-    this.setState((s) => ({ ...s }));
+  componentDidCatch(error: unknown, info: ErrorInfo) {
+    // The viewer is the only surface that can lose the WebGL context or a mesh
+    // parse mid-session. Log the component stack once, with no case or token
+    // data, so an operator can tell a driver problem from a data problem.
+    console.error('[studio] 3D viewport crashed', error, info.componentStack);
   }
+  retry = () => {
+    // Remount the subtree: a fresh WebGL context and a fresh data load, instead
+    // of asking the user to reload the whole page and lose the case context.
+    this.setState((s) => ({ failed: null, attempt: s.attempt + 1 }));
+  };
   render() {
     if (this.state.failed) {
       return (
@@ -61,10 +69,12 @@ class StudioErrorBoundary extends Component<
           title={this.props.title}
           body={this.props.body}
           reason={this.state.failed instanceof Error ? this.state.failed.message : this.props.fallback}
+          onRetry={this.retry}
+          retryLabel={this.props.retryLabel}
         />
       );
     }
-    return this.props.children;
+    return <Fragment key={this.state.attempt}>{this.props.children}</Fragment>;
   }
 }
 
@@ -186,7 +196,7 @@ interface LocalPin {
 }
 
 interface SceneSnapshot {
-  visuals: Record<string, { visible: boolean; color: number; opacity: number; renderMode: RenderMode; position: Vec3; rotationY: number; rotationX: number; scaleFactor?: number; locked?: boolean; collectionId?: string | null }>;
+  visuals: Record<string, { visible: boolean; color: number; opacity: number; renderMode: RenderMode; position: Vec3; rotationY: number; rotationX: number; quaternion?: [number, number, number, number]; scaleFactor?: number; locked?: boolean; collectionId?: string | null }>;
   section: { on: boolean; at: number; axis: 'x' | 'y' | 'z'; flip: boolean };
   pins: LocalPin[];
   angles: LocalAngle[];
@@ -1293,6 +1303,28 @@ export function StudioPage() {
   // ?compareId= loads a second asset straight into the split view for
   // version comparison (same case, both authorized through the case).
   const deepLoadedFor = useRef<string | null>(null);
+  // A new deep-link scope behaves like a fresh mount for case models:
+  // without the per-query remount, loaded case files, compare/split slots,
+  // selection and gizmo would otherwise leak across ?assetId=&compareId=
+  // navigations (stale compare view, notes anchored to the wrong asset).
+  // Local (unlinked) files are session work and are kept.
+  const lastDeepScopeRef = useRef<string | null>(null);
+  useEffect(() => {
+    const scopeKey = `${caseId ?? ''}:${deepLinkAssetId ?? ''}:${compareAssetId ?? ''}`;
+    if (lastDeepScopeRef.current === scopeKey) return;
+    lastDeepScopeRef.current = scopeKey;
+    const wanted = new Set<string>();
+    if (deepLinkAssetId) wanted.add(`case:${deepLinkAssetId}`);
+    if (compareAssetId) wanted.add(`case:${compareAssetId}`);
+    setLoadedModels((prev) => prev.filter((m) => m.kind !== 'case' || wanted.has(m.id)));
+    setSelectedId(null);
+    setSplitA(null);
+    setSplitB(null);
+    if (!compareAssetId) setCompare('off');
+    setGizmo(null);
+    setError(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [caseId, deepLinkAssetId, compareAssetId]);
   useEffect(() => {
     if (!deepLinkAssetId || !attachments || deepLoadedFor.current === `${caseId}:${deepLinkAssetId}:${compareAssetId ?? ''}`) return;
     deepLoadedFor.current = `${caseId}:${deepLinkAssetId}:${compareAssetId ?? ''}`;
@@ -1336,6 +1368,28 @@ export function StudioPage() {
       setError(err);
     }
   }, [caseId]);
+
+  // Measurement rows belong to the active case asset. Reload whenever the
+  // active asset changes (selection, deep link, removal) so saved overlays and
+  // actions never mix two assets' measurement lists.
+  useEffect(() => {
+    setSelectedMeasureId(null);
+    setRenamingId(null);
+    setConfirmingDeleteId(null);
+    if (!caseId || !measuringAssetId) {
+      setMeasurements([]);
+      return;
+    }
+    let cancelled = false;
+    api<Measurement[]>(`/cases/${caseId}/measurements?assetId=${measuringAssetId}`)
+      .then((rows) => { if (!cancelled) setMeasurements(rows); })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        setMeasurements([]);
+        setError(err);
+      });
+    return () => { cancelled = true; };
+  }, [caseId, measuringAssetId]);
 
   const upsertLoaded = useCallback((model: LoadedModel) => {
     setLoadedModels((prev) => {
@@ -1489,12 +1543,10 @@ export function StudioPage() {
     if ((diag.boundaryEdges ?? 0) > 0) warnings.push(`open:${diag.boundaryEdges}`);
     // Multi-shell detection at import time (same cap as the boundary pass):
     // a single-part scan that arrives as several islands is flagged, never healed.
-    const preIdx = geometry.getIndex()?.array as ArrayLike<number> | undefined;
-    const prePos = geometry.getAttribute('position');
-    const preFaces = preIdx ? Math.floor(preIdx.length / 3) : Math.floor((prePos?.count ?? 0) / 3);
-    const preShells = diag.vertices > 0 && diag.vertices <= BOUNDARY_EDGE_VERTEX_CAP
-      ? shellCount(preFaces, (f) => preIdx ? [preIdx[f * 3], preIdx[f * 3 + 1], preIdx[f * 3 + 2]] : [f * 3, f * 3 + 1, f * 3 + 2])
-      : 1;
+    const topology = diag.vertices > 0 && diag.vertices <= BOUNDARY_EDGE_VERTEX_CAP
+      ? weldedTopology(geometry)
+      : null;
+    const preShells = topology ? shellCount(topology.faceCount, topology.indexOf) : 1;
     if (preShells > 1) warnings.push(`shells:${preShells}`);
     return {
       geometry,
@@ -1553,13 +1605,36 @@ export function StudioPage() {
         importedAtUtc: new Date().toISOString(),
       });
       handleRef.current?.fit();
-      if (caseId) await loadMeasurements(asset.assetId);
     } catch (err) {
       setError(err);
     } finally {
       setBusy(false);
     }
-  }, [caseId, loadMeasurements, parseModel, t, upsertLoaded, defaultColor]);
+  }, [parseModel, t, upsertLoaded, defaultColor]);
+
+  // Unlinked asset deep link ("Open in Studio" from the asset library):
+  // load the model through the org-scoped file endpoints without inventing a case.
+  const standaloneLoadedFor = useRef<string | null>(null);
+  useEffect(() => {
+    if (caseId || !deepLinkAssetId || standaloneLoadedFor.current === deepLinkAssetId) return;
+    standaloneLoadedFor.current = deepLinkAssetId;
+    void (async () => {
+      try {
+        const details = await api<{
+          assetId: string; fileName: string; contentType: string; sizeBytes: number;
+          createdAtUtc: string; version?: number | null; supersedesAssetId?: string | null;
+        }>(`/files/${deepLinkAssetId}`);
+        await loadCaseAsset({
+          assetId: details.assetId, fileName: details.fileName, contentType: details.contentType,
+          sizeBytes: details.sizeBytes, createdAtUtc: details.createdAtUtc,
+          version: details.version ?? null, supersedesAssetId: details.supersedesAssetId ?? null, role: null,
+        });
+      } catch (err) {
+        setError(err);
+      }
+    })();
+  }, [caseId, deepLinkAssetId, loadCaseAsset]);
+
 
   const dropFiles = useCallback((files: File[]) => {
     const models = files.filter((f) => isParsableModel(f.name));
@@ -1618,6 +1693,7 @@ export function StudioPage() {
       visuals[m.id] = {
         visible: m.visible, color: m.color, opacity: m.opacity, renderMode: m.renderMode,
         position: { ...m.position }, rotationY: m.rotationY, rotationX: m.rotationX,
+        quaternion: m.quaternion,
         scaleFactor: m.scaleFactor ?? 1, locked: !!m.locked, collectionId: m.collectionId ?? null,
       };
     }
@@ -1711,6 +1787,9 @@ export function StudioPage() {
       } else {
         setAlignPairs((prev) => [...prev, { s: stage, r: point }]);
         setAlignStage(null);
+        // A new pair invalidates the previously validated rigid transform.
+        setAlignResult(null);
+        setDeviation(null);
       }
       return;
     }
@@ -1973,6 +2052,7 @@ export function StudioPage() {
       id: m.id, geometry: m.geometry, visible: compare === 'overlay' ? true : m.visible,
       color: m.color, opacity: m.opacity, renderMode: m.renderMode,
       position: m.position, rotationY: m.rotationY, rotationX: m.rotationX,
+      quaternion: m.quaternion,
       scale: m.scaleFactor ?? 1,
     }));
   }, [loadedModels, compare, selected?.id, overlayPick]);
@@ -2006,10 +2086,11 @@ export function StudioPage() {
     const faceCount = index ? Math.floor(index.length / 3) : Math.floor(pos.count / 3);
     const at = (f: number): [number, number, number] =>
       index ? [index[f * 3], index[f * 3 + 1], index[f * 3 + 2]] : [f * 3, f * 3 + 1, f * 3 + 2];
+    const topology = weldedTopology(selected.geometry);
     const closed = (diagnostics.boundaryEdges ?? 1) === 0;
     return {
       area: totalArea(pos, faceCount, at),
-      shells: shellCount(faceCount, at),
+      shells: topology ? shellCount(topology.faceCount, topology.indexOf) : shellCount(faceCount, at),
       volume: closed ? closedVolume(pos, faceCount, at) : null,
     };
   },
@@ -2299,7 +2380,12 @@ export function StudioPage() {
               />
             </div>
           ) : (
-            <StudioErrorBoundary fallback={t.viewerCrashed} title={t.threeDUnavailable} body={t.viewerKeepsWorking}>
+            <StudioErrorBoundary
+              fallback={t.viewerCrashed}
+              title={t.threeDUnavailable}
+              body={t.viewerKeepsWorking}
+              retryLabel={t.viewerRetry}
+            >
               <Suspense fallback={<Loading />}>
                 <div className="relative h-full w-full">
                   <ModelViewport
@@ -2344,7 +2430,7 @@ export function StudioPage() {
                       }
                       pushHistory();
                       setLoadedModels((prev) => prev.map((m) =>
-                        m.id === modelId ? { ...m, position: { ...position }, rotationY, rotationX } : m));
+                        m.id === modelId ? { ...m, position: { ...position }, rotationY, rotationX, quaternion: undefined } : m));
                     }}
                     onPickModel={(modelId) => {
                       if (modelId) {
@@ -2377,7 +2463,7 @@ export function StudioPage() {
                 <ViewerReadout
                   label={t.dwDimensions}
                   value={`${stats.dims.x.toFixed(1)} × ${stats.dims.y.toFixed(1)} × ${stats.dims.z.toFixed(1)}`}
-                  unit={t.modelUnits}
+                  unit={unitLabel(assumeMm, t.modelUnits)}
                 />
               ) : null}
             </div>
@@ -2993,11 +3079,9 @@ export function StudioPage() {
                     className="!min-h-[36px] !py-1 text-xs"
                     onClick={() => {
                       if (!selected) return;
-                      const geometry = selected.geometry;
-                      const index = geometry.getIndex();
-                      const arr = index?.array as ArrayLike<number> | undefined;
-                      const faces = arr ? Math.floor(arr.length / 3) : Math.floor((geometry.getAttribute('position') as THREE.BufferAttribute)?.count ?? 0 / 3);
-                      setComponents(connectedComponents(faces, (f) => (arr ? [arr[f * 3], arr[f * 3 + 1], arr[f * 3 + 2]] : [f * 3, f * 3 + 1, f * 3 + 2])));
+                      const topology = weldedTopology(selected.geometry);
+                      if (!topology) return;
+                      setComponents(connectedComponents(topology.faceCount, topology.indexOf));
                     }}
                   >
                     {t.analyzeComponents}
@@ -3168,6 +3252,10 @@ export function StudioPage() {
                       setPinMode(false);
                       setAreaMode(false);
                       setProbeMode(false);
+                      setLineMode(false);
+                      setLinePending([]);
+                      setAlignArmed(false);
+                      setAlignStage(null);
                       setProbe(null);
                       setPending([]);
                       if (mode !== 'off') setGizmo(null);
@@ -3184,6 +3272,10 @@ export function StudioPage() {
                     setMeasureMode('off');
                     setAreaMode(false);
                     setProbeMode(false);
+                    setLineMode(false);
+                    setLinePending([]);
+                    setAlignArmed(false);
+                    setAlignStage(null);
                     setProbe(null);
                     setPending([]);
                     if (!pinMode) setGizmo(null);
@@ -3199,6 +3291,10 @@ export function StudioPage() {
                     setMeasureMode('off');
                     setPinMode(false);
                     setProbeMode(false);
+                    setLineMode(false);
+                    setLinePending([]);
+                    setAlignArmed(false);
+                    setAlignStage(null);
                     setProbe(null);
                     setPending([]);
                     setAreaFaces([]);
@@ -3217,6 +3313,10 @@ export function StudioPage() {
                       setMeasureMode('off');
                       setPinMode(false);
                       setAreaMode(false);
+                      setLineMode(false);
+                      setLinePending([]);
+                      setAlignArmed(false);
+                      setAlignStage(null);
                       setPending([]);
                       setGizmo(null);
                     }
@@ -3680,7 +3780,7 @@ export function StudioPage() {
                       pushHistory();
                       setLoadedModels((prev) => prev.map((m) =>
                         m.id === selected.id
-                          ? { ...m, position: { x: 0, y: 0, z: 0 }, rotationY: 0, rotationX: 0 }
+                          ? { ...m, position: { x: 0, y: 0, z: 0 }, rotationY: 0, rotationX: 0, quaternion: undefined }
                           : m));
                     }}
                   >
@@ -3730,7 +3830,7 @@ export function StudioPage() {
                           const rad = (v * Math.PI) / 180;
                           setLoadedModels((prev) => prev.map((m) =>
                             m.id === selected.id
-                              ? axis === 'y' ? { ...m, rotationY: rad } : { ...m, rotationX: rad }
+                              ? { ...m, quaternion: undefined, ...(axis === 'y' ? { rotationY: rad } : { rotationX: rad }) }
                               : m));
                         }}
                         aria-label={`rotation ${axis}`}
@@ -3906,7 +4006,7 @@ export function StudioPage() {
                   <span className="w-20 shrink-0 st-mute">{t.alignSource}</span>
                   <select
                     value={alignSourceId}
-                    onChange={(e) => { setAlignSourceId(e.target.value); setAlignPairs([]); setAlignResult(null); setDeviation(null); }}
+                    onChange={(e) => { setAlignSourceId(e.target.value); setAlignPairs([]); setAlignResult(null); setDeviation(null); setAlignPre(null); }}
                     aria-label={t.alignSource}
                     className="min-h-[36px] flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
                   >
@@ -3920,7 +4020,7 @@ export function StudioPage() {
                   <span className="w-20 shrink-0 st-mute">{t.alignRef}</span>
                   <select
                     value={alignRefId}
-                    onChange={(e) => { setAlignRefId(e.target.value); setAlignPairs([]); setAlignResult(null); setDeviation(null); }}
+                    onChange={(e) => { setAlignRefId(e.target.value); setAlignPairs([]); setAlignResult(null); setDeviation(null); setAlignPre(null); }}
                     aria-label={t.alignRef}
                     className="min-h-[36px] flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
                   >
@@ -3936,7 +4036,23 @@ export function StudioPage() {
                       type="button"
                       className="!min-h-[36px] !py-1 text-xs"
                       aria-pressed={alignArmed}
-                      onClick={() => { setAlignArmed((v) => !v); setAlignStage(null); }}
+                      onClick={() => {
+                        setAlignArmed((v) => {
+                          const next = !v;
+                          if (next) {
+                            setAlignStage(null);
+                            setMeasureMode('off');
+                            setPinMode(false);
+                            setAreaMode(false);
+                            setProbeMode(false);
+                            setLineMode(false);
+                            setLinePending([]);
+                            setPending([]);
+                            setGizmo(null);
+                          }
+                          return next;
+                        });
+                      }}
                     >
                       {alignArmed ? t.alignStopPicking : t.alignPick}
                     </SecondaryButton>
@@ -3988,6 +4104,7 @@ export function StudioPage() {
                                     ...x,
                                     position: { x: alignResult.translation.x, y: alignResult.translation.y, z: alignResult.translation.z },
                                     quaternion: [q.x, q.y, q.z, q.w] as [number, number, number, number],
+                                    rotationY: 0, rotationX: 0,
                                   }
                                 : x));
                             }}
@@ -4035,7 +4152,31 @@ export function StudioPage() {
                               const sp = s.geometry.getAttribute('position') as THREE.BufferAttribute | undefined;
                               const rp = r.geometry.getAttribute('position') as THREE.BufferAttribute | undefined;
                               if (!sp || !rp) return;
-                              const d = sampledDeviation(sp.array as unknown as ArrayLike<number>, rp.array as unknown as ArrayLike<number>, 1500);
+                              // Deviation compares world-space geometry, applying each
+                              // model's current position/rotation/scale transform.
+                              const toWorld = (arr: ArrayLike<number>, m: LoadedModel) => {
+                                const q = m.quaternion
+                                  ? new THREE.Quaternion(m.quaternion[0], m.quaternion[1], m.quaternion[2], m.quaternion[3])
+                                  : new THREE.Quaternion().setFromEuler(new THREE.Euler(m.rotationX, m.rotationY, 0));
+                                const sc = m.scaleFactor ?? 1;
+                                const mat = new THREE.Matrix4().compose(
+                                  new THREE.Vector3(m.position.x, m.position.y, m.position.z),
+                                  q,
+                                  new THREE.Vector3(sc, sc, sc),
+                                );
+                                const out = new Float32Array(arr.length);
+                                const v = new THREE.Vector3();
+                                for (let i = 0; i + 2 < arr.length; i += 3) {
+                                  v.set(Number(arr[i]), Number(arr[i + 1]), Number(arr[i + 2])).applyMatrix4(mat);
+                                  out[i] = v.x; out[i + 1] = v.y; out[i + 2] = v.z;
+                                }
+                                return out;
+                              };
+                              const d = sampledDeviation(
+                                toWorld(sp.array as unknown as ArrayLike<number>, s),
+                                toWorld(rp.array as unknown as ArrayLike<number>, r),
+                                1500,
+                              );
                               setDeviation({ mean: d.mean, max: d.max, sampled: d.sampled, capped: d.capped });
                             }}
                           >
@@ -4162,6 +4303,11 @@ export function StudioPage() {
                   setLinePending([]);
                   setMeasureMode('off');
                   setPinMode(false);
+                  setAreaMode(false);
+                  setProbeMode(false);
+                  setAlignArmed(false);
+                  setAlignStage(null);
+                  setPending([]);
                 }}
               >
                 {t.lineTool}

@@ -12,7 +12,7 @@ import { resolvePortalCanApprove } from './portalApprovalAccess';
 import { Button, Empty, ErrorBox, Field, Pill, SecondaryButton, Section, Select, Skeleton, StatusText, TextInput } from '../components/ui';
 import { useApi } from '../components/useApi';
 import { formatCount, formatDateTime } from '../i18n/format';
-import { tx, useLang } from '../i18n/lang';
+import { tmLabel, tx, useLang } from '../i18n/lang';
 import type { Dict } from '../i18n/strings';
 
 type Tab = 'discussions' | 'files' | 'requests' | 'annotations' | 'approvals' | 'history';
@@ -299,7 +299,7 @@ function ParticipantsRow({ participants }: { participants: CollabParticipant[] }
         {participants.map((p, i) => (
           <li key={`${p.side}-${p.role}-${p.status}-${i}`}>
             <Pill tone={p.isMine ? 'info' : 'mute'}>
-              {sideLabel(t, p.side, p.isMine)} · {p.role} · <StatusText code={p.status} />
+              {sideLabel(t, p.side, p.isMine)} · <StatusText code={p.status} />
             </Pill>
           </li>
         ))}
@@ -344,7 +344,13 @@ function DiscussionsTab({
           <NewSessionForm caseId={caseId} portalFiles={portalFiles} onDone={() => { setShowNew(false); onRefresh(); }} onError={onError} />
         ) : null}
         {sessionsLoading && sessions.length === 0 ? <Skeleton lines={3} /> : null}
-        {sessionsError && sessions.length === 0 ? <ErrorBox error={sessionsError} onRetry={onRefresh} /> : null}
+        {sessionsError && sessions.length === 0 ? (
+          isForbidden(sessionsError) ? (
+            <p role="status" className="rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 text-xs st-mute">{t.collabNoApprovePermission}</p>
+          ) : (
+            <ErrorBox error={sessionsError} onRetry={onRefresh} />
+          )
+        ) : null}
         {sessions.length === 0 && !sessionsLoading && !sessionsError ? <Empty>{t.collabNoSessions}</Empty> : null}
         <ul className="flex flex-col gap-2" role="listbox" aria-label={t.collabTabDiscussions}>
           {sessions.map((s) => (
@@ -556,7 +562,7 @@ function SessionDetail({ sessionId, canWrite, onRefresh }: { sessionId: string; 
           {d.myStatus === 'Joined' && d.status === 'Open' && canWrite ? (
             <NewItemForm sessionId={sessionId} onDone={() => { detail.refresh(); onRefresh(); }} />
           ) : (
-            <p className="text-xs st-faint">{d.status !== 'Open' ? d.status : t.collabInvited}</p>
+            <p className="text-xs st-faint">{d.status !== 'Open' ? <StatusText code={d.status} /> : t.collabInvited}</p>
           )}
           <ul className="mt-2 flex flex-col gap-2">
             {d.items.map((i) => (
@@ -652,7 +658,7 @@ function NewItemForm({ sessionId, onDone }: { sessionId: string; onDone: () => v
       <div className="grid gap-2 sm:grid-cols-2">
         <Field label={t.collabCategory}>
           <Select value={category} onChange={(e) => setCategory(e.target.value)} aria-label={t.collabCategory}>
-            {ITEM_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+            {ITEM_CATEGORIES.map((c) => <option key={c} value={c}>{tmLabel(t, c)}</option>)}
           </Select>
         </Field>
         <Field label={t.collabTooth}>
@@ -839,11 +845,12 @@ function FilesTab({ files, loading, error, onRetry, caseId }: {
       const a = document.createElement('a');
       a.href = url; a.download = fileName;
       // Detached-anchor clicks are ignored by some browsers; attaching first
-      // makes the download work everywhere (notably Firefox).
+      // makes the download work everywhere (notably Firefox). Revoke deferred
+      // so Firefox finishes before the URL dies (cf. Portal.tsx pattern).
       document.body.appendChild(a);
       a.click();
       a.remove();
-      URL.revokeObjectURL(url);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (err) {
       setDlError(err);
     }
@@ -856,6 +863,13 @@ function FilesTab({ files, loading, error, onRetry, caseId }: {
     <div>
       <p className="mb-2 text-xs st-mute">{t.collabFilesHint}</p>
       {dlError ? <div className="mb-2"><ErrorBox error={dlError} /></div> : null}
+      {error && files.length === 0 ? (
+        isForbidden(error) ? (
+          <p role="status" className="rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 text-xs st-mute">{t.collabNoApprovePermission}</p>
+        ) : (
+          <div className="mb-2"><ErrorBox error={error} onRetry={onRetry} /></div>
+        )
+      ) : null}
       {files.length === 0 ? <Empty>{t.collabEmpty}</Empty> : null}
       <ul className="flex flex-col gap-2">
         {files.map((f) => (
@@ -891,7 +905,12 @@ function RequestsTab({ tickets, loading, error, onRetry, caseId, canWrite, onRef
   }, [tickets.length]);
 
   if (loading && tickets.length === 0) return <Skeleton lines={3} />;
-  if (error && tickets.length === 0) return <ErrorBox error={error} onRetry={onRetry} />;
+  if (error && tickets.length === 0) {
+    if (isForbidden(error)) {
+      return <p role="status" className="rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 text-xs st-mute">{t.collabNoApprovePermission}</p>;
+    }
+    return <ErrorBox error={error} onRetry={onRetry} />;
+  }
 
   return (
     <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
@@ -973,12 +992,12 @@ function NewTicketForm({ caseId, onDone }: { caseId: string; onDone: () => void 
       <div className="grid gap-2 sm:grid-cols-2">
         <Field label={t.collabTicketCategory}>
           <Select value={category} onChange={(e) => setCategory(e.target.value)} aria-label={t.collabTicketCategory}>
-            {['Request', 'Complaint', 'Correction', 'DeliveryFollowUp'].map((c) => <option key={c} value={c}>{c}</option>)}
+            {['Request', 'Complaint', 'Correction', 'DeliveryFollowUp'].map((c) => <option key={c} value={c}>{(t as unknown as Record<string, string>)[`cat${c}`] ?? c}</option>)}
           </Select>
         </Field>
         <Field label={t.collabTicketPriority}>
           <Select value={priority} onChange={(e) => setPriority(e.target.value)} aria-label={t.collabTicketPriority}>
-            {['Normal', 'Rush'].map((c) => <option key={c} value={c}>{c}</option>)}
+            {(['Normal', 'Rush'] as const).map((c) => <option key={c} value={c}>{c === 'Normal' ? t.normal : t.rush}</option>)}
           </Select>
         </Field>
       </div>
@@ -1138,7 +1157,7 @@ function AnnotationsTab({ caseId, canWrite, sessions, onRefresh }: {
     setBusy(true); setError(null);
     try {
       await api(`/portal/collaboration/annotations/${id}/${reopen ? 'reopen' : 'resolve'}`, {
-        method: 'POST', body: JSON.stringify({ note: reopen ? null : 'Verified against the shared file.' }),
+        method: 'POST', body: JSON.stringify({ note: null }),
       });
       list.refresh(); onRefresh();
     } catch (err) {
@@ -1240,7 +1259,13 @@ function AnnotationsTab({ caseId, canWrite, sessions, onRefresh }: {
       </div>
       <div className="min-w-0">
         {list.loading && !list.data ? <Skeleton lines={3} /> : null}
-        {list.error && !list.data ? <ErrorBox error={list.error} onRetry={list.refresh} /> : null}
+        {list.error && !list.data ? (
+          isForbidden(list.error) ? (
+            <p role="status" className="rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 text-xs st-mute">{t.collabNoApprovePermission}</p>
+          ) : (
+            <ErrorBox error={list.error} onRetry={list.refresh} />
+          )
+        ) : null}
         {annotations.length === 0 && !list.loading ? <Empty>{t.collabNoAnnotations}</Empty> : null}
         <ol className="flex flex-col gap-2">
           {annotations.map((a, i) => {
@@ -1432,7 +1457,12 @@ function HistoryTab({ items, loading, error, onRetry }: {
 }) {
   const { t, lang } = useLang();
   if (loading && items.length === 0) return <Skeleton lines={4} />;
-  if (error && items.length === 0) return <ErrorBox error={error} onRetry={onRetry} />;
+  if (error && items.length === 0) {
+    if (isForbidden(error)) {
+      return <p role="status" className="rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 text-xs st-mute">{t.collabNoApprovePermission}</p>;
+    }
+    return <ErrorBox error={error} onRetry={onRetry} />;
+  }
 
   return (
     <div>

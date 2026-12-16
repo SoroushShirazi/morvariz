@@ -2,9 +2,7 @@
 // a task from the case screen, record a passing QC inspection, and verify persistence + history.
 
 import { expect, test } from './error-telemetry';
-import { readdir, readFile } from 'node:fs/promises';
-import path from 'node:path';
-import { getInboxDir, loginUI, loginWithRetry, seedOrg } from './helpers';
+import { loginUI, loginWithRetry, seedOrg, waitForInboxFileMatching } from './helpers';
 
 const API = (process.env.E2E_API_URL ?? 'http://127.0.0.1:5199/api/v1');
 
@@ -184,7 +182,7 @@ test('QC fail without reason is rejected; rework loop preserves history', async 
   await page.getByRole('button', { name: 'Create rework task' }).click();
   const reworkRow = page.locator('li', { hasText: 'Rework:' }).first();
   await expect(reworkRow).toBeVisible();
-  await reworkRow.getByText('Manage task', { exact: true }).click();
+  await reworkRow.getByText('Assignment and options', { exact: true }).click();
   await reworkRow.getByLabel(/Reassign:/).selectOption({ index: 1 });
   await reworkRow.getByRole('button', { name: 'Start' }).click();
   await expect(reworkRow.getByText('In progress')).toBeVisible();
@@ -200,9 +198,9 @@ test('QC fail without reason is rejected; rework loop preserves history', async 
   await expect(prodSection.getByText('Rechecked after rework.', { exact: true })).toBeVisible();
   await expect(prodSection.getByText('Open margin on distal.', { exact: true })).toBeVisible();
 
-  // The case history records the whole loop.
-  await expect(page.getByText(/case\.qc-failed/).first()).toBeVisible();
-  await expect(page.getByText(/case\.rework-created/).first()).toBeVisible();
+  // The case history records the whole loop (localized action labels).
+  await expect(page.getByText(/Failed inspection recorded/i).first()).toBeVisible();
+  await expect(page.getByText(/Rework task created/i).first()).toBeVisible();
 
   await page.reload();
   const prodSectionAfter = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Production' }) });
@@ -240,15 +238,11 @@ test('skill-gated assignment rejects unskilled members and clears cleanly', asyn
     email: string,
     marker: string,
   ): Promise<string> {
-    const inbox = await getInboxDir(request);
-    const files = (await readdir(inbox)).filter((f) => f.startsWith(prefix)).sort();
-    for (let i = files.length - 1; i >= 0; i--) {
-      const text = await readFile(path.join(inbox, files[i]), 'utf8');
-      if (!text.includes(`To: ${email}`)) continue;
-      const match = new RegExp(`${marker}: (\\S+)`).exec(text);
-      if (match) return match[1];
-    }
-    throw new Error(`No ${prefix} token for ${email}`);
+    const { text } = await waitForInboxFileMatching(request, (name, body) =>
+      name.startsWith(prefix) && body.includes(`To: ${email}`) ? body : null);
+    const match = new RegExp(`${marker}: (\\S+)`).exec(text);
+    if (!match) throw new Error(`No ${marker} token for ${email}`);
+    return match[1];
   }
   await request.post(`${API}/auth/email/confirm`, {
     data: { userId: registered.userId, token: await inboxToken(request, 'confirm-', memberEmail, 'Token') },
@@ -281,7 +275,7 @@ test('skill-gated assignment rejects unskilled members and clears cleanly', asyn
   await expect(taskRow.getByText('Required skill: Ceramic layering')).toBeVisible({ timeout: 15000 });
 
   // Reassigning the unskilled member surfaces the localized validation alert; nothing changes.
-  await taskRow.getByText('Manage task', { exact: true }).click();
+  await taskRow.getByText('Assignment and options', { exact: true }).click();
   await taskRow.getByLabel(/Reassign:/).selectOption(plainId);
   await expect(taskSection.getByRole('alert')).toBeVisible({ timeout: 15000 });
   const afterReject = (await (

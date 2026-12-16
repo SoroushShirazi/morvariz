@@ -139,7 +139,8 @@ public sealed class CommercialService(
         var today = DateOnly.FromDateTime(clock.UtcNow.UtcDateTime);
         var previewLines = new List<CaseInvoicePreviewLine>();
         string? currency = null;
-        decimal subtotal = 0m;
+        decimal listTotal = 0m;
+        decimal payableTotal = 0m;
         foreach (var line in lines)
         {
             var quote = await EvaluateAsync(ctx, line.CatalogItemId, kase.ClinicId, line.Quantity, today, ct);
@@ -155,12 +156,13 @@ public sealed class CommercialService(
                 line.CaseLineId, line.CatalogItemId, q.ItemCode,
                 $"{line.SnapshotItemName ?? q.ItemCode} - tooth {line.Tooth} - shade {line.Shade}",
                 line.Quantity, q.UnitPrice, q.Source, q.SourceId, q.LineTotal));
-            subtotal += q.LineTotal;
+            listTotal += q.ListAmount;
+            payableTotal += q.LineTotal;
         }
         var clinic = await clinics.GetAsync(kase.ClinicId, ct);
         return Result<CaseInvoicePreview>.Ok(new CaseInvoicePreview(
             caseId, kase.CaseNumber, kase.ClinicId, clinic?.Name, currency ?? "USD",
-            subtotal, 0m, clock.UtcNow, true, previewLines,
+            listTotal, listTotal - payableTotal, clock.UtcNow, true, previewLines,
             "Estimate only: live commercial configuration. Issued invoices use accept-time case snapshots."));
     }
 

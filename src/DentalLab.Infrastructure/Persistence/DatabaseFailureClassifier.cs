@@ -25,6 +25,8 @@ public enum DatabaseFailureKind
 public static class DatabaseFailureClassifier
 {
     // SQL Server error numbers that genuinely mean "the database is unavailable right now".
+    // Note: 1205 (deadlock victim) lives only in Conflicts below — it is transient
+    // contention retried as a conflict, never an outage.
     private static readonly HashSet<int> Unavailable = new()
     {
         -1,     // connection-level failure
@@ -32,7 +34,6 @@ public static class DatabaseFailureClassifier
         53,     // network path not found
         64,     // connection reset
         233,    // connection init failure
-        1205,   // deadlock victim — transient contention, treated as conflict below
         4060,   // cannot open database
         40197,  // service error (failover)
         40501,  // service busy

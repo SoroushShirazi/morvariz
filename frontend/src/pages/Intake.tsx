@@ -8,6 +8,7 @@ import { Link, useParams, useSearchParams } from 'react-router';
 import { api, apiDownload } from '../api/client';
 import { formatDate, formatDateTime } from '../i18n/format';
 import { useLang } from '../i18n/lang';
+import { isValidFdiTooth } from '../utils/tooth';
 import type { Dict } from '../i18n/strings';
 import { Button } from '@/components/ui/button';
 import {
@@ -56,7 +57,7 @@ interface IntakeDetail {
   documents: IntakeDocument[]; candidates: IntakeCandidate[]; findings: IntakeFinding[];
   clarifications: IntakeClarification[]; duplicates: IntakeDuplicate[];
   reviewStatus: string; lastProcessedAtUtc?: string | null;
-  permissions: { canReview: boolean; canAccept: boolean; canClarify: boolean; canViewAssets: boolean };
+  permissions: { canReview: boolean; canAccept: boolean; canClarify: boolean; canViewAssets: boolean; canDownloadAssets?: boolean };
 }
 interface IntakeQueueItem {
   caseId: string; caseNumber: string; clinicName: string; patientRef: string; status: string;
@@ -626,7 +627,8 @@ function IntakeDetailPage({ caseId }: { caseId: string }) {
   const d = detail.data;
   const review = reviewPill(t, d.reviewStatus);
   const editable = d.permissions.canReview && d.case.status === 'Submitted';
-  const canAccept = d.permissions.canAccept;
+  const canAccept = d.permissions.canAccept && d.case.status === 'Submitted';
+  const canPreview = d.permissions.canDownloadAssets === true;
   const openCandidates = d.candidates.filter((c) => c.status !== 'Rejected');
   const linesDirty = lines.length !== d.lines.length
     || lines.some((line, index) => !lineMatches(line, d.lines[index]));
@@ -731,9 +733,11 @@ function IntakeDetailPage({ caseId }: { caseId: string }) {
                       </div>
                       <div className="mt-1.5 flex items-center justify-between gap-2">
                         <p className="min-w-0 truncate text-[10px] st-faint">{doc.extractionMethod}</p>
-                        <SecondaryButton type="button" className="!min-h-[32px] !py-0.5 text-[11px]" onClick={() => void openDocument(doc)}>
-                          {t.inPreview}
-                        </SecondaryButton>
+                        {canPreview ? (
+                          <SecondaryButton type="button" className="!min-h-[32px] !py-0.5 text-[11px]" onClick={() => void openDocument(doc)}>
+                            {t.inPreview}
+                          </SecondaryButton>
+                        ) : null}
                       </div>
                     </li>
                   ))}
@@ -811,7 +815,34 @@ function IntakeDetailPage({ caseId }: { caseId: string }) {
 
             <Section title={t.inSubmittedLines} hint={`${lines.length}`}>
               {lines.length === 0 ? <Empty /> : (
-              <div className="overflow-x-auto">
+              <>
+              <ul className="flex flex-col gap-2 md:hidden">
+                {lines.map((line, i) => (
+                  <li key={line.caseLineId || i} className="rounded-[var(--r-md)] border border-[var(--border)] p-3" aria-label={`${t.tooth} ${i + 1}`}>
+                    <p className="text-sm font-semibold">{line.snapshotItemCode ? `${line.snapshotItemCode} · ` : ''}{line.snapshotItemName ?? line.catalogItemId.slice(0, 8)}</p>
+                    <div className="mt-2 grid grid-cols-2 gap-2">
+                      <Field label={t.tooth}>
+                        <TextInput value={line.tooth} disabled={!editable} maxLength={8} className="tnum min-h-[44px]" dir="ltr" aria-label={`${t.tooth} ${i + 1}`} aria-invalid={line.tooth && !isValidFdiTooth(line.tooth) ? true : undefined} onChange={(e) => setLines((prev) => prev.map((x, j) => j === i ? { ...x, tooth: e.target.value } : x))} />
+                      </Field>
+                      <Field label={t.shade}>
+                        <TextInput value={line.shade} disabled={!editable} maxLength={50} className="min-h-[44px]" dir="ltr" aria-label={`${t.shade} ${i + 1}`} onChange={(e) => setLines((prev) => prev.map((x, j) => j === i ? { ...x, shade: e.target.value } : x))} />
+                      </Field>
+                      <Field label={t.material}>
+                        <TextInput value={line.material ?? ''} disabled={!editable} maxLength={100} className="min-h-[44px]" dir="ltr" aria-label={`${t.material} ${i + 1}`} onChange={(e) => setLines((prev) => prev.map((x, j) => j === i ? { ...x, material: e.target.value } : x))} />
+                      </Field>
+                      <Field label={t.quantity}>
+                        <TextInput type="number" min={1} max={32} value={line.quantity} disabled={!editable} className="tnum min-h-[44px]" dir="ltr" aria-label={`${t.quantity} ${i + 1}`} onChange={(e) => setLines((prev) => prev.map((x, j) => j === i ? { ...x, quantity: Math.min(32, Math.max(1, Math.trunc(Number(e.target.value)) || 1)) } : x))} />
+                      </Field>
+                    </div>
+                    <div className="mt-2">
+                      <Field label={t.note}>
+                        <TextInput value={line.notes ?? ''} disabled={!editable} maxLength={2000} className="min-h-[44px]" dir="auto" aria-label={`${t.note} ${i + 1}`} onChange={(e) => setLines((prev) => prev.map((x, j) => j === i ? { ...x, notes: e.target.value } : x))} />
+                      </Field>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div className="hidden overflow-x-auto md:block">
                 <table className="w-full min-w-[600px] text-xs" aria-label={t.inSubmittedLines}>
                   <thead>
                     <tr className="border-b border-[var(--border)] text-start st-faint">
@@ -827,16 +858,17 @@ function IntakeDetailPage({ caseId }: { caseId: string }) {
                     {lines.map((line, i) => (
                       <tr key={line.caseLineId || i} className="border-b border-[var(--border)] last:border-0">
                         <td className="py-1.5">{line.snapshotItemCode ? `${line.snapshotItemCode} · ` : ''}{line.snapshotItemName ?? line.catalogItemId.slice(0, 8)}</td>
-                        <td className="py-1.5 pe-1.5"><TextInput value={line.tooth} disabled={!editable} maxLength={8} className="tnum !min-h-[34px] !py-0.5" dir="ltr" aria-label={`${t.tooth} ${i + 1}`} onChange={(e) => setLines((prev) => prev.map((x, j) => j === i ? { ...x, tooth: e.target.value } : x))} /></td>
-                        <td className="py-1.5 pe-1.5"><TextInput value={line.shade} disabled={!editable} maxLength={50} className="!min-h-[34px] !py-0.5" dir="ltr" aria-label={`${t.shade} ${i + 1}`} onChange={(e) => setLines((prev) => prev.map((x, j) => j === i ? { ...x, shade: e.target.value } : x))} /></td>
-                        <td className="py-1.5 pe-1.5"><TextInput value={line.material ?? ''} disabled={!editable} maxLength={100} className="!min-h-[34px] !py-0.5" dir="ltr" aria-label={`${t.material} ${i + 1}`} onChange={(e) => setLines((prev) => prev.map((x, j) => j === i ? { ...x, material: e.target.value } : x))} /></td>
-                        <td className="py-1.5 pe-1.5"><TextInput type="number" min={1} max={32} value={line.quantity} disabled={!editable} className="tnum !min-h-[34px] !w-20 !py-0.5" dir="ltr" aria-label={`${t.quantity} ${i + 1}`} onChange={(e) => setLines((prev) => prev.map((x, j) => j === i ? { ...x, quantity: Math.min(32, Math.max(1, Math.trunc(Number(e.target.value)) || 1)) } : x))} /></td>
-                        <td className="py-1.5 pe-1.5"><TextInput value={line.notes ?? ''} disabled={!editable} maxLength={2000} className="!min-h-[34px] !py-0.5" dir="auto" aria-label={`${t.note} ${i + 1}`} onChange={(e) => setLines((prev) => prev.map((x, j) => j === i ? { ...x, notes: e.target.value } : x))} /></td>
+                        <td className="py-1.5 pe-1.5"><TextInput value={line.tooth} disabled={!editable} maxLength={8} className="tnum min-h-[44px]" dir="ltr" aria-label={`${t.tooth} ${i + 1}`} aria-invalid={line.tooth && !isValidFdiTooth(line.tooth) ? true : undefined} onChange={(e) => setLines((prev) => prev.map((x, j) => j === i ? { ...x, tooth: e.target.value } : x))} /></td>
+                        <td className="py-1.5 pe-1.5"><TextInput value={line.shade} disabled={!editable} maxLength={50} className="min-h-[44px]" dir="ltr" aria-label={`${t.shade} ${i + 1}`} onChange={(e) => setLines((prev) => prev.map((x, j) => j === i ? { ...x, shade: e.target.value } : x))} /></td>
+                        <td className="py-1.5 pe-1.5"><TextInput value={line.material ?? ''} disabled={!editable} maxLength={100} className="min-h-[44px]" dir="ltr" aria-label={`${t.material} ${i + 1}`} onChange={(e) => setLines((prev) => prev.map((x, j) => j === i ? { ...x, material: e.target.value } : x))} /></td>
+                        <td className="py-1.5 pe-1.5"><TextInput type="number" min={1} max={32} value={line.quantity} disabled={!editable} className="tnum min-h-[44px] !w-20" dir="ltr" aria-label={`${t.quantity} ${i + 1}`} onChange={(e) => setLines((prev) => prev.map((x, j) => j === i ? { ...x, quantity: Math.min(32, Math.max(1, Math.trunc(Number(e.target.value)) || 1)) } : x))} /></td>
+                        <td className="py-1.5 pe-1.5"><TextInput value={line.notes ?? ''} disabled={!editable} maxLength={2000} className="min-h-[44px]" dir="auto" aria-label={`${t.note} ${i + 1}`} onChange={(e) => setLines((prev) => prev.map((x, j) => j === i ? { ...x, notes: e.target.value } : x))} /></td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
+              </>
               )}
               {editable ? (
                 <div className="mt-3 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-2.5">
@@ -899,27 +931,27 @@ function IntakeDetailPage({ caseId }: { caseId: string }) {
 
                       {editable && c.fieldKey === 'unmapped' ? (
                         <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                          <SecondaryButton type="button" disabled={busy} className="!min-h-[32px] !py-0.5 text-[11px]" onClick={() => void reviewCandidate(c, 'reject')}>{t.inReject}</SecondaryButton>
+                          <SecondaryButton type="button" disabled={busy} className="min-h-[44px] !py-1 text-xs" onClick={() => void reviewCandidate(c, 'reject')}>{t.inReject}</SecondaryButton>
                           <p className="text-[10px] st-mute">{t.inUnmappedNote}</p>
                         </div>
                       ) : editable ? (
                         <div className="mt-2 flex flex-wrap items-center gap-1.5">
                           <Button
                             type="button"
-                            size="sm"
                             disabled={busy}
+                            className="min-h-[44px]"
                             onClick={() => void reviewCandidate(c, 'confirm')}
                           >
                             <CheckIcon className="size-3.5" />
                             {t.inConfirm}
                           </Button>
-                          <SecondaryButton type="button" disabled={busy} className="!min-h-[32px] !py-0.5 text-[11px]" onClick={() => { setCorrecting(c.candidateId); setCorrection(c.proposedValue ?? ''); }}>{t.inCorrect}</SecondaryButton>
-                          <SecondaryButton type="button" disabled={busy} className="!min-h-[32px] !py-0.5 text-[11px]" onClick={() => void reviewCandidate(c, 'unknown')}>{t.inUnknown}</SecondaryButton>
-                          <SecondaryButton type="button" disabled={busy} className="!min-h-[32px] !py-0.5 text-[11px]" onClick={() => void reviewCandidate(c, 'reject')}>{t.inReject}</SecondaryButton>
+                          <SecondaryButton type="button" disabled={busy} className="min-h-[44px] !py-1 text-xs" onClick={() => { setCorrecting(c.candidateId); setCorrection(c.proposedValue ?? ''); }}>{t.inCorrect}</SecondaryButton>
+                          <SecondaryButton type="button" disabled={busy} className="min-h-[44px] !py-1 text-xs" onClick={() => void reviewCandidate(c, 'unknown')}>{t.inUnknown}</SecondaryButton>
+                          <SecondaryButton type="button" disabled={busy} className="min-h-[44px] !py-1 text-xs" onClick={() => void reviewCandidate(c, 'reject')}>{t.inReject}</SecondaryButton>
                           {correcting === c.candidateId ? (
                             <span className="flex w-full items-center gap-1.5">
-                              <TextInput value={correction} onChange={(e) => setCorrection(e.target.value)} maxLength={300} className="!min-h-[34px] flex-1 !py-0.5" dir="auto" aria-label={t.inCorrect} />
-                              <Button type="button" size="sm" disabled={busy || !correction.trim()} onClick={() => void reviewCandidate(c, 'correct', correction.trim())}>{t.inSaveCorrection}</Button>
+                              <TextInput value={correction} onChange={(e) => setCorrection(e.target.value)} maxLength={300} className="min-h-[44px] flex-1" dir="auto" aria-label={`${fieldLabel(t, c.fieldKey)} – ${t.inCorrect}`} />
+                              <Button type="button" className="min-h-[44px]" disabled={busy || !correction.trim()} onClick={() => void reviewCandidate(c, 'correct', correction.trim())}>{t.inSaveCorrection}</Button>
                             </span>
                           ) : null}
                         </div>
@@ -1011,6 +1043,18 @@ function IntakeDetailPage({ caseId }: { caseId: string }) {
           </aside>
         </div>
       </div>
+      {editable || canAccept ? (
+        <div className="sticky bottom-0 z-20 mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface)]/95 px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[var(--shadow-2)]">
+          <p className="min-w-0 flex-1 text-xs st-mute">
+            {hasPendingChanges ? t.inApplyHint : acceptBlocked ? t.inAcceptBlocked : t.inNothingToApply}
+          </p>
+          <span className="flex flex-wrap items-center gap-2">
+            {editable ? <Button type="button" disabled={busy || !canApply} onClick={() => void apply()}>{t.inApply}</Button> : null}
+            {canAccept ? <Button type="button" disabled={busy || acceptBlocked} onClick={() => setAcceptOpen(true)}>{t.inAccept}</Button> : null}
+            {canAccept ? <SecondaryButton type="button" disabled={busy} onClick={() => setRejectOpen(true)}>{t.inRejectIntake}</SecondaryButton> : null}
+          </span>
+        </div>
+      ) : null}
 
       {preview ? <FilePreviewDialog file={preview} onClose={() => { URL.revokeObjectURL(preview.url); setPreview(null); }} /> : null}
 

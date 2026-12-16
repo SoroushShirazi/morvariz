@@ -20,6 +20,7 @@ import { Dialog, FwdArrow, Popover, PopoverItem, SegmentedControl, TextInput } f
 import { Avatar, avatarInitials } from './ui/avatar';
 import { Star as StarLucide, Type as TypeLucide } from 'lucide-react';
 import { LoadingScreen } from './ui/loading-screen';
+import { RouteErrorBoundary } from './RouteErrorBoundary';
 import {
   Breadcrumb,
   BreadcrumbEllipsis,
@@ -56,6 +57,7 @@ const icons: Record<NavLabelKey, string> = {
   ops: 'M10 3.5a6.5 6.5 0 1 0 3.8 11.8M10 7.5V10l2.5 2.5',
   release: 'M10 3.5 4 6v5c0 4 2.5 6.3 6 7 3.5-.7 6-3 6-7V6l-6-2.5ZM8.5 10.5l1.8 1.8 3.2-3.6',
   studio: 'M10 2.8 17 6.5v7L10 17.2 3 13.5v-7L10 2.8ZM3 6.5l7 3.7 7-3.7M10 10.2v7',
+  studioHome: 'M3 3.5h6v5H3v-5Zm8 0h6v3h-6v-3ZM3 10.5h6v6H3v-6Zm8-2h6v8h-6v-8Z',
   clinics: 'M4 16.5V8l6-4.5L16 8v8.5M4 16.5h12M8 16.5v-5h4v5',
   customers: 'M7 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm6.5 8.5c-.4-2.6-2-4.2-4.6-4.8M4 16.5c.4-2.2 1.8-3.8 3.9-4.3M14.5 7.5h3M16 6v3',
   cases: 'M4 4.5h12v11H4zM7 8.5h6M7 11.5h6M7 14.5h3.5',
@@ -148,7 +150,7 @@ const NAV_GROUPS: NavGroup[] = [
   { id: 'cases', titleKey: 'navGroupCases', keys: ['cases', 'intake', 'clinics', 'customers', 'queue', 'desk', 'catalog'] },
   { id: 'production', titleKey: 'navGroupProduction', keys: ['production', 'execution', 'controlTower', 'scheduling', 'workflows', 'tasks', 'workflow', 'forecasting', 'cadcam', 'equipment', 'shipments', 'inventory', 'procurement'] },
   { id: 'commercial', titleKey: 'navGroupCommercial', keys: ['commercial', 'priceLists', 'finance', 'subscription', 'reports'] },
-  { id: 'digital', titleKey: 'navGroupDigital', keys: ['studio', 'assets', 'documents', 'quality', 'qualityCenter', 'qualityIntelligence'] },
+  { id: 'digital', titleKey: 'navGroupDigital', keys: ['studioHome', 'studio', 'assets', 'documents', 'quality', 'qualityCenter', 'qualityIntelligence'] },
   { id: 'knowledge', titleKey: 'navGroupKnowledge', keys: ['knowledge', 'knowledgeAssistant', 'integrations', 'partners', 'analytics'] },
   { id: 'organization', titleKey: 'navGroupOrganization', keys: ['members', 'roles', 'invitations', 'branches', 'orgStructure', 'branding', 'enterprise', 'academy'] },
   { id: 'governance', titleKey: 'navGroupGovernance', keys: ['audit', 'records', 'ops', 'release', 'exceptions', 'imports', 'notifications', 'account'] },
@@ -171,6 +173,7 @@ const NAV_LABEL_KEYS: Record<NavLabelKey, string> = {
   ops: 'ops',
   release: 'release',
   studio: 'studio',
+  studioHome: 'studioHome',
   clinics: 'clinics',
   customers: 'cust_accounts',
   catalog: 'catalog',
@@ -246,6 +249,7 @@ function routeKeyOf(pathname: string): string {
   if (slug === 'control-tower') return 'controlTower';
   if (slug === 'customer-accounts') return 'customers';
   if (slug === 'org-structure') return 'orgStructure';
+  if (slug === 'studio-home') return 'studioHome';
   if (slug === 'workflow-instances') return 'workflows';
   return slug;
 }
@@ -420,6 +424,7 @@ export function AppShell() {
       { key: 'assets', to: `${base}/assets` },
       { key: 'documents', to: `${base}/documents` },
       { key: 'studio', to: `${base}/studio` },
+      { key: 'studioHome', to: `${base}/studio-home` },
       { key: 'branding', to: `${base}/branding` },
       { key: 'account', to: `${base}/account` },
     ],
@@ -695,12 +700,16 @@ export function AppShell() {
   // nav stayed tabbable behind the modal drawer.
   useEffect(() => {
     if (typeof document === 'undefined') return;
-    if (!drawer) return;
-    const nodes = ['main-content', 'app-sidebar', 'app-topbar', 'app-topbar-mobile', 'app-bottomnav']
-      .map((id) => document.getElementById(id))
+    const selectors = [
+      '#main-content', '#app-sidebar', '#app-topbar', '#app-topbar-mobile', '#app-bottomnav',
+      '[data-shell-topbar]', '[data-shell-mobile-header]', '[data-shell-bottom-nav]',
+    ];
+    const targets = [...new Set(selectors.map((s) => document.querySelector(s)))]
       .filter((el): el is HTMLElement => el !== null);
-    nodes.forEach((el) => el.setAttribute('inert', ''));
-    return () => nodes.forEach((el) => el.removeAttribute('inert'));
+    if (targets.length === 0) return;
+    if (drawer) targets.forEach((el) => el.setAttribute('inert', ''));
+    else targets.forEach((el) => el.removeAttribute('inert'));
+    return () => targets.forEach((el) => el.removeAttribute('inert'));
   }, [drawer]);
 
   // Per-route document title: 102 routes otherwise share one tab title, which
@@ -749,7 +758,8 @@ export function AppShell() {
           {t.skipToContent}
         </a>
         {/* Mobile top bar */}
-        <header id="app-topbar-mobile" className="flex items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface)] px-3 py-2 lg:hidden">
+        <header id="app-topbar-mobile" data-shell-mobile-header className="flex flex-col gap-1 border-b border-[var(--border)] bg-[var(--surface)] px-3 py-2 lg:hidden">
+          <div className="flex items-center justify-between gap-2">
           <span className="flex min-w-0 items-center gap-2">
             {/* Tablet (md..lg): expand-on-demand drawer trigger. Mobile uses
                 the bottom-nav More button; desktop needs no trigger. */}
@@ -793,6 +803,19 @@ export function AppShell() {
               }}
             >
               <Icon d={PALETTE_PATH} />
+            </button>
+          </div>
+          </div>
+          <div className="flex min-w-0 items-center justify-between gap-2">
+            <p className="min-w-0 truncate text-xs font-semibold st-mute" aria-current="page">{labels[activeRouteKey as NavLabelKey] ?? t.appName}</p>
+            <button
+              type="button"
+              onClick={() => setPalette(true)}
+              aria-label={t.searchPlaceholder}
+              title={t.searchPlaceholder}
+              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[var(--r-sm)] border border-[var(--border)] px-2 text-xs st-mute hover:border-[var(--accent)] hover:text-[var(--ink)]"
+            >
+              <Icon d="M9 4a5 5 0 1 0 3.4 8.7L16 16.3" />
             </button>
           </div>
         </header>
@@ -842,10 +865,13 @@ export function AppShell() {
                   transition={reduceMotion ? { duration: 0 } : { duration: 0.15, ease: [0.2, 0.7, 0.3, 1] }}
                   className="min-w-0"
                 >
-                  {/* Route-level Suspense: pages are lazy (App.tsx), so the
-                      shell keeps its sidebar/topbar while a page chunk loads
-                      instead of flashing a full-window spinner. */}
-                  <Suspense fallback={<LoadingScreen variant="route" />}>{outlet}</Suspense>
+                  {/* Route-level Suspense + boundary: pages are lazy (App.tsx),
+                      so the shell keeps its sidebar/topbar while a page chunk
+                      loads or a page crashes, instead of flashing a full-window
+                      spinner or unmounting navigation. */}
+                  <RouteErrorBoundary>
+                    <Suspense fallback={<LoadingScreen variant="route" />}>{outlet}</Suspense>
+                  </RouteErrorBoundary>
                 </motion.div>
               </AnimatePresence>
             </main>
@@ -855,7 +881,8 @@ export function AppShell() {
         {/* Mobile bottom nav: Home · Members · Studio · More */}
         <nav
           id="app-bottomnav"
-          aria-label={t.navPrimary}
+          data-shell-bottom-nav
+          aria-label={t.navMobile}
           className="fixed inset-x-0 bottom-0 z-[var(--z-nav)] flex border-t border-[var(--border)] bg-[var(--surface)] md:hidden"
           style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
         >
@@ -900,7 +927,7 @@ export function AppShell() {
                 className="shell-side absolute inset-y-0 start-0 flex w-80 max-w-[88vw] flex-col overflow-auto bg-[var(--side-bg)] p-4"
                 role="dialog"
                 aria-modal="true"
-                aria-label={t.more}
+                aria-label={t.navMobile}
                 ref={drawerPanelRef}
                 onKeyDown={onDrawerKeyDown}
                 onClick={(e) => e.stopPropagation()}
@@ -1004,7 +1031,7 @@ function NotificationBell({ onAction }: { onAction?: () => void }) {
             <path d="M10 2.8a4.2 4.2 0 0 0-4.2 4.2c0 3.5-1.4 4.6-1.4 4.6h11.2s-1.4-1.1-1.4-4.6A4.2 4.2 0 0 0 10 2.8ZM8.2 14.5a1.9 1.9 0 0 0 3.6 0" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           {count > 0 ? (
-            <span className="tnum absolute -end-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--err)] px-1 text-[0.625rem] font-bold text-white">
+            <span className="tnum absolute -end-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--err)] px-1 text-[0.625rem] font-bold text-[var(--on-err)]">
               {count > 99 ? '99+' : count}
             </span>
           ) : null}
@@ -1467,8 +1494,8 @@ function TopBar({ onCommand, section, t, labels, base, orgName, role, accountTo,
   const collapsed = crumbs.length > MAX_CRUMBS;
   const visible = collapsed ? [crumbs[0], ...crumbs.slice(-2)] : crumbs;
   return (
-    <div id="app-topbar" className="sticky top-0 z-30 hidden border-b border-[var(--border)] bg-[var(--surface)] md:block">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-6 py-2.5 lg:px-8">
+    <div id="app-topbar" data-shell-topbar className="sticky top-0 z-30 hidden border-b border-[var(--border)] bg-[var(--surface)] lg:block">
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
         <Breadcrumb aria-live="off" className="min-w-0 flex-1">
           <BreadcrumbList className="flex-nowrap gap-1 overflow-hidden text-xs">
             {visible.map((crumb, index) => (
@@ -2330,7 +2357,7 @@ function BottomLink({ to, label, icon, end }: { to: string; label: string; icon:
       title={label}
       aria-label={label}
       className={({ isActive }) =>
-        `bottom-nav-link relative flex min-h-[56px] flex-1 flex-col items-center justify-center gap-1 text-[0.6875rem] ${isActive ? 'is-active font-bold text-[var(--accent)]' : 'st-mute'}`
+        `bottom-nav-link relative flex min-h-[56px] min-w-0 flex-1 flex-col items-center justify-center gap-1 text-[0.6875rem] ${isActive ? 'is-active font-bold text-[var(--accent)]' : 'st-mute'}`
       }
     >
       <Icon d={icon} />
@@ -2539,7 +2566,7 @@ function SidebarBody({ orgId, membershipId, labels, dests, orgName, role, logout
         </button>
       ) : null}
       {compact ? (
-        <div className="side-controls mb-3 flex items-center gap-0.5 rounded-[var(--r-md)] border px-1">
+        <div className="side-controls mb-3 flex flex-wrap items-center gap-0.5 overflow-x-auto rounded-[var(--r-md)] border px-1">
           <ShellControls orgName={orgName} role={role} accountTo={accountTo} onLogout={logout} onAction={onPick} membershipId={membershipId} />
         </div>
       ) : null}

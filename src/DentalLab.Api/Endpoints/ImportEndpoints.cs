@@ -6,6 +6,8 @@
 using DentalLab.Api.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Middleware;
+using DentalLab.Api.Query;
+using DentalLab.Api.RateLimiting;
 using DentalLab.Application.Identity;
 using DentalLab.Application.Import;
 using DentalLab.Domain.Common;
@@ -33,6 +35,8 @@ public static class ImportEndpoints
                     ? http.Request.Form["mapping"].ToString()
                     : null;
                 await using var stream = file.OpenReadStream();
+                if (file.Length > 10 * 1024 * 1024)
+                    return Fail(DomainErrors.Validation("Import file must be 10 MB or smaller."), http);
                 using var buffer = new MemoryStream();
                 await stream.CopyToAsync(buffer, ct);
                 var outcome = await service.UploadAsync(ctx, file.FileName,
@@ -43,7 +47,8 @@ public static class ImportEndpoints
             })
             .WithName("UploadCatalogImport")
             .DisableAntiforgery()
-            .RequireAuthorization("perm:catalog.manage");
+            .RequireAuthorization("perm:catalog.manage")
+            .RequireRateLimiting(RateLimitPolicies.Uploads);
 
         orgs.MapGet("/{orgId:guid}/imports", async (
                 Guid orgId, ImportService service, HttpContext http, CancellationToken ct,
@@ -51,10 +56,11 @@ public static class ImportEndpoints
             {
                 var ctx = Ctx(http);
                 if (ctx is null || ctx.OrgId != orgId) return Fail(DomainErrors.Forbidden(), http);
+                (page, pageSize) = Paged.Of(page, pageSize);
                 var outcome = await service.ListAsync(ctx,
-                    page <= 0 ? 1 : page, pageSize is < 1 or > 200 ? 50 : pageSize, ct);
+                    page, pageSize, ct);
                 return outcome.IsSuccess
-                    ? Results.Ok(new { items = outcome.Value.Items, total = outcome.Value.Total })
+                    ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);
             })
             .WithName("ListImportJobs").RequireAuthorization("perm:catalog.read");
@@ -79,7 +85,8 @@ public static class ImportEndpoints
                 var outcome = await service.ExecuteAsync(ctx, id, ct);
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
             })
-            .WithName("ExecuteImportJob").RequireAuthorization("perm:catalog.manage");
+            .WithName("ExecuteImportJob").RequireAuthorization("perm:catalog.manage")
+            .RequireRateLimiting(RateLimitPolicies.Expensive);
 
         return app;
     }

@@ -1,12 +1,13 @@
 // Batch92: governance records — evidence dashboard plus scope, risks, changes,
 // controls, incidents, privacy, reviews. Labels only; no compliance claims.
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { useParams, useSearchParams } from 'react-router';
 import { api } from '../api/client';
 import { formatDateTime } from '../i18n/format';
 import { useLang } from '../i18n/lang';
+import type { Dict } from '../i18n/strings';
 import {
   Button, Empty, ErrorBox, Field, Page, Pill, Section, Select,
   Skeleton, StatusText, TextInput, useMutation,
@@ -17,34 +18,35 @@ type Tab = 'evidence' | 'risks' | 'changes' | 'incidents' | 'privacy' | 'reviews
 
 const TABS = ['evidence', 'risks', 'changes', 'incidents', 'privacy', 'reviews'] as const;
 
+const EVIDENCE_LABEL_KEYS: Record<string, keyof Dict> = {
+  documents: 'gov_evDocuments',
+  nonconformances: 'gov_evNonconformances',
+  risks: 'gov_evRisks',
+  changes: 'gov_evChanges',
+  incidents: 'gov_evIncidents',
+  suppliers: 'gov_evSuppliers',
+  equipment: 'gov_evEquipment',
+  training: 'gov_evTraining',
+  reviews: 'gov_evReviews',
+  datarequests: 'gov_evDataRequests',
+};
+
+function evidenceLabel(t: Dict, key: string, fallback: string): string {
+  const dictKey = EVIDENCE_LABEL_KEYS[key];
+  return dictKey ? (t[dictKey] as string) : fallback;
+}
+
+function recordTone(code: string): 'ok' | 'warn' | 'err' | 'info' | 'mute' {
+  if (code === 'Completed' || code === 'Approved' || code === 'Resolved' || code === 'Closed' || code === 'Pass' || code === 'Valid') return 'ok';
+  if (code === 'Failed' || code === 'Rejected' || code === 'Blocked' || code === 'Quarantined') return 'err';
+  if (code === 'InProgress' || code === 'InRework' || code === 'ActionRequired' || code === 'UnderInvestigation' || code === 'AwaitingVerification' || code === 'Partial') return 'warn';
+  if (code === 'Open' || code === 'Submitted' || code === 'Accepted' || code === 'Review') return 'info';
+  return 'mute';
+}
+
 function isTab(value: string | null): value is Tab {
   return (TABS as readonly string[]).includes(value ?? '');
 }
-
-// QA-04: evidence rows arrive with a stable key + English label and a machine
-// state. Both are mapped here; unknown keys/states fall back to server text.
-const EVIDENCE_LABEL_KEYS: Record<string, string> = {
-  documents: 'gov_ev_documents',
-  nonconformances: 'gov_ev_nonconformances',
-  risks: 'gov_ev_risks',
-  changes: 'gov_ev_changes',
-  incidents: 'gov_ev_incidents',
-  suppliers: 'gov_ev_suppliers',
-  equipment: 'gov_ev_equipment',
-  training: 'gov_ev_training',
-  reviews: 'gov_ev_reviews',
-  datarequests: 'gov_ev_datarequests',
-};
-const EVIDENCE_STATE_KEYS: Record<string, string> = {
-  EvidenceAvailable: 'gov_state_evidenceAvailable',
-  RequiresReview: 'gov_state_requiresReview',
-  EvidenceMissing: 'gov_state_evidenceMissing',
-};
-const EVIDENCE_STATE_TONES: Record<string, 'ok' | 'warn' | 'mute'> = {
-  EvidenceAvailable: 'ok',
-  RequiresReview: 'warn',
-  EvidenceMissing: 'warn',
-};
 
 /** Sliding pill tabs: one travelling surface under equal-width labels, so the
  * active state reads as motion (RTL-aware: the indicator is positioned with a
@@ -245,21 +247,20 @@ export function RecordsPage() {
 
 function EvidenceTab({ orgId }: { orgId: string }) {
   const { t } = useLang();
-  const dict = t as unknown as Record<string, string>;
   const ev = useApi<{ key: string; label: string; openCount: number; totalCount: number; state: string }[]>(`/orgs/${orgId}/governance/evidence`);
+  const scope = useApi<{ operatingJurisdictions: string; destinationJurisdictions: string | null; manufacturingLocation: string | null; legalManufacturerStatus: string; legalManufacturerNote: string | null }>(`/orgs/${orgId}/governance/scope`);
   const mutation = useMutation();
   const [jurisdictions, setJurisdictions] = useState('');
   const [touched, setTouched] = useState(false);
+  const [prefilled, setPrefilled] = useState(false);
+  useEffect(() => {
+    if (!prefilled && scope.data) {
+      setJurisdictions(scope.data.operatingJurisdictions ?? '');
+      setPrefilled(true);
+    }
+  }, [scope.data, prefilled]);
   const valid = jurisdictions.trim().length >= 2;
   const showError = touched && !valid;
-  const evidenceLabel = (key: string, fallback: string) => {
-    const dictKey = EVIDENCE_LABEL_KEYS[key];
-    return dictKey ? dict[dictKey] ?? fallback : fallback;
-  };
-  const evidenceState = (state: string) => {
-    const dictKey = EVIDENCE_STATE_KEYS[state];
-    return dictKey ? dict[dictKey] ?? state : state;
-  };
 
   async function declare(event: FormEvent) {
     event.preventDefault();
@@ -269,8 +270,14 @@ function EvidenceTab({ orgId }: { orgId: string }) {
     await mutation.run(() =>
       api(`/orgs/${orgId}/governance/scope`, {
         method: 'POST',
-        body: JSON.stringify({ operatingJurisdictions: jurisdictions, destinationJurisdictions: null, manufacturingLocation: null, legalManufacturerStatus: 'Unassessed', legalManufacturerNote: null }),
-      }).then(() => setJurisdictions('')), ev.refresh);
+        body: JSON.stringify({
+          operatingJurisdictions: jurisdictions.trim(),
+          destinationJurisdictions: scope.data?.destinationJurisdictions ?? null,
+          manufacturingLocation: scope.data?.manufacturingLocation ?? null,
+          legalManufacturerStatus: scope.data?.legalManufacturerStatus || 'Unassessed',
+          legalManufacturerNote: scope.data?.legalManufacturerNote ?? null,
+        }),
+      }).then(() => scope.refresh()), ev.refresh);
   }
 
   return (
@@ -283,11 +290,11 @@ function EvidenceTab({ orgId }: { orgId: string }) {
           rows={ev.data.map((s) => ({
             key: s.key,
             cells: [
-              <span key="label" className="min-w-0 break-words font-medium leading-6" title={s.label}>{evidenceLabel(s.key, s.label)}</span>,
+              <span key="label" className="min-w-0 break-words font-medium leading-6">{evidenceLabel(t, s.key, s.label)}</span>,
               <span key="count" className="tnum whitespace-nowrap text-xs st-mute">
                 {s.openCount}<span className="st-faint"> / {s.totalCount}</span>
               </span>,
-              <Pill key="state" tone={EVIDENCE_STATE_TONES[s.state] ?? 'mute'}>{evidenceState(s.state)}</Pill>,
+              <Pill key="state" tone={recordTone(s.state)}><StatusText code={s.state} /></Pill>,
             ],
           }))}
         />
@@ -326,7 +333,7 @@ function RisksTab({ orgId }: { orgId: string }) {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [touched, setTouched] = useState(false);
-  const valid = identifier.trim().length > 0 && title.trim().length > 0;
+  const valid = identifier.trim().length >= 2 && title.trim().length >= 3 && description.trim().length >= 10;
   const showError = touched && !valid;
 
   async function create(event: FormEvent) {
@@ -359,7 +366,7 @@ function RisksTab({ orgId }: { orgId: string }) {
               <span key="title" className="min-w-0 break-words leading-6 st-mute">{r.title}</span>,
               <span key="owner" className="min-w-0 break-words text-xs st-mute">{r.owner ?? t.unassigned}</span>,
               <span key="updated" className="tnum whitespace-nowrap text-xs st-mute">{formatDateTime(r.updatedAtUtc, lang)}</span>,
-              <Pill key="status" tone="mute"><StatusText code={r.status} /></Pill>,
+              <Pill key="status" tone={recordTone(r.status)}><StatusText code={r.status} /></Pill>,
             ],
           }))}
         />
@@ -390,7 +397,7 @@ function RisksTab({ orgId }: { orgId: string }) {
           />
         </Field>
         <Field label={t.reason}>
-          <TextInput value={description} onChange={(e) => setDescription(e.target.value)} maxLength={2000} />
+          <TextInput value={description} onChange={(e) => setDescription(e.target.value)} onBlur={() => setTouched(true)} maxLength={2000} className={touched && description.trim().length < 10 ? INVALID_INPUT : undefined} required aria-invalid={touched && description.trim().length < 10 ? true : undefined} />
         </Field>
         <div className="sm:col-span-3">
           <Button type="submit" disabled={mutation.busy || !valid}>{t.create}</Button>
@@ -408,7 +415,7 @@ function ChangesTab({ orgId }: { orgId: string }) {
   const [identifier, setIdentifier] = useState('');
   const [description, setDescription] = useState('');
   const [touched, setTouched] = useState(false);
-  const valid = identifier.trim().length > 0 && description.trim().length > 0;
+  const valid = identifier.trim().length >= 2 && description.trim().length >= 10;
   const showError = touched && !valid;
 
   async function create(event: FormEvent) {
@@ -438,7 +445,7 @@ function ChangesTab({ orgId }: { orgId: string }) {
             cells: [
               <span key="id" className="tnum break-all font-semibold" dir="ltr">{c.identifier}</span>,
               <span key="updated" className="tnum whitespace-nowrap text-xs st-mute">{formatDateTime(c.updatedAtUtc, lang)}</span>,
-              <Pill key="status" tone="mute"><StatusText code={c.status} /></Pill>,
+              <Pill key="status" tone={recordTone(c.status)}><StatusText code={c.status} /></Pill>,
             ],
           }))}
         />
@@ -452,9 +459,9 @@ function ChangesTab({ orgId }: { orgId: string }) {
             onBlur={() => setTouched(true)}
             maxLength={64}
             dir="ltr"
-            className={`tnum ${touched && !identifier.trim() ? INVALID_INPUT : ''}`}
+            className={`tnum ${touched && identifier.trim().length < 2 ? INVALID_INPUT : ''}`}
             required
-            aria-invalid={touched && !identifier.trim() ? true : undefined}
+            aria-invalid={touched && identifier.trim().length < 2 ? true : undefined}
           />
         </Field>
         <Field label={t.reason}>
@@ -463,9 +470,9 @@ function ChangesTab({ orgId }: { orgId: string }) {
             onChange={(e) => setDescription(e.target.value)}
             onBlur={() => setTouched(true)}
             maxLength={2000}
-            className={touched && !description.trim() ? INVALID_INPUT : undefined}
+            className={touched && description.trim().length < 10 ? INVALID_INPUT : undefined}
             required
-            aria-invalid={touched && !description.trim() ? true : undefined}
+            aria-invalid={touched && description.trim().length < 10 ? true : undefined}
           />
         </Field>
         <div className="sm:col-span-2">
@@ -525,7 +532,7 @@ function IncidentsTab({ orgId }: { orgId: string }) {
             cells: [
               <span key="ref" className="tnum break-all font-semibold" dir="ltr">{i.reference}</span>,
               <span key="category" className="min-w-0 break-words leading-6 st-mute">{categoryLabel(i.category)}</span>,
-              <Pill key="status" tone="mute"><StatusText code={i.status} /></Pill>,
+              <Pill key="status" tone={recordTone(i.status)}><StatusText code={i.status} /></Pill>,
             ],
           }))}
         />
@@ -735,7 +742,7 @@ function ReviewsTab({ orgId }: { orgId: string }) {
             key: r.reviewId,
             cells: [
               <span key="scope" className="min-w-0 break-words font-semibold leading-6">{r.scope}</span>,
-              <Pill key="status" tone="mute"><StatusText code={r.status} /></Pill>,
+              <Pill key="status" tone={recordTone(r.status)}><StatusText code={r.status} /></Pill>,
             ],
           }))}
         />

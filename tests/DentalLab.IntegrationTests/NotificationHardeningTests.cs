@@ -217,7 +217,8 @@ public sealed class NotificationHardeningTests : IClassFixture<TestDatabase>
         }
 
         // The loser fails closed as a concurrency conflict (EfUnitOfWork translates
-        // SQL 2601/2627) — GlobalExceptionHandler maps ConcurrencyConflictException
+        // SQL 2601/2627 to UniqueIndexConflictException, a documented subclass of
+        // ConcurrencyConflictException) — GlobalExceptionHandler maps the hierarchy
         // to 409 conflict, never a raw leak. A retry then resolves to the row above.
         var concurrency = Assert.IsAssignableFrom<ConcurrencyConflictException>(conflict);
         Assert.IsType<UniqueIndexConflictException>(concurrency);

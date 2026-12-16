@@ -8,7 +8,7 @@ import { readPref, writePref } from '../theme/prefs';
 
 export type NavLabelKey =
   | 'home' | 'work' | 'overview' | 'members' | 'roles' | 'invitations' | 'branches'
-  | 'audit' | 'records' | 'ops' | 'release' | 'studio' | 'clinics' | 'customers' | 'catalog'
+  | 'audit' | 'records' | 'ops' | 'release' | 'studio' | 'studioHome' | 'clinics' | 'customers' | 'catalog'
   | 'priceLists' | 'commercial' | 'cases' | 'queue' | 'production' | 'execution' | 'controlTower' | 'scheduling' | 'cadcam' | 'quality' | 'qualityCenter' | 'qualityIntelligence'
   | 'desk' | 'notifications' | 'shipments' | 'inventory' | 'procurement' | 'finance'
   | 'reports' | 'exceptions' | 'imports' | 'assets' | 'equipment' | 'knowledge'
@@ -104,7 +104,7 @@ export function destPath(key: string | null): string | null {
     'work', 'overview', 'members', 'roles', 'invitations', 'branches',
     'audit', 'records', 'ops', 'release', 'studio', 'clinics', 'catalog',
     'cases', 'queue', 'production', 'execution', 'controlTower', 'scheduling', 'cadcam', 'copilot', 'intake', 'workflow', 'workflows', 'tasks', 'documents', 'forecasting', 'quality', 'qualityIntelligence', 'desk', 'notifications',
-    'shipments', 'inventory', 'procurement', 'finance', 'reports',
+    'shipments', 'inventory', 'procurement', 'finance', 'reports', 'commercial', 'priceLists', 'branding',
     'exceptions', 'imports', 'assets', 'equipment', 'knowledge', 'automations',
     'integrations', 'partners', 'subscription', 'analytics', 'enterprise',
     'academy', 'account', 'orgStructure',
@@ -154,8 +154,19 @@ export interface RecentEntry {
 
 const RECENT_CAP = 8;
 
+const ALL_NAV_KEYS: NavLabelKey[] = [
+  'home', 'work', 'overview', 'members', 'roles', 'invitations', 'branches',
+  'audit', 'records', 'ops', 'release', 'studio', 'clinics', 'customers', 'catalog',
+  'priceLists', 'commercial', 'cases', 'queue', 'production', 'execution', 'controlTower', 'scheduling', 'cadcam', 'quality', 'qualityCenter', 'qualityIntelligence',
+  'desk', 'notifications', 'shipments', 'inventory', 'procurement', 'finance',
+  'reports', 'exceptions', 'imports', 'assets', 'equipment', 'knowledge',
+  'knowledgeAssistant', 'automations', 'integrations', 'partners', 'subscription', 'analytics', 'enterprise',
+  'academy', 'account', 'copilot', 'intake', 'workflow', 'workflows', 'tasks', 'documents', 'forecasting', 'branding',
+  'orgStructure',
+];
+
 function knownKeys(): Set<string> {
-  return new Set(LANDING_BY_KEY.keys());
+  return new Set<string>(ALL_NAV_KEYS);
 }
 
 export function readRecents(orgId: string | null | undefined): RecentEntry[] {

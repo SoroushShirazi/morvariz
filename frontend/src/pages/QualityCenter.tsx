@@ -12,7 +12,7 @@ import { dateLocaleOf, tmLabel, useLang } from '../i18n/lang';
 import { formatCount, formatDateTime } from '../i18n/format';
 import {
   Empty, ErrorBox, Field, Page, Pill, SecondaryButton, Section, Select,
-  Skeleton, StatusText, TextArea, TextInput, useMutation, type PillTone,
+  Skeleton, StatusText, TableCaption, TextArea, TextInput, useMutation, type PillTone,
   ConfirmDialog,
 } from '../components/ui';
 import { Button } from '@/components/ui/button';
@@ -131,10 +131,11 @@ function TemplateStatus({ code }: { code: string }) {
 function NcrStageTrack({ status }: { status: string }) {
   const at = (NCR_STAGES as readonly string[]).indexOf(status);
   return (
-    <span aria-hidden className="mt-1.5 flex items-center gap-1">
+    <span className="mt-1.5 flex items-center gap-1" role="img" aria-label={`${status} ${at >= 0 ? at + 1 : 0}/${NCR_STAGES.length}`}>
       {NCR_STAGES.map((stage, i) => (
         <span
           key={stage}
+          aria-hidden
           className={`h-1.5 flex-1 rounded-[var(--r-pill)] ${at >= 0 && i <= at
             ? i === at ? 'bg-[var(--accent)]' : 'bg-[var(--accent)]/45'
             : 'bg-[var(--border)]'}`}
@@ -235,7 +236,13 @@ function GenealogySection() {
         <TextInput value={caseId} onChange={(e) => setCaseId(e.target.value)} placeholder={t.qc_caseIdPh} dir="ltr" aria-label={t.qc_caseIdPh} className="tnum flex-1" />
         <SecondaryButton type="submit">{t.search}</SecondaryButton>
       </form>
-      {!submitted ? <Empty>{t.qc_genealogyEmpty}</Empty> : detail.loading && !detail.data ? <Skeleton lines={4} /> : detail.error && !detail.data ? <ErrorBox error={detail.error} onRetry={detail.refresh} /> : detail.data ? (
+      {!submitted ? <Empty title={t.qc_genealogy}>{t.qc_genealogyEmpty}</Empty> : detail.loading && !detail.data ? <Skeleton lines={4} /> : detail.error && !detail.data ? (
+        detail.error instanceof ApiError && detail.error.problem.status === 403 ? (
+          <Empty title={t.qc_genealogy}>{t.errForbidden}</Empty>
+        ) : (
+          <ErrorBox error={detail.error} onRetry={detail.refresh} />
+        )
+      ) : detail.data ? (
         <>
           <p className="tnum mb-2 text-xs st-faint">
             {detail.data.caseNumber} · <StatusText code={detail.data.status} /> · {detail.data.clinicName}
@@ -282,7 +289,7 @@ function GenealogySection() {
               <li key={i.inspectionId} className="rounded-[var(--r-sm)] border border-[var(--border)] px-2 py-1 text-xs">
                 <p className="tnum"><span className="font-semibold">{verdictLabel(t, i.verdict)}</span>{i.reason ? ` · ${i.reason}` : ''}{i.templateId ? ` · ${t.qc_templateShort}: r${i.templateRevision}` : ''}</p>
                 {i.observations.map((o) => (
-                  <p key={o.observationId} className="tnum mt-0.5 st-faint">{o.item}: {o.observedValue}{o.unit ? ` ${o.unit}` : ''}{o.result ? ` (${o.result})` : ''}</p>
+                  <p key={o.observationId} className="tnum mt-0.5 st-faint">{o.item}: {o.observedValue}{o.unit ? ` ${o.unit}` : ''}{o.result ? ` (${o.result === 'Pass' ? verdictLabel(t, 'Pass') : o.result === 'Fail' ? verdictLabel(t, 'Fail') : o.result})` : ''}</p>
                 ))}
                 {i.nonconformances.map((n) => (
                   <p key={n.ncrId} className="tnum mt-0.5">{tmLabel(t, 'NCR')}: <span className="font-semibold">{n.title}</span> · <StatusText code={n.status} />{n.reworkTaskId ? ` · ${t.qc_reworkLinked}` : ''}</p>
@@ -1558,7 +1565,13 @@ function QualityReleaseSection({ members }: { members: MemberRow[] }) {
         <SecondaryButton type="submit">{t.qr_evaluate}</SecondaryButton>
       </form>
       {mutation.error ? <div ref={mutationErrorRef} tabIndex={-1} className="mb-2 outline-none"><ErrorBox error={mutation.error} /></div> : null}
-      {!submitted ? <Empty>{t.qr_noChecks}</Empty> : readiness.loading && !readiness.data ? <Skeleton lines={4} /> : readiness.error && !readiness.data ? <ErrorBox error={readiness.error} onRetry={readiness.refresh} /> : readiness.data ? (
+      {!submitted ? <Empty title={t.qr_releaseTitle}>{t.qr_noChecks}</Empty> : readiness.loading && !readiness.data ? <Skeleton lines={4} /> : readiness.error && !readiness.data ? (
+        readiness.error instanceof ApiError && readiness.error.problem.status === 403 ? (
+          <Empty title={t.qr_releaseTitle}>{t.errForbidden}</Empty>
+        ) : (
+          <ErrorBox error={readiness.error} onRetry={readiness.refresh} />
+        )
+      ) : readiness.data ? (
         <div className="mb-3">
           <div className="mb-3 flex flex-wrap items-center gap-3 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-1)]">
             <ReleaseRing
@@ -1584,13 +1597,14 @@ function QualityReleaseSection({ members }: { members: MemberRow[] }) {
               ) : null}
             </div>
           </div>
-          <div className="max-h-[60vh] overflow-auto rounded-[var(--r-md)] border border-[var(--border)]">
+          <div className="max-h-[60vh] overflow-auto rounded-[var(--r-md)] border border-[var(--border)]" role="region" tabIndex={0} aria-label={t.qr_releaseTitle}>
             <table className="w-full min-w-[34rem] text-sm">
+              <TableCaption>{t.qr_releaseTitle}</TableCaption>
               <thead><tr className="text-[11px] font-semibold uppercase tracking-wide st-mute">
-                <th className="sticky top-0 z-[1] bg-[var(--surface-tint)] p-2 text-start">{t.qr_check}</th>
-                <th className="sticky top-0 z-[1] bg-[var(--surface-tint)] p-2 text-start">{t.qr_status}</th>
-                <th className="sticky top-0 z-[1] bg-[var(--surface-tint)] p-2 text-start">{t.qr_source}</th>
-                <th className="sticky top-0 z-[1] bg-[var(--surface-tint)] p-2 text-start">{t.qr_details}</th>
+                <th scope="col" className="sticky top-0 z-[1] bg-[var(--surface-tint)] p-2 text-start">{t.qr_check}</th>
+                <th scope="col" className="sticky top-0 z-[1] bg-[var(--surface-tint)] p-2 text-start">{t.qr_status}</th>
+                <th scope="col" className="sticky top-0 z-[1] bg-[var(--surface-tint)] p-2 text-start">{t.qr_source}</th>
+                <th scope="col" className="sticky top-0 z-[1] bg-[var(--surface-tint)] p-2 text-start">{t.qr_details}</th>
               </tr></thead>
               <tbody>
                 {readiness.data.checks.map((c) => {
@@ -1783,7 +1797,7 @@ function SegmentedTabs<T extends string>({ ariaLabel, value, items, onChange }: 
       {box.size > 0 ? (
         <span
           aria-hidden
-          className="pointer-events-none absolute top-1 bottom-1 rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-1)] transition-[left,width] duration-200 ease-[var(--ease-out)]"
+          className="pointer-events-none absolute top-1 bottom-1 rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-1)] transition-[left,width] duration-200 ease-[var(--ease-out)] motion-reduce:transition-none"
           style={{ left: box.start, width: box.size }}
         />
       ) : null}

@@ -7,7 +7,7 @@ import { Fragment, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { ChevronDown, CircleAlert, Minus, Plus } from 'lucide-react';
 import { Link, useParams, useSearchParams } from 'react-router';
-import { api } from '../api/client';
+import { ApiError, api } from '../api/client';
 import { useLang } from '../i18n/lang';
 import { formatCount, formatDateTime } from '../i18n/format';
 import {
@@ -26,11 +26,20 @@ import {
   Select,
   Skeleton,
   StatusText,
+  TableCaption,
   TextInput,
   parsePageSize,
   useMutation,
 } from '../components/ui';
 import { useApi } from '../components/useApi';
+import { usePermissions } from '../auth/usePermissions';
+
+/** A 403 from a procurement endpoint is a permission denial (missing
+ *  procurement.* scope), never a generic fetch failure. Callers render the
+ *  denied copy inside an Empty instead of an ErrorBox. */
+function isForbidden(error: unknown): boolean {
+  return error instanceof ApiError && error.problem.status === 403;
+}
 
 interface Supplier {
   supplierId: string;
@@ -287,9 +296,13 @@ function SuppliersTab({ orgId }: { orgId: string }) {
         {list.loading ? (
           <Skeleton lines={3} />
         ) : list.error ? (
-          <ErrorBox error={list.error} onRetry={list.refresh} />
+          isForbidden(list.error) ? (
+            <Empty title={t.suppliers}>{t.errForbidden}</Empty>
+          ) : (
+            <ErrorBox error={list.error} onRetry={list.refresh} />
+          )
         ) : !list.data || list.data.items.length === 0 ? (
-          <Empty>{t.noSuppliers}</Empty>
+          <Empty title={t.suppliers}>{t.noSuppliers}</Empty>
         ) : (
           <ul className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
             {list.data.items.map((s) => {
@@ -311,7 +324,7 @@ function SuppliersTab({ orgId }: { orgId: string }) {
                       type="button"
                       onClick={() => setOpenId(open ? null : s.supplierId)}
                       aria-expanded={open}
-                      className="min-w-0 flex-1 text-start"
+                      className="flex min-h-[44px] min-w-0 flex-1 items-center text-start"
                     >
                       <span className="block truncate font-semibold">{s.name}</span>
                       <span className="block truncate text-xs st-faint">
@@ -336,7 +349,7 @@ function SuppliersTab({ orgId }: { orgId: string }) {
                       type="button"
                       disabled={mutation.busy}
                       onClick={() => openEditor(s)}
-                      className="inline-flex min-h-[36px] items-center rounded-[var(--r-sm)] border border-[var(--border)] px-2.5 text-xs font-semibold transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-ink)] disabled:opacity-50 dark:hover:text-[var(--accent)]"
+                      className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[var(--border)] px-2.5 text-xs font-semibold transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-ink)] disabled:opacity-50 dark:hover:text-[var(--accent)]"
                     >
                       {t.edit}
                     </button>
@@ -345,7 +358,7 @@ function SuppliersTab({ orgId }: { orgId: string }) {
                         type="button"
                         disabled={mutation.busy}
                         onClick={() => setDeactivate(s)}
-                        className="inline-flex min-h-[36px] items-center rounded-[var(--r-sm)] px-2.5 text-xs font-semibold st-mute transition-colors hover:text-[var(--err)] disabled:opacity-50"
+                        className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] px-2.5 text-xs font-semibold st-mute transition-colors hover:text-[var(--err)] disabled:opacity-50"
                       >
                         {t.deactivate}
                       </button>
@@ -488,7 +501,7 @@ function QuantityEditor({ label, value, onChange, invalid }: {
           placeholder="0"
           aria-label={label}
           aria-invalid={invalid}
-          className="tnum min-h-[42px] min-w-0 flex-1 bg-transparent px-2 text-center text-sm font-semibold text-[var(--ink)] outline-none"
+          className="tnum min-h-[44px] min-w-0 flex-1 bg-transparent px-2 text-center text-sm font-semibold text-[var(--ink)] outline-none"
         />
         <button
           type="button"
@@ -547,7 +560,7 @@ function SupplierIntel({ supplierId }: { supplierId: string }) {
       ) : intel.error ? (
         <ErrorBox error={intel.error} onRetry={intel.refresh} />
       ) : !intel.data ? (
-        <Empty />
+        <Empty title={t.supplierIntel}>{t.empty}</Empty>
       ) : (
         <>
           <p className="text-sm font-semibold">{t.supplierIntel}</p>
@@ -679,7 +692,7 @@ function SupplierProducts({ supplierId }: { supplierId: string }) {
   return (
     <div className="mt-2 border-t border-[var(--border)] pt-2">
       <p className="mb-1 text-xs font-semibold">{t.su_products}</p>
-      {list.loading ? <Skeleton lines={1} /> : list.error ? <ErrorBox error={list.error} onRetry={list.refresh} /> : !list.data || list.data.length === 0 ? <p className="text-xs st-mute">{t.su_noProducts}</p> : (
+      {list.loading ? <Skeleton lines={1} /> : list.error ? <ErrorBox error={list.error} onRetry={list.refresh} /> : !list.data || list.data.length === 0 ? <Empty title={t.su_products}>{t.su_noProducts}</Empty> : (
         <ul className="mb-1.5 flex flex-col gap-1">
           {list.data.map((p) => (
             <li key={p.supplierProductId} className="tnum rounded-[var(--r-sm)] bg-[var(--surface)] px-2 py-1 text-xs">
@@ -717,7 +730,13 @@ function SupplierProducts({ supplierId }: { supplierId: string }) {
 function SupplierPerformance({ supplierId }: { supplierId: string }) {
   const { t } = useLang();
   const perf = useApi<{ key: string; label: string; value: string; unit: string; basis: string }[]>(`/suppliers/${supplierId}/performance`);
-  if (perf.loading || perf.error || !perf.data) return null;
+  if (perf.loading) return <div className="mt-2 border-t border-[var(--border)] pt-2"><Skeleton lines={2} /></div>;
+  if (perf.error) return <div className="mt-2 border-t border-[var(--border)] pt-2"><ErrorBox error={perf.error} onRetry={perf.refresh} /></div>;
+  if (!perf.data || perf.data.length === 0) return (
+    <div className="mt-2 border-t border-[var(--border)] pt-2">
+      <Empty title={t.su_performance}>{t.empty}</Empty>
+    </div>
+  );
   return (
     <div className="mt-2 border-t border-[var(--border)] pt-2">
       <p className="mb-1 text-xs font-semibold">{t.su_performance}</p>
@@ -736,7 +755,13 @@ function SupplierPerformance({ supplierId }: { supplierId: string }) {
 function SupplierReconciliation({ supplierId }: { supplierId: string }) {
   const { t } = useLang();
   const rec = useApi<{ orderId: string; orderNumber: string; ordered: number; received: number; unitPrice?: number | null; currency?: string | null }[]>(`/suppliers/${supplierId}/reconciliation`);
-  if (rec.loading || rec.error || !rec.data || rec.data.length === 0) return null;
+  if (rec.loading) return <div className="mt-2 border-t border-[var(--border)] pt-2"><Skeleton lines={2} /></div>;
+  if (rec.error) return <div className="mt-2 border-t border-[var(--border)] pt-2"><ErrorBox error={rec.error} onRetry={rec.refresh} /></div>;
+  if (!rec.data || rec.data.length === 0) return (
+    <div className="mt-2 border-t border-[var(--border)] pt-2">
+      <Empty title={t.su_reconciliation}>{t.empty}</Empty>
+    </div>
+  );
   return (
     <div className="mt-2 border-t border-[var(--border)] pt-2">
       <p className="mb-1 text-xs font-semibold">{t.su_reconciliation}</p>
@@ -753,6 +778,8 @@ function SupplierReconciliation({ supplierId }: { supplierId: string }) {
 
 function SupplyTab({ orgId }: { orgId: string }) {
   const { t } = useLang();
+  const permissions = usePermissions(orgId);
+  const can = permissions.can;
   const avail = useApi<{ itemId: string; sku: string; onHand: number; reserved: number; availableNet: number; openRequestQty: number; outstandingOrderQty: number; batchCount: number; expiringBatches: number; note: string }[]>(`/orgs/${orgId}/material-availability`);
   const risk = useApi<{ key: string; label: string; basis: string; count: number }[]>(`/orgs/${orgId}/supply-risk`);
   const mutation = useMutation();
@@ -762,12 +789,19 @@ function SupplyTab({ orgId }: { orgId: string }) {
   const [qty, setQty] = useState('');
   const [lot, setLot] = useState('');
   const qtyInvalid = qty.trim() !== '' && !(Number(qty) > 0);
+  const orders = useApi<{ items: PurchaseOrder[]; total: number }>(
+    permissions.ready && can('procurement.request') ? `/orgs/${orgId}/purchase-orders?page=1&pageSize=200` : null,
+  );
+  const locations = useApi<{ locationId: string; name: string; isActive: boolean }[]>(
+    permissions.ready && can('inventory.read') ? `/orgs/${orgId}/inventory/locations?isActive=true` : null,
+  );
+  const selectedOrder = (orders.data?.items ?? []).find((o) => o.orderId === orderId);
 
   return (
     <div className="flex flex-col gap-4">
       {mutation.error ? <ErrorBox error={mutation.error} /> : null}
       <Section title={t.su_availability} hint={t.su_availabilityHint}>
-        {avail.loading ? <Skeleton lines={3} /> : avail.error ? <ErrorBox error={avail.error} onRetry={avail.refresh} /> : !avail.data || avail.data.length === 0 ? <Empty /> : (
+        {avail.loading ? <Skeleton lines={3} /> : avail.error ? <ErrorBox error={avail.error} onRetry={avail.refresh} /> : !avail.data || avail.data.length === 0 ? <Empty title={t.su_availability}>{t.empty}</Empty> : (
           <ul className="flex flex-col gap-1">
             {avail.data.map((a) => (
               <li key={a.itemId} className="tnum rounded-[var(--r-sm)] border border-[var(--border)] px-2 py-1 text-xs">
@@ -779,7 +813,7 @@ function SupplyTab({ orgId }: { orgId: string }) {
         {avail.data ? <p className="tnum mt-1 text-xs st-faint">{avail.data[0]?.note ?? ''}</p> : null}
       </Section>
       <Section title={t.su_risk} hint={t.su_riskHint}>
-        {risk.loading ? <Skeleton lines={2} /> : risk.error ? <ErrorBox error={risk.error} onRetry={risk.refresh} /> : !risk.data || risk.data.length === 0 ? <p className="text-sm st-mute">{t.su_noRisk}</p> : (
+        {risk.loading ? <Skeleton lines={2} /> : risk.error ? <ErrorBox error={risk.error} onRetry={risk.refresh} /> : !risk.data || risk.data.length === 0 ? <Empty title={t.su_risk}>{t.su_noRisk}</Empty> : (
           <ul className="flex flex-col gap-1">
             {risk.data.map((r) => (
               <li key={r.key} className="tnum rounded-[var(--r-sm)] border border-[var(--border)] px-2 py-1 text-xs">
@@ -821,13 +855,28 @@ function SupplyTab({ orgId }: { orgId: string }) {
           }}
         >
           <Field label={t.ex_orders}>
-            <TextInput value={orderId} onChange={(e) => setOrderId(e.target.value)} dir="ltr" className="tnum" maxLength={64} />
+            <Select value={orderId} onChange={(e) => { setOrderId(e.target.value); setLineId(''); }} disabled={!permissions.ready || orders.loading}>
+              <option value="">—</option>
+              {(orders.data?.items ?? []).filter((o) => o.status === 'Sent' || o.status === 'PartiallyReceived').map((o) => (
+                <option key={o.orderId} value={o.orderId}>{o.orderNumber} · {o.supplierName}</option>
+              ))}
+            </Select>
           </Field>
-          <Field label={t.ex_itemId}>
-            <TextInput value={lineId} onChange={(e) => setLineId(e.target.value)} dir="ltr" className="tnum" maxLength={64} />
+          <Field label={t.su_line}>
+            <Select value={lineId} onChange={(e) => setLineId(e.target.value)} disabled={!selectedOrder}>
+              <option value="">—</option>
+              {(selectedOrder?.lines ?? []).map((l) => (
+                <option key={l.lineId} value={l.lineId}>{l.itemSku} · {l.itemName} ({l.quantityReceived}/{l.quantityOrdered})</option>
+              ))}
+            </Select>
           </Field>
           <Field label={t.ex_locationId}>
-            <TextInput value={locationId} onChange={(e) => setLocationId(e.target.value)} dir="ltr" className="tnum" maxLength={64} />
+            <Select value={locationId} onChange={(e) => setLocationId(e.target.value)} disabled={!permissions.ready || locations.loading}>
+              <option value="">—</option>
+              {(locations.data ?? []).filter((l) => l.isActive).map((l) => (
+                <option key={l.locationId} value={l.locationId}>{l.name}</option>
+              ))}
+            </Select>
           </Field>
           <QuantityEditor label={t.ex_quantity} value={qty} onChange={setQty} invalid={qtyInvalid} />
           <Field label={t.lot}>
@@ -990,19 +1039,24 @@ function RequestsTab({ orgId }: { orgId: string }) {
         {list.loading ? (
           <Skeleton lines={3} />
         ) : list.error ? (
-          <ErrorBox error={list.error} onRetry={list.refresh} />
+          isForbidden(list.error) ? (
+            <Empty title={t.purchaseRequests}>{t.errForbidden}</Empty>
+          ) : (
+            <ErrorBox error={list.error} onRetry={list.refresh} />
+          )
         ) : !list.data || list.data.items.length === 0 ? (
-          <Empty>{t.noRequests}</Empty>
+          <Empty title={t.purchaseRequests}>{t.noRequests}</Empty>
         ) : (
-          <div className="table-scroll max-h-[34rem] overflow-y-auto">
+          <div className="table-scroll max-h-[34rem] overflow-y-auto" role="region" tabIndex={0} aria-label={t.purchaseRequests}>
             <table className="w-full min-w-[44rem] text-sm">
+              <TableCaption>{t.purchaseRequests}</TableCaption>
               <thead className="sticky top-0 z-10 bg-[var(--surface-tint)] shadow-[0_1px_0_var(--border)]">
                 <tr className="text-start">
                   <th scope="col" className="px-3 py-2.5 text-start font-semibold">{t.catalogItem}</th>
                   <th scope="col" className="px-3 py-2.5 text-end font-semibold">{t.quantity}</th>
                   <th scope="col" className="px-3 py-2.5 text-start font-semibold">{t.status}</th>
                   <th scope="col" className="px-3 py-2.5 text-start font-semibold">{t.purchaseOrders}</th>
-                  <th scope="col" className="px-3 py-2.5" />
+                  <th scope="col" className="px-3 py-2.5"><span className="sr-only">{t.quickActions}</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -1038,7 +1092,7 @@ function RequestsTab({ orgId }: { orgId: string }) {
                               type="button"
                               disabled={mutation.busy}
                               onClick={() => void mutation.run(() => api(`/purchase-requests/${r.requestId}/submit`, { method: 'POST' }), list.refresh)}
-                              className="inline-flex min-h-[36px] items-center rounded-[var(--r-sm)] border border-[var(--border-strong)] px-2 text-xs font-semibold transition-colors hover:border-[var(--accent)] disabled:opacity-50"
+                              className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[var(--border-strong)] px-2 text-xs font-semibold transition-colors hover:border-[var(--accent)] disabled:opacity-50"
                             >
                               {t.submitRequest}
                             </button>
@@ -1049,7 +1103,7 @@ function RequestsTab({ orgId }: { orgId: string }) {
                                 type="button"
                                 disabled={mutation.busy}
                                 onClick={() => { setReviewNote(''); setReviewFor({ kind: 'approve', request: r }); }}
-                                className="inline-flex min-h-[36px] items-center rounded-[var(--r-sm)] bg-[var(--accent-soft)] px-2 text-xs font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--on-accent)] disabled:opacity-50 dark:text-[var(--accent)] dark:hover:text-[var(--on-accent)]"
+                                className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] bg-[var(--accent-soft)] px-2 text-xs font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--on-accent)] disabled:opacity-50 dark:text-[var(--accent)] dark:hover:text-[var(--on-accent)]"
                               >
                                 {t.approveRequest}
                               </button>
@@ -1057,7 +1111,7 @@ function RequestsTab({ orgId }: { orgId: string }) {
                                 type="button"
                                 disabled={mutation.busy}
                                 onClick={() => { setReviewNote(''); setReviewFor({ kind: 'reject', request: r }); }}
-                                className="inline-flex min-h-[36px] items-center rounded-[var(--r-sm)] px-2 text-xs font-semibold st-mute transition-colors hover:text-[var(--err)] disabled:opacity-50"
+                                className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] px-2 text-xs font-semibold st-mute transition-colors hover:text-[var(--err)] disabled:opacity-50"
                               >
                                 {t.rejectRequest}
                               </button>
@@ -1068,7 +1122,7 @@ function RequestsTab({ orgId }: { orgId: string }) {
                               type="button"
                               disabled={mutation.busy}
                               onClick={() => { setReviewNote(''); setReviewFor({ kind: 'cancel', request: r }); }}
-                              className="inline-flex min-h-[36px] items-center rounded-[var(--r-sm)] px-2 text-xs font-semibold st-mute transition-colors hover:text-[var(--ink)] disabled:opacity-50"
+                              className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] px-2 text-xs font-semibold st-mute transition-colors hover:text-[var(--ink)] disabled:opacity-50"
                             >
                               {t.cancel}
                             </button>
@@ -1302,18 +1356,23 @@ function OrdersTab({ orgId }: { orgId: string }) {
         {list.loading ? (
           <Skeleton lines={3} />
         ) : list.error ? (
-          <ErrorBox error={list.error} onRetry={list.refresh} />
+          isForbidden(list.error) ? (
+            <Empty title={t.purchaseOrders}>{t.errForbidden}</Empty>
+          ) : (
+            <ErrorBox error={list.error} onRetry={list.refresh} />
+          )
         ) : !list.data || list.data.items.length === 0 ? (
-          <Empty>{t.noOrders}</Empty>
+          <Empty title={t.purchaseOrders}>{t.noOrders}</Empty>
         ) : (
-          <div className="table-scroll max-h-[36rem] overflow-y-auto">
+          <div className="table-scroll max-h-[36rem] overflow-y-auto" role="region" tabIndex={0} aria-label={t.purchaseOrders}>
             <table className="w-full min-w-[46rem] text-sm">
+              <TableCaption>{t.purchaseOrders}</TableCaption>
               <thead className="sticky top-0 z-10 bg-[var(--surface-tint)] shadow-[0_1px_0_var(--border)]">
                 <tr>
                   <th scope="col" className="px-3 py-2.5 text-start font-semibold">{t.purchaseOrders}</th>
                   <th scope="col" className="px-3 py-2.5 text-start font-semibold">{t.status}</th>
                   <th scope="col" className="px-3 py-2.5 text-start font-semibold">{t.receivedQty}</th>
-                  <th scope="col" className="px-3 py-2.5" />
+                  <th scope="col" className="px-3 py-2.5"><span className="sr-only">{t.quickActions}</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -1329,7 +1388,7 @@ function OrdersTab({ orgId }: { orgId: string }) {
                           <button
                             type="button"
                             onClick={() => setOpenOrder(open ? null : o.orderId)}
-                            className="tnum flex min-h-[32px] items-center gap-1.5 text-start font-semibold underline-offset-4 hover:underline"
+                            className="tnum flex min-h-[44px] items-center gap-1.5 text-start font-semibold underline-offset-4 hover:underline"
                             aria-expanded={open}
                           >
                             <ChevronDown aria-hidden className={`size-3.5 shrink-0 st-faint transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -1363,7 +1422,7 @@ function OrdersTab({ orgId }: { orgId: string }) {
                                 type="button"
                                 disabled={mutation.busy}
                                 onClick={() => void mutation.run(() => api(`/purchase-orders/${o.orderId}/send`, { method: 'POST' }), list.refresh)}
-                                className="inline-flex min-h-[36px] items-center rounded-[var(--r-sm)] border border-[var(--border-strong)] px-2 text-xs font-semibold transition-colors hover:border-[var(--accent)] disabled:opacity-50"
+                                className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[var(--border-strong)] px-2 text-xs font-semibold transition-colors hover:border-[var(--accent)] disabled:opacity-50"
                               >
                                 {t.sendOrder}
                               </button>
@@ -1373,7 +1432,7 @@ function OrdersTab({ orgId }: { orgId: string }) {
                                 type="button"
                                 disabled={mutation.busy}
                                 onClick={() => void mutation.run(() => api(`/purchase-orders/${o.orderId}/close`, { method: 'POST' }), list.refresh)}
-                                className="inline-flex min-h-[36px] items-center rounded-[var(--r-sm)] border border-[var(--border-strong)] px-2 text-xs font-semibold transition-colors hover:border-[var(--accent)] disabled:opacity-50"
+                                className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[var(--border-strong)] px-2 text-xs font-semibold transition-colors hover:border-[var(--accent)] disabled:opacity-50"
                               >
                                 {t.closeOrder}
                               </button>
@@ -1383,7 +1442,7 @@ function OrdersTab({ orgId }: { orgId: string }) {
                                 type="button"
                                 disabled={mutation.busy}
                                 onClick={() => { setCancelReason(''); setCancelFor(o); }}
-                                className="inline-flex min-h-[36px] items-center rounded-[var(--r-sm)] px-2 text-xs font-semibold st-mute transition-colors hover:text-[var(--err)] disabled:opacity-50"
+                                className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] px-2 text-xs font-semibold st-mute transition-colors hover:text-[var(--err)] disabled:opacity-50"
                               >
                                 {t.cancel}
                               </button>
@@ -1423,7 +1482,7 @@ function OrdersTab({ orgId }: { orgId: string }) {
                                           type="button"
                                           disabled={mutation.busy}
                                           onClick={() => { setMatchMovement(''); setMatchNote(''); setMatchFor({ line: l, orderId: o.orderId }); }}
-                                          className="inline-flex min-h-[36px] items-center rounded-[var(--r-sm)] border border-[var(--border-strong)] px-2 text-xs font-semibold transition-colors hover:border-[var(--accent)] disabled:opacity-50"
+                                          className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[var(--border-strong)] px-2 text-xs font-semibold transition-colors hover:border-[var(--accent)] disabled:opacity-50"
                                         >
                                           {t.matchReceipt}
                                         </button>

@@ -7,6 +7,7 @@ using DentalLab.Application.Audit;
 using DentalLab.Application.Cases.Ports;
 using DentalLab.Application.Commercial;
 using DentalLab.Application.Crm.Ports;
+using DentalLab.Application.Enterprise;
 using DentalLab.Application.Finance.Ports;
 using DentalLab.Application.Identity;
 using DentalLab.Application.Identity.Ports;
@@ -36,32 +37,64 @@ public sealed class FinanceService(
     // /^[A-Z]{3}$/ (mirrors frontend formatMoney). Storage is decimal(19,4); money is
     // quantized to the currency's minor unit by FinanceMoney before it is stored.
     private static readonly Regex CurrencyCodePattern = new("^[A-Z]{3}$", RegexOptions.Compiled);
-    public async Task<Result<InvoiceDetails>> CreateInvoiceAsync(
-        MembershipContext ctx, Guid caseId, DateOnly? dueDate, decimal discountAmount,
-        CancellationToken ct = default)
+    // ISO-4217 zero-decimal codes (no minor unit): amounts must be whole units.
+    // 2- and 3-decimal codes both fit within decimal(19,4) storage; display uses
+    // the currency's own minor units via Intl, so no further restriction here.
+    private static readonly HashSet<string> ZeroDecimalCurrencies = new(StringComparer.OrdinalIgnoreCase)
     {
-        if (!ctx.Has("finance.invoice.issue")) return Result<InvoiceDetails>.Fail(Errors.Forbidden());
+        "BIF", "CLP", "DJF", "GNF", "ISK", "JPY", "KMF", "KRW",
+        "PYG", "RWF", "UGX", "UYI", "VND", "VUV", "XAF", "XOF", "XPF"
+    };
+    public async Task<Result<(InvoiceDetails Details, bool Replay)>> CreateInvoiceAsync(
+        MembershipContext ctx, Guid caseId, DateOnly? dueDate, decimal discountAmount,
+        string? idempotencyKey = null, CancellationToken ct = default)
+    {
+        if (!ctx.Has("finance.invoice.issue")) return Result<(InvoiceDetails, bool)>.Fail(Errors.Forbidden());
         var writable = await EnsureWritableAsync(ctx.OrgId, ct);
-        if (writable.IsFailure) return Result<InvoiceDetails>.Fail(writable.Error);
+        if (writable.IsFailure) return Result<(InvoiceDetails, bool)>.Fail(writable.Error);
+        // A10: client idempotency keys are opaque, trimmed, max 100 chars (payment pattern).
+        idempotencyKey = string.IsNullOrWhiteSpace(idempotencyKey) ? null : idempotencyKey.Trim();
+        if (idempotencyKey is not null && idempotencyKey.Length > 100)
+            return Result<(InvoiceDetails, bool)>.Fail(Errors.Validation("Idempotency key is limited to 100 characters."));
         if (discountAmount < 0)
-            return Result<InvoiceDetails>.Fail(Errors.Validation("Discount cannot be negative."));
+            return Result<(InvoiceDetails, bool)>.Fail(Errors.Validation("Discount cannot be negative."));
         // Money is decimal(19,4): reject sub-tick precision instead of letting
         // SQL Server silently round the stored discount.
         if (((decimal.GetBits(discountAmount)[3] >> 16) & 0xFF) > 4)
-            return Result<InvoiceDetails>.Fail(Errors.Validation("Discount supports at most 4 decimal places."));
+            return Result<(InvoiceDetails, bool)>.Fail(Errors.Validation("Discount supports at most 4 decimal places."));
 
         var kase = await cases.GetAsync(caseId, ct);
         if (kase is null || kase.OrgId != ctx.OrgId)
-            return Result<InvoiceDetails>.Fail(Errors.NotFound("case", caseId.ToString()));
+            return Result<(InvoiceDetails, bool)>.Fail(Errors.NotFound("case", caseId.ToString()));
+        var branchDenialCreate = BranchScope.RequireBranchAccess(ctx, kase.BranchId);
+        if (branchDenialCreate is not null) return Result<(InvoiceDetails, bool)>.Fail(branchDenialCreate);
         // A9: only accepted or completed cases carry price snapshots and can be billed.
         if (kase.Status != CaseStatus.Accepted && kase.Status != CaseStatus.Completed)
-            return Result<InvoiceDetails>.Fail(Errors.Conflict(
+            return Result<(InvoiceDetails, bool)>.Fail(Errors.Conflict(
                 $"Only accepted or completed cases can be invoiced (current: {kase.Status})."));
+
+        // A10: idempotent creation — a retried request with a known key returns
+        // the original invoice instead of a duplicate. A reused key with
+        // different billing content is a crossed request (409).
+        // The replay check runs BEFORE the A5 live-invoice guard: a retry must
+        // replay the original instead of tripping the duplicate guard for its
+        // own first attempt.
+        if (idempotencyKey is not null)
+        {
+            var prior = await invoices.FindByIdempotencyKeyAsync(ctx.OrgId, idempotencyKey, ct);
+            if (prior is not null)
+            {
+                if (prior.CaseId != caseId || prior.DiscountAmount != discountAmount || prior.DueDate != dueDate)
+                    return Result<(InvoiceDetails, bool)>.Fail(Errors.Conflict(
+                        "This idempotency key was already used for a different invoice."));
+                return Result<(InvoiceDetails, bool)>.Ok((await ToDetailsAsync(ctx.OrgId, prior, ct), true));
+            }
+        }
 
         // A5: one live invoice per case; cancel/void first, then re-issue.
         var existing = await invoices.FindActiveByCaseAsync(ctx.OrgId, caseId, ct);
         if (existing is not null)
-            return Result<InvoiceDetails>.Fail(Errors.Conflict(
+            return Result<(InvoiceDetails, bool)>.Fail(Errors.Conflict(
                 $"Case already has invoice {existing.InvoiceNumber} ({existing.Status}). Cancel it before re-issuing.",
                 "invoice.exists"));
 
@@ -69,20 +102,20 @@ public sealed class FinanceService(
         var lines = (await caseLines.ListByCaseAsync(ctx.OrgId, caseId, ct))
             .Where(l => l.Status == CaseLineStatus.Active).ToList();
         if (lines.Count == 0)
-            return Result<InvoiceDetails>.Fail(Errors.Validation("Cases without active lines cannot be invoiced."));
+            return Result<(InvoiceDetails, bool)>.Fail(Errors.Validation("Cases without active lines cannot be invoiced."));
         var rawCurrency = lines[0].SnapshotCurrency;
         if (string.IsNullOrWhiteSpace(rawCurrency))
-            return Result<InvoiceDetails>.Fail(Errors.Validation("Case lines have no price snapshot yet."));
+            return Result<(InvoiceDetails, bool)>.Fail(Errors.Validation("Case lines have no price snapshot yet."));
         // Normalize once (Trim + UPPER) so "usd" and "USD" bill as one currency;
         // mixed-case lines share the normalized code (A2 still forbids real mixes).
         var currency = NormalizeCurrency(rawCurrency);
         if (!CurrencyCodePattern.IsMatch(currency))
-            return Result<InvoiceDetails>.Fail(Errors.Validation(
+            return Result<(InvoiceDetails, bool)>.Fail(Errors.Validation(
                 "Invoice currency must be a 3-letter ISO code."));
         foreach (var line in lines)
         {
             if (line.SnapshotUnitPrice is null || !string.Equals(NormalizeCurrency(line.SnapshotCurrency), currency, StringComparison.Ordinal))
-                return Result<InvoiceDetails>.Fail(Errors.Validation(
+                return Result<(InvoiceDetails, bool)>.Fail(Errors.Validation(
                     "Invoice lines must share one snapshot currency (A2: no currency conversion)."));
         }
 
@@ -99,10 +132,10 @@ public sealed class FinanceService(
         }
         subtotal = FinanceMoney.RoundToMinorUnit(subtotal, currency);
         if (discountAmount > subtotal)
-            return Result<InvoiceDetails>.Fail(Errors.Validation("Discount cannot exceed the subtotal."));
+            return Result<(InvoiceDetails, bool)>.Fail(Errors.Validation("Discount cannot exceed the subtotal."));
         var discount = FinanceMoney.RoundToMinorUnit(discountAmount, currency);
         if (discount > subtotal)
-            return Result<InvoiceDetails>.Fail(Errors.Validation("Discount cannot exceed the subtotal."));
+            return Result<(InvoiceDetails, bool)>.Fail(Errors.Validation("Discount cannot exceed the subtotal."));
 
         var invoice = new Invoice
         {
@@ -116,6 +149,7 @@ public sealed class FinanceService(
             Total = subtotal - discount,
             Status = InvoiceStatus.Draft,
             DueDate = dueDate,
+            IdempotencyKey = idempotencyKey,
             CreatedByMembershipId = ctx.MembershipId,
             CreatedAtUtc = clock.UtcNow,
             UpdatedAtUtc = clock.UtcNow
@@ -163,18 +197,42 @@ public sealed class FinanceService(
         }
 
         try { await uow.SaveChangesAsync(ct); }
-        catch (ConcurrencyConflictException)
+        catch (Domain.Common.UniqueIndexConflictException ex) when (ex.IndexName == "UX_Invoice_Org_Key")
+        {
+            // Idempotency-key race: a duplicate request committed first. Re-read
+            // by key — a missing row means the index report was stale, so fail
+            // closed instead of inventing an invoice.
+            if (idempotencyKey is null)
+                return Result<(InvoiceDetails, bool)>.Fail(Errors.Conflict("Invoice changed concurrently; refresh and retry."));
+            var raced = await invoices.FindByIdempotencyKeyAsync(ctx.OrgId, idempotencyKey, ct);
+            if (raced is null)
+                return Result<(InvoiceDetails, bool)>.Fail(Errors.Conflict("Invoice changed concurrently; refresh and retry."));
+            if (raced.CaseId != caseId || raced.DiscountAmount != discountAmount || raced.DueDate != dueDate)
+                return Result<(InvoiceDetails, bool)>.Fail(Errors.Conflict(
+                    "This idempotency key was already used for a different invoice."));
+            return Result<(InvoiceDetails, bool)>.Ok((await ToDetailsAsync(ctx.OrgId, raced, ct), true));
+        }
+        catch (Domain.Common.UniqueIndexConflictException ex) when (ex.IndexName == "UX_Invoice_Org_Number")
         {
             // Invoice-number race (unique index): one retry with a fresh number.
+            // (UniqueIndexConflictException derives from ConcurrencyConflictException,
+            // so the old generic catch already fired — this explicit branch documents
+            // the index contract and keeps RowVersion losses on the path below.)
             invoice.InvoiceNumber = await NextInvoiceNumberAsync(ctx.OrgId, ct, retry: true);
             try { await uow.SaveChangesAsync(ct); }
+            catch (Domain.Common.UniqueIndexConflictException inner) when (inner.IndexName == "UX_Invoice_Org_Number")
+            { return Result<(InvoiceDetails, bool)>.Fail(Errors.Conflict("Invoice number collided concurrently; retry.")); }
             catch (ConcurrencyConflictException)
-            { return Result<InvoiceDetails>.Fail(Errors.Conflict("Invoice number collided concurrently; retry.")); }
+            { return Result<(InvoiceDetails, bool)>.Fail(Errors.Conflict("Invoice changed concurrently; refresh and retry.")); }
+        }
+        catch (ConcurrencyConflictException)
+        {
+            return Result<(InvoiceDetails, bool)>.Fail(Errors.Conflict("Invoice changed concurrently; refresh and retry."));
         }
 
         await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "invoice.created",
             "invoice", invoice.InvoiceId.ToString(), "success", detail: invoice.InvoiceNumber, ct: ct);
-        return Result<InvoiceDetails>.Ok(await ToDetailsAsync(ctx.OrgId, invoice, ct));
+        return Result<(InvoiceDetails, bool)>.Ok((await ToDetailsAsync(ctx.OrgId, invoice, ct), false));
     }
 
     public async Task<Result<InvoiceDetails>> IssueInvoiceAsync(
@@ -189,6 +247,9 @@ public sealed class FinanceService(
         if (invoice.Status != InvoiceStatus.Draft)
             return Result<InvoiceDetails>.Fail(Errors.Conflict(
                 $"Only draft invoices can be issued (current: {invoice.Status})."));
+        var issueCase = await cases.GetAsync(invoice.CaseId, ct);
+        var branchDenialIssue = BranchScope.RequireBranchAccess(ctx, issueCase?.BranchId);
+        if (branchDenialIssue is not null) return Result<InvoiceDetails>.Fail(branchDenialIssue);
 
         invoice.Status = InvoiceStatus.Issued;
         invoice.IssuedAtUtc = clock.UtcNow;
@@ -200,12 +261,12 @@ public sealed class FinanceService(
         if (settledAtIssue) invoice.Status = InvoiceStatus.Paid;
         var issuedStatus = settledAtIssue ? "Paid" : "Issued";
         await invoices.UpdateAsync(invoice, ct);
-        await partnerEvents.FanOutAsync(ctx.OrgId,
-            Domain.Integration.PartnerEventTypes.InvoiceStatusChanged, $"invoice:{invoiceId:N}:{issuedStatus}", invoice.InvoiceNumber,
-            System.Text.Json.JsonSerializer.Serialize(new { invoiceNumber = invoice.InvoiceNumber, status = issuedStatus, currency = invoice.Currency }), ct);
         try { await uow.SaveChangesAsync(ct); }
         catch (ConcurrencyConflictException)
         { return Result<InvoiceDetails>.Fail(Errors.Conflict("Invoice changed concurrently; refresh and retry.")); }
+        await partnerEvents.FanOutAsync(ctx.OrgId,
+            Domain.Integration.PartnerEventTypes.InvoiceStatusChanged, $"invoice:{invoiceId:N}:{issuedStatus}", invoice.InvoiceNumber,
+            System.Text.Json.JsonSerializer.Serialize(new { invoiceNumber = invoice.InvoiceNumber, status = issuedStatus, currency = invoice.Currency }), ct);
         await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "invoice.issued",
             "invoice", invoice.InvoiceId.ToString(), "success", detail: invoice.InvoiceNumber, ct: ct);
         return Result<InvoiceDetails>.Ok(await ToDetailsAsync(ctx.OrgId, invoice, ct));
@@ -223,6 +284,9 @@ public sealed class FinanceService(
         var invoice = await invoices.GetAsync(invoiceId, ct);
         if (invoice is null || invoice.OrgId != ctx.OrgId)
             return Result<InvoiceDetails>.Fail(Errors.NotFound("invoice", invoiceId.ToString()));
+        var cancelCase = await cases.GetAsync(invoice.CaseId, ct);
+        var branchDenialCancel = BranchScope.RequireBranchAccess(ctx, cancelCase?.BranchId);
+        if (branchDenialCancel is not null) return Result<InvoiceDetails>.Fail(branchDenialCancel);
         // A6: paid invoices are terminal (no refund/credit flow exists to reverse
         // them); voids keep payment history. The message states this plainly.
         if (invoice.Status == InvoiceStatus.Paid)
@@ -285,6 +349,9 @@ public sealed class FinanceService(
         var invoice = await invoices.GetAsync(invoiceId, ct);
         if (invoice is null || invoice.OrgId != ctx.OrgId)
             return Result<(PaymentDetails, bool)>.Fail(Errors.NotFound("invoice", invoiceId.ToString()));
+        var payCase = await cases.GetAsync(invoice.CaseId, ct);
+        var branchDenialPay = BranchScope.RequireBranchAccess(ctx, payCase?.BranchId);
+        if (branchDenialPay is not null) return Result<(PaymentDetails, bool)>.Fail(branchDenialPay);
 
         if (replay is not null)
         {
@@ -388,7 +455,8 @@ public sealed class FinanceService(
             return Result<ClinicStatement>.Fail(Errors.NotFound("clinic", clinicId.ToString()));
         // All invoices, newest first (cap 500: statements are point-in-time reads;
         // clinics above that need date-bounded statements — recorded, not silently cut).
-        var result = await invoices.SearchAsync(ctx.OrgId, null, clinicId, null, 1, 500, ct);
+        var scopedBranch = BranchScope.IsScoped(ctx) ? ctx.BranchId : null;
+        var result = await invoices.SearchAsync(ctx.OrgId, null, clinicId, null, 1, 500, ct, branchId: scopedBranch);
         var lines = new List<StatementLine>();
         foreach (var invoice in result.Items.OrderByDescending(i => i.CreatedAtUtc))
         {
@@ -438,7 +506,8 @@ public sealed class FinanceService(
         // Currency map keys are case-insensitive (OrdinalIgnoreCase) and bucket keys are
         // upper-normalized, so mixed-case currency rows collapse into a single bucket per
         // (week, currency) instead of splitting "USD"/"usd" into phantom buckets.
-        var result = await invoices.SearchAsync(ctx.OrgId, null, clinicId, null, 1, 500, ct);
+        var forecastBranch = BranchScope.IsScoped(ctx) ? ctx.BranchId : null;
+        var result = await invoices.SearchAsync(ctx.OrgId, null, clinicId, null, 1, 500, ct, branchId: forecastBranch);
         var collected = new Dictionary<string, decimal>(StringComparer.OrdinalIgnoreCase);
         var overdue = new List<ForecastLine>();
         var buckets = new Dictionary<(DateOnly Week, string Currency), List<ForecastLine>>();
@@ -521,14 +590,19 @@ public sealed class FinanceService(
         var invoice = await invoices.GetAsync(invoiceId, ct);
         if (invoice is null || invoice.OrgId != ctx.OrgId)
             return Result<InvoiceDetails>.Fail(Errors.NotFound("invoice", invoiceId.ToString()));
+        var readCase = await cases.GetAsync(invoice.CaseId, ct);
+        if (!BranchScope.CanAccess(ctx, readCase?.BranchId))
+            return Result<InvoiceDetails>.Fail(Errors.NotFound("invoice", invoiceId.ToString()));
         return Result<InvoiceDetails>.Ok(await ToDetailsAsync(ctx.OrgId, invoice, ct));
     }
 
     public async Task<Result<(IReadOnlyList<InvoiceSummary> Items, int Total)>> SearchAsync(
         MembershipContext ctx, Guid? caseId, Guid? clinicId, string? status,
-        int page, int pageSize, CancellationToken ct = default, string? number = null)
+        int page, int pageSize, CancellationToken ct = default, string? number = null, Guid? branchId = null)
     {
         if (!ctx.Has("finance.read")) return Result<(IReadOnlyList<InvoiceSummary>, int)>.Fail(Errors.Forbidden());
+        var branchDenial = BranchScope.ResolveBranchFilter(ctx, branchId, out var effectiveBranch);
+        if (branchDenial is not null) return Result<(IReadOnlyList<InvoiceSummary>, int)>.Fail(branchDenial);
         if (caseId.HasValue)
         {
             var kase = await cases.GetAsync(caseId.Value, ct);
@@ -555,7 +629,7 @@ public sealed class FinanceService(
                 "Invoice number search must be 50 characters or fewer."));
         var result = await invoices.SearchAsync(ctx.OrgId, caseId, clinicId, parsed?.ToString(),
             page <= 0 ? 1 : page, pageSize is < 1 or > 200 ? 50 : pageSize, ct,
-            string.IsNullOrEmpty(num) ? null : num);
+            string.IsNullOrEmpty(num) ? null : num, effectiveBranch);
         var items = new List<InvoiceSummary>();
         foreach (var invoice in result.Items)
             items.Add(await ToSummaryAsync(ctx.OrgId, invoice, ct));
