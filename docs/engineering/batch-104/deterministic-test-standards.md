@@ -1,3 +1,0 @@
-# Deterministic Test Standards (Batch104)
-
-Clocks: `IClock` injected (business time), tests use explicit timestamps; no `DateTime.Now` in Application (verified pattern). Values: fixed emails/names/codes per test (`owner5@lab.test`, `PT-5`); GUIDs asserted by relationship, never by literal value. Timezones: server UTC, tests assert instants not wall representations. Files: synthetic content in isolated roots. Ordering: xunit sequential within collection; no order-dependent tests (Respawn reset per test). Network: no external calls (Batch86/93 boundary — no outbound HTTP in src). Parallel races use `Task.WhenAll` + DB-enforced outcomes (not timing). No fixed-date time bombs (windows relative to UtcNow, e.g., `AddDays(-windowDays)`).

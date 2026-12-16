@@ -1,6 +1,0 @@
-# Global Command Center (MP03) — README
-
-Wave A (discovery + audit): palette exists (12 entity providers, debounced + cancellable, keyboard-navigable, permission-filtered, mocked 102 + real command-search green). Gaps found: no scope filter, no exact-match boost, no command registry, no suggestions (recents/pins/favs), no partial-failure honesty, no wide layout for richer results.
-Wave B (implemented + verified): scope chips (All/Modules/Records, 44px touch targets), exact-identifier match section with single-identity dedup, 5 permission-gated quick commands, Recent/Pinned/Favorite suggestions on empty query, partial-source warning, `Dialog wide`, Enter-to-first with exact priority.
-Wave C (implemented + verified): contextual chart+Studio links on exact case hits (verified routes, no inferred relationships; covered by 5th mp03 test), DE palette/dashboard screenshots verified (no clipped compounds), docs corrected to implementation.
-Deferred with reasons: parameterized/mutating commands (needs per-command forms + confirmation + audit — Post-V1, documented), server-side unified search endpoint (existing list endpoints suffice; no new backend needed), AI/natural-language layer (deterministic rules only, by design).

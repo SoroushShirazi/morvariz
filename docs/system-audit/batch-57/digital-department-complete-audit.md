@@ -1,5 +1,0 @@
-# Digital Department Complete Audit
-
-Classification: VERIFIED (integrated product, exact-version discipline throughout)
-
-Library (search/filter/sort, metadata, duplicate-SHA 409, display order, ownership, version history) → upload/processing (allowlist, 200MB streaming cap, SHA, sniff-before-atomic-move, failure deletes temp + 422, no background parser to exhaust) → Studio (points only, finite/1e6 bounds, server-recomputed distances, explicit mm assertion; three.js client rendering; `STL|OBJ|PLY|GLB/PDF/ZIP/TXT/PNG/JPEG` sniff-magic verified) → workflow (handoff, approval pinning exact versions, revision threads, version consistency enforced at decision) → collaboration/QC linkage (append-only threads, asset-must-be-linked, QC references exact versions, checklist per task, approval history terminal). Geometry semantics preserved (no Hausdorff claims, no unit reinterpretation, no accuracy reduction). Failure recovery: re-upload/version; no reprocessing queue exists (nothing to recover). No clinical interpretation anywhere.

@@ -1,3 +1,0 @@
-# SQL Server Compatibility Review (Batch102)
-
-Target: SQL Server, compatibility level 150 (verified live on Test: `compatibility_level = 150`; `UseCompatibilityLevel(150)`, never UseAzureSql). Types used: uniqueidentifier, nvarchar(+max), datetimeoffset, datetime2/date (DateOnly), decimal(19,4), rowversion, bit, int — all available at 150. No JSON columns, no filtered-index dependence, no graph features, no memory-optimized tables. Collation/case behavior: default instance collation; code uses explicit Ordinal comparisons for identity (no DB-collation dependence for security checks). Level unchanged by directive; capability reported, not assumed.

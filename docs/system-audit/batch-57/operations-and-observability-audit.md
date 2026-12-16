@@ -1,5 +1,0 @@
-# Operations & Observability Audit
-
-Classification: VERIFIED (primitives) | DECISION REQUIRED (ownership/monitoring)
-
-Configuration (env + user-secrets + `ValidateOnStart`, no committed secrets), secrets (per-install RNG keys, ACL files, test-only labels), environments (dev/test only exist; staging/prod unprovisioned), HTTPS (Kestrel loopback + proxy-TLS assumption documented), CORS (unconfigured = fail-closed), health (`/live|/ready` + lag check + install poll), logs (Serilog + correlation + 14-day files), metrics (diagnostics counters; OTel console dev-only, no exporter — operator decision), tracing (dev console only), deployment (`Publish/Install/Verify` scripts), migration (`--migrate` + staged procedure), backup/restore (scripts, drill unwitnessed), release process (manifest + receipt + smoke checklist), operational ownership (unassigned — the standing gap). Another engineer can operate the app from repo docs except where ownership/monitoring decisions are pending (explicitly listed, not assumed).

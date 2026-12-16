@@ -1,3 +1,0 @@
-# Form & Validation Architecture (Batch103)
-
-Pattern: Field+inputs → local state → `useMutation.run(api POST/PUT)` → `refresh()` → Section re-renders; button `disabled={mutation.busy}` blocks duplicates; `ReasonDialog` for audited actions (3–1000 char rules mirror backend); server 422 → per-field errors. Dirty/unsaved: navigation allowed, no destructive auto-save (acceptable, documented). No universal form abstraction (domain shapes differ); no client-only validation (backend re-validates everything). All critical forms (auth, intake, traveler, QC, procurement, subscription, export) follow the pattern; no dead submit found.

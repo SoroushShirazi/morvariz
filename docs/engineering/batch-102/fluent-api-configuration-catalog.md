@@ -1,3 +1,0 @@
-# Fluent API Configuration Catalog (Batch102)
-
-Per-entity verified conventions: `ToTable(name, schema)`; `HasKey`; strings `HasMaxLength` (16–2000 by purpose, no uniform default); money/quantities `decimal(19,4)` (Finance/Inventory/Procurement); `IsRowVersion()` on mutables; `HasIndex(...).HasDatabaseName("UX_*"/"IX_*")` with uniqueness on business identity; no `OnDelete` overrides (see delete-behavior doc); query filters in DbContext (not configs); no value conversions hiding semantics; no owned types (explicit tables instead); no computed columns (calculations live in services, e.g., paid-derived sums). No redundant configs; no per-field index spam.

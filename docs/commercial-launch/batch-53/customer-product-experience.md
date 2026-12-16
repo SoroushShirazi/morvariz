@@ -1,7 +1,0 @@
-# Customer Product Experience (First Login → Daily Operation)
-
-Classification: VERIFIED (all paths exist and are suite-green)
-
-Login (register/confirm/login/OTP/recovery, 4 locales, RTL, 3+3 appearance) → dashboard (role-gated nav, 24 dests, no dead ends) → case submission (portal) / tracking → Studio (measurements, version-pinned links) → design approval (exact versions) → manufacturing visibility (status trail) → QC (verdicts + rework) → notifications: NONE — customers use workspace lists + ops screen (stated plainly, no fake badges) → analytics (counted-facts) → subscription visibility: NONE (manual process; no in-app state) → user admin (members/roles/invitations/branches/audit) → support entry: documented channel (once owner assigned; in-app ticket surface is the lab's internal `SupportTicket` for cases, not a customer helpdesk — do not present it as one).
-
-Customers can distinguish available vs restricted (perm-gated nav hiding + server 403 shape) vs manually managed (commercial, backup, provider setup) vs provider-required (SMS/email delivery, AV verdicts) vs excluded (notifications UI, SaaS billing, automation, AI product, integrations). No fake urgency, no misleading success, no unsupported badges, no inaccurate commercial statements (verified copy audit: no count/claims overstatements in UI strings). Design system, locales, themes, RTL/LTR, and accessibility behavior preserved (no `frontend/` changes).

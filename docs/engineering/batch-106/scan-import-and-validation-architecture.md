@@ -1,3 +1,0 @@
-# Scan Import & Validation Architecture (Batch106 — actual pipeline)
-
-Upload (multipart/form-data, `file` field; Kestrel cap = storage cap +1 MB) → allowlist + size + signature sniffing (`LocalFileStore`, before commit) → SHA-256 + storage key → asset row (Version 1, supersedes chain guarded) → optional case link (+optional role, validated) → audit + case event. Failure modes: disallowed type/spoofed bytes/empty/identical-to-superseded/existing-successor → 4xx with reason, zero rows, orphan bytes deleted. No silent success; no partial rows. New: role validated at attach AND set time (allowlist, 422 otherwise).

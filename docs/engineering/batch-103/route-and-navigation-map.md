@@ -1,3 +1,0 @@
-# Route & Navigation Map (Batch103)
-
-Public: `/`, auth pages, `/gate`, invite accept. Session-gated: `/portal/*` (RequireSession; dentist lands here, never workspace). Org workspace `/org/:orgId/*` inside AppShell: nav `dests` (permission-filtered visibleDests) + sidebar groups + TopBar breadcrumb (fixed BatchUX: all section keys incl. qualityCenter mapping) + command palette (destinations + record groups: cases/clinics/items/tickets/invoices/assets/equipment/stock/suppliers/partners/docs/courses). Detail routes reuse parent crumb (`cases/:caseId/chart` → `cases`). Guards are UX-only; server re-checks everything. Back/Forward native; deep-link refresh works (state from APIs, not location state). Not-found → `/gate` funnel; SPA fallback excludes `/api`+`/health`.

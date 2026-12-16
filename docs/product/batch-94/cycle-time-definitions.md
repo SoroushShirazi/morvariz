@@ -1,1 +1,0 @@
-# Cycle Time Definitions (Batch94 — actual)\n\n- intake→delivery: `cases.CreatedAtUtc` → `shipments.DeliveredAtUtc` (Delivered only).\n- Clock: elapsed calendar days; exclusions: missing timestamps counted and excluded; undated or legacy rows never interpolated.\n- No working-hours, business-day, or shift model exists — the UI states this verbatim.\n

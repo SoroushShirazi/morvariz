@@ -1,3 +1,0 @@
-# Authorization & Tenant Test Matrix (Batch104)
-
-Reusable fixtures: signup→confirm→org→ctx helpers per test class (synthetic `mock*`/`q*`/`st8*`/`e2e-*-tag` identities). Matrix (each executed): owner (full), member (granted), member-without-permission (403), wrong branch (scoped denial), wrong org (blind 404), wrong clinic/dentist (portal ceiling live), suspended org (writes 403, reads ok), revoked membership (TokenVersion), stale token (401→refresh→clear), direct API with forged IDs (404), background jobs (TenantId), webhooks (chain validation), file download cross-org (404), export cross-org (404). Endpoint + service + filter layers all covered; UI hiding never trusted (server re-checks proven by direct-API tests).

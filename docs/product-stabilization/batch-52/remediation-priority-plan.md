@@ -1,5 +1,0 @@
-# Remediation Priority Plan
-
-Order applied (mission §4): (1) security/data-integrity — P1-01 suspension bypass (only confirmed defect; fixed first); (2) core Case-to-Delivery blockers — none found (358 green); (3) persistence/concurrency — none found (rowversion/idempotency suites green); (4) asset/manufacturing reliability — none found (sniff/version suites green); (5) QC correctness — covered by new regression tests (fail-needs-reason, append-only history preserved); (6) tenant/clinic authorization — re-verified intact (46-test selection green, incl. cross-org/cross-clinic blinds); (7) operational visibility/recovery — unchanged (gated items documented, not built); (8) usability/localization — no reproducible issue found (`tsc` clean, no UI overclaims in strings, i18n compile-gated); (9) nonblocking enhancements — explicitly deferred (no speculative features).
-
-No prioritization by visual appeal or ease occurred: the single code change addresses the highest-severity reproducible defect; everything else is verification + documentation.

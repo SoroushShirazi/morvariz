@@ -1,3 +1,0 @@
-# Command Execution Lifecycle (MP03 — navigational scope)
-
-1. Discovery (label match or exact). 2. Selection (click/Enter/keyboard). 3. No parameters (by design — commands carry none). 4. Client validation: destination exists in registry (static `to`). 5. Permission check: gated at build time by `hasPerm`; pages re-enforce server-side. 6. No confirmation needed (Level 0: navigation only — nothing mutates). 7. Execution: `navigate(to)` + close. 8. Result: the destination page itself (with its own loading/error states). 9. No toast (the page is the feedback). 10. No audit event (navigation is not a business operation). Levels 1–4 (personal/state-changing/consequential/destructive) are intentionally unimplemented — see command-risk-classification.md.

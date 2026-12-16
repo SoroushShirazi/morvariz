@@ -1,3 +1,0 @@
-# Permission Model (MP03)
-
-Frontend uses the existing `hasPerm` + `visibleDests` (layout) and `effPerms` (Account/Home) — no new permission names, no inference from job titles, no global-admin bypass (`platform.admin` grants nothing). Commands inherit visibility from the same gate as their destination pages. Suggestions (recents/pins/favs) are filtered to currently permitted dests; favorite records additionally type-gated (`cases.read`/`crm.read`, fail-open with honest target pages). Every executed navigation lands on a server-authorized route; every record query hits a permission-guarded endpoint; 403/401 hide groups without breaking navigation (pre-existing behavior, preserved and re-tested).

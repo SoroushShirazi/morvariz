@@ -1,1 +1,0 @@
-# Supply Risk Model (Batch90 — actual)\n\n- Signals only, each with source + count: inactive-supplier orders, recorded discrepancies, no-supplier-reference + no-stock items, missing batch data.\n- No risk scores, no shortage inference without considering open orders/reserved stock, no sole-source claims without data.\n

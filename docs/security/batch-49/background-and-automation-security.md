@@ -1,9 +1,0 @@
-# Background Workers, Outbox, and Automation Security Review
-
-Classification: VERIFIED | UNSUPPORTED (automation engine)
-
-- JobQueue/Runner: `EnqueueAsync` rejects `TenantId==Empty`, dedupes `(TenantId,IdempotencyKey)`; poll 5s/batch 50; optimistic claim (`Running` + `RowVersion` race → loser drops); handler resolution `Count==1` exact (no fuzzy selection → no arbitrary-method execution); `ExecuteAsync(payloadJson,tenantId)` — tenant explicit, no ambient scope reliance; exp backoff `min(5*2^n,15m)`, `MaxAttempts=10` → dead-letter + metric; at-least-once with idempotency obligation (documented on `IJobHandler`). No unauthorized creation path beyond services (enqueue is service-internal; no public enqueue endpoint). Zero `IJobHandler` impls in tree — no payload-driven dispatch to audit.
-- Outbox/Relay: same-UoW enqueue, `EventId` UQ idempotency, `ClrType` allowlist via `IntegrationEventRegistry` scan (unknown type/handler → visible dead-letter, never silent execution); multi-handler via reflection over registered `IIntegrationEventHandler<T>` only (no user field selects code); only production event is `audit.recorded`; poison → dead-letter; truncation 2000/500.
-- Automation: UNSUPPORTED — no rules/runs exist (`AutomationRule/AutomationRun` tables absent); `automation.*` strings unenforced; Batch 47 advisor advisory-only. No privilege escalation through automation possible (nothing to escalate through); any future engine must keep allowlisted actions + simulation/approval gates.
-- Notifications: do not exist (no handlers, no recipients to abuse).
-- Retries/dead-letters: admin review is explicit operator action in queue workspace; relay never auto-mutates business state beyond dispatch. RowVersion + EventId + idempotency-key protections preserved; no second worker subsystem created.

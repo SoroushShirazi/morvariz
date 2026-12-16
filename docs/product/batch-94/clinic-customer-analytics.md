@@ -1,1 +1,0 @@
-# Clinic & Customer Analytics (Batch94 — actual)\n\n- Cohorts per clinic: active cases, in-window cases, repeat flag (>1 case in window), open tickets (perm-gated), recorded feedback.\n- Window and cohort defined on every row note; no churn inference; volume never presented as satisfaction; per-clinic data never crosses clinics.\n

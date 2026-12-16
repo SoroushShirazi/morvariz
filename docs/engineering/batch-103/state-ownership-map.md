@@ -1,3 +1,0 @@
-# State Ownership Map (Batch103)
-
-Server: useApi per view + refresh-after-mutation (no duplicated caches, no query lib, no second store). URL: filters/search/page via useSearchParams (shareable, Back-safe). Form: local useState + ReasonDialog (server authoritative; no optimistic writes for irreversible ops). Component-local: tabs/selection/drawer/hover. Prefs: localStorage (theme/lang/display/views — non-sensitive). Auth: memory token + HttpOnly cookie (never localStorage). Annotations: localStorage per scopeKey (declared local-only). No global store; no over-Context (contexts are prefs-level); no sensitive URL params.

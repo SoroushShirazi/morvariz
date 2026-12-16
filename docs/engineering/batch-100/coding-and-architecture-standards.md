@@ -1,3 +1,0 @@
-# Coding & Architecture Standards (Batch100 — as-built, not aspirational)
-
-Names say the owner (`PartnerApiService`, `SaasTenantService`); methods one use-case each; explicit deps via ctor; explicit error taxonomy; transactions one-UoW-per-use-case; tenant checks first; transitions guarded + audited; no mutable statics; no magic values (constants/catalogs); nesting flattened by early-return guards; comments explain why (incident refs) not what. Don't: line-count golf, abstraction for its own sake, god facades, MediatR/CQRS without need, per-method services, generic repositories, `any` (zero in src), silent fallbacks.

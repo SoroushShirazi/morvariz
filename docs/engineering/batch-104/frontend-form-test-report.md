@@ -1,3 +1,0 @@
-# Frontend Form Test Report (Batch104)
-
-Covered forms (mocked + real): auth/register/confirm, org create, clinic/dentist/contact, catalog/pricing, case+lines intake, portal order wizard (real 2/2), design review, handoff ops, traveler ops, QC observations, procurement/supply, shipments, finance, SaaS subscription/entitlement/export, knowledge docs, academy. Each: required/type/cross-field messages, backend 422 mapping, dirty handling, single-submit, failed-save preserves input, cancel predictable, keyboard completable, fa+en labels. No invented clinical/financial rules in validators (mirrors backend allowlists).

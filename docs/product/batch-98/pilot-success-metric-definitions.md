@@ -1,3 +1,0 @@
-# Pilot Success Metric Definitions (Batch98 — formulas, no targets)
-
-Completion: submitted/case ratio, handoff/case ratio, completed inspections/case, delivered/shipment ratio (all per org, per week, from existing stores; exclusions: cancelled/rejected stated separately). Reliability: 5xx rate, failed-upload rate, export-failure rate, dead-letter counts, conflict-409 rate (server logs/audit; no employee ranking). Data quality: orphan-case count (0 expected), missing lot refs, incomplete evidence, unlinked rework, inconsistent shipments (bounded scans). UX: issue counts by category, repeated-step reports, a11y/l10n issues (human triage). Targets: pilot-owner approved only (none set — not invented).

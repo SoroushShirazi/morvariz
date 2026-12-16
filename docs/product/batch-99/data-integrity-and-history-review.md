@@ -1,3 +1,0 @@
-# Data Integrity & History Review (Batch99)
-
-67 unique indexes hold per-org business identity; RowVersion on mutables + 409s; no cross-schema FKs by rule; snapshot↔migrations clean (`has-pending-model-changes` verified Batch97, tree unchanged). Versioning: template revisions stamped; handoffs pin source revision; NCR→rework→reinspection chains preserved; invoices immutable post-issue. Inventory ledger semantics hold (AvailableNet = OnHand − reservations); finance per-currency, paid derived. Files hash-verified, versions chained. No orphans found in audited paths; no repairs executed (none needed; deletion forbidden by rule). Timestamps UTC (`DateTimeOffset`); no currency/unit mixing.

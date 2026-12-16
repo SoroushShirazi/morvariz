@@ -1,4 +1,0 @@
-# Localization Review (Login Scope)
-
-All four locales preserved and enforced: new key `confirmExpiredHint` added to fa/en/ar/de adjacent to `confirmInvalid` (fa: «اگر پیوند…»؛ en: "If the link expired…"; ar: «إذا انتهت…»; de: "Wenn der Link abgelaufen ist…"), `tsc` green proves parity (missing key = compile error).
-RTL: Login form inherits document direction; numeric/OTP fields already `dir=ltr`; German long strings (e.g., resend/confirm copy) wrap inside the card (`min-w-0`, flex-wrap preserved) — no fixed widths introduced. The `SegmentedControl` swap reuses existing keys (`t.login`, `t.signInWithEmail`, `t.signInWithMobile`) — zero new strings, all four locales covered by construction. ConfirmEmail hint uses only the new key + existing `t.backToLogin`. No hardcoded user-facing strings added (verified by grep for new literals — only the key reference added). No WCAG claim; no date/number formatting changes.

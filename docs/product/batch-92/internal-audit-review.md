@@ -1,1 +1,0 @@
-# Internal Audit & Review (Batch92 — actual)\n\n- `InternalReview` (scope/objective/reviewer/date/evidence-requested/reviewed/findings/actions/conclusion/follow-up/status) — internal review, explicitly not external audit; no fake reports, no certification claims.\n

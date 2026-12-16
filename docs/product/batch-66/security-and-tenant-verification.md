@@ -1,8 +1,0 @@
-# Security & Tenant Verification (Batch 66)
-
-- No authorization, permission, tenant-scope, suspension-guard, blind-404, audit, or append-only rule was changed. `git diff --stat -- src/` shows only the pre-existing Batch47–57 backend stack; Batch66 adds zero `src/` lines.
-- New UI surfaces only read already-authorized payloads: reservations panel (`inventory.read` endpoint, ErrorBox on denial like every section), inventory/catalog/case cross-links (ids already rendered as plain text), detector-based overdue pills (read-only exceptions endpoint), Studio `?assetId=` (same authorized download path, asset must belong to the case's attachment list or it is ignored).
-- Timeline tones are presentational (labels unchanged — no color-only communication regression; dots supplement, never replace, text).
-- Board start action reuses the existing `tasks.update` endpoint + permission; 409s refresh instead of showing false success; no duplicate-submission path (guard + idempotent service behavior verified in Batch64).
-- No secrets, tokens, patient/customer data, or PII in any Batch66 record (lengths/presence only, per standing rule).
-- Critical regression checks (from §16): (1) no cross-tenant reads added — all queries org-scoped with blind-404 endpoints; (2) no finance-permission change; (3) no transition-rule change; (4) suspension guards untouched; (5) stale start → 409 path asserted by `TaskStartHttpConflictTests` (re-run green in the 370); (6) no duplicate business operations (single-UoW services untouched); (7) QC append-only intact; (8) rework linkage read-only; (9) approval pinning/binding untouched; (10) portal clinic scoping untouched; (11) no cross-org filters added; (12) empty states preserved (`Empty` branches kept everywhere a list was touched).

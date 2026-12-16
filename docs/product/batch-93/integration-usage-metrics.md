@@ -1,1 +1,0 @@
-# Integration Usage Metrics (Batch93 — actual)\n\n- Sources: webhook delivery rows (counts by status/attempts), audit rows (partner actor kind), credential last-use timestamps.\n- No billing use: no prices, no invoice items from API calls, no automatic charging — usage is operational diagnostics only, governed by a future commercial model if one is ever defined.\n

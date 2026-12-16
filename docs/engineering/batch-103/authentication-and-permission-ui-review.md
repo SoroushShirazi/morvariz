@@ -1,3 +1,0 @@
-# Authentication & Permission UI Review (Batch103)
-
-Login/logout/session lifecycle via AuthProvider (silent boot restore; 401→rotate→retry→clear); tokens never in storage/logs (memory + HttpOnly cookie verified); expiry → re-login; access-denied pages + rationale (no secrets); perm-aware nav/actions (owner bypass shown as admin role; scope-denied hides admin surface but keeps ops); org context from membership (never URL-trusted); suspended org → reads render, writes blocked with explanation. No frontend-only admin; `platform.admin` never referenced in UI. Alignment with backend: nav mirrors `PermissionCatalog` names; server re-checks everything (proven by direct-API tests).

@@ -1,3 +1,0 @@
-# Staging Provisioning Package (Batch99 — staging does NOT exist)
-
-Verified absent: no config, DNS, pipeline, or target anywhere in repo or environment. Package (for authorized owner, no action taken): API deployment target (Kestrel/self-host requirements from Program.cs), frontend static hosting (vite build output), SQL Server 2019+ database + filestore root, secrets (Jwt signing key ≥32 chars, Otp pepper ≥16, per Batch95 governance — values never committed), TLS/DNS, background workers (relay/runner singletons), monitoring (health endpoints), backup targets, deployment identity, network rules. Sequence: network → data → secrets → app → workers → health → smoke → backup. No costs/durations invented. Status: NOT PROVISIONED.

@@ -1,1 +1,0 @@
-# Privacy Data Inventory (Batch92 — actual)\n\n- `PrivacyDataItem`: category/source/purpose/scope/recipients/location/external-transfers/sensitive/policy-ref/legal-basis-ref. PatientRef, clinic/dentist contacts, portal scopes, uploads, and logs covered by seeded guidance in UI hints.\n- No legal basis invented; nothing classified anonymous without review.\n

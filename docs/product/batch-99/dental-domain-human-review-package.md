@@ -1,3 +1,0 @@
-# Dental-Domain Human Review Package (Batch99 — pending qualified reviewer)
-
-Scope for lab reviewer: prescription completeness, FDI notation, catalog terminology, unit grouping, shade/implant presentation, review context, manufacturing traceability, QC presentation, rework history, delivery info. Questions: is any required clinical field missing/misnamed? Does any screen imply clinical advice? Evidence: live Test_E2E walkthrough (routes listed) + PILOT98 dataset. Decision options: Approved / Approved with Conditions / Rejected (no clinical approval by agent — this package only frames the review).

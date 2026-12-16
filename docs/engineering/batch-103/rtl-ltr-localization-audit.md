@@ -1,3 +1,0 @@
-# RTL/LTR Localization Audit (Batch103 — verified en + fa live paths)
-
-2186 keys ×4 (check-i18n equal; remaining FAILs pre-existing Studio/Finance/Governance — untouched). Document dir + logical CSS; LTR islands (IDs/SKUs/FDI/tooth codes/quadrants anatomical, never mirrored); odontogram rows `dir="ltr"`; drawers/modals/tables mirror correctly; breadcrumbs/palette keyboard-identical both dirs; mixed-language text stable. Manufacturer codes/product codes/FDI never translated; enum/API values never altered in translation. Chart/tooth/measurement/decimal/unit labels correct in both locales (chart specs EN + fa smoke). No hardcoded UI literals outside dictionary in touched areas (check-i18n clean for batch84–96 + UX-closure additions).

@@ -1,3 +1,0 @@
-# Digital Studio Test Matrix (Batch106 — all executed this batch)
-
-Backend: AssetScanRoleTests 3/3 NEW (attach-with-role, set/change/clear, invalid-rejected + cross-org blind) + M07AssetTests 6/6 (updated for flat contract) + full integration 562/562. Architecture 10/10, unit 113/113 (unchanged code paths re-verified). Frontend unit 27/27, tsc clean, vite build green. Mocked: batch106-scan-roles 1/1 + full mocked 97→98/98 (incl. new). Real (isolated `:5299/:5290`, Test_E2E, run-tagged): batch106 2/2 (upload STL → attach+role → Studio groups → UI reassign → persisted; screenshots as evidence). Visual: 3 PNGs in evidence/ (role groups, reassigned, model-loaded with real render).

@@ -1,3 +1,0 @@
-# Outbox & Background Worker Test Report (Batch104)
-
-Outbox: idempotent enqueue per EventId (duplicate → single row), at-least-once relay contract (documented; tests assert single ownership, not exactly-once effects), min(5·2^n) backoff, dead-letter on unroutable/poison/exhausted, concurrency-safe multi-instance claim, cancellation-aware shutdown. Jobs: idempotent enqueue, RowVersion claim, exactly-one-handler, terminal states never rerun blindly. Relay/runner resolve scoped services per batch (no scoped-in-singleton — arch-verified pattern). Covered by OutboxTests/JobTests/WorkerConcurrencyTests (all in 559 green). No unobserved fire-and-forget (verified: no `Task.Run` in src).

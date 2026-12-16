@@ -1,1 +1,0 @@
-# Financial Analytics (Batch94 — actual)\n\n- Invoices by status (Draft shown, never hidden); outstanding = Issued|PartiallyPaid minus recorded payments, PER CURRENCY.\n- Aging buckets come from the existing forecast (overdue/undated/in-window, Monday-start weeks).\n- Labels say receivables/balances; the words revenue/profit never appear. Cancelled excluded from outstanding.\n

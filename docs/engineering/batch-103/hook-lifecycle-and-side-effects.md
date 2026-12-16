@@ -1,3 +1,0 @@
-# Hook Lifecycle & Side Effects (Batch103)
-
-Effects audited: theme/prefs/display (localStorage sync, correct deps); session boot (silent refresh once); palette search (250 ms debounce, AbortController, cancelled flag); Studio view-state (localStorage annotations/prefs per scopeKey; refs mirror for rAF); ModelViewport mount (renderer/scene/camera/lights/controls/listeners) with FULL unmount teardown (cancelAnimationFrame, removeEventListener ×7, gizmo dispose, overlay-group traverse-dispose, renderer+controls dispose; parsed-geometry ownership documented as caller-owned). No infinite loops (deps arrays complete; two intentional exhaustive-deps disables with comments). No derived-state-in-effect smells beyond justified persistence writes.

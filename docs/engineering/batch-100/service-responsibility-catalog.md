@@ -1,3 +1,0 @@
-# Service Responsibility Catalog (Batch100)
-
-One owner per operation (see Batch97 module-ownership + §C of MASTER-100). God-service check: only ProductionService (28) exceeds 25, but all methods are one aggregate (task lifecycle/assignment/transition) with single transaction ownership — cohesive, NOT split (documented rationale; split only on second-aggregate need). No duplicate logic found between services (assignment, receipts, NCR, subscription paths each single-owned). No repository-owned rules (stores thin). No hidden side effects (file writes via IFileStore; notifications via explicit calls; audit in-UoW). Authorization consistent: perm → writable → ownership in every mutating method audited.

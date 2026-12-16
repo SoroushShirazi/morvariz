@@ -1,5 +1,0 @@
-# Responsive Audit (Code-Level; No Device Lab in This Environment)
-
-Verified patterns: mobile topbar + bottom nav + drawer (AppShell), `flex-wrap` grids collapsing to single column (`sm:`/`lg:` breakpoints throughout forms/tables-as-cards), `table-scroll` wrappers for wide tables, `min-h-[44px]` touch targets, `dvh`-based Studio stage (`52dvh`) with wrapping toolbar, Portal lists (no tables on mobile paths), dialog/drawer full-screen-friendly styles, `dir`-aware layout (RTL mirrors automatically via logical properties).
-Desktop-only by nature (stated, not hidden): three.js Studio viewport (mouse raycast measurement; no touch/keyboard model-entry path), Odontogram dense 32-tooth row (wraps poorly on narrow screens — documented limitation, not fixed without visual verification), Production board multi-column (client-grouped; wraps via flex).
-No viewport is broken by construction (no fixed pixel widths on containers observed; tables scroll instead of overflowing). No device testing performed here — e2e + manual QA remain the gate for any responsive claim. No responsive changes made in this batch (all fixes are behavior/copy-level, viewport-neutral).

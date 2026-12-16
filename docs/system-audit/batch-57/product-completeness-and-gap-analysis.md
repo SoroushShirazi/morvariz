@@ -1,6 +1,0 @@
-# Product Completeness & Gap Analysis
-
-Classification: VERIFIED (shippable core) | UNSUPPORTED (correctly absent, not hidden)
-
-Implemented & usable: org/membership/roles/clinics/portal, case lifecycle + revisions, tasks/dependencies/checklist/comments/views, assets/versions/attach/download, studio points, design approvals/pins/revisions, shipments/equipment/maintenance, inventory/procurement ledger, QC/rework, finance A/R + PDF, imports, feedback, support tickets, audit/export, ops health, AI local summaries (backend). Workflows complete end-to-end (20-scenario map green). No dead ends (used-component correction recorded), no misleading controls (absence-labeled UI copy), terminology consistent (`UX_Organization_Name` global-409 quirk documented as informational).
-Genuinely missing (scope decisions, not defects): notifications surface, SaaS billing/entitlements, automation engine, external providers/devices/webhooks, AI UI + provider, cross-org analytics, per-site stock, QC template catalog, annotation overlay, closure/retention execution, backup drill proof. Manual workarounds exist where honest (runbooks, CSV import, operator-assisted support). External deps: SQL Server, local disk, loopback Kestrel (proxy TLS assumed) — all documented.

@@ -1,3 +1,0 @@
-# Search Ranking (MP03)
-
-Deterministic, documented, tested: (1) exact identifier (case ref → item code → invoice number → equipment serial → stock SKU), (2) exact nav destination label, (3) exact command label, (4) exact entity name (clinic only — names are display-grade), (5) module hits in IA group order, (6) matching commands, (7) record groups in fixed category order (cases, clinics, items, tickets, invoices, assets, equipment, stock, suppliers, partners, docs, courses). No recency boost (a recent unrelated record must not outrank an exact identifier — verified by test: exact card renders above). No context boost in V1 (kept deterministic; context-aware ranking is Post-V1). No scores exposed, no AI claims.

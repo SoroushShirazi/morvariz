@@ -1,3 +1,0 @@
-# Time, Money & Measurement Standards (Batch100)
-
-Time: UTC persistence (`DateTimeOffset`), local display via prefs + `formatDateTime`; DateOnly for business dates; no UTC-midnight abuse found; Persian/Jalali display preserved (no algorithm change). Money: decimal semantics, M83b precision, per-currency buckets, paid derived, no conversion, no float, no silent rounding, no mixed-currency sums. Measurement: declared units per line/movement, no conversion of unlabelled values, no STL-unit assumptions, geometry precision separate from financial. Formatting lives in presentation (explicit culture+units), never in Domain/DB.

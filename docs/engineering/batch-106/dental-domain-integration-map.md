@@ -1,3 +1,0 @@
-# Dental Domain Integration Map (Batch106 — verified against source)
-
-Case(Cases) → Lines(catalog items/shade/tooth) → Assets(DigitalAssets via CaseAssetLink+Role[NEW]) → Measurements(CaseMeasurement: value+unit+tooth) → Handoffs(DesignHandoff: version+task link) → Production(Tasks/Operations) → Quality(Inspections→NCR→rework) → Shipment → Invoice. Portal exposes own-clinic subset. Studio reads: case endpoint (context), attachments+roles (scene), measurements (persisted), notes (reviews), handoffs+preflight (manufacturing gate). No parallel dental model created; `CaseAssetLink.Role` is the single additive field (M89).

@@ -1,3 +1,0 @@
-# Concurrency Test Catalog (Batch104 — deterministic, DB-enforced)
-
-Races with `Task.WhenAll` + DB uniqueness/RowVersion as arbiter (never timing): invitation single-accept (4 racers → 1 membership + count==2); task start/complete conflicts; payment double-submit (idempotent replay vs 409); reservation Serializable + opKey; outbox dual-relay exact-once; job dual-runner exact-once; no-orphan payment; flaky-handler retry recovery; poison dead-letter. Each asserts: exactly-one effect, correct RowVersion behavior, correct unique-constraint behavior, correct 409 mapping, persisted state, safe retry. B97-FLAKE-01: single transient in 4 full runs, targeted 5/5 + full 559 green since — watch item, no assertion weakened.

@@ -1,3 +1,0 @@
-# Decisions Required (Batch 56 Carry-Forward)
-
-All prior gates stand (nothing closed by review alone): backup drill + RPO/RTO + named owners (ops, support, incident, retention); pilot/commercial authorization + lab selection + account/data scope; agreement/pricing/payment/provider/data-handling/DPA/residency; AV provider + verdict policy; per-site stock domain; group model; notification tracker; AI provider + UI renderer test; CSP/HSTS; quotas/fairness; SSO/compliance; retention/purge; WCAG audit; translation scope; staging topology + load driver + APM exporter; governance-process owner. No decision in this list was created by Batch 56; the only closure this batch offers is proof that no code change was warranted.

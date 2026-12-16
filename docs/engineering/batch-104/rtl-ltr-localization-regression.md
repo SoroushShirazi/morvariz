@@ -1,3 +1,0 @@
-# RTL/LTR Localization Regression (Batch104 — mandatory, both first-class)
-
-2186 keys ×4 (check-i18n equal; remaining FAILs pre-existing Studio/Finance/Governance). `dl.lang` forcing in suites; fa + en suites green (mocked 97 incl. RTL locale test; real specs run EN with fa smoke paths). Direction: document-dir + logical CSS + LTR islands (IDs/SKUs/FDI/tooth codes); odontogram anatomical rows never mirrored; tables/drawers/modals/breadcrumbs verified both dirs. Dates: Jalali display preserved (no algorithm change); no display-string-as-API-value. Numbers/currency: units labeled, no conversion, no invented rates. No untranslated UI in touched areas.

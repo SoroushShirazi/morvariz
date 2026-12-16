@@ -1,7 +1,0 @@
-# Multi-Tenant Architecture (Batch96 — verified)
-
-- Tenant = Organization (`OrgId == tenantId`). Membership binds user→org; `MembershipContext{UserId,MembershipId,OrgId,BranchId,IsOwner,Permissions,TokenVersion,PortalClinicId}` built per request from validated claims + fresh DB state.
-- Enforcement layers: EF global query filters (~100+ tenant roots incl. 4 new saas tables), service-level org checks (`ctx.OrgId != id → Forbidden`), endpoint route anchors (`ctx.OrgId != orgId`), file-storage org namespacing (`StorageKey`), blind-404 on cross-org reads, tenant-scoped background jobs/outbox/notifications/integrations/analytics/exports.
-- Branches are routing/attribution sub-scopes, never isolation boundaries (Batch88). No per-branch security boundary fragments the tenant model.
-- Roles/permissions: `PermissionCatalog` normative; `saas.read`/`saas.manage` added (org-scoped, Administrator default, portal ceiling excluded); `platform.admin` string exists but grants nothing by itself — no global superuser activated.
-- Tenant isolation matrix: cases, clinics, files, search, dashboards, direct-ID APIs, jobs, outbox, webhooks, exports, cache keys (org-pinned), subscriptions, entitlements, credentials, suspension, archival, support access, forged org IDs, forged storage refs, stale memberships — all fail closed (tests: `SaasPlatformTests.CrossOrg_Saas_Data_Is_Blind_404`, `PartnerPlatformTests.CrossOrg_Partner_Data_Is_Blind_404`, plus Batch88/93 suites).

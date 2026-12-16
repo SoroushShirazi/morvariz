@@ -1,1 +1,0 @@
-# Workforce Development Plans (Batch91 — actual, minimal)\n\n- No separate plan entity: plans are composed views (verified skills via grants, enrollments, pending assessments, missing acks, authorizations) per member.\n- No subjective scoring, productivity rankings, payroll/attendance, or patient-data training examples.\n

@@ -1,3 +1,0 @@
-# RowVersion & Concurrency Review (Batch102)
-
-`IsRowVersion()` on all mutable aggregates (77 hits); immutable history rows excluded by design. Flow: concurrent write → `DbUpdateConcurrencyException` → `ConcurrencyConflictException` → 409 + refresh guidance (verified in Reserve/RecordPayment/Accept/Transfer paths). Idempotency keys with filtered unique indexes make retries safe (outbox EventId, deliveries org+sub+event, callbacks org+partner+key, invitation single-accept, refresh-token single rotation). Deterministic race tests exist (dual-relay/dual-runner, invitation race, refresh rotation) — 559 green incl. this batch. No pessimistic locking; no blind retries of non-idempotent ops. B97-FLAKE-01: single transient, no recurrence, watch retained.

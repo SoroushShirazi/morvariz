@@ -1,1 +1,0 @@
-# Purchase Order Lifecycle (Batch90 — actual, reused)\n\n- Existing create/add-line/send/cancel/close + `NextOrderNumberAsync` retry preserved; snapshots immutable; no FX, no delivery estimates.\n- Receiving scope shown via matched movements (location/branch), not duplicated onto the order; partial fulfillment tracked per line.\n

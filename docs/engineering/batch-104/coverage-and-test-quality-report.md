@@ -1,3 +1,0 @@
-# Coverage & Test Quality Report (Batch104 — evidence over percentages)
-
-Executed: unit 113, arch 10, integration 559, frontend unit 27, mocked 97, real specified subsets (batch97 4/4 + saas 2/2 this batch; portal/billing/chart historical on unchanged tree). No line/branch totals claimed (no coverage tooling wired — stated, not hidden). Weak-test audit: no not-null-only business assertions found in audited paths; no screenshot-only business coverage; no skipped-as-passed; no implementation-mimicking tests found. Mutation testing: not run (no tooling; would not change the verdict — recorded gap, not a claim).

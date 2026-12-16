@@ -1,1 +1,0 @@
-# Organization Role & Product Scope (Batch92 — actual)\n\n- `GovernanceScope` (one per org): declared operating/destination jurisdictions, manufacturing location, legal-manufacturer status + note + reviewer + timestamp.\n- Nothing inferred from browser locale, activity, or product data; `Unassessed` default; update requires `organization.manage`.\n

@@ -1,3 +1,0 @@
-# Decimal, Money & Measurement Precision (Batch102)
-
-Money: `decimal(19,4)` SQL (Subtotal/Discount/Total/UnitPrice/LineTotal/Payment.Amount), C# decimal, per-currency buckets, paid derived, no conversion, no float anywhere in finance paths, no silent rounding (overpayment rejected outright). Quantities: `decimal(19,4)` (ordered/received/on-hand/consumed) with declared units per line/movement; no unit conversion, no consumption-without-lot where lots apply. Geometry: stored as provided (no unit assumption, no STL→mm claim); precision separate from financial. Display: `0.####`/`0.00` formatting at presentation only; CSV exports carry headers + units. Verified: no `double`/`float` in money paths (grep-clean by type usage in audited services).

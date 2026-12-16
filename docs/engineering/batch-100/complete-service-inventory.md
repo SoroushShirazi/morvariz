@@ -1,4 +1,0 @@
-# Complete Service Inventory (Batch100 — counts = `public async Task` per file)
-
-Cases: CaseService 20, ProductionService 28, SupportDesk 10, Manufacturing 5, Handoff/Approval/Revision/SavedView 4 ea, QualityObs 2, CaseOps 2, Preflight 1, Chart 1. Catalog: 7+8. Crm: 11+5+3+2+1+1. Dispatch 9. Equipment 17. Feedback 3. Files 11. Finance 8. Governance 14+10. Identity: Auth 13, Membership 12, Org 9, Skill 7, Role 6, Leave 6, Otp 2, HomeLayout 2. Import 4. Integration: Subscription 9, Partner 7, PartnerApi 7, Integration 6, Job 5, Exchange 4. Inventory 23+1. Knowledge 16+5+4+2. Notifications 5. Procurement 18+6+4+1. Quality 11+9+6+3+3+1. SaaS 4+5+5+3+1. Studio 4. Workforce 12+8. App-only: AI/Advisor, Audit, Enterprise, Events, Exceptions, Ops, Outbox, Portal, Queue, Tenancy, Workbench.
-DI: scoped services; singletons = clock/scope/senders/registry/relay+runner (workers create scopes per batch — verified). No missing registrations (suite green), no duplicates found.

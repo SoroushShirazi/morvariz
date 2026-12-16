@@ -1,5 +1,0 @@
-# Workflow Completeness (End-to-End Paths, Evidence-Backed)
-
-Organization setup → admin → members/roles → clinics → catalog/pricing → case intake → submit → accept → tasks → assign → assets → design → approval/revision → manufacturing status → QC → rework → delivery → clinic visibility → audit trail: VERIFIED COMPLETE (each transition server-enforced, suite-covered, blind-404 isolated, audited; 366-test full run green, no flakes).
-Exceptions handled honestly: rework loops, revision terminal states, fail-needs-reason, duplicate warnings (non-blocking), idempotent replays, suspended-org write blocks with read preservation, registration/invitation races (409 paths). No button without action; no fabricated data; no UI-allowed operation the backend rejects (save guards mirror server validation; server remains authoritative).
-Gaps (documented, not hidden): portal 200-cap metrics undercount for very large clinics; CatalogItemDetail form narrower than its header comment; notification workflows absent (no engine); cross-org analytics absent; SaaS lifecycle absent. None blocks the increments below (each increment excludes them by scope).

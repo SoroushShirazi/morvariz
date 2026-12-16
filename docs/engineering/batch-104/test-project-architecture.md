@@ -1,3 +1,0 @@
-# Test Project Architecture (Batch104)
-
-4 xunit/vitest projects, no DrillTests, no test outside solution. Unit+Arch: no DB, no I/O. Integration: `[Collection("database")]` sequential, Respawn per-test reset (20 schemas), TestScope tenant pinning. Browser mocked: real auth/org seeding on Test `:5199` + route interception (workers:1). Browser real: isolated Test_E2E `:5299/:5290`, run-tagged synthetics. Fixtures: narrow, namespaced, no global wipe, no shared-Test full runs. Startup: `verify-gates.ps1` (local gates) + `run-e2e.ps1` (gates only) + `start-e2e-stack.ps1` (spawns PID-verified servers). No CI service (documented).

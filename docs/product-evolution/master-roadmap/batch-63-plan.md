@@ -1,7 +1,0 @@
-# Batch 63 Plan — SaaS Platform Evolution
-
-Objective: commercial + entitlement foundations WITHOUT inventing pricing, billing behavior, or legal terms. Starts from verified absence (Batch 45/53/57: strings only, Finance = lab A/R).
-
-Scope: decision inventory first (subscription model, plans, pricing, intervals, trials, tax, currency, provider, refunds, cancellation, grace, suspension, limits, quotas, retention, residency, legal docs — each DECIDED/OPEN/BLOCKED/N-A) → entitlement architecture (subscription/plan/entitlement/feature/usage/quota/billing/payment/invoice/status separation; backend as authority; no hard-coded plan checks) → usage measurement from real entities (users, assets, cases, storage, API, automation runs — metering only, NO limits before model approval) → approved foundations only (payment stays disabled until provider + credentials + webhook security + idempotency + refund handling are all defined).
-
-Acceptance: server-side entitlement checks, tenant isolation preserved, accurate metering, auditable billing state, zero invented pricing, zero unconfigured external calls, lifecycle + access tests green. Effort: inventory S; architecture M (2–4 day range); measurement S–M; implementation only approved slices. Dependencies: 61–62 product/usage truth. Decisions: effectively ALL commercial items (Finance/Legal/Product) — the batch is designed to proceed on architecture while these pend, never to bypass them.

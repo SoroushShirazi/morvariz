@@ -1,3 +1,0 @@
-# SQL Server Integration Test Catalog (Batch104 — provider-specific, real engine)
-
-decimal(19,4) round-trip (finance/inventory/procurement suites assert stored values); DateTimeOffset/DateOnly persistence; RowVersion concurrency (race suites); Serializable reservation tx; unique constraints (duplicate → 409 paths: case numbers, invoice numbers, SKUs, idempotency keys); global filters (cross-org suites); delete behavior (no-cascade: no test can delete history — none exists); migration behavior (`EfMigrationTests`: compatibility 150 + `--migrate` pinning); pagination/sorting (capped, deterministic); query translation (all LINQ executes server-side — no client-evaluation warnings in suites). No InMemory/SQLite anywhere — provider behavior proven on SQL Server only.

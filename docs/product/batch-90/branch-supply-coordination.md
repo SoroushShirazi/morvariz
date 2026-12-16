@@ -1,1 +1,0 @@
-# Branch Supply Coordination (Batch90 — actual)\n\n- Reuses Batch88: request BranchId/LocationId, location branch attribution, lot-preserving transfers with history.\n- Central vs branch purchasing distinguished by attribution; receiving branch/warehouse read from matched movement locations; authorization enforced in `InventoryService`.\n

@@ -1,3 +1,0 @@
-# Accessibility Test Report (Batch104 — practical, no certification claim)
-
-Covered: semantic headings/landmarks, named controls (labels, teeth aria-labels, palette options), keyboard (full tab order, Enter activation, Escape, focus-restore), focus visibility, non-color status (Pill text + StatusText), table semantics, dialog focus management + error announcement, reduced motion, 44px+ targets, zoom-safe text. Negative: disabled controls non-activating (submit gating). Register: P2 screen-reader full human pass (open); no P0/P1 a11y defects. No scanner-only scores; manual attribute + keyboard evidence in specs.

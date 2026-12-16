@@ -1,3 +1,0 @@
-# Pilot Training Package (Batch98 — generated guides, NOT completed training)
-
-18 role-guides (login/nav, clinics, prescriptions, intake, assets, Studio, review, handoff, production, traceability, QC, rework, shipment, finance, search/reports, portal privacy, error reporting, security practices). Each states: role, prerequisites, steps (current UI), expected result, common error + recovery, permissions, source procedure. Bilingual FA/EN (AR/DE UI parity exists; guides FA/EN first). Reuses Knowledge Base + Academy (no duplicate subsystem). A generated guide is not completed training — completion requires human delivery + sign-off (HR-01..04).

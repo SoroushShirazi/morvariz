@@ -1,3 +1,0 @@
-# Frontend Architecture Audit (Batch100)
-
-Routes (App.tsx `/org/:orgId/*`, 30+ incl. chart deep-link) → pages (50+, Page+Skeleton/ErrorBox/Empty norm) → shared components (ui, layout, FilterViews, AuthFrame — no mega-splitting, no wrapper spam) → hooks (useApi, useMutation, useAuth, useLang, theme/display prefs, session gate) → single api client (`api/client.ts`; all HTTP centralized except static-asset fetches in landing/Studio — correct). Server state via useApi + refresh-after-mutation (no duplicated caches); form state local; prefs in storage (non-sensitive); no sensitive state in web storage (tokens memory-only + HttpOnly cookie). No state-management library needed or added.

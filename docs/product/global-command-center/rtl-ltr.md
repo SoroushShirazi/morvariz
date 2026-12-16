@@ -1,3 +1,0 @@
-# RTL/LTR (MP03)
-
-All new UI inherits the shell's logical properties and `t.*` locale strings (6 new keys ×4 locales, native phrasing verified in screenshots): scope chips row (flex-wrap, mirrored), exact-match card (start-aligned), suggestion sections (same SidebarBody/Home patterns), partial notice. No new icons (reuses module icons + text arrows already mirrored). Mixed-script identifiers (Latin case numbers/SKUs in RTL lists) render LTR-isolated where the pre-existing code already did (`dir="ltr"` on code spans; technical refs never translated). Verified: FA RTL dashboard palette + FA mobile drawer palette + AR dashboard palette + DE LTR palette/dashboard.

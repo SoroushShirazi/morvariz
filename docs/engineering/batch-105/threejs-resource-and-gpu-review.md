@@ -1,3 +1,0 @@
-# Three.js Resource & GPU Review (Batch105 — lifecycle verified, no stress invented)
-
-`ModelViewport.tsx` (verified this batch): mount creates renderer/scene/camera/lights/controls/listeners; unmount cancels rAF, removes 7+ listeners, disposes gizmo/controls/renderer, traverse-disposes overlay groups (geometries+materials; parsed buffers caller-owned by documented design); reduced-motion + tab-visibility honored; object URLs revoked after export. No leaks found by inspection; no duplicate loops; no unreleased shared resources; no context-loss mishandling. No synthetic stress run (no hardware-destructive or load tests per directive); no geometry-correctness claims. Watch: parse cost unmeasured.

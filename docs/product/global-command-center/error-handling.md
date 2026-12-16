@@ -1,3 +1,0 @@
-# Error Handling & Degraded Operation (MP03)
-
-Every provider call is individually guarded: 403/401/offline/timeout/abort → empty group (pre-existing) AND now a shared failure flag → "partial results" notice (new). Total failure (all providers down, e.g. dead API) → the honest no-results empty state (previously identical; now also accurate under partial outage). Abort on keystroke/close prevents stale results overwriting fresh ones (pre-existing controller, preserved). Command execution cannot partially fail (navigation only; target pages own their error states). No fake success anywhere: no toasts, no optimistic writes, no masked errors. Backend remains the authorization authority for every opened record.

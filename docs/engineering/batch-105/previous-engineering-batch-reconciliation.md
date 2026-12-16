@@ -1,3 +1,0 @@
-# Previous Engineering Batch Reconciliation (Batch105)
-
-Batch101 (backend): service inventory + 2 arch rules (10/10) + method handbook — re-verified (rules still green, counts unchanged). Batch102 (database): 149 tables, filters, snapshot clean — re-verified (`has-pending-model-changes` clean Batch97; tree unchanged in model code). Batch103 (frontend): inventory + contracts + lifecycle — re-verified (tsc clean, 27 unit, build green). Batch104 (tests): 559+113+10+27+97+real — re-run this batch (559 + 10 + 113 + 27 + mocked pending + real batch97 4/4). Cross-layer issues carried forward: staging/backup/monitoring/vault/scan/billing/support (external), grandfathering (P2), flake-watch (no recurrence). No repeated work; only deltas documented below.

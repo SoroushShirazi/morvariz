@@ -1,3 +1,0 @@
-# Playwright E2E Isolation (Batch104 — proven per run)
-
-Dedicated Test_E2E DB (`DentalLabOs_Test_E2E`, created by `setup-e2e-db.ps1`, migrated, never shared with integration runs); correct-worktree frontend+API (PID-verified command lines each launch); ports pinned per stack (`:5199/:5190` mock, `:5299/:5290` real) with pre-launch conflict checks; run-tag namespacing (`E2E_RUN_TAG`) on all synthetic identities;seedOrg per spec (no cross-spec fixtures); dev-inbox token reads scoped to run files; no guaranteed-cleanup promise — instead: namespaced synthetics in a disposable DB (documented, never shared-Test). Full shared-Test suite: BLOCKED by rule, never run. Foreign worktrees: never touched (PID+command-line verification before any stop).

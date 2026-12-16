@@ -1,3 +1,0 @@
-# Test Runner & CI Quality Gates (Batch104 — `scripts/verify-gates.ps1`)
-
-Gates: restore → build → tsc → unit → arch → (opt-in) integration; E2E via `run-e2e.ps1` (gates readiness first, never starts servers). Exit codes propagate (first failure stops, non-zero exit). Outcomes distinguished: pass/fail/skipped(`-Integration` opt-out)/blocked (no staging)/infra-unavailable/timeout/harness-failure. No CI service exists — documented, not claimed; the script is the local gate. This batch: unit 113, arch 10, integration 559, frontend unit 27, tsc clean, vite build green, mocked 97/97, real 6/6 — all exit 0.

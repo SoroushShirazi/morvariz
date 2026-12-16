@@ -1,3 +1,0 @@
-# Hardware & External Integration Readiness (Batch99 — honest classification)
-
-Connectors are `FileBased` + labeled-simulated `TestAdapter` only (Batch86 boundary): no vendor SDKs, no DICOM use case, no QR hardware. Classification: file-based manual exchange (VERIFIED via exchange tests), assisted exchange (procedural), mock/simulated (labeled), architecture-only where no connector exists. Blocked by license/SDK/hardware: all live CAD/CAM control, scanner/printer/mill telemetry, live webhooks (delivery simulated, pull reconciliation authoritative). No live device commands sent; no machinery operated. Future hardware test needs: named device, vendor docs, sandbox, owner approval, acceptance checklist (prepared on request, not pre-filled).

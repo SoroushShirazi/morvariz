@@ -1,3 +1,0 @@
-# Architecture Quality Gates (Batch100)
-
-Each gate states check/reason/failure-fix: (1) Domain→nothing (layer purity). (2) Application→Domain only. (3) No Infrastructure in Domain/Application. (4) Api↛EF Core. (5) NEW Application↛EF Core full ban — why: filter bypass must be impossible above stores; fails if any EF using appears in Application; fix by moving query to a store. (6) NEW Api↛OperationsDbContext — why: service transaction ownership; fails on direct context use; fix by calling a service. (7) Migration consistency (`has-pending-model-changes`). (8) `tsc` + key-parity (`check-i18n`). (9) `verify-gates.ps1` (restore→build→tsc→unit→arch→[integration]). All green 10/10 arch this batch.

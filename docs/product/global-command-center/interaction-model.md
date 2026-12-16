@@ -1,3 +1,0 @@
-# Interaction Model (MP03)
-
-Open (Ctrl+K / header button / drawer button / mobile drawer entry) → autofocused input → empty query shows Recent + Pinned + Favorites → typing filters nav + commands (instant) and records (debounced 250ms, cancellable) → exact identifier (if any) promoted to its own card → scope chips narrow to modules or records → arrow keys move DOM focus (Home/End jump) → Enter activates focused result or jumps to first (exact first) → Escape closes with focus return. Failed providers hide their group AND raise the partial notice (unless everything failed → error-tolerant empty state, never a false success). No URL changes; no history entries; stale requests aborted on each keystroke and on close.

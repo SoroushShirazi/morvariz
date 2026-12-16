@@ -1,3 +1,0 @@
-# Security Regression Test Report (Batch104 — isolated envs only)
-
-AuthN (login/refresh/revoke/lockout/invite/confirm), perms (403 matrix), tenant (blind-404 matrix + live E2E-10), ownership (case/asset/invoice/shipment), suspension (writes blocked/reads kept), files (download/enumeration/traversal-guarded keys), exports (perm+scope), webhooks (SSRF guard + idempotency + no-status-write), secrets (redaction tests + no-bundle-leak), over-posting (DTO binding allowlists), error leakage (generic client messages + correlation IDs). No pen-test against external/prod (out of scope, recorded blocker). P0: none.

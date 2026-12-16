@@ -1,3 +1,0 @@
-# Test Coverage Assessment (Honest Split: Executed Here vs Historical)
-
-Executed in this effort: `tsc --noEmit` exit 0 (twice: UX batch + login work — validates contracts + all-4-locale parity incl. 10 new keys); `vite build` exit 0 (twice, 2.6s). Backend suites NOT re-run here (zero backend diffs; `git status` confirms frontend+docs-only change set) — historical results stand as labeled history, not current proof: unit 77/77, arch 8/8, integration 366/366 (Batch 57), Drill58 2/2, e2e ~66 specs (not re-run: no browser tooling here; e2e remains the gate for UI behavior claims). No test skipped/weakened/fabricated. No Dev/Test DB writes in this effort.

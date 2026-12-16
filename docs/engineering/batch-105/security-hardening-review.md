@@ -1,3 +1,0 @@
-# Security Hardening Review (Batch105 — focused, no blind mechanisms)
-
-AuthN: Identity passwords (len≥10, digit+lower+upper), lockout 5/10 min, email-confirm required, single-use reset/invite tokens (hashes only), refresh rotation + revocation (TokenVersion). AuthZ: group RequireAuthorization + per-route perms + service perm + org anchor + resource ownership + suspension semantics; `platform.admin` capability-free; portal ceiling intact. Transport: same-origin only (no CORS configured — secure default); Kestrel body cap; rate limits (login/register/partner). Input: validators + allowlists + SSRF-guarded callbacks + category allowlists + CSV-injection guards in exports. No custom crypto; no mechanism added blindly. Findings: none new (see defect register).

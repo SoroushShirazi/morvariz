@@ -1,3 +1,0 @@
-# EF Core Query Quality Report (Batch102)
-
-Zero `.Include()` in Infrastructure (verified) — no eager-loading chains; related data via explicit follow-up queries with org pinning or narrow projections. `AsNoTracking()` on all list/read paths; tracking only where updates follow. No unbounded `ToListAsync` in audited paths (caps 5–200; analytics Cap 200; QualitySummary Take(8)+Take(5)). No client-side filtering of large sets (filters in SQL; `getByText` scoping is a test concern, not product). Deterministic ordering on paged queries (newest + tie-breakers where needed). No `AsSplitQuery` (no cartesian risk without Includes). No synchronous DB access in async paths audited. No per-query changes made — nothing demonstrated.

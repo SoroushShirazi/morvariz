@@ -1,25 +1,54 @@
+<div align="center">
+
+![Morvariz — dental laboratory operating system](frontend/public/og-cover.png)
+
 # Morvariz
 
-Morvariz is an enterprise dental-laboratory operating system: one auditable
-case record from prescription intake to delivery, with production, quality,
-files, finance, inventory, equipment, and clinic collaboration attached to it.
+**One auditable case record for the dental laboratory — from prescription intake to delivery.**
 
-> **Status:** active development. This repository is not a production-ready
-> release, and no uptime, customer, certification, or performance claim is made
-> here. See `docs/engineering/BASELINE.md` for measured facts.
+</div>
+
+Morvariz is a dental-laboratory operating system. Every laboratory workflow hangs
+off the same case record: intake, production, quality, files, finance, inventory,
+equipment, licensing and clinic collaboration — so nothing lives in a side
+spreadsheet and every state change is attributable.
+
+## What it covers
+
+- **Cases & intake** — multi-step prescription intake wizard, case lifecycle,
+  dental chart, case presentation, job packs and design handoff.
+- **Digital Studio** — 3D mesh viewer, clipping planes, exploded views,
+  precision measurement, model comparison, mesh analysis and tooth selection.
+- **Production** — task queue, execution center, control tower, CAD/CAM
+  workspace, scheduling, forecasting and shipment tracking.
+- **Quality** — inspection templates and execution, nonconformances, quality
+  holds, corrective actions, release readiness gates and evidence.
+- **Inventory & equipment** — lot/stock traceability, reservations, issue and
+  movement records, equipment availability, calibration and workcells.
+- **Commercial & finance** — clinics and dentists, price lists, commercial
+  contracts, procurement, invoices, payments and reconciliation.
+- **Organization & governance** — members and roles, branches, org structure,
+  audit records, governance controls, imports and reports.
+- **Knowledge & automation** — AI copilot, knowledge assistant, workflow builder
+  and the in-app academy.
+- **Collaboration** — clinic portal, approvals, notifications, shared calendar
+  and a four-language interface.
+- **Platform** — multi-tenant organizations, licensing, a configurable delivery
+  pipeline and a Windows installer/deployment path.
 
 ## Stack
 
-- **Backend:** C# / ASP.NET Core (net10), EF Core, SQL Server, clean
-  architecture, modular monolith.
-- **Frontend:** React 19, Vite 7, TypeScript, Tailwind 4, React Router 7.
-- **Locales:** Persian (`fa`), English (`en`), Arabic (`ar`), German (`de`).
-  Persian and Arabic are RTL.
-- **Tests:** xUnit unit/architecture/integration tests, Playwright E2E.
+| Layer | Technology |
+|---|---|
+| Backend | C# / ASP.NET Core (net10), EF Core, SQL Server, clean architecture, modular monolith |
+| Frontend | React 19, Vite 7, TypeScript, Tailwind 4, React Router, Three.js |
+| Locales | Persian (`fa`), English (`en`), Arabic (`ar`), German (`de`) — RTL for fa/ar |
+| Tests | xUnit unit / architecture / integration tests, Vitest, Playwright E2E |
+| Packaging | Windows installer (Inno Setup) under `deploy/windows/` |
 
-## New developer: start here
+## Getting started
 
-Requirements: Windows, .NET SDK 10.0.4xx (pinned by `global.json`), Node
+Requirements: Windows, .NET SDK `10.0.4xx` (pinned by `global.json`), Node
 `^20.19.0` or `>=22.12.0`, SQL Server 2019+ on `localhost` with Windows
 authentication, and `sqlcmd` on `PATH`.
 
@@ -39,29 +68,31 @@ npm.cmd install
 npm.cmd run dev
 ```
 
-Open <http://127.0.0.1:5173>. The API listens on
-<http://127.0.0.1:5199>; `/health/live`, `/health/ready`, and `/api/v1/info`
-are the probes.
+Open <http://127.0.0.1:5173>. The API listens on <http://127.0.0.1:5199>;
+`/health/live`, `/health/ready` and `/api/v1/info` are the probes.
 
-Use `npm.cmd`, not bare `npm`, on machines where PowerShell resolves the
-`npm.ps1` shim under a `Restricted` execution policy.
+Use `npm.cmd` rather than bare `npm` on machines where PowerShell resolves the
+`npm.ps1` shim under a restricted execution policy.
 
-The full 10-minute path, the exact register -> dev-inbox confirmation -> login
--> create-organization journey, and the safe migration flags are in
-[`docs/engineering/local-setup.md`](docs/engineering/local-setup.md).
+## Validation
 
-## Documentation
+From `frontend/`:
 
-| Document | What it covers |
-|---|---|
-| [`docs/engineering/local-setup.md`](docs/engineering/local-setup.md) | Clone to running app, first-run account journey, E2E setup |
-| [`docs/engineering/environment-variables.md`](docs/engineering/environment-variables.md) | Every configuration section, required/optional keys, dev values, production guidance, secret rules |
-| [`docs/engineering/troubleshooting.md`](docs/engineering/troubleshooting.md) | Real local failures: options validation, SDK pin, DLL locks, SQL, E2E guard, Playwright/Chrome, npm execution policy, ports, migrations |
-| [`docs/engineering/BASELINE.md`](docs/engineering/BASELINE.md) | Measured engineering baseline, environment, known findings |
-| [`docs/operations/local-setup.md`](docs/operations/local-setup.md) | Desktop installer / one-click local run, test databases, legacy backend notes |
-| [`docs/architecture/architecture-decisions/index.md`](docs/architecture/architecture-decisions/index.md) | Architecture decision records |
-| [`AGENTS.md`](AGENTS.md) | Repository working rules, UI rules, validation gates |
-| [`frontend/README.md`](frontend/README.md) | Frontend-specific run and gate notes |
+```powershell
+npm.cmd run verify      # encoding + i18n/permissions + typecheck + unit tests + build
+npm.cmd run build
+```
+
+From the repository root:
+
+```powershell
+dotnet build DentalLab.slnx
+dotnet test DentalLab.slnx --no-build
+```
+
+Integration tests require SQL Server and a test database. Playwright is
+fail-closed: it requires an isolated `E2E_DB_NAME` matching
+`^DentalLabOs_Test_E2E(_|$)`, a Development API and a browser.
 
 ## Repository map
 
@@ -74,31 +105,10 @@ tests/                         unit, architecture, and integration tests
 frontend/                      React/Vite application and Playwright suites
 marketing/                     marketing site
 scripts/                       setup, doctor, E2E, and validation scripts
-docs/                          engineering, architecture, operations, product docs
+deploy/windows/                publish / install / release scripts and installer
+release/                       release notes and manifests
+tools/                         local tooling
 ```
-
-## Validation
-
-Run the gates that match the surface you changed. From `frontend/`:
-
-```powershell
-npm.cmd run verify
-npm.cmd run build
-npx.cmd playwright test e2e/landing.spec.ts --project=desktop-1280
-```
-
-From the repository root:
-
-```powershell
-dotnet build DentalLab.slnx
-dotnet test DentalLab.slnx --no-build
-```
-
-Integration tests need SQL Server and a Test database; see
-`docs/operations/local-setup.md`. Playwright is fail-closed: it requires
-`E2E_DB_NAME` matching `^DentalLabOs_Test_E2E(_|$)`, a Development API, and
-system Chrome. See `docs/engineering/troubleshooting.md` before disabling
-anything.
 
 ## Configuration and secrets
 
@@ -107,13 +117,11 @@ the git-ignored `src/DentalLab.Api/appsettings.Development.json`, copied from
 `appsettings.Development.example.json`. The example contains public
 `__DEV_ONLY_REPLACE_ME__` sentinels, not secrets.
 
-- Never commit signing keys, OTP peppers, SMTP passwords, webhook secrets, or
+- Never commit signing keys, OTP peppers, SMTP passwords, webhook secrets or
   credential-bearing connection strings.
-- Production supplies `Jwt__SigningKey`, `Otp__NationalCodePepper`, and provider
+- Production supplies `Jwt__SigningKey`, `Otp__NationalCodePepper` and provider
   secrets from a secret store or environment variables.
 - Never reuse local development sentinels outside a developer machine.
-
-Key reference: [`docs/engineering/environment-variables.md`](docs/engineering/environment-variables.md).
 
 ## Notes
 
@@ -124,4 +132,15 @@ Key reference: [`docs/engineering/environment-variables.md`](docs/engineering/en
   with missing or weak values. That is intentional; the doctor explains the
   missing key without printing its value.
 - `DentalLabOs_Dev` may contain local accounts and data. Setup scripts never
-  drop, reset, or migrate it without an explicit flag.
+  drop, reset or migrate it without an explicit flag.
+
+---
+
+## Documentation archive
+
+Every previously separate markdown file (2,154 files, about 8.2 MB) is
+preserved verbatim in [`DOCS-ARCHIVE.txt`](DOCS-ARCHIVE.txt), organised by its
+original repository path. That plain-text archive is the single consolidated
+document for historical engineering notes, audits, batch reports, release
+evidence and legacy guides; this `README.md` is the single markdown document
+in the repository.

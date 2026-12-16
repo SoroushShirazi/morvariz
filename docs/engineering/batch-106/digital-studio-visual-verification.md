@@ -1,3 +1,0 @@
-# Digital Studio Visual Verification (Batch106 — real screenshots, real app state)
-
-Location: `docs/engineering/batch-106/evidence/`. `studio-role-groups-en.png`: live Studio, case bar (`C-2026-0001 · Submitted`), `Upper arch (1)` group, file row with size/SHA-less metadata + `Scan role: Upper arch` select, no-model empty state intact. `studio-role-reassigned-en.png`: group updated to `Lower arch (1)` after UI change (persisted — re-list asserted). `studio-model-loaded-en.png`: real WebGL render of the 28-tooth fixture + model card showing `Case file · STL · 1.9 MB · Upper arch`. EN locale; viewport 1280 (desktop) + mobile-390 runs green (layout verified both). No mock screenshots; no production data.

@@ -1,8 +1,0 @@
-# Release-Gate Impact (Batch 64 — Only Materially Affected Gates)
-
-- Authentication: CONDITIONAL (unchanged status, tighter bounds). Batch63 proved standalone Bearer auth works with membership-bound tokens; Batch64 proves the Batch58 transcript does NOT fit the memberless explanation (single-membership account → bound tokens per documented contract) and records UNEXPECTED FAILURE CONFIRMED as a historical observation with undetermined layer. Kestrel smoke follow-up stays open with a concrete procedure; no code change indicated.
-- Task concurrency: new explicit gate finding — Test Verified (fresh): exactly-one-wins 11/11, rowversion→conflict branch runtime-proven, persisted-state correct. Guard-path under true overlap unobserved (0/10) but available by code; HTTP-409 mapping remains source-verified. This closes the Batch62/63 "sequential-only" gap for the conflict branch.
-- Test reliability: CONDITIONAL (unchanged). +2 fresh green on the current tree (isolated harness); baseline staleness persists for the remainder; e2e still historical.
-- Browser verification: NOT VERIFIED (unchanged). Fresh blockers documented (foreign :5173 occupant re-verified; shared-Test-DB accumulation without E2E reset). Zero current-tree browser executions.
-- Core workflow confidence: CONDITIONAL (unchanged status; production-task transition now has the strongest runtime footing of any transition).
-- Untouched (separate human/infrastructure decisions, no independent evidence): P1-01 witness, staging host, DB-target implementation, backup schedule/ownership, monitoring/incident, RPO/RTO, prod access, commercial/product. Pilot NOT READY; production BLOCKED — unchanged.

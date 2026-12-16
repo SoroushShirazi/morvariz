@@ -1,1 +1,0 @@
-# Supplier & Procurement Analytics (Batch94 — actual)\n\n- Per supplier: ordered vs received quantities, discrepancy counts, partial-fulfillment counts; optional branch scope via request linkage.\n- No performance ratings, no on-time claims (no promised dates exist), no supplier-score math; subjective notes kept separate (not collected here).\n

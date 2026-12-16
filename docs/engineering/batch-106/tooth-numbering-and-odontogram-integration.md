@@ -1,3 +1,0 @@
-# Tooth Numbering & Odontogram Integration (Batch106)
-
-`NumberingSystem` + FDI two-digit codes are the canonical tooth identity (Batch84). Odontogram renders permanent/deciduous arches LTR (anatomical, never mirrored with UI dir). Chart↔Studio linkage: deep-link `cases/:id/chart` (CaseChartPage, batch84 UX-closure), measurement tooth association (validated server-side, never inferred), ModelCard role badges. No auto-segmentation: unsegmented arch meshes never claim per-tooth regions; manual association only (scan-role groups + tooth-annotated measurements). Multi-tooth: bridge = multiple lines + shared group id (Batch84 model, unchanged).

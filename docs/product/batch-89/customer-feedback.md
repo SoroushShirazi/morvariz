@@ -1,1 +1,0 @@
-# Customer Feedback (Batch89 — actual, reused)\n\n- `CaseFeedback` reused (score 1–5, comment ≤1000, append-only); low scores surface in exception worklists.\n- Timeline lists recorded feedback per case; intelligence shows count/average/unhappy with drill-down; no consent invented, no cross-clinic exposure, no quality conclusions from scores.\n

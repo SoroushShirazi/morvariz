@@ -1,3 +1,0 @@
-# Domain Layer Quality Review (Batch100)
-
-23 Domain dirs; entities own identity + required/optional shape; invariants live in `*Status.IsSupported`/allowlist constants + `CanTransition`-style guards invoked by services (verified Case/Equipment/Governance paths). No EF attributes, no HTTP, no UI formatting in Domain (spot-checked Case/Finance/Organization/Saas files). No anemic-model rewrite proposed: validation is correctly split (DTO shape → validators, invariants → Domain constants, transitions → services with concurrency + audit). String-typed statuses are always allowlist-checked at write sites (Batch97 audit stands). No clinical/manufacturing tolerances invented.
