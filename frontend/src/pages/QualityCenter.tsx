@@ -334,7 +334,7 @@ function NcrSection() {
               <span aria-hidden className={`absolute inset-y-0 start-0 w-1 ${statAccent[ncrTone(n.status)]}`} />
               <button type="button" onClick={() => setSelected(selected?.ncrId === n.ncrId ? null : n)} aria-expanded={selected?.ncrId === n.ncrId} className="min-w-0 w-full min-h-[44px] px-3 py-2 text-start ps-4">
                 <span className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="tnum min-w-0 truncate font-semibold">{n.title}</span>
+                  <span className="tnum min-w-0 break-words font-semibold">{n.title}</span>
                   <span className="flex shrink-0 items-center gap-1.5">
                     <Pill tone={ncrTone(n.status)}><StatusText code={n.status} /></Pill>
                     <span aria-hidden className="grid h-5 w-5 place-items-center rounded-full bg-[var(--surface-tint)] text-[0.7rem] font-bold st-mute">
@@ -342,7 +342,7 @@ function NcrSection() {
                     </span>
                   </span>
                 </span>
-                <span className="tnum mt-0.5 block truncate text-xs st-faint">{n.category}</span>
+                <span className="tnum mt-0.5 block break-words text-xs st-faint">{n.category}</span>
                 <NcrStageTrack status={n.status} />
               </button>
               {selected?.ncrId === n.ncrId ? <NcrDetail ncrId={n.ncrId} onChanged={openList.refresh} /> : null}
@@ -713,8 +713,8 @@ function TemplateSection() {
           {list.data.map((d) => (
             <li key={d.templateId} className="rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2 text-sm">
               <button type="button" onClick={() => setSelected(selected?.templateId === d.templateId ? null : d)} aria-expanded={selected?.templateId === d.templateId} className="min-w-0 flex-1 min-h-[44px] text-start">
-                <span className="tnum block truncate font-semibold">{d.title}</span>
-                <span className="tnum block truncate text-xs st-faint">
+                <span className="tnum block break-words font-semibold">{d.title}</span>
+                <span className="tnum block break-words text-xs st-faint">
                   {d.category} · <TemplateStatus code={d.status} />{d.currentRevisionNumber != null ? ` · r${d.currentRevisionNumber}` : ` · ${t.qc_noRevision}`}
                 </span>
               </button>
@@ -859,8 +859,8 @@ function HoldSection() {
             const releaseNote = releaseNotes[h.holdId] ?? '';
             return (
               <li key={h.holdId} className="rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2 text-sm">
-                <span className="tnum block truncate font-semibold">{tmLabel(t, h.scopeKind)}: {h.scopeLabel}</span>
-                <span className="tnum block truncate text-xs st-faint"><StatusText code={h.status} /> · {h.reason}</span>
+                <span className="tnum block break-words font-semibold">{tmLabel(t, h.scopeKind)}: {h.scopeLabel}</span>
+                <span className="tnum block break-words text-xs st-faint"><StatusText code={h.status} /> · {h.reason}</span>
                 {h.status === 'Active' ? (
                   <div className="mt-1.5 flex flex-col gap-1.5">
                     <Field label={t.ecReleaseNote}>
@@ -921,11 +921,11 @@ function MetricsSection() {
         className="mb-3 flex flex-col gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-2 sm:flex-row sm:items-end"
         onSubmit={(e) => { e.preventDefault(); const n = Math.trunc(Number(days)); setSubmitted(String(Number.isFinite(n) ? Math.min(365, Math.max(1, n)) : 30)); }}
       >
-        <label className="flex min-w-0 flex-1 items-center gap-2">
+        <label className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
           <span className="shrink-0 text-xs font-semibold st-mute">{t.qc_windowDays}</span>
-          <TextInput value={days} onChange={(e) => setDays(e.target.value)} inputMode="numeric" dir="ltr" aria-label={t.qc_windowDays} className="tnum w-24 !min-h-[40px] !py-1" />
+          <TextInput value={days} onChange={(e) => setDays(e.target.value)} inputMode="numeric" dir="ltr" aria-label={t.qc_windowDays} className="tnum w-24 !min-h-[44px] !py-1" />
         </label>
-        <SecondaryButton type="submit" className="!min-h-[40px] shrink-0">{t.search}</SecondaryButton>
+        <SecondaryButton type="submit" className="!min-h-[44px] shrink-0">{t.search}</SecondaryButton>
       </form>
       {list.loading && !list.data ? <Skeleton lines={4} /> : list.error && !list.data ? <ErrorBox error={list.error} onRetry={list.refresh} /> : !list.data ? <Empty>{t.qc_noMetrics}</Empty> : (
         <ul className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
@@ -1094,7 +1094,7 @@ function ImpactSection() {
           <p className="text-xs font-semibold">{t.qc_lotImpact}</p>
           <Field label={t.qc_itemId}><TextInput value={itemId} onChange={(e) => setItemId(e.target.value)} dir="ltr" className="tnum" maxLength={64} /></Field>
           <Field label={t.lot}><TextInput value={lot} onChange={(e) => setLot(e.target.value)} dir="ltr" className="tnum" maxLength={50} /></Field>
-          <div className="flex gap-1.5">
+          <div className="flex flex-wrap gap-1.5">
             <SecondaryButton type="submit">{t.search}</SecondaryButton>
             {submittedLot ? <SecondaryButton type="button" onClick={() => { setSubmittedLot(null); setItemId(''); setLot(''); }}>{t.clearFilters}</SecondaryButton> : null}
           </div>
@@ -1120,7 +1120,7 @@ function ImpactSection() {
         >
           <p className="text-xs font-semibold">{t.qc_equipmentImpact}</p>
           <Field label={t.qc_equipmentId}><TextInput value={equipmentId} onChange={(e) => setEquipmentId(e.target.value)} dir="ltr" className="tnum" maxLength={64} /></Field>
-          <div className="flex gap-1.5">
+          <div className="flex flex-wrap gap-1.5">
             <SecondaryButton type="submit">{t.search}</SecondaryButton>
             {submittedEq ? <SecondaryButton type="button" onClick={() => { setSubmittedEq(null); setEquipmentId(''); }}>{t.clearFilters}</SecondaryButton> : null}
           </div>
@@ -1416,8 +1416,8 @@ function InspectionReviewSection({ members }: { members: MemberRow[] }) {
               <button type="button" onClick={() => { setSelected(row); setNote(row.reviewNote ?? ''); setNoteTouched(false); }}
                 className="w-full min-h-[44px] text-start" aria-expanded={selected?.inspectionId === row.inspectionId}>
                 <span className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="tnum font-semibold">{row.caseNumber}{row.taskId ? ` · ${row.taskId}` : ''}</span>
-                  <span className="flex flex-wrap gap-1.5">
+                  <span className="tnum min-w-0 break-words font-semibold [overflow-wrap:anywhere]">{row.caseNumber}{row.taskId ? ` · ${row.taskId}` : ''}</span>
+                  <span className="flex max-w-full flex-wrap gap-1.5">
                     <Pill tone={row.verdict === 'Pass' ? 'ok' : 'err'}>{verdictLabel(t, row.verdict)}</Pill>
                     <Pill tone={reviewTone(row.reviewStatus)}>{reviewLabel(t, row.reviewStatus)}</Pill>
                   </span>
@@ -1581,7 +1581,7 @@ function QualityReleaseSection({ members }: { members: MemberRow[] }) {
             />
             <div className="min-w-0 flex-1">
               <p className="text-[0.6rem] font-semibold uppercase tracking-wide st-faint">{t.qr_check}</p>
-              <p className="tnum font-display text-base font-bold">{readiness.data.caseNumber}</p>
+              <p className="tnum break-words font-display text-base font-bold">{readiness.data.caseNumber}</p>
               <p className="tnum text-xs st-mute">
                 {passedCount}/{readiness.data.checks.length}
               </p>
@@ -1745,7 +1745,9 @@ function isoDay(date?: Date): string {
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
-/** Pill segmented control with a sliding active indicator (RTL-safe). */
+/** Pill segmented control with a sliding active indicator (RTL-safe). Wraps on
+ *  narrow viewports instead of hiding trailing tabs in a scroll strip, so the
+ *  indicator is measured in both axes. */
 function SegmentedTabs<T extends string>({ ariaLabel, value, items, onChange }: {
   ariaLabel: string;
   value: T;
@@ -1754,17 +1756,25 @@ function SegmentedTabs<T extends string>({ ariaLabel, value, items, onChange }: 
 }) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const activeRef = useRef<HTMLButtonElement | null>(null);
-  const [box, setBox] = useState({ start: 0, size: 0 });
+  const [box, setBox] = useState({ left: 0, top: 0, width: 0, height: 0 });
 
-  // Measured after every render so label/font-width changes keep the pill
-  // aligned; state is guarded so re-measuring cannot loop.
+  // Measured after every render so label/font-width changes and wrapped rows
+  // keep the pill aligned; state is guarded so re-measuring cannot loop.
   useLayoutEffect(() => {
     const measure = () => {
       const el = activeRef.current;
-      if (!el) return;
-      const start = el.offsetLeft;
-      const size = el.offsetWidth;
-      setBox((prev) => (prev.start === start && prev.size === size ? prev : { start, size }));
+      const track = trackRef.current;
+      if (!el || !track) return;
+      const t = track.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      const next = {
+        left: r.left - t.left - track.clientLeft,
+        top: r.top - t.top - track.clientTop,
+        width: r.width,
+        height: r.height,
+      };
+      setBox((prev) => (prev.left === next.left && prev.top === next.top
+        && prev.width === next.width && prev.height === next.height ? prev : next));
     };
     measure();
     window.addEventListener('resize', measure);
@@ -1776,7 +1786,7 @@ function SegmentedTabs<T extends string>({ ariaLabel, value, items, onChange }: 
       ref={trackRef}
       role="tablist"
       aria-label={ariaLabel}
-      className="relative mb-4 flex gap-1 overflow-x-auto rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface-tint)] p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="relative mb-4 flex flex-wrap gap-1 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-1 shadow-[var(--shadow-1)]"
       onKeyDown={(e) => {
         const index = items.findIndex((x) => x.id === value);
         if (index < 0) return;
@@ -1794,11 +1804,11 @@ function SegmentedTabs<T extends string>({ ariaLabel, value, items, onChange }: 
         });
       }}
     >
-      {box.size > 0 ? (
+      {box.height > 0 ? (
         <span
           aria-hidden
-          className="pointer-events-none absolute top-1 bottom-1 rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-1)] transition-[left,width] duration-200 ease-[var(--ease-out)] motion-reduce:transition-none"
-          style={{ left: box.start, width: box.size }}
+          className="pointer-events-none absolute rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-1)] transition-[left,top,width,height] duration-200 ease-[var(--ease-out)] motion-reduce:transition-none"
+          style={{ left: box.left, top: box.top, width: box.width, height: box.height }}
         />
       ) : null}
       {items.map((item) => {

@@ -273,7 +273,7 @@ export function RolesPage() {
     <Page title={t.roles} eyebrow={t.navGroupOrganization}>
       <div className="flex flex-col gap-4">
         <Section title={t.create} hint={t.roles}>
-          <form onSubmit={create} className="flex max-w-lg flex-wrap items-end gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-3">
+          <form onSubmit={create} className="flex max-w-lg flex-col gap-2.5 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-3 sm:flex-row sm:items-end">
             <div className="min-w-0 flex-1">
               <Field label={t.ix_name}>
                 <TextInput value={name} onChange={(e) => setName(e.target.value)} required maxLength={100} />
@@ -336,8 +336,8 @@ export function RolesPage() {
                 className="min-w-0 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)] transition-colors duration-[var(--dur-micro)] hover:border-[var(--border-strong)]"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <strong className="block truncate text-sm font-semibold leading-6">{r.name}</strong>
+                  <div className="min-w-0 flex-1">
+                    <strong className="block break-words text-sm font-semibold leading-6">{r.name}</strong>
                     <span className="tnum mt-0.5 block text-xs st-faint">{tx(t.roleMembers, { count: r.memberCount })}</span>
                   </div>
                   <span className="tnum shrink-0 rounded-[var(--r-pill)] bg-[var(--bg)] px-2.5 py-1 text-xs font-semibold st-mute">
@@ -347,7 +347,7 @@ export function RolesPage() {
                 <p className="tnum mt-2 line-clamp-2 break-words text-xs leading-6 st-mute">
                   <ScopeList scopes={r.permissions} separator=" · " />
                 </p>
-                <div className="mt-2.5 flex flex-wrap gap-1">
+                <div className="mt-3 grid grid-cols-2 gap-1.5 [&>button]:min-w-0 [&>button]:break-words [&>button:last-child:nth-child(odd)]:col-span-2">
                   {/* Built-in roles are load-bearing by name (portal ceiling,
                       notification backfills): neither rename nor delete. */}
                   {!isSystemRole(r) ? (
@@ -395,7 +395,7 @@ export function RolesPage() {
                             />
                           </Field>
                         </div>
-                        <div className="flex max-h-64 flex-col gap-3 overflow-y-auto pe-1">
+                        <div className="flex max-h-64 flex-col gap-3 overflow-y-auto overscroll-contain pe-1">
                           {filteredPermGroups.length === 0 ? (
                             <p className="text-xs st-mute">{t.noResults}</p>
                           ) : filteredPermGroups.map(([domain, perms]) => {
@@ -403,15 +403,17 @@ export function RolesPage() {
                             const allSelected = selected === perms.length;
                             return (
                               <fieldset key={domain}>
-                                <legend className="mb-1 flex w-full items-center gap-2 text-xs font-bold st-faint">
-                                  <DomainToggle
-                                    checked={allSelected}
-                                    indeterminate={selected > 0 && !allSelected}
-                                    label={`${t.all} · ${domain}`}
-                                    onChange={() => setDomain(perms, !allSelected)}
-                                  />
+                                <legend className="mb-1 flex w-full items-center gap-1.5 text-xs font-bold st-faint">
+                                  <label className="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center ps-2.5 pe-3">
+                                    <DomainToggle
+                                      checked={allSelected}
+                                      indeterminate={selected > 0 && !allSelected}
+                                      label={`${t.all} · ${domain}`}
+                                      onChange={() => setDomain(perms, !allSelected)}
+                                    />
+                                  </label>
                                   <code dir="ltr" className="font-mono text-[0.68rem]">{domain}</code>
-                                  <span className="tnum ms-auto text-[0.65rem] font-semibold">{selected}/{perms.length}</span>
+                                  <span className="tnum ms-auto pe-1 text-[0.65rem] font-semibold">{selected}/{perms.length}</span>
                                 </legend>
                                 <div className="flex flex-col overflow-hidden rounded-[var(--r-sm)] border border-[var(--border)]">
                                   {perms.map((perm) => {
@@ -419,7 +421,7 @@ export function RolesPage() {
                                     return (
                                       <label
                                         key={perm}
-                                        className="flex min-h-[44px] cursor-pointer items-start gap-2.5 border-b border-[var(--border)] px-2.5 py-2 text-xs transition-colors last:border-0 hover:bg-[var(--surface-tint)]"
+                                        className="flex min-h-[44px] cursor-pointer items-start gap-2.5 border-b border-[var(--border)] px-2.5 py-2 text-xs transition-colors last:border-0 hover:bg-[var(--surface-tint)] has-[:checked]:bg-[var(--accent-soft)]"
                                       >
                                         <input
                                           type="checkbox"
@@ -450,16 +452,18 @@ export function RolesPage() {
                             );
                           })}
                         </div>
-                        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-3">
-                          {removedPerms.length > 0 ? (
-                            <p className="flex items-center gap-1 text-xs st-err" role="status">
-                              <span aria-hidden className="font-bold">−</span>
-                              <span className="tnum font-semibold">{removedPerms.length}</span>
-                              <span>{t.permissions}</span>
-                            </p>
-                          ) : null}
-                          <span className="tnum text-xs st-faint">{permsChecked.length} / {allPermCount}</span>
-                          <div className="ms-auto flex flex-wrap gap-2">
+                        <div className="mt-3 flex flex-col gap-2.5 border-t border-[var(--border)] pt-3">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                            {removedPerms.length > 0 ? (
+                              <p className="flex items-center gap-1 text-xs st-err" role="status">
+                                <span aria-hidden className="font-bold">−</span>
+                                <span className="tnum font-semibold">{removedPerms.length}</span>
+                                <span>{t.permissions}</span>
+                              </p>
+                            ) : null}
+                            <span className="tnum text-xs st-faint">{permsChecked.length} / {allPermCount}</span>
+                          </div>
+                          <div className="grid grid-cols-2 gap-2">
                             <UiButton disabled={busy} onClick={() => savePerms(r)}>{t.save}</UiButton>
                             <UiButton variant="secondary" disabled={busy} onClick={() => setPermsOpen(null)}>
                               {t.cancel}
@@ -487,9 +491,9 @@ export function RolesPage() {
           ) : (
             <ul tabIndex={0} className="flex max-h-72 flex-col gap-1 overflow-y-auto overscroll-contain pe-1">
               {coverage.filter(([, roles]) => roles.length === 0).map(([perm]) => (
-                <li key={perm} className="tnum flex items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs transition-colors hover:border-[var(--border-strong)]">
-                  <span className="min-w-0 truncate"><ScopeName scope={perm} /></span>
-                  <Pill tone="warn">{t.unassigned}</Pill>
+                <li key={perm} className="tnum flex items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-xs transition-colors hover:border-[var(--border-strong)]">
+                  <span className="min-w-0 flex-1"><ScopeName scope={perm} /></span>
+                  <span className="shrink-0"><Pill tone="warn">{t.unassigned}</Pill></span>
                 </li>
               ))}
             </ul>
@@ -640,7 +644,7 @@ function OwnershipSection({ orgId, roles, rolesLoading }: { orgId: string; roles
             <Empty>{t.transferOwnershipHint}</Empty>
           ) : (
             <>
-              <div className="flex max-w-lg flex-wrap items-end gap-2">
+              <div className="flex max-w-lg flex-col gap-2.5 sm:flex-row sm:items-end">
                 <div className="min-w-0 flex-1">
                   <Field label={t.members}>
                     <Select
@@ -669,7 +673,7 @@ function OwnershipSection({ orgId, roles, rolesLoading }: { orgId: string; roles
                   {t.transferOwnership}
                 </Button>
               </div>
-              <p className="tnum mt-1 text-xs st-faint">
+              <p className="tnum mt-2 text-xs st-faint">
                 {t.effectivePermissions}: <ScopeName scope="roles.manage" />
               </p>
             </>
@@ -740,7 +744,7 @@ export function BranchesPage() {
     <Page title={t.branches} eyebrow={t.navGroupOrganization}>
       <div className="flex flex-col gap-4">
         <Section title={t.create} hint={t.branches}>
-          <form onSubmit={create} className="flex max-w-lg flex-wrap items-end gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-3">
+          <form onSubmit={create} className="flex max-w-lg flex-col gap-2.5 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-3 sm:flex-row sm:items-end">
             <div className="min-w-0 flex-1">
               <Field label={t.ex_branchName}>
                 <TextInput value={name} onChange={(e) => setName(e.target.value)} required maxLength={100} />
@@ -783,11 +787,13 @@ export function BranchesPage() {
               {list.data.map((b) => (
                 <li
                   key={b.branchId}
-                  className="flex items-start justify-between gap-2 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-4 text-sm shadow-[var(--shadow-1)] transition-colors duration-[var(--dur-micro)] hover:border-[var(--border-strong)]"
+                  className="flex items-start justify-between gap-2.5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-4 text-sm shadow-[var(--shadow-1)] transition-colors duration-[var(--dur-micro)] hover:border-[var(--border-strong)]"
                 >
-                  <span className="min-w-0">
-                    <span className="block truncate font-semibold leading-6">{b.name}</span>
-                    <Pill tone={b.isActive ? 'ok' : 'mute'}>{b.isActive ? t.connected : t.inactive}</Pill>
+                  <span className="min-w-0 flex-1">
+                    <span className="block break-words font-semibold leading-6">{b.name}</span>
+                    <span className="mt-1 inline-flex">
+                      <Pill tone={b.isActive ? 'ok' : 'mute'}>{b.isActive ? t.connected : t.inactive}</Pill>
+                    </span>
                   </span>
                   {b.isActive ? (
                     <UiButton size="sm" variant="ghost" className="text-[var(--err)] hover:bg-[var(--err-soft)]" disabled={busy} onClick={() => setDeactivateBranchId(b.branchId)}>
@@ -919,7 +925,7 @@ export function InvitationsPage() {
                 ))}
               </Select>
             </Field>
-            <div className="flex items-end gap-2">
+            <div className="flex flex-wrap items-stretch gap-2 [&>button]:grow">
               <Button type="submit" disabled={list.loading}>{t.apply}</Button>
               <SecondaryButton type="button" onClick={clearAll}>{t.clearFilters}</SecondaryButton>
             </div>
@@ -967,22 +973,26 @@ export function InvitationsPage() {
               {filtered.map((inv) => (
                 <li
                   key={inv.invitationId}
-                  className="flex items-start justify-between gap-2 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-4 text-sm shadow-[var(--shadow-1)] transition-colors duration-[var(--dur-micro)] hover:border-[var(--border-strong)]"
+                  className="min-w-0 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-4 text-sm shadow-[var(--shadow-1)] transition-colors duration-[var(--dur-micro)] hover:border-[var(--border-strong)]"
                 >
-                  <span className="min-w-0">
-                    <span dir="ltr" className="tnum block truncate text-start font-semibold leading-6">{inv.email}</span>
-                    <span className="tnum mt-0.5 block truncate text-xs st-faint">
-                      {t.inviteExpires}: {formatDateTime(inv.expiresAtUtc, lang)}
-                    </span>
-                    <span className="mt-1.5 flex flex-wrap gap-1">
+                  <div className="flex items-start justify-between gap-2.5">
+                    <p dir="ltr" className="tnum min-w-0 flex-1 break-all text-start font-semibold leading-6">{inv.email}</p>
+                    <span className="shrink-0">
                       <Pill tone={inv.state === 'Pending' ? 'warn' : inv.state === 'Accepted' ? 'ok' : 'mute'}>{inviteState(inv.state)}</Pill>
-                      {inv.clinicId ? <Pill tone="info">{t.portalInvite}</Pill> : null}
                     </span>
-                  </span>
-                  {inv.state === 'Pending' ? (
-                    <UiButton size="sm" variant="ghost" className="text-[var(--err)] hover:bg-[var(--err-soft)]" disabled={busy} onClick={() => setRevokeId(inv.invitationId)}>
-                      {t.pt_revoke}
-                    </UiButton>
+                  </div>
+                  <p className="tnum mt-1.5 text-xs st-faint">
+                    {t.inviteExpires}: {formatDateTime(inv.expiresAtUtc, lang)}
+                  </p>
+                  {inv.clinicId || inv.state === 'Pending' ? (
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                      {inv.clinicId ? <Pill tone="info">{t.portalInvite}</Pill> : null}
+                      {inv.state === 'Pending' ? (
+                        <UiButton size="sm" variant="ghost" className="ms-auto text-[var(--err)] hover:bg-[var(--err-soft)]" disabled={busy} onClick={() => setRevokeId(inv.invitationId)}>
+                          {t.pt_revoke}
+                        </UiButton>
+                      ) : null}
+                    </div>
                   ) : null}
                 </li>
               ))}
@@ -1050,7 +1060,7 @@ function EventDetail({ entry }: { entry: AuditEntry }) {
   if (!entry.detail && !entry.reason) return null;
   return (
     <details className="tnum mt-1 text-xs st-mute">
-      <summary className="inline-flex min-h-[32px] cursor-pointer items-center font-medium underline-offset-4 hover:underline">
+      <summary className="inline-flex min-h-[44px] cursor-pointer items-center font-medium underline-offset-4 hover:underline">
         {t.viewDetails}
       </summary>
       <dl className="mt-1 grid gap-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-tint)] p-2">
@@ -1321,7 +1331,7 @@ export function AuditPage() {
                   aria-pressed={view === 'table'}
                   onClick={() => setView('table')}
                   title={t.tableView}
-                  className={`relative z-[1] inline-flex min-h-[36px] min-w-0 flex-1 items-center justify-center rounded-[var(--r-pill)] px-2 text-xs font-semibold transition-colors ${view === 'table' ? 'text-[var(--accent-ink)]' : 'text-[var(--ink-2)] hover:text-[var(--ink)]'}`}
+                  className={`relative z-[1] inline-flex min-h-[44px] min-w-0 flex-1 items-center justify-center rounded-[var(--r-pill)] px-2 text-xs font-semibold transition-colors ${view === 'table' ? 'text-[var(--accent-ink)]' : 'text-[var(--ink-2)] hover:text-[var(--ink)]'}`}
                 >
                   <span className="truncate">{t.tableView}</span>
                 </button>
@@ -1330,7 +1340,7 @@ export function AuditPage() {
                   aria-pressed={view === 'timeline'}
                   onClick={() => setView('timeline')}
                   title={t.timelineView}
-                  className={`relative z-[1] inline-flex min-h-[36px] min-w-0 flex-1 items-center justify-center rounded-[var(--r-pill)] px-2 text-xs font-semibold transition-colors ${view === 'timeline' ? 'text-[var(--accent-ink)]' : 'text-[var(--ink-2)] hover:text-[var(--ink)]'}`}
+                  className={`relative z-[1] inline-flex min-h-[44px] min-w-0 flex-1 items-center justify-center rounded-[var(--r-pill)] px-2 text-xs font-semibold transition-colors ${view === 'timeline' ? 'text-[var(--accent-ink)]' : 'text-[var(--ink-2)] hover:text-[var(--ink)]'}`}
                 >
                   <span className="truncate">{t.timelineView}</span>
                 </button>
@@ -1368,15 +1378,17 @@ export function AuditPage() {
                   key={a.id}
                   className="rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-4 text-sm shadow-[var(--shadow-1)] transition-colors duration-[var(--dur-micro)] hover:border-[var(--border-strong)]"
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="min-w-0">
-                      <strong className="tnum block truncate leading-6">{auditActionLabel(a.action, lang)}</strong>
-                      <span className="tnum mt-0.5 block truncate text-xs st-faint" title={`${a.resourceKind}:${a.resourceId}`}>
+                  <div className="flex items-start justify-between gap-2.5">
+                    <span className="min-w-0 flex-1">
+                      <strong className="tnum block break-words leading-6">{auditActionLabel(a.action, lang)}</strong>
+                      <span className="tnum mt-0.5 block break-words text-xs st-faint" title={`${a.resourceKind}:${a.resourceId}`}>
                         <ResourceRef orgId={orgId ?? ''} kind={a.resourceKind} id={a.resourceId} />
                       </span>
                       <EventDetail entry={a} />
                     </span>
-                    <Pill tone={a.outcome === 'success' ? 'ok' : 'err'}>{a.outcome === 'success' ? t.outcomeSuccess : t.outcomeFailure}</Pill>
+                    <span className="shrink-0">
+                      <Pill tone={a.outcome === 'success' ? 'ok' : 'err'}>{a.outcome === 'success' ? t.outcomeSuccess : t.outcomeFailure}</Pill>
+                    </span>
                   </div>
                   <p className="tnum mt-2 text-xs leading-6 st-mute" title={`${a.actorKind}:${a.actorId}`}>
                     {formatDateTime(a.occurredAtUtc, lang)} · {actorName(a.actorKind, a.actorId)}

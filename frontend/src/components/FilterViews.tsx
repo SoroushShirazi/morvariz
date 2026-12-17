@@ -199,12 +199,12 @@ export function FilterViews({ scope, current, onApply }: {
           />
         </Field>
       </div>
-      <SecondaryButton type="button" disabled={!name.trim()} onClick={save}>
+      <SecondaryButton type="button" disabled={!name.trim()} onClick={save} className="w-full min-w-0 max-w-full sm:w-auto">
         {t.saveCurrentView}
       </SecondaryButton>
       {active ? (
         <>
-          <SecondaryButton type="button" onClick={remove}>
+          <SecondaryButton type="button" onClick={remove} className="w-full min-w-0 max-w-full sm:w-auto">
             {t.deleteView}
           </SecondaryButton>
           <SecondaryButton
@@ -215,6 +215,7 @@ export function FilterViews({ scope, current, onApply }: {
               setDef(next);
             }}
             aria-pressed={def === active}
+            className="w-full min-w-0 max-w-full sm:w-auto"
           >
             {def === active ? t.wsIsDefault : t.wsSetDefault}
           </SecondaryButton>

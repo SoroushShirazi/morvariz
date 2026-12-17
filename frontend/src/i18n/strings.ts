@@ -914,39 +914,39 @@ const landingExtraStrings = {
 
     galleryNext: 'Следующее изображение',
 
-    galleryCounter: '{current} of {total}',
+    galleryCounter: '{current} из {total}',
 
     gallery1Title: 'Обзор операций',
 
     gallery1Body: 'Вопросы, требующие принятия мер, операционный потенциал и финансовый обзор — читайте в прямом эфире, без каких-либо оценок.',
 
-    gallery2Title: 'Корпуса и прием',
+    gallery2Title: 'Дела и прием',
 
     gallery2Body: 'Пошаговое создание заявок, точные фильтры и живой список со статусом каждого заказа.',
 
     gallery3Title: 'Подробности дела',
 
-    gallery3Body: 'Номер случая, клиника, срок родов, лечение и недавние действия, с разделами, посвященными стоматологической карте, дизайну, производству, качеству и отгрузке.',
+    gallery3Body: 'Номер дела, клиника, срок выполнения, лечение и недавние действия, с разделами для зубной карты, дизайна, производства, качества и отгрузок.',
 
-    gallery4Title: 'Башня управления производством',
+    gallery4Title: 'Центр управления производством',
 
     gallery4Body: 'Открытые, выполняющиеся, ожидающие, заблокированные и завершенные задачи, очереди владельцев и моментальный снимок качества — считываются из записанной работы.',
 
     gallery5Title: 'Производство CAD/CAM',
 
-    gallery5Body: 'Записанный путь изготовления для каждого случая: исходный вариант, операции, оборудование, материалы и блокировщики, с реальным состоянием задачи.',
+    gallery5Body: 'Записанный путь изготовления для каждого дела: исходная версия, операции, оборудование, материалы и блокировки, с реальным статусом задачи.',
 
-    gallery6Title: 'Качественный интеллект',
+    gallery6Title: 'Аналитика качества',
 
     gallery6Body: 'Анализ шаблонов, несоответствий, доработок и остановок — на основе записанных данных, без каких-либо выдуманных оценок.',
 
     gallery7Title: 'Обзор финансов',
 
-    gallery7Body: 'Дебиторская задолженность, платежи, рассрочка и прогноз денежных средств на каждый период на основе реальных счетов-фактур.',
+    gallery7Body: 'Дебиторская задолженность, платежи, рассрочка и прогноз денежных средств на каждый период на основе реальных счетов.',
 
-    gallery8Title: 'Рабочее место клиники',
+    gallery8Title: 'Рабочая область клиники',
 
-    gallery8Body: 'Профиль клиники, баланс счета, открытые случаи и связанные стоматологи на одном экране.',
+    gallery8Body: 'Профиль клиники, баланс счета, открытые дела и связанные стоматологи на одном экране.',
 
     gallery9Title: 'Аналитика и отчеты',
 
@@ -960,11 +960,11 @@ const landingExtraStrings = {
 
     capNote: 'Сказано прямо: то, что еще не построено, отмечено тут же в тексте. Никакой статус или номер не придуманы для того, чтобы хорошо выглядеть.',
 
-    cap1Title: 'Корпуса и прием',
+    cap1Title: 'Дела и прием',
 
-    cap1a: 'Пошаговая запись случая и рецепта',
+    cap1a: 'Пошаговый ввод дела и рецепта',
 
-    cap1b: 'Снимок времени принятия и коды предполетной проверки',
+    cap1b: 'Снимок на момент принятия и коды предварительной проверки',
 
     cap1c: 'Зубная карта FDI и рецепт лечения',
 
@@ -978,7 +978,7 @@ const landingExtraStrings = {
 
     cap2c: 'Планирование мощностей и сроки выполнения',
 
-    cap2d: 'Башня прогнозирования и управления производством',
+    cap2d: 'Прогнозирование производства и центр управления',
 
     cap3Title: 'Цифровое и 3D',
 
@@ -998,7 +998,7 @@ const landingExtraStrings = {
 
     cap4c: 'Генеалогия продукции и несоответствия',
 
-    cap4d: 'Удержания, закономерности и качество разведки',
+    cap4d: 'Удержания, закономерности и аналитика качества',
 
     cap5Title: 'Финансы и коммерция',
 
@@ -1010,15 +1010,15 @@ const landingExtraStrings = {
 
     cap5d: 'Подписка и биллинг платформы',
 
-    cap6Title: 'Инвентарь, оборудование и доставка',
+    cap6Title: 'Инвентарь, оборудование и отгрузка',
 
-    cap6a: 'Запасы, резервирование и движение материалов',
+    cap6a: 'Запасы, резервирование и перемещение материалов',
 
     cap6b: 'Центр управления материалами и оповещения о нехватке',
 
     cap6c: 'Оборудование, техническое обслуживание и время простоя',
 
-    cap6d: 'Доставка, доставка и отслеживание',
+    cap6d: 'Отгрузка, доставка и отслеживание',
 
     cap7Title: 'Клиника и клиент',
 
@@ -1030,7 +1030,7 @@ const landingExtraStrings = {
 
     cap7d: 'Успех и отзывы клиентов',
 
-    cap8Title: 'Интеллект и автоматизация',
+    cap8Title: 'Аналитика и автоматизация',
 
     cap8a: 'Автоматизация без кода',
 
@@ -1080,7 +1080,7 @@ const landingExtraStrings = {
 
     saasFeature_webhooks: 'Вебхуки',
 
-    saasFeature_enterprise_branches: 'Несколько ветвей',
+    saasFeature_enterprise_branches: 'Несколько филиалов',
 
     saasFeature_analytics_advanced: 'Расширенная аналитика',
 
@@ -1090,9 +1090,9 @@ const landingExtraStrings = {
 
     saasFeature_studio_3d_advanced: 'Продвинутая 3D-студия',
 
-    saasFeature_inventory_multiwarehouse: 'Многоскладской инвентарь',
+    saasFeature_inventory_multiwarehouse: 'Многоскладской учет запасов',
 
-    saasFeature_connectors_cadcam: 'Разъемы CAD/CAM',
+    saasFeature_connectors_cadcam: 'Коннекторы CAD/CAM',
 
     pricingStarterName: 'Стартер',
 
@@ -1196,7 +1196,7 @@ const fixStrings = {
 
   ru: {
 
-    newInvoiceBlocked: 'По данному делу уже имеется счет-фактура. Отмените его, прежде чем создавать другой.',
+    newInvoiceBlocked: 'По этому делу уже есть счет. Отмените его, прежде чем создавать новый.',
 
     discountExceedsSubtotal: 'Скидка не может превышать промежуточную сумму.',
 
@@ -1204,7 +1204,7 @@ const fixStrings = {
 
     trackingRefInvalid: 'Используйте буквы, цифры, пробелы, точки, дефисы, косые черты или подчеркивания (максимум 100 символов).',
 
-    ticketCloseConfirm: 'Закрыть этот билет? Закрытые билеты не могут быть открыты повторно.',
+    ticketCloseConfirm: 'Закрыть это обращение? Закрытые обращения нельзя открыть повторно.',
 
     preflightBlockerOne: 'блокатор',
 
@@ -2288,7 +2288,7 @@ const kaStrings = {
 
     kaConflictsHint: 'Изменения и различия в содержании доказательств с каждым идентификатором цитирования; Прежде чем действовать, подтвердите руководящий документ.',
 
-    kaNoConflicts: 'Никаких различий в ревизиях или явных противоречий между выбранными доказательствами нет.',
+    kaNoConflicts: 'Никаких различий в редакциях или явных противоречий между выбранными доказательствами нет.',
 
     kaConflictRevision: 'Один номер документа отображается с разными редакциями. Это разница в источниках, а не доказательство технических изменений.',
 
@@ -44359,11 +44359,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   licExpiringBody: 'Срок действия лицензии истекает через {time}. После этого изменения отключаются; просмотр и экспорт данных остаются доступными.',
 
-  licTimeHoursMinutes: '{hours} h {minutes} min',
+  licTimeHoursMinutes: '{hours} ч {minutes} мин',
 
-  licTimeHours: '{hours} h',
+  licTimeHours: '{hours} ч',
 
-  licTimeMinutes: '{minutes} min',
+  licTimeMinutes: '{minutes} мин',
 
   licTimeUnderMinute: 'меньше минуты',
 
@@ -44447,7 +44447,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   moveToCollection: 'Переместить в коллекцию…',
 
-  clearSelection: 'Прозрачный',
+  clearSelection: 'Очистить',
 
   renameCollection: 'Переименовать коллекцию',
 
@@ -44463,7 +44463,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   locked: 'Заблокировано',
 
-  lockedModel: 'Заблокировано от случайных движений. Разблокируйте, чтобы трансформироваться.',
+  lockedModel: 'Заблокировано от случайных перемещений. Разблокируйте для трансформации.',
 
   lockModel: 'Замок',
 
@@ -44533,7 +44533,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   portalReplyPh: 'Напишите свой ответ…',
 
-  portalYou: 'Ты',
+  portalYou: 'Вы',
 
   portalLab: 'Лаборатория',
 
@@ -44553,23 +44553,23 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pMyCases: 'Мои дела',
 
-  portalCasesHint: 'Кейсы с фильтрацией по серверу, фильтром статуса и страницами; выбор строки открывает этот случай.',
+  portalCasesHint: 'Дела с серверной фильтрацией, фильтром статуса и постраничным выводом; выбор строки открывает это дело.',
 
   pAttention: 'Требует внимания',
 
-  portalAttentionHint: 'Активная спешка и отправленные дела из вашего списка дел; выбор строки открывает этот случай.',
+  portalAttentionHint: 'Активные срочные и отправленные дела из вашего списка дел; выбор строки открывает это дело.',
 
-  pActiveCases: 'Активные случаи',
+  pActiveCases: 'Активные дела',
 
-  pMetricsNote: 'Метрики охватывают первые 200 случаев; список ниже показывает истинную сумму.',
+  pMetricsNote: 'Метрики охватывают первые 200 дел; список ниже показывает фактическое общее количество.',
 
   pRecentDone: 'Недавно завершено',
 
-  portalRecentHint: 'Последние завершенные дела из того же списка; выбор строки открывает ее подробную информацию.',
+  portalRecentHint: 'Последние завершенные дела из того же списка; выбор строки открывает сведения о деле.',
 
   pNoAttention: 'Сейчас ничто не требует вашего внимания.',
 
-  pEmptyActive: 'Нет активных случаев — здесь появятся новые заказы лаборатории.',
+  pEmptyActive: 'Нет активных дел — новые заказы лаборатории появятся здесь.',
 
   pNoMessages: 'Сообщений пока нет — лаборатория напишет сюда, когда будут новости.',
 
@@ -44607,29 +44607,29 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pOrderStep4: 'Просмотреть и отправить',
 
-  pOrderContinue: 'Продолжать',
+  pOrderContinue: 'Продолжить',
 
   pOrderBack: 'Назад',
 
   pOrderSaveContinue: 'Сохранить и продолжить',
 
-  pOrderSubmit: 'Разместить заказ',
+  pOrderSubmit: 'Отправить заказ',
 
   pOrderSubmitted: 'Заказ отправлен.',
 
-  pOrderSubmittedHint: 'Заказ был подан под этим номером; Продолжить открывает это дело.',
+  pOrderSubmittedHint: 'Заказ был отправлен под этим номером; «Продолжить» открывает это дело.',
 
-  portalDetailHint: 'Живое состояние этого дела; в черновике есть кнопка возобновления заказа, а шаги зависят от отгрузки.',
+  portalDetailHint: 'Текущее состояние этого дела; в черновике есть кнопка продолжения заказа, а этапы зависят от отгрузок.',
 
-  portalLinesHint: 'Записаны предметы этого дела с указанием зуба, оттенка и количества; пусто означает отсутствие элементов.',
+  portalLinesHint: 'Записанные позиции этого дела с зубом, оттенком и количеством; пусто — позиций нет.',
 
-  portalShipmentsHint: 'Отгрузки этого дела с указанием метода и отслеживания; только дисплей.',
+  portalShipmentsHint: 'Отгрузки этого дела с указанием способа и трекинга; только для просмотра.',
 
-  portalNotesHint: 'Нить этого дела с лабораторией; ответы отправляются из формы ниже.',
+  portalNotesHint: 'Переписка по этому делу с лабораторией; ответы отправляются из формы ниже.',
 
-  pOrderStep1Hint: 'Сведения о пациенте и расписании создают черновик; Продолжить переходит к этапу восстановления.',
+  pOrderStep1Hint: 'Данные пациента и расписания создают черновик; «Продолжить» переходит к этапу реставраций.',
 
-  pOrderStep4Hint: 'Окончательное рассмотрение проекта; подача отправляет заказ в лабораторию.',
+  pOrderStep4Hint: 'Окончательная проверка черновика; отправка передает заказ в лабораторию.',
 
   pOrderDraftSaved: 'Черновик сохранен.',
 
@@ -44639,7 +44639,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pOrderAddLine: 'Добавить строку',
 
-  portalClinic: 'Портальная клиника',
+  portalClinic: 'Клиника портала',
 
   noPortalClinic: 'Персонал — без привязки к клинике',
 
@@ -44717,7 +44717,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   errCheckFields: 'Проверьте выделенные поля.',
 
-  errInvalidEmail: 'Введите действительный адрес электронной почты, например. имя@example.com.',
+  errInvalidEmail: 'Введите действительный адрес электронной почты, например name@example.com.',
 
   errRegisterConflict: 'Это имя пользователя или адрес электронной почты уже зарегистрированы; войдите или выберите другой.',
 
@@ -44733,9 +44733,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   inviteSent: 'Приглашение записано.',
 
-  actionDone: 'Сделанный.',
+  actionDone: 'Готово',
 
-  home: 'Дом',
+  home: 'Главная',
 
   more: 'Подробнее',
 
@@ -44743,7 +44743,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   close: 'Закрыть',
 
-  navSearch: 'Меню фильтров…',
+  navSearch: 'Поиск по меню…',
 
   navMatches: 'Соответствующие модули',
 
@@ -44761,7 +44761,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   navPrimary: 'Основная навигация',
 
-  navMobile: 'Основная навигация – мобильная',
+  navMobile: 'Основная навигация — мобильная версия',
 
   tm_DataSheet: 'Технический паспорт',
 
@@ -44787,11 +44787,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   tm_Training: 'Обучение',
 
-  tm_QualityTemplate: 'Качественный шаблон',
+  tm_QualityTemplate: 'Шаблон качества',
 
   tm_Other: 'Другое',
 
-  tm_InventoryItem: 'Предмет инвентаря',
+  tm_InventoryItem: 'Позиция инвентаря',
 
   tm_Equipment: 'Оборудование',
 
@@ -44815,7 +44815,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   tm_Comparison: 'Сравнение',
 
-  tm_Admin: 'Админ',
+  tm_Admin: 'Администрирование',
 
   tm_Finance: 'Финансы',
 
@@ -44825,23 +44825,23 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   tm_Relationship: 'Отношения',
 
-  tm_Commercial: 'Коммерческий',
+  tm_Commercial: 'Коммерция',
 
   tm_Service: 'Сервис',
 
-  tm_CadSoftware: 'Программное обеспечение САПР',
+  tm_CadSoftware: 'CAD-программа',
 
-  tm_CamSoftware: 'CAM-программное обеспечение',
+  tm_CamSoftware: 'CAM-программа',
 
   tm_Scanner: 'Сканер',
 
-  tm_Mill: 'Мельница',
+  tm_Mill: 'Фрезерный станок',
 
   tm_Printer3D: '3D-принтер',
 
-  tm_WashCure: 'Промыть и высушить',
+  tm_WashCure: 'Промывка и полимеризация',
 
-  tm_SinterFurnace: 'Агломерационная печь',
+  tm_SinterFurnace: 'Печь для спекания',
 
   tm_FileExchange: 'Обмен файлами',
 
@@ -44871,7 +44871,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   tm_Unverified: 'Непроверенный',
 
-  navGroupCases: 'Стоматологические кейсы',
+  navGroupCases: 'Стоматологические дела',
 
   navGroupProduction: 'Производство и операции',
 
@@ -44879,13 +44879,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   navGroupDigital: 'Цифровая лаборатория',
 
-  navGroupKnowledge: 'Знания и интеграция',
+  navGroupKnowledge: 'Знания и интеграции',
 
   navGroupOrganization: 'Организация',
 
   navGroupGovernance: 'Управление платформой',
 
-  pinModule: 'Контактный модуль',
+  pinModule: 'Закрепить модуль',
 
   unpinModule: 'Открепить модуль',
 
@@ -44893,11 +44893,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   navCollapseGroup: 'Свернуть группу',
 
-  navLanding: 'Целевая страница',
+  navLanding: 'Стартовая страница',
 
-  navLandingHint: 'Место, куда вы попадаете после входа в систему, а не «Домой». Вы видите только те пункты назначения, к которым у вас есть доступ.',
+  navLandingHint: 'Место, куда вы попадаете после входа, вместо главной страницы. Вы видите только доступные вам разделы.',
 
-  navLandingDefault: 'Рабочее пространство дома',
+  navLandingDefault: 'Главная рабочей области',
 
   recentTitle: 'Недавние',
 
@@ -44915,7 +44915,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   favoriteRecordsHint: 'Помеченные записи; выбор строки открывает ее.',
 
-  noFavoriteRecords: 'Помеченных записей пока нет. Используйте звездочку на странице случая или клиники.',
+  noFavoriteRecords: 'Помеченных записей пока нет. Используйте звездочку на странице дела или клиники.',
 
   quickActions: 'Быстрые действия',
 
@@ -44961,15 +44961,15 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pendingApprovals: 'Ожидание действия',
 
-  pendingApprovalsHint: 'Ожидающие приглашения и отправленные запросы на отпуск; Просмотреть все открывает управляющий список.',
+  pendingApprovalsHint: 'Ожидающие приглашения и отправленные запросы на отпуск; «Показать все» открывает список управления.',
 
   orgProfile: 'Профиль организации',
 
-  orgProfileHint: 'Сведения об организации, доступные только для чтения с сервера; только дисплей.',
+  orgProfileHint: 'Сведения об организации, доступные только для чтения с сервера; только для просмотра.',
 
   recentActivity: 'Недавняя активность',
 
-  noPendingItems: 'Ничто не ждет действий.',
+  noPendingItems: 'Сейчас ничего не ожидает действия.',
 
   accent: 'Акцент',
 
@@ -44993,7 +44993,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   reset: 'Перезагрузить',
 
-  themeLight: 'Свет (Рабочая область)',
+  themeLight: 'Светлая (рабочая область)',
 
   themeDark: 'Темный (Precision Studio)',
 
@@ -45014,7 +45014,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
   overview: 'Обзор операций',
     overviewFigures: 'Ключевые показатели',
 
-  overviewHint: 'Живое состояние рабочей области — только реальные, авторизованные данные.',
+  overviewHint: 'Текущее состояние рабочей области — только реальные авторизованные данные.',
 
   attention: 'Требует внимания',
 
@@ -45042,13 +45042,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   excUnpaidOverdue: 'Просроченные платежи',
 
-  excDeliveryFailed: 'Неудачные поставки',
+  excDeliveryFailed: 'Неудачные доставки',
 
   excOutForDelivery: 'Готово к доставке',
 
   excUnusualConsumption: 'Необычное потребление',
 
-  excReworkSpike: 'Переработка шипа',
+  excReworkSpike: 'Доработка шипа',
 
   excOddDurations: 'Необычно длинные задачи',
 
@@ -45082,19 +45082,19 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   auditEvents: 'Записанные события',
 
-  branchesActive: 'Активные ветки',
+  branchesActive: 'Активные филиалы',
 
   definition: 'Определение',
 
   kpiMembersDef: 'Активное членство — источник: список участников.',
 
-  kpiInvitesDef: 'Выдающиеся приглашения — источник: список приглашенных.',
+  kpiInvitesDef: 'Ожидающие приглашения — источник: список приглашений.',
 
   kpiAuditDef: 'Видимые события аудита — источник: журнал аудита.',
 
-  kpiBranchesDef: 'Активные ветки — источник: список ветвей.',
+  kpiBranchesDef: 'Активные филиалы — источник: список филиалов.',
 
-  workspaceReady: 'Рабочее место готово.',
+  workspaceReady: 'Рабочая область готова.',
 
   studioHint: 'Предварительный просмотр реальной модели — маркированный образец или ваш локальный файл.',
 
@@ -45102,7 +45102,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   clinics: 'Клиники',
 
-  clinicsListHint: 'Список клиник с поиском и неактивным переключением; выбор строки открывает ее подробную информацию.',
+  clinicsListHint: 'Список клиник с поиском и переключателем неактивных; выбор строки открывает карточку клиники.',
 
   clinic: 'Клиника',
 
@@ -45134,7 +45134,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   intelSpend: 'Потратить',
 
-  intelReceipts: 'Квитанции',
+  intelReceipts: 'Поступления',
 
   intelRecent: 'Последние заказы',
 
@@ -45142,7 +45142,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   intelWarnShort: 'Закрытие короткой позиции',
 
-  setupTitle: 'Настройте свое рабочее место',
+  setupTitle: 'Настройте рабочую область.',
 
   setupHint: 'Четыре шага к настоящей работе.',
 
@@ -45152,7 +45152,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   setupTeamBody: 'Пригласите коллег присоединиться.',
 
-  setupCasesBody: 'Запишите свой первый случай, чтобы начать производство.',
+  setupCasesBody: 'Запишите первое дело, чтобы начать производство.',
 
   setupDone: 'Готово',
 
@@ -45170,7 +45170,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   noRoles: 'В этой рабочей области нет ролей.',
 
-  noBranches: 'Ветвей пока нет — создайте первую выше.',
+  noBranches: 'Филиалов пока нет — создайте первый выше.',
 
   noInvitations: 'Нет ожидающих приглашений.',
 
@@ -45196,7 +45196,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   expiryExpiring: 'Срок действия истекает',
 
-  expiryValid: 'Действительно',
+  expiryValid: 'Действует',
 
   expiryNone: 'Без срока действия',
 
@@ -45212,7 +45212,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   noHistory: 'История еще не записана.',
 
-  noCaseLines: 'Никаких регистровых строк.',
+  noCaseLines: 'Строк дела нет.',
 
   noFiles: 'Файлов пока не прикреплено — используйте инструмент выбора выше.',
 
@@ -45276,9 +45276,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   cx_evDeliveryFailed: 'Доставка не удалась',
 
-  cx_evTicketOpened: 'Билет открыт',
+  cx_evTicketOpened: 'Обращение открыто',
 
-  cx_evTicketResolved: 'Заявка решена',
+  cx_evTicketResolved: 'Обращение решено',
 
   cx_evInvoiceIssued: 'Счет выставлен',
 
@@ -45286,7 +45286,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   cx_evInternalNote: 'Внутреннее примечание',
 
-  cx_feedbackScore: 'Score {score}',
+  cx_feedbackScore: 'Оценка {score}',
 
   cx_portalAgreements: 'Ваши активные соглашения',
 
@@ -45362,7 +45362,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ac_operation: 'Операция',
 
-  ac_proceduresHint: 'Подтверждение осуществляется за каждую редакцию — для новой ревизии требуется новая.',
+  ac_proceduresHint: 'Подтверждение осуществляется за каждую редакцию — для новой редакции требуется новая.',
 
   ac_docId: 'Идентификатор документа',
 
@@ -45370,7 +45370,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ac_acknowledge: 'Подтверждение',
 
-  ac_teamHint: 'Представление на уровне ветвей без доступа к различным ветвям.',
+  ac_teamHint: 'Представление в рамках филиала без доступа к другим филиалам.',
 
   ac_verifiedSkills: 'Проверенные навыки',
 
@@ -45382,7 +45382,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   learn: 'Изучение продукта',
 
-  learnNotFoundHint: 'Ссылка на урок или путешествие недействительна; откройте его из списка путешествий.',
+  learnNotFoundHint: 'Ссылка на урок или учебный маршрут недействительна; откройте его из списка маршрутов.',
 
   learnHint: 'Обучение с учетом ролей для реальной работы в этом программном обеспечении — без поддельных оценок.',
 
@@ -45390,7 +45390,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   learnContinue: 'Продолжить обучение',
 
-  learnJourneys: 'Учебные поездки',
+  learnJourneys: 'Учебные маршруты',
 
   learnLibrary: 'Библиотека уроков',
 
@@ -45398,7 +45398,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   learnSearchLibrary: 'Поиск уроков…',
 
-  learnJourneysHint: 'Ролевые путешествия с сохранением прогресса в этом браузере; выбор карты открывает ее.',
+  learnJourneysHint: 'Учебные маршруты по ролям с сохранением прогресса в этом браузере; выбор карточки открывает ее.',
 
   learnStart: 'Начать',
 
@@ -45410,7 +45410,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   learnDone: 'Завершенный',
 
-  learnDoneHint: 'Этот урок завершен в этом браузере; Продолжение возвращается в путешествие.',
+  learnDoneHint: 'Этот урок завершен в этом браузере; «Продолжить» возвращает к учебному маршруту.',
 
   learnInProgress: 'В процессе',
 
@@ -45460,7 +45460,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   learnRelated: 'Сопутствующая техническая документация',
 
-  learnEmpty: 'Урок еще не начался. Откройте путешествие.',
+  learnEmpty: 'Урок еще не начат. Откройте учебный маршрут.',
 
   catGettingStarted: 'Начало работы',
 
@@ -45472,21 +45472,21 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   jdStart: 'Навигация, очередь работы и командный пункт — три настоящие остановки.',
 
-  joCases: 'Работа с кейсами',
+  joCases: 'Работа с делами',
 
-  jdCases: 'Жизненный цикл дела и чтение авторитетного статуса.',
+  jdCases: 'Жизненный цикл дела и чтение достоверного статуса.',
 
   joProduction: 'Производство и очередь',
 
   jdProduction: 'Задачи, состояния и блокировщики в реальной очереди.',
 
-  joQuality: 'Качество и проверка',
+  joQuality: 'Качество и проверки',
 
-  jdQuality: 'Проверки и записи о несоответствиях без ложных заявлений.',
+  jdQuality: 'Проверки и записи о несоответствиях без ложных утверждений.',
 
-  joInventory: 'Инвентаризация и отслеживаемость',
+  joInventory: 'Инвентарь и прослеживаемость',
 
-  jdInventory: 'Материал в сравнении с партией и реальная отслеживаемость.',
+  jdInventory: 'Материал и партия, а также реальная прослеживаемость.',
 
   joEquipment: 'Оборудование и калибровка',
 
@@ -45496,15 +45496,15 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   joMoney: 'Деньги и отправка',
 
-  jdMoney: 'От счета-фактуры до доставленного ящика; с какой страницы взято каждое число.',
+  jdMoney: 'От счета до доставленного дела; с какой страницы берется каждое число.',
 
   joCrm: 'Клиники и клиенты',
 
-  jdCrm: 'Поликлиника, стоматолог, счет и баланс.',
+  jdCrm: 'Клиника, стоматолог, учетная запись и баланс.',
 
   joTeam: 'Команда, роли и структура',
 
-  jdTeam: 'Кто чем занимается и в какой отрасли.',
+  jdTeam: 'Кто чем занимается и в каком филиале.',
 
   joInsight: 'Отчеты, анализ и аудит',
 
@@ -45522,9 +45522,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   loInvoices: 'Выставьте счет, зафиксируйте платеж и узнайте, откуда берется остаток.',
 
-  lnShipping: 'Доставка и доставка',
+  lnShipping: 'Отгрузка и доставка',
 
-  loShipping: 'Почему отправка блокируется до релиза качества и как фиксируется доставка.',
+  loShipping: 'Почему отправка блокируется до выпуска качества и как фиксируется доставка.',
 
   lnClinics: 'Клиники и стоматологи',
 
@@ -45532,7 +45532,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   lnAccounts: 'Счета и баланс клиентов',
 
-  loAccounts: 'Расскажите о балансе отдельно от движения, стоящего за ним.',
+  loAccounts: 'Отличайте баланс от движения средств за ним.',
 
   lnMembers: 'Участники и роли',
 
@@ -45540,7 +45540,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   lnBranches: 'Филиалы и организации',
 
-  loBranches: 'Знайте, к какой ветви принадлежит дело и участник.',
+  loBranches: 'Знайте, к какому филиалу относятся дело и участник.',
 
   lnReports: 'Отчеты и аналитика',
 
@@ -45556,13 +45556,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   lnCopilot: 'Помощник и знания',
 
-  loCopilot: 'Получите обоснованный ответ и узнайте пределы возможностей помощника.',
+  loCopilot: 'Получите обоснованный ответ и узнайте ограничения помощника.',
 
   lnStudio: 'Цифровая студия',
 
   loStudio: 'Осмотрите файл, измерьте его и подготовьте к производству.',
 
-  lnCadcam: 'Плата CAD/CAM и операции',
+  lnCadcam: 'Панель CAD/CAM и операции',
 
   loCadcam: 'Назначайте задание, запускайте его и завершайте с помощью записанных операций.',
 
@@ -45600,17 +45600,17 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   loFlowCheck: 'Назовите того, кто проверяет переходы.',
 
-  lnInspections: 'Проверка качества',
+  lnInspections: 'Проверки качества',
 
-  loInspections: 'Прочтите реальные результаты проверки.',
+  loInspections: 'Прочитайте реальный результат проверки.',
 
-  lnNcrVisit: 'Упражнение: качественное пространство',
+  lnNcrVisit: 'Упражнение: раздел качества',
 
-  loNcrVisit: 'Откройте область качества без изменений.',
+  loNcrVisit: 'Откройте раздел качества без изменений.',
 
-  lnHoldCheck: 'Провести проверку знаний',
+  lnHoldCheck: 'Проверка знаний об удержаниях',
 
-  loHoldCheck: 'Знайте, как завершение урока влияет на задержку.',
+  loHoldCheck: 'Знайте, как завершение урока влияет на удержания.',
 
   lnTraceability: 'Отслеживание партии',
 
@@ -45620,9 +45620,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   loStockVisit: 'Открыть инвентарь только для чтения.',
 
-  lnLotCheck: 'Проверка знаний лота',
+  lnLotCheck: 'Проверка знаний о партиях',
 
-  loLotCheck: 'Назовите реальный идентификатор лота.',
+  loLotCheck: 'Назовите реальный идентификатор партии.',
 
   lnEquipment: 'Записи об оборудовании',
 
@@ -45702,7 +45702,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pt_partners: 'Партнеры',
 
-  pt_deliveries: 'Поставки',
+  pt_deliveries: 'Доставки',
 
   pt_contracts: 'Контракты',
 
@@ -45718,7 +45718,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pt_test: 'тест',
 
-  pt_noScopes: 'нет областей',
+  pt_noScopes: 'нет областей действия',
 
   pt_approve: 'Утвердить',
 
@@ -45726,7 +45726,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pt_label: 'Этикетка',
 
-  pt_issue: 'Ключ выпуска',
+  pt_issue: 'Ключ проблемы',
 
   pt_showOnce: 'Показан ровно один раз; больше никогда не возвращался',
 
@@ -45740,7 +45740,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pt_subscribe: 'Подписаться',
 
-  pt_simulatedNote: 'Доставка маркированно-имитированная; прямая отправка отключена.',
+  pt_simulatedNote: 'Доставка помечена как имитация; реальная отправка отключена.',
 
   pt_deliveriesHint: 'Стабильная идентичность события — при воспроизведении никогда не создается новое событие.',
 
@@ -45750,19 +45750,19 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pt_contractsHint: 'Версионные контракты v1; внутренние сущности не подвергаются воздействию.',
 
-  pt_scopeCases: 'случай гласит',
+  pt_scopeCases: 'чтение дел',
 
-  pt_scopeShipments: 'отгрузка читается',
+  pt_scopeShipments: 'чтение отгрузок',
 
-  pt_scopeCatalog: 'каталог читает',
+  pt_scopeCatalog: 'чтение каталога',
 
   pt_scopeOrdersSubmit: 'подача заказа',
 
-  pt_scopeOrdersRead: 'порядок читает',
+  pt_scopeOrdersRead: 'чтение заказов',
 
-  pt_scopeHandoffsRead: 'передача читает',
+  pt_scopeHandoffsRead: 'чтение передач',
 
-  pt_scopeInvoicesRead: 'счет-фактура читает',
+  pt_scopeInvoicesRead: 'чтение счетов',
 
   pt_versionNote: 'Версия находится в пути — никаких автоматических переименований полей.',
 
@@ -45800,7 +45800,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pt_noDeliveries: 'Для этой подписки нет доставок.',
 
-  pt_kind: 'Добрый',
+  pt_kind: 'Тип',
 
   pt_outcome: 'Результат',
 
@@ -45838,7 +45838,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pt_guideVerify: 'Проверка подписей и диагностика ошибок',
 
-  pt_liveNote: 'Оперативная доставка имеет подпись HMAC-SHA256; Подписки только для тестирования моделируют.',
+  pt_liveNote: 'Оперативная доставка подписывается HMAC-SHA256; подписки только для тестирования имитируют доставку.',
 
   pt_testOnly: 'Только тестирование (имитация доставки)',
 
@@ -45900,7 +45900,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pt_tr1: '401 аутентификация.failed — ключ неизвестен/отсутствует; повторно скопируйте, проверьте префикс dlp_, никогда не помещайте ключ в URL.',
 
-  pt_tr2: '403 запрещено (область) — для маршрута требуется область действия, которой вам не хватает; запрашивайте одобрение и проводите испытания только с утвержденными объемами.',
+  pt_tr2: '403 запрещено (область действия) — для маршрута требуется область действия, которой вам не хватает; запрашивайте одобрение и проводите испытания только с утвержденными областями действия.',
 
   pt_tr3: '403 отозван/истек срок действия — выдать новые учетные данные; старый ключ никогда не восстанавливается.',
 
@@ -45944,11 +45944,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   sa_currentPlan: 'Текущий план',
 
-  sa_revision: 'ревизия',
+  sa_revision: 'редакция',
 
   sa_noSubscription: 'Подписка не зарегистрирована.',
 
-  sa_notProvisioned: 'Для этой рабочей области пока не существует клиента SaaS. При инициализации создается только запись счета; ничего не взимается.',
+  sa_notProvisioned: 'Для этой рабочей области пока не существует арендатора SaaS. При создании учитывается только запись биллинга; оплата не взимается.',
 
   sa_change: 'Изменить подписку',
 
@@ -45964,7 +45964,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   sa_exportsHint: 'Экспорт ограничен вашей организацией и никогда не удаляется автоматически.',
 
-  sa_scope: 'Область применения',
+  sa_scope: 'Область действия',
 
   sa_request: 'Запрос',
 
@@ -46004,7 +46004,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   an_throughput: 'Пропускная способность',
 
-  an_throughputHint: 'Единицы и дела завершены за 30 дней; строки без меток времени исключаются и подсчитываются.',
+  an_throughputHint: 'Единицы и дела, завершенные за 30 дней; строки без отметок времени исключаются и подсчитываются.',
 
   an_units: 'Реставрационные единицы',
 
@@ -46022,7 +46022,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   an_open: 'открыть',
 
-  an_rework: 'переработка',
+  an_rework: 'доработка',
 
   an_warehouses: 'Складской запас',
 
@@ -46038,9 +46038,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   an_repeat: 'повторить заказ',
 
-  an_supplyHint: 'Объемы — это факты; никаких оценок, никаких своевременных претензий.',
+  an_supplyHint: 'Объемы — это факты; никаких рейтингов, никаких утверждений о сроках.',
 
-  an_branchesHint: 'Необработанные значения; отрасли несопоставимы — нет рейтингов.',
+  an_branchesHint: 'Необработанные значения; филиалы несопоставимы — без рейтингов.',
 
   an_reportsHint: 'Частно для владельца — метрическая версия закреплена.',
 
@@ -46138,7 +46138,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   equipmentSerial: 'Серийный',
 
-  equipmentLocation: 'Местоположение',
+  equipmentLocation: 'Расположение',
 
   outOfService: 'Вывести из эксплуатации',
 
@@ -46170,9 +46170,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   newPriceList: 'Новый прайс-лист',
 
-  validFrom: 'Действительно с',
+  validFrom: 'Действует с',
 
-  validTo: 'Действительно до',
+  validTo: 'Действует до',
 
   unitPrice: 'Цена за единицу',
 
@@ -46194,7 +46194,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   priority: 'Приоритет',
 
-  stageAge: 'in stage {days}d',
+  stageAge: 'на этапе {days} дн.',
 
   stageAgeHint: 'Целых дней с момента перехода задачи на этот этап (только записанные временные метки, а не SLA).',
 
@@ -46236,7 +46236,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   quantity: 'Кол-во',
 
-  caseLines: 'Линии корпуса',
+  caseLines: 'Строки дела',
 
   addLine: 'Добавить строку',
 
@@ -46244,7 +46244,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   intakeStepClinic: 'Клиника и пациент',
 
-  intakeStepLines: 'Линии корпуса',
+  intakeStepLines: 'Строки дела',
 
   intakeStepSchedule: 'Расписание и примечания',
 
@@ -46256,13 +46256,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   intakeStepOf: 'Шаг {n} из {total}',
 
-  acceptCase: 'Принять случай',
+  acceptCase: 'Принять дело',
 
   rejectCase: 'Отклонить дело',
 
   reviseCase: 'Пересмотреть',
 
-  completeCase: 'Полный случай',
+  completeCase: 'Завершить дело',
 
   cancelCase: 'Отменить регистр',
 
@@ -46280,7 +46280,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   duplicateWarning: 'Возможный дубликат: открытое дело с такими же деталями уже существует.',
 
-  caseCreatedOk: 'Case {number} was created.',
+  caseCreatedOk: 'Дело {number} создано.',
 
   caseActNoPerm: 'Ваша роль не может выполнять «{action}». Этот шаг выполняет утверждающий или менеджер с необходимым разрешением.',
 
@@ -46292,9 +46292,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   basis: 'Основа',
 
-  basisOverrideClinic: 'override ({clinic})',
+  basisOverrideClinic: 'переопределение ({clinic})',
 
-  basisList: 'list {name}',
+  basisList: 'список {name}',
 
   deactivate: 'Деактивировать',
 
@@ -46484,7 +46484,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   designApprovals: 'Утверждения дизайна',
 
-  jobPack: 'Пакет вакансий на производстве',
+  jobPack: 'Производственный пакет задания',
 
   jobReadiness: 'Готовность производства',
 
@@ -46508,19 +46508,19 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   jobDesign: 'Утвержденный дизайн',
 
-  jobNoPinned: 'Нет закрепленного утверждения проекта. Прежде чем приступить к производству, прикрепите утвержденную версию к корпусу.',
+  jobNoPinned: 'Нет закрепленного утверждения дизайна. Закрепите утвержденную версию на деле, прежде чем начинать производство.',
 
   jobOtherVersions: 'Другие записанные версии',
 
   jobFiles: 'Модели и файлы',
 
-  jobLatest: 'последнее движение',
+  jobLatest: 'последнее перемещение',
 
   jobTimeline: 'График производства',
 
-  jobTimelineHint: 'Новейшие 20 кейс-событий. Вся история живет в этом деле.',
+  jobTimelineHint: 'Последние 20 событий дела. Полная история находится в деле.',
 
-  openCase: 'Открытый корпус',
+  openCase: 'Открыть дело',
 
   print: 'Распечатать',
 
@@ -46534,11 +46534,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   rejected: 'Отклонено',
 
-  pin: 'Пин',
+  pin: 'Метка',
 
   unpin: 'Открепить',
 
-  noApprovals: 'Для этого случая пока не зарегистрировано никаких проектных решений.',
+  noApprovals: 'Для этого дела пока не зафиксировано проектных решений.',
 
   approvalReason: 'Причина решения',
 
@@ -46696,7 +46696,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   localModelFile: 'Файл локальной модели',
 
-  sampleNote: 'ОБРАЗЕЦ геометрии для проверки зрителя — не случай пациента и не скан.',
+  sampleNote: 'ОБРАЗЕЦ геометрии для проверки в средстве просмотра — не дело пациента и не скан.',
 
   localNote: 'Локальный предварительный просмотр (только в браузере, никогда не загружается):',
 
@@ -46728,7 +46728,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   sectionNote: 'Раздел только визуальный; сохраненная модель не изменяется.',
 
-  caseModels: 'Корпусные модели',
+  caseModels: 'Модели дела',
 
   scanRole: 'Роль сканирования',
 
@@ -46762,9 +46762,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   noCaseModels: 'К этому делу пока не приложен файл 3D-модели. Прикрепите один из них с панели «Файлы» дела, а затем перезагрузите страницу.',
 
-  loadedFromCase: 'Загружается из кейса:',
+  loadedFromCase: 'Загружено из дела:',
 
-  noCaseModelLoaded: 'Модель корпуса не загружена.',
+  noCaseModelLoaded: 'Модель дела не загружена.',
 
   geometry: 'Геометрия',
 
@@ -46914,7 +46914,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   matNeutral: 'Нейтральный свет',
 
-  matInspection: 'Инспекционный серый',
+  matInspection: 'Серый (проверка)',
 
   matModelBlue: 'Модель синего цвета',
 
@@ -46948,13 +46948,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   angleUnit: 'степени',
 
-  pinsLabel: 'Булавки',
+  pinsLabel: 'Метки',
 
-  addPinMode: 'Добавить булавку',
+  addPinMode: 'Добавить метку',
 
   pinNotePh: 'Закрепить заметку…',
 
-  pinPlaceHint: 'Щелкните поверхность модели, чтобы разместить булавку.',
+  pinPlaceHint: 'Щелкните по поверхности модели, чтобы поставить метку.',
 
   sectionAxis: 'Ось сечения',
 
@@ -47012,9 +47012,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   navMouse: 'Мышь',
 
-  navTrackpad: 'Трекпад',
+  navTrackpad: 'Тачпад',
 
-  navTouch: 'Коснитесь',
+  navTouch: 'Касание',
 
   threeView: 'Трехвидовый',
 
@@ -47164,7 +47164,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   saveViewpoint: 'Сохранить вид',
 
-  viewpointName: 'Просмотреть имя…',
+  viewpointName: 'Название представления…',
 
   snapshotPanel: 'Просмотр снимков',
 
@@ -47204,13 +47204,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   assetLibrary: 'Библиотека ресурсов',
 
-  docCenter: 'Документальная разведка',
+  docCenter: 'Аналитика документов',
 
   docCenterDesc: 'Находите существующие документы, проверяйте извлеченный текст и метаданные на соответствие исходному источнику и отделяйте проверку человеком от предложений машины.',
 
-  docWorkspaceScope: 'Объем организации',
+  docWorkspaceScope: 'Область организации',
 
-  docTabInventory: 'Инвентаризация документов',
+  docTabInventory: 'Реестр документов',
 
   docTabSearch: 'Поиск',
 
@@ -47294,13 +47294,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   docRetryQueued: 'Повторная обработка поставлена ​​в очередь.',
 
-  docEmptyInventory: 'Ни один документ еще не зарегистрирован. Загрузите файл PDF, текстовый или DOCX.',
+  docEmptyInventory: 'Документы еще не зарегистрированы. Загрузите файл PDF, текстовый файл или DOCX.',
 
   docEmptyProcessing: 'В очереди обработки ничего не ожидает.',
 
   docEmptyVerification: 'Ни один документ не ожидает проверки.',
 
-  docDetailBack: 'Вернуться к описи документов',
+  docDetailBack: 'Вернуться к реестру документов',
 
   docOriginal: 'Исходный файл',
 
@@ -47460,7 +47460,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   docRunsAttempt: 'Попытка',
 
-  docRunsState: 'Государство',
+  docRunsState: 'Состояние',
 
   docRunsMethod: 'Метод',
 
@@ -47486,7 +47486,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   docNoVerifications: 'Никакой проверки человеком не зафиксировано.',
 
-  docVerificationScope: 'Область применения',
+  docVerificationScope: 'Область действия',
 
   docClassifyTitle: 'Обзор классификации',
 
@@ -47572,13 +47572,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   docSubtypeQualityReport: 'Отчет о качестве',
 
-  docSubtypeInspectionReport: 'Отчет об инспекции',
+  docSubtypeInspectionReport: 'Отчет о проверке',
 
   docSubtypeWorkInstruction: 'Инструкция по работе',
 
   docSubtypeTrainingMaterial: 'Учебный материал',
 
-  docSubtypeCaseReference: 'Ссылка на случай',
+  docSubtypeCaseReference: 'Ссылка на дело',
 
   docSubtypeProcedure: 'Процедура',
 
@@ -47606,7 +47606,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   docVerifRejected: 'Отклонено',
 
-  docRelBelongsToCase: 'Принадлежит к случаю',
+  docRelBelongsToCase: 'Относится к делу',
 
   docRelDescribesProduct: 'Описывает продукт',
 
@@ -47614,7 +47614,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   docRelIsKnowledgeRevision: 'Проверка знаний',
 
-  docRelLinksInventoryItem: 'Ссылки на предмет инвентаря',
+  docRelLinksInventoryItem: 'Связанные позиции инвентаря',
 
   docRelLinksEquipment: 'Связывает оборудование',
 
@@ -47630,7 +47630,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   docTargetKnowledgeDocument: 'Документ знаний',
 
-  docTargetInventoryItem: 'Предмет инвентаря',
+  docTargetInventoryItem: 'Позиция инвентаря',
 
   docTargetEquipment: 'Оборудование',
 
@@ -47682,7 +47682,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   docCheckMetadataFound: 'Метаданные найдены',
 
-  docCheckRevisionFound: 'Ревизия найдена',
+  docCheckRevisionFound: 'Редакция найдена',
 
   docCheckDuplicateCandidate: 'Повторяющийся кандидат',
 
@@ -47692,9 +47692,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   forecastShort: 'Прогнозирование',
 
-  forecastEyebrow: 'Производственная разведка',
+  forecastEyebrow: 'Производственная аналитика',
 
-  forecastDesc: 'Оцените будущий объем производства, периоды завершения работ, рабочую нагрузку рабочих мест и риск сроков выполнения на основе записанных исторических данных — при этом прошлое, настоящее и будущее будут визуально разделены.',
+  forecastDesc: 'Оцените будущий объем производства, периоды завершения работ, нагрузку рабочих ячеек и риск сроков выполнения на основе записанных исторических данных — прошлое, настоящее и будущее остаются визуально разделенными.',
 
   forecastTabOverview: 'Обзор',
 
@@ -47794,9 +47794,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   forecastDemandBoundary: 'Граница спроса и производства',
 
-  forecastDemandBoundaryHint: 'Объясняет объем поданных заказов; только рекомендации, никаких расчетов.',
+  forecastDemandBoundaryHint: 'Поясняет область отправленных заказов; только справочная информация, без расчетов.',
 
-  forecastDemandBoundary1: 'Отправка, принятие, преобразование кейса и начало работы — это отдельные группы населения.',
+  forecastDemandBoundary1: 'Отправка, принятие, преобразование в дело и начало операции — это разные группы.',
 
   forecastDemandBoundary2: 'Историческая тенденция клиники не является будущим коммерческим обязательством.',
 
@@ -47840,7 +47840,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   forecastIndividualDesc: 'Оставшаяся продолжительность из сопоставимых завершенных когорт. Заблокированная работа никогда не получает сфабрикованной оценки разрешения.',
 
-  forecastNoCandidates: 'Для оценки нет активных вакансий.',
+  forecastNoCandidates: 'Для прогноза нет активного задания.',
 
   forecastTask: 'Работа',
 
@@ -47872,9 +47872,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   forecastProjectedDue: 'Против срока',
 
-  forecastBeyondDue: 'За пределами зарегистрированного срока платежа по центральной оценке',
+  forecastBeyondDue: 'За пределами зарегистрированного срока выполнения по центральной оценке',
 
-  forecastWithinDue: 'В пределах зарегистрированного срока платежа по центральной оценке',
+  forecastWithinDue: 'В пределах зарегистрированного срока выполнения по центральной оценке',
 
   forecastHistory: 'История прогнозов',
 
@@ -47898,7 +47898,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   forecastActiveOps: 'Активные операции',
 
-  forecastActiveTasks: 'Активные вакансии',
+  forecastActiveTasks: 'Активные задания',
 
   forecastCompleted28: 'Завершено 28 дней',
 
@@ -47908,11 +47908,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   forecastWorkcellBoundary: 'Назначенная работа не является мощностью, поэтому процент использования не отображается.',
 
-  forecastDelayTitle: 'Риск задержки срока платежа',
+  forecastDelayTitle: 'Риск задержки срока выполнения',
 
   forecastDelayDesc: 'Только задания с записанным сроком выполнения. Исторический коэффициент промахов не является калиброванной вероятностью.',
 
-  forecastDueTasks: 'Вакансии со сроком сдачи',
+  forecastDueTasks: 'Задания со сроком выполнения',
 
   forecastEvaluated: 'Оценено',
 
@@ -48072,7 +48072,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   forecastTargetIndividual: 'Оставшаяся продолжительность работы',
 
-  forecastTargetWorkcell: 'Доработки цеха',
+  forecastTargetWorkcell: 'Завершения по рабочим ячейкам',
 
   forecastTargetDelay: 'Риск задержки',
 
@@ -48128,7 +48128,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   forecastLim_forecastWorkcellEquipmentLinksOnly: 'Рабочая ячейка получается только из явных связей с оборудованием.',
 
-  forecastLim_forecastOperationsWithoutEquipmentExcluded: 'Операции без оборудования были исключены из прогноза цеха.',
+  forecastLim_forecastOperationsWithoutEquipmentExcluded: 'Операции без оборудования были исключены из прогноза по рабочим ячейкам.',
 
   forecastLim_forecastDelayBaselineOnly: 'Риск задержки является лишь историческим базовым уровнем.',
 
@@ -48168,7 +48168,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   fTypeOther: 'Другое',
 
-  linkedCases: 'Связанные случаи',
+  linkedCases: 'Связанные дела',
 
   uploader: 'Загружено',
 
@@ -48182,7 +48182,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   defaultLayer: 'По умолчанию',
 
-  deepLinkMissing: 'Связанный файл в этом случае недоступен (удален, не связан или недоступен).',
+  deepLinkMissing: 'Связанный файл недоступен в этом деле (удален, отвязан или нет доступа).',
 
   viewList: 'Список',
 
@@ -48222,13 +48222,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   readState: 'Чтение состояния',
 
-  workbench: 'Верстак',
+  workbench: 'Рабочая область',
 
-  workbenchHint: 'Ваша работа по каждому модулю — из реальных записей.',
+  workbenchHint: 'Ваша работа по всем модулям — из реальных записей.',
 
   myTasks: 'Мои задачи',
 
-  myTickets: 'Мои билеты',
+  myTickets: 'Мои обращения',
 
   myCases: 'Мои дела',
 
@@ -48242,13 +48242,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   noWorkItems: 'В этом разделе ничего нет.',
 
-  workbenchEmpty: 'В настоящее время вам не поручено ни одной работы.',
+  workbenchEmpty: 'Сейчас вам не назначено ни одной работы.',
 
   customizeView: 'Настроить вид',
 
   startNow: 'Начать',
 
-  backToWorkbench: 'Вернуться к рабочему столу',
+  backToWorkbench: 'Вернуться в рабочую область',
 
   wbReasonAssigned: 'Назначено вам',
 
@@ -48264,19 +48264,19 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   wbKindTask: 'Задача',
 
-  wbKindTicket: 'Билет',
+  wbKindTicket: 'Обращение',
 
   wbKindCase: 'Дело',
 
   wbKindReview: 'Обзор',
 
-  wbKindRework: 'Переработка',
+  wbKindRework: 'Доработка',
 
   wbKindHandoff: 'Передача',
 
   wbBucketHandoffIncoming: 'Входящие передачи обслуживания',
 
-  wbBucketReworkTeam: 'Переработка команды',
+  wbBucketReworkTeam: 'Доработка команды',
 
   noNotifications: 'Никаких новых уведомлений.',
 
@@ -48316,7 +48316,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   notifTitleTaskAssigned: 'Вам была поставлена ​​задача',
 
-  notifHintTaskAssigned: 'Рассмотрите задачу в ее случае.',
+  notifHintTaskAssigned: 'Проверьте задачу в ее деле.',
 
   notifTitleQcFailed: 'Проверка не удалась',
 
@@ -48330,25 +48330,25 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   notifHintReviewRequested: 'Ожидается рассмотрение дела.',
 
-  notifTitleReviewResolved: 'Обзор одобрен',
+  notifTitleReviewResolved: 'Проверка утверждена',
 
   notifHintReviewResolved: 'Ваш запрос на проверку был одобрен.',
 
-  notifTitleReviewRejected: 'Отзыв отклонен',
+  notifTitleReviewRejected: 'Проверка отклонена',
 
   notifHintReviewRejected: 'Ваш запрос на проверку был отклонен — см. примечание.',
 
-  notifTitleTicketAssigned: 'Вам был назначен билет в службу поддержки',
+  notifTitleTicketAssigned: 'Вам назначено обращение в службу поддержки',
 
-  notifHintTicketAssigned: 'Следуйте за билетом в его футляре.',
+  notifHintTicketAssigned: 'Следите за обращением в его деле.',
 
-  notifTitleTicketResolved: 'Запрос в службу поддержки решен',
+  notifTitleTicketResolved: 'Обращение в службу поддержки решено',
 
-  notifHintTicketResolved: 'Билет решен.',
+  notifHintTicketResolved: 'Обращение решено.',
 
-  notifTitleTicketClosed: 'Запрос в службу поддержки был закрыт',
+  notifTitleTicketClosed: 'Обращение в службу поддержки закрыто',
 
-  notifHintTicketClosed: 'Билет был закрыт.',
+  notifHintTicketClosed: 'Обращение закрыто.',
 
   notifCatWorkforce: 'Рабочая сила',
 
@@ -48358,9 +48358,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   notifTitleAssessmentAssigned: 'Вам поставлена ​​оценка',
 
-  notifHintAssessmentAssigned: 'Рецензент-человек оценит вашу запись.',
+  notifHintAssessmentAssigned: 'Вашу запись оценит человек-проверяющий.',
 
-  notifTitleAssessmentDecided: 'Ваша оценка принята',
+  notifTitleAssessmentDecided: 'Решение по вашей оценке принято',
 
   notifHintAssessmentDecided: 'Посмотрите результат в академии.',
 
@@ -48374,11 +48374,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   notifTitleTrackingUpdate: 'Обновление отслеживания',
 
-  notifHintTrackingUpdate: 'Изменился этап или статус отслеживания обращений.',
+  notifHintTrackingUpdate: 'Изменился этап отслеживания или статус дела.',
 
   notifTitleTrackingDelay: 'Задержка отслеживания',
 
-  notifHintTrackingDelay: 'Доставка корпуса задерживается; смотрите подробности.',
+  notifHintTrackingDelay: 'Доставка дела задерживается; подробности внутри.',
 
   notifTitleTrackingDelayResolved: 'Задержка отслеживания устранена',
 
@@ -48392,19 +48392,19 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   notifHintTrackingCustomerComment: 'Клиент оставил новый комментарий по делу.',
 
-  notifTitleTicketWaiting: 'Билет ждет вас',
+  notifTitleTicketWaiting: 'Обращение ожидает вашего ответа',
 
-  notifHintTicketWaiting: 'Билет в службу поддержки ждет вашего ответа.',
+  notifHintTicketWaiting: 'Обращение в службу поддержки ожидает вашего ответа.',
 
-  notifTitleTicketResponded: 'Новый ответ на заявку',
+  notifTitleTicketResponded: 'Новый ответ на обращение',
 
-  notifHintTicketResponded: 'Новый ответ был опубликован в обращении в службу поддержки.',
+  notifHintTicketResponded: 'На обращение в службу поддержки поступил новый ответ.',
 
-  notifTitleReviewAnnotationAdded: 'Новая аннотация обзора',
+  notifTitleReviewAnnotationAdded: 'Новое примечание к проверке',
 
   notifHintReviewAnnotationAdded: 'В обзор добавлена ​​новая аннотация к изображению.',
 
-  notifTitleReviewAnnotationResolved: 'Обзор аннотации решен',
+  notifTitleReviewAnnotationResolved: 'Примечание к проверке закрыто',
 
   notifHintReviewAnnotationResolved: 'Аннотация к изображению для обзора была закрыта.',
 
@@ -48412,9 +48412,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   notifHintCollabFileShared: 'Совместно с вами был предоставлен доступ к новому делу.',
 
-  notifTitleCollabApprovalDecided: 'Утверждение принято',
+  notifTitleCollabApprovalDecided: 'Решение по согласованию принято',
 
-  notifHintCollabApprovalDecided: 'Посмотрите результат утверждения в случае сотрудничества.',
+  notifHintCollabApprovalDecided: 'Посмотрите результат согласования в разделе совместной работы по делу.',
 
   notifTitleWorkflowTaskAssigned: 'Вам назначен этап рабочего процесса',
 
@@ -48476,7 +48476,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   calNextMonth: 'В следующем месяце',
 
-  invoices: 'Счета-фактуры',
+  invoices: 'Счета',
 
   invoice: 'Счет',
 
@@ -48500,21 +48500,21 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   invoiceTotal: 'Итого',
 
-  paidAmount: 'Платный',
+  paidAmount: 'Оплачено',
 
   balanceDue: 'Остаток задолженности',
 
-  noInvoices: 'Счетов-фактур пока нет.',
+  noInvoices: 'Счетов пока нет.',
 
   inventory: 'Инвентарь',
 
-  stockItems: 'Товары со склада',
+  stockItems: 'Позиции склада',
 
-  newStockItem: 'Новый предмет',
+  newStockItem: 'Новая позиция',
 
   locations: 'Локации',
 
-  locationsHint: 'Новое местоположение создается по имени; поступления регистрируются по этим местам.',
+  locationsHint: 'Новое место хранения создается по названию; поступления регистрируются по этим местам.',
 
   newLocation: 'Новое место',
 
@@ -48544,37 +48544,37 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   belowReorder: 'Ниже уровня повторного заказа',
 
-  receiveStock: 'Получить акции',
+  receiveStock: 'Оформить поступление',
 
-  receiveStockHint: 'Запишите квитанцию ​​с указанием товара, местоположения, партии, срока годности и стоимости единицы.',
+  receiveStockHint: 'Зафиксируйте поступление с товаром, местом хранения, партией, сроком годности и стоимостью единицы.',
 
-  adjustStock: 'Отрегулировать запас',
+  adjustStock: 'Скорректировать запас',
 
-  adjustStockHint: 'Исправьте количество с указанием причины или переместите его между двумя местами; предварительный просмотр маршрута «от/куда» выше.',
+  adjustStockHint: 'Исправьте количество с указанием причины или переместите его между двумя местами хранения; маршрут «откуда/куда» показан выше.',
 
-  transferStock: 'Перенос запасов',
+  transferStock: 'Переместить запас',
 
-  movements: 'Движения',
+  movements: 'Перемещения',
 
-  movementsHint: 'Движения из реестра отфильтрованы по элементам и типам; CSV экспортирует тот же список.',
+  movementsHint: 'Перемещения из реестра с фильтрацией по позиции и типу; CSV экспортирует тот же список.',
 
-  reservations: 'Бронирование',
+  reservations: 'Резервирования',
 
-  newReservation: 'Новое бронирование',
+  newReservation: 'Новое резервирование',
 
   consume: 'Потреблять',
 
   directConsume: 'Прямое потребление',
 
-  directConsumeHint: 'Потребляйте или тратьте без оговорок, связанных с открытой задачей. Балансы и движения обновляются немедленно.',
+  directConsumeHint: 'Израсходуйте или спишите в отходы без резервирования, привязанного к открытой задаче. Остатки и перемещения обновляются сразу.',
 
   task: 'Задача',
 
   waste: 'Отходы',
 
-  releaseReservation: 'Освободить резервирование',
+  releaseReservation: 'Снять резервирование',
 
-  lot: 'Лот',
+  lot: 'Партия',
 
   expiryDate: 'Срок действия',
 
@@ -48584,27 +48584,27 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   unitCost: 'Стоимость единицы продукции',
 
-  noStockItems: 'Товаров на складе пока нет.',
+  noStockItems: 'Позиций на складе пока нет.',
 
   noLocations: 'Локаций пока нет.',
 
-  noMovements: 'Никаких движений пока нет.',
+  noMovements: 'Перемещений пока нет.',
 
   noReservations: 'Никаких оговорок пока нет.',
 
-  caseMaterials: 'Материалы корпуса',
+  caseMaterials: 'Материалы дела',
 
   itemName: 'Название предмета',
 
   selectItem: 'Выбрать элемент',
 
-  selectLocation: 'Выберите местоположение',
+  selectLocation: 'Выберите место хранения',
 
   selectTask: 'Выберите задачу',
 
   openingBalance: 'Начальный баланс',
 
-  anyCase: 'В любом случае',
+  anyCase: 'Любое дело',
 
   anyTask: 'Любая задача',
 
@@ -48614,35 +48614,35 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   commandCenterHint: 'В реальном времени учитываются запасы, резервирование и закупки — каждая цифра представляет собой точную сумму на сервере.',
 
-  stockRecords: 'Биржевые записи',
+  stockRecords: 'Складские записи',
 
   openRequests: 'Открытые запросы',
 
   ordersAwaitingReceipt: 'Заказы, ожидающие поступления',
 
-  activeReservations: 'Активное бронирование',
+  activeReservations: 'Активные резервирования',
 
   navPlatform: 'Платформа',
 
   navWorkflow: 'Рабочий процесс',
 
-  navStudio: '3D Студия',
+  navStudio: '3D-студия',
 
   navIntegrations: 'Интеграции',
 
   studioShowTitle: 'Поверните реальную модель прямо здесь',
 
-  studioShowSub: 'Это тот же самый обзорный технический специалист, который используется в студии — готовые камеры, вид в разрезе и измерения, которые сохраняются. Здесь он работает на маркированной геометрии образца, а не на случае пациента.',
+  studioShowSub: 'Это то же пространство проверки, которым пользуются техники в студии — готовые ракурсы камеры, вид в разрезе и измерения, которые сохраняются. Здесь оно работает на маркированной образцовой геометрии, а не на деле пациента.',
 
   navSecurity: 'Безопасность',
 
   walkthrough: 'Начать',
 
-  heroEyebrow: 'Одна цифровая лаборатория, одна концертная запись',
+  heroEyebrow: 'Одна цифровая лаборатория, одна актуальная запись',
 
   heroTitle: 'Операционная система для современной зуботехнической лаборатории.',
 
-  heroSub: 'Если вы руководите лабораторией, вы знаете, как это сделать: рецепт в чате, оттенок на стикере, файл в электронном письме. Морвариз собирает все это в одну запись, за которой вы можете следить — подтвержденное поступление, задачи с именами владельцев, вердикты контроля качества, проверенные файлы и выставление счетов, а также инвентаризация по одному и тому же делу.',
+  heroSub: 'Если вы руководите лабораторией, вы знаете эту рутину: рецепт в переписке, оттенок на стикере, файл в письме. Морвариз собирает все это в одну запись, за которой можно следить: проверенный прием, задачи с назначенными исполнителями, вердикты контроля качества, проверенные файлы, выставление счетов и инвентарь в одном деле.',
 
   heroCtaPrimary: 'Начать',
 
@@ -48668,15 +48668,15 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pillarsTitle: 'Две работы заполняют лабораторный день. Вы получаете оба в одном месте.',
 
-  pillarsSub: 'Скамейка и бэк-офис — это не два отдельных мира. Дела, задачи, файлы, контроль качества, финансы и запасы имеют одну и ту же запись, а не пять инструментов, которые никогда не общаются друг с другом.',
+  pillarsSub: 'Лаборатория и бэк-офис — это не два отдельных мира. Дела, задачи, файлы, контроль качества, финансы и запасы используют одну и ту же запись, а не пять инструментов, которые никогда не общаются друг с другом.',
 
   pillarLabTitle: 'Лабораторные операции',
 
-  pillarLabBody: 'Когда рецепт поступает, он подтверждается; задачи имеют владельца и дату выполнения; проверки регистрируются как пройденные или не пройдены с указанием причины, а доработка остается привязанной к тому же случаю. Каждый ваш шаг попадает в историю.',
+  pillarLabBody: 'Когда рецепт поступает, он проверяется; задачи имеют владельца и срок выполнения; проверки фиксируются как пройденные или непройденные с указанием причины, а доработка остается привязанной к тому же делу. Каждый ваш шаг попадает в историю.',
 
   pillarDigitalTitle: 'Цифровые рабочие процессы',
 
-  pillarDigitalBody: 'Прикрепите скан STL, OBJ или PLY к корпусу, разверните его в студии, измерьте от точки к точке и будьте уверены, что сервер повторно вычислит то же самое расстояние для той же версии файла и сохранит его прямо здесь.',
+  pillarDigitalBody: 'Прикрепите скан STL, OBJ или PLY к делу, разверните его в студии, измерьте расстояние между точками и будьте уверены, что сервер пересчитает то же расстояние для той же версии файла и сохранит его прямо здесь.',
 
   readMore: 'Читать далее',
 
@@ -48686,17 +48686,17 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   scSub: 'Вы открываете дело, и все тут же: строки предписаний со снимком дня приемки, диаграмма ПИИ, задачи с именем владельца, вердикты контроля качества, файлы, одобрения и история, которая ничего не теряет.',
 
-  sc1Title: 'Прием корпуса',
+  sc1Title: 'Прием дела',
 
-  sc1Body: 'Клиника, рекомендации пациентов, приоритет, срок родов, зубы FDI, оттенок и количество — все это в одной форме, которая заботится о вас. Если чего-то не хватает, предварительная проверка сообщит вам об этом, причем со стабильным кодом, а не смутной ошибкой.',
+  sc1Body: 'Клиника, ссылка на пациента, приоритет, срок выполнения, зубы FDI, оттенок и количество — все в одной форме, которая подскажет об ошибках. Если чего-то не хватает, предварительная проверка сообщит, чего именно, стабильным кодом, а не расплывчатой ошибкой.',
 
   sc2Title: 'Производственный поток',
 
   sc2Body: 'Задача переходит из состояния «Открыто» в «Выполняется» в состояние «Завершено» или останавливается в состоянии «Заблокировано» с указанием причины. Требуемые навыки, контрольные списки и порядок зависимостей стоят на страже пути.',
 
-  sc3Title: '3D студия',
+  sc3Title: '3D-студия',
 
-  sc3Body: 'Модель корпуса открывается в пространстве обзора: вращайтесь вокруг нее, попробуйте предустановку камеры, посмотрите на каркас и прямо здесь сохраните расстояние между точками. Это обзор, а не дизайн.',
+  sc3Body: 'Модель дела открывается в пространстве просмотра: вращайте ее, попробуйте предустановку камеры, посмотрите каркас и сохраните расстояние между точками прямо здесь. Это просмотр, а не дизайн.',
 
   sc4Title: 'Контроль качества',
 
@@ -48706,19 +48706,19 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   howSub: 'Путь прост: черновик, отправлено, принято, завершено. Задания, проверки, отгрузки и счета — все это фиксируется в одной и той же записи. Запрещенный шаг возвращает 409, а несуществующий идентификатор возвращает слепой 404.',
 
-  step1Title: 'Получить',
+  step1Title: 'Прием',
 
   step1Body: 'Дело, строки предписаний и файлы записываются, а снимок дня приемки фиксирует именно то, о чем вы договорились.',
 
-  step2Title: 'Подготовьтесь',
+  step2Title: 'Подготовка',
 
-  step2Body: 'Перед началом каких-либо работ предполетная подготовка говорит: этого оттенка нет, тот зуб недействителен, у этого дела нет хозяина.',
+  step2Body: 'До начала любых работ предварительная проверка сообщает: этого оттенка нет, этот зуб неверен, у этого дела нет исполнителя.',
 
-  step3Title: 'Продукция',
+  step3Title: 'Производство',
 
   step3Body: 'Задачи продвигаются вперед с владельцем, нужным навыком и контрольным списком — и если они где-то застревают, у блокировки есть причина и владелец.',
 
-  step4Title: 'Проверить и доставить',
+  step4Title: 'Проверка и доставка',
 
   step4Body: 'Вердикт контроля качества с циклом доработки, а затем передача с отслеживанием. И история расскажет вам, кто, что и когда сделал.',
 
@@ -48730,19 +48730,19 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   intPlanned: 'Планируется',
 
-  intNote: 'Вложения STL, OBJ и PLY проходят структурную проверку при загрузке, и поддельный контент отклоняется; для загрузки требуется аутентифицированный и авторизованный запрос. Скажем прямо: соединителей приложений CAD/CAM пока не существует.',
+  intNote: 'Вложения STL, OBJ и PLY проходят структурную проверку при загрузке, а поддельное содержимое отклоняется; для скачивания требуется аутентифицированный запрос с авторизацией. Скажем прямо: коннекторов приложений CAD/CAM пока не существует.',
 
-  outTitle: 'Что на самом деле дает вам постоянно доступное рабочее пространство?',
+  outTitle: 'Что на самом деле дает вам постоянно доступная рабочая область?',
 
   outSub: 'Здесь вы не найдете номеров выставочных залов; все, что вы читаете, вы можете проверить сами внутри системы.',
 
-  out1Title: 'Полная видимость корпуса',
+  out1Title: 'Полная видимость дела',
 
   out1Body: 'Один график для каждого дела: переходы, задачи, проверки, файлы, утверждения, отгрузки и платежи — каждый с указанием того, кто это сделал и когда.',
 
   out2Title: 'Поэтапное отслеживание',
 
-  out2Body: 'Статус вычисляется на основе самих данных: предполетных кодов, контрольных списков и истории контроля качества, доступной только для добавления. Вам никогда не придется держать это в голове.',
+  out2Body: 'Статус вычисляется по самим данным: коды предварительной проверки, контрольные списки и история контроля качества, доступная только для добавления. Вам никогда не придется держать все это в голове.',
 
   out3Title: 'Контролируемый доступ',
 
@@ -48768,11 +48768,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   faq1Q: 'Что именно делает Морвариз?',
 
-  faq1A: 'Он переносит дело стоматологической лаборатории от поступления до доставки в единой записи: подтвержденное поступление, проверенные по структуре цифровые файлы, производственные задания, вердикты контроля качества с их доработкой, поставки, счета-фактуры и история, в которой ничего не упущено.',
+  faq1A: 'Он переносит дело стоматологической лаборатории от поступления до доставки в единой записи: подтвержденное поступление, проверенные по структуре цифровые файлы, производственные задания, вердикты контроля качества с их доработкой, поставки, счета и история, в которой ничего не упущено.',
 
   faq2Q: 'Какие 3D-файлы поддерживаются?',
 
-  faq2A: 'Файл STL, OBJ, PLY или GLB прикрепляется к корпусу и открывается в студии с предустановками камеры, видом в разрезе и измерениями, которые остаются сохраненными.',
+  faq2A: 'Файл STL, OBJ, PLY или GLB прикрепляется к делу и открывается в студии с предустановками камеры, видом в разрезе и сохраняемыми измерениями.',
 
   faq3Q: 'У вас есть полноценный CAD-движок?',
 
@@ -48788,11 +48788,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ctaTitle: 'Начните со следующего дела.',
 
-  ctaSub: 'Создайте аккаунт, зарегистрируйте свой первый кейс, прикрепите скан и откройте его в студии. Каждый ваш шаг — это работающая функциональность, а не демонстрация продаж.',
+  ctaSub: 'Создайте аккаунт, зарегистрируйте первое дело, прикрепите скан и откройте его в студии. Каждый шаг — реально работающая функция, а не демонстрация продаж.',
 
   ctaButton: 'Зарегистрироваться',
 
-  footerTagline: 'История болезни, очередь, студия и история — одна система, которую вы можете привлечь к ответственности за зуботехническую лабораторию.',
+  footerTagline: 'Запись дела, очередь, студия и история — единая система, за которую можно спросить, для зуботехнической лаборатории.',
 
   footerGroupProduct: 'Продукт',
 
@@ -48828,7 +48828,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   footerTop: 'Вернуться к началу',
 
-  preflight: 'Готовность корпуса',
+  preflight: 'Готовность дела',
 
   preflightReady: 'Готово',
 
@@ -48842,7 +48842,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pfCaseClosed: 'Дело закрыто.',
 
-  pfNoLines: 'Для этого случая строка не записывается.',
+  pfNoLines: 'Для этого дела не записано ни одной строки.',
 
   pfNoActiveLines: 'Каждая строка по этому делу отменена.',
 
@@ -48854,11 +48854,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pfCatalogMissing: 'Соответствующий элемент каталога не найден.',
 
-  pfCatalogRetired: 'Элемент каталога выведен из эксплуатации и недействителен для нового обращения.',
+  pfCatalogRetired: 'Позиция каталога снята с производства и недействительна для нового дела.',
 
   pfCatalogRetiredSnapshot: 'Элемент каталога удален. Снимок времени принятия сохраняется.',
 
-  pfMissingSnapshot: 'Обращение принято, но моментальный снимок времени принятия отсутствует.',
+  pfMissingSnapshot: 'Дело принято, но снимок на момент принятия отсутствует.',
 
   pfNoAssets: 'Никакого файла к этому делу не приложено.',
 
@@ -48872,11 +48872,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pfRushNoDue: 'Дело срочный, но срок рассмотрения не указан.',
 
-  pfDueBeforeCreated: 'Срок выполнения предшествует дате создания обращения.',
+  pfDueBeforeCreated: 'Срок выполнения раньше даты создания дела.',
 
-  pfUnassigned: 'Дело принято, но правопреемника нет.',
+  pfUnassigned: 'Дело принято, но исполнитель не назначен.',
 
-  pfDuplicate: 'Существует еще одно открытое дело по той же клинике и той же рекомендации пациента.',
+  pfDuplicate: 'Уже существует другое открытое дело для той же клиники и той же ссылки на пациента.',
 
   pfSevBlocker: 'Блокировщик',
 
@@ -48936,9 +48936,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   chartLowerLeft: 'Внизу слева',
 
-  chartPatientRight: 'Пациент прав',
+  chartPatientRight: 'Правая сторона пациента',
 
-  chartPatientLeft: 'Пациент ушел',
+  chartPatientLeft: 'Левая сторона пациента',
 
   chartLegend: 'Легенда',
 
@@ -48954,7 +48954,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   toothSyncModelOnly: '3D-выбор осуществляется на уровне модели: в окне просмотра отображается сетка всей дуги без клинической сегментации, поэтому выбранный зуб никогда не выделяет фрагмент сетки.',
 
-  toothNoTreatment: 'Отбор – это не лечение. Выбор зуба не создает линии корпуса, измерения или запроса на доработку.',
+  toothNoTreatment: 'Выбор — это не лечение. Выбор зуба не создает строку дела, измерение или запрос на доработку.',
 
   toothProvenance: 'Сохраненные метки зубов повторно используют только существующие поля (CaseLine.Tooth, DesignRevisionRequest.Tooth, CaseMeasurement.Tooth). Никакая новая клиническая единица здесь не создается.',
 
@@ -49002,7 +49002,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   chartCaseFiles: 'Материалы дела',
 
-  chartCaseFilesHint: 'Файлы принадлежат всему случаю, а не отдельному зубу.',
+  chartCaseFilesHint: 'Файлы относятся ко всему делу, а не к отдельному зубу.',
 
   chartNoCaseFiles: 'Для этого дела не записано ни одного файла.',
 
@@ -49026,7 +49026,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   designWorkspace: 'Реставрационный дизайн',
 
-  meshIntelligence: 'Сетчатый интеллект',
+  meshIntelligence: 'Аналитика сетки',
 
   miBackToAssets: 'Вернуться в библиотеку ресурсов',
 
@@ -49072,7 +49072,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   miViewer: 'Просмотрщик геометрии',
 
-  miViewerHint: 'Зритель независим от анализа. Наложение ограничивающей рамки предназначено только для визуального отображения.',
+  miViewerHint: 'Средство просмотра не зависит от анализа. Наложение ограничивающей рамки предназначено только для визуального отображения.',
 
   miTabOverview: 'Обзор',
 
@@ -49086,7 +49086,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   miChecks: 'Выполненные проверки',
 
-  miNoChecks: 'Никаких чеков не зарегистрировано.',
+  miNoChecks: 'Проверки не записаны.',
 
   miMetrics: 'Метрики геометрии',
 
@@ -49404,7 +49404,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   dwTabOverview: 'Обзор',
 
-  dwTabCanvas: 'Дизайнерское полотно',
+  dwTabCanvas: 'Холст дизайна',
 
   dwTabSpecs: 'Технические характеристики',
 
@@ -49456,7 +49456,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   dwNoHandoff: 'Никакой активной передачи дизайна.',
 
-  dwNoTeeth: 'Никаких линий корпуса, присвоенных зубам.',
+  dwNoTeeth: 'Нет строк дела, привязанных к зубам.',
 
   dwUpdated: 'Последнее обновление',
 
@@ -49494,7 +49494,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   dwSelectAsset: 'Выберите исходный файл, чтобы проверить его.',
 
-  dwNoModelAssets: 'С этим случаем не связан ни один поддерживаемый 3D-файл.',
+  dwNoModelAssets: 'С этим делом не связан ни один поддерживаемый 3D-файл.',
 
   dwNoDownloadPermission: 'У вас нет разрешения на скачивание материалов дела.',
 
@@ -49514,7 +49514,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   dwPrescription: 'Рецепт (только для чтения)',
 
-  dwPrescriptionHint: 'Зуб, оттенок, материал и роль единицы определяются рецептом случая.',
+  dwPrescriptionHint: 'Зуб, оттенок, материал и роль единицы задаются рецептом дела.',
 
   dwUnitRole: 'Роль подразделения',
 
@@ -49546,7 +49546,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   dwNewObservation: 'Новое наблюдение',
 
-  dwObservationsHint: 'Наблюдения и запросы на изменения привязаны к версии и никогда не меняют статус обращения.',
+  dwObservationsHint: 'Наблюдения и запросы на изменения привязаны к версии и никогда не меняют статус дела.',
 
   dwNoObservations: 'Наблюдений не зарегистрировано.',
 
@@ -49586,7 +49586,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   dwObservationClosed: 'Наблюдение обновлено.',
 
-  dwNewRevision: 'Создать ревизию',
+  dwNewRevision: 'Создать редакцию',
 
   dwRevisionsHint: 'Неизменяемые снимки спецификаций. История файлов остается цепочкой версий активов.',
 
@@ -49612,7 +49612,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   dwSpecComparisonNote: 'Только сравнение спецификаций и версий активов, а не анализ геометрических отклонений.',
 
-  dwRevisionCreated: 'Ревизия создана.',
+  dwRevisionCreated: 'Редакция создана.',
 
   dwReviewHint: 'Решения привязываются к одной точной версии файла. Утверждение никогда не закрепляется автоматически.',
 
@@ -49630,13 +49630,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   dwDecisionRecorded: 'Решение записано.',
 
-  dwPin: 'Пин',
+  dwPin: 'Метка',
 
   dwUnpin: 'Открепить',
 
   dwPinned: 'Закреплено',
 
-  dwPinChanged: 'Пин обновлен.',
+  dwPinChanged: 'Метка обновлена.',
 
   dwReviewVersionNote: 'Приведенное ниже решение применимо к указанной именно версии файла.',
 
@@ -49668,7 +49668,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   dwHandoffHistory: 'История передачи',
 
-  dwHandoffBlocked: 'Сервер обеспечивает право на передачу обслуживания. Эта форма никогда не обходит качественные ворота.',
+  dwHandoffBlocked: 'Сервер проверяет право на передачу. Эта форма никогда не обходит контроль качества.',
 
   kindIncisor: 'Резец',
 
@@ -49716,7 +49716,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   replyingTo: 'Ответ на',
 
-  reviewKind: 'Добрый',
+  reviewKind: 'Тип',
 
   reviewMessage: 'Сообщение',
 
@@ -49726,7 +49726,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   postNote: 'Опубликовать заметку',
 
-  reviewNotesHint: 'Примечания к данной модели прилагаются на корпусе. Только добавление: после публикации заметки нельзя редактировать или удалять.',
+  reviewNotesHint: 'Примечания прикрепляются к этой модели в деле. Только добавление: после публикации примечания нельзя редактировать или удалять.',
 
   reviewCappedNote: 'Показаны новейшие 100 заметок.',
 
@@ -49808,7 +49808,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   opsOperations: 'Производственные операции',
 
-  opTypePh: 'Шаг операции, например мельница, агломерация, полировка…',
+  opTypePh: 'Шаг операции, например фрезеровка, спекание, полировка…',
 
   opAdd: 'Операция записи',
 
@@ -49902,7 +49902,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   kb_addDoc: 'Новый документ',
 
-  kb_noRevision: 'еще нет ревизии',
+  kb_noRevision: 'еще нет редакции',
 
   kb_restricted: 'ограничено',
 
@@ -49970,7 +49970,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   kb_searchEmpty: 'Введите запрос для поиска производителей, продуктов и документов.',
 
-  kb_kind: 'Добрый',
+  kb_kind: 'Тип',
 
   kb_none: 'Никто.',
 
@@ -49990,7 +49990,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   integrationsEyebrow: 'Производственная сеть',
 
-  integrationsHint: 'Зарегистрированные соединители, пакеты обмена с поддержкой версий и история заданий. Каждый статус вытекает из зарегистрированных казней, никогда не догадывается.',
+  integrationsHint: 'Зарегистрированные коннекторы, версионированные пакеты обмена и история заданий. Каждый статус следует из записанных выполнений, а не из догадок.',
 
   ix_connectors: 'Разъемы',
 
@@ -49998,7 +49998,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ix_packagesHint: 'Введите идентификатор дела, чтобы открыть пакеты этого дела с подробностями.',
 
-  ix_jobs: 'Вакансии',
+  ix_jobs: 'Задания',
 
   ix_monitor: 'Монитор',
 
@@ -50014,7 +50014,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ix_kind: 'Тип разъема',
 
-  ix_addConnector: 'Добавить соединитель',
+  ix_addConnector: 'Добавить коннектор',
 
   ix_connectorDetail: 'Деталь разъема',
 
@@ -50036,19 +50036,19 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ix_test: 'Тестовое соединение',
 
-  ix_recentJobs: 'Последние вакансии',
+  ix_recentJobs: 'Последние задания',
 
-  ix_noJobs: 'Рабочих мест не зарегистрировано.',
+  ix_noJobs: 'Задания не зарегистрированы.',
 
   ix_caseIdPh: 'Идентификатор дела…',
 
-  ix_packagesEmpty: 'Введите идентификатор обращения, чтобы просмотреть пакеты.',
+  ix_packagesEmpty: 'Введите идентификатор дела, чтобы увидеть пакеты.',
 
-  ix_noPackages: 'Для этого случая нет пакетов.',
+  ix_noPackages: 'Для этого дела нет пакетов.',
 
   ix_handoffId: 'Идентификатор передачи',
 
-  ix_connectorId: 'Идентификатор соединителя',
+  ix_connectorId: 'Идентификатор коннектора',
 
   ix_assetId: 'Идентификатор файла',
 
@@ -50076,11 +50076,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ix_jobsFailed: 'Неудачные задания',
 
-  ix_connectorStates: 'Состояния соединителя',
+  ix_connectorStates: 'Состояния коннектора',
 
   ix_blockedTitle: 'Заблокировано производителем/лицензией/оборудованием',
 
-  ix_blockedBody: 'Соединители Direct CAD/CAM, DICOM, ISO 18618 и телеметрии в реальном времени не созданы: SDK, лицензия, учетные данные или оборудование недоступны. Единственными реальными маршрутами являются обмен файлами и помеченный тестовый адаптер.',
+  ix_blockedBody: 'Коннекторы Direct CAD/CAM, DICOM, ISO 18618 и телеметрии в реальном времени не реализованы: SDK, лицензия, учетные данные или оборудование недоступны. Единственные реальные маршруты — обмен файлами и маркированный тестовый адаптер.',
 
   ix_retry: 'Повторить попытку',
 
@@ -50096,11 +50096,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ix_credRef: 'Ссылка на учетные данные',
 
-  ix_connectorIdPh: 'Идентификатор соединителя…',
+  ix_connectorIdPh: 'Идентификатор коннектора…',
 
   qualityCenter: 'Центр качества',
 
-  qualityIntelligence: 'Качественный интеллект',
+  qualityIntelligence: 'Аналитика качества',
 
   qiNotInstrumented: 'В этом окне проверки не записываются. Нулевые события не являются свидетельством хорошего качества, если не проводится проверка.',
 
@@ -50130,11 +50130,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   qiTabPatterns: 'Узоры',
 
-  qiTabInspections: 'Инспекции',
+  qiTabInspections: 'Проверки',
 
   qiTabNcrs: 'Несоответствия',
 
-  qiTabRework: 'Переработка',
+  qiTabRework: 'Доработка',
 
   qiTabRelationships: 'Отношения',
 
@@ -50146,7 +50146,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   qiActiveHolds: 'Активные удержания',
 
-  qiAffectedCases: 'Затронутые случаи',
+  qiAffectedCases: 'Затронутые дела',
 
   qiApplicable: 'Применимо',
 
@@ -50208,11 +50208,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   qiInspectionPatterns: 'Образцы объектов контроля',
 
-  qiInspections: 'Инспекции',
+  qiInspections: 'Проверки',
 
   qiInvestigation: 'Рабочая область расследования',
 
-  qiInvestigationHint: 'Отображается только в том случае, если отчет не содержит шаблонов; измените окно или фильтры и выполните регенерацию.',
+  qiInvestigationHint: 'Отображается, только если в отчете нет закономерностей; измените период или фильтры и сформируйте отчет заново.',
 
   qiItem: 'Объект наблюдения',
 
@@ -50232,7 +50232,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   qiMaterialLot: 'Партия материала',
 
-  qiMaterialNote: 'Лотные ассоциации не доказывают материальной причины. Знаменатели экспозиции недоступны.',
+  qiMaterialNote: 'Связи с партиями не доказывают причину по материалу. Знаменатели экспозиции недоступны.',
 
   qiMaterialPatterns: 'Ассоциации партий материалов',
 
@@ -50252,7 +50252,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   qiModel: 'Модель',
 
-  qiMovements: 'Записанные движения',
+  qiMovements: 'Записанные перемещения',
 
   qiNcrHint: 'Категории NCR с произвольным текстом. Одна и та же категория не подразумевает одну и ту же причину.',
 
@@ -50290,7 +50290,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   qiObservedRate: 'Наблюдаемая скорость',
 
-  qiOccurrences: 'Случаи',
+  qiOccurrences: 'Вхождения',
 
   qiOpenNcrs: 'Открытые НКР',
 
@@ -50324,7 +50324,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   qiReview: 'Человеческий обзор',
 
-  qiReviewBoundary: 'Просмотр или отклонение аналитической информации не освобождает от удержания, не закрывает NCR и не вносит изменения в переработку.',
+  qiReviewBoundary: 'Просмотр или отклонение аналитического вывода не снимает удержание, не закрывает NCR и не изменяет записи.',
 
   qiReviewedSaved: 'сохраненные отзывы',
 
@@ -50340,13 +50340,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   qiRevisionHint: 'Различия в версиях носят описательный характер. Никакое изменение процесса не считается причиной.',
 
-  qiRework: 'Переработка задач',
+  qiRework: 'Доработка задач',
 
-  qiReworkHint: 'Explicit ProductionTask kind=Только переработка.',
+  qiReworkHint: 'Только явный ProductionTask вида «Доработка».',
 
   qiReworkLinked: 'Связан с НКР',
 
-  qiReworkNote: 'Повторные проверки не являются переработкой. Учитываются только явные задачи по доработке.',
+  qiReworkNote: 'Повторные проверки не являются доработкой. Учитываются только явные задачи по доработке.',
 
   qiReworkPatterns: 'Переделка выкроек',
 
@@ -50378,7 +50378,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   qiTopPatterns: 'Лучшие модели',
 
-  qiTopPatternsHint: 'Самый сильный рецидив по количеству случаев.',
+  qiTopPatternsHint: 'Наиболее выраженные повторения по числу вхождений.',
 
   qiTopSources: 'Основные доказательства',
 
@@ -50438,11 +50438,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   qiLim_qualityObservationsWithoutInspectionExcluded: 'Наблюдения без квалификационного осмотра исключались.',
 
-  qiLim_qualityTemplateRevisionCoveragePartial: 'В некоторых проверках отсутствует штампованная редакция шаблона.',
+  qiLim_qualityTemplateRevisionCoveragePartial: 'В некоторых проверках отсутствует утвержденная редакция шаблона.',
 
   qiLim_qualityEquipmentLinkageAbsent: 'В этом окне не существует явной привязки оборудования.',
 
-  qiLim_qualityMaterialLinkageAbsent: 'В этом окне не существует явной связи между движением материала.',
+  qiLim_qualityMaterialLinkageAbsent: 'В этом окне не существует явной связи между перемещением материала.',
 
   qiLim_qualityPChartInsufficientWeeks: 'Менее чем за восемь недель необходимо провести не менее десяти проверок.',
 
@@ -50466,9 +50466,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   qc_caseIdPh: 'Идентификатор дела…',
 
-  qc_genealogyHint: 'Первоначальный рецепт, производственные доказательства и качество последующего процесса для одного случая.',
+  qc_genealogyHint: 'Исходный рецепт, производственные доказательства и последующий контроль качества для одного дела.',
 
-  qc_genealogyEmpty: 'Введите идентификатор обращения, чтобы восстановить генеалогию продукта.',
+  qc_genealogyEmpty: 'Введите идентификатор дела, чтобы восстановить генеалогию продукта.',
 
   qc_missing: 'Отсутствует',
 
@@ -50484,11 +50484,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   qc_noOperations: 'Операции не зафиксированы.',
 
-  qc_materialMoves: 'Движение материалов',
+  qc_materialMoves: 'Перемещения материалов',
 
   qc_noMovements: 'Расход материала не зафиксирован.',
 
-  qc_inspections: 'Инспекции',
+  qc_inspections: 'Проверки',
 
   qc_noInspections: 'Проверок не зафиксировано.',
 
@@ -50498,11 +50498,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   qc_templateShort: 'шаблон',
 
-  qc_reworkLinked: 'переработка связана',
+  qc_reworkLinked: 'доработка связана',
 
   qc_revisions: 'Редакции',
 
-  qc_noRevision: 'еще нет ревизии',
+  qc_noRevision: 'еще нет редакции',
 
   qc_title: 'Название',
 
@@ -50518,7 +50518,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   qc_reworkIdPh: 'Идентификатор задачи переделки…',
 
-  qc_linkRework: 'Переработка ссылки',
+  qc_linkRework: 'Доработка ссылки',
 
   qc_resolutionNotePh: 'Примечание к резолюции…',
 
@@ -50584,9 +50584,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   enterprise: 'Предприятие',
 
-  enterpriseEyebrow: 'Многоотраслевые операции',
+  enterpriseEyebrow: 'Работа с несколькими филиалами',
 
-  enterpriseHint: 'Филиалы, рабочие места, склады, межотраслевая работа и отраслевое финансирование — каждая цифра ссылается на свои исходные записи.',
+  enterpriseHint: 'Филиалы, рабочие ячейки, склады, межфилиальная работа и финансы по филиалам — каждая цифра ссылается на свои исходные данные.',
 
   ex_overview: 'Обзор',
 
@@ -50612,7 +50612,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ex_inactive: 'неактивный',
 
-  ex_cases: 'Активные случаи',
+  ex_cases: 'Активные дела',
 
   ex_openTasks: 'Открытые задачи',
 
@@ -50626,7 +50626,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ex_tasks: 'Производственные задачи',
 
-  ex_rework: 'Переработка',
+  ex_rework: 'Доработка',
 
   ex_completed: 'Завершено',
 
@@ -50654,11 +50654,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ex_invoiced: 'Выставлен счет',
 
-  ex_paid: 'Платный',
+  ex_paid: 'Оплачено',
 
-  ex_outstanding: 'Выдающийся',
+  ex_outstanding: 'Задолженность',
 
-  ex_noFinance: 'Нет счетов-фактур в объеме.',
+  ex_noFinance: 'Нет счетов в объеме.',
 
   ex_members: 'Участники',
 
@@ -50666,13 +50666,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ex_dentists: 'Стоматологи',
 
-  ex_activeCases: 'Активные случаи',
+  ex_activeCases: 'Активные дела',
 
   ex_manufacturers: 'Производители',
 
   ex_branchName: 'Название филиала',
 
-  ex_addBranch: 'Добавить ветку',
+  ex_addBranch: 'Добавить филиал',
 
   ex_branchCode: 'Код филиала',
 
@@ -50686,7 +50686,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ex_branch: 'Филиал',
 
-  ex_addWorkcell: 'Добавить рабочее место',
+  ex_addWorkcell: 'Добавить рабочую ячейку',
 
   ex_workcellHint: 'Емкость определяется на основе зарегистрированных работ на связанном оборудовании, а не на обещании доступности.',
 
@@ -50694,15 +50694,15 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ex_linkEquipment: 'Связующее оборудование',
 
-  ex_newLocation: 'Новое расположение склада',
+  ex_newLocation: 'Новое место хранения',
 
-  ex_locationName: 'Название местоположения',
+  ex_locationName: 'Название места хранения',
 
-  ex_locationCode: 'Код местоположения',
+  ex_locationCode: 'Код места хранения',
 
-  ex_addLocation: 'Добавить местоположение',
+  ex_addLocation: 'Добавить место хранения',
 
-  ex_transferTitle: 'Межскладское перемещение (партия сохранена)',
+  ex_transferTitle: 'Межскладское перемещение (партия сохраняется)',
 
   ex_itemId: 'Идентификатор предмета',
 
@@ -50714,11 +50714,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ex_transfer: 'Трансфер',
 
-  ex_transferHint: 'Сериализуемый, идемпотентный, никогда не отрицательный; заявленный лот перемещается обоими рядами.',
+  ex_transferHint: 'Сериализуемое, идемпотентное, никогда не отрицательное; заявленная партия перемещается обеими строками.',
 
   ex_central: 'Центральный',
 
-  ex_locationId: 'Получение идентификатора местоположения',
+  ex_locationId: 'Идентификатор места хранения',
 
   ex_createRequest: 'Создать запрос',
 
@@ -50726,9 +50726,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ex_warehouses: 'Склады',
 
-  ex_warehousesHint: 'Создается новое местоположение с именем, кодом и филиалом; форма перемещения перемещает запас товара между двумя местоположениями.',
+  ex_warehousesHint: 'Новое место хранения создается с названием, кодом и филиалом; форма перемещения перемещает запас товара между двумя местами.',
 
-  ex_procurementHint: 'Запросы ограничены веткой — центральной, если ни одна ветка не выбрана.',
+  ex_procurementHint: 'Запросы ограничены филиалом — центральным, если ни один филиал не выбран.',
 
   ex_networkHint: 'Каталог организаций из зарегистрированных поставщиков, клиник, производителей и членов филиалов.',
 
@@ -50738,7 +50738,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ex_manufacturersNet: 'Производители',
 
-  qc_impactHint: 'Только проверенные связи: движения, фиксирующие партию, операции, относящиеся к оборудованию.',
+  qc_impactHint: 'Только проверенные связи: перемещения, фиксирующие партию, операции, относящиеся к оборудованию.',
 
   qc_lotImpact: 'Влияние партии материала',
 
@@ -50770,7 +50770,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   opsStageDone: 'Готово',
 
-  opsStageRework: 'Переработка',
+  opsStageRework: 'Доработка',
 
   opsStageQualityAttention: 'Внимание к качеству',
 
@@ -50786,9 +50786,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   opsBlockerTaskBlockedDetail: 'Задача {subject} заблокирована: {detail}.',
 
-  opsBlockerReworkMissing: 'Неудачная проверка еще не имеет задачи на переработку.',
+  opsBlockerReworkMissing: 'Неудачная проверка еще не имеет задачи на доработку.',
 
-  opsBlockerReworkMissingDetail: 'Неудачная проверка ({detail}) пока не имеет задачи на переработку.',
+  opsBlockerReworkMissingDetail: 'Неудачная проверка ({detail}) пока не имеет задачи на доработку.',
 
   opsBlockerShipmentFailed: 'Отгрузка {subject} не удалась.',
 
@@ -50800,7 +50800,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   opsBlockerNewerVersion: 'Новая версия актива (v{count}) существует после каждой активной передачи обслуживания.',
 
-  opsBlockerTicketsOpen: 'По этому делу открыто обращение в службу поддержки: {count}.',
+  opsBlockerTicketsOpen: 'По этому делу открыто обращений в службу поддержки: {count}.',
 
   opsActionSubmit: 'Отправить дело',
 
@@ -50810,15 +50810,15 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   opsActionCreateHandoff: 'Создание передачи дизайна',
 
-  opsActionStart: 'Start {subject}',
+  opsActionStart: 'Запустить {subject}',
 
-  opsActionComplete: 'Complete {subject}',
+  opsActionComplete: 'Завершить {subject}',
 
   opsActionRecordInspection: 'Запись проверки',
 
   opsActionCreateRework: 'Создать задачу на доработку',
 
-  opsReasonRequires: 'Requires {permission}.',
+  opsReasonRequires: 'Требуется {permission}.',
 
   opsReasonOrgSuspended: 'Организация приостановлена; запись заблокирована.',
 
@@ -50826,15 +50826,15 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   opsReasonDecideSubmitted: 'Только поданные дела ждут решения.',
 
-  opsReasonCaseTerminal: 'Случай смертельный.',
+  opsReasonCaseTerminal: 'Дело находится в окончательном статусе.',
 
-  opsReasonHandoffRequires: 'Требуется принятое обращение хотя бы с одним связанным активом.',
+  opsReasonHandoffRequires: 'Требуется принятое дело хотя бы с одним связанным активом.',
 
-  opsReasonStartRequires: 'Требуется правопреемник и удовлетворенные зависимости.',
+  opsReasonStartRequires: 'Требуется исполнитель и выполненные зависимости.',
 
-  opsReasonTaskStatus: 'Task is {status}.',
+  opsReasonTaskStatus: 'Задача в статусе {status}.',
 
-  opsReasonInspectionAccepted: 'Требуется принятый случай.',
+  opsReasonInspectionAccepted: 'Требуется принятое дело.',
 
   evAssigned: 'Дело назначено',
 
@@ -50920,7 +50920,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   kpiPendingQcDef: 'Принятые дела без проверок',
 
-  kpiSubmittedDef: 'Представленные случаи ожидают поступления в лабораторию',
+  kpiSubmittedDef: 'Отправленные дела, ожидающие приема в лаборатории',
 
   kpiCompletedDef: 'Завершенные дела',
 
@@ -50932,7 +50932,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   stageDistHint: 'Открытие задач по статусу',
 
-  upcomingDeliveries: 'Предстоящие поставки',
+  upcomingDeliveries: 'Предстоящие доставки',
 
   noUpcomingDeliveries: 'Никаких плановых поставок.',
 
@@ -50946,7 +50946,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   blockedWork: 'Заблокированная работа',
 
-  blockedWorkHint: 'Причина, владелец и случай каждой блокировки',
+  blockedWorkHint: 'Причина, исполнитель и дело для каждой блокировки',
 
   noBlockedWork: 'На данный момент заблокированных работ нет.',
 
@@ -50998,9 +50998,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   kindStandard: 'Стандартный',
 
-  kindRework: 'Переработка',
+  kindRework: 'Доработка',
 
-  reworkHint: 'Переработка задач по штатам. Сверла приземляются на отфильтрованную производственную доску.',
+  reworkHint: 'Доработка задач по штатам. Сверла приземляются на отфильтрованную производственную доску.',
 
   inspections: 'Проверка качества',
 
@@ -51018,7 +51018,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   recentFailures: 'Недавние неудачи',
 
-  reworkTasks: 'Переработка задач',
+  reworkTasks: 'Доработка задач',
 
   feedback: 'Обратная связь',
 
@@ -51040,7 +51040,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   createRework: 'Создать задачу на доработку',
 
-  assigneeLabel: 'Правопреемник',
+  assigneeLabel: 'Исполнитель',
 
   requiredSkill: 'Требуемый навык',
 
@@ -51050,7 +51050,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   queue: 'Рабочая очередь',
 
-  queueHint: 'Открытие обращений правопреемником и срок исполнения — прямо с сервера.',
+  queueHint: 'Открытые дела по исполнителю и сроку — напрямую с сервера.',
 
   shipments: 'Отгрузки',
 
@@ -51058,7 +51058,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   noShipments: 'Посылок пока нет.',
 
-  newShipment: 'Новая партия',
+  newShipment: 'Новая отгрузка',
 
   shipmentMethod: 'Способ доставки',
 
@@ -51094,9 +51094,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   caseMustComplete: 'Отправляться могут только завершенные дела.',
 
-  shipmentLiveExists: 'Для этого случая как раз была создана еще одна партия. Список обновлен — повторять попытку не нужно.',
+  shipmentLiveExists: 'Для этого дела только что была создана еще одна отгрузка. Список обновлен — повторять попытку не нужно.',
 
-  shipmentNumberRetried: 'Номер отправления совпал; новый номер был выдан автоматически.',
+  shipmentNumberRetried: 'Номер отгрузки совпал; новый номер был выдан автоматически.',
 
   shipmentNeedsRelease: 'Перед отправкой этого дела требуется одобренная версия качества.',
 
@@ -51104,7 +51104,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   procurement: 'Закупки',
 
-  procurementHint: 'Запросы, утверждения, заказы на покупку и сверка квитанций — никогда не учитываются дважды.',
+  procurementHint: 'Запросы, утверждения, заказы на покупку и сверка поступлений — никогда не учитываются дважды.',
 
   suppliers: 'Поставщики',
 
@@ -51130,11 +51130,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   closeOrder: 'Закрыть заказ',
 
-  matchReceipt: 'Квитанция о матче',
+  matchReceipt: 'Поступление о матче',
 
   remainingQty: 'Оставшееся',
 
-  noMatchCandidates: 'Соответствующих движений квитанций пока нет.',
+  noMatchCandidates: 'Соответствующих перемещений поступлений пока нет.',
 
   receivedQty: 'Получено',
 
@@ -51150,7 +51150,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   su_evidence: 'Доказательства',
 
-  su_scope: 'Область применения',
+  su_scope: 'Область действия',
 
   su_saveIdentity: 'Сохранить личность',
 
@@ -51184,7 +51184,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   su_receiveTitle: 'Получить и сопоставить (вещественные доказательства)',
 
-  su_receiveHint: 'Подтверждение поставщика не является квитанцией. Учитывается только зафиксированное движение.',
+  su_receiveHint: 'Подтверждение поставщика не является поступлением. Учитывается только зафиксированное перемещение.',
 
   su_receiveAndMatch: 'Получить и сопоставить',
 
@@ -51198,17 +51198,17 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   orderFromRequest: 'Из запроса',
 
-  lotTrace: 'След лота',
+  lotTrace: 'Прослеживаемость партии',
 
   lotTraceHint: 'Введите товар и партию, чтобы разделить зарегистрированные поступления и расходы.',
 
-  traceReceipts: 'Квитанции',
+  traceReceipts: 'Поступления',
 
   traceConsumptions: 'Потребление',
 
-  noTraceResults: 'Для этого лота записей не найдено.',
+  noTraceResults: 'Для этой партии записи не найдены.',
 
-  statement: 'Заявление клиники',
+  statement: 'Выписка клиники',
 
   statementHint: 'Выставленные счета, платежи и баланс — только для чтения.',
 
@@ -51222,13 +51222,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   reportsHint: 'В реальном времени подсчет ведется с тех же конечных точек, которые считываются страницами операций — цифра не оценивается.',
 
-  statements: 'Заявления',
+  statements: 'Выписки',
 
-  clinicStatement: 'Заявление клиники',
+  clinicStatement: 'Выписка клиники',
 
   total: 'Итого',
 
-  paid: 'Платный',
+  paid: 'Оплачено',
 
   balance: 'Баланс',
 
@@ -51240,7 +51240,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   stockReport: 'Отчет о запасах',
 
-  stockHint: 'Живой доступ к каждому элементу и местоположению + экспорт в CSV.',
+  stockHint: 'Текущее наличие по каждой позиции и месту хранения + экспорт в CSV.',
 
   pendingLeave: 'Оставить до рассмотрения',
 
@@ -51294,9 +51294,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   dashboardSaved: 'Макет информационной панели сохранен.',
 
-  noCasesYet: 'Случаев пока нет. Создайте первый с помощью формы выше.',
+  noCasesYet: 'Дел пока нет. Создайте первое с помощью формы выше.',
 
-  noCasesMatch: 'Ни один случай не соответствует этим фильтрам. Очистите поиск или фильтры, чтобы увидеть все.',
+  noCasesMatch: 'Ни одно дело не соответствует этим фильтрам. Очистите поиск или фильтры, чтобы увидеть все.',
 
   noCasesPermission: 'У вас нет разрешения на создание дел. Вы можете только просмотреть их.',
 
@@ -51308,7 +51308,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   intakeGapMissing: 'Отсутствует: {item}',
 
-  intakePatientRefTooLong: 'Номер пациента длиннее 100 символов; сократите его.',
+  intakePatientRefTooLong: 'Ссылка на пациента длиннее 100 символов; сократите ее.',
 
   intakeQuantityRange: 'Каждое количество строк должно быть целым числом от 1 до 32.',
 
@@ -51316,13 +51316,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   intakeStartOver: 'Начать заново',
 
-  intakeTooManyLines: 'Максимум 64 строки в каждом случае; остальное подайте в другое дело.',
+  intakeTooManyLines: 'Не более 64 строк на дело; остальное оформите в другом деле.',
 
   intakeDuplicateLine: 'Повторяющиеся строки ({lines}); удалить один или поменять зуб.',
 
   timeOff: 'Выходной',
 
-  timeOffHint: 'Заявки на отпуска и больничные с одобрения руководителя. Никакие остатки не начисляются.',
+  timeOffHint: 'Запросы на отпуск и больничный с одобрением руководителя. Остатки не начисляются.',
 
   awayToday: 'Сегодня в гостях',
 
@@ -51336,7 +51336,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   leaveTo: 'Чтобы',
 
-  outstanding: 'Выдающийся',
+  outstanding: 'Задолженность',
 
   finOverview: 'Финансовый обзор',
 
@@ -51358,11 +51358,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   reservationTrace: 'След резервирования',
 
-  stockByLocation: 'Склад по местоположению',
+  stockByLocation: 'Запас по местам хранения',
 
   noRecords: 'Никаких записей.',
 
-  invoiceLines: 'Строки счета-фактуры',
+  invoiceLines: 'Строки счета',
 
   paymentHistory: 'История платежей',
 
@@ -51372,7 +51372,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   agingTitle: 'Старение дебиторской задолженности',
 
-  agingHint: 'Количество строк в сегменте сроков выполнения; только дисплей.',
+  agingHint: 'Количество строк по группам сроков выполнения; только для просмотра.',
 
   ageCurrent: 'Срок еще не истек',
 
@@ -51406,7 +51406,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   outstandingTotal: 'Всего непогашенных',
 
-  undatedOutstanding: 'Недатированный выдающийся',
+  undatedOutstanding: 'Задолженность без срока',
 
   weekStarting: 'Начало недели',
 
@@ -51420,7 +51420,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   filtersHint: 'Список фильтров; применяя ограничения из этого списка.',
 
-  assignee: 'Правопреемник',
+  assignee: 'Исполнитель',
 
   anyone: 'Любой',
 
@@ -51438,7 +51438,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   allStatuses: 'Все статусы',
 
-  ledgerHint: 'Каждый счет в этой организации с фильтрами клиник и статусов — книга, доступная только для чтения. Выдать и взыскать с дела.',
+  ledgerHint: 'Каждый счет в этой организации с фильтрами клиник и статусов — реестр только для чтения. Выставляйте и принимайте оплату из дела.',
 
   grantedBy: 'Предоставлено',
 
@@ -51454,11 +51454,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   awaitingReview: 'Жду моего отзыва',
 
-  awaitingReviewHint: 'Оставляйте заявки, которые вы можете решить прямо сейчас.',
+  awaitingReviewHint: 'Запросы на отпуск, по которым вы можете принять решение сейчас.',
 
-  queueEmpty: 'Ни один случай не соответствует этим фильтрам.',
+  queueEmpty: 'Ни одно дело не соответствует этим фильтрам.',
 
-  navJourney: 'Заказать поездку',
+  navJourney: 'Путь заказа',
 
   navTour: 'Обзор продукта',
 
@@ -51480,11 +51480,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   prob1Body: 'Мы храним структуру дела, рецепт, его строки и файлы в одной записи, поэтому ничего не потеряется и вы никогда не получите неправильную версию.',
 
-  prob2Title: 'Никто не знает, в чем дело',
+  prob2Title: 'Никто не знает, на каком этапе дело',
 
   prob2Body: 'Вы видите очередь по владельцу и сроку выполнения, вы видите статус каждого дела, а история сообщает вам, на чьем столе находится работа и что задерживается.',
 
-  prob3Title: 'Связь со стоматологом разбросана',
+  prob3Title: 'Общение со стоматологами разрознено',
 
   prob3Body: 'Спецификации, файлы и решения учитываются на временной шкале каждого дела, поэтому запрос и ответ на него никогда не пропадают. Портал стоматолога? Это включено в дорожную карту, и мы открыто заявляем об этом прямо здесь.',
 
@@ -51498,29 +51498,29 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   journeySub: 'Коснитесь любого шага, чтобы увидеть, что он принимает, что передает, в чьих руках находится и как далеко продвинулась его реализация сегодня. Семь ступенек живы, а последняя еще наполовину построена.',
 
-  journeyCanvasNote: 'Иллюстративные демонстрационные сцены, на которые можно посмотреть, а не данные реальных случаев.',
+  journeyCanvasNote: 'Иллюстративные демонстрационные сцены для просмотра — не данные реальных дел.',
 
-  j1Title: 'Получить заказ',
+  j1Title: 'Прием заказа',
 
-  j1Body: 'Вы берете клинику, ссылку на пациента, приоритет и срок — и передаете случай с уникальным номером. В руках приемник.',
+  j1Body: 'Вы принимаете клинику, ссылку на пациента, приоритет и срок — и передаете дело с уникальным номером. Далее дело поступает на прием.',
 
-  j2Title: 'Запишите рецепт и предметы',
+  j2Title: 'Фиксация рецепта и позиций',
 
   j2Body: 'Вы берете зуб FDI, оттенок, материал и количество — и передаете строки заказа, прошедшие проверку. В руках приемник.',
 
-  j3Title: 'Автоматическая предполетная подготовка',
+  j3Title: 'Автоматическая предварительная проверка',
 
   j3Body: 'Берешь все дело — и сдаешь блокировщики и предупреждения со стабильными кодами. В руках самой системы: на основе правил, никогда не угадывая.',
 
   j4Title: 'Прикрепите цифровой файл',
 
-  j4Body: 'Берешь файл STL, OBJ или PLY — и сдаешь файл, структура которого была действительно проверена, приобщен к делу. В руках приемщика или техника.',
+  j4Body: 'Вы принимаете файл STL, OBJ или PLY — и передаете файл, структура которого действительно проверена, привязанный к делу. Далее он попадает к приемщику или технику.',
 
   j5Title: 'Очередь и назначение',
 
   j5Body: 'Вы указываете владельца и дату выполнения — и передаете очередь, которую можно фильтровать по «назначено мне» и «просрочено». В руках руководителя производства.',
 
-  j6Title: 'Стоматологическая карта и лечение',
+  j6Title: 'Зубная карта и лечение',
 
   j6Body: 'Вы берете выбранный на карте ПИИ зуб — и передаете действие, записанное на этом самом зубе. В руках техника.',
 
@@ -51528,7 +51528,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   j7Body: 'Берешь две точки на поверхности модели — и передаешь сохраненное в базе расстояние с указанием его единиц измерения. В руках техника.',
 
-  j8Title: 'Решите и доставьте',
+  j8Title: 'Решение и доставка',
 
   j8Body: 'Отправьте, примите и завершите все запуски в реальном времени с их историей. Этап проверки качества и физическая отправка все еще запланированы.',
 
@@ -51536,27 +51536,27 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   tourTitle: 'Коснитесь каждой области.',
 
-  tourSub: 'Это фрагменты реальных экранов — откройте любой из них, и вы попадете в то самое рабочее пространство, которое он показывает.',
+  tourSub: 'Это фрагменты реальных экранов — откройте любой из них, и вы попадете в ту самую рабочую область, которую он показывает.',
 
   tourOpen: 'Откройте рабочую область',
 
-  tour1Title: 'Случаи',
+  tour1Title: 'Дела',
 
-  tour1Body: 'Список дел с номером, статусом, клиникой и сроком родов. Вы выполняете поиск, и одним щелчком мыши вы попадаете в полную запись.',
+  tour1Body: 'Список дел с номером, статусом, клиникой и сроком выполнения. Вы выполняете поиск, и одним щелчком открываете полную запись.',
 
-  tour2Title: 'Стоматологическая карта',
+  tour2Title: 'Зубная карта',
 
   tour2Body: 'Диаграмма ПИИ, построенная на основе записанных линий — коснитесь зуба, чтобы увидеть, что несет этот зуб.',
 
-  tour3Title: 'Рабочая очередь',
+  tour3Title: 'Очередь работ',
 
   tour3Body: 'Рабочая очередь с серверными фильтрами: владелец и окно выполнения. Просроченные задачи идут первыми и связаны с информационной панелью.',
 
-  tour4Title: '3D студия',
+  tour4Title: '3D-студия',
 
-  tour4Body: 'Модель в корпусе с предустановками камеры — управляйте камерой, делайте разрезы и сохраняйте измерения по точкам прямо здесь. Обзор, а не САПР.',
+  tour4Body: 'Модель дела с предустановками камеры — управляйте камерой, стройте разрез и сохраняйте измерение по точкам прямо здесь. Это просмотр, а не САПР.',
 
-  tour5Title: 'Предполетная подготовка',
+  tour5Title: 'Предварительная проверка',
 
   tour5Body: 'Детерминированные блокировщики и предупреждения со стабильными кодами — еще до того, как дело сделает хоть один шаг вперед.',
 
@@ -51572,7 +51572,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   aiRulesTitle: 'Предварительная проверка на основе правил — уже сегодня',
 
-  aiRulesBody: 'Отсутствующий оттенок, недействительный зуб, неназначенный владелец, дублирующаяся справка о пациенте — все это ловят фиксированные правила со стабильными кодами. В цикле нет языковой модели, ничего не угадано.',
+  aiRulesBody: 'Отсутствующий оттенок, неверный зуб, неназначенный исполнитель, повторяющаяся ссылка на пациента — все это выявляют фиксированные правила со стабильными кодами. В процессе нет языковой модели, ничего не угадывается.',
 
   aiPreviewBadge: 'Предварительный просмотр концепции',
 
@@ -51582,15 +51582,15 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   aiC1Body: '«Где этот приказ и что его держит?» — ответ будет исходить из текущего статуса и истории, а не из данных, которые кто-то выдумал.',
 
-  aiC2Title: 'Составить сообщение в поликлинику',
+  aiC2Title: 'Составить сообщение для клиники',
 
-  aiC2Body: 'Запрос о том, чего не хватает, составленный настоящими предполетными блокировщиками — и для его отправки всегда потребуется пара человеческих глаз.',
+  aiC2Body: 'Запрос о недостающих данных, составленный по реальным блокировкам предварительной проверки, — а его отправка всегда требует проверки человеком.',
 
   aiC3Title: 'Примечание о риске задержки',
 
   aiC3Body: 'Шаблоны просрочек и давление в очередях покажут менеджеру, где искать — исходя из реальных временных меток, а не гадания.',
 
-  aiNote: 'Каждый результат — это предложение. Он никогда не означает действительных данных, разрешений или вашего выхода из системы.',
+  aiNote: 'Каждый результат — это предложение. Он никогда не заменяет действительные данные, разрешения или ваше подтверждение.',
 
   rolesEyebrow: 'Для каждой роли',
 
@@ -51604,7 +51604,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   role2Title: 'Оператор приема',
 
-  role2Body: 'Формы приема, которые следят за вами, предполетные блокировщики со стабильными кодами и загрузка файлов, структура которых проверяется.',
+  role2Body: 'Формы приема, которые подскажут об ошибках, блокировки предварительной проверки со стабильными кодами и загрузка файлов с проверкой структуры.',
 
   role3Title: 'Техник',
 
@@ -51624,11 +51624,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   faq7Q: 'В чем именно помогает ИИ?',
 
-  faq7A: 'Действует только детерминированная предварительная проверка: отсутствующий оттенок, недействительный зуб, неназначенный владелец, повторяющаяся ссылка. Диалоговый помощник и аналитика — это предварительные версии концепции, за которыми не стоит никакой модели.',
+  faq7A: 'Сейчас работает только детерминированная предварительная проверка: отсутствующий оттенок, неверный зуб, неназначенный исполнитель, повторяющаяся ссылка. Диалоговый помощник и аналитика — концептуальные предпросмотры без модели.',
 
   faq8Q: 'Как я могу оценить продукт?',
 
-  faq8A: 'Зарегистрируйтесь, создайте кейс, прикрепите STL-файл и откройте его в студии; затем запишите задание и прохождение проверки. Каждый иллюстративный рисунок на этой странице имеет пометку «демо» — ничего не перепутается.',
+  faq8A: 'Зарегистрируйтесь, создайте дело, прикрепите STL-файл и откройте его в студии; затем запишите задачу и пройденную проверку. Каждый иллюстративный рисунок на этой странице имеет пометку «демо» — ничего не перепутается.',
 
   faq9Q: 'Доступно ли управление запасами?',
 
@@ -51636,17 +51636,17 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   queueTasksTab: 'Задачи',
 
-  queueCasesTab: 'Случаи',
+  queueCasesTab: 'Дела',
 
   noQueueTasks: 'Ни одна задача не соответствует этим фильтрам.',
 
-  sectionNav: 'Разделы корпуса',
+  sectionNav: 'Разделы дела',
 
   savedViews: 'Сохраненные просмотры',
 
   saveCurrentView: 'Сохранить текущий вид',
 
-  viewName: 'Посмотреть имя',
+  viewName: 'Название представления',
 
   noSavedViews: 'Сохраненных просмотров пока нет.',
 
@@ -51698,7 +51698,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   imports: 'Импорт',
 
-  importHint: 'Импорт элементов каталога в формате CSV: загрузка, сопоставление столбцов, предварительный просмотр, просмотр, явное выполнение.',
+  importHint: 'Импорт элементов каталога из CSV: загрузка, сопоставление столбцов, предварительный просмотр, проверка, явный запуск.',
 
   uploadCsv: 'Загрузить CSV',
 
@@ -51734,7 +51734,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   opsOutboxDead: 'Исходящие мертвы',
 
-  opsJobsQueued: 'Вакансии в очереди',
+  opsJobsQueued: 'Задания в очереди',
 
   opsJobsDead: 'Джобс мертв',
 
@@ -51808,7 +51808,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   exceptionEmpty: 'Нечего пересматривать.',
 
-  ticketsByStatus: 'Билеты по статусу',
+  ticketsByStatus: 'Обращения по статусу',
 
   bulkEligible: 'имеет право на эту страницу',
 
@@ -51832,11 +51832,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   deskHint: 'Запросы, жалобы, исправления заказов, отслеживание доставки — связаны с делом, без параллельного дела.',
 
-  tickets: 'Билеты',
+  tickets: 'Обращения',
 
-  newTicket: 'Новый билет',
+  newTicket: 'Новый обращение',
 
-  ticketTitle: 'Название билета',
+  ticketTitle: 'Название обращения',
 
   ticketDescription: 'Описание',
 
@@ -51864,7 +51864,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ticketClose: 'Закрыть',
 
-  ticketCancel: 'Отменить билет',
+  ticketCancel: 'Отменить обращение',
 
   catRequest: 'Запрос',
 
@@ -51886,7 +51886,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ticketCancelled: 'Отменено',
 
-  noTickets: 'Билетов пока нет.',
+  noTickets: 'Обращений пока нет.',
 
   responseTime: 'Время отклика',
 
@@ -51900,7 +51900,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   assignFirst: 'Назначьте владельца для запуска',
 
-  cannotBill: 'Вы можете создавать счета-фактуры после принятия дела',
+  cannotBill: 'Вы можете выставлять счета после принятия дела',
 
   finPayUpTo: 'К оплате до {total}',
 
@@ -51912,13 +51912,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   finIssueConsequence: 'Выставление счета {number} на сумму {total} делает его подлежащим получению и включает в прогноз. На этом черновые изменения заканчиваются.',
 
-  finCancelConsequence: 'При отмене счета-фактуры {number} на сумму {total} он удаляется из дебиторской задолженности. Это невозможно отменить.',
+  finCancelConsequence: 'При отмене счета {number} на сумму {total} он удаляется из дебиторской задолженности. Это действие нельзя отменить.',
 
   finCancelHasPayments: 'Имеет {count} зарегистрированный платеж(ы) ({paid}).',
 
   finCancelBlockedPaid: 'Отмена заблокирована: в этом счете зафиксированы платежи. Для отмены оплаченная сумма должна быть равна нулю.',
 
-  finOpenCase: 'Открытый корпус',
+  finOpenCase: 'Открыть дело',
 
   changedBy: 'Изменено',
 
@@ -51948,7 +51948,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   stPartiallyPaid: 'Частично оплачено',
 
-  stPaid: 'Платный',
+  stPaid: 'Оплачено',
 
   stReady: 'Готово',
 
@@ -51988,9 +51988,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   stUnverified: 'Непроверенный',
 
-  stValid: 'Действительный',
+  stValid: 'Действителен',
 
-  stInvalid: 'Недействительно',
+  stInvalid: 'Недействителен',
 
   stDuplicate: 'Дубликат',
 
@@ -52000,7 +52000,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   stOpening: 'Открытие',
 
-  stReceipt: 'Квитанция',
+  stReceipt: 'Поступление',
 
   stReserve: 'Резерв',
 
@@ -52232,11 +52232,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   mcSourceVersion: 'Исходная версия',
 
-  mcOpenDesign: 'Открытое рабочее пространство для дизайна',
+  mcOpenDesign: 'Открыть рабочую область дизайна',
 
   mcMeasurementContinuity: 'Непрерывность измерения',
 
-  mcMeasurementContinuityHint: 'Показывает, соответствует ли каждое измерение текущей цели или перенесено из предыдущей версии; только дисплей.',
+  mcMeasurementContinuityHint: 'Показывает, относится ли каждое измерение к текущей цели или перенесено из предыдущей версии; только для просмотра.',
 
   mcNoMeasurements: 'Соответствующие измерения не записываются.',
 
@@ -52328,7 +52328,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   mcFindFormatChangedTitle: 'Обнаруженный формат изменен',
 
-  mcFindFormatChangedDetail: '{from} -> {to}',
+  mcFindFormatChangedDetail: '{from} → {to}',
 
   mcFindTopologyChangedTitle: 'Структура сетки отличается',
 
@@ -52352,7 +52352,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   mcFindUnsupportedFormatTitle: 'Неподдерживаемый исходный формат',
 
-  mcFindUnsupportedFormatDetail: 'Reference={reference}; target={target}. File-level identity remains available; geometry was not compared.',
+  mcFindUnsupportedFormatDetail: 'Reference={reference}; target={target}. Идентификация на уровне файла остается доступной; геометрия не сравнивалась.',
 
   mcReasonUnitMismatch: 'В двух версиях используются разные контексты модулей. Никакого физического геометрического сравнения не требуется.',
 
@@ -52372,7 +52372,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   mcCompareRevisions: 'Структурированное сравнение версий',
 
-  mcRevisionDiffHint: 'Сравниваются только постоянные поля этих двух ревизий. Сохраненные значения не изменяются.',
+  mcRevisionDiffHint: 'Сравниваются только постоянные поля этих двух редакций. Сохраненные значения не изменяются.',
 
   mcRevObjective: 'Цель проектирования',
 
@@ -52396,13 +52396,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   mcNoRevisionDiff: 'Для структурированного сравнения вам понадобятся две разные версии.',
 
-  mcRevisionDiffSameDesign: 'Обе ревизии должны относиться к одному и тому же дизайну. Межпроектная разница не рассчитывается.',
+  mcRevisionDiffSameDesign: 'Обе редакции должны относиться к одному и тому же дизайну. Межпроектная разница не рассчитывается.',
 
-  rvTitle: 'Совместный обзор',
+  rvTitle: 'Совместная проверка',
 
   rvBackToStudio: 'Вернуться в студию',
 
-  rvNewTitle: 'Новая обзорная сессия',
+  rvNewTitle: 'Новый сеанс проверки',
 
   rvSubtitle: 'Просматривайте одну точную версию актива вместе с пространственными потоками, назначениями и долговременной историей.',
 
@@ -52436,13 +52436,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   rvCreatedAt: 'Создано',
 
-  rvScope: 'Объем',
+  rvScope: 'Область действия',
 
   rvDesignRevision: 'Доработка проекта',
 
-  rvTitleLabel: 'Название сессии',
+  rvTitleLabel: 'Название сеанса',
 
-  rvTitlePlaceholder: 'например Обзор окклюзионных контактов',
+  rvTitlePlaceholder: 'например, проверка окклюзионных контактов',
 
   rvScopePlaceholder: 'На чем должна сосредоточиться команда?',
 
@@ -52458,7 +52458,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   rvInitiator: 'Инициатор',
 
-  rvReviewer: 'Рецензент',
+  rvReviewer: 'Проверяющий',
 
   rvObserver: 'Наблюдатель',
 
@@ -52532,7 +52532,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   rvAssign: 'Назначить',
 
-  rvAssignee: 'Правопреемник',
+  rvAssignee: 'Исполнитель',
 
   rvUnassigned: 'Неназначенный',
 
@@ -52594,7 +52594,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   rvSelectItem: 'Выберите элемент обзора',
 
-  rvSelectItemHint: 'Откройте элемент, чтобы прочитать его ветку и доказательства.',
+  rvSelectItemHint: 'Откройте элемент, чтобы прочитать обсуждение и доказательства.',
 
   rvJoin: 'Присоединиться к сеансу',
 
@@ -52630,7 +52630,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   rvSecurityNote: 'Доступ к сеансу обеспечивается проверками организации, дела, актива и участника.',
 
-  rvNoCaseAsset: 'Сеанс обзора начинается с модели кейса. Выберите корпус и 3D-модель в цифровой студии, чтобы создать его.',
+  rvNoCaseAsset: 'Сеанс проверки начинается с модели дела. Выберите дело и 3D-модель в цифровой студии, чтобы создать его.',
 
   rvOpenStudio: 'Открытая цифровая студия',
 
@@ -52688,7 +52688,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   notifTitleReviewCommentAdded: 'Новый комментарий к обзору',
 
-  notifHintReviewCommentAdded: 'Коллега ответил в ветке отзывов.',
+  notifHintReviewCommentAdded: 'Коллега ответил в обсуждении проверки.',
 
   notifTitleReviewSessionClosed: 'Обзорная сессия закрыта',
 
@@ -52696,7 +52696,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pvTitle: 'Производство CAD/CAM',
 
-  pvDescription: 'Записанный производственный процесс для каждого случая: исходная версия, операции, оборудование, материалы, качество и блокаторы. Никакой живой машинной телеметрии.',
+  pvDescription: 'Записанный производственный путь каждого дела: исходная редакция, операции, оборудование, материалы, качество и блокировки. Без телеметрии станков в реальном времени.',
 
   pvRefresh: 'Обновить',
 
@@ -52704,7 +52704,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pvOverview: 'Обзор производства',
 
-  pvTotalJobs: 'Все вакансии',
+  pvTotalJobs: 'Все задания',
 
   pvOpenJobs: 'Ожидание подготовки',
 
@@ -52714,9 +52714,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pvCompletedJobs: 'Завершено',
 
-  pvReworkJobs: 'Активная переработка',
+  pvReworkJobs: 'Активная доработка',
 
-  pvSearchPlaceholder: 'Поиск работы, случая или пациента...',
+  pvSearchPlaceholder: 'Поиск задания, дела или пациента...',
 
   pvAllStatuses: 'Все статусы',
 
@@ -52724,7 +52724,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pvAllPriorities: 'Все приоритеты',
 
-  pvJobs: 'Производственные вакансии',
+  pvJobs: 'Производственные задания',
 
   pvNoJobs: 'Ни одно производственное задание не соответствует этим фильтрам.',
 
@@ -52766,7 +52766,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pvQuality: 'Качество',
 
-  pvInspections: 'Инспекции',
+  pvInspections: 'Проверки',
 
   pvNoInspections: 'Проверка не зафиксирована.',
 
@@ -52778,13 +52778,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pvNoMaterials: 'Для этой работы не зафиксировано никаких перемещений материалов.',
 
-  pvMovements: 'Движения',
+  pvMovements: 'Перемещения',
 
   pvMaterial: 'Материал',
 
   pvQuantity: 'Количество',
 
-  pvLot: 'Лот',
+  pvLot: 'Партия',
 
   pvExpiry: 'Срок действия',
 
@@ -52818,13 +52818,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pvNoTimeline: 'Ни одно событие не зарегистрировано.',
 
-  pvAssigned: 'Правопреемник',
+  pvAssigned: 'Исполнитель',
 
   pvUnassigned: 'Неназначенный',
 
   pvDue: 'Срок',
 
-  pvShowing: '{from}–{to} of {total}',
+  pvShowing: '{from}–{to} из {total}',
 
   pvPrevious: 'Предыдущий',
 
@@ -52860,7 +52860,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   cadAssignMe: 'Назначьте мне',
 
-  pvOpenCase: 'Открытый корпус',
+  pvOpenCase: 'Открыть дело',
 
   pvClearFilters: 'Очистить фильтры',
 
@@ -52880,7 +52880,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pvPinnedTo: 'Закреплено в v{version}',
 
-  pvTraceability: 'Прослеживаемость от случая к производству',
+  pvTraceability: 'Прослеживаемость от дела к производству',
 
   pvTraceabilityHint: 'Каждая ссылка ниже представляет собой записанную ссылку, а не предполагаемую связь.',
 
@@ -52898,7 +52898,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pvBlockerEquipmentDown: 'Присвоенное оборудование выведено из строя',
 
-  pvBlockerAssetsMissing: 'В принятом случае нет исходного файла',
+  pvBlockerAssetsMissing: 'У принятого дела нет исходного файла',
 
   pvSeverityBlocking: 'Блокировка',
 
@@ -52938,7 +52938,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pvEvQcPassed: 'Пройденный осмотр зафиксирован',
 
-  pvEvReworkCreated: 'Задача на переработку создана',
+  pvEvReworkCreated: 'Задача на доработку создана',
 
   pvEvTaskBlocked: 'Производственная задача заблокирована',
 
@@ -52962,9 +52962,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   pvWorkcellLoad: 'Распределение рабочих ячеек',
 
-  pvVisibleJobs: 'Видимые вакансии на этой странице',
+  pvVisibleJobs: 'Видимые задания на этой странице',
 
-  pvWorkcellJobs: '{count} видимых вакансий',
+  pvWorkcellJobs: '{count} видимых заданий',
 
   pvUploadedBy: 'Загружено',
 
@@ -52988,7 +52988,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   cpOverview: 'Обзор',
 
-  cpOverviewHint: 'Записанное краткое описание случая, реставрации, дизайн и деятельность',
+  cpOverviewHint: 'Записанная сводка дела, реставрации, дизайн и активность',
 
   cpChart: 'Стоматологическая карта',
 
@@ -53022,7 +53022,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   cpTimeline: 'Хронология',
 
-  cpTimelineHint: 'Записанные случаи заболевания',
+  cpTimelineHint: 'Записанные события дела',
 
   cpDiscussion: 'Обсуждение',
 
@@ -53030,7 +53030,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   cpShipments: 'Отгрузки',
 
-  cpShipmentsHint: 'Статус доставки корпуса',
+  cpShipmentsHint: 'Статус доставки дела',
 
   cpCaseNumber: 'Номер дела',
 
@@ -53038,7 +53038,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   cpDentist: 'Стоматолог',
 
-  cpPatientRef: 'Справочник пациента',
+  cpPatientRef: 'Ссылка на пациента',
 
   cpDue: 'Срок',
 
@@ -53076,7 +53076,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   cpNoModels: 'Цифровая модель не прикреплена.',
 
-  cpNoDesign: 'Информация о конструкции отсутствует.',
+  cpNoDesign: 'Информация о дизайне недоступна.',
 
   cpNoActiveHandoff: 'Никакой активной передачи дизайна.',
 
@@ -53130,7 +53130,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   cpWorkcell: 'Рабочая ячейка',
 
-  cpOpenCase: 'Открытый корпус',
+  cpOpenCase: 'Открыть дело',
 
   cpOpenStudio: 'Открыть в студии',
 
@@ -53138,11 +53138,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   cpHolds: 'Активные удержания',
 
-  copTitle: 'Второй пилот лаборатории',
+  copTitle: 'Копилот лаборатории',
 
-  copShort: 'Второй пилот',
+  copShort: 'Копилот',
 
-  copEyebrow: 'Оперативная разведка',
+  copEyebrow: 'Операционная аналитика',
 
   copIntro: 'Отвечает на оперативные вопросы из записей вашей уполномоченной организации. Никакой внешней модели.',
 
@@ -53184,7 +53184,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   copPermissionTitle: 'Требуется разрешение',
 
-  copPermissionBody: 'Второму пилоту требуется разрешение ai.read. Обратитесь к администратору вашей организации.',
+  copPermissionBody: 'Для Копилота требуется разрешение ai.read. Обратитесь к администратору вашей организации.',
 
   copSources: 'Источники',
 
@@ -53206,7 +53206,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   copEmptyBody: 'Задайте оперативный вопрос или выберите одно из предложений ниже.',
 
-  copComposerLabel: 'Спроси второго пилота',
+  copComposerLabel: 'Спросите у Копилота',
 
   copPlaceholder: 'Например: Почему это производственное задание заблокировано?',
 
@@ -53216,7 +53216,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   copYou: 'Ты',
 
-  copAssistant: 'Второй пилот',
+  copAssistant: 'Копилот',
 
   copError: 'Ответ не удалось получить. Попробуйте еще раз.',
 
@@ -53230,7 +53230,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   copEngineNoteCloud: 'Внешняя модель записывает ответ из авторизованных записей; текст вопроса и записи отправляются провайдеру на обработку.',
 
-  copHumanReview: 'Этот второй пилот только объясняет записи. Он не принимает клинические решения, не утверждает дизайн или качество.',
+  copHumanReview: 'Этот Копилот только объясняет записи. Он не принимает клинические решения, не утверждает дизайн или качество.',
 
   copEnterHint: 'Enter для отправки, Shift+Enter для новой строки',
 
@@ -53246,11 +53246,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   copAskAboutCase: 'Подведите итог этому делу',
 
-  copSugBlocked: 'Какие производственные рабочие места заблокированы?',
+  copSugBlocked: 'Какие производственные задания заблокированы?',
 
-  copSugQuality: 'Показать записи качества для этого случая',
+  copSugQuality: 'Показать записи качества для этого дела',
 
-  copSugAssets: 'Найдите производственные файлы для этого случая',
+  copSugAssets: 'Найдите производственные файлы для этого дела',
 
   copSugAttention: 'Что сегодня требует внимания?',
 
@@ -53266,25 +53266,25 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   copSourceBlocker: 'Блокировщик',
 
-  copSourceInspection: 'Инспекция',
+  copSourceInspection: 'Проверка',
 
-  copSourceQualityHold: 'Качественная фиксация',
+  copSourceQualityHold: 'Удержание качества',
 
   copSourceAsset: 'Актив',
 
-  copSourceMaterial: 'Движение материала',
+  copSourceMaterial: 'Перемещение материала',
 
   copSourceEquipment: 'Оборудование',
 
   copSourceNavigation: 'Маршрут',
 
-  copAskCopilot: 'Спросите второго пилота',
+  copAskCopilot: 'Спросите Копилота',
 
   copSourceDesign: 'Дизайн',
 
   copSourceProduction: 'Производство',
 
-  copSourceWorkflow: 'Интеллект рабочего процесса',
+  copSourceWorkflow: 'Аналитика рабочего процесса',
 
   copSourceQualityInsight: 'Анализ качества',
 
@@ -53306,7 +53306,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   copConsentRequired: 'Сначала установите флажок согласия, чтобы отправить его на внешнюю модель.',
 
-  copUsage: 'In {input} · Out {output} · {ms} ms',
+  copUsage: 'Вход {input} · Выход {output} · {ms} мс',
 
   copUsageNote: 'Измеренные символы и задержка для этого ответа; комиссия не начисляется.',
 
@@ -53318,7 +53318,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   inShort: 'Впуск',
 
-  inEyebrow: 'Интеллектуальный прием корпуса',
+  inEyebrow: 'Интеллектуальный прием дел',
 
   inIntro: 'Прежде чем принять дело к рассмотрению, просмотрите доказательства, извлеченные предположения и неясности.',
 
@@ -53366,13 +53366,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   inNoData: 'Данные о впуске недоступны.',
 
-  inOpenCase: 'Открытый корпус',
+  inOpenCase: 'Открыть дело',
 
   inProcessed: 'Последняя обработка',
 
   inRevisionCount: 'Редакции',
 
-  inDocumentsTitle: 'Представленные документы',
+  inDocumentsTitle: 'Отправленные документы',
 
   inNoDocuments: 'Ни один документ не был предоставлен.',
 
@@ -53380,11 +53380,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   inExtractionNote: 'Извлекаются только текстовые файлы. PDF-файлы и изображения остаются необработанными (без оптического распознавания символов).',
 
-  inDuplicates: 'Подобные случаи',
+  inDuplicates: 'Похожие дела',
 
-  inNoDuplicates: 'Подобных случаев не обнаружено.',
+  inNoDuplicates: 'Похожих дел не найдено.',
 
-  inDuplicateNote: 'Только человеческий обзор. Ни один случай не объединяется автоматически.',
+  inDuplicateNote: 'Только проверка человеком. Ни одно дело не объединяется автоматически.',
 
   inSubmittedLines: 'Представленные строки',
 
@@ -53430,7 +53430,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   inReprocess: 'Повторная обработка',
 
-  inAccept: 'Принять случай',
+  inAccept: 'Принять дело',
 
   inRejectIntake: 'Отклонить прием',
 
@@ -53452,7 +53452,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   inAcceptTitle: 'Примите и создайте дело',
 
-  inAcceptBody: 'При подтверждении отправленное обращение принимается в рамках существующего рабочего процесса. Производство не запускается автоматически.',
+  inAcceptBody: 'Подтверждение принимает отправленное дело через существующий рабочий процесс. Производство не запускается автоматически.',
 
   inConfirmAccept: 'Подтвердите принятие',
 
@@ -53474,7 +53474,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   inRejectedToast: 'Прием отклонен.',
 
-  inFindPatientMissing: 'Справка о пациенте отсутствует',
+  inFindPatientMissing: 'Отсутствует ссылка на пациента',
 
   inFindLinesMissing: 'Нет линии восстановления',
 
@@ -53492,7 +53492,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   inFindClarification: 'Открытое разъяснение',
 
-  inFindDuplicate: 'Похожий случай',
+  inFindDuplicate: 'Похожее дело',
 
   inFindReady: 'Готов принять решение',
 
@@ -53538,7 +53538,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   inUnmapped: 'Некартированные доказательства',
 
-  inUnmappedNote: 'Это свидетельство не имеет поля целевого случая. Отклоните это или оставьте это неизвестным.',
+  inUnmappedNote: 'У этого доказательства нет целевого поля дела. Отклоните его или оставьте неопределенным.',
 
   inSourceDocument: 'Документ',
 
@@ -53576,9 +53576,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   wfShort: 'Рабочий процесс',
 
-  wfTitle: 'Интеллект рабочего процесса',
+  wfTitle: 'Аналитика рабочего процесса',
 
-  wfEyebrow: 'Интеллект операционных процессов',
+  wfEyebrow: 'Аналитика операционных процессов',
 
   wfIntro: 'Изучите реальный рабочий процесс, измеримые очереди, ожидание, зависимости и записанные шаблоны.',
 
@@ -53614,7 +53614,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   wfAgeUnavailable: 'Возраст недоступен',
 
-  wfSampleOf: '{sample} of {eligible} eligible records',
+  wfSampleOf: '{sample} из {eligible} подходящих записей',
 
   wfStageOpen: 'Открыть',
 
@@ -53670,7 +53670,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   wfBlockedTasks: 'Заблокированные задачи',
 
-  wfReworkActive: 'Активная переработка',
+  wfReworkActive: 'Активная доработка',
 
   wfDependencyBlockers: 'Блокировка зависимостей',
 
@@ -53692,7 +53692,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   wfTabDependencies: 'Зависимости',
 
-  wfTabRework: 'Переработка и передача',
+  wfTabRework: 'Доработка и передача',
 
   wfTabWorkcells: 'Рабочие ячейки',
 
@@ -53708,7 +53708,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   wfInsightDetail: 'Подробности',
 
-  wfInsightDetailHint: 'Выбранный результат с указанием серьезности, надежности, ценности и доказательности; только дисплей.',
+  wfInsightDetailHint: 'Выбранный результат с указанием серьезности, надежности, ценности и доказательности; только для просмотра.',
 
   wfValue: 'Значение',
 
@@ -53780,21 +53780,21 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   wfFilterStatus: 'Статус',
 
-  wfFilterKind: 'Добрый',
+  wfFilterKind: 'Тип',
 
   wfAll: 'Все',
 
   wfKindStandard: 'Стандартный',
 
-  wfKindRework: 'Переработка',
+  wfKindRework: 'Доработка',
 
   wfTask: 'Задача',
 
   wfStatus: 'Статус',
 
-  wfKind: 'Добрый',
+  wfKind: 'Тип',
 
-  wfAssignee: 'Правопреемник',
+  wfAssignee: 'Исполнитель',
 
   wfWorkcell: 'Рабочая ячейка',
 
@@ -53824,7 +53824,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   wfNoDependencies: 'Никакой зависимости не зафиксировано.',
 
-  wfReworkTitle: 'Переработка',
+  wfReworkTitle: 'Доработка',
 
   wfReworkSource: 'Источник проверки',
 
@@ -53856,7 +53856,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   wfCoverageMeasured: 'Измерено',
 
-  wfCoverageState: 'Государство',
+  wfCoverageState: 'Состояние',
 
   wfCoverageExplanation: 'Объяснение',
 
@@ -53878,7 +53878,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   wfCoverageOperationDuration: 'Продолжительность операции',
 
-  wfCoverageWorkcell: 'Атрибуция Workcell',
+  wfCoverageWorkcell: 'Привязка к рабочей ячейке',
 
   wfCoverageCaseSubmittedAge: 'Возраст отправленного дела',
 
@@ -53898,11 +53898,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   wfCoverageWorkcellAttribution: 'Атрибуция определяется только по операциям и связанному с ними оборудованию.',
 
-  wfCoverageSubmittedAt: 'Время подачи заявления сохраняется.',
+  wfCoverageSubmittedAt: 'Время отправки дела сохраняется.',
 
   wfCoverageDecidedAt: 'Время принятия решения/закрытия сохраняется; время приемки перезаписывается после завершения.',
 
-  wfCoverageCaseCycle: 'Цикл измеряется от подачи заявки до окончательного решения.',
+  wfCoverageCaseCycle: 'Цикл измеряется от отправки до окончательного решения.',
 
   wfLimitReadOnly: 'Эта возможность доступна только для чтения и никогда не изменяет рабочую запись.',
 
@@ -53912,7 +53912,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   wfLimitBoundedHistory: 'Анализ ограничен недавними записями и не является полной историей лаборатории.',
 
-  wfLimitTaskEventsAggregate: 'События задачи привязаны к конкретному случаю и не относятся к конкретной задаче. Количество переходов является совокупным.',
+  wfLimitTaskEventsAggregate: 'События задач привязаны к делу и не относятся к конкретной задаче. Количество переходов является совокупным.',
 
   wfLimitBlockedAge: 'Время входа в блок не сохраняется; заблокированный возраст не рассчитывается.',
 
@@ -53926,7 +53926,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   wfLimitRevisionSource: 'Событие проверки не указывает, было ли дело принято или отправлено.',
 
-  wfLimitSubmittedTimestamp: 'Время подачи может отсутствовать в устаревших случаях.',
+  wfLimitSubmittedTimestamp: 'Время отправки может отсутствовать у старых дел.',
 
   wfLimitDecisionTimestamp: 'Время принятия решения/завершения может отсутствовать в устаревших записях.',
 
@@ -53950,7 +53950,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   wfNoData: 'Для этого рабочего процесса данные отсутствуют.',
 
-  wfAskCopilot: 'Спросите второго пилота',
+  wfAskCopilot: 'Спросите Копилота',
 
   wfFlowMeasures: 'Меры очереди и продолжительности',
 
@@ -53966,7 +53966,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   wfCompletedWindow: 'Завершено в окне',
 
-  wfInspections: 'Инспекции',
+  wfInspections: 'Проверки',
 
   wfFailures: 'не удалось',
 
@@ -53974,13 +53974,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   wfIncomingHandoffs: 'Невостребованные передачи',
 
-  wfInspectionsUnit: 'инспекции',
+  wfInspectionsUnit: 'проверки',
 
   wfTaskUnit: 'задача',
 
   wfEdgeUnit: 'край',
 
-  wfActiveCases: 'Активные случаи',
+  wfActiveCases: 'Активные дела',
 
   wfCasesUnit: 'дела',
 
@@ -53990,7 +53990,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   workflow: 'Рабочий процесс',
 
-  wfNoQualityPermission: 'Качественные данные требуют качества чтения.',
+  wfNoQualityPermission: 'Для данных качества требуется разрешение quality.read.',
 
   wfNoEquipmentPermission: 'Данные рабочей ячейки требуют оборудования. Прочтите.',
 
@@ -54040,13 +54040,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   aiRuleDuePassed: 'просрочено · Предупреждение',
 
-  intCadRow: 'Соединители CAD/CAM',
+  intCadRow: 'Коннекторы CAD/CAM',
 
   diagChecks: 'проверки',
 
   diagSniff: 'проверено',
 
-  diagViewer: 'зритель',
+  diagViewer: 'средство просмотра',
 
   diagReviewOnly: 'только обзор',
 
@@ -54116,7 +54116,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ouNoUnits: 'Единицы измерения не определены',
 
-  obTitle: 'Контрольный список для адаптации',
+  obTitle: 'Контрольный список настройки',
 
   obChecklist: 'Контрольный список настройки',
 
@@ -54142,7 +54142,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   gsTitle: 'Глобальный поиск',
 
-  gsSearch: 'Поиск случаев, клиентов и участников...',
+  gsSearch: 'Поиск дел, клиентов и участников...',
 
   gsResults: 'Результаты поиска',
 
@@ -54162,7 +54162,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   ouKind: 'Тип устройства',
 
-  posTitle: 'Должность Название',
+  posTitle: 'Название должности',
 
   posCode: 'Код позиции',
 
@@ -54260,7 +54260,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   wiStagesTitle: 'Этапы и задачи',
 
-  wiStagesHint: 'Каждый этап несет в себе одну задачу; действия предназначены только для правопреемников.',
+  wiStagesHint: 'Каждый этап содержит одну задачу; действия доступны только исполнителям.',
 
   wiNoStages: 'Этапы не записаны.',
 
@@ -54326,7 +54326,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   mtPriority: 'Приоритет',
 
-  mtAssignee: 'Правопреемник',
+  mtAssignee: 'Исполнитель',
 
   mtDue: 'Срок',
 
@@ -54368,7 +54368,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   obDesc: 'Каждый элемент вычисляется на основе реального состояния системы (ничего не запрограммировано).',
 
-  obProgressTitle: 'Ход установки',
+  obProgressTitle: 'Ход настройки',
 
   obCount: '{done} из {total} элементов',
 
@@ -54392,7 +54392,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   gsTypeMore: 'Введите не менее 2 символов.',
 
-  gsTotal: '{total} results',
+  gsTotal: 'Результатов: {total}',
 
   gsCaseKind: 'Дело',
 
@@ -54518,11 +54518,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   perm_cases_create: 'Создание дел',
 
-  perm_cases_update: 'Редактировать обращения',
+  perm_cases_update: 'Редактировать дела',
 
-  perm_cases_cancel: 'Отменить заявку',
+  perm_cases_cancel: 'Отменить дело',
 
-  perm_cases_assign: 'Назначить случаи',
+  perm_cases_assign: 'Назначать дела',
 
   perm_cases_export: 'Экспортные ящики',
 
@@ -54532,7 +54532,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   perm_catalog_manage: 'Управление каталогом',
 
-  perm_catalog_retire: 'Удаление элементов каталога из обращения',
+  perm_catalog_retire: 'Выводить позиции каталога из оборота',
 
   perm_catalog_export: 'Экспортный каталог',
 
@@ -54624,9 +54624,9 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   perm_capa_manage: 'Управление записями CAPA',
 
-  perm_inventory_read: 'Посмотреть инвентарь',
+  perm_inventory_read: 'Просмотр инвентаря',
 
-  perm_inventory_item_manage: 'Управление предметами инвентаря',
+  perm_inventory_item_manage: 'Управление позициями инвентаря',
 
   perm_inventory_receive: 'Получить акции',
 
@@ -54636,11 +54636,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   perm_inventory_consume: 'Израсходовать запас',
 
-  perm_inventory_export: 'Экспортный инвентарь',
+  perm_inventory_export: 'Экспорт инвентаря',
 
-  perm_inventory_count_perform: 'Провести инвентаризацию',
+  perm_inventory_count_perform: 'Проводить инвентаризацию',
 
-  perm_inventory_count_approve: 'Утвердить инвентаризацию',
+  perm_inventory_count_approve: 'Утверждать инвентаризацию',
 
   perm_procurement_request: 'Запросить покупку',
 
@@ -54666,27 +54666,27 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   perm_finance_quote: 'Создание цитат',
 
-  perm_finance_invoice_issue: 'Выставлять счета-фактуры',
+  perm_finance_invoice_issue: 'Выставлять счета',
 
   perm_finance_payment_record: 'Рекордные выплаты',
 
   perm_finance_payment_allocate: 'Распределить платежи',
 
-  perm_finance_credit_issue: 'Выпуск кредит-нот',
+  perm_finance_credit_issue: 'Выставлять кредит-ноты',
 
   perm_finance_refund: 'Оформить возврат средств',
 
   perm_finance_export: 'Данные по экспортному финансированию',
 
-  perm_shipping_read: 'Просмотреть поставки',
+  perm_shipping_read: 'Просмотр отгрузок',
 
-  perm_shipping_dispatch: 'Отправка грузов',
+  perm_shipping_dispatch: 'Отправлять отгрузки',
 
   perm_shipping_confirm: 'Подтвердите доставку',
 
   perm_shipping_claim_manage: 'Управление претензиями по доставке',
 
-  perm_shipping_export: 'Экспортные поставки',
+  perm_shipping_export: 'Экспорт отгрузок',
 
   perm_crm_read: 'Просмотр учетных записей клиентов',
 
@@ -54696,7 +54696,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   perm_crm_export: 'Экспортировать счета клиентов',
 
-  perm_support_manage: 'Управление заявками в службу поддержки',
+  perm_support_manage: 'Управление обращениями в поддержку',
 
   perm_support_assign: 'Назначение заявок в службу поддержки',
 
@@ -54712,11 +54712,11 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   perm_automation_disable: 'Отключить автоматизацию',
 
-  perm_automation_approve_gate: 'Утвердить автоматические ворота',
+  perm_automation_approve_gate: 'Утверждать проверки автоматизации',
 
   perm_automation_export: 'Автоматизация экспорта',
 
-  perm_ai_read: 'Просмотреть информацию об искусственном интеллекте',
+  perm_ai_read: 'Просмотр выводов ИИ',
 
   perm_ai_execute: 'Запуск действий ИИ',
 
@@ -54740,7 +54740,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   perm_subscription_view: 'Посмотреть подписку',
 
-  perm_billing_manage: 'Управление платежами',
+  perm_billing_manage: 'Управление выставлением счетов',
 
   perm_saas_read: 'Просмотр операций SaaS',
 
@@ -54812,13 +54812,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   an_state_unavailable: 'Недоступно',
 
-  an_sec_cases: 'Активные случаи',
+  an_sec_cases: 'Активные дела',
 
   an_sec_inspections: 'Недавние проверки (30д)',
 
-  an_sec_shipments: 'Грузы в пути',
+  an_sec_shipments: 'Отгрузки в пути',
 
-  an_sec_financeBranches: 'Финансы по отраслям и валютам',
+  an_sec_financeBranches: 'Финансы по филиалам и валютам',
 
   an_sec_network: 'Сетевой каталог',
 
@@ -54830,17 +54830,17 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   an_sec_cash: 'Денежный прогноз (30 дней)',
 
-  an_note_cases: 'Отслеживается {branches} ветвей; {tasks} открытые задачи (модуль: задачи, снимок).',
+  an_note_cases: 'Отслеживается филиалов: {branches}; открытые задачи: {tasks} (единица: задачи, снимок).',
 
-  an_note_quality: 'Inspections: {inspections}; failed: {failed}; open NCRs: {open} (unit: inspections).',
+  an_note_quality: 'Проверки: {inspections}; неудачные: {failed}; открытые NCR: {open} (единица: проверки).',
 
-  an_note_shipments: 'В пути: {count} (единица измерения: поставки, снимок).',
+  an_note_shipments: 'В пути: {count} (единица: отгрузки, снимок).',
 
   an_note_finance: 'Срезы: {count} (единица измерения: суммы в валюте, не конвертируются).',
 
-  an_note_network: 'Suppliers: {suppliers}; clinics: {clinics} (recorded rows only).',
+  an_note_network: 'Поставщики: {suppliers}; клиники: {clinics} (только записанные строки).',
 
-  an_note_gate: 'Разрешение или ворота области действия.',
+  an_note_gate: 'Требуется разрешение или область действия.',
 
   an_note_enterpriseGate: 'Требуется доступ к делам и задачам.',
 
@@ -54858,23 +54858,23 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
 
   an_rt_branch: 'Филиал',
 
-  dq_rule_taskMissingCompletedAt: 'Выполненная задача без времени выполнения',
+  dq_rule_taskMissingCompletedAt: 'Завершенная задача без времени завершения',
 
   dq_rule_inspectionMissingReason: 'Неудачная проверка без указания причины',
 
-  dq_rule_shipmentMissingProof: 'Доставлено отправление без указания срока доставки',
+  dq_rule_shipmentMissingProof: 'Доставленная отгрузка без времени доставки',
 
-  dq_rule_shipmentInvalidDate: 'Сданный груз без срока передачи',
+  dq_rule_shipmentInvalidDate: 'Срок доставки раньше даты отгрузки',
 
-  dq_rule_materialMissingLot: 'Квитанция без указания лота',
+  dq_rule_materialMissingLot: 'Поступление без указания партии',
 
-  dq_rule_caseMissingBranch: 'Кейс без технологического отделения',
+  dq_rule_caseMissingBranch: 'Дело без филиала обработки',
 
-  dq_rule_caseInvalidDate: 'Срок выполнения до даты создания',
+  dq_rule_caseInvalidDate: 'Срок выполнения раньше даты создания',
 
-  dq_ref_inspection: 'Inspection {ref}',
+  dq_ref_inspection: 'Проверка {ref}',
 
-  dq_ref_movement: 'Movement {ref}',
+  dq_ref_movement: 'Перемещение {ref}',
 
   dq_sev_low: 'Низкий',
 

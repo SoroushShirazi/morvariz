@@ -265,69 +265,75 @@ export function ProductionControlPage() {
       eyebrow={t.ctEyebrow}
       description={t.ctHint}
       actions={
-        <div className="flex flex-wrap items-center gap-2 text-xs">
+        <div className="flex min-w-0 flex-wrap items-center gap-2 text-xs">
           <Pill tone="info">{activeBranchName}</Pill>
           <Pill tone="info"><span title={data.refreshMode}>{t.ctLive}</span></Pill>
-          <span className="tnum st-mute" dir="ltr">{data.dataSource} · {data.definitionVersion}</span>
+          <span className="tnum min-w-0 break-words st-mute" dir="ltr">{data.dataSource} · {data.definitionVersion}</span>
           {stale ? <Pill tone="warn">{t.ctStale}</Pill> : null}
-          <span className="st-mute">{t.ctUpdated}: {formatDateTime(data.generatedAtUtc, lang)}</span>
+          <span className="tnum st-mute">{t.ctUpdated}: {formatDateTime(data.generatedAtUtc, lang)}</span>
           <Button type="button" variant="secondary" size="sm" onClick={() => overview.refresh()} className="min-h-[44px]">
             {t.ctRefresh}
           </Button>
         </div>
       }
     >
-      <div className="mb-3 flex flex-wrap items-end gap-3 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-3">
+      <div className="mb-3 grid grid-cols-2 gap-2.5 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-3 sm:flex sm:flex-wrap sm:items-end sm:gap-3">
         {fixedBranch ? null : (
-          <Field label={t.ctBranch}>
-            <Select value={branchId} onChange={(e) => selectBranch(e.target.value)}>
-              <option value="">{t.ctAllBranches}</option>
-              {(branchOptions.data ?? []).filter((b) => b.isActive).map((b) => (
-                <option key={b.branchId} value={b.branchId}>{b.name}</option>
-              ))}
+          <div className="col-span-2 min-w-0 sm:col-span-1 sm:w-auto">
+            <Field label={t.ctBranch}>
+              <Select value={branchId} onChange={(e) => selectBranch(e.target.value)} className="sm:w-auto">
+                <option value="">{t.ctAllBranches}</option>
+                {(branchOptions.data ?? []).filter((b) => b.isActive).map((b) => (
+                  <option key={b.branchId} value={b.branchId}>{b.name}</option>
+                ))}
+              </Select>
+            </Field>
+          </div>
+        )}
+        <div className="min-w-0 sm:w-auto">
+          <Field label={t.ctPeriod}>
+            <Select value={periodDays} onChange={(e) => { setPeriodDays(Number(e.target.value)); setPage(1); }} className="sm:w-auto">
+              <option value={7}>{t.ctDays7}</option>
+              <option value={30}>{t.ctDays30}</option>
+              <option value={90}>{t.ctDays90}</option>
             </Select>
           </Field>
-        )}
-        <Field label={t.ctPeriod}>
-          <Select value={periodDays} onChange={(e) => { setPeriodDays(Number(e.target.value)); setPage(1); }}>
-            <option value={7}>{t.ctDays7}</option>
-            <option value={30}>{t.ctDays30}</option>
-            <option value={90}>{t.ctDays90}</option>
-          </Select>
-        </Field>
-        <Field label={t.ctDueSoon}>
-          <Select value={dueSoonDays} onChange={(e) => { setDueSoonDays(Number(e.target.value)); setPage(1); }}>
-            <option value={3}>{t.ctDays3}</option>
-            <option value={7}>{t.ctDays7}</option>
-            <option value={14}>{t.ctDays14}</option>
-          </Select>
-        </Field>
-        <div className="ms-auto text-xs st-mute">
-          <p>{t.ctSourceLive}</p>
-          <p>{t.ctDefinitionVersion}: {data.definitionVersion} · {data.timeZone}</p>
+        </div>
+        <div className="min-w-0 sm:w-auto">
+          <Field label={t.ctDueSoon}>
+            <Select value={dueSoonDays} onChange={(e) => { setDueSoonDays(Number(e.target.value)); setPage(1); }} className="sm:w-auto">
+              <option value={3}>{t.ctDays3}</option>
+              <option value={7}>{t.ctDays7}</option>
+              <option value={14}>{t.ctDays14}</option>
+            </Select>
+          </Field>
+        </div>
+        <div className="col-span-2 min-w-0 text-xs st-mute sm:col-span-1 sm:ms-auto">
+          <p className="break-words">{t.ctSourceLive}</p>
+          <p className="break-words">{t.ctDefinitionVersion}: {data.definitionVersion} · {data.timeZone}</p>
         </div>
       </div>
 
       {actionError ? <div className="mb-3"><ErrorBox error={actionError} /></div> : null}
       {overview.error ? <div className="mb-3"><ErrorBox error={overview.error} onRetry={overview.refresh} /></div> : null}
 
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
         {cardMetrics.map((metric) => {
           const target = cardDrill(metric);
           return (
           <button key={metric.key} type="button" onClick={() => openDrill(target)}
             aria-pressed={drill === target}
-            className={`min-h-[44px] rounded-[var(--r-md)] border bg-[var(--surface)] p-3 text-start shadow-[var(--shadow-1)] transition-[border-color,box-shadow,transform,background-color] duration-[var(--dur-std)] ease-[var(--ease-out)] motion-safe:hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-[var(--shadow-2)] ${
+            className={`flex min-h-[44px] w-full min-w-0 flex-col rounded-[var(--r-md)] border bg-[var(--surface)] p-3 text-start shadow-[var(--shadow-1)] transition-[border-color,box-shadow,transform,background-color] duration-[var(--dur-std)] ease-[var(--ease-out)] motion-safe:hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-[var(--shadow-2)] ${
               drill === target
                 ? 'border-[var(--accent)] bg-[var(--accent-soft)] ring-1 ring-[var(--accent)]'
                 : 'border-[var(--border)]'
             }`}>
-            <span className="flex items-baseline justify-between gap-2">
-              <span className="text-xs st-mute">{metricLabel(t, metric)}</span>
-              <span className="tnum text-2xl font-semibold tabular-nums">{formatCount(metric.value, lang)}</span>
+            <span className="flex w-full items-start justify-between gap-2">
+              <span className="min-w-0 break-words text-xs leading-snug st-mute">{metricLabel(t, metric)}</span>
+              <span className="tnum shrink-0 text-2xl font-semibold leading-none tabular-nums">{formatCount(metric.value, lang)}</span>
             </span>
-            <span className="mt-1 line-clamp-2 block text-[0.7rem] st-faint">{metricDefinition(t, metric)}</span>
-            <span className="mt-1 block text-[0.7rem] st-faint">
+            <span className="mt-1 line-clamp-2 block break-words text-xs st-faint">{metricDefinition(t, metric)}</span>
+            <span className="mt-1 block break-words text-xs st-faint">
               {metric.unit === 'tasks' ? t.ctUnitTasks
                 : metric.unit === 'cases' ? t.ctUnitCases
                   : t.ctUnitHolds} · {t.ctAsOf} {formatDateOnly(data.scope.businessDate, lang)}
@@ -360,7 +366,7 @@ export function ProductionControlPage() {
                       <span className="block h-full rounded bg-[var(--accent)]"
                         style={{ width: `${totalOpenAll(row.total) === 0 ? 0 : Math.round((row.count / totalOpenAll(row.total)) * 100)}%` }} />
                     </span>
-                    <span className="mt-1 block text-[0.7rem] st-faint">
+                    <span className="tnum mt-1 block text-xs st-faint">
                       {t.ctM_work_overdue}: {formatCount(row.overdue, lang)} · {t.ctM_work_unassigned}: {formatCount(row.unassigned, lang)} · {t.ctAge}: {formatCount(row.oldestAgeDays, lang)}
                     </span>
                   </button>
@@ -378,10 +384,10 @@ export function ProductionControlPage() {
                 {data.queues.map((q) => (
                   <li key={q.membershipId ?? 'unassigned'}
                     className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-1">
-                    <span className="truncate">
+                    <span className="min-w-0 break-words">
                       {q.membershipId ? nameById.get(q.membershipId) ?? q.membershipId.slice(0, 8) : t.ctQueueUnassigned}
                     </span>
-                    <span className="text-xs st-mute tabular-nums">
+                    <span className="tnum min-w-0 break-words text-xs st-mute tabular-nums">
                       {formatCount(q.total, lang)} · {t.ctM_work_overdue}: {formatCount(q.overdue, lang)} · {t.ctM_work_blocked}: {formatCount(q.blocked, lang)} · {t.ctAge}: {formatCount(q.oldestAgeDays, lang)}
                     </span>
                   </li>
@@ -395,8 +401,8 @@ export function ProductionControlPage() {
               <ul className="flex flex-col gap-1 text-sm">
                 {data.dataQuality.codes.map((code) => (
                   <li key={code} className="flex items-center justify-between gap-2">
-                    <span>{qualityLabel(t, code)}</span>
-                    <span className="tabular-nums">{formatCount(qualityCount(data.dataQuality, code), lang)}</span>
+                    <span className="min-w-0 break-words">{qualityLabel(t, code)}</span>
+                    <span className="tnum shrink-0 tabular-nums">{formatCount(qualityCount(data.dataQuality, code), lang)}</span>
                   </li>
                 ))}
               </ul>
@@ -409,15 +415,17 @@ export function ProductionControlPage() {
         <Section title={t.ctTrend} hint={t.ctTrendHint}>
           {data.trend.length === 0 ? <Empty>{t.ctNoItems}</Empty> : (
             <>
-              <div role="img" aria-label={`${t.ctTrend}: ${t.ctTrendCompleted}`}
-                className="flex h-20 items-end gap-[2px]">
-                {data.trend.map((point) => (
-                  <div key={point.date} className="min-w-[3px] flex-1 rounded-t bg-[var(--accent)]"
-                    style={{ height: `${Math.max(point.completedTasks > 0 ? 6 : 1, Math.round((point.completedTasks / trendMax) * 100))}%` }}
-                    title={`${formatDateOnly(point.date, lang)}: ${t.ctTrendCompleted} ${formatCount(point.completedTasks, lang)} · ${t.ctTrendAccepted} ${formatCount(point.acceptedCases, lang)}`} />
-                ))}
+              <div tabIndex={0} role="region" aria-label={t.ctTrend} className="overflow-x-auto pb-1">
+                <div role="img" aria-label={`${t.ctTrend}: ${t.ctTrendCompleted}`}
+                  className="flex h-20 min-w-full items-end gap-[2px]">
+                  {data.trend.map((point) => (
+                    <div key={point.date} className="min-w-[3px] flex-1 rounded-t bg-[var(--accent)]"
+                      style={{ height: `${Math.max(point.completedTasks > 0 ? 6 : 1, Math.round((point.completedTasks / trendMax) * 100))}%` }}
+                      title={`${formatDateOnly(point.date, lang)}: ${t.ctTrendCompleted} ${formatCount(point.completedTasks, lang)} · ${t.ctTrendAccepted} ${formatCount(point.acceptedCases, lang)}`} />
+                  ))}
+                </div>
               </div>
-              <div className="mt-1 flex justify-between text-[0.7rem] st-faint">
+              <div className="tnum mt-1 flex flex-wrap justify-between gap-x-2 gap-y-0.5 text-xs st-faint">
                 <span>{data.trend[0] ? formatDateOnly(data.trend[0].date, lang) : ''}</span>
                 <span>{t.ctTrendCompleted}: {formatCount(data.trend.reduce((sum, p) => sum + p.completedTasks, 0), lang)}</span>
                 <span>{data.trend[data.trend.length - 1] ? formatDateOnly(data.trend[data.trend.length - 1].date, lang) : ''}</span>
@@ -468,8 +476,8 @@ export function ProductionControlPage() {
                       ))}
                     </div>
                   </div>
-                  <p className="mt-1 text-xs st-mute">{item.taskTitle}</p>
-                  <p className="mt-1 text-[0.7rem] st-faint">
+                  <p className="mt-1 break-words text-xs st-mute">{item.taskTitle}</p>
+                  <p className="tnum mt-1 break-words text-xs st-faint">
                     {t.ctDue}: {dueText(t, lang, item.dueDate)} · {t.ctStatus}: {statusLabel(t, item.status)}
                     {' · '}{t.ctAssignee}: {item.assignedMembershipId
                       ? nameById.get(item.assignedMembershipId) ?? item.assignedMembershipId.slice(0, 8)
@@ -492,7 +500,7 @@ export function ProductionControlPage() {
                     ) : <span className="st-mute">{b.scopeKind}</span>}
                     <span className="tnum text-xs st-mute tabular-nums" title={t.ctHoldAge}>{formatCount(b.ageDays, lang)}</span>
                   </div>
-                  <p className="mt-0.5 text-xs st-mute">{b.reason}</p>
+                  <p className="mt-0.5 break-words text-xs st-mute">{b.reason}</p>
                 </li>
               ))}
             </ul>
@@ -540,16 +548,16 @@ export function ProductionControlPage() {
           {data.recent.length === 0 ? <Empty>{t.ctNoRecent}</Empty> : (
             <ul className="flex flex-col gap-1.5 text-sm">
               {data.recent.map((r, i) => (
-                <li key={`${r.kind}-${r.caseNumber}-${i}`} className="flex items-start justify-between gap-2 border-b border-[var(--border)] pb-1">
+                <li key={`${r.kind}-${r.caseNumber}-${i}`} className="flex flex-col gap-0.5 border-b border-[var(--border)] pb-1 sm:flex-row sm:items-start sm:justify-between sm:gap-2">
                   <div className="min-w-0">
-                    <p className="truncate">{r.title ?? (r.kind === 'case.accepted' ? `+ ${r.caseNumber}` : r.kind)}</p>
+                    <p className="break-words sm:truncate">{r.title ?? (r.kind === 'case.accepted' ? `+ ${r.caseNumber}` : r.kind)}</p>
                     {r.caseId ? (
                       <Link to={`/org/${orgId}/cases/${r.caseId}`} className="text-xs underline st-mute">
                         {r.caseNumber}
                       </Link>
                     ) : null}
                   </div>
-                  <span className="whitespace-nowrap text-[0.7rem] st-faint">{formatDateTime(r.atUtc, lang)}</span>
+                  <span className="tnum shrink-0 text-xs st-faint sm:whitespace-nowrap sm:text-[0.7rem]">{formatDateTime(r.atUtc, lang)}</span>
                 </li>
               ))}
             </ul>
@@ -573,18 +581,19 @@ export function ProductionControlPage() {
                   <span className="tnum tabular-nums">{formatCount(drillTotal, lang)}</span> · {t.ctDefinitionVersion} {data.definitionVersion}
                 </p>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-1.5">
                 {!isBlockerDrill ? (
                   <>
                     <Button type="button" variant="secondary" size="sm" disabled={exporting || !canExport}
                       title={!canExport ? t.ctNoAccess : undefined}
                       aria-describedby={!canExport ? 'ct-export-denied' : undefined}
+                      className="min-h-[44px]"
                       onClick={() => void exportView()}>
                       <Download aria-hidden className="h-4 w-4" />
                       {exporting ? t.ctExporting : t.ctExport}
                     </Button>
                     {!canExport ? (
-                      <span id="ct-export-denied" className="max-w-[12rem] text-xs st-mute">{t.ctNoAccess}</span>
+                      <span id="ct-export-denied" className="min-w-0 max-w-full text-xs st-mute sm:max-w-[12rem]">{t.ctNoAccess}</span>
                     ) : null}
                   </>
                 ) : null}

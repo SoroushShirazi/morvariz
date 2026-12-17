@@ -259,7 +259,7 @@ export function ProductionExecutionPage() {
 
   return (
     <Page title={t.exTitle} eyebrow={t.exEyebrow} description={t.exDescription}
-      actions={<Link className="text-sm font-semibold text-[var(--accent-ink)] underline" to={`/org/${id}/control-tower`}>{t.exControlTower}</Link>}
+      actions={<Link className="text-sm font-semibold text-[var(--accent-ink)] underline max-[1279px]:inline-flex max-[1279px]:min-h-[44px] max-[1279px]:items-center" to={`/org/${id}/control-tower`}>{t.exControlTower}</Link>}
     >
       <div className="flex flex-col gap-4">
         <div role="tablist" aria-label={t.exTitle} className="inline-flex max-w-full flex-wrap gap-1 self-start rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-1 shadow-[var(--shadow-1)]"
@@ -337,11 +337,11 @@ function OverviewTab({ overview, exceptions, onOpen }: {
                 <li key={`${row.taskId}-${row.dimension}-${i}`}>
                   <button type="button" onClick={() => onOpen(row.taskId)}
                     className="min-h-[44px] w-full rounded-[var(--r-sm)] border border-[var(--border)] px-2.5 py-2 text-start text-sm hover:border-[var(--accent)]">
-                    <span className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-semibold">{row.caseNumber} · {row.taskTitle}</span>
+                    <span className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                      <span className="min-w-0 break-words font-semibold">{row.caseNumber} · {row.taskTitle}</span>
                       <Pill tone={row.status === 'Blocked' ? 'err' : 'info'}>{dimensionLabel(t, row.dimension)}</Pill>
                     </span>
-                    <span className="mt-1 block text-xs st-mute">{row.summary}</span>
+                    <span className="mt-1 block break-words text-xs st-mute">{row.summary}</span>
                     <span className="mt-1 block text-xs st-faint">{row.sourceDomain}</span>
                   </button>
                 </li>
@@ -378,7 +378,7 @@ function QueueTab({ queue, title, onOpen, page, onPage, size, onSize }: {
               <button type="button" onClick={() => onOpen(row.taskId)}
                 className="min-h-[44px] w-full rounded-[var(--r-sm)] border border-[var(--border)] px-2.5 py-2 text-start text-sm hover:border-[var(--accent)]">
                 <span className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="min-w-0">
+                  <span className="min-w-0 break-words">
                     <span className="font-semibold">{row.caseNumber} · {row.taskTitle}</span>
                     <span className="block text-xs st-faint">
                       <StatusText code={row.taskStatus} />{row.dueDate ? ` · ${row.dueDate}` : ''}{row.workcellName ? ` · ${row.workcellName}` : ''}
@@ -423,13 +423,13 @@ function BlockersTab({ exceptions, onOpen }: {
               <button type="button" onClick={() => onOpen(row.taskId)}
                 className="min-h-[44px] w-full rounded-[var(--r-sm)] border border-[var(--border)] px-2.5 py-2 text-start text-sm hover:border-[var(--accent)]">
                 <span className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-semibold">{row.caseNumber} · {row.taskTitle}</span>
+                  <span className="min-w-0 break-words font-semibold">{row.caseNumber} · {row.taskTitle}</span>
                   <Pill tone={row.status === 'Blocked' ? 'err' : 'info'}>{dimensionLabel(t, row.dimension)}</Pill>
                 </span>
-                <span className="mt-1 block text-xs st-mute">{row.summary}</span>
+                <span className="mt-1 block break-words text-xs st-mute">{row.summary}</span>
                 <span className="mt-1 flex flex-wrap justify-between gap-2 text-xs st-faint">
-                  <span>{row.sourceDomain}{row.sourceReference ? ` · ${row.sourceReference}` : ''}</span>
-                  <span>{row.requiredAction ?? ''}</span>
+                  <span className="min-w-0 break-words">{row.sourceDomain}{row.sourceReference ? ` · ${row.sourceReference}` : ''}</span>
+                  <span className="min-w-0 break-words">{row.requiredAction ?? ''}</span>
                 </span>
               </button>
             </li>
@@ -478,7 +478,7 @@ function WorkspaceView({ workspace, orgId, stage, headingRef }: {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Pill tone={decisionTone(readiness.decision)}>{decisionLabel(t, readiness.decision)}</Pill>
-          <Link className="text-sm font-semibold text-[var(--accent-ink)] underline" to={`/org/${orgId}/cases/${workspace.caseId}`}>{t.exOpenCase}</Link>
+          <Link className="text-sm font-semibold text-[var(--accent-ink)] underline max-[1279px]:inline-flex max-[1279px]:min-h-[44px] max-[1279px]:items-center" to={`/org/${orgId}/cases/${workspace.caseId}`}>{t.exOpenCase}</Link>
         </div>
       </div>
 
@@ -626,7 +626,7 @@ function WorkspaceView({ workspace, orgId, stage, headingRef }: {
 
       <Section title={t.exOperations} hint={t.exOperationsHint}>
         {workspace.operations.length === 0 ? <p className="text-sm st-mute">{t.exNoOperations}</p> : (
-          <div tabIndex={0} className="table-scroll">
+          <div tabIndex={0} role="region" aria-label={t.exOperations} className="table-scroll">
             <table className="w-full min-w-[34rem] text-sm">
               <thead><tr className="text-xs st-mute"><th scope="col" className="p-2 text-start">{t.docColType}</th><th scope="col" className="p-2 text-start">{t.status}</th><th scope="col" className="p-2 text-start">{t.exDimEquipment}</th><th scope="col" className="p-2 text-start">{t.exDimOperator}</th><th scope="col" className="p-2 text-start">{t.docRunsStarted}</th><th scope="col" className="p-2 text-start">{t.docRunsCompleted}</th><th scope="col" className="p-2 text-start">{t.movements}</th></tr></thead>
               <tbody>
@@ -650,12 +650,12 @@ function WorkspaceView({ workspace, orgId, stage, headingRef }: {
       <div className="grid gap-4 lg:grid-cols-2">
         <Section title={t.exChecklist} hint={t.exChecklistHint}>
           {workspace.checklist.length === 0 ? <p className="text-sm st-mute">{t.exNoChecklist}</p> : (
-            <ul className="flex flex-col gap-1 text-sm">{workspace.checklist.map((c) => <li key={c.itemId} className="flex items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] px-2.5 py-2"><span>{c.text}</span><Pill tone={c.isDone ? 'ok' : 'warn'}>{c.isDone ? <StatusText code="Done" /> : <StatusText code="Open" />}</Pill></li>)}</ul>
+            <ul className="flex flex-col gap-1 text-sm">{workspace.checklist.map((c) => <li key={c.itemId} className="flex items-start justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] px-2.5 py-2"><span className="min-w-0 break-words">{c.text}</span><span className="shrink-0"><Pill tone={c.isDone ? 'ok' : 'warn'}>{c.isDone ? <StatusText code="Done" /> : <StatusText code="Open" />}</Pill></span></li>)}</ul>
           )}
         </Section>
         <Section title={t.exDependencies} hint={t.exDependenciesHint}>
           {workspace.dependencies.length === 0 ? <p className="text-sm st-mute">{t.exNoDependencies}</p> : (
-            <ul className="flex flex-col gap-1 text-sm">{workspace.dependencies.map((d) => <li key={d.taskId} className="flex items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] px-2.5 py-2"><span>{d.title ?? d.taskId}</span><Pill tone={d.isComplete ? 'ok' : 'err'}>{d.status ? <StatusText code={d.status} /> : t.exUnknown}</Pill></li>)}</ul>
+            <ul className="flex flex-col gap-1 text-sm">{workspace.dependencies.map((d) => <li key={d.taskId} className="flex items-start justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] px-2.5 py-2"><span className="min-w-0 break-words">{d.title ?? d.taskId}</span><span className="shrink-0"><Pill tone={d.isComplete ? 'ok' : 'err'}>{d.status ? <StatusText code={d.status} /> : t.exUnknown}</Pill></span></li>)}</ul>
           )}
         </Section>
       </div>

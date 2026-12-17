@@ -74,12 +74,12 @@ function PillSelect({ label, value, onChange, active, children }: {
   children: ReactNode;
 }) {
   return (
-    <span className="relative inline-flex min-w-0 items-center">
+    <span className="relative inline-flex min-w-0 max-w-full items-center">
       <select
         value={value}
         onChange={onChange}
         aria-label={label}
-        className={`h-9 cursor-pointer appearance-none rounded-[var(--r-pill)] border ps-3 pe-7 text-xs font-semibold transition-colors focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)] ${
+        className={`min-h-[44px] max-w-full cursor-pointer appearance-none truncate rounded-[var(--r-pill)] border ps-3 pe-7 text-xs font-semibold transition-colors focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)] xl:min-h-0 xl:h-9 ${
           active
             ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-ink)]'
             : 'border-[var(--border)] bg-[var(--surface-tint)] text-[var(--ink-2)] hover:border-[var(--accent)] hover:text-[var(--ink)]'
@@ -93,7 +93,7 @@ function PillSelect({ label, value, onChange, active, children }: {
 }
 
 function pillToggleClass(active: boolean): string {
-  return `inline-flex h-9 items-center gap-1.5 rounded-[var(--r-pill)] border px-3 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)] ${
+  return `inline-flex min-h-[44px] max-w-full items-center gap-1.5 rounded-[var(--r-pill)] border px-3 py-1.5 text-start text-xs font-semibold leading-snug transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)] sm:py-0 xl:min-h-0 xl:h-9 ${
     active
       ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-ink)]'
       : 'border-[var(--border)] bg-[var(--surface-tint)] text-[var(--ink-2)] hover:border-[var(--accent)] hover:text-[var(--ink)]'
@@ -113,7 +113,7 @@ function DeskPager({ page, pages, size, prevLabel, nextLabel, sizeLabel, onPrev,
   onSize: (next: number) => void;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-2 py-1.5 shadow-[var(--shadow-1)]">
+    <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-2 py-2 shadow-[var(--shadow-1)] sm:py-1.5">
       <ConsoleButton
         variant="secondary"
         size="sm"
@@ -121,11 +121,11 @@ function DeskPager({ page, pages, size, prevLabel, nextLabel, sizeLabel, onPrev,
         onClick={onPrev}
         aria-label={prevLabel}
         title={prevLabel}
-        className="rounded-full !min-w-[36px] !px-0"
+        className="order-1 rounded-full !min-h-[44px] !min-w-[44px] !px-0 sm:order-none"
       >
         <BackArrow />
       </ConsoleButton>
-      <div className="tnum flex flex-wrap items-center justify-center gap-2 text-xs st-mute">
+      <div className="tnum order-2 flex min-w-0 flex-1 flex-wrap items-center justify-center gap-2 text-xs st-mute sm:order-none">
         <span className="rounded-full bg-[var(--surface-tint)] px-2.5 py-1 font-semibold text-[var(--ink)]">
           {page} / {pages}
         </span>
@@ -135,7 +135,7 @@ function DeskPager({ page, pages, size, prevLabel, nextLabel, sizeLabel, onPrev,
             value={String(size)}
             onChange={(e) => onSize(Number(e.target.value))}
             aria-label={sizeLabel}
-            className="!min-h-[32px] !w-auto !rounded-full !border-[var(--border)] !bg-[var(--bg)] !px-2.5 !py-1 text-xs"
+            className="!min-h-[44px] !w-auto !rounded-full !border-[var(--border)] !bg-[var(--bg)] !px-2.5 !py-1 text-xs xl:!min-h-[32px]"
           >
             {PAGE_SIZES.map((s) => (
               <option key={s} value={s}>{s}</option>
@@ -150,7 +150,7 @@ function DeskPager({ page, pages, size, prevLabel, nextLabel, sizeLabel, onPrev,
         onClick={onNext}
         aria-label={nextLabel}
         title={nextLabel}
-        className="rounded-full !min-w-[36px] !px-0"
+        className="order-3 rounded-full !min-h-[44px] !min-w-[44px] !px-0 sm:order-none"
       >
         <FwdArrow />
       </ConsoleButton>
@@ -369,11 +369,11 @@ export function DeskPage() {
           ].map((m) => (
             <div
               key={m.to}
-              className="group relative overflow-hidden rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-3.5 shadow-[var(--shadow-1)] transition hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-[var(--shadow-2)]"
+              className="group relative min-w-0 overflow-hidden rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-1)] transition motion-safe:hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-[var(--shadow-2)] sm:p-3.5"
             >
               <span aria-hidden className={`absolute inset-y-0 start-0 w-[3px] ${m.accent}`} />
-              <p className="tnum font-display text-2xl font-bold leading-none">{m.count ?? '—'}</p>
-              <p className="mt-1.5 text-xs font-semibold st-mute">
+              <p className="tnum whitespace-nowrap font-display text-2xl font-bold leading-none">{m.count ?? '—'}</p>
+              <p className="mt-1.5 break-words text-xs font-semibold leading-snug st-mute">
                 <Link to={m.to} className="after:absolute after:inset-0 hover:text-[var(--accent-ink)]">
                   {m.label}
                 </Link>
@@ -392,7 +392,7 @@ export function DeskPage() {
               commit(1, undefined, { q });
             }}
           >
-            <span className="relative min-w-[12rem] flex-1">
+            <span className="relative min-w-0 basis-full sm:min-w-[12rem] sm:flex-1">
               <Search aria-hidden className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 st-faint" />
               <input
                 value={q}
@@ -400,7 +400,7 @@ export function DeskPage() {
                 placeholder={`${t.search}…`}
                 aria-label={t.search}
                 maxLength={100}
-                className="h-10 w-full rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--bg)] ps-9 pe-9 text-sm text-[var(--ink)] shadow-[var(--shadow-1)] placeholder:text-[var(--ink-3)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)]"
+                className="h-11 w-full rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--bg)] ps-9 pe-11 text-sm text-[var(--ink)] shadow-[var(--shadow-1)] placeholder:text-[var(--ink-3)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)] xl:h-10 sm:pe-9"
               />
               {q ? (
                 <button
@@ -410,7 +410,7 @@ export function DeskPage() {
                     setQ('');
                     commit(1, undefined, { q: '' });
                   }}
-                  className="absolute end-1 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full st-mute transition-colors hover:bg-[var(--surface-tint)] hover:text-[var(--ink)]"
+                  className="absolute end-0.5 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full st-mute transition-colors hover:bg-[var(--surface-tint)] hover:text-[var(--ink)] sm:end-1 xl:h-8 xl:w-8"
                 >
                   <X aria-hidden className="size-4" />
                 </button>
@@ -506,7 +506,7 @@ export function DeskPage() {
             >
               {t.overdue}
             </button>
-            <span className="tnum ms-auto rounded-[var(--r-pill)] bg-[var(--surface-tint)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-2)]">
+            <span className="tnum ms-auto shrink-0 whitespace-nowrap rounded-[var(--r-pill)] bg-[var(--surface-tint)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-2)]">
               {desk.data?.total ?? '—'}
             </span>
           </div>
@@ -575,13 +575,15 @@ export function DeskPage() {
                     <article className="group relative flex h-full flex-col gap-2.5 overflow-hidden rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-3.5 text-sm shadow-[var(--shadow-1)] transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-[var(--shadow-2)]">
                       <span aria-hidden className={`absolute inset-x-0 top-0 h-[3px] ${deskAccent(k.status)}`} />
                       <div className="flex items-start justify-between gap-2">
-                        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-                          <span className="inline-flex min-h-[1.5rem] items-center rounded-[var(--r-pill)] bg-[var(--surface-tint)] px-2 text-[0.6875rem] font-semibold text-[var(--ink-2)]">
+                        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+                          <span className="inline-flex min-h-[1.5rem] max-w-full items-center break-words rounded-[var(--r-pill)] bg-[var(--surface-tint)] px-2 py-0.5 text-[0.6875rem] font-semibold leading-snug text-[var(--ink-2)]">
                             {categoryLabel(k.category)}
                           </span>
                           {k.priority === 'Rush' ? <Pill tone="warn">{t.rush}</Pill> : null}
                         </div>
-                        <Pill tone={statusTone(k.status)}><StatusText code={k.status} /></Pill>
+                        <span className="shrink-0">
+                          <Pill tone={statusTone(k.status)}><StatusText code={k.status} /></Pill>
+                        </span>
                       </div>
                       <Link
                         to={`/org/${orgId}/cases/${k.caseId}`}
@@ -594,7 +596,7 @@ export function DeskPage() {
                           <p className="mt-1 line-clamp-2 text-xs st-faint">{k.description}</p>
                         ) : null}
                       </Link>
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.6875rem] st-faint">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs st-faint">
                         {k.dueDate ? (
                           <span className="tnum inline-flex min-h-[1.5rem] items-center gap-1 rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--bg)] px-2 font-semibold text-[var(--ink-2)]">
                             <CalendarDays aria-hidden className="size-3" />
@@ -610,13 +612,13 @@ export function DeskPage() {
                       <dl className="tnum grid grid-cols-2 gap-2 rounded-[var(--r-sm)] bg-[var(--surface-tint)] px-2.5 py-2 text-[0.6875rem]">
                         <div className="min-w-0">
                           <dt className="st-faint">{t.responseTime}</dt>
-                          <dd className="truncate font-semibold text-[var(--ink-2)]">
+                          <dd className="break-words font-semibold text-[var(--ink-2)]">
                             {k.firstResponseAtUtc ? duration(k.createdAtUtc, k.firstResponseAtUtc) : '—'}
                           </dd>
                         </div>
                         <div className="min-w-0">
                           <dt className="st-faint">{t.resolutionTime}</dt>
-                          <dd className="truncate font-semibold text-[var(--ink-2)]">
+                          <dd className="break-words font-semibold text-[var(--ink-2)]">
                             {k.resolvedAtUtc || k.closedAtUtc
                               ? duration(k.firstResponseAtUtc ?? k.createdAtUtc, k.resolvedAtUtc ?? k.closedAtUtc)
                               : '—'}
@@ -633,7 +635,7 @@ export function DeskPage() {
                           value={k.ownerMembershipId ?? ''}
                           onChange={(e) => void assign(k.ticketId, e.target.value, desk.refresh)}
                           aria-label={`${t.ticketOwner}: ${k.title}`}
-                          className="!min-h-[32px] !w-auto !max-w-[150px] !rounded-full !border-[var(--border)] !bg-[var(--bg)] !px-2 !py-1 text-xs"
+                          className="!min-h-[44px] !w-auto !max-w-[55%] !rounded-full !border-[var(--border)] !bg-[var(--bg)] !px-2 !py-1 text-xs xl:!min-h-[32px] sm:!max-w-[150px]"
                         >
                           <option value="">{t.unassigned}</option>
                           {k.ownerMembershipId && !(roster.data ?? []).some((m) => m.membershipId === k.ownerMembershipId) ? (

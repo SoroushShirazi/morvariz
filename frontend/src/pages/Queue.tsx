@@ -111,12 +111,12 @@ function PillSelect({ label, value, onChange, active, children }: {
   children: ReactNode;
 }) {
   return (
-    <span className="relative inline-flex min-w-0 items-center">
+    <span className="relative inline-flex min-w-0 max-w-full items-center">
       <select
         value={value}
         onChange={onChange}
         aria-label={label}
-        className={`h-9 cursor-pointer appearance-none rounded-[var(--r-pill)] border ps-3 pe-7 text-xs font-semibold transition-colors focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)] ${
+        className={`min-h-[44px] max-w-full cursor-pointer appearance-none truncate rounded-[var(--r-pill)] border ps-3 pe-7 text-xs font-semibold transition-colors focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)] xl:min-h-0 xl:h-9 ${
           active
             ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-ink)]'
             : 'border-[var(--border)] bg-[var(--surface-tint)] text-[var(--ink-2)] hover:border-[var(--accent)] hover:text-[var(--ink)]'
@@ -131,7 +131,7 @@ function PillSelect({ label, value, onChange, active, children }: {
 
 /** Toggle pill (boolean filters) sharing the pill-select silhouette. */
 function pillToggleClass(active: boolean): string {
-  return `inline-flex h-9 items-center gap-1.5 rounded-[var(--r-pill)] border px-3 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)] ${
+  return `inline-flex min-h-[44px] max-w-full items-center gap-1.5 rounded-[var(--r-pill)] border px-3 py-1.5 text-start text-xs font-semibold leading-snug transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)] sm:py-0 xl:min-h-0 xl:h-9 ${
     active
       ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-ink)]'
       : 'border-[var(--border)] bg-[var(--surface-tint)] text-[var(--ink-2)] hover:border-[var(--accent)] hover:text-[var(--ink)]'
@@ -152,7 +152,7 @@ function QueuePager({ page, pages, size, prevLabel, nextLabel, sizeLabel, onPrev
   extra?: ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-2 py-1.5 shadow-[var(--shadow-1)]">
+    <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-2 py-2 shadow-[var(--shadow-1)] sm:py-1.5">
       <ConsoleButton
         variant="secondary"
         size="sm"
@@ -160,22 +160,21 @@ function QueuePager({ page, pages, size, prevLabel, nextLabel, sizeLabel, onPrev
         onClick={onPrev}
         aria-label={prevLabel}
         title={prevLabel}
-        className="rounded-full !min-w-[36px] !px-0"
+        className="order-1 rounded-full !min-h-[44px] !min-w-[44px] !px-0 sm:order-none"
       >
         <BackArrow />
       </ConsoleButton>
-      <div className="tnum flex flex-wrap items-center justify-center gap-2 text-xs st-mute">
+      <div className="tnum order-2 flex min-w-0 flex-1 flex-wrap items-center justify-center gap-2 text-xs st-mute sm:order-none">
         <span className="rounded-full bg-[var(--surface-tint)] px-2.5 py-1 font-semibold text-[var(--ink)]">
           {page} / {pages}
         </span>
-        {extra}
         <label className="flex items-center gap-1">
           <span className="sr-only">{sizeLabel}</span>
           <Select
             value={String(size)}
             onChange={(e) => onSize(Number(e.target.value))}
             aria-label={sizeLabel}
-            className="!min-h-[32px] !w-auto !rounded-full !border-[var(--border)] !bg-[var(--bg)] !px-2.5 !py-1 text-xs"
+            className="!min-h-[44px] !w-auto !rounded-full !border-[var(--border)] !bg-[var(--bg)] !px-2.5 !py-1 text-xs xl:!min-h-[32px]"
           >
             {PAGE_SIZES.map((s) => (
               <option key={s} value={s}>{s}</option>
@@ -183,6 +182,9 @@ function QueuePager({ page, pages, size, prevLabel, nextLabel, sizeLabel, onPrev
           </Select>
         </label>
       </div>
+      {extra ? (
+        <div className="order-4 flex w-full justify-center sm:order-none sm:w-auto">{extra}</div>
+      ) : null}
       <ConsoleButton
         variant="secondary"
         size="sm"
@@ -190,7 +192,7 @@ function QueuePager({ page, pages, size, prevLabel, nextLabel, sizeLabel, onPrev
         onClick={onNext}
         aria-label={nextLabel}
         title={nextLabel}
-        className="rounded-full !min-w-[36px] !px-0"
+        className="order-3 rounded-full !min-h-[44px] !min-w-[44px] !px-0 sm:order-none"
       >
         <FwdArrow />
       </ConsoleButton>
@@ -818,7 +820,7 @@ export function QueuePage() {
             />
             <form
               role="search"
-              className="relative min-w-[12rem] flex-1"
+              className="relative min-w-0 basis-full sm:min-w-[12rem] sm:flex-1"
               onSubmit={(e) => {
                 e.preventDefault();
                 if (view === 'cases') commitSearch(qDraft);
@@ -832,14 +834,14 @@ export function QueuePage() {
                 placeholder={`${t.search}…`}
                 aria-label={t.search}
                 maxLength={100}
-                className="h-10 w-full rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--bg)] ps-9 pe-9 text-sm text-[var(--ink)] shadow-[var(--shadow-1)] placeholder:text-[var(--ink-3)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)]"
+                className="h-11 w-full rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--bg)] ps-9 pe-11 text-sm text-[var(--ink)] shadow-[var(--shadow-1)] placeholder:text-[var(--ink-3)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)] xl:h-10 sm:pe-9"
               />
               {searchValue ? (
                 <button
                   type="button"
                   onClick={clearSearch}
                   aria-label={t.clearFilters}
-                  className="absolute end-1 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full st-mute transition-colors hover:bg-[var(--surface-tint)] hover:text-[var(--ink)]"
+                  className="absolute end-0.5 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full st-mute transition-colors hover:bg-[var(--surface-tint)] hover:text-[var(--ink)] sm:end-1 xl:h-8 xl:w-8"
                 >
                   <X aria-hidden className="size-4" />
                 </button>
@@ -891,7 +893,7 @@ export function QueuePage() {
                     <option key={s} value={s}><StatusText code={s} /></option>
                   ))}
                 </PillSelect>
-                <span className="tnum ms-auto rounded-[var(--r-pill)] bg-[var(--surface-tint)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-2)]">
+                <span className="tnum ms-auto shrink-0 whitespace-nowrap rounded-[var(--r-pill)] bg-[var(--surface-tint)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-2)]">
                   {queue.data?.total ?? '—'}
                 </span>
               </>
@@ -985,7 +987,7 @@ export function QueuePage() {
                   <option value="due">{t.sortDue}</option>
                   <option value="created">{t.sortCreated}</option>
                 </PillSelect>
-                <span className="tnum ms-auto rounded-[var(--r-pill)] bg-[var(--surface-tint)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-2)]">
+                <span className="tnum ms-auto shrink-0 whitespace-nowrap rounded-[var(--r-pill)] bg-[var(--surface-tint)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-2)]">
                   {taskQueue.data?.total ?? '—'}
                 </span>
               </>
@@ -1023,28 +1025,30 @@ export function QueuePage() {
                 <li key={c.caseId}>
                   <Link
                     to={`/org/${orgId}/cases/${c.caseId}`}
-                    className="group relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm shadow-[var(--shadow-1)] transition-[border-color,box-shadow] hover:border-[var(--accent)] hover:shadow-[var(--shadow-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
+                    className="group relative flex min-h-[64px] min-w-0 flex-col gap-2 overflow-hidden rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm shadow-[var(--shadow-1)] transition-[border-color,box-shadow] hover:border-[var(--accent)] hover:shadow-[var(--shadow-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] sm:flex-row sm:items-center sm:gap-3"
                   >
                     <span aria-hidden className={`absolute inset-y-0 start-0 w-[3px] ${caseAccent(c)}`} />
-                    <Avatar name={memberOf(c.assignedMembershipId)} size="md" />
-                    <span className="flex min-w-0 flex-1 flex-col gap-1">
-                      <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                        <span className="tnum truncate font-semibold" title={`${c.caseNumber} · ${c.patientRef}`}>
-                          {c.caseNumber}
+                    <span className="flex min-w-0 items-start gap-3 sm:items-center">
+                      <Avatar name={memberOf(c.assignedMembershipId)} size="md" />
+                      <span className="flex min-w-0 flex-1 flex-col gap-1">
+                        <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                          <span className="tnum break-words font-semibold" title={`${c.caseNumber} · ${c.patientRef}`}>
+                            {c.caseNumber}
+                          </span>
+                          <span className="break-words text-xs st-faint">{c.patientRef}</span>
+                          {c.priority === 'Rush' ? <Pill tone="warn">{t.rush}</Pill> : null}
                         </span>
-                        <span className="truncate text-xs st-faint">{c.patientRef}</span>
-                        {c.priority === 'Rush' ? <Pill tone="warn">{t.rush}</Pill> : null}
-                      </span>
-                      <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs st-faint">
-                        <span className="truncate">{c.clinicName}</span>
-                        <span aria-hidden>·</span>
-                        <span className="tnum">{c.lineCount} {t.caseLines}</span>
-                        <span aria-hidden>·</span>
-                        <span className="truncate">{memberName(c.assignedMembershipId)}</span>
+                        <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs st-faint">
+                          <span className="break-words">{c.clinicName}</span>
+                          <span aria-hidden>·</span>
+                          <span className="tnum">{c.lineCount} {t.caseLines}</span>
+                          <span aria-hidden>·</span>
+                          <span className="break-words">{memberName(c.assignedMembershipId)}</span>
+                        </span>
                       </span>
                     </span>
-                    <span className="flex shrink-0 flex-col items-end gap-1.5">
-                      <span className="flex flex-wrap items-center justify-end gap-1.5">
+                    <span className="flex flex-wrap items-center gap-1.5 sm:shrink-0 sm:flex-col sm:items-end sm:gap-1.5">
+                      <span className="flex flex-wrap items-center gap-1.5">
                         {overdueIds.has(c.caseId) ? <Pill tone="err">{t.overdue}</Pill> : null}
                         <Pill tone={c.status === 'Accepted' ? 'ok' : 'mute'}><StatusText code={c.status} /></Pill>
                       </span>
@@ -1099,7 +1103,7 @@ export function QueuePage() {
           ) : (
             <div className="flex flex-col gap-2.5">
               <div className="flex flex-wrap items-center gap-2">
-                <label className="min-w-0 flex-1">
+                <label className="min-w-0 basis-full sm:flex-1 sm:basis-auto">
                   <span className="sr-only">{t.savedViews}</span>
                   <Select
                     value={activeViewId}
@@ -1180,7 +1184,7 @@ export function QueuePage() {
             {taskQueue.error ? <div className="mb-2"><ErrorBox error={taskQueue.error} onRetry={taskQueue.refresh} /></div> : null}
             {taskQueue.loading ? <p role="status" className="text-xs st-mute">{t.loading}</p> : null}
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2">
-              <label className="flex min-h-[36px] cursor-pointer items-center gap-2 text-xs">
+              <label className="flex min-h-[44px] cursor-pointer items-center gap-2 text-xs">
                 <input
                   type="checkbox"
                   className="h-4 w-4 rounded accent-[var(--accent)]"
@@ -1293,26 +1297,28 @@ export function QueuePage() {
                       </label>
                       <Link
                         to={`/org/${orgId}/cases/${task.caseId}#task-${task.taskId}`}
-                        className="flex min-w-0 flex-1 items-center gap-3 py-2.5 pe-1 text-sm"
+                        className="flex min-w-0 flex-1 flex-col gap-1.5 py-2.5 pe-1 text-sm sm:flex-row sm:items-center sm:gap-3"
                       >
-                        {showMeta ? <Avatar name={memberOf(task.assignedMembershipId)} size="md" /> : null}
-                        <span className="flex min-w-0 flex-1 flex-col gap-1">
-                          <span className="block truncate font-semibold" title={task.title}>{task.title}</span>
-                          {showMeta ? (
-                            <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs st-faint">
-                              <span className="truncate">{memberName(task.assignedMembershipId)}</span>
-                              {task.kind === 'Rework' ? <Pill tone="craft">{t.kindRework}</Pill> : null}
-                              {task.dueDate ? (
-                                <DueChip date={task.dueDate} danger={overdueIds.has(task.caseId)} label={t.dueDate} />
-                              ) : null}
-                              {task.statusNote ? (
-                                <span className="min-w-0 truncate" title={task.statusNote}>{task.statusNote}</span>
-                              ) : null}
-                            </span>
-                          ) : null}
+                        <span className="flex min-w-0 flex-1 items-start gap-2.5 sm:items-center sm:gap-3">
+                          {showMeta ? <Avatar name={memberOf(task.assignedMembershipId)} size="md" /> : null}
+                          <span className="flex min-w-0 flex-1 flex-col gap-1">
+                            <span className="block break-words font-semibold sm:truncate" title={task.title}>{task.title}</span>
+                            {showMeta ? (
+                              <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs st-faint">
+                                <span className="break-words">{memberName(task.assignedMembershipId)}</span>
+                                {task.kind === 'Rework' ? <Pill tone="craft">{t.kindRework}</Pill> : null}
+                                {task.dueDate ? (
+                                  <DueChip date={task.dueDate} danger={overdueIds.has(task.caseId)} label={t.dueDate} />
+                                ) : null}
+                                {task.statusNote ? (
+                                  <span className="min-w-0 break-words" title={task.statusNote}>{task.statusNote}</span>
+                                ) : null}
+                              </span>
+                            ) : null}
+                          </span>
                         </span>
                         {showStatus ? (
-                          <span className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+                          <span className="flex flex-wrap items-center gap-1.5 sm:shrink-0 sm:justify-end">
                             <Pill tone={task.status === 'Completed' ? 'ok' : task.status === 'Blocked' ? 'err' : 'mute'}>
                               <StatusText code={task.status} />
                             </Pill>
@@ -1369,7 +1375,7 @@ export function QueuePage() {
                       <Select
                         value={bulkAction}
                         onChange={(e) => setBulkAction(e.target.value as BulkAction)}
-                        className="!min-h-[38px] !text-xs"
+                        className="!min-h-[44px] !text-xs"
                       >
                         <option value="start">{t.taskInProgress}</option>
                         <option value="block">{t.taskBlocked}</option>
@@ -1385,7 +1391,7 @@ export function QueuePage() {
                         <Select
                           value={bulkMember}
                           onChange={(e) => setBulkMember(e.target.value)}
-                          className="!min-h-[38px] !text-xs"
+                          className="!min-h-[44px] !text-xs"
                         >
                           <option value="">{t.unassigned}</option>
                           {(roster.data ?? []).map((m) => (
@@ -1398,7 +1404,7 @@ export function QueuePage() {
                       <label className="block min-w-0 sm:col-span-2">
                         <span className="mb-1 block text-[0.6875rem] font-bold uppercase tracking-wide st-mute">{t.note}</span>
                         <input
-                          className="min-h-[38px] w-full rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-xs"
+                          className="min-h-[44px] w-full rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-xs"
                           value={bulkNote}
                           maxLength={2000}
                           required
@@ -1418,7 +1424,7 @@ export function QueuePage() {
                       <p className="text-xs font-semibold st-warn">{t.bulkNotEligible}:</p>
                       <ul className="mt-1 flex flex-col gap-0.5 text-xs st-mute">
                         {bulkIneligible.slice(0, 5).map((row) => (
-                          <li key={row.id} className="truncate" title={`${row.title} — ${row.reason}`}>
+                          <li key={row.id} className="break-words" title={`${row.title} — ${row.reason}`}>
                             {row.title} — {row.reason}
                           </li>
                         ))}
@@ -1464,7 +1470,7 @@ export function QueuePage() {
                     <p className="tnum mt-0.5">{bulkResult.failed.length} {t.bulkFailed}:</p>
                     <ul className="mt-1 flex flex-col gap-0.5">
                       {bulkResult.failed.map((f) => (
-                        <li key={f.taskId} className="truncate" title={`${taskItems.find((x) => x.taskId === f.taskId)?.title ?? f.taskId} — ${bulkFailureReason(f.code)}`}>
+                        <li key={f.taskId} className="break-words" title={`${taskItems.find((x) => x.taskId === f.taskId)?.title ?? f.taskId} — ${bulkFailureReason(f.code)}`}>
                           {taskItems.find((x) => x.taskId === f.taskId)?.title ?? f.taskId} — {bulkFailureReason(f.code)}
                         </li>
                       ))}

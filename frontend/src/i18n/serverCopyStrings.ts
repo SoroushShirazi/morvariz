@@ -864,53 +864,53 @@ export const serverCopyStrings = {
 
   ru: {
 
-    srv_inventory_note_derivedQuantities: 'Имеющиеся в наличии количества определяются на основе опубликованных перемещений и активных резервирований; сохраненный баланс не отображается.',
+    srv_inventory_note_derivedQuantities: 'Количество в наличии и доступное количество рассчитываются по проведенным перемещениям и активным резервированиям; сохраненный баланс не отображается.',
 
-    srv_inventory_note_legacyLotProvenance: 'Исторические движения с лотом с произвольным текстом, но без мастера лота регистрируются как наследие/неизвестное происхождение, а не как проверенные записи лота.',
+    srv_inventory_note_legacyLotProvenance: 'Исторические перемещения с текстовой партией, но без справочника партий классифицируются как унаследованные или неизвестного происхождения, а не как проверенные записи партии.',
 
-    srv_inventory_note_forwardTraceScope: 'Прямая трассировка использует только учтенные поступления, выпуски, возвраты и явные ссылки на производство.',
+    srv_inventory_note_forwardTraceScope: 'Прямая прослеживаемость использует только проведенные поступления, выдачи, возвраты и явные производственные ссылки.',
 
-    srv_inventory_note_reservationNotIssue: 'Бронирование не является доказательством фактического выпуска или фактического потребления.',
+    srv_inventory_note_reservationNotIssue: 'Резервирование не доказывает фактическую выдачу или фактический расход.',
 
-    srv_inventory_note_missingLinkUnknown: 'Отсутствующее нисходящее звено неизвестно, но это не является доказательством того, что материал не использовался.',
+    srv_inventory_note_missingLinkUnknown: 'Отсутствующее последующее звено неизвестно, но это не доказывает, что материал не использовался.',
 
-    srv_inventory_note_onHandRemains: 'Физический запас остается в одном или нескольких местах.',
+    srv_inventory_note_onHandRemains: 'Физический запас остается в одном или нескольких местах хранения.',
 
-    srv_inventory_note_activeQualityHold: 'Лот находится на активной качественной фиксации; затронутые оговорки должны быть подтверждены повторно.',
+    srv_inventory_note_activeQualityHold: 'Партия находится под активным удержанием качества; затронутые резервирования должны быть пересмотрены.',
 
-    srv_inventory_note_backwardTraceScope: 'Обратная трассировка показывает записанное движение поступления и происхождение партии.',
+    srv_inventory_note_backwardTraceScope: 'Обратная прослеживаемость показывает записанное перемещение поступления и происхождение партии.',
 
-    srv_inventory_note_lotFieldsSupplied: 'Поля партии поставщика и производителя отображаются только при поставке; продукт никогда их не генерирует.',
+    srv_inventory_note_lotFieldsSupplied: 'Поля партии поставщика и производителя отображаются, только если они предоставлены; продукт никогда их не генерирует.',
 
     srv_inventory_note_supplierLotMissing: 'Партия поставщика отсутствует.',
 
     srv_inventory_note_manufacturerLotMissing: 'Партия производителя отсутствует.',
 
-    srv_inventory_note_noReceiptMovement: 'Никакое движение поступления не связано.',
+    srv_inventory_note_noReceiptMovement: 'Перемещение поступления не связано.',
 
-    srv_inventory_note_impactScope: 'Влияние основано только на явных ссылках на лоты и выпуски; недостающие звенья неизвестны и не затронуты.',
+    srv_inventory_note_impactScope: 'Влияние основано только на явных ссылках на партии и выдачи; отсутствующие звенья неизвестны и не считаются затронутыми.',
 
-    srv_inventory_note_dispositionOutsideInventory: 'Решение о качестве и выборе продукта остается за пределами полномочий, связанных с инвентаризацией.',
+    srv_inventory_note_dispositionOutsideInventory: 'Решения о качестве и продукте остаются за пределами учета инвентаря.',
 
-    srv_equipment_note_availabilityDerived: 'Доступность зависит от постоянного статуса, жизненного цикла, времени простоя, технического обслуживания, утвержденной калибровки, ограничений и состояния Workcell. Это не сертификация.',
+    srv_equipment_note_availabilityDerived: 'Доступность определяется сохраненным статусом, жизненным циклом, простоями, техническим обслуживанием, утвержденной калибровкой и ограничениями.',
 
-    srv_equipment_note_usageNotRecorded: 'Фактическое использование оборудования не фиксируется; записи о попытках операции (этап 31) не существуют в этом выпуске.',
+    srv_equipment_note_usageNotRecorded: 'Фактическое использование оборудования не фиксируется; записей о попытках операций (этап 31) в этом выпуске не существует.',
 
-    srv_equipment_note_workcellAllocation: 'Распределение рабочих ячеек на этапе 30 — это факты планирования на уровне рабочих ячеек, а не резервирование оборудования или фактическое использование.',
+    srv_equipment_note_workcellAllocation: 'Распределения рабочих ячеек этапа 30 — это факты планирования на уровне рабочих ячеек, а не резервирование оборудования или фактические операции.',
 
-    srv_equipment_note_noCapacity: 'Проценты мощности и использования не рассчитываются, поскольку не существует утвержденного источника мощности или журнала фактического использования.',
+    srv_equipment_note_noCapacity: 'Проценты мощности и использования не рассчитываются, поскольку не существует утвержденного источника мощности или журнала фактических операций.',
 
-    srv_equipment_note_noIntervals: 'Интервалы обслуживания отображаются только в том случае, если был указан явный источник политики; продукт не генерирует интервал.',
+    srv_equipment_note_noIntervals: 'Интервалы обслуживания отображаются, только если указан явный источник политики; продукт не генерирует интервалы.',
 
-    srv_ops_note_databaseApplied: '{applied} применено, {pending} находится на рассмотрении.',
+    srv_ops_note_databaseApplied: 'Применено: {applied}; на рассмотрении: {pending}.',
 
-    srv_ops_note_databaseUnreachable: 'База данных недоступна; Состояние миграции не удалось прочитать.',
+    srv_ops_note_databaseUnreachable: 'База данных недоступна; состояние миграций не удалось прочитать.',
 
-    srv_ops_note_queues: 'Живая глубина каждой организации. Исходящие сообщения и исполнители заданий отправляются в фоновом режиме; недоставленные письма требуют проверки оператором.',
+    srv_ops_note_queues: 'Текущая глубина очередей по организациям. Исходящие сообщения и исполнители заданий обрабатываются в фоне; недоставленные письма требуют проверки оператором.',
 
-    srv_ops_note_storage: 'Живые байты из сохраненных метаданных файлов по сравнению с настроенным ограничением (файлы {files}).',
+    srv_ops_note_storage: 'Текущие байты из сохраненных метаданных файлов по сравнению с настроенным лимитом (файлов: {files}).',
 
-    srv_ops_note_backupVerification: 'Механизм резервного копирования пока не существует (фаза 509 NOT_STARTED). Проверьте с помощью изолированного теста восстановления на пустой базе данных (никогда не сравнивайте Dev/prod), а затем запишите RPO/RTO и доказательства.',
+    srv_ops_note_backupVerification: 'Механизм резервного копирования пока отсутствует (этап 509 NOT_STARTED). Проверьте с помощью изолированного теста восстановления на пустой базе данных (никогда не сравнивайте dev/prod), затем задокументируйте RPO/RTO и доказательства.',
 
     srv_onboarding_item_organization_profile: 'Профиль организации',
 
@@ -936,23 +936,23 @@ export const serverCopyStrings = {
 
     srv_onboarding_item_workflows_description: 'Опубликуйте хотя бы одну версию рабочего процесса.',
 
-    srv_onboarding_item_first_order: 'Первый случай',
+    srv_onboarding_item_first_order: 'Первое дело',
 
-    srv_onboarding_item_first_order_description: 'Запишите первый лабораторный случай.',
+    srv_onboarding_item_first_order_description: 'Создайте первое лабораторное дело.',
 
-    srv_automation_template_case_created_notify_name: 'Уведомить о новом случае',
+    srv_automation_template_case_created_notify_name: 'Уведомить о новом деле',
 
-    srv_automation_template_case_created_notify_description: 'При создании обращения уведомите об этом лицо, зарегистрировавшее его, чтобы немедленно началось дальнейшее рассмотрение.',
+    srv_automation_template_case_created_notify_description: 'При создании дела уведомите зарегистрировавшего его сотрудника, чтобы сразу началась дальнейшая работа.',
 
-    srv_automation_template_case_created_notify_safety: 'Только уведомление. Он не принимает, не планирует и не изменяет дело.',
+    srv_automation_template_case_created_notify_safety: 'Только уведомление. Оно не принимает, не планирует и не изменяет дело.',
 
     srv_automation_template_case_created_notify_category: 'Ведение дел',
 
-    srv_automation_template_case_accepted_task_name: 'Продолжение принятого дела',
+    srv_automation_template_case_accepted_task_name: 'Продолжить работу по принятому делу',
 
-    srv_automation_template_case_accepted_task_description: 'Когда обращение принято, создайте для него производственную задачу по контролю.',
+    srv_automation_template_case_accepted_task_description: 'При принятии дела создайте производственную задачу для дальнейшей работы по нему.',
 
-    srv_automation_template_case_accepted_task_safety: 'Создает только задачу. Он никогда не меняет статус производства и не утверждает работы.',
+    srv_automation_template_case_accepted_task_safety: 'Создает только задачу. Она никогда не меняет статус производства и не утверждает работы.',
 
     srv_automation_template_case_accepted_task_category: 'Производство',
 
@@ -960,9 +960,9 @@ export const serverCopyStrings = {
 
     srv_automation_template_ncr_review_notify_description: 'При возникновении несоответствия уведомите ответственного за качество о необходимости его рассмотрения.',
 
-    srv_automation_template_ncr_review_notify_safety: 'Только уведомление. Он никогда не закрывает НКР и не снимает удержание.',
+    srv_automation_template_ncr_review_notify_safety: 'Только уведомление. Оно никогда не закрывает NCR и не снимает удержание.',
 
-    srv_automation_template_ncr_review_notify_category: 'Качественная поддержка',
+    srv_automation_template_ncr_review_notify_category: 'Поддержка качества',
 
     srv_automation_template_daily_reminder_name: 'Напоминание о ежедневном обзоре',
 
@@ -972,9 +972,9 @@ export const serverCopyStrings = {
 
     srv_automation_template_daily_reminder_category: 'Уведомления',
 
-    srv_exceptions_detail_due: 'Due {date}',
+    srv_exceptions_detail_due: 'Срок: {date}',
 
-    srv_exceptions_detail_waiting: 'Waiting {days}d',
+    srv_exceptions_detail_waiting: 'Ожидание {days} дн.',
 
     srv_exceptions_detail_noOpenTasks: 'Нет открытых задач',
 
@@ -982,91 +982,91 @@ export const serverCopyStrings = {
 
     srv_exceptions_detail_lowStock: 'В наличии: {qty} {unit} в {location}',
 
-    srv_exceptions_detail_invoiceDue: 'Due {date} · {amount} {currency}',
+    srv_exceptions_detail_invoiceDue: 'Срок: {date} · {amount} {currency}',
 
     srv_exceptions_detail_failedDelivery: 'Неудачная доставка',
 
-    srv_exceptions_detail_outForDelivery: '{method} · out {days}d',
+    srv_exceptions_detail_outForDelivery: '{method} · в доставке {days} дн.',
 
-    srv_exceptions_detail_noComment: 'Без комментариев',
+    srv_exceptions_detail_noComment: 'Без комментария',
 
-    srv_exceptions_detail_unusualConsumption: '7 дней: {recent} {unit} vs avg {avg}/d',
+    srv_exceptions_detail_unusualConsumption: '7 дн.: {recent} {unit} против среднего {avg}/дн.',
 
-    srv_exceptions_detail_reworkSpike: 'Переработка {count} в 7d',
+    srv_exceptions_detail_reworkSpike: 'Доработок: {count} за 7 дн.',
 
-    srv_exceptions_detail_longTaskBlocked: 'Началось {days}d назад · все еще заблокировано',
+    srv_exceptions_detail_longTaskBlocked: 'Начато {days} дн. назад · все еще заблокировано',
 
-    srv_exceptions_detail_longTaskInProgress: 'Начато {days}d назад · еще в процессе',
+    srv_exceptions_detail_longTaskInProgress: 'Начато {days} дн. назад · все еще в процессе',
 
-    srv_enterprise_note_workcellOperations: 'Записанные операции на связанном оборудовании за последние 30 дней (сканировано не более 20 ссылок). Ни наличие, ни обещание.',
+    srv_enterprise_note_workcellOperations: 'Записанные операции на связанном оборудовании за последние 30 дней (просмотрено не более 20 связей). Это не гарантия наличия или обещание.',
 
-    srv_enterprise_note_locationMovements: 'Ряды движения за все время, касающиеся этого места (любого типа).',
+    srv_enterprise_note_locationMovements: 'Все перемещения, когда-либо затрагивавшие это место хранения (любого типа).',
 
-    srv_enterprise_note_financeGrouping: 'Сгруппировано по филиалу обработки обращения и валюте счета; суммы никогда не конвертируются и не смешиваются в разных валютах. Только первая страница (100 счетов).',
+    srv_enterprise_note_financeGrouping: 'Сгруппировано по филиалу обработки дела и валюте счета; суммы никогда не конвертируются и не смешиваются между валютами. Только первая страница (100 счетов).',
 
-    srv_enterprise_note_caps: 'Количество ветвей ограничено 10; списки ограничены 50/200, как указано. Никаких целей, никаких рейтингов.',
+    srv_enterprise_note_caps: 'Количество филиалов ограничено 10; списки ограничены 50/200, как указано. Без целей и рейтингов.',
 
-    srv_enterprise_note_branchFinance: 'Получено из строк выставленных счетов-фактур; платежи фиксируются по счету-фактуре. Никаких целей.',
+    srv_enterprise_note_branchFinance: 'Получено из строк выставленных счетов; платежи фиксируются по счетам. Без целей.',
 
-    srv_enterprise_note_branchCapacity: 'Выделенная работа из опубликованных версий расписания; активны только рабочие ячейки. Нет целевых показателей мощности.',
+    srv_enterprise_note_branchCapacity: 'Выделенная работа из опубликованных версий расписания; активны только рабочие ячейки. Целевые показатели мощности отсутствуют.',
 
     srv_enterprise_label_unassigned: 'Не назначено (устаревшая область действия)',
 
-    srv_equipment_avail_retired: 'Это оборудование выведено из эксплуатации и не является подходящим производственным ресурсом.',
+    srv_equipment_avail_retired: 'Это оборудование выведено из эксплуатации и не является доступным производственным ресурсом.',
 
-    srv_equipment_avail_notCommissioned: 'Завершения ввода в эксплуатацию данного оборудования не зарегистрировано.',
+    srv_equipment_avail_notCommissioned: 'Завершение ввода этого оборудования в эксплуатацию не зарегистрировано.',
 
-    srv_equipment_avail_outOfService: 'Оборудование имеет маркировку «Выведено из эксплуатации».',
+    srv_equipment_avail_outOfService: 'Оборудование отмечено как нерабочее (выведено из обслуживания).',
 
-    srv_equipment_avail_outOfServiceReason: 'The equipment is out of service: {reason}',
+    srv_equipment_avail_outOfServiceReason: 'Оборудование не в эксплуатации: {reason}',
 
-    srv_equipment_avail_downtimeOpen: 'An open downtime interval is recorded: {reason}. No expected return time is recorded.',
+    srv_equipment_avail_downtimeOpen: 'Записан открытый период простоя: {reason}. Ожидаемое время возврата не записано.',
 
-    srv_equipment_avail_downtimeOpenExpected: 'An open downtime interval is recorded: {reason}. Expected back: {date}.',
+    srv_equipment_avail_downtimeOpenExpected: 'Записан открытый период простоя: {reason}. Ожидаемое возвращение: {date}.',
 
-    srv_equipment_avail_awaitingReturnToService: 'Ремонтные работы завершены, но по-прежнему требуется авторизованное решение о возврате в эксплуатацию.',
+    srv_equipment_avail_awaitingReturnToService: 'Ремонтные работы завершены, но по-прежнему требуется уполномоченное решение о возврате в эксплуатацию.',
 
     srv_equipment_avail_maintenanceActive: 'Техническое обслуживание: {status}: {title}.',
 
-    srv_equipment_avail_maintenanceOverdue: 'Preventive/inspection work is overdue since {date}: {title}.',
+    srv_equipment_avail_maintenanceOverdue: 'Профилактические/проверочные работы просрочены с {date}: {title}.',
 
-    srv_equipment_avail_incidentOpen: 'Инцидент {severity} все еще открыт: {description}',
+    srv_equipment_avail_incidentOpen: 'Инцидент уровня «{severity}» все еще открыт: {description}',
 
-    srv_equipment_avail_restrictionActive: 'Ограничение {kind}: {reason}',
+    srv_equipment_avail_restrictionActive: 'Ограничение типа «{kind}»: {reason}',
 
-    srv_equipment_avail_branchUnassigned: 'Ответственное подразделение не зарегистрировано.',
+    srv_equipment_avail_branchUnassigned: 'Ответственный филиал не назначен.',
 
-    srv_equipment_avail_workcellUnassigned: 'Никакая рабочая ячейка не назначена.',
+    srv_equipment_avail_workcellUnassigned: 'Рабочая ячейка не назначена.',
 
-    srv_equipment_avail_workcellInactive: 'Каждая назначенная рабочая ячейка неактивна или недоступна.',
+    srv_equipment_avail_workcellInactive: 'Все назначенные рабочие ячейки неактивны или недоступны.',
 
     srv_equipment_avail_multipleWorkcells: 'Назначено более одной активной рабочей ячейки; текущий производственный ресурс неоднозначен.',
 
     srv_equipment_avail_calibrationUnassessed: 'Применимость калибровки для этого оборудования не оценивалась.',
 
-    srv_equipment_avail_calibrationMissing: 'Это оборудование требует калибровки, но утвержденной записи о калибровке не существует.',
+    srv_equipment_avail_calibrationMissing: 'Этому оборудованию требуется калибровка, но утвержденной записи о калибровке нет.',
 
     srv_equipment_avail_calibrationFailed: 'Последний утвержденный результат калибровки: {result}. Использование оборудования ограничено до повторной калибровки и проверки.',
 
-    srv_equipment_avail_calibrationIncomplete: 'Последняя утвержденная запись о калибровке не содержит удовлетворительного результата.',
+    srv_equipment_avail_calibrationIncomplete: 'Последняя утвержденная запись о калибровке не содержит успешного результата.',
 
-    srv_equipment_avail_calibrationDueUnknown: 'Утвержденная калибровка не имеет установленного срока выполнения; достоверность не может быть установлена.',
+    srv_equipment_avail_calibrationDueUnknown: 'У утвержденной калибровки не указан срок выполнения; действительность определить невозможно.',
 
     srv_equipment_avail_calibrationExpired: 'Срок действия калибровки истек {date}.',
 
-    srv_equipment_avail_calibrationDueSoon: 'Калибровка должна состояться {date}.',
+    srv_equipment_avail_calibrationDueSoon: 'Калибровка должна быть выполнена {date}.',
 
     srv_equipment_avail_calibrationReviewPending: 'Новая запись о калибровке ожидает рассмотрения; утвержденная запись, приведенная выше, остается авторитетной.',
 
-    srv_equipment_avail_summaryNone: 'Ограничения по блокировке не зафиксировано. Это состояние доступности на основе данных, а не сертификация.',
+    srv_equipment_avail_summaryNone: 'Блокирующих ограничений не зафиксировано. Это доступность, рассчитанная по данным, а не сертификация.',
 
-    srv_equipment_avail_unknown_branch: 'Ответственное подразделение не назначено.',
+    srv_equipment_avail_unknown_branch: 'Ответственный филиал не назначен.',
 
-    srv_equipment_avail_unknown_calibrationApplicability: 'Применимость калибровки не оценивается.',
+    srv_equipment_avail_unknown_calibrationApplicability: 'Применимость калибровки не оценена.',
 
-    srv_equipment_avail_unknown_calibrationRecord: 'Нет утвержденной записи о калибровке.',
+    srv_equipment_avail_unknown_calibrationRecord: 'Утвержденной записи о калибровке нет.',
 
-    srv_equipment_avail_unknown_calibrationResult: 'Результат калибровки не является проходным.',
+    srv_equipment_avail_unknown_calibrationResult: 'Результат калибровки не является успешным.',
 
     srv_equipment_avail_unknown_calibrationDue: 'Срок калибровки неизвестен.',
 
@@ -1074,15 +1074,15 @@ export const serverCopyStrings = {
 
     srv_equipment_avail_status_blocked: 'Заблокировано',
 
-    srv_equipment_avail_status_awaitingparts: 'Ожидание запчастей',
+    srv_equipment_avail_status_awaitingparts: 'Ожидает запчастей',
 
-    srv_equipment_avail_status_awaitingservice: 'Ожидание обслуживания',
+    srv_equipment_avail_status_awaitingservice: 'Ожидает обслуживания',
 
-    srv_equipment_avail_status_awaitingreturntoservice: 'Ожидаем возвращения в строй',
+    srv_equipment_avail_status_awaitingreturntoservice: 'Ожидает возврата в эксплуатацию',
 
     srv_equipment_avail_result_failed: 'Не удалось',
 
-    srv_equipment_avail_result_outoftolerance: 'Вне толерантности',
+    srv_equipment_avail_result_outoftolerance: 'Вне допуска',
 
     srv_equipment_avail_severity_low: 'низкий',
 
@@ -1094,37 +1094,37 @@ export const serverCopyStrings = {
 
     srv_execution_note_publishedScheduleOnly: 'Используются только текущие опубликованные распределения расписаний.',
 
-    srv_execution_note_materialTravelerNA: 'Измерения «Материал» и «Путешествие» не подлежат подготовке, пока не появятся эти источники.',
+    srv_execution_note_materialTravelerNA: 'Измерения «Материалы» и «Traveler» имеют статус «Не применимо» для подготовки, пока эти источники отсутствуют.',
 
-    srv_execution_note_workbenchBounded: 'Workbench ограничен первыми 100 открытыми/выполняемыми задачами.',
+    srv_execution_note_workbenchBounded: 'Рабочая область ограничена первыми 100 открытыми/выполняющимися задачами.',
 
-    srv_execution_note_readinessPointInTime: 'Готовность — это оценка авторитетных исходных записей на определенный момент времени.',
+    srv_execution_note_readinessPointInTime: 'Готовность — это оценка достоверных исходных записей на определенный момент времени.',
 
-    srv_execution_note_materialPlanning: 'Потребности в материалах — это факты производства/планирования; запасы, лоты, резервации и выпуски являются фактами инвентаризации.',
+    srv_execution_note_materialPlanning: 'Потребности в материалах — это факты производства и планирования; запасы, партии, резервирования и выдачи являются фактами инвентаря.',
 
-    srv_execution_note_travelerUnavailable: 'Готовность к выполнению Traveler недоступна до тех пор, пока не существует источник релиза/попытки Traveler.',
+    srv_execution_note_travelerUnavailable: 'Готовность к выполнению Traveler недоступна, пока не существует выпуска или попытки Traveler.',
 
-    srv_execution_note_plannedNotActual: 'Запланированные значения расписания не являются фактическими фактами выполнения.',
+    srv_execution_note_plannedNotActual: 'Запланированные значения расписания не являются фактами фактического выполнения.',
 
-    srv_execution_note_actualUsageInventory: 'Фактическое использование показано только посредством достоверных инвентарных записей/перемещений и записей об операциях.',
+    srv_execution_note_actualUsageInventory: 'Фактическое использование показано только через достоверные выдачи инвентаря, перемещения и записи об операциях.',
 
     srv_execution_note_countsFirst50: 'Подсчеты основаны на первых 50 открытых/выполняющихся задачах.',
 
-    srv_execution_note_blockersFacts: 'Блокировщики — это текущие факты исходного домена, а не кэшированные проекции.',
+    srv_execution_note_blockersFacts: 'Блокировки — это текущие факты исходных предметных областей, а не кэшированная проекция.',
 
-    srv_execution_note_noOee: 'Никакие показатели OEE, пропускной способности или использования не рассчитываются.',
+    srv_execution_note_noOee: 'Показатели OEE, пропускной способности и использования не рассчитываются.',
 
-    srv_analytics_note_warehouses: 'Количество в наличии указано для каждой позиции и никогда не суммируется по единицам; учитывается только.',
+    srv_analytics_note_warehouses: 'Количество в наличии указано по каждой позиции и никогда не суммируется по разным единицам; только подсчеты.',
 
-    srv_analytics_note_consumption: 'Только строки «Потребление+Отходы», сгруппированные по единицам измерения — никогда не суммируются по единицам.',
+    srv_analytics_note_consumption: 'Только строки «Расход + Отходы», сгруппированные по единицам измерения — никогда не суммируются по разным единицам.',
 
-    srv_analytics_note_financeSummary: 'Суммы выставленных счетов являются дебиторской задолженностью, а не выручкой или прибылью; корзины по валюте, никогда не конвертировались.',
+    srv_analytics_note_financeSummary: 'Суммы выставленных счетов — это дебиторская задолженность, а не выручка или прибыль; группировка по валютам, без конвертации.',
 
-    srv_analytics_note_clinics: 'Повторить заказ = >1 случай в окне. Объем — это не удовлетворение; нет вывода об оттоке; данные по клиникам никогда не пересекают клиники.',
+    srv_analytics_note_clinics: 'Повторный заказ = >1 дела в периоде. Объем не равен удовлетворенности; выводов об оттоке нет; данные клиник не смешиваются между клиниками.',
 
-    srv_analytics_note_suppliers: 'Только количества; нет рейтингов производительности; никаких претензий по срокам (без обещанных дат).',
+    srv_analytics_note_suppliers: 'Только количества; без рейтингов производительности; без утверждений о сроках (даты не обещаны).',
 
-    srv_analytics_note_suppliersBranch: 'Только количества; нет рейтингов производительности; никаких претензий по срокам (без обещанных дат). Область действия ветки через привязку запроса.',
+    srv_analytics_note_suppliersBranch: 'Только количества; без рейтингов производительности; без утверждений о сроках (даты не обещаны). Область действия филиала через связь с запросом.',
 
   },
 } as const;

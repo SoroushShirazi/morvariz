@@ -32,22 +32,26 @@ export interface DashboardWidgetDef {
   need?: string;
 }
 
+// Default order follows the dashboard reading hierarchy (mobile-first):
+// onboarding first for new workspaces, then what needs attention now, then
+// operational status and history, with secondary shortcuts/quick actions last.
+// Users can still reorder or hide any widget through the MP04 customizer.
 export const DASHBOARD_WIDGETS: DashboardWidgetDef[] = [
   { id: 'setup', hideWhenRestricted: false },
-  { id: 'shortcuts', hideWhenRestricted: false },
-  { id: 'quickActions', hideWhenRestricted: false },
-  { id: 'kpis', hideWhenRestricted: true },
-  { id: 'workloadMix', hideWhenRestricted: false },
   { id: 'attention', hideWhenRestricted: false },
-  { id: 'quality', hideWhenRestricted: true },
-  { id: 'operations', hideWhenRestricted: false },
-  { id: 'analytics', hideWhenRestricted: false },
-  { id: 'teamWorkload', hideWhenRestricted: true },
-  { id: 'deliveries', hideWhenRestricted: false },
+  { id: 'workloadMix', hideWhenRestricted: false },
   { id: 'blocked', hideWhenRestricted: false },
   { id: 'awaiting', hideWhenRestricted: false },
+  { id: 'deliveries', hideWhenRestricted: false },
+  { id: 'operations', hideWhenRestricted: false },
+  { id: 'kpis', hideWhenRestricted: true },
+  { id: 'quality', hideWhenRestricted: true },
+  { id: 'analytics', hideWhenRestricted: false },
+  { id: 'teamWorkload', hideWhenRestricted: true },
   { id: 'activity', hideWhenRestricted: true },
   { id: 'commercial', hideWhenRestricted: true },
+  { id: 'shortcuts', hideWhenRestricted: false },
+  { id: 'quickActions', hideWhenRestricted: false },
 ];
 
 const KNOWN = new Set<string>(DASHBOARD_WIDGETS.map((w) => w.id));

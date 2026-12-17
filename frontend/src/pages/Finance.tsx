@@ -126,10 +126,10 @@ function StatFigure({ label, value, currency, tone }: {
   const { lang } = useLang();
   return (
     <div className="min-w-0 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2">
-      <dt className="truncate text-[0.68rem] font-semibold st-faint">{label}</dt>
+      <dt className="break-words text-[0.68rem] font-semibold leading-tight st-faint">{label}</dt>
       <dd className="mt-1 flex items-baseline gap-1.5">
         <span aria-hidden className="h-3.5 w-1 shrink-0 rounded-full" style={{ background: TONE_COLOR[tone] }} />
-        <span className="tnum truncate text-lg font-bold leading-none" dir="ltr">{formatMoney(value, currency, lang)}</span>
+        <span className="tnum min-w-0 break-words text-base font-bold leading-tight sm:text-lg" dir="ltr">{formatMoney(value, currency, lang)}</span>
       </dd>
     </div>
   );
@@ -238,10 +238,10 @@ export function FinancePage() {
                   <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-sm shadow-[var(--shadow-1)] transition-colors hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] [&::-webkit-details-marker]:hidden">
                     <span className="flex min-w-0 items-center gap-1.5">
                       <CalendarRangeIcon aria-hidden className="h-4 w-4 shrink-0 text-[var(--ink-2)]" />
-                      <span className="tnum truncate text-xs font-semibold" dir="ltr" title={`${from ? formatDateOnly(from, lang) : '—'} – ${to ? formatDateOnly(to, lang) : '—'}`}>
-                        {from ? formatDateOnly(from, lang) : '—'}
-                        <span aria-hidden className="px-1">–</span>
-                        {to ? formatDateOnly(to, lang) : '—'}
+                      <span className="tnum flex min-w-0 flex-wrap items-center gap-x-1 text-xs font-semibold leading-tight" dir="ltr" title={`${from ? formatDateOnly(from, lang) : '—'} – ${to ? formatDateOnly(to, lang) : '—'}`}>
+                        <span className="whitespace-nowrap">{from ? formatDateOnly(from, lang) : '—'}</span>
+                        <span aria-hidden>–</span>
+                        <span className="whitespace-nowrap">{to ? formatDateOnly(to, lang) : '—'}</span>
                       </span>
                     </span>
                     <ChevronDown aria-hidden className="h-4 w-4 shrink-0 text-[var(--ink-2)] transition-transform duration-200 group-open:rotate-180" />
@@ -275,7 +275,7 @@ export function FinancePage() {
                   </div>
                 ) : null}
               </Field>
-              <div className="flex items-end">
+              <div className="flex items-end [&>button]:w-full sm:[&>button]:w-auto">
                 <Button type="submit" disabled={forecast.loading || rangeInvalid}>{t.apply}</Button>
               </div>
             </div>
@@ -347,7 +347,7 @@ export function FinancePage() {
                         <button
                           type="button"
                           onClick={() => setOpenWeek(openWeek === `${b.weekStarting}-${b.currency}` ? null : `${b.weekStarting}-${b.currency}`)}
-                          className="min-h-[44px] min-w-0 flex-1 truncate text-start font-semibold underline-offset-4 hover:underline"
+                          className="min-h-[44px] min-w-0 flex-1 break-words text-start font-semibold leading-snug underline-offset-4 hover:underline"
                           aria-expanded={openWeek === `${b.weekStarting}-${b.currency}`}
                         >
                           {t.weekStarting}: <span className="tnum" dir="ltr">{formatDateOnly(b.weekStarting, lang)}</span> <span className="tnum st-faint" dir="ltr">({formatCount(b.lines.length, lang)})</span>
@@ -360,8 +360,8 @@ export function FinancePage() {
                         <ul className="mt-2 flex flex-col gap-1.5 border-t border-[var(--border)] pt-2">
                           {b.lines.map((l) => (
                             <li key={l.invoiceId} className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-xs">
-                              <span className="min-w-0 flex-1">
-                                <span className="block truncate font-medium">
+                              <span className="min-w-0 grow shrink basis-[min(100%,9.5rem)]">
+                                <span className="block break-words font-medium leading-snug">
                                   <Link
                                     to={`/org/${orgId}/cases/${l.caseId}`}
                                     className="tnum underline-offset-4 hover:underline"
@@ -401,8 +401,8 @@ export function FinancePage() {
                 <ul className="flex flex-col gap-1.5">
                   {forecast.data.overdue.map((l) => (
                     <li key={l.invoiceId} className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2 text-sm">
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate font-semibold">
+                      <span className="min-w-0 grow shrink basis-[min(100%,9.5rem)]">
+                        <span className="block break-words font-semibold leading-snug">
                           <Link
                             to={`/org/${orgId}/cases/${l.caseId}`}
                             className="tnum underline-offset-4 hover:underline"
@@ -486,7 +486,7 @@ function OverviewSection({ orgId, forecast }: { orgId: string; forecast: CashFor
           >
             <span aria-hidden className="absolute inset-y-0 start-0 w-1" style={{ background: TONE_COLOR[ledgerTone(s)] }} />
             <dd className="tnum text-2xl font-bold leading-none" dir="ltr">{counts[s] === null ? '—' : formatCount(counts[s] as number, lang)}</dd>
-            <dt className="mt-1 truncate text-xs st-mute"><StatusText code={s} /></dt>
+            <dt className="mt-1 break-words text-xs leading-tight st-mute"><StatusText code={s} /></dt>
             <dd className="mt-1.5">
               <button
                 type="button"
@@ -502,7 +502,7 @@ function OverviewSection({ orgId, forecast }: { orgId: string; forecast: CashFor
         <div className="relative min-w-0 overflow-hidden rounded-[var(--r-md)] border border-[var(--accent)] bg-[var(--accent-soft)] p-3 ps-4">
           <span aria-hidden className="absolute inset-y-0 start-0 w-1 bg-[var(--accent)]" />
           <dd className="tnum text-2xl font-bold leading-none" dir="ltr">{outstanding === null ? '—' : formatCount(outstanding, lang)}</dd>
-          <dt className="mt-1 truncate text-xs st-mute">{t.outstanding}</dt>
+          <dt className="mt-1 break-words text-xs leading-tight st-mute">{t.outstanding}</dt>
           <dd className="mt-1 text-xs st-faint">{t.invoices}</dd>
         </div>
       </dl>
@@ -660,7 +660,7 @@ function InvoicesSection({ orgId }: { orgId: string }) {
             ))}
           </Select>
         </Field>
-        <div className="flex items-end gap-2">
+        <div className="flex flex-wrap items-end gap-2">
           <Button type="submit" disabled={ledger.loading}>{t.apply}</Button>
           <SecondaryButton type="button" disabled={csv.busy} onClick={() => void csv.run(downloadLedgerCsv)}>{t.exportLedger}</SecondaryButton>
         </div>
@@ -697,23 +697,40 @@ function InvoicesSection({ orgId }: { orgId: string }) {
                 <p className="flex min-w-0 items-center justify-between gap-2">
                   <Link
                     to={`/org/${orgId}/cases/${r.caseId}`}
-                    className="tnum min-h-[44px] inline-flex items-center truncate font-semibold underline-offset-4 hover:underline"
+                    className="tnum inline-flex min-h-[44px] min-w-0 items-center truncate font-semibold underline-offset-4 hover:underline"
                     dir="ltr"
                   >
                     {r.invoiceNumber}
                   </Link>
-                  <Pill tone={ledgerTone(r.status)}><StatusText code={r.status} /></Pill>
+                  <span className="shrink-0">
+                    <Pill tone={ledgerTone(r.status)}><StatusText code={r.status} /></Pill>
+                  </span>
                 </p>
-                <p className="mt-1 truncate text-xs">
-                  <Link to={`/org/${orgId}/clinics/${r.clinicId}`} className="min-h-[44px] inline-flex items-center underline-offset-4 hover:underline">
+                <p className="mt-1 flex flex-wrap items-center gap-x-1 text-xs">
+                  <Link to={`/org/${orgId}/clinics/${r.clinicId}`} className="inline-flex min-h-[44px] max-w-full items-center break-words text-start underline-offset-4 hover:underline">
                     {r.clinicName}
                   </Link>
-                  <span className="tnum st-faint" dir="ltr"> · {r.caseNumber}</span>
+                  <span className="tnum st-faint" dir="ltr">· {r.caseNumber}</span>
                 </p>
-                <dl className="tnum mt-2 grid grid-cols-3 gap-2 text-xs" dir="ltr">
-                  <div><dt className="st-faint">{t.invoiceTotal}</dt><dd className="font-semibold">{formatMoney(r.total, r.currency, lang)}</dd></div>
-                  <div><dt className="st-faint">{t.paidAmount}</dt><dd>{formatMoney(r.paidAmount, r.currency, lang)}</dd></div>
-                  <div><dt className="st-faint">{t.balanceDue}</dt><dd className="font-bold">{formatMoney(r.balance, r.currency, lang)}</dd></div>
+                <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs">
+                  <div className="min-w-0">
+                    <dt className="st-faint">{t.invoiceTotal}</dt>
+                    <dd className="tnum break-words font-semibold" dir="ltr">{formatMoney(r.total, r.currency, lang)}</dd>
+                  </div>
+                  <div className="min-w-0">
+                    <dt className="st-faint">{t.paidAmount}</dt>
+                    <dd className="tnum break-words" dir="ltr">{formatMoney(r.paidAmount, r.currency, lang)}</dd>
+                  </div>
+                  <div className="col-span-2 flex min-w-0 flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 border-t border-[var(--border)] pt-1.5">
+                    <dt className="st-faint">{t.balanceDue}</dt>
+                    <dd
+                      className="tnum break-words text-sm font-bold"
+                      dir="ltr"
+                      style={{ color: r.balance > 0 ? 'var(--warn)' : 'var(--ink-2)' }}
+                    >
+                      {formatMoney(r.balance, r.currency, lang)}
+                    </dd>
+                  </div>
                 </dl>
                 <p className="tnum mt-1 text-[0.7rem] st-mute" dir="ltr">{formatDateTime(r.createdAtUtc, lang)}</p>
                 <span className="mt-2 flex flex-wrap gap-2">
@@ -1008,8 +1025,8 @@ function InvoiceDetail({ orgId, invoiceId, onClose }: {
             <ul className="mt-1 flex flex-col gap-1">
               {detail.data.lines.map((l) => (
                 <li key={l.invoiceLineId} className="flex items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-2 py-1.5 text-xs">
-                  <span className="min-w-0 truncate">{l.description} <span className="tnum" dir="ltr">× {formatCount(l.quantity, lang)}</span></span>
-                  <span className="tnum shrink-0" dir="ltr">{formatMoney(l.lineTotal, detail.data!.currency, lang)}</span>
+                  <span className="min-w-0 flex-1 break-words leading-snug">{l.description} <span className="tnum" dir="ltr">× {formatCount(l.quantity, lang)}</span></span>
+                  <span className="tnum shrink-0 text-end" dir="ltr">{formatMoney(l.lineTotal, detail.data!.currency, lang)}</span>
                 </li>
               ))}
             </ul>
@@ -1021,8 +1038,8 @@ function InvoiceDetail({ orgId, invoiceId, onClose }: {
             <ul className="mt-1 flex flex-col gap-1">
               {detail.data.payments.map((p) => (
                 <li key={p.paymentId} className="rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-2 py-1.5 text-xs">
-                  <span className="tnum block truncate font-semibold" dir="ltr">{formatMoney(p.amount, p.currency, lang)}</span>
-                  <span className="block truncate st-faint">
+                  <span className="tnum block break-words font-semibold" dir="ltr">{formatMoney(p.amount, p.currency, lang)}</span>
+                  <span className="block break-words leading-snug st-faint">
                     {[p.method, p.reference].filter(Boolean).join(' · ') || '—'} · {actorName(p.createdByMembershipId)} · <span className="tnum" dir="ltr">{formatDateTime(p.createdAtUtc, lang)}</span>
                   </span>
                 </li>
@@ -1097,15 +1114,15 @@ function AgingSection({ forecast }: { forecast: CashForecast }) {
           >
             <span aria-hidden className="absolute inset-y-0 start-0 w-1" style={{ background: TONE_COLOR[agingTone[b.key] ?? 'mute'] }} />
             <dd className="tnum text-2xl font-bold leading-none" dir="ltr">{formatCount(b.lines.length, lang)}</dd>
-            <dt className="mt-1 truncate text-xs st-mute">{b.label}</dt>
+            <dt className="mt-1 break-words text-xs leading-tight st-mute">{b.label}</dt>
           </div>
         ))}
         <div className="relative min-w-0 overflow-hidden rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] p-3 ps-4 shadow-[var(--shadow-1)]">
           <span aria-hidden className="absolute inset-y-0 start-0 w-1 bg-[var(--ink-3)]" />
           <dd className="tnum text-2xl font-bold leading-none" dir="ltr">{formatCount(undated.length, lang)}</dd>
-          <dt className="mt-1 truncate text-xs st-mute">{t.ageUndated}</dt>
+          <dt className="mt-1 break-words text-xs leading-tight st-mute">{t.ageUndated}</dt>
           {undated.map((x) => (
-            <dd key={x.currency} className="tnum mt-0.5 truncate text-xs st-faint" dir="ltr">{formatMoney(x.undatedOutstanding, x.currency, lang)}</dd>
+            <dd key={x.currency} className="tnum mt-0.5 break-words text-xs st-faint" dir="ltr">{formatMoney(x.undatedOutstanding, x.currency, lang)}</dd>
           ))}
         </div>
       </dl>

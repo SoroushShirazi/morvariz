@@ -214,7 +214,7 @@ function DueDatePicker({ label, value, min, error, onChange }: { label: string; 
         <div
           role="dialog"
           aria-label={label}
-          className="absolute end-0 top-[calc(100%+6px)] z-[var(--z-popover)] w-[min(21rem,calc(100vw-2rem))]"
+          className="absolute end-0 top-[calc(100%+6px)] z-[var(--z-popover)] w-[min(21rem,calc(100vw-2rem))] max-sm:fixed max-sm:inset-x-3 max-sm:top-1/2 max-sm:w-auto max-sm:-translate-y-1/2"
         >
           <Calendar
             mode="single"
@@ -1456,7 +1456,7 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                           disabled={busy || lines.length <= 1}
                           onClick={() => setLines((prev) => prev.filter((_, j) => j !== i))}
                           aria-label={`${t.remove} ${formatCount(i + 1, lang)}`}
-                          className="shrink-0 text-[var(--ink-2)] hover:bg-[var(--err-soft)] hover:text-[var(--err)]"
+                          className="shrink-0 text-[var(--ink-2)] hover:bg-[var(--err-soft)] hover:text-[var(--err)] max-sm:min-w-[44px] max-sm:px-0"
                         >
                           <Trash2 className="h-4 w-4" aria-hidden />
                           <span className="hidden sm:inline">{t.remove}</span>
@@ -1481,7 +1481,7 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                         <LineIsland label={t.material} className="col-span-2">
                           <input className={islandInput} value={l.material} onChange={(e) => setLine(i, { material: e.target.value })} maxLength={100} />
                         </LineIsland>
-                        <LineIsland label={t.quantity}>
+                        <LineIsland label={t.quantity} className="col-span-2 sm:col-span-1">
                           <input
                             dir="ltr"
                             className={cn(islandInput, 'tnum')}
@@ -1625,21 +1625,21 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                     </div>
                   ) : null}
                 </motion.div>
-                <div className="sticky bottom-0 z-20 mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface)] px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[var(--shadow-2)]">
-                  <UiButton type="button" variant="secondary" disabled={busy} onClick={() => goStep(step - 1)}>
+                <div className="sticky bottom-[calc(6rem+env(safe-area-inset-bottom,0px))] z-20 mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface)] px-3 py-3 shadow-[var(--shadow-2)] md:bottom-0 md:pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+                  <UiButton type="button" variant="secondary" disabled={busy} onClick={() => goStep(step - 1)} className="max-sm:flex-1">
                     {t.intakeBack}
                   </UiButton>
-                  <UiButton type="submit" disabled={busy || gaps.length > 0}>
+                  <UiButton type="submit" disabled={busy || gaps.length > 0} className="max-sm:flex-1">
                     {t.submitCase}
                   </UiButton>
                 </div>
               </form>
             ) : (
-              <div className="sticky bottom-0 mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface)]/95 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-                <UiButton type="button" variant="secondary" disabled={busy || step === 0} onClick={() => goStep(step - 1)}>
+              <div className="sticky bottom-[calc(6rem+env(safe-area-inset-bottom,0px))] z-20 mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface)]/95 pt-3 pb-3 md:bottom-0 md:pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+                <UiButton type="button" variant="secondary" disabled={busy || step === 0} onClick={() => goStep(step - 1)} className="max-sm:flex-1">
                   {t.intakeBack}
                 </UiButton>
-                <UiButton type="button" disabled={busy} onClick={handleContinue}>
+                <UiButton type="button" disabled={busy} onClick={handleContinue} className="max-sm:flex-1">
                   {t.intakeContinue}
                 </UiButton>
               </div>
@@ -1698,12 +1698,13 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
           }
         >
           <div className="mb-3 flex flex-col gap-3">
-            {/* Compact toolbar: icon search, saved views, filters disclosure,
-                and quiet export/columns actions. Same URL params, same query. */}
-            <div className="flex flex-wrap items-center gap-2">
+            {/* Toolbar: two-column grid on phones (search full width, then
+                paired controls) so every action keeps a >=44px target at
+                320px; reverts to the single wrapping row from sm up. */}
+            <div className="grid grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap">
               <form
                 role="search"
-                className="relative min-w-[13rem] flex-1"
+                className="relative col-span-2 min-w-0 sm:min-w-[13rem] sm:flex-1"
                 onSubmit={(e) => {
                   e.preventDefault();
                   commitFilters(1);
@@ -1741,18 +1742,19 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                 ) : null}
               </form>
 
-              <div ref={viewsMenuRef} className="relative">
+              <div ref={viewsMenuRef} className="relative min-w-0">
                 <UiButton
                   type="button"
                   variant="outline"
                   aria-haspopup="menu"
                   aria-expanded={viewsOpen}
                   onClick={() => setViewsOpen((v) => !v)}
-                  className="gap-2 rounded-[var(--r-pill)] max-[640px]:min-h-11"
+                  title={activeView || t.savedViews}
+                  className="w-full min-w-0 justify-between gap-1.5 rounded-[var(--r-pill)] px-2 max-[640px]:min-h-11 sm:w-auto sm:justify-center sm:gap-2 sm:px-3.5"
                 >
-                  <Bookmark aria-hidden className="h-4 w-4" />
-                  <span className="max-w-[9rem] truncate">{activeView || t.savedViews}</span>
-                  <ChevronDown aria-hidden className={cn('h-4 w-4 transition-transform', viewsOpen && 'rotate-180')} />
+                  <Bookmark aria-hidden className="h-4 w-4 shrink-0" />
+                  <span className="min-w-0 flex-1 truncate text-start sm:flex-none">{activeView || t.savedViews}</span>
+                  <ChevronDown aria-hidden className={cn('h-4 w-4 shrink-0 transition-transform', viewsOpen && 'rotate-180')} />
                 </UiButton>
                 {viewsOpen && viewsRect ? (
                   <div
@@ -1781,7 +1783,7 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                           applyView(v.params);
                           setViewsOpen(false);
                         }}
-                        className="flex w-full items-center justify-between gap-2 rounded-[var(--r-sm)] px-2 py-2 text-start text-sm transition-colors hover:bg-[var(--surface-tint)]"
+                        className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[var(--r-sm)] px-2 py-2 text-start text-sm transition-colors hover:bg-[var(--surface-tint)]"
                       >
                         <span className="flex min-w-0 items-center gap-2">
                           <span className="truncate">{v.name}</span>
@@ -1799,7 +1801,7 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                         onChange={(e) => setViewName(e.target.value)}
                         aria-label={t.saveCurrentView}
                         placeholder={t.saveCurrentView}
-                        className="h-9 min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-2 text-xs text-[var(--ink)] outline-none focus:border-[var(--accent)]"
+                        className="h-11 min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-2 text-xs text-[var(--ink)] outline-none focus:border-[var(--accent)] sm:h-9"
                       />
                       <UiButton type="button" size="sm" disabled={!viewName.trim()} onClick={saveView} className="shrink-0">
                         {t.save}
@@ -1826,16 +1828,16 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                 onClick={() => setMoreOpen((v) => !v)}
                 aria-expanded={moreOpen}
                 aria-controls="case-more-filters"
-                className="gap-2 rounded-[var(--r-pill)] max-[640px]:min-h-11"
+                className="w-full min-w-0 justify-between gap-1.5 rounded-[var(--r-pill)] px-2 max-[640px]:min-h-11 sm:w-auto sm:justify-center sm:gap-2 sm:px-3.5"
               >
-                <SlidersHorizontal aria-hidden className="h-4 w-4" />
-                {t.filters}
+                <SlidersHorizontal aria-hidden className="h-4 w-4 shrink-0" />
+                <span className="min-w-0 flex-1 truncate text-start sm:flex-none">{t.filters}</span>
                 {advancedFilterCount > 0 ? (
-                  <span className="tnum inline-flex min-w-5 items-center justify-center rounded-full bg-[var(--accent)] px-1.5 text-[0.6875rem] font-bold text-[var(--on-accent)]">
+                  <span className="tnum inline-flex min-w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] px-1.5 text-[0.6875rem] font-bold text-[var(--on-accent)]">
                     {formatCount(advancedFilterCount, lang)}
                   </span>
                 ) : null}
-                <ChevronDown aria-hidden className={cn('h-4 w-4 transition-transform', moreOpen && 'rotate-180')} />
+                <ChevronDown aria-hidden className={cn('h-4 w-4 shrink-0 transition-transform', moreOpen && 'rotate-180')} />
               </UiButton>
 
               <UiButton
@@ -1844,28 +1846,33 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                 disabled={exportBusy || pageItems.length === 0}
                 onClick={() => void exportCasesCsv()}
                 title={t.wsExportHint}
-                className="gap-2 rounded-[var(--r-pill)] max-[640px]:min-h-11"
+                className="w-full min-w-0 gap-1.5 rounded-[var(--r-pill)] px-2 max-[640px]:min-h-11 sm:w-auto sm:gap-2 sm:px-3.5"
               >
-                <Download aria-hidden className="h-4 w-4" />
-                {exportBusy ? t.loading : t.wsExport}
+                <Download aria-hidden className="h-4 w-4 shrink-0" />
+                <span className="truncate">{exportBusy ? t.loading : t.wsExport}</span>
               </UiButton>
 
-              <UiButton
-                type="button"
-                variant="ghost"
-                onClick={() => setColsOpen((v) => !v)}
-                aria-expanded={colsOpen}
-                aria-label={t.wsCustomize}
-                title={t.wsCustomize}
-                className="gap-2 rounded-[var(--r-pill)] max-[640px]:min-h-11 max-[640px]:min-w-11"
-              >
-                <Columns3 aria-hidden className="h-4 w-4" />
-                <span className="hidden lg:inline">{t.wsColumns}</span>
-              </UiButton>
+              {/* Columns trigger + result count share the last phone cell;
+                  `sm:contents` restores them as direct toolbar items on wider
+                  screens without changing the DOM roles. */}
+              <div className="flex min-w-0 items-center justify-between gap-2 sm:contents">
+                <UiButton
+                  type="button"
+                  variant="ghost"
+                  onClick={() => setColsOpen((v) => !v)}
+                  aria-expanded={colsOpen}
+                  aria-label={t.wsCustomize}
+                  title={t.wsCustomize}
+                  className="gap-2 rounded-[var(--r-pill)] max-[640px]:min-h-11 max-[640px]:min-w-11 max-sm:flex-1 max-sm:justify-center max-sm:border max-sm:border-[var(--border)]"
+                >
+                  <Columns3 aria-hidden className="h-4 w-4 shrink-0" />
+                  <span className="hidden lg:inline">{t.wsColumns}</span>
+                </UiButton>
 
-              <span className="tnum text-xs st-faint" role="status">
-                {list.data ? formatCount(list.data.total, lang) : '—'}
-              </span>
+                <span className="tnum shrink-0 text-xs st-faint" role="status">
+                  {list.data ? formatCount(list.data.total, lang) : '—'}
+                </span>
+              </div>
             </div>
 
             {/* Status pills: one tap, same `status` URL param. */}
@@ -1888,7 +1895,7 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                       aria-pressed={isActive}
                       onClick={() => applySelect({ status: option.value })}
                       className={cn(
-                        'min-h-[44px] cursor-pointer rounded-[var(--r-pill)] border px-3 text-xs font-semibold transition-colors xl:min-h-[36px]',
+                        'min-h-[44px] cursor-pointer rounded-[var(--r-pill)] border px-2.5 text-xs font-semibold transition-colors sm:px-3 xl:min-h-[36px]',
                         isActive
                           ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-ink)]'
                           : 'border-[var(--border)] bg-[var(--surface)] st-mute hover:border-[var(--accent)] hover:text-[var(--ink)]',
@@ -1916,7 +1923,7 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
             {moreOpen ? (
               <div
                 id="case-more-filters"
-                className="grid gap-3 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-3 sm:grid-cols-2 lg:grid-cols-4"
+                className="grid gap-3 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-3 [&>*]:min-w-0 sm:grid-cols-2 sm:p-4 lg:grid-cols-4"
               >
                 <Field label={t.clinic}>
                   <Select value={clinicFilter} onChange={(e) => applySelect({ clinicId: e.target.value })}>
@@ -1961,7 +1968,7 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                     <option value="number">{t.sortNumber}</option>
                   </Select>
                 </Field>
-                <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-3 lg:justify-end">
+                <div className="grid grid-cols-2 gap-2 sm:col-span-2 sm:flex sm:items-center sm:justify-end lg:col-span-3">
                   <UiButton type="button" variant="ghost" onClick={resetFilters} disabled={!hasActiveFilters}>
                     {t.resetFilters}
                   </UiButton>
@@ -2129,35 +2136,32 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                     <li
                       key={c.caseId}
                       className={cn(
-                        'flex items-start gap-2 rounded-[var(--r-md)] border p-2.5 transition-colors',
+                        'relative min-h-[96px] rounded-[var(--r-md)] border py-2.5 ps-2.5 pe-0 transition-colors',
                         isSelected
                           ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
                           : 'border-[var(--border)] bg-[var(--surface)]',
                       )}
                     >
-                      <label className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center">
-                        <input
-                          type="checkbox"
-                          checked={isSelected}
-                          onChange={() => toggleRowSelection(c.caseId)}
-                          aria-label={c.caseNumber}
-                          className="h-4 w-4 accent-[var(--accent)]"
-                        />
-                      </label>
+                      {/* Content takes the full card width; the 44px select and
+                          inspect targets stack in an inline-end rail so critical
+                          values (patient ref, clinic, due) can wrap instead of
+                          truncating to a few characters at 320px. */}
                       <Link
                         to={`/org/${orgId}/cases/${c.caseId}`}
-                        className="flex min-w-0 flex-1 flex-col gap-1 rounded-[var(--r-sm)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                        className="flex min-w-0 flex-col gap-1 rounded-[var(--r-sm)] pe-14 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                       >
-                        <span className="tnum truncate font-semibold" title={`${c.caseNumber} · ${c.patientRef}`}>
+                        <span className="tnum break-words text-[0.9375rem] font-semibold leading-snug" title={`${c.caseNumber} · ${c.patientRef}`}>
                           {c.caseNumber}<span aria-hidden className="px-1.5 st-faint">·</span>{c.patientRef}
                         </span>
                         {mobileTextOrder.map((id) => id === 'clinic' && showClinicColumn ? (
-                          <span key="clinic" className="block truncate text-xs st-faint">
-                            {c.clinicName}{c.dentistName ? ` · ${c.dentistName}` : ''} · {formatCount(c.lineCount, lang)} {t.caseLines}
+                          <span key="clinic" className="block break-words text-xs leading-relaxed st-mute">
+                            <span className="font-medium text-[var(--ink-2)]">{c.clinicName}</span>
+                            {c.dentistName ? ` · ${c.dentistName}` : ''}
+                            <span className="block text-[0.6875rem] st-faint">{formatCount(c.lineCount, lang)} {t.caseLines}</span>
                           </span>
                         ) : id === 'assignee' && showAssigneeColumn ? (
-                          <span key="assignee" className="block truncate text-xs st-faint">
-                            {t.assignee}: {memberName(c.assignedMembershipId)}
+                          <span key="assignee" className="block break-words text-xs st-faint">
+                            {t.assignee}: <span className="text-[var(--ink-2)]">{memberName(c.assignedMembershipId)}</span>
                           </span>
                         ) : null)}
                         <span className="mt-0.5 flex flex-wrap items-center gap-1.5">
@@ -2166,6 +2170,15 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                           {c.priority === 'Rush' ? <Pill tone="warn">{t.rush}</Pill> : null}
                         </span>
                       </Link>
+                      <label className="absolute end-1 top-1 flex min-h-[44px] min-w-[44px] items-center justify-center">
+                        <input
+                          type="checkbox"
+                          checked={isSelected}
+                          onChange={() => toggleRowSelection(c.caseId)}
+                          aria-label={c.caseNumber}
+                          className="h-4 w-4 accent-[var(--accent)]"
+                        />
+                      </label>
                       <UiButton
                         type="button"
                         variant="ghost"
@@ -2173,7 +2186,7 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                         aria-label={`${t.wsInspect}: ${c.caseNumber}`}
                         title={t.wsInspect}
                         onClick={() => setInspectId(c.caseId)}
-                        className="shrink-0 !min-h-[44px] !min-w-[44px] !px-0"
+                        className="absolute bottom-1 end-1 shrink-0 !min-h-[44px] !min-w-[44px] !px-0"
                       >
                         <span aria-hidden>···</span>
                       </UiButton>
@@ -2201,7 +2214,7 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                 <div
                   role="region"
                   aria-label={t.bulkActions}
-                  className="fixed inset-x-0 bottom-24 z-20 mx-auto flex w-fit max-w-[calc(100vw-1.5rem)] flex-wrap items-center gap-1.5 rounded-[var(--r-lg)] border border-[var(--border-strong)] bg-[var(--surface-elevated)]/95 px-2.5 py-2 shadow-[var(--shadow-2)] backdrop-blur-md md:bottom-6"
+                  className="fixed inset-x-0 bottom-[calc(6rem+env(safe-area-inset-bottom,0px))] z-20 mx-auto flex w-fit max-w-[calc(100vw-1.5rem)] flex-wrap items-center justify-center gap-1.5 rounded-[var(--r-lg)] border border-[var(--border-strong)] bg-[var(--surface-elevated)]/95 px-2.5 py-2 shadow-[var(--shadow-2)] backdrop-blur-md md:bottom-6"
                 >
                   <span className="tnum px-1 text-sm font-semibold" aria-live="polite">
                     {formatCount(selectedIds.size, lang)} <span className="text-xs font-medium st-mute">{t.selectedCount}</span>

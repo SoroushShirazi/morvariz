@@ -644,45 +644,45 @@ const de: Record<keyof typeof fa, string> = {
 
 const ru: Record<keyof typeof fa, string> = {
 
-  coTitle: 'Передовая коммерческая разведка',
+  coTitle: 'Расширенная коммерческая аналитика',
 
   coEyebrow: 'Контракты, скидки, договорные цены и правила ценообразования',
 
-  coHint: 'Внутренняя система ценообразования является единым органом расчета; никакая сумма никогда не вычисляется в браузере.',
+  coHint: 'Серверная система ценообразования — единый источник расчетов; суммы никогда не вычисляются в браузере.',
 
   coTabOverview: 'Обзор',
 
   coTabRules: 'Правила ценообразования',
 
-  coTabContracts: 'Контракты',
+  coTabContracts: 'Договоры',
 
-  coContractsHint: 'Читает контракты с сервера; выбор строки открывает ее строки и поправки.',
+  coContractsHint: 'Показывает договоры с сервера; выбор строки открывает ее условия и поправки.',
 
   coTabDiscounts: 'Скидки',
 
-  coDiscountsHint: 'Считывает скидки с сервера; боковая кнопка переключает режим «Архивировано» или «Активно».',
+  coDiscountsHint: 'Показывает скидки с сервера; боковая кнопка переключает «Архив» и «Активные».',
 
-  coTabNegotiations: 'Цена договорная',
+  coTabNegotiations: 'Согласованные цены',
 
-  coNegotiationsHint: 'Считывает договорные цены с сервера; Кнопки строк «Отправить», «Утвердить», «Отклонить» или «Отменить».',
+  coNegotiationsHint: 'Показывает согласованные цены с сервера; кнопки в строках: «Отправить», «Утвердить», «Отклонить» или «Отозвать».',
 
   coTabChanges: 'Изменения цен',
 
-  coChangesHint: 'Читает запросы на изменение цен; Кнопки строк «Отправить», «Утвердить», «Применить» или «Отменить».',
+  coChangesHint: 'Показывает запросы на изменение цен; кнопки в строках: «Отправить», «Утвердить», «Применить» или «Отменить».',
 
-  coTabApprovals: 'Разрешения',
+  coTabApprovals: 'Согласования',
 
-  coApprovalsHint: 'Считывает ожидающие утверждения и историю с сервера; только отображение, никаких действий.',
+  coApprovalsHint: 'Показывает ожидающие согласования и историю с сервера; только просмотр, без действий.',
 
   coTabPolicies: 'Правила утверждения',
 
-  coTabAssignments: 'Задания прайс-листа',
+  coTabAssignments: 'Назначения прайс-листа',
 
-  coAssignmentsHint: 'Читает задания прайс-листа; кнопка «Завершить» закрывает активное задание.',
+  coAssignmentsHint: 'Показывает назначения прайс-листа; кнопка «Завершить» закрывает активное назначение.',
 
   coTabHistory: 'История цен',
 
-  coHistoryHint: 'Загружается с сервера после того, как вы выбираете предмет; без предмета это только руководство.',
+  coHistoryHint: 'Загружается с сервера после выбора позиции; без позиции — только справочная информация.',
 
   coTabEvaluate: 'Оценка и моделирование',
 
@@ -690,7 +690,7 @@ const ru: Record<keyof typeof fa, string> = {
 
   coActiveRules: 'Активные правила',
 
-  coActiveContracts: 'Активные контракты',
+  coActiveContracts: 'Активные договоры',
 
   coActiveDiscounts: 'Активные скидки',
 
@@ -700,7 +700,7 @@ const ru: Record<keyof typeof fa, string> = {
 
   coPendingChanges: 'Открытые запросы на изменение',
 
-  coActiveAssignments: 'Активные задания',
+  coActiveAssignments: 'Активные назначения',
 
   coName: 'Имя',
 
@@ -708,19 +708,19 @@ const ru: Record<keyof typeof fa, string> = {
 
   coValue: 'Значение',
 
-  coScope: 'Область применения',
+  coScope: 'Область действия',
 
   coPriority: 'Приоритет',
 
   coStatus: 'Статус',
 
-  coValidFrom: 'Действительно с',
+  coValidFrom: 'Действует с',
 
-  coValidTo: 'Действительно до',
+  coValidTo: 'Действует до',
 
   coScopeAll: 'Все услуги',
 
-  coScopeService: 'Специальная услуга',
+  coScopeService: 'Конкретная услуга',
 
   coScopeCategory: 'Конкретная категория',
 
@@ -730,19 +730,19 @@ const ru: Record<keyof typeof fa, string> = {
 
   coCreateRule: 'Создать правило',
 
-  coRuleHint: 'Правила накладываются поверх базовой цены и никогда не заменяют договорную или договорную цену.',
+  coRuleHint: 'Правила применяются поверх базовой цены и никогда не заменяют согласованную или договорную цену.',
 
   coRuleCreated: 'Правило создано.',
 
   coNoRules: 'Правила еще не определены.',
 
-  coArchive: 'Архив',
+  coArchive: 'В архив',
 
   coActivate: 'Активировать',
 
   coNumber: 'Номер договора',
 
-  coContractTitle: 'Название',
+  coContractTitle: 'Название договора',
 
   coClinic: 'Клиника',
 
@@ -752,13 +752,13 @@ const ru: Record<keyof typeof fa, string> = {
 
   coCurrency: 'Валюта',
 
-  coCreateContract: 'Создать контракт',
+  coCreateContract: 'Создать договор',
 
-  coNoContracts: 'Контрактов пока не зафиксировано.',
+  coNoContracts: 'Договоров пока нет.',
 
   coLines: 'Коммерческие условия',
 
-  coAddLine: 'Добавить термин',
+  coAddLine: 'Добавить условие',
 
   coUnitPrice: 'Цена за единицу',
 
@@ -768,11 +768,11 @@ const ru: Record<keyof typeof fa, string> = {
 
   coVersions: 'Версии',
 
-  coAmend: 'Изменить',
+  coAmend: 'Внести поправку',
 
-  coAmendReason: 'Причина внесения поправки',
+  coAmendReason: 'Причина поправки',
 
-  coTerminate: 'Прекратить',
+  coTerminate: 'Расторгнуть',
 
   coActivateContract: 'Активировать',
 
@@ -782,13 +782,13 @@ const ru: Record<keyof typeof fa, string> = {
 
   coMinQuantity: 'Минимальное количество',
 
-  coStacking: 'Политика штабелирования',
+  coStacking: 'Политика суммирования',
 
-  coStackingNone: 'Нет штабелирования',
+  coStackingNone: 'Без суммирования',
 
-  coStackingBestOnly: 'Только лучшее',
+  coStackingBestOnly: 'Только лучшая',
 
-  coStackingAll: 'Сложить все',
+  coStackingAll: 'Суммировать все',
 
   coCreateDiscount: 'Создать скидку',
 
@@ -796,7 +796,7 @@ const ru: Record<keyof typeof fa, string> = {
 
   coPropose: 'Предложить',
 
-  coProposalReason: 'Причина соглашения',
+  coProposalReason: 'Причина согласования',
 
   coSubmit: 'Отправить на рассмотрение',
 
@@ -808,7 +808,7 @@ const ru: Record<keyof typeof fa, string> = {
 
   coRejectReason: 'Причина отклонения (обязательно)',
 
-  coNoNegotiations: 'Договорных цен пока не зарегистрировано.',
+  coNoNegotiations: 'Согласованных цен пока нет.',
 
   coCurrentPrice: 'Текущая цена',
 
@@ -818,7 +818,7 @@ const ru: Record<keyof typeof fa, string> = {
 
   coEffectiveDate: 'Дата вступления в силу',
 
-  coChangeReason: 'Изменить причину',
+  coChangeReason: 'Причина изменения',
 
   coNewPrice: 'Новая цена',
 
@@ -836,17 +836,17 @@ const ru: Record<keyof typeof fa, string> = {
 
   coMaxIncrease: 'Максимальное увеличение',
 
-  coPending: 'В ожидании',
+  coPending: 'Ожидает',
 
   coNoApprovals: 'Ничего не ожидает одобрения.',
 
-  coApprovalTarget: 'Цель',
+  coApprovalTarget: 'Объект',
 
-  coRequestedBy: 'По запросу',
+  coRequestedBy: 'Запросил',
 
   coDecisionReason: 'Причина решения',
 
-  coDimension: 'Размерность',
+  coDimension: 'Измерение',
 
   coDimPriceChangePercent: 'Изменение цены (%)',
 
@@ -862,19 +862,19 @@ const ru: Record<keyof typeof fa, string> = {
 
   coCreatePolicy: 'Создать правило утверждения',
 
-  coNoPolicies: 'Правила утверждения не определены; Изменения ниже порогового значения одобряются автоматически.',
+  coNoPolicies: 'Правила утверждения не определены; изменения ниже порога утверждаются автоматически.',
 
-  coAssign: 'Назначить список',
+  coAssign: 'Назначить прайс-лист',
 
-  coEndAssignment: 'Завершить задание',
+  coEndAssignment: 'Завершить назначение',
 
-  coNoAssignments: 'Задания пока не записаны.',
+  coNoAssignments: 'Назначения прайс-листа пока не записаны.',
 
-  coItem: 'Сервис',
+  coItem: 'Услуга',
 
   coHistoryEmpty: 'Для этой услуги не зарегистрирована история цен.',
 
-  coSource: 'Источник цен',
+  coSource: 'Источник цены',
 
   coQuantity: 'Количество',
 
@@ -882,7 +882,7 @@ const ru: Record<keyof typeof fa, string> = {
 
   coEvaluateHint: 'Запрашивает серверную систему ценообразования для выбранного товара и клиники.',
 
-  coSimulate: 'Имитировать',
+  coSimulate: 'Смоделировать',
 
   coSimulatedUnitPrice: 'Предлагаемая цена за единицу (моделирование)',
 
@@ -900,11 +900,11 @@ const ru: Record<keyof typeof fa, string> = {
 
   coSimulationNote: 'Только моделирование; ничего не сохраняется.',
 
-  coCasePreview: 'Оценка случая',
+  coCasePreview: 'Оценка дела',
 
-  coCaseId: 'Идентификатор обращения',
+  coCaseId: 'Идентификатор дела',
 
-  coPreviewHint: 'Оценка на основе действующей коммерческой конфигурации; в реальных счетах-фактурах всегда используются снимки времени принятия.',
+  coPreviewHint: 'Оценка на основе действующей коммерческой конфигурации; в реальных счетах всегда используются снимки на момент принятия.',
 
   coPreviewNote: 'Только оценка: действующая коммерческая конфигурация. В выставленных счетах используются снимки дел во время принятия.',
 
@@ -920,33 +920,33 @@ const ru: Record<keyof typeof fa, string> = {
 
   coOverlapLists: 'Этот список перекрывает другой активный список; включить перекрытие для списков конкретных клиник.',
 
-  coAllowOverlap: 'Разрешить дублирование (список для конкретной клиники)',
+  coAllowOverlap: 'Разрешить перекрытие (прайс-лист для конкретной клиники)',
 
   coSelfApproveBlocked: 'Самоутверждение не допускается (разделение обязанностей).',
 
-  coAuditNote: 'Каждое коммерческое изменение регистрируется действующим участником.',
+  coAuditNote: 'Каждое коммерческое изменение фиксируется в журнале аудита с указанием действующего участника.',
 
   coNoData: 'Еще ничего не записано.',
 
   coHistoryChange: 'Изменение по сравнению с предыдущей строкой',
 
-  coHistoryActor: 'Актер',
+  coHistoryActor: 'Исполнитель',
 
   coHistorySourceFilter: 'Фильтровать по источнику',
 
   coHistoryAllSources: 'Все источники',
 
-  coViewTarget: 'Посмотреть цель',
+  coViewTarget: 'Просмотреть объект',
 
   coCopyLink: 'Копировать ссылку',
 
   coCopied: 'Ссылка скопирована.',
 
-  coItemCurrency: 'Валюта предмета',
+  coItemCurrency: 'Валюта позиции',
 
-  coContractCurrency: 'Валюта контракта',
+  coContractCurrency: 'Валюта договора',
 
-  coCurrencyMismatch: 'Валюта товара ({item}) должна совпадать с валютой контракта ({contract}).',
+  coCurrencyMismatch: 'Валюта позиции ({item}) должна совпадать с валютой договора ({contract}).',
 
   coPolicyContext: 'Политика: {dimension} выше {threshold}',
 

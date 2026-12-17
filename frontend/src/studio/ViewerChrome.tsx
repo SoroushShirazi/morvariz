@@ -56,7 +56,7 @@ export function ViewerFrame({
       {toolbar}
       {children}
       {footer ? (
-        <div className="relative z-20 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-white/[0.07] bg-[#090d12]/95 px-3 py-1.5 text-[0.66rem] text-white/45">
+        <div className="relative z-20 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-white/[0.07] bg-[#090d12]/95 px-3 py-1.5 text-[0.66rem] text-white/60">
           {footer}
         </div>
       ) : null}
@@ -82,7 +82,7 @@ export function ViewerToolbar({
       role="group"
       aria-label={label}
       className={cn(
-        'pointer-events-none absolute inset-x-0 top-0 z-20 flex flex-wrap items-start gap-1.5 p-2',
+        'pointer-events-none absolute inset-x-0 top-0 z-20 flex max-w-full min-w-0 flex-wrap items-start gap-1.5 p-2',
         className,
       )}
     >
@@ -95,7 +95,7 @@ export function ViewerToolGroup({ children, className }: { children: ReactNode; 
   return (
     <div
       className={cn(
-        'pointer-events-auto flex flex-wrap items-center gap-1 rounded-[var(--r-md)] border border-white/10',
+        'pointer-events-auto flex max-w-full min-w-0 flex-wrap items-center gap-1 rounded-[var(--r-md)] border border-white/10',
         'bg-[#0c1218]/85 p-1 shadow-[0_10px_28px_-14px_rgb(0_0_0/0.9)] backdrop-blur-md',
         className,
       )}
@@ -131,7 +131,7 @@ export function ViewerTool({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-[var(--r-pill)] px-2.5 text-[0.72rem] font-semibold',
+        'inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--r-pill)] px-2.5 text-[0.72rem] font-semibold',
         'text-white/70 transition-colors duration-[var(--dur-micro)] outline-none',
         'hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0f14]',
         'disabled:pointer-events-none disabled:opacity-45',
@@ -149,28 +149,50 @@ export function ViewerToolStrip({
   label,
   children,
   className,
+  scrollable = false,
 }: {
   label: string;
   children: ReactNode;
   className?: string;
+  /** Below lg: one swipeable, keyboard-scrollable row of groups instead of a multi-row wrap. */
+  scrollable?: boolean;
 }) {
   return (
     <div
       role="group"
       aria-label={label}
-      className={cn('flex max-w-full flex-wrap items-center gap-1.5', className)}
+      tabIndex={scrollable ? 0 : undefined}
+      className={cn(
+        'flex max-w-full min-w-0 items-center gap-1.5',
+        scrollable
+          ? 'flex-nowrap overflow-x-auto overscroll-x-contain py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-wrap lg:overflow-x-visible lg:overflow-y-visible lg:py-0'
+          : 'flex-wrap',
+        className,
+      )}
     >
       {children}
     </div>
   );
 }
 
-export function ViewerToolStripGroup({ children, className }: { children: ReactNode; className?: string }) {
+export function ViewerToolStripGroup({
+  children,
+  className,
+  noWrap = false,
+}: {
+  children: ReactNode;
+  className?: string;
+  /** Keep this group on one line inside a scrollable strip below lg; wraps again on desktop. */
+  noWrap?: boolean;
+}) {
   return (
     <div
       className={cn(
-        'flex flex-wrap items-center gap-1 rounded-[var(--r-md)] border border-[var(--border)]',
+        'flex items-center gap-1 rounded-[var(--r-md)] border border-[var(--border)]',
         'bg-[var(--surface-tint)] p-1 shadow-[var(--shadow-1)]',
+        noWrap
+          ? 'flex-nowrap shrink-0 lg:flex-wrap lg:shrink'
+          : 'flex-wrap',
         className,
       )}
     >
@@ -205,7 +227,7 @@ export function ViewerToolLight({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-[var(--r-pill)] px-2.5 text-[0.72rem] font-semibold',
+        'inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--r-pill)] px-2.5 text-[0.72rem] font-semibold',
         'text-[var(--ink-2)] transition-colors duration-[var(--dur-micro)] outline-none',
         'hover:bg-[var(--surface)] hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]',
         'disabled:pointer-events-none disabled:opacity-45',
@@ -249,15 +271,15 @@ export function ViewerReadout({
   return (
     <span
       className={cn(
-        'inline-flex min-h-[28px] items-baseline gap-1.5 rounded-[var(--r-pill)] border px-2.5 py-1',
+        'inline-flex min-h-[28px] max-w-full flex-wrap items-baseline gap-x-1.5 gap-y-0.5 rounded-[var(--r-pill)] border px-2.5 py-1',
         'font-mono text-[0.7rem] tabular-nums leading-tight backdrop-blur-md',
         READOUT_TONE[tone],
         className,
       )}
     >
-      <span className="text-[0.6rem] font-semibold uppercase tracking-[0.08em] text-white/45">{label}</span>
-      <span className="font-semibold">{value}</span>
-      {unit ? <span className="text-[0.62rem] font-medium text-white/55">{unit}</span> : null}
+      <span className="text-[0.6rem] font-semibold uppercase tracking-[0.08em] text-white/60">{label}</span>
+      <span className="min-w-0 break-words font-semibold">{value}</span>
+      {unit ? <span className="text-[0.62rem] font-medium text-white/65">{unit}</span> : null}
     </span>
   );
 }
@@ -277,13 +299,13 @@ export function DataReadout({
   return (
     <span
       className={cn(
-        'inline-flex min-h-[26px] items-baseline gap-1.5 rounded-[var(--r-pill)] border border-[var(--border)]',
+        'inline-flex min-h-[26px] max-w-full flex-wrap items-baseline gap-x-1.5 gap-y-0.5 rounded-[var(--r-pill)] border border-[var(--border)]',
         'bg-[var(--surface-tint)] px-2.5 py-1 font-mono text-[0.7rem] tabular-nums leading-tight text-[var(--ink)]',
         className,
       )}
     >
       {label ? <span className="text-[0.6rem] font-semibold uppercase tracking-[0.08em] st-faint">{label}</span> : null}
-      <span className="font-semibold">{value}</span>
+      <span className="min-w-0 break-words font-semibold">{value}</span>
       {unit ? <span className="text-[0.62rem] font-medium st-faint">{unit}</span> : null}
     </span>
   );
@@ -309,10 +331,11 @@ export function ViewerEmpty({
   tone?: 'neutral' | 'err';
 }) {
   return (
-    <div className="absolute inset-0 z-10 flex items-center justify-center overflow-auto p-3 sm:p-6">
+    <div className="absolute inset-0 z-10 flex items-center justify-center overflow-hidden p-2 sm:p-6">
       <div
+        tabIndex={0}
         className={cn(
-          'flex max-h-full w-full max-w-sm flex-col items-center gap-2 overflow-auto rounded-[var(--r-lg)] border p-5 text-center',
+          'flex max-h-full w-full max-w-sm flex-col items-center gap-1.5 overflow-auto overscroll-contain rounded-[var(--r-lg)] border p-4 text-center sm:gap-2 sm:p-5',
           'bg-[#0d141c]/92 shadow-[0_20px_50px_-30px_rgb(0_0_0/1)] backdrop-blur-md',
           tone === 'err' ? 'border-[var(--err)]/45' : 'border-white/10',
         )}
@@ -328,7 +351,7 @@ export function ViewerEmpty({
           <Icon aria-hidden className="h-5 w-5" />
         </span>
         <p className="text-sm font-semibold text-white">{title}</p>
-        <p className="max-w-xs text-xs leading-relaxed text-white/60">{body}</p>
+        <p className="max-w-xs text-xs leading-relaxed text-white/70">{body}</p>
         {detail ? (
           <p className="max-w-xs break-words font-mono text-[0.66rem] tabular-nums text-white/65" dir="ltr">
             {detail}
@@ -357,7 +380,7 @@ export function ViewerAction({
       type="button"
       onClick={onClick}
       className={cn(
-        'inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--r-pill)] border px-3 text-xs font-semibold transition-colors',
+        'inline-flex min-h-[44px] max-w-full items-center justify-center gap-1.5 rounded-[var(--r-pill)] border px-3 text-center text-xs font-semibold transition-colors',
         primary
           ? 'border-transparent bg-[var(--accent)] text-[var(--on-accent)] hover:brightness-110'
           : 'border-white/15 bg-white/[0.03] text-white/80 hover:border-white/30 hover:bg-white/10 hover:text-white',

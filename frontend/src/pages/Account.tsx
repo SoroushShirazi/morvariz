@@ -150,8 +150,8 @@ export function AccountPage() {
                 size="lg"
               />
               <div className="min-w-0 flex-1">
-                <p className="truncate font-display text-lg font-bold tracking-tight">{myRow.userName}</p>
-                <p className="tnum truncate text-xs st-mute" dir="ltr">{myRow.email}</p>
+                <p className="break-words font-display text-lg font-bold tracking-tight">{myRow.userName}</p>
+                <p className="tnum break-all text-start text-xs st-mute" dir="ltr" title={myRow.email}>{myRow.email}</p>
                 <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                   <Pill tone={myRow.status === 'Active' ? 'ok' : 'warn'}>
                     <StatusText code={myRow.status} />
@@ -197,27 +197,32 @@ export function AccountPage() {
               </div>
             </div>
             <Field label={t.accent}>
-              <SegmentedControl<AvatarToneChoice>
-                label={t.accent}
-                value={avatar.tone}
-                onChange={(tone) => saveAvatar({ ...avatar, tone })}
-                options={[
-                  { value: 'blue', label: t.accentBlue },
-                  { value: 'teal', label: t.accentTeal },
-                  { value: 'violet', label: t.accentViolet },
-                ]}
-              />
+              {/* Mobile: equal-width 2-col tabs; the odd third accent spans the row. */}
+              <div className="[&>div]:grid [&>div]:grid-cols-2 [&>div]:gap-1.5 [&_button]:min-w-0 [&_button]:justify-center [&_button]:px-2 [&_button]:text-center [&_button:last-child]:col-span-2">
+                <SegmentedControl<AvatarToneChoice>
+                  label={t.accent}
+                  value={avatar.tone}
+                  onChange={(tone) => saveAvatar({ ...avatar, tone })}
+                  options={[
+                    { value: 'blue', label: t.accentBlue },
+                    { value: 'teal', label: t.accentTeal },
+                    { value: 'violet', label: t.accentViolet },
+                  ]}
+                />
+              </div>
             </Field>
             <Field label={t.appearance}>
-              <SegmentedControl<AvatarShapeChoice>
-                label={t.appearance}
-                value={avatar.shape}
-                onChange={(shape) => saveAvatar({ ...avatar, shape })}
-                options={[
-                  { value: 'rounded', label: t.densityStandard },
-                  { value: 'circle', label: t.circleTool },
-                ]}
-              />
+              <div className="[&>div]:grid [&>div]:grid-cols-2 [&>div]:gap-1.5 [&_button]:min-w-0 [&_button]:justify-center [&_button]:px-2 [&_button]:text-center">
+                <SegmentedControl<AvatarShapeChoice>
+                  label={t.appearance}
+                  value={avatar.shape}
+                  onChange={(shape) => saveAvatar({ ...avatar, shape })}
+                  options={[
+                    { value: 'rounded', label: t.densityStandard },
+                    { value: 'circle', label: t.circleTool },
+                  ]}
+                />
+              </div>
             </Field>
             <Field label={t.fTypeImage}>
               <TextInput
@@ -232,7 +237,7 @@ export function AccountPage() {
               />
             </Field>
             <div>
-              <SecondaryButton onClick={() => saveAvatar({ ...AVATAR_PREFS_DEFAULT })}>
+              <SecondaryButton className="w-full sm:w-auto" onClick={() => saveAvatar({ ...AVATAR_PREFS_DEFAULT })}>
                 {t.reset}
               </SecondaryButton>
             </div>
@@ -273,17 +278,19 @@ export function AccountPage() {
               return (
                 <li
                   key={m.orgId}
-                  className={`relative flex min-h-[44px] flex-wrap items-center gap-2 overflow-hidden rounded-[var(--r-md)] border p-3 ps-3.5 text-sm ${
+                  className={`relative flex min-h-[44px] flex-col gap-2 overflow-hidden rounded-[var(--r-md)] border p-3 ps-3.5 text-sm sm:flex-row sm:items-center ${
                     activeOrg ? 'border-[var(--border-strong)] bg-[var(--surface-tint)]' : 'border-[var(--border)] bg-[var(--surface)]'
                   }`}
                 >
                   {activeOrg ? <span aria-hidden className="absolute inset-y-0 start-0 w-[3px] bg-[var(--ok)]" /> : null}
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-semibold">{m.orgName || '—'}</span>
-                    <span className="block truncate text-xs st-mute">{m.roles.join(', ') || '—'}</span>
+                    <span className="block break-words font-semibold">{m.orgName || '—'}</span>
+                    <span className="block break-words text-xs st-mute">{m.roles.join(', ') || '—'}</span>
                   </span>
                   {activeOrg ? (
-                    <Pill tone="ok"><StatusText code="Active" /></Pill>
+                    <span className="self-start sm:self-auto">
+                      <Pill tone="ok"><StatusText code="Active" /></Pill>
+                    </span>
                   ) : (
                     // Switching signs the current session out — caution tone, not accent.
                     <button
@@ -291,7 +298,7 @@ export function AccountPage() {
                       onClick={() => {
                         void logout().finally(() => navigate('/login', { replace: true }));
                       }}
-                      className="inline-flex min-h-[36px] items-center rounded-[var(--r-sm)] border px-2.5 text-xs font-semibold transition-colors hover:bg-[var(--warn-soft)]"
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-[var(--r-sm)] border px-3 text-xs font-semibold transition-colors hover:bg-[var(--warn-soft)]"
                       style={{ borderColor: 'var(--warn)', color: 'var(--warn)' }}
                     >
                       {t.switchOrg}
@@ -311,24 +318,26 @@ export function AccountPage() {
               {favs.map((f) => (
                 <li
                   key={`${f.type}:${f.id}`}
-                  className="flex min-h-[44px] flex-wrap items-center gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-tint)]"
+                  className="flex min-h-[44px] flex-col gap-1.5 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-tint)] sm:flex-row sm:items-center sm:gap-2"
                 >
-                  <Link to={favTypeTo[f.type](f.id)} className="min-w-0 flex-1 truncate font-medium underline-offset-4 hover:underline">
+                  <Link to={favTypeTo[f.type](f.id)} className="min-w-0 flex-1 break-words font-medium underline-offset-4 hover:underline">
                     <span className="tnum">{f.title}</span>
                   </Link>
-                  <Pill tone="mute">{f.type === 'case' ? t.cases : t.clinics}</Pill>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (!orgId) return;
-                      removeFavorite(orgId, f.type, f.id);
-                      setFavTick((n) => n + 1);
-                    }}
-                    aria-label={`${t.removeFavorite}: ${f.title}`}
-                    className="inline-flex min-h-[32px] items-center rounded-[var(--r-sm)] px-2 text-[11px] font-semibold st-mute transition-colors hover:bg-[var(--err-soft)] hover:text-[var(--err)]"
-                  >
-                    {t.removeFavorite}
-                  </button>
+                  <div className="flex flex-wrap items-center justify-between gap-2 sm:contents">
+                    <Pill tone="mute">{f.type === 'case' ? t.cases : t.clinics}</Pill>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!orgId) return;
+                        removeFavorite(orgId, f.type, f.id);
+                        setFavTick((n) => n + 1);
+                      }}
+                      aria-label={`${t.removeFavorite}: ${f.title}`}
+                      className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[var(--r-sm)] px-2 text-xs font-semibold st-mute transition-colors hover:bg-[var(--err-soft)] hover:text-[var(--err)]"
+                    >
+                      {t.removeFavorite}
+                    </button>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -385,7 +394,7 @@ export function AccountPage() {
               {next && confirm && next !== confirm ? (
                 <p role="alert" className="rounded-[var(--r-sm)] border border-[var(--err)] bg-[var(--err-soft)] px-2.5 py-1.5 text-xs">{t.passwordMismatch}</p>
               ) : null}
-              <div className="border-t border-[var(--border)] pt-2.5">
+              <div className="grid border-t border-[var(--border)] pt-2.5 sm:block">
                 <Button type="submit" disabled={!canSubmit}>
                   {t.changePassword}
                 </Button>

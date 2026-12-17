@@ -780,13 +780,13 @@ export const autoStrings = {
 
   ru: {
 
-    autoTitle: 'Автоматизация',
+    autoTitle: 'Автоматизации',
 
-    automations: 'Автоматизация',
+    automations: 'Автоматизации',
 
-    autoEyebrow: 'Строитель автоматизации',
+    autoEyebrow: 'Конструктор автоматизации',
 
-    autoBuilder: 'Строитель автоматизации',
+    autoBuilder: 'Конструктор автоматизации',
 
     autoHint: 'Проектируйте, моделируйте, утверждайте и отслеживайте повторяющиеся административные процессы с помощью типизированных триггеров, условий и разрешенных действий.',
 
@@ -794,7 +794,7 @@ export const autoStrings = {
 
     autoProviderNone: 'Черновики автоматизации создаются с использованием детерминированных шаблонов на основе реального каталога; для их генерации не вызывается никакая языковая модель.',
 
-    autoCreateBlank: 'Создать из пустого',
+    autoCreateBlank: 'Создать с нуля',
 
     autoBlankHint: 'Добавьте триггер, действие и конечный узел.',
 
@@ -804,11 +804,11 @@ export const autoStrings = {
 
     autoCategory: 'Категория',
 
-    autoTrigger: 'Курок',
+    autoTrigger: 'Триггер',
 
     autoCreate: 'Создать черновик',
 
-    autoUntitled: 'Без названия автоматизация',
+    autoUntitled: 'Автоматизация без названия',
 
     autoAiTitle: 'Черновик из описания',
 
@@ -822,35 +822,35 @@ export const autoStrings = {
 
     autoAiApproveNote: 'Предложения представляют собой только черновики; публикация и активация требуют отдельного одобрения автоматизации, а предложения, созданные с помощью ИИ, требуют дополнительного одобрения ИИ.',
 
-    autoGenerateNoPerm: 'Для создания черновика требуется Automation.manage.',
+    autoGenerateNoPerm: 'Для создания черновика требуется automation.manage.',
 
     autoGenerate: 'Создать черновик',
 
     autoGenerating: 'Генерация…',
 
-    autoList: 'Автоматизация',
+    autoList: 'Автоматизации',
 
-    autoEmpty: 'Никакой автоматизации еще не создано.',
+    autoEmpty: 'Автоматизации еще не создано.',
 
-    autoListHint: 'Щелкните любую карточку, чтобы открыть ее холст, настройки и запуски; таблетка показывает активацию.',
+    autoListHint: 'Щелкните любую карточку, чтобы открыть ее холст, настройки и запуски; метка показывает активацию.',
 
     autoTemplates: 'Начните с шаблона',
 
     autoTemplateHint: 'Шаблон создает только черновик; публикация и активация все еще требуют проверки.',
 
-    autoTplCaseCreatedNotifyName: 'Уведомить о новом случае',
+    autoTplCaseCreatedNotifyName: 'Уведомить о новом деле',
 
-    autoTplCaseCreatedNotifyDescription: 'При создании обращения уведомите об этом лицо, зарегистрировавшее его, чтобы немедленно началось дальнейшее рассмотрение.',
+    autoTplCaseCreatedNotifyDescription: 'При создании дела уведомите зарегистрировавшего его сотрудника, чтобы сразу началась дальнейшая работа.',
 
-    autoTplCaseCreatedNotifyNote: 'Только уведомление. Он не принимает, не планирует и не изменяет дело.',
+    autoTplCaseCreatedNotifyNote: 'Только уведомление. Оно не принимает, не планирует и не изменяет дело.',
 
     autoTplCaseCreatedNotifyCategory: 'Ведение дел',
 
-    autoTplCaseAcceptedTaskName: 'Продолжение принятого дела',
+    autoTplCaseAcceptedTaskName: 'Продолжить работу по принятому делу',
 
-    autoTplCaseAcceptedTaskDescription: 'Когда обращение принято, создайте для него производственную задачу по контролю.',
+    autoTplCaseAcceptedTaskDescription: 'При принятии дела создайте производственную задачу для дальнейшей работы по нему.',
 
-    autoTplCaseAcceptedTaskNote: 'Создает только задачу. Он никогда не меняет статус производства и не утверждает работы.',
+    autoTplCaseAcceptedTaskNote: 'Создает только задачу. Она никогда не меняет статус производства и не утверждает работы.',
 
     autoTplCaseAcceptedTaskCategory: 'Производство',
 
@@ -858,9 +858,9 @@ export const autoStrings = {
 
     autoTplNcrReviewNotifyDescription: 'При возникновении несоответствия уведомите ответственного за качество о необходимости его рассмотрения.',
 
-    autoTplNcrReviewNotifyNote: 'Только уведомление. Он никогда не закрывает НКР и не снимает удержание.',
+    autoTplNcrReviewNotifyNote: 'Только уведомление. Оно никогда не закрывает NCR и не снимает удержание.',
 
-    autoTplNcrReviewNotifyCategory: 'Качественная поддержка',
+    autoTplNcrReviewNotifyCategory: 'Поддержка качества',
 
     autoTplDailyReminderName: 'Напоминание о ежедневном обзоре',
 
@@ -876,13 +876,13 @@ export const autoStrings = {
 
     autoNoTemplates: 'Шаблон недоступен.',
 
-    autoBpView: 'План',
+    autoBpView: 'Схема',
 
     autoBpViewLabel: 'Вид редактора',
 
-    autoBpKind: 'Добрый',
+    autoBpKind: 'Тип',
 
-    autoBpEngine: 'Двигатель',
+    autoBpEngine: 'Движок',
 
     autoBpRuleBased: 'Основанный на правилах; нет генеративного ИИ',
 
@@ -890,7 +890,7 @@ export const autoStrings = {
 
     autoBpStatus: 'Статус',
 
-    autoBpCanvasLabel: 'Схема графика автоматизации',
+    autoBpCanvasLabel: 'Схема графа автоматизации',
 
     autoBpStepsLabel: 'Шаги графа',
 
@@ -898,9 +898,9 @@ export const autoStrings = {
 
     autoBpEmptyHint: 'Начните с шаблона ниже или создайте узлы на холсте.',
 
-    autoBpTemplates: 'Шаблоны каталогов',
+    autoBpTemplates: 'Шаблоны каталога',
 
-    autoBpTemplatesHint: 'Те же шаблоны, которые знает сервер; Использование загружает его в текущий черновик.',
+    autoBpTemplatesHint: 'Те же шаблоны, которые знает сервер; «Использовать» загружает выбранный шаблон в текущий черновик.',
 
     autoCancelRun: 'Отменить запуск',
 
@@ -914,13 +914,13 @@ export const autoStrings = {
 
     autoUnsaved: 'Несохраненные изменения',
 
-    autoValidate: 'Подтвердить',
+    autoValidate: 'Проверить',
 
     autoValid: 'График действителен',
 
     autoInvalid: 'График недействителен',
 
-    autoSimulate: 'Имитировать',
+    autoSimulate: 'Смоделировать',
 
     autoSimulation: 'Результат моделирования',
 
@@ -936,15 +936,15 @@ export const autoStrings = {
 
     autoZoomOut: 'Уменьшить масштаб',
 
-    autoFit: 'Подходит для просмотра',
+    autoFit: 'Вписать в экран',
 
-    autoMore: 'Еще действия',
+    autoMore: 'Дополнительные действия',
 
     autoTriggerNode: 'Триггер',
 
     autoActionNode: 'Действие',
 
-    autoConditionNode: 'Состояние',
+    autoConditionNode: 'Условие',
 
     autoEndNode: 'Конец',
 
@@ -954,7 +954,7 @@ export const autoStrings = {
 
     autoConfig: 'Конфигурация узла',
 
-    autoConfigHint: 'Поля принадлежат выбранному узлу холста; любое изменение делает черновик грязным.',
+    autoConfigHint: 'Поля относятся к выбранному узлу холста; любое изменение помечает черновик как несохраненный.',
 
     autoSelectNode: 'Выберите узел.',
 
@@ -964,11 +964,11 @@ export const autoStrings = {
 
     autoValue: 'Значение',
 
-    autoTime: 'Время работы (ЧЧ:мм)',
+    autoTime: 'Время запуска (ЧЧ:мм)',
 
     autoTimezone: 'Часовой пояс (IANA)',
 
-    autoWeekday: 'Будний день',
+    autoWeekday: 'День недели',
 
     autoAction: 'Действие',
 
@@ -978,7 +978,7 @@ export const autoStrings = {
 
     autoNotifCategory: 'Категория уведомления',
 
-    autoCaseId: 'Идентификатор обращения',
+    autoCaseId: 'Идентификатор дела',
 
     autoTaskTitle: 'Название задачи',
 
@@ -986,19 +986,19 @@ export const autoStrings = {
 
     autoPriority: 'Приоритет',
 
-    autoAssignee: 'Правопреемник',
+    autoAssignee: 'Исполнитель',
 
-    autoFrom: 'Из',
+    autoFrom: 'С',
 
-    autoTo: 'Чтобы',
+    autoTo: 'По',
 
     autoLabel: 'Метка подключения',
 
     autoAddEdge: 'Добавить соединение',
 
-    autoDiagnostics: 'Валидация и моделирование',
+    autoDiagnostics: 'Проверка и моделирование',
 
-    autoDiagnosticsHint: 'Подтвердите и смоделируйте пример события.',
+    autoDiagnosticsHint: 'Проверьте и смоделируйте пример события.',
 
     autoEventAction: 'Тестовое событие',
 
@@ -1022,25 +1022,25 @@ export const autoStrings = {
 
     autoEnable: 'Включить',
 
-    autoPause: 'Пауза',
+    autoPause: 'Приостановить',
 
-    autoResume: 'Резюме',
+    autoResume: 'Возобновить',
 
     autoDisable: 'Отключить',
 
-    autoRetire: 'Уходить в отставку',
+    autoRetire: 'Вывести из эксплуатации',
 
     autoExecute: 'Запустить вручную',
 
-    autoExecutions: 'Казни',
+    autoExecutions: 'Выполнения',
 
-    autoExecutionHint: 'Только расстрелы от этой организации.',
+    autoExecutionHint: 'Только выполнения этой организации.',
 
-    autoNoExecutions: 'Ни одного казни не зафиксировано.',
+    autoNoExecutions: 'Выполнений пока не зафиксировано.',
 
-    autoExecutionDetail: 'Детали исполнения',
+    autoExecutionDetail: 'Детали выполнения',
 
-    autoNodeRuns: 'Узел работает',
+    autoNodeRuns: 'Запуски узлов',
 
     autoVersion: 'Версия',
 
@@ -1064,13 +1064,13 @@ export const autoStrings = {
 
     autoTrig_document_uploaded: 'Документ загружен',
 
-    autoTrig_schedule_daily: 'Распорядок дня',
+    autoTrig_schedule_daily: 'Ежедневное расписание',
 
-    autoTrig_schedule_weekly: 'Еженедельный график',
+    autoTrig_schedule_weekly: 'Еженедельное расписание',
 
     autoAct_notification_send: 'Отправить уведомление в приложении',
 
-    autoAct_task_create: 'Создать производственное задание',
+    autoAct_task_create: 'Создать производственную задачу',
 
     autoStPublished: 'Опубликовано',
 
@@ -1080,9 +1080,9 @@ export const autoStrings = {
 
     autoStPaused: 'Приостановлено',
 
-    autoStInReview: 'Инревью',
+    autoStInReview: 'На рассмотрении',
 
-    autoStRunning: 'Бег',
+    autoStRunning: 'Выполняется',
 
     autoStSucceeded: 'Удалось',
 
@@ -1094,7 +1094,7 @@ export const autoStrings = {
 
     autoSideEffects: 'с реальными побочными эффектами',
 
-    autoPublishConfirm: 'Публикация деактивирует автоматизацию в реальном времени и требует отдельного шага включения.',
+    autoPublishConfirm: 'Публикация отключает активную автоматизацию и требует отдельного шага включения.',
 
     autoDeleteEdge: 'Удалить соединение',
 
@@ -1122,9 +1122,9 @@ export const autoStrings = {
 
     autoIssueConditionOperator: 'Оператор условия не поддерживается.',
 
-    autoIssueTriggerMismatch: 'Узел триггера должен соответствовать триггеру этой версии.',
+    autoIssueTriggerMismatch: 'Узел-триггер должен соответствовать триггеру этой версии.',
 
-    autoIssueTriggerCount: 'Требуется ровно один триггерный узел.',
+    autoIssueTriggerCount: 'Требуется ровно один узел-триггер.',
 
     autoIssueActionMissing: 'Требуется хотя бы одно действие.',
 
@@ -1134,7 +1134,7 @@ export const autoStrings = {
 
     autoIssueEdgeSelf: 'Узел не может соединиться сам с собой.',
 
-    autoIssueConditionBranches: 'Для каждого условия требуется одна истинная и одна ложная связь.',
+    autoIssueConditionBranches: 'Для каждого условия нужны две связи: истинная и ложная.',
 
     autoIssueDeadEnd: 'Этот узел не имеет исходящего соединения.',
 
@@ -1142,9 +1142,9 @@ export const autoStrings = {
 
     autoIssueCycle: 'Граф автоматизации не может содержать циклы.',
 
-    autoIssueSelfTrigger: 'Это действие записывает событие, которое его запускает, которое будет зацикливаться.',
+    autoIssueSelfTrigger: 'Это действие создает событие, которое его запускает, что приведет к циклу.',
 
-    autoIssueScheduleTime: 'Требуется расписание времени.',
+    autoIssueScheduleTime: 'Необходимо указать время расписания.',
 
     autoIssueScheduleTimezone: 'Укажите часовой пояс расписания.',
 

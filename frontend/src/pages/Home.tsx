@@ -105,11 +105,21 @@ function dayKey(date: Date): string {
 const CARD_CHROME =
   'rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-1)]';
 
-/** Hoverable list row: soft lift, tinted surface, quiet border shift. */
+/** Hoverable list row: soft lift, tinted surface, quiet border shift. Slightly
+ *  tighter inline padding on phones keeps content readable at 320–390px. */
 const ROW_CHROME =
-  'group relative flex min-h-[44px] min-w-0 items-center gap-2.5 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm ' +
+  'group relative flex min-h-[44px] min-w-0 items-center gap-2.5 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-sm sm:px-3 ' +
   'transition-[background-color,border-color,box-shadow,transform] duration-200 ' +
   'hover:-translate-y-px hover:border-[var(--border-strong)] hover:bg-[var(--surface-tint)] hover:shadow-[var(--shadow-1)]';
+
+/** Pill links for shortcuts, recents and quick actions: one shared geometry and
+ *  44px touch target, two tones (neutral navigation vs accent creation). */
+const PILL_LINK =
+  'inline-flex min-h-[44px] max-w-full min-w-0 items-center gap-1.5 break-words rounded-[var(--r-pill)] border px-4 py-2 text-start text-sm font-semibold transition-colors ';
+const PILL_LINK_NEUTRAL =
+  `${PILL_LINK}border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)] hover:bg-[var(--surface-tint)]`;
+const PILL_LINK_ACCENT =
+  `${PILL_LINK}border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-ink)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] dark:text-[var(--accent)] dark:hover:text-[var(--on-accent)]`;
 
 type Tone = 'accent' | 'ok' | 'warn' | 'err' | 'info' | 'craft' | 'mute';
 
@@ -158,7 +168,7 @@ function KpiMeter({ value, max, tone = 'accent' }: { value: number; max: number;
     value > 0 && max > 1 ? Math.log10(Math.max(1, value)) / Math.log10(max) : 0;
   const filled = value > 0 ? Math.min(ticks, Math.max(1, Math.round(ratio * ticks))) : 0;
   return (
-    <span aria-hidden className="mt-3 flex h-5 items-end gap-[3px]">
+    <span aria-hidden className="mt-2.5 flex h-5 items-end gap-[2px] sm:mt-3 sm:gap-[3px]">
       {Array.from({ length: ticks }, (_, i) => (
         <span
           key={i}
@@ -172,8 +182,10 @@ function KpiMeter({ value, max, tone = 'accent' }: { value: number; max: number;
   );
 }
 
-/** Large KPI figure: tabular, tight leading, slightly negative tracking. */
-const KPI_NUMBER = 'font-display tnum mt-2 text-[2rem] font-bold leading-none tracking-[-0.015em] sm:text-[2.125rem]';
+/** Large KPI figure: tabular, tight leading, slightly negative tracking.
+ *  Scales with the card's inline size (KpiCard is a size container) so a
+ *  2-column grid at 320px keeps numbers whole instead of clipping them. */
+const KPI_NUMBER = 'font-display tnum mt-1.5 block whitespace-nowrap text-[clamp(1.375rem,20cqw,2.125rem)] font-bold leading-none tracking-[-0.015em] sm:mt-2';
 
 interface HomeLayout {
   membershipId: string;
@@ -288,7 +300,7 @@ function ShortcutsSection({ orgId, can }: { orgId: string; can?: (perm: string) 
           {mutation.busy ? <span role="status" className="sr-only">{t.saving}</span> : null}
           <ul aria-label={t.myShortcuts} className="grid gap-1.5 sm:grid-cols-2">
             {catalog.map((c) => (
-              <li key={c.id}>
+              <li key={c.id} className="min-w-0">
                 <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2 text-sm">
                   <input
                     type="checkbox"
@@ -297,7 +309,7 @@ function ShortcutsSection({ orgId, can }: { orgId: string; can?: (perm: string) 
                     disabled={mutation.busy}
                     className="h-4 w-4 shrink-0 accent-[var(--accent)] disabled:opacity-50"
                   />
-                  <span className="truncate font-medium">{c.label}</span>
+                  <span className="min-w-0 flex-1 break-words text-start font-medium leading-snug">{c.label}</span>
                 </label>
               </li>
             ))}
@@ -323,14 +335,14 @@ function ShortcutsSection({ orgId, can }: { orgId: string; can?: (perm: string) 
         </>
       ) : (
         <>
-          <ul className="flex flex-wrap gap-1.5">
+          <ul className="flex flex-wrap gap-2">
             {catalog.filter((c) => effective.includes(c.id)).map((c) => (
-              <li key={c.id}>
+              <li key={c.id} className="min-w-0 max-w-full">
                 <Link
                   to={c.to}
-                  className="inline-flex min-h-[44px] items-center gap-1 rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface-tint)] px-4 py-2 text-sm font-semibold transition-colors hover:border-[var(--accent)]"
+                  className={PILL_LINK_NEUTRAL}
                 >
-                  {c.label} <FwdArrow />
+                  <span className="min-w-0 break-words">{c.label}</span> <FwdArrow />
                 </Link>
               </li>
             ))}
@@ -359,14 +371,14 @@ function ShortcutsSection({ orgId, can }: { orgId: string; can?: (perm: string) 
         return (
           <div className="mt-4">
             <p className="mb-1.5 text-xs font-semibold st-mute">{t.continueWorking}</p>
-            <ul className="flex flex-wrap gap-1.5">
+            <ul className="flex flex-wrap gap-2">
               {items.map(({ entry, to }) => (
-                <li key={`${entry.org}:${entry.key}`}>
+                <li key={`${entry.org}:${entry.key}`} className="min-w-0 max-w-full">
                   <Link
                     to={`/org/${orgId}${to}`}
-                    className="inline-flex min-h-[44px] items-center gap-1 rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium transition-colors hover:border-[var(--accent)]"
+                    className={PILL_LINK_NEUTRAL}
                   >
-                    {labelFor(entry.key)} <FwdArrow />
+                    <span className="min-w-0 break-words">{labelFor(entry.key)}</span> <FwdArrow />
                   </Link>
                 </li>
               ))}
@@ -388,14 +400,14 @@ function QuickActionsSection({ orgId, can }: { orgId: string; can: (perm: string
   if (actions.length === 0) return null;
   return (
     <Section title={t.quickActions} hint={t.quickActionsHint}>
-      <ul className="flex flex-wrap gap-1.5">
+      <ul className="flex flex-wrap gap-2">
         {actions.map((a) => (
-          <li key={a.to}>
+          <li key={a.to} className="min-w-0 max-w-full">
             <Link
               to={a.to}
-              className="inline-flex min-h-[44px] items-center gap-1 rounded-[var(--r-pill)] border border-[var(--accent)] bg-[var(--accent-soft)] px-4 py-2 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--on-accent)] dark:text-[var(--accent)] dark:hover:text-[var(--on-accent)]"
+              className={PILL_LINK_ACCENT}
             >
-              {a.label} <FwdArrow />
+              <span className="min-w-0 break-words">{a.label}</span> <FwdArrow />
             </Link>
           </li>
         ))}
@@ -554,7 +566,7 @@ export function HomePage() {
           <motion.button
             whileTap={{ scale: 0.96 }}
             onClick={refreshAll}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold shadow-[var(--shadow-1)] hover:border-[var(--accent)]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-sm font-semibold shadow-[var(--shadow-1)] hover:border-[var(--accent)] sm:px-4"
           >
             <svg aria-hidden viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-4 w-4">
               <path d="M4 10a6 6 0 1 1 1.8 4.3M4 10V6.5M4 10h3.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -563,7 +575,7 @@ export function HomePage() {
           </motion.button>
           <Link
             to={`/org/${orgId}/studio`}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--r-sm)] bg-[var(--ink)] px-4 py-2 text-sm font-semibold text-[var(--bg)]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--r-sm)] bg-[var(--ink)] px-3 py-2 text-sm font-semibold text-[var(--bg)] sm:px-4"
           >
             {t.studio} <FwdArrow />
           </Link>
@@ -659,7 +671,7 @@ function DashboardSkeleton() {
   return (
     <div className="flex flex-col gap-4" aria-hidden>
       <Skeleton lines={2} />
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 xl:grid-cols-3">
         <Skeleton lines={1} />
         <Skeleton lines={1} />
         <Skeleton lines={1} />
@@ -1087,7 +1099,7 @@ function DashboardBody(props: {
         hint={t.setupHint}
         action={
           <div className="flex items-center gap-2">
-            <span aria-hidden className="h-1.5 w-24 overflow-hidden rounded-full bg-[var(--bg-deep)]">
+            <span aria-hidden className="h-1.5 w-16 overflow-hidden rounded-full bg-[var(--bg-deep)] sm:w-24">
               <span className="block h-full rounded-full bg-[var(--ok)] transition-[width] duration-500" style={{ width: `${pct}%` }} />
             </span>
             <span className="tnum text-xs font-bold st-mute">
@@ -1103,7 +1115,7 @@ function DashboardBody(props: {
               <li key={s.to}>
                 <Link
                   to={s.to}
-                  className={`group flex h-full min-h-[44px] items-start gap-3 p-3.5 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-[var(--shadow-2)] ${CARD_CHROME} ${
+                  className={`group flex h-full min-h-[44px] items-start gap-3 p-3 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-[var(--shadow-2)] sm:p-3.5 ${CARD_CHROME} ${
                     isNext ? 'ring-2 ring-[var(--accent-soft)]' : ''
                   } ${s.done ? 'bg-[var(--surface)]' : ''}`}
                 >
@@ -1120,7 +1132,7 @@ function DashboardBody(props: {
                     {s.done ? <BadgeCheck aria-hidden className="h-4 w-4" /> : formatCount(i + 1, lang)}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className={`block truncate text-sm font-semibold ${s.done ? 'st-mute' : ''}`}>{s.label}</span>
+                    <span className={`block break-words text-sm font-semibold leading-snug ${s.done ? 'st-mute' : ''}`}>{s.label}</span>
                     <span className="mt-0.5 block text-xs leading-snug st-faint" title={s.body}>{s.body}</span>
                   </span>
                   <span className="ms-auto shrink-0 pt-1 text-[var(--ink-3)]">
@@ -1147,7 +1159,7 @@ function DashboardBody(props: {
       props.auditTotal,
     );
     return (
-      <section aria-label={t.overviewFigures} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <section aria-label={t.overviewFigures} className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3">
         <KpiCard
           delay={0}
           label={t.membersActive}
@@ -1224,7 +1236,7 @@ function DashboardBody(props: {
       <div>
         <Section title={t.operations} hint={t.operationsHint}>
           {props.opsError ? <div className="mb-3"><ErrorBox error={props.opsError} onRetry={props.onOpsRetry} /></div> : null}
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3 xl:grid-cols-5">
             <KpiCard
               delay={0}
               label={t.openCases}
@@ -1353,7 +1365,7 @@ function DashboardBody(props: {
         title={t.blockedWork}
         hint={t.blockedWorkHint}
         action={
-          <Link to={`/org/${orgId}/queue?view=tasks&taskStatus=Blocked`} className="text-xs font-semibold underline">
+          <Link to={`/org/${orgId}/queue?view=tasks&taskStatus=Blocked`} className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold underline">
             {t.viewAll} <FwdArrow />
           </Link>
         }
@@ -1376,7 +1388,7 @@ function DashboardBody(props: {
                   >
                     <span aria-hidden className="h-8 w-[3px] shrink-0 rounded-full bg-[var(--err)]" />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-semibold">{task.title}</span>
+                      <span className="line-clamp-2 break-words font-semibold leading-snug">{task.title}</span>
                       <span className="tnum mt-0.5 block truncate text-xs st-faint">
                         {task.statusNote ?? '—'}
                         {task.assignedMembershipId && props.memberNames[task.assignedMembershipId]
@@ -1408,7 +1420,7 @@ function DashboardBody(props: {
         title={t.awaitingReview}
         hint={t.awaitingReviewHint}
         action={
-          <Link to={`/org/${orgId}/members`} className="text-xs font-semibold underline">
+          <Link to={`/org/${orgId}/members`} className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold underline">
             {t.viewAll} <FwdArrow />
           </Link>
         }
@@ -1424,7 +1436,7 @@ function DashboardBody(props: {
                 <span className="tnum min-w-0 flex-1">
                   <span className="block truncate font-semibold">{r.memberName}</span>
                   <span className="mt-0.5 block truncate text-xs st-faint">
-                    {r.kind === 'Sick' ? t.kindSick : t.kindLeave} · {formatDateOnly(r.fromDate, lang)} → {formatDateOnly(r.toDate, lang)} ({formatCount(r.days, lang)} ${t.forecastDays})
+                    {r.kind === 'Sick' ? t.kindSick : t.kindLeave} · {formatDateOnly(r.fromDate, lang)} <span aria-hidden className="inline-block rtl:rotate-180">→</span> {formatDateOnly(r.toDate, lang)} ({formatCount(r.days, lang)} ${t.forecastDays})
                   </span>
                 </span>
                 <Chip tone="info"><StatusText code={r.status} /></Chip>
@@ -1582,7 +1594,7 @@ function DashboardBody(props: {
               <ul className="flex flex-col gap-1">
                 {categories.map(([cat, n], i) => (
                   <li key={cat} className="flex items-center gap-3 rounded-[var(--r-sm)] px-2 py-1.5 text-sm transition-colors hover:bg-[var(--surface-tint)]">
-                    <span className="w-28 shrink-0 truncate text-xs font-semibold st-mute" title={cat}>{cat}</span>
+                    <span className="w-24 shrink-0 truncate text-xs font-semibold st-mute sm:w-28" title={cat}>{cat}</span>
                     <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[var(--bg-deep)] shadow-[inset_0_1px_1px_rgb(0_0_0/0.05)]">
                       <motion.div
                         initial={reduceMotion ? { width: `${(n / catPeak) * 100}%` } : { width: 0 }}
@@ -1621,7 +1633,7 @@ function DashboardBody(props: {
                     <span className="min-w-0">
                       <span className="block truncate font-semibold">{l.name}</span>
                       <span className="tnum mt-0.5 block text-xs st-faint">
-                        {formatDateOnly(l.validFrom, lang)} → {formatDateOnly(l.validTo, lang)}
+                        {formatDateOnly(l.validFrom, lang)} <span aria-hidden className="inline-block rtl:rotate-180">→</span> {formatDateOnly(l.validTo, lang)}
                       </span>
                     </span>
                     <Chip tone={l.isActive ? 'ok' : 'mute'}>
@@ -1696,7 +1708,7 @@ function DashboardBody(props: {
   }
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-4 sm:gap-5">
       {/* Focal readiness band: the one place that answers "what needs me?".
           Calm light surface; urgency is carried by a semantic rail + dots, never
           by a louder background. */}
@@ -1716,10 +1728,10 @@ function DashboardBody(props: {
           className="absolute inset-y-4 start-0 w-1 rounded-e-full"
           style={{ background: `var(--${calm ? 'ok' : props.overdueCases > 0 ? 'err' : 'warn'})` }}
         />
-        <div className="relative flex flex-wrap items-center justify-between gap-5 p-5 sm:p-6">
+        <div className="relative flex flex-wrap items-center justify-between gap-4 p-4 sm:gap-5 sm:p-6">
           <div className="min-w-0">
             <p className="eyebrow">{calm ? t.overview : t.attention}</p>
-            <p className="font-display tnum mt-1.5 flex flex-wrap items-baseline gap-x-2.5 text-[2.5rem] font-bold leading-none tracking-[-0.02em] sm:text-[2.875rem]">
+            <p className="font-display tnum mt-1.5 flex flex-wrap items-baseline gap-x-2.5 text-[2.25rem] font-bold leading-none tracking-[-0.02em] sm:text-[2.875rem]">
               <AnimatedNumber value={attention} />
               <span className="text-base font-semibold tracking-normal st-mute">
                 {calm ? t.readinessOk : t.attentionItems}
@@ -1737,14 +1749,14 @@ function DashboardBody(props: {
                 <Link
                   key={s.key}
                   to={s.to}
-                  className="tnum flex max-w-full min-h-[44px] items-center gap-2.5 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-3 text-sm font-semibold shadow-[var(--shadow-1)] transition-[border-color,background-color,transform] duration-200 hover:-translate-y-px hover:border-[var(--accent)] hover:bg-[var(--surface-tint)]"
+                  className="tnum flex max-w-full min-h-[44px] items-center gap-2.5 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-start text-sm font-semibold shadow-[var(--shadow-1)] transition-[border-color,background-color,transform] duration-200 hover:-translate-y-px hover:border-[var(--accent)] hover:bg-[var(--surface-tint)]"
                 >
                   <span
                     aria-hidden
                     className="h-2 w-2 shrink-0 rounded-full"
                     style={{ background: `var(--${s.key === 'overdue' ? 'err' : 'warn'})` }}
                   />
-                  <span className="min-w-0 flex-1 truncate">{formatCount(s.count, lang)} · {s.label}</span>
+                  <span className="line-clamp-2 min-w-0 flex-1 break-words leading-snug">{formatCount(s.count, lang)} · {s.label}</span>
                   <span aria-hidden className="ms-auto shrink-0 text-[var(--ink-3)]"><FwdArrow /></span>
                 </Link>
               ))}
@@ -1761,7 +1773,7 @@ function DashboardBody(props: {
               {props.pendingInvites.length > 0 ? (
                 <Link
                   to={`/org/${orgId}/invitations`}
-                  className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[var(--accent-ink)] underline-offset-4 hover:underline dark:text-[var(--accent)]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[var(--accent-ink)] underline-offset-4 hover:underline dark:text-[var(--accent)]"
                 >
                   {t.viewAll} <FwdArrow />
                 </Link>
@@ -1770,14 +1782,14 @@ function DashboardBody(props: {
           ) : props.restricted ? (
             <Link
               to={`/org/${orgId}/queue`}
-              className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-2 text-sm font-semibold transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-ink)]"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-2 text-sm font-semibold transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-ink)] sm:w-auto dark:hover:text-[var(--accent)]"
             >
               {t.queue} <FwdArrow />
             </Link>
           ) : (
             <Link
               to={`/org/${orgId}/members`}
-              className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-2 text-sm font-semibold transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-ink)]"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-2 text-sm font-semibold transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-ink)] sm:w-auto dark:hover:text-[var(--accent)]"
             >
               {t.members} <FwdArrow />
             </Link>
@@ -1813,51 +1825,34 @@ function DashboardBody(props: {
           Visibility + up/down reorder (keyboard-accessible, no drag-only),
           Save/Cancel/Reset with user-scoped persistence. Availability is
           derived from `order` (already permission-filtered), so the library
-          never offers a widget the viewer may not see. */}
-      <div className="flex flex-wrap items-center gap-2">
-        {!customizing ? (
-          <>
-            <SecondaryButton
-              id="dashboard-customize"
-              type="button"
-              onClick={() => {
-                setDraft(available);
-                setCustomizing(true);
-                setSavedFlash(false);
-              }}
-            >
-              {t.customizeDashboard}
-            </SecondaryButton>
-            {savedFlash ? (
-              <span role="status" className="text-xs font-medium st-faint">{t.dashboardSaved}</span>
-            ) : null}
-          </>
-        ) : (
-          <>
-            <Button
-              type="button"
-              onClick={saveLayout}
-            >
-              {t.save}
-            </Button>
-            <SecondaryButton
-              type="button"
-              onClick={() => {
-                setCustomizing(false);
-                setDraft(null);
-              }}
-            >
-              {t.cancel}
-            </SecondaryButton>
-            <SecondaryButton
-              type="button"
-              onClick={() => setDraft(defaultDashboardLayout(props.restricted))}
-            >
-              {t.dashboardReset}
-            </SecondaryButton>
-          </>
-        )}
-      </div>
+          never offers a widget the viewer may not see. The trigger lives after
+          the widgets so personalized content owns the first screen; the
+          action bar + library surface above them while editing. */}
+      {customizing ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            onClick={saveLayout}
+          >
+            {t.save}
+          </Button>
+          <SecondaryButton
+            type="button"
+            onClick={() => {
+              setCustomizing(false);
+              setDraft(null);
+            }}
+          >
+            {t.cancel}
+          </SecondaryButton>
+          <SecondaryButton
+            type="button"
+            onClick={() => setDraft(defaultDashboardLayout(props.restricted))}
+          >
+            {t.dashboardReset}
+          </SecondaryButton>
+        </div>
+      ) : null}
 
       {customizing ? (
         <Section title={t.dashboardLibrary} hint={t.dashboardLibraryHint}>
@@ -1880,10 +1875,11 @@ function DashboardBody(props: {
                 key={id}
                 className="flex min-h-[44px] items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-1.5 text-sm"
               >
-                <span className="min-w-0 truncate font-semibold">{widgetLabel(id)}</span>
+                <span className="min-w-0 flex-1 break-words font-semibold leading-snug">{widgetLabel(id)}</span>
                 <span className="flex shrink-0 items-center gap-1">
                   <SecondaryButton
                     type="button"
+                    className="min-w-[44px] px-2"
                     aria-label={`${t.dashboardMoveUp}: ${widgetLabel(id)}`}
                     disabled={ix === 0}
                     onClick={() => moveWidget(id, -1)}
@@ -1892,6 +1888,7 @@ function DashboardBody(props: {
                   </SecondaryButton>
                   <SecondaryButton
                     type="button"
+                    className="min-w-[44px] px-2"
                     aria-label={`${t.dashboardMoveDown}: ${widgetLabel(id)}`}
                     disabled={ix === arr.length - 1}
                     onClick={() => moveWidget(id, 1)}
@@ -1900,6 +1897,7 @@ function DashboardBody(props: {
                   </SecondaryButton>
                   <SecondaryButton
                     type="button"
+                    className="min-w-[44px] px-2"
                     aria-label={`${t.remove}: ${widgetLabel(id)}`}
                     onClick={() => toggleWidget(id)}
                   >
@@ -1912,9 +1910,9 @@ function DashboardBody(props: {
           {defaultDashboardLayout(props.restricted).filter((id) => !(draft ?? available).includes(id)).length > 0 ? (
             <div className="mt-2">
               <p className="mb-1.5 text-xs font-semibold st-mute">{t.dashboardHidden}</p>
-              <ul className="flex flex-wrap gap-1.5">
+              <ul className="flex flex-wrap gap-2">
                 {defaultDashboardLayout(props.restricted).filter((id) => !(draft ?? available).includes(id)).map((id) => (
-                  <li key={id}>
+                  <li key={id} className="min-w-0 max-w-full">
                     <SecondaryButton type="button" onClick={() => toggleWidget(id)}>
                       + {widgetLabel(id)}
                     </SecondaryButton>
@@ -1931,8 +1929,27 @@ function DashboardBody(props: {
       {order.map((id) => {
         const node = renderWidget(id);
         if (!node) return null;
-        return <div key={id} data-widget={id}>{node}</div>;
+        return <div key={id} data-widget={id} className="min-w-0">{node}</div>;
       })}
+
+      {!customizing ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <SecondaryButton
+            id="dashboard-customize"
+            type="button"
+            onClick={() => {
+              setDraft(available);
+              setCustomizing(true);
+              setSavedFlash(false);
+            }}
+          >
+            {t.customizeDashboard}
+          </SecondaryButton>
+          {savedFlash ? (
+            <span role="status" className="text-xs font-medium st-faint">{t.dashboardSaved}</span>
+          ) : null}
+        </div>
+      ) : null}
 
       {/* (MP04: sections render via order.map above; originals removed) */}
 
@@ -2091,7 +2108,7 @@ function AttentionSection({ groups, pending, error, onRetry }: {
             const link = itemLink(g.kind, item);
             const body = (
               <>
-                <span className="block truncate text-xs font-semibold">{item.title}</span>
+                <span className="line-clamp-2 block break-words text-xs font-semibold leading-snug">{item.title}</span>
                 <span className="mt-0.5 block truncate text-[0.6875rem] st-faint" title={exceptionDetail(item, t, lang)}>
                   {exceptionDetail(item, t, lang)}
                 </span>
@@ -2119,10 +2136,10 @@ function AttentionSection({ groups, pending, error, onRetry }: {
               key={g.kind}
               className={`${CARD_CHROME} min-w-0 p-3.5 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-2)]`}
             >
-              <div className="mb-2 flex items-center justify-between gap-2">
+              <div className="mb-2 flex items-start justify-between gap-2">
                 <span className="flex min-w-0 items-center gap-2">
-                  <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: toneClass }} />
-                  <strong className="min-w-0 truncate text-sm">{titleOf(g.kind)}</strong>
+                  <span aria-hidden className="mt-1 h-2 w-2 shrink-0 rounded-full" style={{ background: toneClass }} />
+                  <strong className="min-w-0 break-words text-sm leading-snug">{titleOf(g.kind)}</strong>
                 </span>
                 <Chip tone={urgent ? 'err' : 'warn'}>{formatCount(g.total, lang)}</Chip>
               </div>
@@ -2192,9 +2209,11 @@ function QualitySection({ quality, pending, error, onRetry }: {
               <span className="block min-w-0 flex-1 truncate font-semibold">
                 <span dir="ltr">{p.caseNumber}</span> · {p.patientRef}
               </span>
-              <span className="tnum shrink-0 text-[0.6875rem] st-faint">
-                {p.dueDate ? formatDateOnly(p.dueDate, lang) : ''}
-              </span>
+              {p.dueDate ? (
+                <span className="tnum shrink-0 text-[0.6875rem] st-faint">
+                  {formatDateOnly(p.dueDate, lang)}
+                </span>
+              ) : null}
               <Chip tone={p.priority === 'Rush' ? 'warn' : 'mute'}>
                 {p.priority === 'Rush' ? t.rush : t.normal}
               </Chip>
@@ -2500,7 +2519,7 @@ function StagePanel({
   return (
     <Section title={t.stageDist} hint={`${t.stageDistHint} · ${formatCount(total, lang)}`}>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-        <svg viewBox="0 0 140 140" role="img" aria-label={`${t.stageDist}: ${formatCount(total, lang)}`} className="h-32 w-32 shrink-0">
+        <svg viewBox="0 0 140 140" role="img" aria-label={`${t.stageDist}: ${formatCount(total, lang)}`} className="mx-auto h-32 w-32 shrink-0 sm:mx-0">
           <circle cx={70} cy={70} r={R} fill="none" stroke="var(--bg-deep)" strokeWidth={16} />
           {arcs
             .filter((a) => a.count > 0)
@@ -2602,7 +2621,7 @@ function TeamWorkloadPanel({ orgId, roster }: { orgId: string; roster: RosterNam
       title={t.teamWorkload}
       hint={t.workloadNote}
       action={
-        <Link to={`/org/${orgId}/production?tab=workload`} className="text-xs font-semibold underline">
+        <Link to={`/org/${orgId}/production?tab=workload`} className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold underline">
           {t.viewAll} <FwdArrow />
         </Link>
       }
@@ -2621,7 +2640,7 @@ function TeamWorkloadPanel({ orgId, roster }: { orgId: string; roster: RosterNam
                 </span>
                 <span className="tnum min-w-0 truncate font-semibold">{r.m.userName}</span>
               </span>
-              <span className="tnum flex shrink-0 items-center gap-2.5 text-[0.6875rem] st-mute">
+              <span className="tnum flex w-full flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[0.6875rem] st-mute sm:w-auto sm:shrink-0">
                 <span className="inline-flex items-center gap-1">
                   <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
                   {t.taskOpen}: <span className="font-bold text-[var(--ink)]">{formatCount(r.open, lang)}</span>
@@ -2760,7 +2779,7 @@ function KpiCard({
     <Reveal delay={delay} className="h-full min-w-0">
       <Link
         to={to}
-        className={`group relative flex h-full min-w-0 flex-col overflow-hidden p-4 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-2)] ${CARD_CHROME}`}
+        className={`group relative flex h-full min-w-0 flex-col overflow-hidden p-3 transition-[transform,border-color,box-shadow] duration-200 [container-type:inline-size] hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-2)] sm:p-4 ${CARD_CHROME}`}
         style={
           alert
             ? { backgroundImage: 'linear-gradient(155deg, var(--warn-soft), var(--surface) 58%)' }
@@ -2780,24 +2799,24 @@ function KpiCard({
         {alert ? (
           <span aria-hidden className="absolute inset-y-3 start-0 w-[3px] rounded-e-full bg-[var(--warn)]" />
         ) : null}
-        <span className="relative flex items-start justify-between gap-2 text-xs font-medium st-mute">
-          <span className="min-w-0 truncate" title={label}>{label}</span>
+        <span className="relative flex items-start justify-between gap-1.5 text-xs font-medium st-mute">
+          <span className="line-clamp-2 min-h-[2rem] min-w-0 break-words leading-snug" title={label}>{label}</span>
           <span
             aria-hidden
-            className="shrink-0 text-[var(--ink-3)] opacity-0 transition-opacity duration-200 group-hover:opacity-100 rtl:rotate-180"
+            className="mt-0.5 shrink-0 text-[var(--ink-3)] opacity-0 transition-opacity duration-200 group-hover:opacity-100 rtl:rotate-180"
           >
             →
           </span>
         </span>
         {pending ? (
-          <span className={`${KPI_NUMBER} block st-faint`} aria-busy="true" aria-label={`${label}: …`}>
+          <span className={`${KPI_NUMBER} st-faint`} aria-busy="true" aria-label={`${label}: …`}>
             —
           </span>
         ) : (
-          <span className={`${KPI_NUMBER} block`}>{formatCount(shown, lang)}</span>
+          <span className={KPI_NUMBER}>{formatCount(shown, lang)}</span>
         )}
         <KpiMeter value={pending ? 0 : value} max={meterMax} tone={tone} />
-        <span className="mt-2 line-clamp-2 text-[0.6875rem] leading-snug st-faint">{hint}</span>
+        <span className="mt-1.5 line-clamp-2 text-[0.6875rem] leading-snug st-faint sm:mt-2">{hint}</span>
       </Link>
     </Reveal>
   );

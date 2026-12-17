@@ -78,6 +78,16 @@ function prevMonth(lang: string, y: number, m: number): { y: number; m: number }
   return m === 1 ? { y: y - 1, m: 12 } : { y, m: m - 1 };
 }
 
+function isoInMonth(lang: string, y: number, m: number, day: number): string {
+  const { count } = monthDays(lang, y, m);
+  const d = Math.min(Math.max(1, day), count);
+  if (lang === 'fa') {
+    const g = fromJalali({ y, m, d });
+    return isoOf(g.y, g.m, g.d);
+  }
+  return isoOf(y, m, d);
+}
+
 export function DateInput({
   value, onChange, min, max, required, disabled, id, name, className = '', dir, placeholder,
   'aria-label': ariaLabel, 'aria-invalid': ariaInvalid, 'aria-describedby': describedBy,
@@ -123,7 +133,7 @@ export function DateInput({
   function place() {
     const rect = triggerRef.current?.getBoundingClientRect();
     if (!rect) return;
-    const width = Math.max(rect.width, 344);
+    const width = Math.min(Math.max(rect.width, 344), window.innerWidth - 16);
     // The rendered panel is ~470px tall at 44px cells; measure with that upper
     // bound so the footer never drops below the viewport.
     const height = 470;
@@ -143,6 +153,21 @@ export function DateInput({
     place();
     setOpen(true);
   }
+
+  // Move focus into the dialog on open: the day grid's arrow-key handler and
+  // roving tabindex only work once focus is inside the panel. Fall back to the
+  // first enabled day when the selected/today date is outside min/max.
+  useEffect(() => {
+    if (!open) return;
+    const panel = panelRef.current;
+    if (!panel) return;
+    const preferred = focusIso ?? value ?? today;
+    const days = Array.from(panel.querySelectorAll<HTMLButtonElement>('button[data-date]:not(:disabled)'));
+    const target = days.find((button) => button.dataset.date === preferred) ?? days[0] ?? panel;
+    target.focus({ preventScroll: true });
+    // Only on open; later focus changes are driven by the user/grid handler.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   function pick(iso: string) {
     if ((min && iso < min) || (max && iso > max)) return;
@@ -194,32 +219,64 @@ export function DateInput({
   const dayFmt = useMemo(() => new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : lang === 'ar' ? 'ar-SA' : lang === 'de' ? 'de-DE' : lang === 'ru' ? 'ru-RU' : 'en-US', { useGrouping: false }), [lang]);
 
   function onGridKey(event: React.KeyboardEvent) {
-    const base = focusIso ?? today;
+    // Keep keyboard focus inside the open dialog (it is modal on phones, and a
+    // popup on desktop) until Escape/pick/outside click closes it.
+    if (event.key === 'Tab') {
+      const panel = panelRef.current;
+      if (!panel) return;
+      const focusables = Array.from(panel.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')).filter(
+        (el) => el.tabIndex >= 0,
+      );
+      if (focusables.length === 0) {
+        event.preventDefault();
+        panel.focus();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (active === panel) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+      return;
+    }
+    // Only the day cells own arrow-key navigation; month/footer buttons keep
+    // their native keyboard behavior.
+    if (!(event.target instanceof HTMLElement) || !event.target.dataset.date) return;
+    const base = focusIso ?? value ?? today;
+    const baseDay = Number(base.slice(8, 10));
     let next: string | null = null;
+    let nextCursor: { y: number; m: number } | null = null;
+    const weekOffset = (weekdayIndex(base) - weekStart(lang) + 7) % 7;
     if (event.key === 'ArrowRight') next = addDaysIso(base, lang === 'fa' || lang === 'ar' ? -1 : 1);
     else if (event.key === 'ArrowLeft') next = addDaysIso(base, lang === 'fa' || lang === 'ar' ? 1 : -1);
     else if (event.key === 'ArrowDown') next = addDaysIso(base, 7);
     else if (event.key === 'ArrowUp') next = addDaysIso(base, -7);
-    else if (event.key === 'PageDown') {
-      const m = nextMonth(lang, cursor.y, cursor.m);
-      setCursor(m);
-      next = base;
-    } else if (event.key === 'PageUp') {
-      const m = prevMonth(lang, cursor.y, cursor.m);
-      setCursor(m);
-      next = base;
+    else if (event.key === 'Home') next = addDaysIso(base, -weekOffset);
+    else if (event.key === 'End') next = addDaysIso(base, 6 - weekOffset);
+    else if (event.key === 'PageDown' || event.key === 'PageUp') {
+      const m = event.key === 'PageDown' ? nextMonth(lang, cursor.y, cursor.m) : prevMonth(lang, cursor.y, cursor.m);
+      next = isoInMonth(lang, m.y, m.m, baseDay);
+      nextCursor = m;
     } else if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       pick(base);
       return;
     } else return;
     event.preventDefault();
-    if (!next) return;
+    if (!next || disabledDay(next)) return;
     setFocusIso(next);
-    const month = monthOf(next, lang);
-    setCursor(month);
+    setCursor(nextCursor ?? monthOf(next, lang));
     requestAnimationFrame(() => {
-      panelRef.current?.querySelector<HTMLElement>(`[data-date="${next}"]`)?.focus();
+      const day = panelRef.current?.querySelector<HTMLElement>(`[data-date="${next}"]`);
+      if (day) day.focus();
     });
   }
 
@@ -230,33 +287,33 @@ export function DateInput({
       ref={panelRef}
       role="dialog"
       aria-label={t.datePick}
+      aria-modal={mobile ? 'true' : undefined}
+      tabIndex={-1}
       onKeyDown={onGridKey}
       className={
         mobile
-          ? 'fixed inset-x-0 bottom-0 z-[var(--z-modal,60)] rounded-t-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] shadow-[var(--shadow-2)]'
-          : 'fixed z-[var(--z-popover,50)] rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-2)]'
+          ? 'fixed inset-x-0 bottom-0 z-[var(--z-modal,60)] max-h-[calc(100dvh-0.75rem)] overflow-y-auto overscroll-contain rounded-t-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] shadow-[var(--shadow-2)] focus-visible:outline-none'
+          : 'fixed z-[var(--z-popover,50)] max-h-[calc(100dvh-1rem)] overflow-y-auto overscroll-contain rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-2)] focus-visible:outline-none'
       }
-      style={mobile ? undefined : anchor ? { left: anchor.left, top: anchor.top, width: Math.max(anchor.width, 344) } : undefined}
+      style={mobile ? undefined : anchor ? { left: anchor.left, top: anchor.top, width: anchor.width } : undefined}
     >
       <div className="mb-2 flex items-center justify-between gap-1">
         <button
           type="button"
           onClick={() => { const m = prevMonth(lang, cursor.y, cursor.m); setCursor(m); }}
           aria-label={t.datePrevMonth}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--r-sm)] hover:bg-[var(--surface-tint)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--r-sm)] hover:bg-[var(--surface-tint)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
-          <ChevronRight aria-hidden className="h-4 w-4 rtl:hidden" />
-          <ChevronLeft aria-hidden className="h-4 w-4 hidden rtl:block" />
+          <ChevronLeft aria-hidden className="h-4 w-4 rtl:rotate-180" />
         </button>
-        <p className="text-sm font-bold" aria-live="polite">{monthTitle}</p>
+        <p className="min-w-0 truncate px-1 text-center text-sm font-bold" aria-live="polite">{monthTitle}</p>
         <button
           type="button"
           onClick={() => { const m = nextMonth(lang, cursor.y, cursor.m); setCursor(m); }}
           aria-label={t.dateNextMonth}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--r-sm)] hover:bg-[var(--surface-tint)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--r-sm)] hover:bg-[var(--surface-tint)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
-          <ChevronLeft aria-hidden className="h-4 w-4 rtl:hidden" />
-          <ChevronRight aria-hidden className="h-4 w-4 hidden rtl:block" />
+          <ChevronRight aria-hidden className="h-4 w-4 rtl:rotate-180" />
         </button>
       </div>
       <div className="grid grid-cols-7 gap-1 text-center">
@@ -278,8 +335,9 @@ export function DateInput({
               aria-current={isToday ? 'date' : undefined}
               aria-label={formatDateOnly(cell.iso, lang, { dateStyle: 'full' })}
               disabled={isDisabled}
+              onFocus={() => setFocusIso(cell.iso)}
               onClick={() => pick(cell.iso)}
-              className={`tnum flex h-11 items-center justify-center rounded-[var(--r-sm)] text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+              className={`tnum flex h-11 min-w-0 items-center justify-center rounded-[var(--r-sm)] px-0 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
                 selected
                   ? 'bg-[var(--accent)] font-bold text-[var(--on-accent)]'
                   : isDisabled
@@ -294,18 +352,18 @@ export function DateInput({
           );
         })}
       </div>
-      <div className="mt-2 flex items-center justify-between border-t border-[var(--border)] pt-2">
+      <div className="mt-2 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-2">
         <button
           type="button"
           onClick={() => { onChange?.({ target: { value: '' } }); setOpen(false); triggerRef.current?.focus(); }}
-          className="min-h-[44px] rounded-[var(--r-sm)] px-3 text-sm font-semibold st-mute hover:bg-[var(--surface-tint)]"
+          className="min-h-[44px] rounded-[var(--r-sm)] px-3 text-sm font-semibold st-mute transition-colors hover:bg-[var(--surface-tint)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
           {t.dateClear}
         </button>
         <button
           type="button"
           onClick={() => { setCursor(monthOf(today, lang)); setFocusIso(today); pick(today); }}
-          className="min-h-[44px] rounded-[var(--r-sm)] px-3 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--surface-tint)]"
+          className="min-h-[44px] rounded-[var(--r-sm)] px-3 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--surface-tint)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
           {t.dateToday}
         </button>
@@ -329,9 +387,9 @@ export function DateInput({
         aria-label={ariaLabel ? `${ariaLabel}: ${value ? label : (placeholder ?? t.datePick)}` : undefined}
         aria-invalid={ariaInvalid}
         aria-describedby={describedBy}
-        className="flex min-h-[44px] w-full min-w-0 items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-start text-sm shadow-[var(--shadow-1)] transition-colors hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:cursor-not-allowed disabled:bg-[var(--bg)] disabled:text-[var(--ink-3)]"
+        className="flex min-h-[44px] w-full min-w-0 items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-start text-sm shadow-[var(--shadow-1)] transition-colors hover:border-[var(--accent)] focus:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--bg)] disabled:cursor-not-allowed disabled:border-[var(--border)] disabled:bg-[var(--bg)] disabled:text-[var(--ink-3)] disabled:opacity-70 disabled:shadow-none"
       >
-        <span className={`truncate ${value ? '' : 'st-faint'}`}>{value ? label : (placeholder ?? t.datePick)}</span>
+        <span className={`min-w-0 flex-1 whitespace-normal break-words text-start leading-5 ${value ? '' : 'st-faint'}`}>{value ? label : (placeholder ?? t.datePick)}</span>
         <span className="flex shrink-0 items-center gap-1">
           {value && !required ? (
             // Mouse-only affordance inside the trigger button: no role/tabIndex
@@ -351,7 +409,7 @@ export function DateInput({
       {open ? (
         mobile ? (
           <>
-            <div className="fixed inset-0 z-[calc(var(--z-modal,60)-1)] bg-[rgb(4_11_20/0.45)]" onClick={() => setOpen(false)} />
+            <div className="fixed inset-0 z-[calc(var(--z-modal,60)-1)] bg-[rgb(4_11_20/0.45)]" aria-hidden onClick={() => { setOpen(false); triggerRef.current?.focus(); }} />
             {panel}
           </>
         ) : panel

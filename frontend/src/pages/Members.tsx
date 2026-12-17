@@ -300,7 +300,7 @@ export function MembersPage() {
                 ))}
               </Select>
             </Field>
-            <div className="flex items-end gap-2">
+            <div className="flex flex-wrap items-stretch gap-2 [&>button]:grow">
               <Button type="submit" disabled={roster.loading}>{t.apply}</Button>
               <SecondaryButton type="button" onClick={clearFilters}>{t.clearFilters}</SecondaryButton>
             </div>
@@ -320,20 +320,24 @@ export function MembersPage() {
                   key={m.membershipId}
                   className="min-w-0 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)] transition-colors duration-[var(--dur-micro)] hover:border-[var(--border-strong)]"
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <strong className="block truncate text-sm font-semibold leading-6">{m.userName}</strong>
-                      <span dir="ltr" className="tnum block truncate text-start text-xs st-faint" title={m.email}>{m.email}</span>
+                  <div className="flex items-start justify-between gap-2.5">
+                    <div className="min-w-0 flex-1">
+                      <strong className="block break-words text-sm font-semibold leading-6">{m.userName}</strong>
+                      <span dir="ltr" className="tnum block break-all text-start text-xs st-mute" title={m.email}>{m.email}</span>
                     </div>
-                    <Pill tone={m.status === 'Active' ? 'ok' : m.status === 'Suspended' ? 'warn' : 'mute'}>{memberStatus(m.status)}</Pill>
+                    <span className="shrink-0">
+                      <Pill tone={m.status === 'Active' ? 'ok' : m.status === 'Suspended' ? 'warn' : 'mute'}>{memberStatus(m.status)}</Pill>
+                    </span>
                   </div>
-                  <p className="mt-2 break-words text-xs leading-6 st-mute">
-                    {m.roles.join(', ') || '—'}
+                  <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                    {m.roles.length === 0 ? <span className="text-xs st-faint">—</span> : m.roles.map((r) => (
+                      <Pill key={r} tone="craft">{r}</Pill>
+                    ))}
                     {pendingEmails.has(m.email.trim().toLowerCase()) ? (
-                      <span className="ms-1.5 inline-flex items-center rounded-[var(--r-pill)] bg-[var(--info-soft)] px-2 py-0.5 text-[0.6875rem] font-semibold text-[var(--info)]">{t.invitePending}</span>
+                      <Pill tone="info">{t.invitePending}</Pill>
                     ) : null}
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  </div>
+                  <div className="mt-3 grid grid-cols-2 gap-1.5 [&>button]:min-w-0 [&>button]:break-words [&>button]:px-2 [&>button:last-child:nth-child(odd)]:col-span-2">
                     {m.status === 'Active' ? (
                       <SecondaryButton
                         disabled={busy || m.membershipId === ownMembershipId}
@@ -731,7 +735,7 @@ function AwayTodayStrip({ rows }: { rows: LeaveRequest[] }) {
       ) : (
         <ul className="flex flex-col gap-1">
           {away.map((r) => (
-            <li key={r.requestId} className="truncate text-xs">
+            <li key={r.requestId} className="break-words text-xs">
               <span className="font-semibold">{r.memberName}</span>
               <span className="st-faint"> · {r.kind === 'Sick' ? t.kindSick : t.kindLeave} · <span dir="ltr" className="tnum">{r.fromDate} → {r.toDate}</span></span>
             </li>
@@ -842,7 +846,7 @@ function TimeOffSection({ orgId }: { orgId: string }) {
             required
           />
         </Field>
-        <div className="flex items-end sm:col-span-2">
+        <div className="grid sm:col-span-2 sm:block">
           <Button type="submit" disabled={mutation.busy || rangeInvalid}>{t.create}</Button>
         </div>
         {rangeInvalid ? (
@@ -886,6 +890,7 @@ function TimeOffSection({ orgId }: { orgId: string }) {
           <div className="flex items-end">
             <SecondaryButton
               type="button"
+              className="w-full sm:w-auto"
               onClick={() => {
                 setLeaveQ('');
                 setLeaveStatus('');
@@ -903,53 +908,51 @@ function TimeOffSection({ orgId }: { orgId: string }) {
         <ul className="mt-3 flex flex-col gap-2">
           {leaveRows.map((r) => (
             <li key={r.requestId} className="rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-3.5 py-3 text-sm shadow-[var(--shadow-1)] transition-colors duration-[var(--dur-micro)] hover:border-[var(--border-strong)]">
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-baseline gap-x-2">
-                    <span className="truncate font-semibold">{r.memberName}</span>
-                    <span className="text-xs st-faint">{kindLabel(r.kind)}</span>
-                  </div>
-                  <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs st-mute">
-                    <span dir="ltr" className="tnum">{r.fromDate} → {r.toDate}</span>
-                    <span dir="ltr" className="tnum rounded-[var(--r-pill)] bg-[var(--bg)] px-2 py-0.5 font-semibold">{r.days}d</span>
-                  </div>
-                  {r.reason ? (
-                    <p className="mt-1 truncate text-xs leading-6 st-faint" title={r.reason}>{r.reason}</p>
-                  ) : null}
-                  {r.reviewNote ? (
-                    <p className="mt-1 truncate text-xs leading-6 st-faint" title={r.reviewNote}>{t.reviewNote}: {r.reviewNote}</p>
-                  ) : null}
+              <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1.5">
+                <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+                  <span className="break-words font-semibold">{r.memberName}</span>
+                  <span className="text-xs st-faint">{kindLabel(r.kind)}</span>
                 </div>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <Pill tone={r.status === 'Approved' ? 'ok' : r.status === 'Rejected' || r.status === 'Cancelled' ? 'mute' : r.status === 'Submitted' ? 'info' : 'craft'}>
-                    <StatusText code={r.status} />
-                  </Pill>
-                  {/* Own non-final rows: submit/cancel. Managers (users.manage) may
-                      also submit/cancel OTHERS' drafts — the backend permits it
-                      via OwnOrManagedAsync; the approve/reject buttons below
-                      still render only when the server reports canReview, so
-                      self-approval stays impossible. */}
-                  {r.status === 'Draft' && me && (r.membershipId === me.membershipId || canManageRoster) ? (
-                    <SecondaryButton disabled={mutation.busy} onClick={() => void transition(r.requestId, 'submit')}>
-                      {t.submitRequest}
+                <Pill tone={r.status === 'Approved' ? 'ok' : r.status === 'Rejected' || r.status === 'Cancelled' ? 'mute' : r.status === 'Submitted' ? 'info' : 'craft'}>
+                  <StatusText code={r.status} />
+                </Pill>
+              </div>
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs st-mute">
+                <span dir="ltr" className="tnum">{r.fromDate} → {r.toDate}</span>
+                <span dir="ltr" className="tnum rounded-[var(--r-pill)] bg-[var(--bg)] px-2 py-0.5 font-semibold">{r.days}d</span>
+              </div>
+              {r.reason ? (
+                <p className="mt-1.5 break-words text-xs leading-6 st-mute">{r.reason}</p>
+              ) : null}
+              {r.reviewNote ? (
+                <p className="mt-1 break-words text-xs leading-6 st-faint">{t.reviewNote}: {r.reviewNote}</p>
+              ) : null}
+              <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                {/* Own non-final rows: submit/cancel. Managers (users.manage) may
+                    also submit/cancel OTHERS' drafts — the backend permits it
+                    via OwnOrManagedAsync; the approve/reject buttons below
+                    still render only when the server reports canReview, so
+                    self-approval stays impossible. */}
+                {r.status === 'Draft' && me && (r.membershipId === me.membershipId || canManageRoster) ? (
+                  <SecondaryButton disabled={mutation.busy} onClick={() => void transition(r.requestId, 'submit')}>
+                    {t.submitRequest}
+                  </SecondaryButton>
+                ) : null}
+                {(r.status === 'Draft' || r.status === 'Submitted') && me && (r.membershipId === me.membershipId || canManageRoster) ? (
+                  <SecondaryButton disabled={mutation.busy} onClick={() => setCancelFor(r)}>
+                    {t.cancel}
+                  </SecondaryButton>
+                ) : null}
+                {r.canReview ? (
+                  <>
+                    <SecondaryButton disabled={mutation.busy} onClick={() => { setApproveId(r.requestId); setApproveNote(''); }}>
+                      {t.approveRequest}
                     </SecondaryButton>
-                  ) : null}
-                  {(r.status === 'Draft' || r.status === 'Submitted') && me && (r.membershipId === me.membershipId || canManageRoster) ? (
-                    <SecondaryButton disabled={mutation.busy} onClick={() => setCancelFor(r)}>
-                      {t.cancel}
+                    <SecondaryButton disabled={mutation.busy} onClick={() => { setRejectFor(r); setRejectNote(''); }}>
+                      {t.rejectRequest}
                     </SecondaryButton>
-                  ) : null}
-                  {r.canReview ? (
-                    <>
-                      <SecondaryButton disabled={mutation.busy} onClick={() => { setApproveId(r.requestId); setApproveNote(''); }}>
-                        {t.approveRequest}
-                      </SecondaryButton>
-                      <SecondaryButton disabled={mutation.busy} onClick={() => { setRejectFor(r); setRejectNote(''); }}>
-                        {t.rejectRequest}
-                      </SecondaryButton>
-                    </>
-                  ) : null}
-                </div>
+                  </>
+                ) : null}
               </div>
             </li>
           ))}
@@ -1188,7 +1191,7 @@ function MemberCapabilities({ orgId, membershipId }: {
   }
 
   return (
-    <div className="mt-2 border-t border-[var(--border)] pt-2">
+    <div className="mt-3 border-t border-[var(--border)] pt-3">
       {mutation.error ? <ErrorBox error={mutation.error} /> : null}
       {caps.loading && !caps.data ? (
         <Skeleton lines={2} />
@@ -1203,7 +1206,7 @@ function MemberCapabilities({ orgId, membershipId }: {
             <ul className="mb-2 flex flex-col gap-1">
               {(caps.data?.skills ?? []).map((s) => (
                 <li key={s.skillId} className="flex items-center justify-between gap-2 rounded-[var(--r-sm)] bg-[var(--surface)] px-2 py-1.5 text-xs">
-                  <span className="min-w-0 truncate font-medium" title={s.level ? `${s.skillName} · ${s.level}` : s.skillName}>
+                  <span className="min-w-0 break-words font-medium" title={s.level ? `${s.skillName} · ${s.level}` : s.skillName}>
                     {s.skillName}{s.level ? <span className="st-faint"> · {s.level}</span> : null}
                   </span>
                   <button
@@ -1241,7 +1244,7 @@ function MemberCapabilities({ orgId, membershipId }: {
             <ul className="mb-2 flex flex-col gap-1">
               {(caps.data?.credentials ?? []).map((c) => (
                 <li key={c.credentialId} className="flex items-center justify-between gap-2 rounded-[var(--r-sm)] bg-[var(--surface)] px-2 py-1.5 text-xs">
-                  <span className="min-w-0 truncate font-medium" title={c.name}>
+                  <span className="min-w-0 break-words font-medium" title={c.name}>
                     {c.name}{c.expiresAt ? <span className="st-faint"> · <span dir="ltr" className="tnum">{c.expiresAt}</span></span> : null}
                   </span>
                   <span className="flex items-center gap-1.5">
@@ -1321,15 +1324,15 @@ function MemberCapabilities({ orgId, membershipId }: {
                   <p className="tnum mb-0.5 text-xs font-bold uppercase st-faint">{domain} · {entries.length}</p>
                   <ul className="flex flex-col gap-1">
                     {entries.map((e) => (
-                      <li key={e.permission} className="tnum break-words text-xs st-mute">
-                        <span className="font-semibold st-mute">{e.permission}</span>
-                        {e.viaOwner ? (
-                          <span> · <Pill tone="craft">{t.ownerGrant}</Pill></span>
-                        ) : null}
+                      <li key={e.permission} className="rounded-[var(--r-sm)] bg-[var(--surface)] px-2 py-1.5 text-xs st-mute">
+                        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+                          <span className="tnum break-all font-semibold st-mute">{e.permission}</span>
+                          {e.viaOwner ? <Pill tone="craft">{t.ownerGrant}</Pill> : null}
+                        </div>
                         {e.grantedBy.length > 0 ? (
-                          <span className="block st-faint">
+                          <p className="mt-0.5 break-words text-[0.6875rem] st-faint">
                             {t.grantedBy}: {e.grantedBy.map((g) => g.roleName).join(', ')}
-                          </span>
+                          </p>
                         ) : null}
                       </li>
                     ))}
@@ -1435,25 +1438,25 @@ function InviteForm({
         </Select>
       </Field>
       {inviteClinic ? <p className="text-xs leading-6 st-mute">{t.portalInviteHint}</p> : (
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1.5">
           <p className="text-xs font-semibold st-mute">{t.roles}</p>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="grid gap-1.5 sm:grid-cols-2">
             {roles.map((role) => {
               const checked = inviteRoleIds.includes(role.roleId);
               return (
                 <label
                   key={role.roleId}
-                  className="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs"
+                  className="flex min-h-[44px] w-full cursor-pointer items-center gap-2.5 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm transition-colors has-[:checked]:border-[var(--accent)] has-[:checked]:bg-[var(--accent-soft)]"
                 >
                   <input
                     type="checkbox"
-                    className="h-4 w-4 accent-[var(--accent)]"
+                    className="h-[18px] w-[18px] shrink-0 accent-[var(--accent)]"
                     checked={checked}
                     onChange={() => setInviteRoleIds(checked
                       ? inviteRoleIds.filter((id) => id !== role.roleId)
                       : [...inviteRoleIds, role.roleId])}
                   />
-                  <span>{role.name}</span>
+                  <span className="min-w-0 break-words font-medium">{role.name}</span>
                 </label>
               );
             })}

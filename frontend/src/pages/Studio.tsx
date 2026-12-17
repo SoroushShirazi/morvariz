@@ -39,8 +39,8 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import {
-  DataReadout, VIEWER_ICONS, ViewerAction, ViewerEmpty, ViewerReadout, ViewerToolLight,
-  ViewerToolStrip, ViewerToolStripGroup,
+  DataReadout, VIEWER_ICONS, ViewerAction, ViewerEmpty, ViewerReadout, ViewerTool, ViewerToolGroup,
+  ViewerToolLight, ViewerToolStrip, ViewerToolStripGroup,
 } from '../studio/ViewerChrome';
 
 class StudioErrorBoundary extends Component<
@@ -295,11 +295,13 @@ function matrixOf(m: LoadedModel): string[] {
   return [...obj.matrix.elements].map((v) => (Math.abs(v) < 1e-12 ? 0 : v).toFixed(3));
 }
 
-function ComparePane({ model, label, preset, onHandle }: {
+function ComparePane({ model, label, preset, onHandle, fill = false }: {
   model: ViewportModel;
   label: string;
   preset?: ViewPreset;
   onHandle?: (handle: ViewportHandle | null) => void;
+  /** Split/three-view panes fill their grid cell instead of forcing a fixed dvh height. */
+  fill?: boolean;
 }) {
   const handleRef = useRef<ViewportHandle | null>(null);
   useEffect(() => {
@@ -307,9 +309,11 @@ function ComparePane({ model, label, preset, onHandle }: {
     if (preset) handleRef.current?.setPreset(preset);
   }, [model.id, model.geometry, preset]);
   return (
-    <div className="flex min-h-[280px] flex-col overflow-hidden rounded-[var(--r-md)] border border-[var(--border-strong)] bg-[#0c0f12]">
+    <div className={`flex min-w-0 flex-col overflow-hidden rounded-[var(--r-md)] border border-[var(--border-strong)] bg-[#0c0f12] ${
+      fill ? 'h-full min-h-0' : 'min-h-[280px]'
+    }`}>
       <p className="truncate border-b border-white/10 px-3 py-1.5 text-xs font-semibold text-white">{label}</p>
-      <div className="h-[52dvh] w-full lg:h-[60dvh]">
+      <div className={fill ? 'min-h-0 w-full flex-1' : 'h-[52dvh] w-full lg:h-[60dvh]'}>
         <ModelViewport
           geometry={null}
           models={[model]}
@@ -377,10 +381,10 @@ function ReviewNotesPanel({ caseId, assetId, orgId }: { caseId: string; assetId:
           {mine.length > 100 ? (
             <p className="tnum mb-1 text-xs st-mute">{t.reviewCappedNote}</p>
           ) : null}
-          <ul className="mb-2 flex max-h-64 flex-col gap-1.5 overflow-auto">
+          <ul tabIndex={0} className="mb-2 flex max-h-64 flex-col gap-1.5 overflow-auto overscroll-contain pe-1">
           {mine.slice(-100).map((n) => (
             <li key={n.caseNoteId} className="rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-tint)] px-2.5 py-2 text-xs">
-              <p className="tnum st-faint">
+              <p className="tnum st-faint break-words">
                 <bdi title={n.authorMembershipId}>{memberName(n.authorMembershipId)}</bdi> · {n.kind} · {formatDateTime(n.createdAtUtc, lang)}
               </p>
               <p className="mt-0.5 whitespace-pre-wrap break-words">{n.body}</p>
@@ -411,7 +415,7 @@ function ReviewNotesPanel({ caseId, assetId, orgId }: { caseId: string; assetId:
             value={kind}
             onChange={(e) => setKind(e.target.value as 'Message' | 'Decision')}
             aria-label={t.reviewKind}
-            className="min-h-[36px] flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
+            className="min-h-[36px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
           >
             <option value="Message">{t.reviewMessage}</option>
             <option value="Decision">{t.reviewDecision}</option>
@@ -575,7 +579,7 @@ function HandoffPanel({ caseId, assetId, assetVersion, orgId }: {
               value={taskId}
               onChange={(e) => { const v = e.target.value; setTaskId(v); void runPreflight(v); }}
               aria-label={t.handoffTask}
-              className="min-h-[36px] flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
+              className="min-h-[36px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
             >
               <option value="">{t.handoffIncoming}</option>
               {taskRows.filter((x) => x.status === 'Open' || x.status === 'InProgress' || x.status === 'Blocked').map((x) => (
@@ -697,14 +701,16 @@ function ModelCard({ m, active, collections, multiChecked, formatLabel, onToggle
           active ? 'border-[var(--accent)] bg-[var(--surface-2)]' : 'border-[var(--border)]'
         }`}
       >
-        <div className="flex items-start gap-1.5">
-          <input
-            type="checkbox"
-            checked={multiChecked}
-            onChange={onToggleMulti}
-            aria-label={`${t.bulkActions}: ${m.name}`}
-            className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--accent)]"
-          />
+        <div className="flex items-start gap-0.5">
+          <label className="-ms-2 -mt-2 inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center">
+            <input
+              type="checkbox"
+              checked={multiChecked}
+              onChange={onToggleMulti}
+              aria-label={`${t.bulkActions}: ${m.name}`}
+              className="h-4 w-4 shrink-0 accent-[var(--accent)]"
+            />
+          </label>
           <button
             type="button"
             onClick={onSelect}
@@ -730,19 +736,21 @@ function ModelCard({ m, active, collections, multiChecked, formatLabel, onToggle
           <SecondaryButton
             title={m.visible ? t.hideModel : t.showModel}
             aria-pressed={m.visible}
+            className="!min-h-[36px] max-[1279px]:!min-h-[44px] !py-1 text-xs"
             onClick={() => onPatch({ visible: !m.visible }, true)}
           >
             {m.visible ? t.hideModel : t.showModel}
           </SecondaryButton>
-          <SecondaryButton title={t.isolate} onClick={onIsolate}>
+          <SecondaryButton title={t.isolate} className="!min-h-[36px] max-[1279px]:!min-h-[44px] !py-1 text-xs" onClick={onIsolate}>
             {t.isolate}
           </SecondaryButton>
-          <SecondaryButton title={t.frameSelection} onClick={onFrame}>
+          <SecondaryButton title={t.frameSelection} className="!min-h-[36px] max-[1279px]:!min-h-[44px] !py-1 text-xs" onClick={onFrame}>
             {t.frameSelection}
           </SecondaryButton>
           <SecondaryButton
             title={m.locked ? t.unlockModel : t.lockModel}
             aria-pressed={!!m.locked}
+            className="!min-h-[36px] max-[1279px]:!min-h-[44px] !py-1 text-xs"
             onClick={() => onPatch({ locked: !m.locked }, true)}
           >
             {m.locked ? t.unlockModel : t.lockModel}
@@ -752,7 +760,7 @@ function ModelCard({ m, active, collections, multiChecked, formatLabel, onToggle
               type="button"
               onClick={onDiscard}
               aria-label={`${t.discard}: ${m.name}`}
-              className="shrink-0 text-xs text-[var(--err)]"
+              className="inline-flex min-h-[36px] shrink-0 items-center px-1 text-xs text-[var(--err)]"
             >
               {t.discard}
             </button>
@@ -761,7 +769,7 @@ function ModelCard({ m, active, collections, multiChecked, formatLabel, onToggle
               type="button"
               onClick={onDiscard}
               aria-label={`${t.hideModel}: ${m.name}`}
-              className="shrink-0 text-xs text-[var(--ink-2)]"
+              className="inline-flex min-h-[36px] shrink-0 items-center px-1 text-xs text-[var(--ink-2)]"
             >
               {t.hideModel}
             </button>
@@ -775,7 +783,7 @@ function ModelCard({ m, active, collections, multiChecked, formatLabel, onToggle
                 value={m.renderMode}
                 onChange={(e) => onPatch({ renderMode: e.target.value as RenderMode }, true)}
                 aria-label={t.renderMode}
-                className="min-h-[36px] flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
+                className="min-h-[36px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
               >
                 <option value="solid">{t.renderSolid}</option>
                 <option value="wireframe">{t.renderWireframe}</option>
@@ -793,7 +801,7 @@ function ModelCard({ m, active, collections, multiChecked, formatLabel, onToggle
                   onPatch({ color: Number(e.target.value) }, true);
                 }}
                 aria-label={t.materialPreset}
-                className="min-h-[36px] flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
+                className="min-h-[36px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
               >
                 {MAT_PRESETS.map((p) => (
                   <option key={p.id} value={String(p.hex)}>{t[p.labelKey]}</option>
@@ -808,7 +816,7 @@ function ModelCard({ m, active, collections, multiChecked, formatLabel, onToggle
                 onChange={(e) => onPatch({ color: parseInt(e.target.value.slice(1), 16) }, false)}
                 onFocus={onHistory}
                 aria-label={t.customColor}
-                className="h-9 w-9 shrink-0 cursor-pointer rounded-[var(--r-sm)] border border-[var(--border)] bg-transparent p-0.5"
+                className="h-11 w-11 shrink-0 cursor-pointer rounded-[var(--r-sm)] border border-[var(--border)] bg-transparent p-0.5"
               />
             </label>
             <label className="flex items-center gap-1.5 text-xs">
@@ -821,7 +829,7 @@ function ModelCard({ m, active, collections, multiChecked, formatLabel, onToggle
                 onChange={(e) => onPatch({ opacity: Number(e.target.value) / 100 }, false)}
                 onFocus={onHistory}
                 aria-label={t.opacityLabel}
-                className="w-full accent-[var(--accent)]"
+                className="min-w-0 flex-1 accent-[var(--accent)]"
               />
               <span className="tnum w-9 shrink-0 text-end">{Math.round(m.opacity * 100)}%</span>
             </label>
@@ -831,7 +839,7 @@ function ModelCard({ m, active, collections, multiChecked, formatLabel, onToggle
                 value={m.collectionId ?? ''}
                 onChange={(e) => onPatch({ collectionId: e.target.value || null }, true)}
                 aria-label={t.collection}
-                className="min-h-[36px] flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
+                className="min-h-[36px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
               >
                 <option value="">{t.uncategorized}</option>
                 {collections.map((c) => (
@@ -846,7 +854,7 @@ function ModelCard({ m, active, collections, multiChecked, formatLabel, onToggle
                   value={m.role ?? ''}
                   onChange={(e) => onRoleChange(m.assetId!, e.target.value || null)}
                   aria-label={`${t.scanRole}: ${m.name}`}
-                  className="min-h-[36px] flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
+                  className="min-h-[36px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
                 >
                   <option value="">{t.scanRoleUnassigned}</option>
                   {SCAN_ROLES.map((role) => (
@@ -855,7 +863,7 @@ function ModelCard({ m, active, collections, multiChecked, formatLabel, onToggle
                 </select>
               </label>
             ) : null}
-            <div className="flex items-center gap-1.5 text-xs">
+            <div className="flex flex-wrap items-center gap-1.5 text-xs">
               <span className="w-20 shrink-0 st-mute">{t.modelScale}</span>
               <input
                 type="number"
@@ -870,11 +878,11 @@ function ModelCard({ m, active, collections, multiChecked, formatLabel, onToggle
                 }}
                 onBlur={() => onPatch({ scaleConfirmed: true }, true)}
                 aria-label={t.modelScale}
-                className="tnum min-h-[36px] w-24 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
+                className="tnum min-h-[36px] w-24 min-w-0 shrink-0 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
               />
               <SecondaryButton
                 type="button"
-                className="!min-h-[36px] max-[1279px]:!min-h-[44px] !py-1 text-xs"
+                className="!min-h-[36px] max-[1279px]:!min-h-[44px] shrink-0 !py-1 text-xs"
                 disabled={!!m.locked}
                 title={m.locked ? t.lockedModel : undefined}
                 onClick={() => onPatch({ scaleFactor: 1, scaleConfirmed: false }, true)}
@@ -999,21 +1007,60 @@ export function StudioPage() {
   // last-applied camera preset (aria-pressed + dot), fullscreen target.
   const [toolsOpen, setToolsOpen] = useState(true);
   const [activePreset, setActivePreset] = useState<ViewPreset | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  // In-page fullscreen fallback for phones without Element.requestFullscreen
+  // (iPhone Safari) or when native fullscreen is denied by an embedding frame.
+  const [stageFullscreen, setStageFullscreen] = useState(false);
   const [fsBlocked, setFsBlocked] = useState(false);
   const viewportWrapRef = useRef<HTMLDivElement | null>(null);
 
+  // Keep the button icon/label in sync when fullscreen is left with Esc/back.
+  useEffect(() => {
+    const onChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
+
+  // In-page fullscreen fallback: lock page scroll and close on Escape.
+  useEffect(() => {
+    if (!stageFullscreen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setStageFullscreen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [stageFullscreen]);
+
   async function toggleFullscreen() {
-    try {
-      if (document.fullscreenElement) {
+    const target = viewportWrapRef.current;
+    if (!target) return;
+    if (stageFullscreen) {
+      setStageFullscreen(false);
+      return;
+    }
+    if (document.fullscreenElement) {
+      try {
         await document.exitFullscreen();
-      } else {
-        await viewportWrapRef.current?.requestFullscreen();
+      } catch {
+        setFsBlocked(true);
+        setTimeout(() => setFsBlocked(false), 3000);
+      }
+      return;
+    }
+    try {
+      if (typeof target.requestFullscreen === 'function') {
+        await target.requestFullscreen();
+        return;
       }
     } catch {
-      // Fullscreen denial (iframe permissions, etc.): inline note, no throw.
-      setFsBlocked(true);
-      setTimeout(() => setFsBlocked(false), 3000);
+      // Native denial (iframe permissions, kiosk): use the in-page fallback below.
     }
+    setStageFullscreen(true);
   }
 
   const [attachments, setAttachments] = useState<Attachment[] | null>(null);
@@ -2134,6 +2181,13 @@ export function StudioPage() {
 
   const splitModelA = splitA ? (loadedModels.find((m) => m.id === splitA) ?? null) : null;
   const splitModelB = splitB ? (loadedModels.find((m) => m.id === splitB) ?? null) : null;
+  const fullscreenActive = isFullscreen || stageFullscreen;
+  const stageFrameClass = 'overflow-hidden bg-[#0b0f14] shadow-[0_18px_40px_-28px_rgb(4_8_14/0.9),inset_0_1px_0_0_rgb(255_255_255/0.06)] before:pointer-events-none before:absolute before:inset-0 before:z-[15] before:rounded-[inherit] before:ring-1 before:ring-inset before:ring-white/[0.06]';
+  const stageClass = stageFullscreen
+    ? `fixed inset-0 z-[70] h-[100dvh] w-full rounded-none ${stageFrameClass}`
+    : `group/stage relative h-[52dvh] w-full rounded-[var(--r-lg)] border lg:h-[68dvh] lg:flex-1 ${stageFrameClass} ${
+        measureMode !== 'off' || pinMode ? 'cursor-crosshair border-[var(--accent)]' : 'border-[#24313f]'
+      }`;
 
   return (
     <Page
@@ -2141,9 +2195,9 @@ export function StudioPage() {
       eyebrow={t.navGroupDigital}
       description={t.studioHint ?? t.digital}
       actions={
-        <div className="flex min-w-0 flex-wrap justify-end gap-3">
-          <ViewerToolStrip label={t.toolbarCamera} className="justify-end">
-            <ViewerToolStripGroup>
+        <div className="flex w-full min-w-0 max-w-full flex-col gap-1.5">
+          <ViewerToolStrip label={t.toolbarCamera} scrollable className="justify-start lg:justify-end">
+            <ViewerToolStripGroup noWrap>
               {presets.map((preset) => {
                 const icon: Record<ViewPreset, LucideIcon> = {
                   iso: Box, front: Square, left: ArrowLeft, right: ArrowRight,
@@ -2168,7 +2222,7 @@ export function StudioPage() {
                 );
               })}
             </ViewerToolStripGroup>
-            <ViewerToolStripGroup>
+            <ViewerToolStripGroup noWrap>
               <ViewerToolLight
                 icon={VIEWER_ICONS.fit}
                 title={t.fit}
@@ -2193,29 +2247,32 @@ export function StudioPage() {
               />
             </ViewerToolStripGroup>
             {caseId && measuringAssetId ? (
-              <ViewerToolStripGroup>
+              <ViewerToolStripGroup noWrap>
                 <Link
                   to={`/org/${orgId}/assets/${measuringAssetId}/compare`}
-                  className="inline-flex min-h-[44px] items-center rounded-[var(--r-pill)] px-2.5 text-[0.72rem] font-semibold text-[var(--ink-2)] transition-colors hover:bg-[var(--surface-tint)] hover:text-[var(--ink)]"
+                  className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-[var(--r-pill)] px-2.5 text-[0.72rem] font-semibold text-[var(--ink-2)] transition-colors outline-none hover:bg-[var(--surface)] hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
                 >
                   {t.mcTitle}
                 </Link>
                 <Link
                   to={`/org/${orgId}/reviews/new?caseId=${caseId}&assetId=${measuringAssetId}`}
-                  className="inline-flex min-h-[44px] items-center rounded-[var(--r-pill)] px-2.5 text-[0.72rem] font-semibold text-[var(--ink-2)] transition-colors hover:bg-[var(--surface-tint)] hover:text-[var(--ink)]"
+                  className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-[var(--r-pill)] px-2.5 text-[0.72rem] font-semibold text-[var(--ink-2)] transition-colors outline-none hover:bg-[var(--surface)] hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
                 >
                   {t.rvTitle}
                 </Link>
               </ViewerToolStripGroup>
             ) : null}
-            <ViewerToolStripGroup>
-              <ViewerToolLight
-                icon={document.fullscreenElement ? Minimize2 : Maximize2}
-                title={document.fullscreenElement ? t.exitFullscreen : t.fullscreen}
-                label={document.fullscreenElement ? t.exitFullscreen : t.fullscreen}
-                onClick={() => void toggleFullscreen()}
-              />
-            </ViewerToolStripGroup>
+            {!stageFullscreen ? (
+              <ViewerToolStripGroup noWrap>
+                <ViewerToolLight
+                  icon={fullscreenActive ? Minimize2 : Maximize2}
+                  title={fullscreenActive ? t.exitFullscreen : t.fullscreen}
+                  label={fullscreenActive ? t.exitFullscreen : t.fullscreen}
+                  active={fullscreenActive}
+                  onClick={() => void toggleFullscreen()}
+                />
+              </ViewerToolStripGroup>
+            ) : null}
           </ViewerToolStrip>
           {fsBlocked ? <p className="tnum w-full text-end text-xs st-mute" role="status">{t.unavailable}</p> : null}
         </div>
@@ -2262,9 +2319,7 @@ export function StudioPage() {
         {/* Viewport gets the space (mobile: full-width first). Precision dark stage. */}
         <div
           ref={viewportWrapRef}
-          className={`group/stage relative h-[52dvh] w-full overflow-hidden rounded-[var(--r-lg)] border bg-[#0b0f14] shadow-[0_18px_40px_-28px_rgb(4_8_14/0.9),inset_0_1px_0_0_rgb(255_255_255/0.06)] before:pointer-events-none before:absolute before:inset-0 before:z-[15] before:rounded-[inherit] before:ring-1 before:ring-inset before:ring-white/[0.06] lg:h-[68dvh] lg:flex-1 ${
-            measureMode !== 'off' || pinMode ? 'cursor-crosshair border-[var(--accent)]' : 'border-[#24313f]'
-          }`}
+          className={stageClass}
           onDragEnter={(e) => {
             if (![...(e.dataTransfer.types ?? [])].includes('Files')) return;
             e.preventDefault();
@@ -2288,22 +2343,32 @@ export function StudioPage() {
             if (picked.length > 0) dropFiles(picked);
           }}
         >
+          {stageFullscreen ? (
+            <div
+              className="absolute end-2 top-2 z-30"
+              style={{ top: 'max(0.5rem, env(safe-area-inset-top, 0px))' }}
+            >
+              <ViewerToolGroup>
+                <ViewerTool icon={Minimize2} label={t.exitFullscreen} onClick={() => setStageFullscreen(false)} />
+              </ViewerToolGroup>
+            </div>
+          ) : null}
           {!webgl ? (
             <ViewerFallback title={t.threeDUnavailable} body={t.viewerKeepsWorking} reason={t.webglUnavailable} />
           ) : compare === 'split' ? (
-            <div className="grid h-full w-full grid-cols-1 gap-px bg-white/10 md:grid-cols-2">
+            <div className="grid h-full min-h-0 w-full grid-cols-1 grid-rows-2 gap-px overflow-hidden bg-white/10 md:grid-cols-2 md:grid-rows-1">
                 {[
                 { model: splitModelA, slotLabel: t.compareSlotA, pick: setSplitA, current: splitA, pane: 0 },
                 { model: splitModelB, slotLabel: t.compareSlotB, pick: setSplitB, current: splitB, pane: 1 },
               ].map(({ model, slotLabel, pick, current, pane }) => (
-                <div key={slotLabel} className="flex min-h-0 flex-col bg-[#0c0f12]">
+                <div key={slotLabel} className="flex min-h-0 min-w-0 flex-col bg-[#0c0f12]">
                   <label className="flex items-center gap-2 px-3 py-1.5 text-xs text-white/80">
                     <span className="shrink-0 font-semibold">{slotLabel}</span>
                     <select
                       value={current ?? ''}
                       onChange={(e) => pick(e.target.value || null)}
                       aria-label={`${t.compareLabel}: ${slotLabel}`}
-                      className="min-h-[44px] w-full rounded-[var(--r-sm)] border border-white/20 bg-[#141a20] px-2 text-xs text-white"
+                      className="min-h-[44px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-white/20 bg-[#141a20] px-2 text-xs text-white"
                     >
                       <option value="">—</option>
                       {loadedModels.map((m) => (
@@ -2314,6 +2379,7 @@ export function StudioPage() {
                   <div className="min-h-0 flex-1">
                     {model ? (
                       <ComparePane
+                        fill
                         label={model.name}
                         onHandle={(h) => {
                           paneHandles.current[pane] = h;
@@ -2327,7 +2393,7 @@ export function StudioPage() {
                         }}
                       />
                     ) : (
-                      <p className="p-4 text-xs text-white/60">{t.noLoadedModels}</p>
+                      <p className="p-4 text-xs text-white/70">{t.noLoadedModels}</p>
                     )}
                   </div>
                 </div>
@@ -2337,10 +2403,11 @@ export function StudioPage() {
             // Batch79 3D-12: synchronized three-view inspection (front/side/top
             // preset panes + main perspective). Same models, same selection;
             // panes share the scene state and re-fit together when synced.
-            <div className="grid h-full w-full grid-cols-1 gap-px overflow-auto bg-white/10 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid h-full min-h-0 w-full auto-rows-fr grid-cols-1 gap-px overflow-hidden bg-white/10 md:grid-cols-2 xl:grid-cols-3">
               {(['front', 'side', 'top'] as const).map((preset, i) => (
                 <ComparePane
                   key={preset}
+                  fill
                   label={`${t.threeView} · ${preset}`}
                   preset={preset}
                   onHandle={(h) => {
@@ -2456,7 +2523,10 @@ export function StudioPage() {
             </div>
           ) : null}
           {loadedModels.length > 0 && !busy ? (
-            <div className="pointer-events-none absolute inset-x-2 bottom-2 z-20 flex flex-wrap items-end gap-1.5">
+            <div
+              className="pointer-events-none absolute inset-x-2 bottom-2 z-20 flex max-w-full flex-wrap items-end gap-1.5"
+              style={stageFullscreen ? { bottom: 'max(0.5rem, env(safe-area-inset-bottom, 0px))' } : undefined}
+            >
               <ViewerReadout label={t.models} value={loadedModels.length} />
               <ViewerReadout label={t.triangles} value={stats.triangles.toLocaleString('en-US')} />
               {stats.dims ? (
@@ -2474,6 +2544,7 @@ export function StudioPage() {
         <div className="lg:hidden">
           <SecondaryButton
             type="button"
+            className="w-full"
             onClick={() => setToolsOpen((v) => !v)}
             aria-expanded={toolsOpen}
             aria-controls="studio-tools"
@@ -2565,12 +2636,12 @@ export function StudioPage() {
                           <p className="mb-1 text-xs font-semibold st-mute">{group.name} ({members.length})</p>
                         ) : null
                       ) : (
-                        <div className="mb-1 flex items-center gap-1.5">
+                        <div className="mb-1 flex flex-wrap items-center gap-1.5">
                           <button
                             type="button"
                             onClick={() => setCollapsedCols((prev) => (prev.includes(group.id!) ? prev.filter((x) => x !== group.id) : [...prev, group.id!]))}
                             aria-expanded={!collapsed}
-                            className="tnum min-h-[36px] flex-1 truncate text-start text-xs font-semibold hover:text-[var(--accent-ink)]"
+                            className="tnum min-h-[36px] min-w-0 flex-1 truncate text-start text-xs font-semibold hover:text-[var(--accent-ink)]"
                           >
                             {collapsed ? '▸' : '▾'} {group.name} ({members.length})
                           </button>
@@ -2681,12 +2752,12 @@ export function StudioPage() {
                                 type="button"
                                 disabled={busy}
                                 onClick={() => void loadCaseAsset(asset)}
-                                className={`w-full rounded-[var(--r-sm)] border px-2 py-1.5 text-start text-xs ${
+                                className={`min-h-[44px] w-full rounded-[var(--r-sm)] border px-2 py-1.5 text-start text-xs ${
                                   loaded ? 'border-[var(--accent)] bg-[var(--surface-2)]' : 'border-[var(--border)]'
                                 }`}
                               >
-                                <span className="flex items-center gap-1.5">
-                                  <span className="block truncate font-medium" title={asset.fileName}>{asset.fileName}</span>
+                                <span className="flex min-w-0 items-center gap-1.5">
+                                  <span className="block min-w-0 flex-1 truncate font-medium" title={asset.fileName}>{asset.fileName}</span>
                                   {(asset.version ?? 1) > 1 ? (
                                     <span className="tnum shrink-0 rounded-full border border-[var(--border)] px-1.5 text-[0.65rem] st-mute">
                                       v{asset.version}
@@ -2698,7 +2769,7 @@ export function StudioPage() {
                                     </span>
                                   ) : null}
                                 </span>
-                                <span className="st-mute tnum block">
+                                <span className="st-mute tnum block break-words">
                                   {formatBytes(asset.sizeBytes)} · {modelFormatLabel(asset.fileName).toUpperCase()} · {formatDateTime(asset.createdAtUtc, lang)}
                                 </span>
                                 {superseded ? (
@@ -2714,7 +2785,7 @@ export function StudioPage() {
                                   disabled={busy}
                                   onChange={(e) => void setAttachmentRole(asset.assetId, e.target.value || null)}
                                   aria-label={`${t.scanRole}: ${asset.fileName}`}
-                                  className="min-h-[36px] flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
+                                  className="min-h-[36px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
                                 >
                                   <option value="">{t.scanRoleUnassigned}</option>
                                   {SCAN_ROLES.map((role) => (
@@ -2730,7 +2801,7 @@ export function StudioPage() {
                   ))}
                 </ul>
               )}
-              <p className="mt-2 text-xs st-mute">
+              <p className="mt-2 break-words text-xs st-mute">
                 {selected?.kind === 'case' ? `${t.loadedFromCase} ${selected.name}` : t.noCaseModelLoaded}
               </p>
             </div>
@@ -2765,7 +2836,7 @@ export function StudioPage() {
                   <li key={j.id} className="tnum flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] px-2.5 py-2 text-xs">
                     <span className="min-w-0">
                       <span className="block truncate font-medium" dir="ltr">{j.file.name}</span>
-                      <span className="block st-faint">
+                      <span className="block break-words st-faint">
                         {j.status === 'queued' ? t.queued : j.status === 'active' ? t.importing : j.status === 'done' ? t.imported : t.importFailed}
                         {j.error ? `: ${j.error}` : ''}
                       </span>
@@ -2834,33 +2905,33 @@ export function StudioPage() {
           <div className="rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-3.5 shadow-[var(--shadow-1)]">
             <h2 className="mb-2 text-sm font-semibold">{t.toolbarDisplay}</h2>
             <div className="flex flex-col gap-2 text-xs">
-              <label className="flex min-h-[36px] cursor-pointer items-center gap-2 font-semibold">
+              <label className="flex min-h-[36px] max-[1279px]:min-h-[44px] cursor-pointer items-center gap-2 py-0.5 font-semibold">
                 <input
                   type="checkbox"
                   checked={gridVisible}
                   onChange={(e) => setGridVisible(e.target.checked)}
-                  className="h-4 w-4 accent-[var(--accent)]"
+                  className="h-4 w-4 shrink-0 accent-[var(--accent)]"
                 />
-                {t.gridLabel}
+                <span className="min-w-0 break-words">{t.gridLabel}</span>
               </label>
-              <label className="flex min-h-[36px] cursor-pointer items-center gap-2 font-semibold">
+              <label className="flex min-h-[36px] max-[1279px]:min-h-[44px] cursor-pointer items-center gap-2 py-0.5 font-semibold">
                 <input
                   type="checkbox"
                   checked={axesVisible}
                   onChange={(e) => setAxesVisible(e.target.checked)}
-                  className="h-4 w-4 accent-[var(--accent)]"
+                  className="h-4 w-4 shrink-0 accent-[var(--accent)]"
                 />
-                {t.axesLabel}
+                <span className="min-w-0 break-words">{t.axesLabel}</span>
               </label>
-              <label className="flex min-h-[36px] cursor-pointer items-center gap-2 font-semibold">
+              <label className="flex min-h-[36px] max-[1279px]:min-h-[44px] cursor-pointer items-center gap-2 py-0.5 font-semibold">
                 <input
                   type="checkbox"
                   checked={showBox}
                   disabled={!selected}
                   onChange={(e) => setShowBox(e.target.checked)}
-                  className="h-4 w-4 accent-[var(--accent)]"
+                  className="h-4 w-4 shrink-0 accent-[var(--accent)]"
                 />
-                {t.bboxLabel}
+                <span className="min-w-0 break-words">{t.bboxLabel}</span>
               </label>
               <label className="flex items-center gap-1.5">
                 <span className="w-20 shrink-0 st-mute">{t.lightingLabel}</span>
@@ -2868,7 +2939,7 @@ export function StudioPage() {
                   value={lighting}
                   onChange={(e) => setLighting(e.target.value as LightPreset)}
                   aria-label={t.lightingLabel}
-                  className="min-h-[36px] flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
+                  className="min-h-[36px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
                 >
                   <option value="neutral">{t.lightNeutral}</option>
                   <option value="soft">{t.lightSoft}</option>
@@ -2905,7 +2976,7 @@ export function StudioPage() {
                       value={overlayPick ?? ''}
                       onChange={(e) => setOverlayPick(e.target.value || null)}
                       aria-label={`${t.compareLabel}: ${t.compareSlotB}`}
-                      className="min-h-[36px] flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
+                      className="min-h-[36px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
                     >
                       <option value="">—</option>
                       {loadedModels.filter((m) => m.id !== selected?.id).map((m) => (
@@ -2927,34 +2998,34 @@ export function StudioPage() {
                     handleRef.current?.setNavProfile(NAV_PROFILES[next]);
                   }}
                   aria-label={t.navProfile}
-                  className="min-h-[36px] flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
+                  className="min-h-[36px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
                 >
                   {(Object.keys(NAV_PROFILES) as NavProfileId[]).map((id) => (
                     <option key={id} value={id}>{t[NAV_PROFILES[id].labelKey as 'navMouse']}</option>
                   ))}
                 </select>
               </label>
-              <label className="flex min-h-[36px] cursor-pointer items-center gap-2 text-xs font-semibold">
+              <label className="flex min-h-[36px] max-[1279px]:min-h-[44px] cursor-pointer items-center gap-2 py-0.5 text-xs font-semibold">
                 <input
                   type="checkbox"
                   checked={multiView}
                   onChange={(e) => setMultiView(e.target.checked)}
-                  className="h-4 w-4 accent-[var(--accent)]"
+                  className="h-4 w-4 shrink-0 accent-[var(--accent)]"
                 />
-                {t.threeView}
+                <span className="min-w-0 break-words">{t.threeView}</span>
               </label>
               {multiView ? (
                 <p className="text-xs st-faint">{t.threeViewNote}</p>
               ) : null}
               {(compare === 'split' || multiView) ? (
-                <label className="flex min-h-[36px] cursor-pointer items-center gap-2 text-xs font-semibold">
+                <label className="flex min-h-[36px] max-[1279px]:min-h-[44px] cursor-pointer items-center gap-2 py-0.5 text-xs font-semibold">
                   <input
                     type="checkbox"
                     checked={syncViews}
                     onChange={(e) => setSyncViews(e.target.checked)}
-                    className="h-4 w-4 accent-[var(--accent)]"
+                    className="h-4 w-4 shrink-0 accent-[var(--accent)]"
                   />
-                  {t.syncCameras}
+                  <span className="min-w-0 break-words">{t.syncCameras}</span>
                 </label>
               ) : null}
             </div>
@@ -2965,7 +3036,7 @@ export function StudioPage() {
             {!selected ? (
               <p className="text-xs st-mute">{t.noLoadedModels}</p>
             ) : (
-              <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+              <dl className="grid grid-cols-2 gap-x-3 gap-y-1 break-words text-xs">
                 <dt className="st-mute">{t.modelFormat}</dt>
                 <dd className="tnum text-end">{modelFormatLabel(selected.name)}</dd>
                 <dt className="st-mute">{t.modelSource}</dt>
@@ -2992,7 +3063,7 @@ export function StudioPage() {
             {selected ? (
               <div className="mt-2 border-t border-[var(--border)] pt-2">
                 <h3 className="mb-1 text-xs font-semibold">{t.provenance}</h3>
-                <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+                <dl className="grid grid-cols-2 gap-x-3 gap-y-1 break-words text-xs">
                   <dt className="st-mute">{t.importedAt}</dt>
                   <dd className="tnum text-end">{formatDateTime(selected.importedAtUtc, lang)}</dd>
                   {selected.assetId ? (
@@ -3017,7 +3088,7 @@ export function StudioPage() {
                 {(selected.preflight?.warnings ?? []).length > 0 ? (
                   <ul className="mt-1.5 flex flex-col gap-1">
                     {(selected.preflight?.warnings ?? []).map((w) => (
-                      <li key={w} className="tnum rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-tint)] px-2 py-1 text-xs">
+                      <li key={w} className="tnum break-words rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-tint)] px-2 py-1 text-xs">
                         {w.startsWith('exact-duplicate:') ? (
                           <span className="font-semibold text-[var(--accent-ink)]">{t.exactDuplicate}: {(w.split(':')[1] ?? '').slice(0, 40)}</span>
                         ) : w === 'same-filename' ? (
@@ -3042,7 +3113,7 @@ export function StudioPage() {
             {diagnostics ? (
               <div className="mt-2 border-t border-[var(--border)] pt-2">
                 <h3 className="mb-1 text-xs font-semibold">{t.diagnostics}</h3>
-                <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+                <dl className="grid grid-cols-2 gap-x-3 gap-y-1 break-words text-xs">
                   <dt className="st-mute">{t.degenerateFaces}</dt>
                   <dd className={`tnum text-end ${diagnostics.degenerate > 0 ? 'st-err font-semibold' : ''}`}>{diagnostics.degenerate}</dd>
                   <dt className="st-mute">{t.boundaryEdges}</dt>
@@ -3061,13 +3132,13 @@ export function StudioPage() {
                   <dd className={`tnum text-end ${(inspection?.shells ?? 1) > 1 ? 'st-err font-semibold' : ''}`}>{inspection ? inspection.shells : '—'}</dd>
                 </dl>
                 <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs">
-                  <label className="flex min-h-[36px] cursor-pointer items-center gap-1.5">
-                    <input type="checkbox" checked={showBoundary} onChange={(e) => setShowBoundary(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
-                    {t.showBoundary}
+                  <label className="flex min-h-[36px] max-[1279px]:min-h-[44px] cursor-pointer items-center gap-1.5 py-0.5">
+                    <input type="checkbox" checked={showBoundary} onChange={(e) => setShowBoundary(e.target.checked)} className="h-4 w-4 shrink-0 accent-[var(--accent)]" />
+                    <span className="min-w-0 break-words">{t.showBoundary}</span>
                   </label>
-                  <label className="flex min-h-[36px] cursor-pointer items-center gap-1.5">
-                    <input type="checkbox" checked={showDegenerate} onChange={(e) => setShowDegenerate(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" disabled={diagnostics.degenerate === 0} />
-                    {t.showDegenerate}
+                  <label className="flex min-h-[36px] max-[1279px]:min-h-[44px] cursor-pointer items-center gap-1.5 py-0.5">
+                    <input type="checkbox" checked={showDegenerate} onChange={(e) => setShowDegenerate(e.target.checked)} className="h-4 w-4 shrink-0 accent-[var(--accent)]" disabled={diagnostics.degenerate === 0} />
+                    <span className="min-w-0 break-words">{t.showDegenerate}</span>
                   </label>
                 </div>
                 {showBoundary || showDegenerate ? (
@@ -3087,25 +3158,25 @@ export function StudioPage() {
                     {t.analyzeComponents}
                   </SecondaryButton>
                   {components ? (
-                    <span className="tnum st-mute">{t.componentCount}: {formatCount(components.count, lang)}{components.sizes.length > 0 ? ` (${components.sizes.slice(0, 5).join(' / ')})` : ''}</span>
+                    <span className="tnum min-w-0 break-words st-mute">{t.componentCount}: {formatCount(components.count, lang)}{components.sizes.length > 0 ? ` (${components.sizes.slice(0, 5).join(' / ')})` : ''}</span>
                   ) : null}
                 </div>
               </div>
             ) : null}
             <div className="mt-2 border-t border-[var(--border)] pt-2">
-              <label className="flex min-h-[36px] cursor-pointer items-center gap-2 text-xs font-semibold">
+              <label className="flex min-h-[36px] max-[1279px]:min-h-[44px] cursor-pointer items-center gap-2 py-0.5 text-xs font-semibold">
                 <input
                   type="checkbox"
                   checked={sectionOn}
                   disabled={stats.triangles === 0}
                   onChange={(e) => { pushHistory(); setSectionOn(e.target.checked); }}
-                  className="h-4 w-4 accent-[var(--accent)]"
+                  className="h-4 w-4 shrink-0 accent-[var(--accent)]"
                 />
-                {t.sectionView}
+                <span className="min-w-0 break-words">{t.sectionView}</span>
               </label>
               {sectionOn ? (
                 <>
-                  <div className="mt-1 flex items-center gap-1.5" role="group" aria-label={t.sectionAxis}>
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5" role="group" aria-label={t.sectionAxis}>
                     {(['x', 'y', 'z'] as const).map((axis) => (
                       <SecondaryButton
                         key={axis}
@@ -3134,7 +3205,7 @@ export function StudioPage() {
                       disabled={stats.triangles === 0}
                       onChange={(e) => setSectionAt(Number(e.target.value))}
                       onFocus={() => pushHistory()}
-                      className="w-full accent-[var(--accent)]"
+                      className="min-w-0 flex-1 accent-[var(--accent)]"
                       aria-label={t.sectionPosition}
                     />
                   </label>
@@ -3162,7 +3233,7 @@ export function StudioPage() {
                     ))}
                   </div>
                   <div className="mt-1.5 border-t border-[var(--border)] pt-1.5">
-                    <div className="mb-1 flex items-center justify-between gap-1.5">
+                    <div className="mb-1 flex flex-wrap items-center justify-between gap-1.5">
                       <span className="text-xs font-semibold">{t.extraPlanes} ({extraPlanes.length})</span>
                       <SecondaryButton
                         type="button"
@@ -3177,7 +3248,7 @@ export function StudioPage() {
                       </SecondaryButton>
                     </div>
                     {extraPlanes.map((p, i) => (
-                      <div key={i} className="mb-1 flex items-center gap-1.5 text-xs">
+                      <div key={i} className="mb-1 flex flex-wrap items-center gap-1.5 text-xs">
                         <select
                           value={p.axis}
                           onChange={(e) => {
@@ -3185,7 +3256,7 @@ export function StudioPage() {
                             setExtraPlanes((prev) => prev.map((x, k) => (k === i ? { ...x, axis } : x)));
                           }}
                           aria-label={`${t.sectionAxis} ${i + 2}`}
-                          className="min-h-[36px] rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-1 text-xs"
+                          className="min-h-[36px] shrink-0 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-1 text-xs"
                         >
                           {(['x', 'y', 'z'] as const).map((a) => (
                             <option key={a} value={a}>{a.toUpperCase()}</option>
@@ -3199,7 +3270,7 @@ export function StudioPage() {
                           onChange={(e) => setExtraPlanes((prev) => prev.map((x, k) => (k === i ? { ...x, at: Number(e.target.value) } : x)))}
                           onFocus={() => pushHistory()}
                           aria-label={`${t.sectionPosition} ${i + 2}`}
-                          className="w-full accent-[var(--accent)]"
+                          className="min-w-24 flex-1 accent-[var(--accent)]"
                         />
                         <SecondaryButton
                           type="button"
@@ -3233,13 +3304,13 @@ export function StudioPage() {
               <h2 className="text-sm font-semibold">{t.measurements}</h2>
               {caseId && measuringAssetId ? (
                 <Link to={`/org/${orgId}/cases/${caseId}/measure/${measuringAssetId}`}
-                  className="text-xs font-semibold text-[var(--accent-ink)] underline decoration-dotted underline-offset-2">
+                  className="inline-flex min-h-[44px] items-center text-xs font-semibold text-[var(--accent-ink)] underline decoration-dotted underline-offset-2">
                   {t.pmTitle} →
                 </Link>
               ) : null}
             </div>
-            <ViewerToolStrip label={t.measurements} className="mb-2">
-              <ViewerToolStripGroup>
+            <ViewerToolStrip label={t.measurements} scrollable className="mb-2">
+              <ViewerToolStripGroup noWrap>
                 {(['off', 'distance', 'chain', 'angle', 'circle'] as const).map((mode) => (
                   <ViewerToolLight
                     key={mode}
@@ -3262,6 +3333,8 @@ export function StudioPage() {
                     }}
                   />
                 ))}
+              </ViewerToolStripGroup>
+              <ViewerToolStripGroup noWrap>
                 <ViewerToolLight
                   icon={MapPin}
                   title={t.addPinMode}
@@ -3366,7 +3439,7 @@ export function StudioPage() {
                       : '—'}
                   />
                 </div>
-                <div className="mt-1.5 flex gap-1.5">
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
                   <SecondaryButton
                     type="button"
                     className="!min-h-[36px] max-[1279px]:!min-h-[44px] !py-1 text-xs"
@@ -3391,11 +3464,11 @@ export function StudioPage() {
             ) : null}
             {areaMode ? (
               <div className="mb-2 rounded-[var(--r-sm)] border border-[var(--border)] p-2">
-                <p className="tnum text-sm font-semibold">
+                <p className="tnum break-words text-sm font-semibold">
                   {t.areaSelected}: {areaFaces.length} {t.areaFaces} · {areaTotal.toFixed(3)} {unitLabel(assumeMm, t.modelUnits)}²
                 </p>
                 <p className="mt-1 text-xs st-faint">{t.areaHonestNote}</p>
-                <div className="mt-1.5 flex gap-1.5">
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
                   <SecondaryButton
                     type="button"
                     className="!min-h-[36px] max-[1279px]:!min-h-[44px] !py-1 text-xs"
@@ -3437,9 +3510,9 @@ export function StudioPage() {
                 {measureMode === 'chain' ? (
                   <>
                     <p className="tnum mt-1 text-xs st-mute">{pending.length - 1} / {MAX_CHAIN_POINTS}</p>
-                    <ul className="mt-1 flex max-h-24 flex-col gap-1 overflow-auto">
+                    <ul tabIndex={0} className="mt-1 flex max-h-24 flex-col gap-1 overflow-auto overscroll-contain pe-1">
                       {pending.slice(1).map((p, i) => (
-                        <li key={i} className="flex items-center justify-between gap-1">
+                        <li key={i} className="flex flex-wrap items-center justify-between gap-1">
                           <DataReadout
                             label={`${i + 1} →`}
                             value={Math.hypot(p.x - pending[i].x, p.y - pending[i].y, p.z - pending[i].z).toFixed(3)}
@@ -3448,7 +3521,7 @@ export function StudioPage() {
                           <button
                             type="button"
                             aria-label={`${t.removePoint} ${i + 2}`}
-                            className="min-h-[36px] px-2 text-[var(--err)]"
+                            className="inline-flex min-h-[36px] shrink-0 items-center justify-center px-2 text-[var(--err)]"
                             onClick={() => setPending((prev) => prev.filter((_, k) => k !== i + 1))}
                           >
                             ×
@@ -3467,7 +3540,7 @@ export function StudioPage() {
                   <p className="mt-1 text-xs st-err">{t.circleInvalid}</p>
                 ) : null}
                 {pending.length > 0 && measureMode !== 'circle' ? (
-                  <div className="mt-1 flex gap-1.5">
+                  <div className="mt-1 flex flex-wrap gap-1.5">
                     <SecondaryButton
                       type="button"
                       className="!min-h-[36px] max-[1279px]:!min-h-[44px] !py-1 text-xs"
@@ -3478,15 +3551,15 @@ export function StudioPage() {
                   </div>
                 ) : null}
                 {measureMode === 'angle' || measureMode === 'circle' ? null : (
-                  <fieldset className="mt-1.5 flex flex-col gap-1 text-xs">
+                  <fieldset className="mt-1.5 flex flex-col gap-0.5 text-xs">
                     <legend className="sr-only">{t.scaleUnknown}</legend>
-                    <label className="flex items-center gap-1.5">
-                      <input type="radio" name="studio-scale" checked={!assumeMm} onChange={() => setAssumeMm(false)} />
-                      {t.scaleUnknown}
+                    <label className="flex min-h-[44px] cursor-pointer items-center gap-1.5 py-0.5">
+                      <input type="radio" name="studio-scale" checked={!assumeMm} onChange={() => setAssumeMm(false)} className="h-4 w-4 shrink-0 accent-[var(--accent)]" />
+                      <span className="min-w-0 break-words">{t.scaleUnknown}</span>
                     </label>
-                    <label className="flex items-center gap-1.5">
-                      <input type="radio" name="studio-scale" checked={assumeMm} onChange={() => setAssumeMm(true)} />
-                      {t.scaleVerifiedMm}
+                    <label className="flex min-h-[44px] cursor-pointer items-center gap-1.5 py-0.5">
+                      <input type="radio" name="studio-scale" checked={assumeMm} onChange={() => setAssumeMm(true)} className="h-4 w-4 shrink-0 accent-[var(--accent)]" />
+                      <span className="min-w-0 break-words">{t.scaleVerifiedMm}</span>
                     </label>
                   </fieldset>
                 )}
@@ -3507,7 +3580,7 @@ export function StudioPage() {
                   onChange={(e) => setMeasureTooth(e.target.value)}
                   aria-label={t.tooth}
                 />
-                <div className="mt-1.5 flex gap-1.5">
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
                   {measureMode === 'angle' ? (
                     <SecondaryButton disabled={saving || pending.length < 3} onClick={() => void saveAngle()}>
                       {t.saveMeasurement}
@@ -3533,7 +3606,7 @@ export function StudioPage() {
 
             {measuringAssetId ? (
               measurements.length === 0 ? (
-                <p className="text-xs st-mute">{t.noSaved}</p>
+                <p className="rounded-[var(--r-sm)] border border-dashed border-[var(--border)] bg-[var(--surface-tint)] px-2.5 py-2 text-xs st-mute">{t.noSaved}</p>
               ) : (
                 <ul className="flex flex-col gap-1">
                   {measurements.map((m) => {
@@ -3549,21 +3622,21 @@ export function StudioPage() {
                       >
                         <button
                           type="button"
-                          className="block w-full text-start"
+                          className="block min-h-[44px] w-full py-0.5 text-start"
                           aria-pressed={seld}
                           aria-label={`${m.label} (${m.distanceModelUnits.toFixed(3)} ${unitLabel(m.scaleIsMillimetres, t.modelUnits)})`}
                           onClick={() => focusMeasurement(m)}
                         >
-                          <span className="block truncate font-medium">{m.label}{m.tooth ? ` · ${m.tooth}` : ''}</span>
-                          <span className="tnum st-mute">
+                          <span className="block break-words font-medium">{m.label}{m.tooth ? ` · ${m.tooth}` : ''}</span>
+                          <span className="tnum st-mute block break-words">
                             {m.distanceModelUnits.toFixed(3)} {unitLabel(m.scaleIsMillimetres, t.modelUnits)}
                             {m.scaleIsMillimetres ? '' : ` · ${t.scaleUnknown}`}
                           </span>
                         </button>
                         {renaming ? (
-                          <div className="mt-1 flex gap-1.5">
+                          <div className="mt-1 flex flex-wrap items-center gap-1.5">
                             <input
-                              className="w-full min-w-0 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-xs"
+                              className="min-h-[36px] min-w-0 grow basis-32 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-xs"
                               value={renameText}
                               maxLength={80}
                               onChange={(e) => setRenameText(e.target.value)}
@@ -3574,23 +3647,38 @@ export function StudioPage() {
                               autoFocus
                             />
                             <SecondaryButton
+                              className="!min-h-[36px] max-[1279px]:!min-h-[44px] shrink-0 !py-1 text-xs"
                               disabled={!renameText.trim()}
                               onClick={() => void renameMeasurement(m.measurementId, renameText)}
                             >
                               {t.save}
                             </SecondaryButton>
-                            <SecondaryButton onClick={() => setRenamingId(null)}>{t.cancel}</SecondaryButton>
+                            <SecondaryButton
+                              className="!min-h-[36px] max-[1279px]:!min-h-[44px] shrink-0 !py-1 text-xs"
+                              onClick={() => setRenamingId(null)}
+                            >
+                              {t.cancel}
+                            </SecondaryButton>
                           </div>
                         ) : confirming ? (
-                          <div className="mt-1 flex items-center gap-1.5">
-                            <SecondaryButton onClick={() => void deleteMeasurement(m.measurementId)}>
+                          <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                            <SecondaryButton
+                              className="!min-h-[36px] max-[1279px]:!min-h-[44px] !py-1 text-xs"
+                              onClick={() => void deleteMeasurement(m.measurementId)}
+                            >
                               {t.confirmDelete}
                             </SecondaryButton>
-                            <SecondaryButton onClick={() => setConfirmingDeleteId(null)}>{t.cancel}</SecondaryButton>
+                            <SecondaryButton
+                              className="!min-h-[36px] max-[1279px]:!min-h-[44px] !py-1 text-xs"
+                              onClick={() => setConfirmingDeleteId(null)}
+                            >
+                              {t.cancel}
+                            </SecondaryButton>
                           </div>
                         ) : (
-                          <div className="mt-1 flex gap-1.5">
+                          <div className="mt-1 flex flex-wrap items-center gap-1.5">
                             <SecondaryButton
+                              className="!min-h-[36px] max-[1279px]:!min-h-[44px] !py-1 text-xs"
                               onClick={() => {
                                 setRenameText(m.label);
                                 setRenamingId(m.measurementId);
@@ -3601,7 +3689,7 @@ export function StudioPage() {
                             </SecondaryButton>
                             <button
                               type="button"
-                              className="shrink-0 text-[var(--err)]"
+                              className="inline-flex min-h-[36px] shrink-0 items-center px-1 text-[var(--err)]"
                               onClick={() => {
                                 setConfirmingDeleteId(m.measurementId);
                                 setRenamingId(null);
@@ -3618,7 +3706,7 @@ export function StudioPage() {
                 </ul>
               )
             ) : (
-              <p className="text-xs st-mute">{t.saveAgainstCase}</p>
+              <p className="rounded-[var(--r-sm)] border border-dashed border-[var(--border)] bg-[var(--surface-tint)] px-2.5 py-2 text-xs st-mute">{t.saveAgainstCase}</p>
             )}
 
             {angles.filter((a) => visibleLayerIds.has(a.layerId ?? 'default')).length > 0 ? (
@@ -3626,13 +3714,13 @@ export function StudioPage() {
                 <h3 className="mb-1 text-xs font-semibold">{t.angleTool} · {t.localOnlyNote}</h3>
                 <ul className="flex flex-col gap-1">
                   {angles.filter((a) => visibleLayerIds.has(a.layerId ?? 'default')).map((a) => (
-                    <li key={a.id} className="flex items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] px-2 py-1 text-xs">
+                    <li key={a.id} className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 rounded-[var(--r-sm)] border border-[var(--border)] px-2 py-1 text-xs">
                       <button
                         type="button"
-                        className="block min-w-0 flex-1 text-start"
+                        className="flex min-h-[44px] min-w-0 flex-1 basis-28 flex-col justify-center py-0.5 text-start"
                         onClick={() => handleRef.current?.focusPoints(a.a, a.c)}
                       >
-                        <span className="block truncate font-medium">{a.label}</span>
+                        <span className="block break-words font-medium">{a.label}</span>
                         <span className="tnum st-mute">{a.degrees.toFixed(1)} {t.angleUnit}</span>
                       </button>
                       <select
@@ -3643,7 +3731,7 @@ export function StudioPage() {
                           setAngles((prev) => prev.map((x) => (x.id === a.id ? { ...x, layerId } : x)));
                         }}
                         aria-label={t.moveToLayer}
-                        className="min-h-[36px] max-w-24 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-1 text-xs"
+                        className="min-h-[36px] max-w-24 min-w-0 shrink-0 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-1 text-xs"
                       >
                         {layers.map((l) => (
                           <option key={l.id} value={l.id}>{l.name}</option>
@@ -3651,7 +3739,7 @@ export function StudioPage() {
                       </select>
                       <button
                         type="button"
-                        className="shrink-0 text-[var(--err)]"
+                        className="inline-flex min-h-[36px] shrink-0 items-center px-1 text-[var(--err)]"
                         onClick={() => {
                           pushHistory();
                           setAngles((prev) => prev.filter((x) => x.id !== a.id));
@@ -3669,22 +3757,22 @@ export function StudioPage() {
             <div className="mt-2 border-t border-[var(--border)] pt-2">
               <h3 className="mb-1 text-xs font-semibold">{t.pinsLabel} · {t.localOnlyNote}</h3>
               {pins.filter((p) => visibleLayerIds.has(p.layerId ?? 'default')).length === 0 ? (
-                <p className="text-xs st-mute">{pinMode ? t.pinPlaceHint : t.addPinMode}</p>
+                <p className="rounded-[var(--r-sm)] border border-dashed border-[var(--border)] bg-[var(--surface-tint)] px-2.5 py-2 text-xs st-mute">{pinMode ? t.pinPlaceHint : t.addPinMode}</p>
               ) : (
                 <ul className="flex flex-col gap-1">
                   {pins.filter((p) => visibleLayerIds.has(p.layerId ?? 'default')).map((p) => (
                     <li key={p.id} className="rounded-[var(--r-sm)] border border-[var(--border)] px-2 py-1 text-xs">
                       <button
                         type="button"
-                        className="block w-full text-start"
+                        className="block min-h-[44px] w-full py-0.5 text-start"
                         onClick={() => { if (selected) handleRef.current?.frameModel(selected.id); }}
                       >
-                        <span className="tnum st-mute">◈ {p.point.x.toFixed(2)}, {p.point.y.toFixed(2)}, {p.point.z.toFixed(2)}</span>
+                        <span className="tnum block break-words st-mute">◈ {p.point.x.toFixed(2)}, {p.point.y.toFixed(2)}, {p.point.z.toFixed(2)}</span>
                       </button>
                       {editingPinId === p.id ? (
-                        <div className="mt-1 flex gap-1.5">
+                        <div className="mt-1 flex flex-wrap items-center gap-1.5">
                           <input
-                            className="w-full min-w-0 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-xs"
+                            className="min-h-[36px] min-w-0 grow basis-32 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-xs"
                             value={pinDraft}
                             maxLength={200}
                             onChange={(e) => setPinDraft(e.target.value)}
@@ -3703,13 +3791,14 @@ export function StudioPage() {
                               setPins((prev) => prev.map((x) => (x.id === p.id ? { ...x, layerId } : x)));
                             }}
                             aria-label={t.moveToLayer}
-                            className="min-h-[36px] max-w-24 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-1 text-xs"
+                            className="min-h-[36px] max-w-24 min-w-0 shrink-0 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-1 text-xs"
                           >
                             {layers.map((l) => (
                               <option key={l.id} value={l.id}>{l.name}</option>
                             ))}
                           </select>
                           <SecondaryButton
+                            className="!min-h-[36px] max-[1279px]:!min-h-[44px] shrink-0 !py-1 text-xs"
                             onClick={() => {
                               pushHistory();
                               setPins((prev) => prev.map((x) => (x.id === p.id ? { ...x, note: pinDraft } : x)));
@@ -3718,19 +3807,20 @@ export function StudioPage() {
                           >
                             {t.save}
                           </SecondaryButton>
-                          <SecondaryButton onClick={() => setEditingPinId(null)}>{t.cancel}</SecondaryButton>
+                          <SecondaryButton className="!min-h-[36px] max-[1279px]:!min-h-[44px] shrink-0 !py-1 text-xs" onClick={() => setEditingPinId(null)}>{t.cancel}</SecondaryButton>
                         </div>
                       ) : (
-                        <div className="mt-1 flex items-center gap-1.5">
-                          <span className="min-w-0 flex-1 truncate">{p.note || '—'}</span>
+                        <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                          <span className="min-w-0 flex-1 basis-24 break-words">{p.note || '—'}</span>
                           <SecondaryButton
+                            className="!min-h-[36px] max-[1279px]:!min-h-[44px] shrink-0 !py-1 text-xs"
                             onClick={() => { setEditingPinId(p.id); setPinDraft(p.note); }}
                           >
                             {t.renameMeasurement}
                           </SecondaryButton>
                           <button
                             type="button"
-                            className="shrink-0 text-[var(--err)]"
+                            className="inline-flex min-h-[36px] shrink-0 items-center px-1 text-[var(--err)]"
                             onClick={() => {
                               pushHistory();
                               setPins((prev) => prev.filter((x) => x.id !== p.id));
@@ -3845,7 +3935,7 @@ export function StudioPage() {
                   <p className="mb-1 text-xs font-semibold">{t.matrixInspector}</p>
                   <p className="tnum grid grid-cols-4 gap-0.5 text-center text-[0.7rem] leading-5" dir="ltr">
                     {matrixOf(selected).map((v, i) => (
-                      <span key={i} className="rounded bg-[var(--surface-tint)] px-0.5">{v}</span>
+                      <span key={i} className="min-w-0 break-all rounded bg-[var(--surface-tint)] px-0.5">{v}</span>
                     ))}
                   </p>
                 </div>
@@ -3853,7 +3943,7 @@ export function StudioPage() {
             ) : (
               <p className="text-xs st-mute">{t.selectModel}</p>
             )}
-            <div className="mt-2 flex gap-1.5 border-t border-[var(--border)] pt-2">
+            <div className="mt-2 flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-2">
               <SecondaryButton disabled={undoStack.length === 0} onClick={undo} title={t.undoLabel}>
                 {t.undoLabel}
               </SecondaryButton>
@@ -3886,7 +3976,7 @@ export function StudioPage() {
               <p className="text-xs st-mute">{t.noLoadedModels}</p>
             ) : (
               <>
-                <p className="tnum mb-2 text-xs st-mute">
+                <p className="tnum mb-2 break-words text-xs st-mute">
                   {t.scaleOriginal}: {selectedDims ? formatExtents(selectedDims, 2) : t.studioScaleUnavailable} · {t.scaleDisplayed}: ×{selected.scaleFactor ?? 1}
                 </p>
                 {!scaleOpen ? (
@@ -3909,7 +3999,7 @@ export function StudioPage() {
                         value={scaleUnit}
                         onChange={(e) => setScaleUnit(e.target.value as 'unknown' | 'mm' | 'cm' | 'custom')}
                         aria-label={t.scaleUnit}
-                        className="min-h-[36px] flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
+                        className="min-h-[36px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
                       >
                         <option value="unknown">{t.scaleUnknownUnit}</option>
                         <option value="mm">mm</option>
@@ -3928,10 +4018,10 @@ export function StudioPage() {
                             value={scaleRef}
                             onChange={(e) => setScaleRef(e.target.value)}
                             aria-label={t.scaleReference}
-                            className="tnum min-h-[36px] w-full rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
+                            className="tnum min-h-[36px] w-full min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
                           />
                         </label>
-                        <p className="text-xs st-faint">
+                        <p className="break-words text-xs st-faint">
                           {t.scaleMeasured}: {selectedLargestExtent !== null ? selectedLargestExtent.toFixed(3) : '—'} → ×
                           {selectedLargestExtent !== null && Number.isFinite(Number(scaleRef)) && Number(scaleRef) > 0
                             ? (Number(scaleRef) / selectedLargestExtent).toFixed(4)
@@ -3949,7 +4039,7 @@ export function StudioPage() {
                         disabled={scaleUnit === 'custom'}
                         onChange={(e) => setScaleFactor(e.target.value)}
                         aria-label={t.scaleResult}
-                        className="tnum min-h-[36px] w-full rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
+                        className="tnum min-h-[36px] w-full min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
                       />
                     </label>
                     <div className="flex flex-wrap gap-1.5">
@@ -4008,7 +4098,7 @@ export function StudioPage() {
                     value={alignSourceId}
                     onChange={(e) => { setAlignSourceId(e.target.value); setAlignPairs([]); setAlignResult(null); setDeviation(null); setAlignPre(null); }}
                     aria-label={t.alignSource}
-                    className="min-h-[36px] flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
+                    className="min-h-[36px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
                   >
                     <option value="">—</option>
                     {loadedModels.map((m) => (
@@ -4022,7 +4112,7 @@ export function StudioPage() {
                     value={alignRefId}
                     onChange={(e) => { setAlignRefId(e.target.value); setAlignPairs([]); setAlignResult(null); setDeviation(null); setAlignPre(null); }}
                     aria-label={t.alignRef}
-                    className="min-h-[36px] flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
+                    className="min-h-[36px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
                   >
                     <option value="">—</option>
                     {loadedModels.filter((m) => m.id !== alignSourceId).map((m) => (
@@ -4183,7 +4273,7 @@ export function StudioPage() {
                             {t.deviationRun}
                           </SecondaryButton>
                           {deviation ? (
-                            <span className="tnum st-mute">μ {deviation.mean.toFixed(3)} · max {deviation.max.toFixed(3)} · n {deviation.sampled}{deviation.capped ? ` · ${t.sampledApprox}` : ''}</span>
+                            <span className="tnum min-w-0 break-words st-mute">μ {deviation.mean.toFixed(3)} · max {deviation.max.toFixed(3)} · n {deviation.sampled}{deviation.capped ? ` · ${t.sampledApprox}` : ''}</span>
                           ) : null}
                         </div>
                         <p className="text-xs st-faint">{t.deviationNote}</p>
@@ -4203,10 +4293,10 @@ export function StudioPage() {
                 const count = pins.filter((p) => (p.layerId ?? 'default') === l.id).length
                   + angles.filter((a) => (a.layerId ?? 'default') === l.id).length;
                 return (
-                  <li key={l.id} className="flex items-center gap-1.5 text-xs">
+                  <li key={l.id} className="flex flex-wrap items-center gap-1.5 text-xs">
                     {renamingColId === `layer:${l.id}` ? (
                       <form
-                        className="flex flex-1 gap-1"
+                        className="flex min-w-0 flex-1 gap-1"
                         onSubmit={(e) => {
                           e.preventDefault();
                           const name = renamingColName.trim();
@@ -4237,7 +4327,7 @@ export function StudioPage() {
                         }}
                         aria-pressed={l.visible}
                         title={t.layerPanel}
-                        className="tnum min-h-[36px] flex-1 truncate text-start hover:text-[var(--accent-ink)]"
+                        className="tnum min-h-[36px] min-w-0 flex-1 truncate text-start hover:text-[var(--accent-ink)]"
                       >
                         {l.visible ? '▾' : '▸'} {l.name} ({count})
                       </button>
@@ -4312,7 +4402,7 @@ export function StudioPage() {
               >
                 {t.lineTool}
               </SecondaryButton>
-              {lineMode ? <span className="self-center text-xs st-mute">{t.lineHint}</span> : null}
+              {lineMode ? <span className="min-w-0 self-center break-words text-xs st-mute">{t.lineHint}</span> : null}
             </div>
             {linePending.length > 0 ? (
               <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
@@ -4325,7 +4415,7 @@ export function StudioPage() {
                       maxLength={80}
                       placeholder={t.labelPh}
                       aria-label={t.labelPh}
-                      className="tnum min-h-[36px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
+                      className="tnum min-h-[36px] min-w-0 grow basis-32 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
                     />
                     <SecondaryButton
                       type="button"
@@ -4354,11 +4444,11 @@ export function StudioPage() {
               <ul className="tnum mt-1.5 flex flex-col gap-1 text-xs">
                 {lines.map((l) => (
                   <li key={l.id} className="flex items-center justify-between gap-1.5 rounded-[var(--r-sm)] border border-[var(--border)] px-2 py-1.5">
-                    <span className="truncate">{l.label} · {Math.hypot(l.b.x - l.a.x, l.b.y - l.a.y, l.b.z - l.a.z).toFixed(3)}</span>
+                    <span className="min-w-0 break-words">{l.label} · {Math.hypot(l.b.x - l.a.x, l.b.y - l.a.y, l.b.z - l.a.z).toFixed(3)}</span>
                     <button
                       type="button"
                       aria-label={`${t.delete}: ${l.label}`}
-                      className="min-h-[36px] px-2 text-[var(--err)]"
+                      className="inline-flex min-h-[36px] shrink-0 items-center justify-center px-2 text-[var(--err)]"
                       onClick={() => setLines((prev) => prev.filter((x) => x.id !== l.id))}
                     >
                       ×
@@ -4401,7 +4491,7 @@ export function StudioPage() {
                   <li key={v.id} className="flex items-center gap-1.5 text-xs">
                     <SecondaryButton
                       type="button"
-                      className="!min-h-[36px] max-[1279px]:!min-h-[44px] flex-1 !py-1 text-start text-xs"
+                      className="!min-h-[36px] max-[1279px]:!min-h-[44px] min-w-0 flex-1 !py-1 text-start text-xs"
                       onClick={() => handleRef.current?.setCameraState(v.position, v.target)}
                     >
                       <span className="block truncate">{v.name}</span>
@@ -4458,7 +4548,7 @@ export function StudioPage() {
                   <li key={s.id} className="flex items-center gap-1.5 text-xs">
                     <SecondaryButton
                       type="button"
-                      className="!min-h-[36px] max-[1279px]:!min-h-[44px] flex-1 !py-1 text-start text-xs"
+                      className="!min-h-[36px] max-[1279px]:!min-h-[44px] min-w-0 flex-1 !py-1 text-start text-xs"
                       onClick={() => {
                         handleRef.current?.setCameraState(s.camera.position, s.camera.target);
                         pushHistory();
@@ -4513,7 +4603,7 @@ export function StudioPage() {
                   <li key={s.id} className="flex items-center gap-1.5 text-xs">
                     <SecondaryButton
                       type="button"
-                      className="!min-h-[36px] max-[1279px]:!min-h-[44px] flex-1 !py-1 text-start text-xs"
+                      className="!min-h-[36px] max-[1279px]:!min-h-[44px] min-w-0 flex-1 !py-1 text-start text-xs"
                       onClick={() => {
                         setLighting(s.lighting);
                         setNavProfileId(s.navProfile);

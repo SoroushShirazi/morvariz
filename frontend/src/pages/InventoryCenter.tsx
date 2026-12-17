@@ -215,13 +215,13 @@ function Metric({ label, value, tone, onClick }: {
   const body = (
     <>
       <span className="flex items-start justify-between gap-2">
-        <span className="block text-[0.6875rem] font-semibold uppercase tracking-[0.06em] st-faint">{label}</span>
+        <span className="block min-w-0 break-words text-[0.65rem] font-semibold uppercase leading-snug tracking-[0.06em] st-faint min-[380px]:text-[0.6875rem]">{label}</span>
         {tone ? <span aria-hidden className={`mt-1 h-1.5 w-1.5 shrink-0 rounded-full ${dot}`} /> : null}
       </span>
-      <span className={`tnum mt-1.5 block font-display text-2xl leading-none font-bold ${valueTone}`}>{value}</span>
+      <span className={`tnum mt-1.5 block break-words font-display text-xl leading-tight font-bold min-[380px]:text-2xl ${valueTone}`}>{value}</span>
     </>
   );
-  const cls = `${cardCls} p-3 text-start ${onClick ? 'hover:border-[var(--accent)] hover:shadow-[var(--shadow-2)]' : ''}`;
+  const cls = `${cardCls} min-w-0 p-2.5 text-start min-[380px]:p-3 ${onClick ? 'hover:border-[var(--accent)] hover:shadow-[var(--shadow-2)]' : ''}`;
   return onClick
     ? <button type="button" onClick={onClick} className={`min-h-[44px] ${cls}`}>{body}</button>
     : <div className={cls}>{body}</div>;
@@ -251,10 +251,10 @@ export function InventoryCenterPage() {
       title={t.icTitle}
       eyebrow={t.icEyebrow}
       description={t.icDescription}
-      actions={<Link className="text-sm font-semibold text-[var(--accent-ink)] underline" to={`/org/${id}/inventory`}>{t.icOpenLegacy}</Link>}
+      actions={<Link className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[var(--accent-ink)] underline underline-offset-4" to={`/org/${id}/inventory`}>{t.icOpenLegacy}</Link>}
     >
       <div className="flex flex-col gap-4">
-        <div role="tablist" aria-label={t.icTitle} className="flex flex-wrap gap-1 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-1">
+        <div role="tablist" aria-label={t.icTitle} className="grid grid-cols-2 gap-1 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-1 min-[440px]:grid-cols-3 sm:flex sm:flex-wrap">
           {TAB_KEYS.map((key) => (
             <button
               key={key}
@@ -262,7 +262,7 @@ export function InventoryCenterPage() {
               role="tab"
               aria-selected={tab === key}
               onClick={() => setTab(key)}
-              className={`inline-flex min-h-[44px] items-center rounded-[var(--r-pill)] px-3 text-sm font-semibold transition-colors duration-[var(--dur-std)] ${tab === key ? 'bg-[var(--surface)] text-[var(--accent-ink)] shadow-[var(--shadow-1)]' : 'st-mute hover:bg-[var(--surface)] hover:text-[var(--ink)]'}`}
+              className={`inline-flex min-h-[44px] min-w-0 items-center justify-center break-words rounded-[var(--r-pill)] px-3 py-1.5 text-center text-sm font-semibold leading-tight transition-colors duration-[var(--dur-std)] ${tab === key ? 'bg-[var(--surface)] text-[var(--accent-ink)] shadow-[var(--shadow-1)]' : 'st-mute hover:bg-[var(--surface)] hover:text-[var(--ink)]'}`}
             >
               {tabLabel(t, key)}
             </button>
@@ -303,7 +303,7 @@ function OverviewTab({ orgId, overview, items, onOpen }: {
   const o = overview.data;
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5 lg:grid-cols-6">
         <Metric label={t.icActiveItems} value={o.activeItems} onClick={() => onOpen('catalog')} />
         <Metric label={t.icTrackedItems} value={o.trackedItems} onClick={() => onOpen('catalog')} />
         <Metric label={t.icActiveLots} value={o.activeLots} onClick={() => onOpen('lots')} />
@@ -329,13 +329,13 @@ function OverviewTab({ orgId, overview, items, onOpen }: {
                 <li key={row.itemId} className="rounded-[var(--r-md)] border border-[var(--border)] p-3">
                   <p className="flex min-w-0 items-center gap-2">
                     <span aria-hidden className={`h-5 w-1 shrink-0 rounded-[var(--r-pill)] ${row.available <= 0 ? 'bg-[var(--err)]' : row.belowReorder ? 'bg-[var(--warn)]' : 'bg-[var(--ok)]'}`} />
-                    <span className="tnum truncate font-semibold" dir="ltr">{row.sku}</span>
-                    <span className={`tnum ms-auto text-end font-semibold ${row.available <= 0 ? 'text-[var(--err)]' : row.belowReorder ? 'text-[var(--warn)]' : ''}`}>{qty(row.available, row.unit, lang)}</span>
+                    <span className="tnum min-w-0 flex-1 truncate font-semibold" dir="ltr">{row.sku}</span>
+                    <span className={`tnum shrink-0 whitespace-nowrap text-end font-semibold ${row.available <= 0 ? 'text-[var(--err)]' : row.belowReorder ? 'text-[var(--warn)]' : ''}`}>{qty(row.available, row.unit, lang)}</span>
                   </p>
-                  <p className="mt-1 truncate text-sm">{row.name}</p>
+                  <p className="mt-1 break-words text-sm leading-snug">{row.name}</p>
                   <dl className="tnum mt-2 grid grid-cols-2 gap-2 text-xs">
-                    <div><dt className="st-faint">{t.icOnHand}</dt><dd>{qty(row.onHand, row.unit, lang)}</dd></div>
-                    <div><dt className="st-faint">{t.icReserved}</dt><dd>{qty(row.reserved, row.unit, lang)}</dd></div>
+                    <div className="min-w-0"><dt className="st-faint">{t.icOnHand}</dt><dd className="break-words">{qty(row.onHand, row.unit, lang)}</dd></div>
+                    <div className="min-w-0"><dt className="st-faint">{t.icReserved}</dt><dd className="break-words">{qty(row.reserved, row.unit, lang)}</dd></div>
                   </dl>
                 </li>
               ))}
@@ -385,15 +385,15 @@ function OverviewTab({ orgId, overview, items, onOpen }: {
                     className={`absolute inset-y-0 start-0 w-1 ${lot.isExpired ? 'bg-[var(--err)]' : 'bg-[var(--warn)]'}`}
                   />
                   <div className="flex flex-wrap items-center justify-between gap-2 ps-1.5">
-                    <span className="min-w-0">
+                    <span className="min-w-0 grow shrink basis-full sm:basis-auto">
                       <span className="tnum font-semibold" dir="ltr">{lot.itemSku}</span>{' '}
-                      <span className="font-medium">{lot.lotNumber}</span>
-                      <span className="block truncate text-xs st-faint">{lot.itemName}</span>
+                      <span className="break-words font-medium">{lot.lotNumber}</span>
+                      <span className="block break-words text-xs leading-snug st-faint">{lot.itemName}</span>
                       <span className="tnum mt-0.5 inline-flex items-center rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--bg)] px-1.5 py-0.5 text-[0.6875rem] st-mute">
                         {lot.expiryDate ? formatDate(lot.expiryDate, lang) : t.icExpiryUnknown}
                       </span>
                     </span>
-                    <span className="flex items-center gap-1.5">
+                    <span className="flex flex-wrap items-center gap-1.5 max-sm:w-full max-sm:justify-between">
                       <span className="tnum inline-flex items-center rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-xs font-semibold">
                         {qty(lot.onHand, itemUnit(lot, items.data?.items ?? []), lang)}
                       </span>
@@ -454,9 +454,9 @@ function CatalogTab({ orgId, items, canManage, canApproveConversions }: {
                   <span className="tnum truncate font-semibold" dir="ltr">{item.sku}</span>
                   <Pill tone={item.isActive ? 'ok' : 'mute'}>{item.isActive ? t.stActive : t.stInactive}</Pill>
                 </p>
-                <p className="mt-1 truncate text-sm">{item.name}</p>
-                <p className="text-xs st-faint">{item.category}{item.manufacturer ? ` · ${item.manufacturer}` : ''} · <UnitChip unit={item.unit} /></p>
-                <p className="tnum mt-1 text-xs st-faint" dir="ltr">{item.barcode ?? '—'}</p>
+                <p className="mt-1 break-words text-sm leading-snug">{item.name}</p>
+                <p className="mt-0.5 break-words text-xs leading-snug st-faint">{item.category}{item.manufacturer ? ` · ${item.manufacturer}` : ''} · <UnitChip unit={item.unit} /></p>
+                <p className="tnum mt-1 break-words text-xs st-faint" dir="ltr">{item.barcode ?? '—'}</p>
                 <SecondaryButton type="button" onClick={() => setSelected(selected === item.itemId ? null : item.itemId)} className="mt-2 min-h-[44px]">
                   {t.icConversions}
                 </SecondaryButton>
@@ -612,9 +612,9 @@ function CreateItemDialog({ orgId, onClose, onDone }: { orgId: string; onClose: 
           <Field label={t.reorderLevel}><TextInput inputMode="decimal" value={form.reorderThreshold} onChange={(e) => set('reorderThreshold', e.target.value)} /></Field>
         </div>
         <Field label={t.icNotes}><TextInput value={form.description} onChange={(e) => set('description', e.target.value)} maxLength={500} /></Field>
-        <div className="flex flex-wrap gap-4 text-sm">
-          <label className="flex items-center gap-2"><input type="checkbox" checked={form.requiresExpiry} onChange={(e) => set('requiresExpiry', e.target.checked)} />{t.icRequiresExpiry}</label>
-          <label className="flex items-center gap-2"><input type="checkbox" checked={form.requiresInspection} onChange={(e) => set('requiresInspection', e.target.checked)} />{t.icRequiresInspection}</label>
+        <div className="flex flex-wrap gap-x-4 text-sm">
+          <label className="flex min-h-[44px] items-center gap-2"><input type="checkbox" checked={form.requiresExpiry} onChange={(e) => set('requiresExpiry', e.target.checked)} />{t.icRequiresExpiry}</label>
+          <label className="flex min-h-[44px] items-center gap-2"><input type="checkbox" checked={form.requiresInspection} onChange={(e) => set('requiresInspection', e.target.checked)} />{t.icRequiresInspection}</label>
         </div>
         <div className="flex justify-end gap-2">
           <SecondaryButton type="button" onClick={onClose}>{t.cancel}</SecondaryButton>
@@ -900,7 +900,7 @@ function ReceivingTab({ orgId, items, locations, canReceive }: {
         <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {locationRows.map((l) => (
             <li key={l.locationId} className={`${cardCls} flex items-center justify-between gap-2 p-2.5 text-sm`}>
-              <span className="flex min-w-0 items-center gap-2">
+              <span className="flex min-w-0 flex-1 items-center gap-2">
                 <span
                   aria-hidden
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--r-sm)] text-xs font-bold ${l.isQuarantine ? 'bg-[var(--warn-soft)] text-[var(--warn)]' : 'bg-[var(--accent-soft)] text-[var(--accent-ink)]'}`}
@@ -908,8 +908,8 @@ function ReceivingTab({ orgId, items, locations, canReceive }: {
                   {l.name.slice(0, 1).toUpperCase()}
                 </span>
                 <span className="min-w-0">
-                  <span className="block truncate font-medium">{l.name}</span>
-                  <span className="tnum block truncate text-[0.6875rem] st-faint" dir="ltr">{l.code ?? l.locationId.slice(0, 8)}</span>
+                  <span className="block break-words font-medium leading-snug">{l.name}</span>
+                  <span className="tnum block break-words text-[0.6875rem] st-faint" dir="ltr">{l.code ?? l.locationId.slice(0, 8)}</span>
                 </span>
               </span>
               <span className="flex shrink-0 flex-col items-end gap-1">
@@ -930,12 +930,12 @@ function ReceivingTab({ orgId, items, locations, canReceive }: {
             {(lots.data?.items ?? []).map((lot) => (
               <li key={lot.lotId} className={`${cardCls} p-2.5 text-sm`}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="min-w-0">
+                  <span className="min-w-0 grow shrink basis-full sm:basis-auto">
                     <span className="tnum font-semibold" dir="ltr">{lot.itemSku}</span>
-                    <span className="ms-1 font-medium">{lot.lotNumber}</span>
-                    <span className="block truncate text-xs st-faint">{lot.itemName}</span>
+                    <span className="ms-1 break-words font-medium">{lot.lotNumber}</span>
+                    <span className="block break-words text-xs leading-snug st-faint">{lot.itemName}</span>
                   </span>
-                  <span className="flex flex-wrap items-center gap-1.5">
+                  <span className="flex flex-wrap items-center gap-1.5 max-sm:w-full max-sm:justify-between">
                     <span className="tnum inline-flex items-center rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-xs font-semibold">
                       {qty(lot.onHand, itemUnit(lot, activeItems), lang)}
                     </span>
@@ -1021,15 +1021,17 @@ function LotsTab({ orgId, itemsState, canInspect, canRelease, canAdjust }: {
   return (
     <div className="flex flex-col gap-4">
       <Section title={t.icTabLots} hint={t.icExpiringHint}>
-        <form onSubmit={applySearch} className={`mb-3 flex flex-wrap items-end gap-2 ${panelCls}`}>
-          <Field label={t.icSearch}><TextInput value={draft} onChange={(e) => setDraft(e.target.value)} /></Field>
+        <form onSubmit={applySearch} className={`mb-3 grid gap-2 ${panelCls} sm:flex sm:flex-wrap sm:items-end`}>
+          <div className="min-w-0 sm:min-w-[12rem] sm:flex-1">
+            <Field label={t.icSearch}><TextInput value={draft} onChange={(e) => setDraft(e.target.value)} /></Field>
+          </div>
           <Field label={t.icStatus}>
             <Select value={status} onChange={(e) => { const p = new URLSearchParams(params); if (e.target.value) p.set('lstatus', e.target.value); else p.delete('lstatus'); setParams(p); }}>
               <option value="">{t.icAll}</option>
               {['AwaitingInspection', 'Accepted', 'Quarantined', 'Rejected', 'Expired', 'Depleted', 'Recalled', 'Disposed'].map((s) => <option key={s} value={s}>{s}</option>)}
             </Select>
           </Field>
-          <Button type="submit">{t.icSearch}</Button>
+          <div className="[&>button]:w-full sm:[&>button]:w-auto"><Button type="submit">{t.icSearch}</Button></div>
         </form>
         {lots.loading ? <Skeleton lines={5} /> : lots.error ? <ErrorBox error={lots.error} onRetry={lots.refresh} /> : (lots.data?.items ?? []).length === 0 ? <Empty>{t.icNoLots}</Empty> : (
           <ul className="flex flex-col gap-1.5">
@@ -1046,12 +1048,12 @@ function LotsTab({ orgId, itemsState, canInspect, canRelease, canAdjust }: {
                     aria-hidden
                     className={`absolute inset-y-0 start-0 w-1 ${lot.isExpired || lot.status === 'Rejected' || lot.status === 'Recalled' ? 'bg-[var(--err)]' : lot.hasActiveQualityHold || lot.status === 'Quarantined' || lot.status === 'AwaitingInspection' ? 'bg-[var(--warn)]' : lot.status === 'Accepted' ? 'bg-[var(--ok)]' : 'bg-[var(--border-strong)]'}`}
                   />
-                  <span className="min-w-0">
+                  <span className="min-w-0 grow shrink basis-full sm:basis-auto">
                     <span className="flex flex-wrap items-center gap-1.5">
                       <span className="tnum font-semibold" dir="ltr">{lot.itemSku}</span>
-                      <span className="font-medium">{lot.lotNumber}</span>
+                      <span className="break-words font-medium">{lot.lotNumber}</span>
                     </span>
-                    <span className="block truncate text-xs st-faint">
+                    <span className="block break-words text-xs leading-snug st-faint">
                       {lot.itemName} · {lot.expiryDate ? formatDate(lot.expiryDate, lang) : t.icExpiryUnknown}
                       {lot.supplierLot ? ` · ${t.icSupplierLot}: ${lot.supplierLot}` : ''}
                     </span>
@@ -1064,7 +1066,7 @@ function LotsTab({ orgId, itemsState, canInspect, canRelease, canAdjust }: {
                       </span>
                     </span>
                   </span>
-                  <span className="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span className="flex flex-wrap items-center gap-1.5 text-xs max-sm:w-full max-sm:justify-between">
                     <Pill tone={lotTone(lot.status)}>{lot.status}</Pill>
                     {lot.hasActiveQualityHold ? <Pill tone="err">{t.icQualityHoldActive}</Pill> : null}
                     <span aria-hidden className="tnum inline-flex h-6 w-6 items-center justify-center rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface-tint)] font-bold st-mute">
@@ -1161,22 +1163,22 @@ function LotDetail({ orgId, lot, unit, canInspect, canRelease, canAdjust, onChan
         action={<Pill tone={lotTone(lot.status)}>{lot.status}</Pill>}
       >
         {mutation.error ? <div className="mb-2"><ErrorBox error={mutation.error} /></div> : null}
-        <dl className="grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="grid gap-2 text-sm min-[380px]:grid-cols-2 lg:grid-cols-4">
           <div className={`${cardCls} p-2.5`}>
-            <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.06em] st-faint">{t.icOnHand}</dt>
-            <dd className="tnum mt-1 text-lg font-bold">{qty(lot.onHand, unit, lang)}</dd>
+            <dt className="break-words text-[0.6875rem] font-semibold uppercase leading-snug tracking-[0.06em] st-faint">{t.icOnHand}</dt>
+            <dd className="tnum mt-1 break-words text-lg font-bold">{qty(lot.onHand, unit, lang)}</dd>
           </div>
           <div className={`${cardCls} p-2.5`}>
-            <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.06em] st-faint">{t.icReserved}</dt>
-            <dd className="tnum mt-1 text-lg font-semibold">{qty(lot.reserved, unit, lang)}</dd>
+            <dt className="break-words text-[0.6875rem] font-semibold uppercase leading-snug tracking-[0.06em] st-faint">{t.icReserved}</dt>
+            <dd className="tnum mt-1 break-words text-lg font-semibold">{qty(lot.reserved, unit, lang)}</dd>
           </div>
           <div className={`${cardCls} p-2.5`}>
-            <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.06em] st-faint">{t.icAvailable}</dt>
-            <dd className="tnum mt-1 text-lg font-bold">{qty(lot.available, unit, lang)}</dd>
+            <dt className="break-words text-[0.6875rem] font-semibold uppercase leading-snug tracking-[0.06em] st-faint">{t.icAvailable}</dt>
+            <dd className="tnum mt-1 break-words text-lg font-bold">{qty(lot.available, unit, lang)}</dd>
           </div>
           <div className={`${cardCls} p-2.5`}>
-            <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.06em] st-faint">{t.icExpiryDate}</dt>
-            <dd className="tnum mt-1 text-sm font-semibold">{lot.expiryDate ? formatDate(lot.expiryDate, lang) : t.icExpiryUnknown}</dd>
+            <dt className="break-words text-[0.6875rem] font-semibold uppercase leading-snug tracking-[0.06em] st-faint">{t.icExpiryDate}</dt>
+            <dd className="tnum mt-1 break-words text-sm font-semibold">{lot.expiryDate ? formatDate(lot.expiryDate, lang) : t.icExpiryUnknown}</dd>
           </div>
           <div><dt className="text-xs st-mute">{t.icSupplierLot}</dt><dd className="tnum" dir="ltr">{lot.supplierLot ?? '—'}</dd></div>
           <div><dt className="text-xs st-mute">{t.icManufacturerLot}</dt><dd className="tnum" dir="ltr">{lot.manufacturerLot ?? '—'}</dd></div>
@@ -1188,16 +1190,16 @@ function LotDetail({ orgId, lot, unit, canInspect, canRelease, canAdjust, onChan
         <div className="mt-4 grid gap-3 md:grid-cols-2">
           {canInspect ? (
             <>
-              <div className="flex items-end gap-2">
-                <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-end gap-2">
+                <div className="min-w-[min(100%,9rem)] flex-1">
                   <Field label={t.icNote}>
                     <TextInput value={acceptNote} onChange={(e) => setAcceptNote(e.target.value)} maxLength={1000} />
                   </Field>
                 </div>
                 <Button type="button" disabled={mutation.busy} onClick={acceptLot}>{t.icAccept}</Button>
               </div>
-              <div className="flex items-end gap-2">
-                <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-end gap-2">
+                <div className="min-w-[min(100%,9rem)] flex-1">
                   <Field label={t.icReason}>
                     <TextInput
                       value={quarantineReason}
@@ -1220,8 +1222,8 @@ function LotDetail({ orgId, lot, unit, canInspect, canRelease, canAdjust, onChan
             </>
           ) : <p className="text-xs st-mute">{t.icQualityAuthority}</p>}
           {canRelease ? (
-            <div className="flex items-end gap-2">
-              <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-end gap-2">
+              <div className="min-w-[min(100%,9rem)] flex-1">
                 <Field label={`${t.icRelease} · ${t.icNote}`}>
                   <TextInput value={releaseNote} onChange={(e) => setReleaseNote(e.target.value)} maxLength={1000} />
                 </Field>
@@ -1243,9 +1245,9 @@ function LotDetail({ orgId, lot, unit, canInspect, canRelease, canAdjust, onChan
           <ul className="flex flex-col gap-1.5 text-sm">
             {lot.locations.map((row) => (
               <li key={row.locationId} className={`${cardCls} flex flex-wrap items-center justify-between gap-2 p-2.5`}>
-                <span className="flex items-center gap-2">
-                  <span aria-hidden className={`h-5 w-1 rounded-[var(--r-pill)] ${row.isQuarantineLocation ? 'bg-[var(--warn)]' : 'bg-[var(--accent)]'}`} />
-                  <span className="font-medium">{row.locationName}</span>
+                <span className="flex min-w-0 flex-wrap items-center gap-2">
+                  <span aria-hidden className={`h-5 w-1 shrink-0 rounded-[var(--r-pill)] ${row.isQuarantineLocation ? 'bg-[var(--warn)]' : 'bg-[var(--accent)]'}`} />
+                  <span className="break-words font-medium">{row.locationName}</span>
                   {row.isQuarantineLocation ? <Pill tone="warn">{t.icQuarantine}</Pill> : null}
                 </span>
                 <span className="flex flex-wrap items-center gap-1.5 text-[0.6875rem]">
@@ -1358,8 +1360,8 @@ function LotDetail({ orgId, lot, unit, canInspect, canRelease, canAdjust, onChan
                     <span className="tnum inline-flex items-center gap-1 rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-xs font-semibold">
                       {qty(row.quantity, row.unit, lang)}
                     </span>
-                    <span className="ms-1.5">{row.reason}</span>
-                    <span className="block truncate text-xs st-faint">{row.locationName}{row.processReference ? ` · ${row.processReference}` : ''}</span>
+                    <span className="ms-1.5 break-words">{row.reason}</span>
+                    <span className="block break-words text-xs leading-snug st-faint">{row.locationName}{row.processReference ? ` · ${row.processReference}` : ''}</span>
                   </span>
                 </span>
                 <span className="tnum text-[0.6875rem] st-faint">{formatDateTime(row.createdAtUtc, lang)}</span>
@@ -1628,9 +1630,9 @@ function CountsTab({ orgId, itemsState, locations, canPerform, canApprove }: {
                     aria-hidden
                     className={`absolute inset-y-0 start-0 w-1 ${count.status === 'Completed' ? 'bg-[var(--ok)]' : count.status === 'Review' ? 'bg-[var(--warn)]' : count.status === 'Counting' ? 'bg-[var(--info)]' : 'bg-[var(--border-strong)]'}`}
                   />
-                  <span className="min-w-0">
-                    <span className="font-semibold">{count.locationName}</span>
-                    <span className="block truncate text-xs st-faint">
+                  <span className="min-w-0 grow shrink basis-full sm:basis-auto">
+                    <span className="break-words font-semibold">{count.locationName}</span>
+                    <span className="block break-words text-xs leading-snug st-faint">
                       {count.scope}{count.itemSku ? ` · ${count.itemSku}` : ''}{count.lotNumber ? ` · ${count.lotNumber}` : ''}
                       {count.blindCount ? ` · ${t.icBlindCount}` : ''}
                     </span>
@@ -1640,7 +1642,7 @@ function CountsTab({ orgId, itemsState, locations, canPerform, canApprove }: {
                       </span>
                     ) : null}
                   </span>
-                  <span className="flex items-center gap-2 text-xs">
+                  <span className="flex items-center gap-2 text-xs max-sm:w-full max-sm:justify-between">
                     <span className="tnum text-[0.6875rem] st-mute">{formatDateTime(count.createdAtUtc, lang)}</span>
                     <Pill tone={countTone(count.status)}>{count.status}</Pill>
                   </span>
@@ -1744,13 +1746,13 @@ function CountsTab({ orgId, itemsState, locations, canPerform, canApprove }: {
               ) : null}
               {current.status === 'Review' && canApprove ? (
                 <>
-                  <div className="min-w-[16rem] flex-1"><Field label={t.icCountApproveNote}><TextInput value={approvalNote} onChange={(e) => setApprovalNote(e.target.value)} maxLength={500} /></Field></div>
+                  <div className="min-w-[min(100%,16rem)] flex-1"><Field label={t.icCountApproveNote}><TextInput value={approvalNote} onChange={(e) => setApprovalNote(e.target.value)} maxLength={500} /></Field></div>
                   <Button type="button" disabled={busy} onClick={() => send('approve', { note: approvalNote.trim() || null })}>{t.icApproveCount}</Button>
                 </>
               ) : null}
               {current.status !== 'Completed' && current.status !== 'Cancelled' && canPerform ? (
                 <>
-                  <div className="min-w-[14rem]"><Field label={t.icCountCancelReason}><TextInput value={cancelReason} onChange={(e) => setCancelReason(e.target.value)} maxLength={500} /></Field></div>
+                  <div className="min-w-[min(100%,14rem)] flex-1"><Field label={t.icCountCancelReason}><TextInput value={cancelReason} onChange={(e) => setCancelReason(e.target.value)} maxLength={500} /></Field></div>
                   <SecondaryButton type="button" disabled={busy} onClick={() => send('cancel', { reason: cancelReason.trim() })}>{t.icCancelCount}</SecondaryButton>
                 </>
               ) : null}
@@ -1913,12 +1915,12 @@ function IssuesTab({ orgId, itemsState, locations, canIssue, canInspect }: {
                     aria-hidden
                     className={`absolute inset-y-0 start-0 w-1 ${issue.status === 'Closed' ? 'bg-[var(--border-strong)]' : 'bg-[var(--info)]'}`}
                   />
-                  <span className="min-w-0">
+                  <span className="min-w-0 grow shrink basis-full sm:basis-auto">
                     <span className="flex flex-wrap items-center gap-1.5">
                       <span className="tnum font-semibold" dir="ltr">{issue.itemSku}</span>
-                      <span className="truncate">{issue.itemName}</span>
+                      <span className="break-words">{issue.itemName}</span>
                     </span>
-                    <span className="block truncate text-xs st-faint">
+                    <span className="block break-words text-xs leading-snug st-faint">
                       {issue.lotNumber ?? t.icLot} · {issue.locationName} · {formatDateTime(issue.issuedAtUtc, lang)}
                       {issue.caseNumber ? ` · ${issue.caseNumber}` : ''}
                     </span>
@@ -1961,7 +1963,7 @@ function IssueDetail({ orgId, issue, locations, canInspect, onChanged }: {
     <Section title={`${t.icIssueDetail} · ${issue.itemSku}`} hint={`${issue.itemName} · ${issue.lotNumber ?? '—'}`}
       action={<Pill tone={issue.status === 'Closed' ? 'mute' : 'info'}>{issue.status}</Pill>}>
       {mutation.error ? <div className="mb-2"><ErrorBox error={mutation.error} /></div> : null}
-      <div className="grid gap-2 sm:grid-cols-5">
+      <div className="grid grid-cols-2 gap-2 min-[420px]:grid-cols-3 sm:grid-cols-5">
         <Metric label={t.icIssuedQuantity} value={qty(issue.quantity, unit, lang)} />
         <Metric label={t.icConsumed} value={qty(issue.consumedQuantity, unit, lang)} />
         <Metric label={t.icReturned} value={qty(issue.returnedQuantity, unit, lang)} />
@@ -2045,13 +2047,13 @@ function IssueDetail({ orgId, issue, locations, canInspect, onChanged }: {
           <ul className="flex flex-col gap-1.5 text-sm">
             {issue.transactions.map((tx) => (
               <li key={tx.transactionId} className={`${cardCls} flex flex-wrap items-center justify-between gap-2 p-2.5`}>
-                <span className="flex min-w-0 items-center gap-2">
+                <span className="flex min-w-0 flex-wrap items-center gap-2">
                   <Pill tone={tx.kind === 'Waste' ? 'warn' : tx.kind === 'Consumption' ? 'info' : 'ok'}>{tx.kind}</Pill>
                   <span className="tnum inline-flex items-center rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-xs font-semibold">
                     {qty(tx.quantity, tx.unit, lang)}
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate text-xs st-mute">{tx.reason}{tx.destinationLocationName ? ` · ${tx.destinationLocationName}` : ''}</span>
+                    <span className="block break-words text-xs leading-snug st-mute">{tx.reason}{tx.destinationLocationName ? ` · ${tx.destinationLocationName}` : ''}</span>
                   </span>
                 </span>
                 <span className="tnum text-[0.6875rem] st-faint">{tx.source} · {formatDateTime(tx.createdAtUtc, lang)}</span>

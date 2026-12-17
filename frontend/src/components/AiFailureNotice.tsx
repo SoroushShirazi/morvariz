@@ -2,6 +2,7 @@
 // every visible sentence comes from the four-locale dictionary, never from
 // provider exceptions, raw HTTP bodies or backend English detail text.
 
+import { useId } from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { ApiError } from '../api/client';
 import { useLang } from '../i18n/lang';
@@ -42,13 +43,14 @@ export function AiFailureNotice({
   onRetry?: () => void;
 }) {
   const { t } = useLang();
+  const headingId = useId();
   const code = error instanceof ApiError ? error.problem.code : null;
   const copy = code ? failureCopy(code) : null;
   if (!copy) return <ErrorBox error={error} onRetry={onRetry} />;
 
   return (
     <section
-      aria-labelledby={`ai-failure-${code}`}
+      aria-labelledby={headingId}
       data-ai-failure={code}
       data-grounding-failure={copy.grounding ? 'true' : 'false'}
       className={`rounded-[var(--r-md)] border p-4 text-start shadow-[var(--shadow-1)] ${
@@ -64,13 +66,13 @@ export function AiFailureNotice({
           className={`mt-0.5 size-5 shrink-0 ${copy.grounding ? 'text-[var(--warn)]' : 'text-[var(--err)]'}`}
         />
         <div className="min-w-0 flex-1">
-          <h2 id={`ai-failure-${code}`} className="text-sm font-bold">
+          <h2 id={headingId} className="break-words text-sm font-bold">
             {t[copy.title]}
           </h2>
-          <p className="mt-1 max-w-prose text-sm leading-6 st-mute">{t[copy.body]}</p>
+          <p className="mt-1 max-w-prose break-words text-sm leading-6 st-mute">{t[copy.body]}</p>
           {onRetry ? (
             <Button type="button" variant="secondary" className="mt-3 gap-2" onClick={onRetry}>
-              <RefreshCw aria-hidden />
+              <RefreshCw aria-hidden className="size-4" />
               {t.retry}
             </Button>
           ) : null}

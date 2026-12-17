@@ -164,13 +164,13 @@ export function Section({
     // whole document wider than narrow viewports instead of letting inner
     // overflow-x-auto containers do their job (mobile hit-testing breaks too).
     <section id={anchor} className="min-w-0 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)] sm:p-5 scroll-mt-20">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="min-w-0">
-          <h2 className="font-display text-[1rem] font-bold tracking-tight">{title}</h2>
-          {hint ? <div className="mt-0.5 text-xs st-mute">{hint}</div> : null}
+      <header className="mb-3 flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+        <div className="min-w-0 flex-1 basis-[min(100%,16rem)]">
+          <h2 className="font-display text-[1.0625rem] leading-snug font-bold tracking-tight text-[var(--ink)]">{title}</h2>
+          {hint ? <div className="mt-1 text-xs leading-5 st-mute">{hint}</div> : null}
         </div>
-        {action}
-      </div>
+        {action ? <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">{action}</div> : null}
+      </header>
       {children}
     </section>
   );
@@ -364,7 +364,7 @@ export function Skeleton({ lines = 3, announce = true }: { lines?: number; annou
   const { t } = useLang();
   return (
     <div
-      className="flex flex-col gap-2 py-2"
+      className="flex flex-col gap-2 overflow-hidden py-2"
       {...(announce
         ? ({ role: 'status', 'aria-live': 'polite', 'aria-atomic': true } as const)
         : ({ 'aria-hidden': true } as const))}
@@ -375,7 +375,7 @@ export function Skeleton({ lines = 3, announce = true }: { lines?: number; annou
           key={i}
           aria-hidden
           className="h-9 rounded-[var(--r-sm)] bg-[var(--bg-deep)] motion-safe:animate-pulse"
-          style={{ opacity: 1 - i * 0.18 }}
+          style={{ opacity: Math.max(0.15, 1 - i * 0.18) }}
         />
       ))}
     </div>
@@ -416,8 +416,9 @@ export function Field({ label, children }: { label: string; children: ReactNode 
   );
 }
 
-const inputCls =
-  'w-full rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)] shadow-[var(--shadow-1)] placeholder:text-[var(--ink-3)] focus:border-[var(--accent)] disabled:cursor-not-allowed disabled:bg-[var(--bg)] disabled:text-[var(--ink-3)] disabled:opacity-70 min-h-[44px]';
+const fieldCls =
+  'w-full rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)] shadow-[var(--shadow-1)] transition-colors placeholder:text-[var(--ink-3)] hover:border-[var(--accent)] focus:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--bg)] disabled:cursor-not-allowed disabled:border-[var(--border)] disabled:bg-[var(--bg)] disabled:text-[var(--ink-3)] disabled:opacity-70 disabled:shadow-none';
+const inputCls = `${fieldCls} min-h-[44px]`;
 
 export function TextInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={`${inputCls} ${props.className ?? ''}`} />;
@@ -563,9 +564,11 @@ export function SearchSelect({
           ref={inputRef}
           id={inputId}
           type="text"
-          role="combobox" aria-labelledby={labelId}
+          role="combobox"
+          aria-labelledby={labelId}
+          aria-haspopup="listbox"
           aria-expanded={open}
-          aria-controls={open ? listId : undefined}
+          aria-controls={open && matches.length > 0 ? listId : undefined}
           aria-autocomplete="list"
           aria-activedescendant={open && activeIndex >= 0 ? optionId(activeIndex) : undefined}
           autoComplete="off"
@@ -615,7 +618,7 @@ export function SearchSelect({
               id={listId}
               role="listbox"
               aria-label={label}
-              className="absolute inset-x-0 top-full z-[var(--z-popover)] mt-1 max-h-72 overflow-y-auto overscroll-contain rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] p-1 shadow-[var(--shadow-2)]"
+              className="absolute inset-x-0 top-full z-[var(--z-popover)] mt-1 max-h-[min(18rem,50dvh)] overflow-y-auto overscroll-contain rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] p-1 shadow-[var(--shadow-2)]"
             >
               {matches.map((option, index) => (
                 <div
@@ -633,7 +636,9 @@ export function SearchSelect({
                   onMouseEnter={() => setActive(index)}
                   onClick={() => choose(option)}
                   className={`flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[var(--r-sm)] px-2.5 py-2 text-sm ${
-                    index === activeIndex ? 'bg-[var(--accent-soft)] text-[var(--accent-ink)]' : ''
+                    index === activeIndex
+                      ? 'bg-[var(--accent-soft)] text-[var(--accent-ink)]'
+                      : 'hover:bg-[var(--surface-tint)]'
                   }`}
                 >
                   <span className="min-w-0 flex-1 truncate text-start">{option.label}</span>
@@ -657,7 +662,7 @@ export function SearchSelect({
 }
 
 export function TextArea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea {...props} className={`${inputCls} min-h-[96px] ${props.className ?? ''}`} />;
+  return <textarea {...props} className={`${fieldCls} min-h-[96px] resize-y leading-6 ${props.className ?? ''}`} />;
 }
 
 export function Button({
@@ -666,22 +671,25 @@ export function Button({
   type,
   disabled,
   form,
+  className = '',
 }: {
   children: React.ReactNode;
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
   type?: 'submit' | 'button' | 'reset';
   disabled?: boolean;
   form?: string;
+  className?: string;
 }) {
+  const reduce = useReducedMotion();
   return (
     <motion.button
-      whileTap={{ scale: 0.97 }}
-      transition={{ duration: 0.12 }}
+      whileTap={reduce ? undefined : { scale: 0.97 }}
+      transition={reduce ? { duration: 0 } : { duration: 0.12 }}
       type={type ?? 'button'}
       disabled={disabled}
       form={form}
       onClick={onClick}
-      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--r-sm)] bg-[linear-gradient(180deg,rgb(255_255_255/0.16),rgb(255_255_255/0)_55%)] bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--on-accent)] shadow-[0_12px_26px_-14px_var(--accent),0_1px_2px_rgb(16_24_40/0.18)] transition-[filter,background-color] hover:brightness-110 disabled:opacity-50"
+      className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--r-sm)] bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--on-accent)] shadow-[var(--shadow-1)] transition-colors hover:bg-[var(--accent-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] disabled:pointer-events-none disabled:opacity-55 ${className}`.trim()}
     >
       {children}
     </motion.button>
@@ -696,7 +704,7 @@ export function SecondaryButton({
   return (
     <button
       {...props}
-      className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-[var(--ink)] shadow-[var(--shadow-1)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--surface-hover)] hover:text-[var(--accent-ink)] disabled:opacity-50 dark:hover:text-[var(--accent)] ${className ?? ''}`.trim()}
+      className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2 text-sm font-semibold text-[var(--ink)] shadow-[var(--shadow-1)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--surface-hover)] hover:text-[var(--accent-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] disabled:pointer-events-none disabled:opacity-55 dark:hover:text-[var(--accent)] ${className ?? ''}`.trim()}
     >
       {children}
     </button>
@@ -766,7 +774,7 @@ export function SegmentedControl<T extends string>({
           aria-selected={value === o.value}
           tabIndex={value === o.value ? 0 : -1}
           onClick={() => { if (o.value !== value) onChange(o.value); }}
-          className={`inline-flex min-h-[44px] items-center rounded-[var(--r-pill)] border px-4 text-sm font-semibold ${
+          className={`inline-flex min-h-[44px] items-center rounded-[var(--r-pill)] border px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] ${
             value === o.value
               ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-ink)]'
               : 'border-[var(--border)] text-[var(--ink-2)] hover:border-[var(--accent)]'
@@ -785,11 +793,15 @@ export function SegmentedControl<T extends string>({
 export function Empty({ children, action, title }: { children?: ReactNode; action?: ReactNode; title?: string }) {
   const { t } = useLang();
   return (
-    <div className="flex flex-col items-center gap-1 rounded-[var(--r-md)] border border-dashed border-[var(--border-strong)] bg-[var(--surface-tint)] px-4 py-8 text-center">
-      <span aria-hidden className="text-lg st-faint"><Inbox className="h-5 w-5" /></span>
-      {title ? <p className="text-sm font-semibold">{title}</p> : null}
-      <p className="max-w-[52ch] text-sm st-mute">{children ?? t.empty}</p>
-      {action ? <div className="mt-2">{action}</div> : null}
+    <div
+      className="flex flex-col items-center gap-1.5 rounded-[var(--r-md)] border border-dashed border-[var(--border-strong)] bg-[var(--surface-tint)] px-4 py-8 text-center"
+    >
+      <span aria-hidden className="mb-1 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] st-faint">
+        <Inbox className="h-5 w-5" />
+      </span>
+      {title ? <p className="text-sm font-semibold text-[var(--ink)]">{title}</p> : null}
+      <p className="max-w-[52ch] break-words text-sm st-mute">{children ?? t.empty}</p>
+      {action ? <div className="mt-2 flex max-w-full flex-wrap justify-center gap-2">{action}</div> : null}
     </div>
   );
 }
@@ -808,10 +820,10 @@ export function ErrorBox({ error, onRetry }: { error: unknown; onRetry?: () => v
     interpreted.verbatim && error instanceof Error && error.message ? error.message : null;
   return (
     <div
-      className="rounded-[var(--r-md)] border border-[var(--err)] bg-[var(--err-soft)] p-3 text-sm st-err"
+      className="rounded-[var(--r-md)] border border-[var(--err)] bg-[var(--err-soft)] p-3.5 text-sm st-err"
       role="alert"
     >
-      <p>{plainMessage ?? interpreted.message}</p>
+      <p className="break-words font-medium">{plainMessage ?? interpreted.message}</p>
       {isApi && interpreted.fields.length > 0 ? (
         <p className="mt-1 text-xs st-mute">
           {t.errCheckFields} <span className="tnum" dir="ltr">{interpreted.fields.join(', ')}</span>
@@ -819,7 +831,7 @@ export function ErrorBox({ error, onRetry }: { error: unknown; onRetry?: () => v
       ) : null}
       {isApi && interpreted.reference ? (
         <details className="group/ref mt-2">
-          <summary className="inline-flex min-h-[44px] cursor-pointer list-none items-center gap-1 text-xs font-medium st-faint underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
+          <summary className="inline-flex min-h-[44px] cursor-pointer list-none items-center gap-1 rounded-[var(--r-sm)] text-xs font-medium st-faint underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] [&::-webkit-details-marker]:hidden">
             {t.errTechDetails}
           </summary>
           <p className="tnum mt-0.5 break-all font-mono text-[0.68rem] leading-5 st-faint" dir="ltr">
@@ -828,7 +840,11 @@ export function ErrorBox({ error, onRetry }: { error: unknown; onRetry?: () => v
         </details>
       ) : null}
       {onRetry ? (
-        <button className="mt-2 min-h-[44px] underline" onClick={onRetry}>
+        <button
+          type="button"
+          onClick={onRetry}
+          className="mt-2 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] shadow-[var(--shadow-1)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--surface-hover)] hover:text-[var(--accent-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
+        >
           {t.retry}
         </button>
       ) : null}
@@ -971,7 +987,7 @@ export function Dialog({
         transition={reduce ? { duration: 0 } : { duration: 0.24, ease: [0.2, 0.7, 0.3, 1] }}
         ref={panelRef}
         tabIndex={-1}
-        className={`max-h-[92dvh] w-full ${wide ? 'max-w-xl' : 'max-w-md'} ${fill ? 'flex flex-col overflow-hidden' : 'overflow-auto'} rounded-t-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-2)] before:mx-auto before:mb-3 before:block before:h-1.5 before:w-11 before:shrink-0 before:rounded-full before:bg-[var(--border-strong)] before:content-[''] sm:rounded-[1.5rem] sm:before:hidden`}
+        className={`max-h-[92dvh] w-full min-w-0 ${wide ? 'max-w-xl' : 'max-w-md'} ${fill ? 'flex flex-col overflow-hidden' : 'overflow-auto overscroll-contain'} rounded-t-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[var(--shadow-2)] before:mx-auto before:mb-3 before:block before:h-1.5 before:w-11 before:shrink-0 before:rounded-full before:bg-[var(--border-strong)] before:content-[''] focus-visible:outline-none sm:rounded-[1.5rem] sm:p-5 sm:before:hidden`}
         role="dialog"
         aria-modal="true"
         aria-label={title}
@@ -1014,10 +1030,23 @@ export function Popover({
    *  native select). The trigger takes focus back through the effect below. */
   closeOnSelect?: boolean;
 }) {
+  const { dir } = useLang();
+  const panelId = useId();
   const [open, setOpen] = useState(false);
+  // Near either viewport edge the anchored panel can bleed off-screen. Measure
+  // in physical pixels and shift it back inside the viewport (works for both
+  // LTR and RTL, and for panels inside constrained containers).
+  const [shift, setShift] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const wasOpen = useRef(false);
+
+  function menuItems(): HTMLButtonElement[] {
+    return Array.from(
+      panelRef.current?.querySelectorAll<HTMLButtonElement>('[role="menuitemradio"]:not([disabled])') ?? [],
+    );
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -1045,6 +1074,36 @@ export function Popover({
     wasOpen.current = open;
   }, [open ]);
 
+  useEffect(() => {
+    if (!open) {
+      setShift(0);
+      return;
+    }
+    const panel = panelRef.current;
+    if (!panel) return;
+    const measure = () => {
+      if (!panelRef.current) return;
+      const el = panelRef.current;
+      const previous = el.style.transform;
+      el.style.transform = '';
+      const rect = el.getBoundingClientRect();
+      el.style.transform = previous;
+      const pad = 8;
+      const vw = window.innerWidth;
+      let delta = 0;
+      if (rect.left < pad) delta = pad - rect.left;
+      else if (rect.right > vw - pad) delta = vw - pad - rect.right;
+      setShift((prev) => (prev === Math.round(delta) ? prev : Math.round(delta)));
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    window.addEventListener('scroll', measure, true);
+    return () => {
+      window.removeEventListener('resize', measure);
+      window.removeEventListener('scroll', measure, true);
+    };
+  }, [open, dir, wide]);
+
   return (
     <div
       ref={rootRef}
@@ -1063,19 +1122,51 @@ export function Popover({
         title={label}
         aria-haspopup={menu ? 'menu' : undefined}
         aria-expanded={open}
+        aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((v) => !v)}
-        className="flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-[var(--r-sm)] px-2 text-sm st-mute transition-colors hover:bg-[var(--bg)] hover:text-[var(--ink)]"
+        onKeyDown={(event) => {
+          if (!menu || (event.key !== 'ArrowDown' && event.key !== 'ArrowUp')) return;
+          event.preventDefault();
+          if (open) {
+            const items = menuItems();
+            (event.key === 'ArrowUp' ? items[items.length - 1] : items[0])?.focus();
+            return;
+          }
+          setOpen(true);
+          requestAnimationFrame(() => {
+            const items = menuItems();
+            (event.key === 'ArrowUp' ? items[items.length - 1] : items[0])?.focus();
+          });
+        }}
+        className="flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-[var(--r-sm)] px-2 text-sm st-mute transition-colors hover:bg-[var(--bg)] hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
       >
         {icon}
       </button>
       {open ? (
         <PopoverCloseContext.Provider value={() => setOpen(false)}>
           <div
+            ref={panelRef}
+            id={panelId}
             data-popover-panel
             role={menu ? 'menu' : 'group'}
             aria-label={label}
             onClick={closeOnSelect ? () => setOpen(false) : undefined}
-            className={`absolute end-0 top-[calc(100%+6px)] z-[var(--z-popover)] ${wide ? 'w-72' : 'w-60'} max-w-[calc(100vw-2rem)] rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] p-2 text-[var(--ink)] shadow-[var(--shadow-2)]`}
+            onKeyDown={(event) => {
+              if (!menu) return;
+              if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+              const items = menuItems();
+              if (items.length === 0) return;
+              event.preventDefault();
+              const current = items.indexOf(document.activeElement as HTMLButtonElement);
+              let next: number;
+              if (event.key === 'Home') next = 0;
+              else if (event.key === 'End') next = items.length - 1;
+              else if (event.key === 'ArrowDown') next = current < 0 ? 0 : (current + 1) % items.length;
+              else next = current < 0 ? items.length - 1 : (current - 1 + items.length) % items.length;
+              items[next]?.focus();
+            }}
+            className={`absolute end-0 top-[calc(100%+6px)] z-[var(--z-popover)] ${wide ? 'w-72' : 'w-60'} max-h-[min(70dvh,30rem)] max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] p-2 text-[var(--ink)] shadow-[var(--shadow-2)]`}
+            style={shift ? { transform: `translateX(${shift}px)` } : undefined}
           >
             {children}
           </div>
@@ -1106,7 +1197,7 @@ export function PopoverItem({
         // A chosen menu entry ends the request; the trigger regains focus.
         close?.();
       }}
-      className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[var(--r-sm)] px-3 py-2 text-sm transition-colors hover:bg-[var(--bg)] ${selected ? 'font-bold text-[var(--accent-ink)]' : ''}`}
+      className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[var(--r-sm)] px-3 py-2 text-start text-sm transition-colors hover:bg-[var(--bg)] focus-visible:bg-[var(--bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-inset ${selected ? 'font-bold text-[var(--accent-ink)]' : ''}`}
     >
       <span className="min-w-0 truncate">{children}</span>
       {selected ? (
@@ -1165,27 +1256,29 @@ export function Pager({ page, pages, size, prevLabel, nextLabel, sizeLabel, onPr
   onSizeChange: (next: number) => void;
 }) {
   const { lang } = useLang();
+  const navBtn =
+    'inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 text-sm transition-colors hover:border-[var(--accent)] hover:bg-[var(--surface-tint)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] disabled:pointer-events-none disabled:opacity-45';
   return (
-    <div className="mt-2.5 flex items-center justify-between gap-2">
+    <div className="mt-2.5 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1.5">
       <button
         type="button"
         disabled={page <= 1}
         onClick={onPrev}
         aria-label={prevLabel}
         title={prevLabel}
-        className="min-h-[44px] rounded-[var(--r-sm)] border border-[var(--border-strong)] px-3 text-sm disabled:opacity-50"
+        className={navBtn}
       >
         <BackArrow />
       </button>
-      <span className="tnum flex items-center gap-2 text-xs st-mute" dir="ltr">
-        <span>{formatCount(page, lang)} / {formatCount(pages, lang)}</span>
-        <label className="flex items-center gap-1">
+      <span className="tnum flex min-w-0 flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs st-mute" dir="ltr">
+        <span className="whitespace-nowrap">{formatCount(page, lang)} / {formatCount(pages, lang)}</span>
+        <label className="flex min-w-0 items-center gap-1">
           <span className="sr-only">{sizeLabel}</span>
           <Select
             value={String(size)}
             onChange={(e) => onSizeChange(Number(e.target.value))}
             aria-label={sizeLabel}
-            className="!w-auto !py-1 text-xs"
+            className="!w-auto !min-w-[4.25rem] !py-1 text-xs"
           >
             {PAGE_SIZES.map((s) => (
               <option key={s} value={s}>{s}</option>
@@ -1199,7 +1292,7 @@ export function Pager({ page, pages, size, prevLabel, nextLabel, sizeLabel, onPr
         onClick={onNext}
         aria-label={nextLabel}
         title={nextLabel}
-        className="min-h-[44px] rounded-[var(--r-sm)] border border-[var(--border-strong)] px-3 text-sm disabled:opacity-50"
+        className={navBtn}
       >
         <FwdArrow />
       </button>
@@ -1233,15 +1326,17 @@ export function ConfirmDialog({
     <Dialog title={title} onClose={onCancel} describedBy={bodyId}>
       <div id={bodyId} className="text-sm st-mute">{body}</div>
       <div className="mt-4 flex flex-wrap justify-end gap-2">
-        <SecondaryButton onClick={onCancel} disabled={busy}>
+        <SecondaryButton type="button" onClick={onCancel} disabled={busy}>
           {cancelLabel}
         </SecondaryButton>
         <button
           type="button"
           disabled={busy}
           onClick={onConfirm}
-          className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--r-sm)] px-4 py-2 text-sm font-semibold shadow-[var(--shadow-1)] transition-colors disabled:opacity-50 ${
-            danger ? 'bg-[var(--err)] text-[var(--on-err)] hover:brightness-110' : 'bg-[var(--accent)] text-[var(--on-accent)] hover:bg-[var(--accent-ink)]'
+          className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--r-sm)] px-4 py-2 text-sm font-semibold shadow-[var(--shadow-1)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] disabled:pointer-events-none disabled:opacity-55 ${
+            danger
+              ? 'bg-[var(--err)] text-[var(--on-err)] hover:brightness-110'
+              : 'bg-[var(--accent)] text-[var(--on-accent)] hover:bg-[var(--accent-ink)]'
           }`}
         >
           {confirmLabel}
@@ -1282,32 +1377,35 @@ export function ReasonDialog({
 }) {
   const valid = reason.trim().length >= 3;
   const consequenceId = useId();
+  const hintId = useId();
   return (
     <Dialog title={title} onClose={onCancel} describedBy={consequence ? consequenceId : undefined}>
       {consequence ? (
-        <p id={consequenceId} className="mb-3 text-sm st-mute">{consequence}</p>
+        <p id={consequenceId} className="mb-3 break-words text-sm st-mute">{consequence}</p>
       ) : null}
       <Field label={reasonLabel}>
         <TextInput
           value={reason}
           onChange={(e) => onReasonChange(e.target.value)}
           maxLength={1000}
-          aria-describedby="reason-dialog-hint"
+          aria-required="true"
+          aria-invalid={reason.length > 0 && !valid ? true : undefined}
+          aria-describedby={hintId}
           autoFocus
         />
       </Field>
-      <p id="reason-dialog-hint" className="mt-1 text-xs st-faint" role={valid ? undefined : 'alert'}>
+      <p id={hintId} className="mt-1 text-xs st-faint" role={valid ? undefined : 'alert'}>
         {valid ? '' : tooShortLabel}
       </p>
       <div className="mt-4 flex flex-wrap justify-end gap-2">
-        <SecondaryButton onClick={onCancel} disabled={busy}>
+        <SecondaryButton type="button" onClick={onCancel} disabled={busy}>
           {cancelLabel}
         </SecondaryButton>
         <button
           type="button"
           disabled={busy || !valid}
           onClick={onConfirm}
-          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--r-sm)] bg-[var(--err)] px-4 py-2 text-sm font-semibold text-[var(--on-err)] shadow-[var(--shadow-1)] transition-colors hover:brightness-110 disabled:opacity-50"
+          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--r-sm)] bg-[var(--err)] px-4 py-2 text-sm font-semibold text-[var(--on-err)] shadow-[var(--shadow-1)] transition-colors hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] disabled:pointer-events-none disabled:opacity-55"
         >
           {confirmLabel}
         </button>

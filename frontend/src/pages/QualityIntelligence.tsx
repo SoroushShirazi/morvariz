@@ -237,7 +237,7 @@ export function QualityIntelligencePage() {
       description={t.qiDescription}
       actions={
         <div className="flex flex-wrap items-center gap-2">
-          <label className="inline-flex items-center gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 shadow-[var(--shadow-1)]">
+          <label className="inline-flex max-w-full items-center gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 shadow-[var(--shadow-1)]">
             <span className="shrink-0 text-xs font-semibold st-mute">{t.qiObservationWindow}</span>
             <Select
               value={String(days)}
@@ -247,7 +247,7 @@ export function QualityIntelligencePage() {
               {TARGET_DAYS.map((d) => <option key={d} value={d}>{d} {t.forecastDays}</option>)}
             </Select>
           </label>
-          <Link className="text-sm font-semibold text-[var(--accent-ink)] underline decoration-dotted underline-offset-2 dark:text-[var(--accent)]" to={`/org/${orgId}/quality-center`}>
+          <Link className="text-sm font-semibold text-[var(--accent-ink)] underline decoration-dotted underline-offset-2 max-[1279px]:inline-flex max-[1279px]:min-h-[44px] max-[1279px]:items-center dark:text-[var(--accent)]" to={`/org/${orgId}/quality-center`}>
             {t.qiOpenQualityCenter}
           </Link>
         </div>
@@ -285,12 +285,15 @@ export function QualityIntelligencePage() {
 }
 
 function Stat({ label: text, value, hint, tone = 'info' }: { label: string; value: string; hint?: string; tone?: PillTone }) {
+  // Long localized readings (coverage states, method versions) use a smaller
+  // weight-of-text size so a 320px two-column tile never clips or dominates.
+  const long = value.length > 18;
   return (
     <div className="relative h-full overflow-hidden rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-1)]">
       <span aria-hidden className={`absolute inset-y-0 start-0 w-1 ${statAccent[tone]}`} />
-      <p className="ps-2 text-[11px] font-semibold st-mute">{text}</p>
-      <p className="tnum ps-2 mt-1 text-xl font-bold break-words leading-tight">{value}</p>
-      {hint ? <p className="ps-2 mt-0.5 text-[10px] st-faint">{hint}</p> : null}
+      <p className="ps-2 text-[11px] font-semibold break-words st-mute">{text}</p>
+      <p className={`tnum ps-2 mt-1 break-words font-bold ${long ? 'text-sm leading-snug' : 'text-xl leading-tight'}`}>{value}</p>
+      {hint ? <p className="ps-2 mt-0.5 break-words text-[10px] st-faint">{hint}</p> : null}
     </div>
   );
 }
@@ -441,7 +444,7 @@ function InspectionsPanel({ data, orgId, lang }: { data: Report; orgId: string; 
     <div className="flex flex-col gap-4">
       <Section title={t.qiInspectionPatterns} hint={t.qiInspectionHint}>
         {data.criterionPatterns.length === 0 ? <Empty>{t.qiNoData}</Empty> : (
-          <div className={tableWrap}>
+          <div className={tableWrap} role="region" tabIndex={0} aria-label={t.qiInspectionPatterns}>
             <table className="w-full min-w-[820px] text-sm">
               <thead><tr className={tableHeadRow}>
                 <th className={tableHeadCell}>{t.qiItem}</th>
@@ -472,7 +475,7 @@ function InspectionsPanel({ data, orgId, lang }: { data: Report; orgId: string; 
       </Section>
       <Section title={t.qiRevisionComparison} hint={t.qiRevisionHint}>
         {data.revisions.length === 0 ? <Empty>{t.qiNoData}</Empty> : (
-          <div className={tableWrap}>
+          <div className={tableWrap} role="region" tabIndex={0} aria-label={t.qiRevisionComparison}>
             <table className="w-full min-w-[640px] text-sm">
               <thead><tr className={tableHeadRow}>
                 <th className={tableHeadCell}>{t.qiTemplate}</th>
@@ -504,7 +507,7 @@ function NcrsPanel({ data, orgId, lang }: { data: Report; orgId: string; lang: L
   return (
     <Section title={t.qiNcrPatterns} hint={t.qiNcrHint}>
       {data.ncrPatterns.length === 0 ? <Empty>{t.qiNoData}</Empty> : (
-        <div className={tableWrap}>
+        <div className={tableWrap} role="region" tabIndex={0} aria-label={t.qiNcrPatterns}>
           <table className="w-full min-w-[900px] text-sm">
             <thead><tr className={tableHeadRow}>
               <th className="p-2 text-start">{t.qiCategory}</th>
@@ -545,7 +548,7 @@ function ReworkPanel({ data, orgId, lang }: { data: Report; orgId: string; lang:
   return (
     <Section title={t.qiReworkPatterns} hint={t.qiReworkHint}>
       {data.reworkPatterns.length === 0 ? <Empty>{t.qiNoData}</Empty> : (
-        <div className={tableWrap}>
+        <div className={tableWrap} role="region" tabIndex={0} aria-label={t.qiReworkPatterns}>
           <table className="w-full min-w-[640px] text-sm">
             <thead><tr className={tableHeadRow}>
               <th className="p-2 text-start">{t.qiGroup}</th>
@@ -581,7 +584,7 @@ function RelationshipsPanel({ data, orgId }: { data: Report; orgId: string }) {
     <div className="flex flex-col gap-4">
       <Section title={t.qiWorkcellPatterns} hint={t.qiWorkcellHint}>
         {data.workcells.length === 0 ? <Empty>{t.qiNoData}</Empty> : (
-          <div className={tableWrap}>
+          <div className={tableWrap} role="region" tabIndex={0} aria-label={t.qiWorkcellPatterns}>
             <table className="w-full min-w-[640px] text-sm">
               <thead><tr className={tableHeadRow}>
                 <th className={tableHeadCell}>{t.qiWorkcell}</th>
@@ -609,7 +612,7 @@ function RelationshipsPanel({ data, orgId }: { data: Report; orgId: string }) {
 
       <Section title={t.qiEquipmentPatterns} hint={t.qiEquipmentHint}>
         {data.equipment.length === 0 ? <Empty>{t.qiNoData}</Empty> : (
-          <div className={tableWrap}>
+          <div className={tableWrap} role="region" tabIndex={0} aria-label={t.qiEquipmentPatterns}>
             <table className="w-full min-w-[720px] text-sm">
               <thead><tr className={tableHeadRow}>
                 <th className={tableHeadCell}>{t.qiEquipment}</th>
@@ -639,7 +642,7 @@ function RelationshipsPanel({ data, orgId }: { data: Report; orgId: string }) {
 
       <Section title={t.qiMaterialPatterns} hint={t.qiMaterialHint}>
         {data.materials.length === 0 ? <Empty>{t.qiNoData}</Empty> : (
-          <div className={tableWrap}>
+          <div className={tableWrap} role="region" tabIndex={0} aria-label={t.qiMaterialPatterns}>
             <table className="w-full min-w-[640px] text-sm">
               <thead><tr className={tableHeadRow}>
                 <th className={tableHeadCell}>{t.qiMaterialLot}</th>
@@ -695,7 +698,7 @@ function TrendsPanel({ data, lang }: { data: Report; lang: Lang }) {
 
       <Section title={t.qiWeeklyTrend} hint={t.qiWeeklyTrendHint}>
         {data.trend.length === 0 ? <Empty>{t.qiNoData}</Empty> : (
-          <div className={tableWrap}>
+          <div className={tableWrap} role="region" tabIndex={0} aria-label={t.qiWeeklyTrend}>
             <table className="w-full min-w-[640px] text-sm">
               <thead><tr className={tableHeadRow}>
                 <th className={tableHeadCell}>{t.qiWeek}</th>
@@ -737,7 +740,7 @@ function PChartSvg({ data, lang }: { data: PChart; lang: Lang }) {
   const bandUpper = points.map((p, i) => `${x(i)},${y(p.upperLimit ?? p.rate ?? 0)}`);
   const bandLower = [...points].reverse().map((p, i) => `${x(points.length - 1 - i)},${y(p.lowerLimit ?? p.rate ?? 0)}`);
   return (
-    <div dir="ltr" className="w-full overflow-x-auto">
+    <div dir="ltr" role="region" tabIndex={0} aria-label={`${t.qiPChart} · ${t.qiSignals}: ${data.signalCount}`} className="w-full overflow-x-auto overscroll-contain">
       <svg
         viewBox={`0 0 ${width} ${height}`}
         role="img"
@@ -826,7 +829,7 @@ function InsightsPanel({
   return (
     <div className="grid gap-3 lg:grid-cols-[1fr_1.25fr]">
       <Section title={t.qiPatternList} hint={t.qiPatternListHint}>
-        <ul className="flex max-h-[620px] flex-col gap-1 overflow-y-auto pe-1">
+        <ul className="flex max-h-[55vh] flex-col gap-1 overflow-y-auto overscroll-contain pe-1 sm:max-h-[620px]">
           {data.insights.map((x) => (
             <li key={x.insightKey}>
               <button type="button" onClick={() => inspect(x.insightKey)}
@@ -975,7 +978,7 @@ function DataQualityPanel({ data, metrics }: { data: Report; metrics: ReturnType
                 <span aria-hidden className="absolute inset-y-0 start-0 w-[3px] bg-[var(--info)]" />
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-semibold">{m.name}</p>
-                  <span className="tnum rounded-[var(--r-pill)] bg-[var(--surface-tint)] px-2 py-0.5 text-[10px] st-faint" dir="ltr">{m.key} · {m.unit}</span>
+                  <span className="tnum max-w-full break-words rounded-[var(--r-pill)] bg-[var(--surface-tint)] px-2 py-0.5 text-[10px] st-faint [overflow-wrap:anywhere]" dir="ltr">{m.key} · {m.unit}</span>
                 </div>
                 <p className="mt-0.5 text-xs st-mute">{m.formula}</p>
                 <p className="text-xs st-faint">{t.qiNumerator}: {m.numerator} · {t.qiDenominator}: {m.denominator}</p>
@@ -1006,7 +1009,9 @@ const statAccent: Record<PillTone, string> = {
   mute: 'bg-[var(--accent)]',
 };
 
-/** Pill segmented control with a sliding active indicator (RTL-safe). */
+/** Pill segmented control with a sliding active indicator (RTL-safe). Wraps on
+ *  narrow viewports instead of hiding trailing tabs in a scroll strip, so the
+ *  indicator is measured in both axes. */
 function SegmentedTabs<T extends string>({ ariaLabel, value, items, onChange }: {
   ariaLabel: string;
   value: T;
@@ -1015,17 +1020,25 @@ function SegmentedTabs<T extends string>({ ariaLabel, value, items, onChange }: 
 }) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const activeRef = useRef<HTMLButtonElement | null>(null);
-  const [box, setBox] = useState({ start: 0, size: 0 });
+  const [box, setBox] = useState({ left: 0, top: 0, width: 0, height: 0 });
 
-  // Measured after every render so label/font-width changes keep the pill
-  // aligned; state is guarded so re-measuring cannot loop.
+  // Measured after every render so label/font-width changes and wrapped rows
+  // keep the pill aligned; state is guarded so re-measuring cannot loop.
   useLayoutEffect(() => {
     const measure = () => {
       const el = activeRef.current;
-      if (!el) return;
-      const start = el.offsetLeft;
-      const size = el.offsetWidth;
-      setBox((prev) => (prev.start === start && prev.size === size ? prev : { start, size }));
+      const track = trackRef.current;
+      if (!el || !track) return;
+      const t = track.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      const next = {
+        left: r.left - t.left - track.clientLeft,
+        top: r.top - t.top - track.clientTop,
+        width: r.width,
+        height: r.height,
+      };
+      setBox((prev) => (prev.left === next.left && prev.top === next.top
+        && prev.width === next.width && prev.height === next.height ? prev : next));
     };
     measure();
     window.addEventListener('resize', measure);
@@ -1037,7 +1050,7 @@ function SegmentedTabs<T extends string>({ ariaLabel, value, items, onChange }: 
       ref={trackRef}
       role="tablist"
       aria-label={ariaLabel}
-      className="relative mb-4 flex gap-1 overflow-x-auto rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface-tint)] p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="relative mb-4 flex flex-wrap gap-1 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-1 shadow-[var(--shadow-1)]"
       onKeyDown={(e) => {
         const index = items.findIndex((x) => x.id === value);
         if (index < 0) return;
@@ -1055,11 +1068,11 @@ function SegmentedTabs<T extends string>({ ariaLabel, value, items, onChange }: 
         });
       }}
     >
-      {box.size > 0 ? (
+      {box.height > 0 ? (
         <span
           aria-hidden
-          className="pointer-events-none absolute top-1 bottom-1 rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-1)] transition-[left,width] duration-200 ease-[var(--ease-out)] motion-reduce:transition-none"
-          style={{ left: box.start, width: box.size }}
+          className="pointer-events-none absolute rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-1)] transition-[left,top,width,height] duration-200 ease-[var(--ease-out)] motion-reduce:transition-none"
+          style={{ left: box.left, top: box.top, width: box.width, height: box.height }}
         />
       ) : null}
       {items.map((item) => {

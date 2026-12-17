@@ -154,9 +154,9 @@ function CaseReservationsSection({ caseId, orgId }: { caseId: string; orgId: str
         <ul className="flex flex-col gap-1.5">
           {list.data.items.map((r) => (
             <li key={r.reservationId} className="tnum flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm transition-colors hover:border-[var(--border-strong)]">
-              <span className="min-w-0">
-                <span className="block truncate font-semibold" dir="ltr">{r.itemSku}</span>
-                <span className="block truncate text-xs st-faint">{r.locationName} · {r.remainingQty}/{r.quantity}</span>
+              <span className="min-w-0 grow basis-48">
+                <span className="block break-words font-semibold" dir="ltr">{r.itemSku}</span>
+                <span className="block break-words text-xs st-faint">{r.locationName} · {r.remainingQty}/{r.quantity}</span>
               </span>
               <Pill tone={r.status === 'Active' ? 'info' : r.status === 'Consumed' ? 'ok' : 'mute'}><StatusText code={r.status} /></Pill>
             </li>
@@ -469,6 +469,9 @@ export function CaseDetailBody() {
   // Re-observed whenever the case loads or its status changes (the lines
   // section only exists for Accepted/Completed cases).
   const [activeSection, setActiveSection] = useState<string | null>(null);
+  // Sticky anchor rail overflow state (which ends still have off-screen pills).
+  const navRef = useRef<HTMLElement>(null);
+  const [navEdges, setNavEdges] = useState({ atStart: true, atEnd: true });
   const [deleteAssetTarget, setDeleteAssetTarget] = useState<CaseAsset | null>(null);
   // G09-S1: optional predecessor for a versioned upload ('' = original upload).
   const [supersedesId, setSupersedesId] = useState('');
@@ -723,6 +726,49 @@ export function CaseDetailBody() {
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [detail.data?.caseId, status, permissions.ready]);
+
+  // Keep the horizontal section rail honest: edge arrows and fades only show
+  // when there is more to scroll in that direction. RTL scrollLeft runs from 0
+  // at the inline start to -max at the inline end in current browsers.
+  function syncNavOverflow() {
+    const el = navRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    if (max <= 1) {
+      setNavEdges((prev) => (prev.atStart && prev.atEnd ? prev : { atStart: true, atEnd: true }));
+      return;
+    }
+    const rtl = getComputedStyle(el).direction === 'rtl';
+    const x = el.scrollLeft;
+    const atStart = rtl ? x >= -1 : x <= 1;
+    const atEnd = rtl ? x <= -max + 1 : x >= max - 1;
+    setNavEdges((prev) => (prev.atStart === atStart && prev.atEnd === atEnd ? prev : { atStart, atEnd }));
+  }
+
+  function scrollSectionNav(direction: 'prev' | 'next') {
+    const el = navRef.current;
+    if (!el) return;
+    const rtl = getComputedStyle(el).direction === 'rtl';
+    const step = Math.max(180, Math.round(el.clientWidth * 0.65));
+    const sign = (direction === 'next' ? 1 : -1) * (rtl ? -1 : 1);
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    el.scrollBy({ left: sign * step, behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  useEffect(() => {
+    const el = navRef.current;
+    if (!el) return;
+    syncNavOverflow();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => syncNavOverflow()) : null;
+    ro?.observe(el);
+    if (el.firstElementChild) ro?.observe(el.firstElementChild);
+    window.addEventListener('resize', syncNavOverflow);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', syncNavOverflow);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [detail.data?.caseId, status, permissions.ready]);
 
@@ -996,11 +1042,11 @@ export function CaseDetailBody() {
                       {detail.data.caseNumber}
                     </span>
                   </h1>
-                  <p className="mt-1 text-xl font-bold leading-snug sm:text-2xl">{detail.data.patientRef}</p>
+                  <p className="mt-1 break-words text-xl font-bold leading-snug sm:text-2xl">{detail.data.patientRef}</p>
                   <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm st-mute">
                     <Link
                       to={`/org/${orgId}/clinics/${detail.data.clinicId}`}
-                      className="font-medium underline decoration-dotted underline-offset-4 hover:text-[var(--accent-ink)]"
+                      className="break-words font-medium underline decoration-dotted underline-offset-4 hover:text-[var(--accent-ink)]"
                     >
                       {detail.data.clinicName}
                     </Link>
@@ -1015,7 +1061,7 @@ export function CaseDetailBody() {
                     ) : null}
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center justify-end gap-1.5">
+                <div className="flex w-full flex-wrap items-center gap-1.5 sm:w-auto sm:justify-end">
                   {summaryPrimary && summaryPrimary.allowed ? (
                     <ModernButton disabled={busy || !!summaryTopBlocker} title={summaryTopBlocker ? findingText(summaryTopBlocker) : undefined} onClick={() => void act(summaryPrimary.path)}>
                       {summaryPrimary.label}
@@ -1046,8 +1092,8 @@ export function CaseDetailBody() {
                 </div>
               </div>
 
-              <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-[var(--r-md)] bg-[var(--surface-tint)] px-3 py-2.5">
+              <dl className="mt-4 grid grid-cols-2 gap-2 text-sm lg:grid-cols-4">
+                <div className="min-w-0 rounded-[var(--r-md)] bg-[var(--surface-tint)] px-3 py-2.5">
                   <dt className="flex items-center gap-1.5 text-[0.68rem] font-semibold st-faint">
                     <CalendarDays className="h-3.5 w-3.5" aria-hidden />
                     {t.dueDate}
@@ -1057,18 +1103,18 @@ export function CaseDetailBody() {
                     {summaryDuePassed ? <Pill tone="err">{t.overdue}</Pill> : null}
                   </dd>
                 </div>
-                <div className="rounded-[var(--r-md)] bg-[var(--surface-tint)] px-3 py-2.5">
+                <div className="min-w-0 rounded-[var(--r-md)] bg-[var(--surface-tint)] px-3 py-2.5">
                   <dt className="text-[0.68rem] font-semibold st-faint">{t.priority}</dt>
                   <dd className={`mt-1 font-semibold ${detail.data.priority === 'Rush' ? 'st-warn' : ''}`}>
                     {detail.data.priority === 'Rush' ? t.rush : t.normal}
                   </dd>
                 </div>
-                <div className="rounded-[var(--r-md)] bg-[var(--surface-tint)] px-3 py-2.5">
+                <div className="min-w-0 rounded-[var(--r-md)] bg-[var(--surface-tint)] px-3 py-2.5">
                   <dt className="flex items-center gap-1.5 text-[0.68rem] font-semibold st-faint">
                     <UserRound className="h-3.5 w-3.5" aria-hidden />
                     {t.assignee}
                   </dt>
-                  <dd className="mt-1 truncate font-semibold">
+                  <dd className="mt-1 break-words font-semibold">
                     {actorName(detail.data.assignedMembershipId) ?? (detail.data.assignedMembershipId ? t.assigned : t.unassigned)}
                   </dd>
                   {!detail.data.assignedMembershipId && status === 'Accepted' ? (
@@ -1079,7 +1125,7 @@ export function CaseDetailBody() {
                     </dd>
                   ) : null}
                 </div>
-                <div className="rounded-[var(--r-md)] bg-[var(--surface-tint)] px-3 py-2.5">
+                <div className="min-w-0 rounded-[var(--r-md)] bg-[var(--surface-tint)] px-3 py-2.5">
                   <dt className="flex items-center gap-1.5 text-[0.68rem] font-semibold st-faint">
                     <Layers className="h-3.5 w-3.5" aria-hidden />
                     {t.snapshot}
@@ -1099,7 +1145,7 @@ export function CaseDetailBody() {
                   <p className="min-w-0 text-sm">
                     <span className="text-xs st-faint">{t.nextAction}: </span>
                     {summaryNextTarget ? (
-                      <a href={`#${summaryNextTarget}`} className="font-semibold underline decoration-dotted underline-offset-2 hover:text-[var(--accent-ink)]">
+                      <a href={`#${summaryNextTarget}`} className="font-semibold underline decoration-dotted underline-offset-2 hover:text-[var(--accent-ink)] max-sm:inline-flex max-sm:min-h-[44px] max-sm:items-center">
                         {summaryNextText}
                       </a>
                     ) : (
@@ -1109,7 +1155,7 @@ export function CaseDetailBody() {
                 ) : null}
               </div>
 
-              <p className="tnum mt-2 truncate text-xs st-faint">
+              <p className="tnum mt-2 break-words text-xs st-faint sm:truncate">
                 {t.activity}: {summaryLatest
                   ? `${eventLabel(summaryLatest.action)}${summaryLatest.detail ? ` — ${summaryLatest.detail}` : ''} · ${formatDateTime(summaryLatest.createdAtUtc, lang)}`
                   : events.loading ? '…'
@@ -1128,59 +1174,100 @@ export function CaseDetailBody() {
             />
           ) : null}
 
-          <nav
-            aria-label={t.sectionNav}
-            className="scroll-fade-x sticky top-0 z-20 -mx-1 mt-4 overflow-x-auto rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface)] p-1 shadow-[var(--shadow-1)] lg:top-[65px]"
-          >
-            <ul className="flex min-w-max items-center gap-0.5 text-sm">
-              {[
-                { href: '#case-operations', label: t.opsOverview },
-                { href: '#case-details', label: t.details },
-                { href: '#case-lines', label: t.caseLines },
-                { href: '#case-production', label: t.production },
-                { href: '#case-desk', label: t.desk },
-                { href: '#case-invoices', label: t.invoices },
-                { href: '#case-shipments', label: t.shipments },
-                { href: '#case-feedback', label: t.feedback },
-                { href: '#case-status', label: t.status },
-                { href: '#case-files', label: t.files },
-                { href: '#case-approvals', label: t.designApprovals },
-                { href: '#case-reviews', label: t.reviewRequests },
-                { href: '#case-handoffs', label: t.handoffPanel },
-                { href: '#case-revisions', label: t.revisions },
-                { href: '#case-history', label: t.history },
-                { href: '#case-notes', label: t.notes },
-              ].filter((item) => {
-                if (item.href === '#case-lines' && status !== 'Accepted' && status !== 'Completed') return false;
-                if (item.href === '#case-production' && !(can('tasks.read') || can('quality.read'))) return false;
-                if (item.href === '#case-desk' && !can('support.manage')) return false;
-                if (item.href === '#case-invoices' && !can('finance.read')) return false;
-                if (item.href === '#case-shipments' && !can('shipping.read')) return false;
-                if (item.href === '#case-handoffs' && !can('tasks.read')) return false;
-                return true;
-              }).map((item) => {
-                const active = activeSection === item.href;
-                return (
-                  <li key={item.href}>
-                    <a
-                      href={item.href}
-                      aria-current={active ? 'true' : undefined}
-                      onClick={() => setActiveSection(item.href)}
-                      className={`flex min-h-[44px] items-center rounded-[var(--r-pill)] px-3 transition-colors duration-[var(--dur-std)] ${
-                        active
-                          ? 'bg-[var(--accent-soft)] font-semibold text-[var(--accent-ink)] shadow-[inset_0_0_0_1px_var(--accent)]'
-                          : 'text-[var(--ink-2)] hover:bg-[var(--surface-tint)] hover:text-[var(--ink)]'
-                      }`}
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
+          {/* Sticky below the 56px mobile bar on phones and the desktop topbar
+              from lg; horizontal rail with edge fades + 44px scroll buttons so
+              the overflow is discoverable without hiding pills off-screen. */}
+          <div className="sticky top-14 z-20 -mx-1 mt-4 lg:top-[65px]">
+            <nav
+              ref={navRef}
+              aria-label={t.sectionNav}
+              onScroll={syncNavOverflow}
+              className="relative overflow-x-auto overscroll-x-contain rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface)] p-1 shadow-[var(--shadow-1)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              <ul className="flex min-w-max items-center gap-0.5 text-sm">
+                {[
+                  { href: '#case-operations', label: t.opsOverview },
+                  { href: '#case-details', label: t.details },
+                  { href: '#case-lines', label: t.caseLines },
+                  { href: '#case-production', label: t.production },
+                  { href: '#case-desk', label: t.desk },
+                  { href: '#case-invoices', label: t.invoices },
+                  { href: '#case-shipments', label: t.shipments },
+                  { href: '#case-feedback', label: t.feedback },
+                  { href: '#case-status', label: t.status },
+                  { href: '#case-files', label: t.files },
+                  { href: '#case-approvals', label: t.designApprovals },
+                  { href: '#case-reviews', label: t.reviewRequests },
+                  { href: '#case-handoffs', label: t.handoffPanel },
+                  { href: '#case-revisions', label: t.revisions },
+                  { href: '#case-history', label: t.history },
+                  { href: '#case-notes', label: t.notes },
+                ].filter((item) => {
+                  if (item.href === '#case-lines' && status !== 'Accepted' && status !== 'Completed') return false;
+                  if (item.href === '#case-production' && !(can('tasks.read') || can('quality.read'))) return false;
+                  if (item.href === '#case-desk' && !can('support.manage')) return false;
+                  if (item.href === '#case-invoices' && !can('finance.read')) return false;
+                  if (item.href === '#case-shipments' && !can('shipping.read')) return false;
+                  if (item.href === '#case-handoffs' && !can('tasks.read')) return false;
+                  return true;
+                }).map((item) => {
+                  const active = activeSection === item.href;
+                  return (
+                    <li key={item.href}>
+                      <a
+                        href={item.href}
+                        aria-current={active ? 'true' : undefined}
+                        onClick={() => setActiveSection(item.href)}
+                        className={`flex min-h-[44px] items-center whitespace-nowrap rounded-[var(--r-pill)] px-3 transition-colors duration-[var(--dur-std)] ${
+                          active
+                            ? 'bg-[var(--accent-soft)] font-semibold text-[var(--accent-ink)] shadow-[inset_0_0_0_1px_var(--accent)]'
+                            : 'text-[var(--ink-2)] hover:bg-[var(--surface-tint)] hover:text-[var(--ink)]'
+                        }`}
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+            {!navEdges.atStart ? (
+              <>
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-y-1 start-0 z-[5] w-14 rounded-s-[var(--r-pill)] bg-[linear-gradient(to_right,var(--surface)_35%,transparent)] rtl:bg-[linear-gradient(to_left,var(--surface)_35%,transparent)]"
+                />
+                <button
+                  type="button"
+                  onClick={() => scrollSectionNav('prev')}
+                  aria-label={t.prevPage}
+                  title={t.prevPage}
+                  className="absolute inset-y-1 start-1 z-10 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/95 text-[var(--ink-2)] shadow-[var(--shadow-1)] backdrop-blur-sm transition-colors hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                >
+                  <BackArrow />
+                </button>
+              </>
+            ) : null}
+            {!navEdges.atEnd ? (
+              <>
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-y-1 end-0 z-[5] w-14 rounded-e-[var(--r-pill)] bg-[linear-gradient(to_left,var(--surface)_35%,transparent)] rtl:bg-[linear-gradient(to_right,var(--surface)_35%,transparent)]"
+                />
+                <button
+                  type="button"
+                  onClick={() => scrollSectionNav('next')}
+                  aria-label={t.nextPage}
+                  title={t.nextPage}
+                  className="absolute inset-y-1 end-1 z-10 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/95 text-[var(--ink-2)] shadow-[var(--shadow-1)] backdrop-blur-sm transition-colors hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                >
+                  <FwdArrow />
+                </button>
+              </>
+            ) : null}
+          </div>
 
-          <div className="mt-4 flex flex-col gap-4">
+          <div className="mt-4 flex flex-col gap-4 [&>section[id]]:scroll-mt-36 lg:[&>section[id]]:scroll-mt-40">
             <OperationsSection caseId={caseId ?? ''} orgId={orgId ?? ''} />
             <Section
               title={t.preflight}
@@ -1223,7 +1310,9 @@ export function CaseDetailBody() {
                             <span className="tnum mt-0.5 block text-xs st-faint">{finding.reference}</span>
                           ) : null}
                         </span>
-                        <Pill tone={severityTone(finding.severity)}>{severityLabel(finding.severity)}</Pill>
+                        <span className="shrink-0">
+                          <Pill tone={severityTone(finding.severity)}>{severityLabel(finding.severity)}</Pill>
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -1236,17 +1325,17 @@ export function CaseDetailBody() {
               hint={t.chartHint}
               action={
                 chart.data ? (
-                  <span className="flex items-center gap-2">
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <Pill tone="mute">{chart.data.numberingSystem}</Pill>
                     <Link
                       to={`/org/${orgId}/design/${caseId}`}
-                      className="text-xs underline decoration-dotted underline-offset-2 hover:text-[var(--accent-ink)]"
+                      className="inline-flex min-h-[44px] items-center text-xs underline decoration-dotted underline-offset-2 hover:text-[var(--accent-ink)]"
                     >
                       {t.designWorkspace}
                     </Link>
                     <Link
                       to={`/org/${orgId}/cases/${caseId}/chart`}
-                      className="text-xs underline decoration-dotted underline-offset-2 hover:text-[var(--accent-ink)]"
+                      className="inline-flex min-h-[44px] items-center text-xs underline decoration-dotted underline-offset-2 hover:text-[var(--accent-ink)]"
                     >
                       {t.chartOpenFull}
                     </Link>
@@ -1300,7 +1389,7 @@ export function CaseDetailBody() {
                           <ul className="mt-1 flex flex-col gap-1">
                             {chart.data.unmappedLines.map((line) => (
                               <li key={line.lineId} className="flex justify-between gap-2">
-                                <span className="truncate" title={line.catalogName}>{line.catalogName}</span>
+                                <span className="min-w-0 break-words" title={line.catalogName}>{line.catalogName}</span>
                                 <span className="tnum st-mute shrink-0">{line.shade}</span>
                               </li>
                             ))}
@@ -1464,16 +1553,16 @@ export function CaseDetailBody() {
                       key={row.lineId}
                       className="flex min-h-[44px] flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm transition-colors hover:border-[var(--border-strong)]"
                     >
-                      <span className="flex min-w-0 items-center gap-2.5">
+                      <span className="flex min-w-0 flex-1 items-start gap-2.5">
                         <span
                           dir="ltr"
                           className="tnum inline-flex h-8 min-w-8 shrink-0 items-center justify-center rounded-[var(--r-sm)] bg-[var(--accent-soft)] px-1.5 text-sm font-bold text-[var(--accent-ink)]"
                         >
                           {row.tooth}
                         </span>
-                        <span className="min-w-0">
-                          <span className="block truncate font-semibold">{row.catalogName}</span>
-                          <span className="tnum block text-xs st-faint">
+                        <span className="min-w-0 flex-1">
+                          <span className="block break-words font-semibold">{row.catalogName}</span>
+                          <span className="tnum block break-words text-xs st-faint">
                             {row.shade?.trim() ? row.shade : '—'}
                             {row.shadeSystem?.trim() ? ` (${row.shadeSystem})` : ''}
                             {row.material?.trim() ? ` · ${row.material}` : ''}
@@ -1482,7 +1571,9 @@ export function CaseDetailBody() {
                           </span>
                         </span>
                       </span>
-                      <Pill tone={row.status === 'Active' ? 'ok' : 'mute'}><StatusText code={row.status} /></Pill>
+                      <span className="shrink-0">
+                        <Pill tone={row.status === 'Active' ? 'ok' : 'mute'}><StatusText code={row.status} /></Pill>
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -1517,31 +1608,31 @@ export function CaseDetailBody() {
                       key={l.caseLineId}
                       className="flex min-h-[44px] flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm transition-colors hover:border-[var(--border-strong)]"
                     >
-                      <span className="flex min-w-0 items-center gap-2.5">
+                      <span className="flex min-w-0 grow basis-56 items-start gap-2.5">
                         <span
                           dir="ltr"
                           className="tnum inline-flex h-8 min-w-8 shrink-0 items-center justify-center rounded-[var(--r-sm)] bg-[var(--accent-soft)] px-1.5 text-sm font-bold text-[var(--accent-ink)]"
                         >
                           {l.tooth}
                         </span>
-                        <span className="min-w-0">
-                          <span className="tnum block">
+                        <span className="min-w-0 flex-1">
+                          <span className="tnum block break-words">
                             {l.shade?.trim() ? l.shade : '—'}
                             {l.shadeSystem?.trim() ? ` (${l.shadeSystem})` : ''}
                             {l.material?.trim() ? ` · ${l.material}` : ''}
                             {l.implantSystem?.trim() ? ` · ${l.implantSystem}${l.implantComponentRef?.trim() ? ` ${l.implantComponentRef}` : ''}` : ''} · ×{l.quantity}
                           </span>
                           {l.unitRole?.trim() ? (
-                            <span className="tnum block text-xs st-faint">{l.unitRole}{l.prosthesisGroupId ? ` · ${l.prosthesisGroupId.slice(0, 8)}` : ''}</span>
+                            <span className="tnum block break-words text-xs st-faint">{l.unitRole}{l.prosthesisGroupId ? ` · ${l.prosthesisGroupId.slice(0, 8)}` : ''}</span>
                           ) : null}
                           {l.snapshotUnitPrice != null ? (
-                            <span className="tnum block text-xs st-faint">
+                            <span className="tnum block break-words text-xs st-faint">
                               {formatMoney(l.snapshotUnitPrice, l.snapshotCurrency, lang)} · {l.snapshotItemName}
                             </span>
                           ) : null}
                         </span>
                       </span>
-                      <span className="flex items-center gap-1.5">
+                      <span className="flex flex-wrap items-center gap-1.5">
                         <Pill tone={l.status === 'Active' ? 'ok' : 'mute'}><StatusText code={l.status} /></Pill>
                         {status === 'Accepted' && l.status === 'Active' && canCancelCase ? (
                           <ModernButton
@@ -1829,18 +1920,18 @@ export function CaseDetailBody() {
                           : null;
                         return (
                       <li key={a.assetId} className="flex min-h-[44px] flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm transition-colors hover:border-[var(--border-strong)]">
-                        <span className="flex min-w-0 items-center gap-2.5">
+                        <span className="flex min-w-0 grow basis-56 items-start gap-2.5">
                           <FileGlyph contentType={a.contentType} fileName={a.fileName} />
-                          <span className="min-w-0">
+                          <span className="min-w-0 flex-1">
                             <span className="flex flex-wrap items-center gap-2">
-                              <span className="block truncate font-semibold" dir="ltr">{a.fileName}</span>
+                              <span className="block min-w-0 break-words font-semibold" dir="ltr">{a.fileName}</span>
                               {(a.version ?? 1) > 1 ? <Pill tone="info">v{a.version}</Pill> : null}
                             </span>
-                            <span className="tnum block text-xs st-faint">
+                            <span className="tnum block break-words text-xs st-faint">
                               {a.contentType} · {formatBytes(a.sizeBytes)}
                             </span>
                             {predecessor ? (
-                              <span className="tnum block truncate text-xs st-faint">
+                              <span className="tnum block break-words text-xs st-faint">
                                 {t.supersedes} v{predecessor.version ?? 1} · {predecessor.fileName}
                               </span>
                             ) : null}
@@ -1958,10 +2049,10 @@ export function CaseDetailBody() {
             <NotesSection caseId={caseId ?? ''} orgId={orgId ?? ''} files={attachments} onChanged={refreshAll} />
           </div>
           {summaryPrimary || summaryNext ? (
-            <div className="sticky bottom-0 z-20 mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface)] px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[var(--shadow-2)]">
+            <div className="sticky bottom-[calc(6rem+env(safe-area-inset-bottom,0px))] z-20 mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface)] px-3 py-3 shadow-[var(--shadow-2)] md:bottom-0 md:pb-[max(0.75rem,env(safe-area-inset-bottom))]">
               <p className="min-w-0 flex-1 text-sm" role="status">
                 {summaryFixTarget ? (
-                  <a href={`#${summaryFixTarget}`} className="font-semibold underline decoration-dotted underline-offset-2 hover:text-[var(--accent-ink)]">
+                  <a href={`#${summaryFixTarget}`} className="font-semibold underline decoration-dotted underline-offset-2 hover:text-[var(--accent-ink)] max-sm:inline-flex max-sm:min-h-[44px] max-sm:items-center">
                     {summaryNext ?? summaryPrimary?.label}
                   </a>
                 ) : (
@@ -2092,16 +2183,16 @@ function EditDraftForm({
           <span className="text-[0.8125rem] font-semibold">{t.caseLines}</span>
           {formLines.map((l, i) => (
             <div key={i} className="grid grid-cols-2 gap-2 md:grid-cols-6">
-              <Select aria-label={t.catalogItem} value={l.itemId} onChange={(e) => setLine(i, { itemId: e.target.value })} required className="md:col-span-2">
+              <Select aria-label={t.catalogItem} value={l.itemId} onChange={(e) => setLine(i, { itemId: e.target.value })} required className="col-span-2">
                 <option value="">—</option>
                 {(catalog.data?.items ?? []).map((c) => (
                   <option key={c.itemId} value={c.itemId}>{c.code} · {c.name}</option>
                 ))}
               </Select>
-              <TextInput aria-label={t.tooth} value={l.tooth} onChange={(e) => setLine(i, { tooth: e.target.value })} required maxLength={2} />
-              <TextInput aria-label={t.shade} value={l.shade} onChange={(e) => setLine(i, { shade: e.target.value })} required maxLength={50} />
+              <TextInput aria-label={t.tooth} value={l.tooth} onChange={(e) => setLine(i, { tooth: e.target.value })} required maxLength={2} dir="ltr" inputMode="numeric" className="tnum" />
+              <TextInput aria-label={t.shade} value={l.shade} onChange={(e) => setLine(i, { shade: e.target.value })} required maxLength={50} dir="ltr" className="tnum" />
               <TextInput aria-label={t.material} value={l.material} onChange={(e) => setLine(i, { material: e.target.value })} maxLength={100} />
-              <TextInput aria-label={t.quantity} type="number" min={1} max={32} value={l.quantity} onChange={(e) => setLine(i, { quantity: Number(e.target.value) })} />
+              <TextInput aria-label={t.quantity} type="number" min={1} max={32} dir="ltr" inputMode="numeric" value={l.quantity} onChange={(e) => setLine(i, { quantity: Number(e.target.value) })} className="tnum" />
             </div>
           ))}
         </div>
@@ -2300,12 +2391,12 @@ function ApprovalsSection({ caseId, orgId, files, onChanged }: {
       {error ? <div className="mb-2"><ErrorBox error={error} /></div> : null}
       {pinned ? (
         <div className="mb-3 flex min-h-[44px] flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] border-s-[3px] border-s-[var(--accent)] bg-[var(--surface-tint)] px-3 py-2 text-sm">
-          <span className="min-w-0">
+          <span className="min-w-0 grow basis-56">
             <span className="mb-1 block text-xs font-semibold st-faint">{t.pinnedApproval}</span>
-            <span className="tnum block truncate">
+            <span className="tnum block break-words">
               {pinned.decision === 'Approved' ? t.approved : t.rejected} · {fileLabel(pinned)}
             </span>
-            <span className="block truncate text-xs st-faint">
+            <span className="block break-words text-xs st-faint">
               {actorName(pinned.createdByMembershipId)} · {formatDateTime(pinned.createdAtUtc, lang)}
             </span>
           </span>
@@ -2362,15 +2453,15 @@ function ApprovalsSection({ caseId, orgId, files, onChanged }: {
         <ul className="flex flex-col gap-2">
           {list.data.items.map((a) => (
             <li key={a.approvalId} className="flex min-h-[44px] flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm transition-colors hover:border-[var(--border-strong)]">
-              <span className="min-w-0">
+              <span className="min-w-0 grow basis-56">
                 <span className="flex flex-wrap items-center gap-2">
                   <Pill tone={a.decision === 'Approved' ? 'ok' : 'err'}>
                     {a.decision === 'Approved' ? t.approved : t.rejected}
                   </Pill>
                   {a.approvalId === list.data?.pinnedApprovalId ? <Pill tone="info">{t.pinnedApproval}</Pill> : null}
                 </span>
-                <span className="tnum mt-1 block truncate">{fileLabel(a)}</span>
-                <span className="mt-0.5 block truncate text-xs st-faint">
+                <span className="tnum mt-1 block break-words">{fileLabel(a)}</span>
+                <span className="mt-0.5 block break-words text-xs st-faint">
                   {a.reason} · {actorName(a.createdByMembershipId)} · {formatDateTime(a.createdAtUtc, lang)}
                 </span>
               </span>
@@ -2511,24 +2602,24 @@ function RevisionSection({ caseId, files, onChanged }: {
         <ul className="flex flex-col gap-2">
           {list.data.map((r) => (
             <li key={r.requestId} className="flex min-h-[44px] flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm transition-colors hover:border-[var(--border-strong)]">
-              <span className="min-w-0">
+              <span className="min-w-0 grow basis-56">
                 <span className="flex flex-wrap items-center gap-2">
                   <Pill tone={r.status === 'Open' ? 'warn' : r.status === 'Resolved' ? 'ok' : 'err'}>
                     {statusLabel(r.status)}
                   </Pill>
                 </span>
-                <span className="tnum mt-1 block truncate">{fileLabel(r)}</span>
-                <span className="mt-0.5 block truncate text-xs">{r.body}</span>
+                <span className="tnum mt-1 block break-words">{fileLabel(r)}</span>
+                <span className="mt-0.5 block whitespace-pre-wrap break-words text-xs">{r.body}</span>
                 {r.status === 'Open' && fileIsNewer(r.assetId, r.assetVersion) ? (
-                  <span className="mt-0.5 block truncate text-xs st-warn">{t.newerVersionAvailable}</span>
+                  <span className="mt-0.5 block break-words text-xs st-warn">{t.newerVersionAvailable}</span>
                 ) : null}
-                <span className="mt-0.5 block truncate text-xs st-faint">
+                <span className="mt-0.5 block break-words text-xs st-faint">
                   {r.status === 'Open' ? formatDateTime(r.createdAtUtc, lang)
                     : `${statusLabel(r.status)}: ${r.resolutionNote ?? ''} · ${formatDateTime(r.createdAtUtc, lang)}`}
                 </span>
               </span>
               {r.status === 'Open' ? (
-                <span className="flex items-center gap-2">
+                <span className="flex flex-wrap items-center gap-2">
                   <SecondaryButton disabled={busy} onClick={() => { setNote(''); setClosing({ id: r.requestId, kind: 'resolve' }); }}>
                     {t.resolve}
                   </SecondaryButton>
@@ -2668,8 +2759,8 @@ function RevisionsSection({ caseId, orgId, count }: { caseId: string; orgId: str
                   className="tnum flex min-h-[44px] w-full items-center justify-between gap-2 text-start"
                 >
                   <span className="min-w-0">
-                    <span className="block truncate font-semibold">r{r.revisionNumber} — {r.reason}</span>
-                    <span className="block truncate text-xs st-faint">
+                    <span className="block break-words font-semibold">r{r.revisionNumber} — {r.reason}</span>
+                    <span className="tnum block break-words text-xs st-faint">
                       {t.changedBy}: {actorName(r.changedByMembershipId)} · {formatDateTime(r.createdAtUtc, lang)}
                     </span>
                   </span>
@@ -2681,11 +2772,11 @@ function RevisionsSection({ caseId, orgId, count }: { caseId: string; orgId: str
                   ) : (
                     <ul className="mt-1.5 flex flex-col gap-1 border-t border-[var(--border)] pt-1.5">
                       {diffs.map(([field, from, to]) => (
-                        <li key={field} className="tnum flex flex-wrap items-center gap-x-2 text-xs">
+                        <li key={field} className="tnum flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
                           <span className="font-semibold">{fieldLabel(field)}:</span>
-                          <span className="truncate st-faint">{from}</span>
-                          <span className="st-faint"><FwdArrow /></span>
-                          <span className="truncate">{to}</span>
+                          <span className="min-w-0 break-words st-faint">{from}</span>
+                          <span className="shrink-0 st-faint"><FwdArrow /></span>
+                          <span className="min-w-0 break-words">{to}</span>
                         </li>
                       ))}
                     </ul>
@@ -2731,11 +2822,11 @@ function RevisionsSection({ caseId, orgId, count }: { caseId: string; orgId: str
               ) : (
                 <ul className="flex flex-col gap-1">
                   {merged.map(([field, fromVal, toVal]) => (
-                    <li key={field} className="tnum flex flex-wrap items-center gap-x-2 rounded-[var(--r-sm)] bg-[var(--surface)] px-2 py-1.5 text-xs">
+                    <li key={field} className="tnum flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-[var(--r-sm)] bg-[var(--surface)] px-2 py-1.5 text-xs">
                       <span className="font-semibold">{fieldLabel(field)}:</span>
-                      <span className="truncate st-faint">{fromVal}</span>
-                      <span className="st-faint"><FwdArrow /></span>
-                      <span className="truncate">{toVal}</span>
+                      <span className="min-w-0 break-words st-faint">{fromVal}</span>
+                      <span className="shrink-0 st-faint"><FwdArrow /></span>
+                      <span className="min-w-0 break-words">{toVal}</span>
                     </li>
                   ))}
                 </ul>
@@ -2832,9 +2923,9 @@ function NotesSection({ caseId, orgId, files, onChanged }: {
           </label>
         </div>
         {replyTo && byId.get(replyTo) ? (
-          <p className="rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs st-mute">
+          <p className="rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs st-mute">
             {t.replyTo}: {byId.get(replyTo)!.body.slice(0, 80)}
-            <button type="button" onClick={() => setReplyTo(null)} className="ms-2 underline underline-offset-4">
+            <button type="button" onClick={() => setReplyTo(null)} className="ms-1 inline-flex min-h-[44px] items-center px-1 align-middle underline underline-offset-4">
               {t.cancel}
             </button>
           </p>
@@ -2887,16 +2978,16 @@ function NotesSection({ caseId, orgId, files, onChanged }: {
                 </span>
                 <p className="whitespace-pre-wrap break-words">{n.body}</p>
                 {file ? (
-                  <p className="tnum mt-1 truncate text-xs st-faint">📎 {file.fileName}</p>
+                  <p className="tnum mt-1 break-all text-xs st-faint">📎 {file.fileName}</p>
                 ) : n.attachmentAssetId ? (
-                  <p className="tnum mt-1 truncate text-xs st-faint">📎 {n.attachmentAssetId.slice(0, 8)}</p>
+                  <p className="tnum mt-1 break-all text-xs st-faint">📎 {n.attachmentAssetId.slice(0, 8)}</p>
                 ) : null}
-                <span className="tnum mt-1 flex items-center justify-between gap-2 text-xs st-faint">
-                  <span>{authorName(n.authorMembershipId)} · {formatDateTime(n.createdAtUtc, lang)}</span>
+                <span className="tnum mt-1 flex flex-wrap items-center justify-between gap-2 text-xs st-faint">
+                  <span className="min-w-0 break-words">{authorName(n.authorMembershipId)} · {formatDateTime(n.createdAtUtc, lang)}</span>
                   <button
                     type="button"
                     onClick={() => setReplyTo(n.caseNoteId)}
-                    className="min-h-[32px] underline underline-offset-4"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 underline underline-offset-4"
                   >
                     {t.reply}
                   </button>
@@ -3111,8 +3202,8 @@ function ShipmentSection({ caseId, orgId, caseStatus, onChanged }: { caseId: str
                   ref={i === 0 ? firstRowRef : undefined}
                   tabIndex={-1}
                   className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm transition-colors outline-none hover:border-[var(--border-strong)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]">
-                  <span className="min-w-0">
-                    <span className="tnum block truncate font-semibold" dir="ltr">
+                  <span className="min-w-0 grow basis-56">
+                    <span className="tnum block break-words font-semibold" dir="ltr">
                       {s.shipmentNumber}
                     </span>
                     <Pill tone={shipmentTone(s.status)}><StatusText code={s.status} /></Pill>
@@ -3245,8 +3336,8 @@ function FeedbackSection({ caseId, onChanged }: { caseId: string; onChanged: () 
   return (
     <Section title={t.feedback} anchor="case-feedback" hint={t.feedbackHint}>
       {mutation.error ? <div className="mb-2"><ErrorBox error={mutation.error} onRetry={mutation.clearError} /></div> : null}
-      <form onSubmit={submit} className="mb-3 flex max-w-lg flex-wrap items-end gap-2">
-        <div className="w-28">
+      <form onSubmit={submit} className="mb-3 grid gap-2 sm:flex sm:max-w-lg sm:flex-wrap sm:items-end">
+        <div className="sm:w-28">
           <Field label={t.score}>
             <Select value={score} onChange={(e) => setScore(e.target.value)}>
               {[5, 4, 3, 2, 1].map((s) => (
@@ -3255,7 +3346,7 @@ function FeedbackSection({ caseId, onChanged }: { caseId: string; onChanged: () 
             </Select>
           </Field>
         </div>
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 sm:flex-1">
           <Field label={t.proofNote}>
             <TextInput value={comment} onChange={(e) => setComment(e.target.value)} maxLength={1000} />
           </Field>
@@ -3274,9 +3365,9 @@ function FeedbackSection({ caseId, onChanged }: { caseId: string; onChanged: () 
         <ul className="flex flex-col gap-1.5">
           {list.data.map((f) => (
             <li key={f.feedbackId} className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm transition-colors hover:border-[var(--border-strong)]">
-              <span className="tnum min-w-0">
+              <span className="tnum min-w-0 grow basis-40">
                 <span className="block truncate font-semibold" dir="ltr">★{f.score}</span>
-                {f.comment ? <span className="block truncate text-xs st-faint">{f.comment}</span> : null}
+                {f.comment ? <span className="block break-words text-xs st-faint">{f.comment}</span> : null}
               </span>
               <span className="tnum text-xs st-faint">{formatDateTime(f.createdAtUtc, lang)}</span>
             </li>
@@ -3529,7 +3620,7 @@ function InvoiceCard(props: {
   return (
             <li key={invoice.invoiceId} className="rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 text-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="min-w-0">
+                <span className="min-w-0 grow basis-52">
                   <span className="tnum font-semibold" dir="ltr">{t.invoice} {invoice.invoiceNumber}</span>
                   <span className="tnum block text-xs st-faint" dir="ltr">
                     {t.subtotal}: {formatMoney(invoice.subtotal, invoice.currency, lang)} · {t.discountAmount}: {formatMoney(invoice.discountAmount, invoice.currency, lang)} · {t.invoiceTotal}: {totalMoney}
@@ -3600,7 +3691,7 @@ function InvoiceCard(props: {
                     {payOpen ? (
                       <form
                         noValidate
-                        className="flex flex-wrap items-end gap-1.5"
+                        className="grid w-full gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-end sm:gap-1.5"
                         onSubmit={(e) => { void submitPay(e); }}
                       >
                         <Field label={t.paymentAmount}>
@@ -3864,8 +3955,8 @@ function SupportSection({ caseId, orgId, onChanged }: { caseId: string; orgId: s
             <li key={k.ticketId} className="rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2 text-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="min-w-0">
-                  <span className="font-semibold">{k.title}</span>
-                  <span className="tnum block text-xs st-faint">
+                  <span className="break-words font-semibold">{k.title}</span>
+                  <span className="tnum block break-words text-xs st-faint">
                     <StatusText code={k.category} /> · <StatusText code={k.priority} /> · {memberName(k.ownerMembershipId)}
                     {k.dueDate ? <span> · {t.ticketDue}: <span dir="auto">{formatDateOnly(k.dueDate, lang, { dateStyle: 'medium' })}</span></span> : null}
                     {k.shipmentId ? <span> · {t.shipments}: <span dir="ltr">{shipmentNumber(k.shipmentId)}</span></span> : null}
@@ -3876,7 +3967,7 @@ function SupportSection({ caseId, orgId, onChanged }: { caseId: string; orgId: s
                     {' · '}{t.resolutionTime}: {duration(k.firstResponseAtUtc ?? k.createdAtUtc, k.resolvedAtUtc ?? k.closedAtUtc)}
                   </span>
                 </span>
-                <span className="flex items-center gap-1.5">
+                <span className="flex flex-wrap items-center gap-1.5">
                   {k.overdue ? <Pill tone="err">{t.overdue}</Pill> : null}
                   <Pill tone={ticketTone(k.status)}><StatusText code={k.status} /></Pill>
                 </span>
@@ -4139,7 +4230,7 @@ function TaskChecklist({ taskId, finished }: {
                     aria-label={item.text}
                     className="h-5 w-5 shrink-0 accent-[var(--accent)]"
                   />
-                  <span className={`min-w-0 flex-1 truncate ${item.isDone ? 'line-through st-faint' : 'font-medium'}`} title={item.text}>
+                  <span className={`min-w-0 flex-1 break-words ${item.isDone ? 'line-through st-faint' : 'font-medium'}`}>
                     {item.text}
                   </span>
                   {!finished ? (
@@ -4165,9 +4256,9 @@ function TaskChecklist({ taskId, finished }: {
                   maxLength={200}
                   aria-label={t.checklistAdd}
                   placeholder={t.checklistAdd}
-                  className="min-h-[44px] flex-1 !py-1 text-xs"
+                  className="min-h-[44px] min-w-0 flex-1 !py-1 text-xs"
                 />
-                <SecondaryButton type="submit" disabled={mutation.busy || !text.trim()}>{t.checklistAdd}</SecondaryButton>
+                <SecondaryButton type="submit" disabled={mutation.busy || !text.trim()} className="shrink-0">{t.checklistAdd}</SecondaryButton>
               </form>
             ) : null}
             {confirmRemove ? (
@@ -4259,7 +4350,7 @@ function TaskDependencies({ taskId, finished, siblings }: {
             <ul className="mt-1 flex flex-col gap-1">
               {(list.data ?? []).map((dep) => (
                 <li key={dep.dependsOnTaskId} className="flex items-center gap-2 rounded-[var(--r-sm)] bg-[var(--surface)] px-2 py-1.5 text-xs">
-                  <span className="min-w-0 flex-1 truncate font-medium" title={dep.dependsOnTitle}>
+                  <span className="min-w-0 flex-1 break-words font-medium" title={dep.dependsOnTitle}>
                     {dep.dependsOnTitle}
                   </span>
                   <Pill tone={dep.dependsOnStatus === 'Completed' ? 'ok' : 'warn'}>
@@ -4287,14 +4378,14 @@ function TaskDependencies({ taskId, finished, siblings }: {
                   onChange={(e) => setPick(e.target.value)}
                   aria-label={t.dependencyAdd}
                   disabled={mutation.busy}
-                  className="min-h-[44px] flex-1 !py-1 text-xs"
+                  className="min-h-[44px] min-w-0 flex-1 !py-1 text-xs"
                 >
                   <option value="">{t.dependencyAdd}</option>
                   {candidates.map((s) => (
                     <option key={s.taskId} value={s.taskId}>{s.title}</option>
                   ))}
                 </Select>
-                <SecondaryButton type="submit" disabled={mutation.busy || !pick}>{t.dependencyAdd}</SecondaryButton>
+                <SecondaryButton type="submit" disabled={mutation.busy || !pick} className="shrink-0">{t.dependencyAdd}</SecondaryButton>
               </form>
             ) : null}
             {confirmRemove ? (
@@ -4426,14 +4517,14 @@ function TaskComments({ taskId, caseId, finished, authorName }: {
                   onChange={(e) => setAttachId(e.target.value)}
                   aria-label={t.attachFile}
                   disabled={mutation.busy || !(files.data ?? []).length}
-                  className="min-h-[44px] !w-auto max-w-[140px] !py-1 text-xs"
+                  className="min-h-[44px] min-w-0 max-w-full !py-1 text-xs sm:!w-auto sm:max-w-[140px]"
                 >
                   <option value="">{t.noAttachment}</option>
                   {(files.data ?? []).map((f) => (
                     <option key={f.assetId} value={f.assetId}>{f.fileName}</option>
                   ))}
                 </Select>
-                <SecondaryButton type="submit" disabled={mutation.busy || !text.trim()}>{t.commentAdd}</SecondaryButton>
+                <SecondaryButton type="submit" disabled={mutation.busy || !text.trim()} className="shrink-0">{t.commentAdd}</SecondaryButton>
               </form>
             ) : null}
           </>
@@ -4584,9 +4675,11 @@ function OperationsSection({ caseId, orgId }: { caseId: string; orgId: string })
                   {over.data.blockers.map((b) => (
                     <li key={b.code} className="rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-tint)] px-2.5 py-2 text-xs">
                       <span className="flex items-start gap-2">
-                        <Pill tone={b.severity === 'blocking' ? 'err' : 'warn'}>
-                          {b.severity === 'blocking' ? t.opsBlocking : t.opsAttention}
-                        </Pill>
+                        <span className="shrink-0">
+                          <Pill tone={b.severity === 'blocking' ? 'err' : 'warn'}>
+                            {b.severity === 'blocking' ? t.opsBlocking : t.opsAttention}
+                          </Pill>
+                        </span>
                         <span className="min-w-0 flex-1">
                           {opsBlockerText(t, b, lang)}{' '}
                           <a href={b.href} className="font-semibold underline decoration-dotted underline-offset-4 hover:text-[var(--accent-ink)]">
@@ -4608,7 +4701,7 @@ function OperationsSection({ caseId, orgId }: { caseId: string; orgId: string })
                   {over.data.nextActions.map((a) => (
                     <li key={a.key} className="rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-tint)] px-2.5 py-1.5 text-xs">
                       {a.allowed ? (
-                        <a href={a.href} className="inline-flex min-h-[32px] items-center font-semibold underline decoration-dotted underline-offset-4 hover:text-[var(--accent-ink)]">
+                        <a href={a.href} className="inline-flex min-h-[44px] items-center font-semibold underline decoration-dotted underline-offset-4 hover:text-[var(--accent-ink)]">
                           {opsActionLabel(t, a)}
                         </a>
                       ) : (
@@ -4687,7 +4780,7 @@ function HandoffsSection({ caseId, orgId, onChanged }: { caseId: string; orgId: 
                 {h.note ? <p className="mt-0.5 whitespace-pre-wrap break-words">{h.note}</p> : null}
                 <div className="mt-1 flex flex-wrap items-center gap-1.5">
                   {h.taskId ? (
-                    <a href={`#task-${h.taskId}`} className="inline-flex min-h-[36px] items-center text-xs font-semibold underline underline-offset-4">
+                    <a href={`#task-${h.taskId}`} className="inline-flex min-h-[44px] items-center text-xs font-semibold underline underline-offset-4">
                       {t.opsOpenTask}
                     </a>
                   ) : null}
@@ -4832,7 +4925,7 @@ function TaskOperations({ caseId, taskId, finished, onChanged }: {
               </form>
             ) : null}
             <input
-              className="mt-1.5 w-full rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-xs"
+              className="mt-1.5 min-h-[44px] w-full rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-xs"
               placeholder={t.opOutcomePh}
               maxLength={1000}
               value={outcome}
@@ -5360,9 +5453,9 @@ function ProductionSection({ caseId, orgId, caseStatus, onChanged }: { caseId: s
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="min-w-0">
-                  <span className="font-semibold">{task.title}</span>
-                  <span className="tnum block text-xs st-faint">
+                <span className="min-w-0 grow basis-48">
+                  <span className="break-words font-semibold">{task.title}</span>
+                  <span className="tnum block break-words text-xs st-faint">
                     {memberName(task.assignedMembershipId)}
                     {task.kind === 'Rework' ? ` · ${t.kindRework}` : ''}
                     {task.requiredSkillId ? ` · ${t.requiredSkill}: ${skillName(task.requiredSkillId)}` : ''}
@@ -5503,9 +5596,9 @@ function ProductionSection({ caseId, orgId, caseStatus, onChanged }: { caseId: s
                           {kids.map((k) => (
                             <li key={k.taskId} id={`task-${k.taskId}`} className="rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5">
                               <div className="flex flex-wrap items-center justify-between gap-1.5">
-                                <span className="min-w-0">
-                                  <span className="block truncate font-medium">{k.title}</span>
-                                  <span className="tnum block truncate text-xs st-faint">
+                                <span className="min-w-0 grow basis-40 break-words">
+                                  <span className="block break-words font-medium">{k.title}</span>
+                                  <span className="tnum block break-words text-xs st-faint">
                                     {memberName(k.assignedMembershipId)}
                                     {k.dueDate ? ` · ${t.dueDate}: ${formatDateOnly(k.dueDate, lang, { dateStyle: 'medium' })}` : null}
                                   </span>
@@ -5586,8 +5679,8 @@ function ProductionSection({ caseId, orgId, caseStatus, onChanged }: { caseId: s
                             ))}
                           </Select>
                           <DateInput  value={draft.due} onChange={(e) => setSubDraft(task.taskId, { due: e.target.value })} aria-label={t.dueDate} className="tnum !min-h-[44px] !py-1 text-xs" dir="ltr" />
-                          <div className="flex gap-1.5">
-                            <Select value={draft.priority} onChange={(e) => setSubDraft(task.taskId, { priority: e.target.value })} aria-label={t.priority} className="!min-h-[44px] !w-auto !py-1 text-xs">
+                          <div className="flex flex-wrap gap-1.5">
+                            <Select value={draft.priority} onChange={(e) => setSubDraft(task.taskId, { priority: e.target.value })} aria-label={t.priority} className="min-w-0 flex-1 !min-h-[44px] !py-1 text-xs sm:!w-auto sm:flex-none">
                               <option value="Low">{t.prioLow}</option>
                               <option value="Normal">{t.prioNormal}</option>
                               <option value="High">{t.prioHigh}</option>
@@ -5751,7 +5844,7 @@ export function CaseChartPage() {
   return (
     <Page title={t.dentalChart} eyebrow={detail.data?.caseNumber ?? ''} description={t.chartHint}>
       <p className="mb-3">
-        <Link to={`/org/${orgId}/cases/${caseId}`} className="text-sm underline decoration-dotted underline-offset-2 hover:text-[var(--accent-ink)]">
+        <Link to={`/org/${orgId}/cases/${caseId}`} className="inline-flex min-h-[44px] items-center gap-1.5 text-sm underline decoration-dotted underline-offset-2 hover:text-[var(--accent-ink)]">
           <BackArrow /> {t.chartBackToCase}
         </Link>
       </p>
@@ -5768,21 +5861,21 @@ export function CaseChartPage() {
           >
             <div className="flex flex-col gap-4">
               <dl className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
-                <div className="rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 shadow-[var(--shadow-1)]">
+                <div className="min-w-0 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 shadow-[var(--shadow-1)]">
                   <dt className="st-faint">{t.chartPermanent}</dt>
                   <dd className="tnum mt-0.5 text-base font-bold">{chart.data.permanentToothCount}</dd>
                 </div>
-                <div className="rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 shadow-[var(--shadow-1)]">
+                <div className="min-w-0 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 shadow-[var(--shadow-1)]">
                   <dt className="st-faint">{t.chartDeciduous}</dt>
                   <dd className="tnum mt-0.5 text-base font-bold">{chart.data.deciduousToothCount}</dd>
                 </div>
-                <div className="rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 shadow-[var(--shadow-1)]">
+                <div className="min-w-0 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 shadow-[var(--shadow-1)]">
                   <dt className="st-faint">{t.chartRecordedItems}</dt>
-                  <dd className="tnum mt-0.5 text-base font-bold">{chart.data.teethWithLines === 1 ? tx(t.chartWithItemsOne, { count: chart.data.teethWithLines }) : tx(t.chartWithItems, { count: chart.data.teethWithLines })}</dd>
+                  <dd className="tnum mt-0.5 break-words text-base font-bold">{chart.data.teethWithLines === 1 ? tx(t.chartWithItemsOne, { count: chart.data.teethWithLines }) : tx(t.chartWithItems, { count: chart.data.teethWithLines })}</dd>
                 </div>
-                <div className="rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 shadow-[var(--shadow-1)]">
+                <div className="min-w-0 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 shadow-[var(--shadow-1)]">
                   <dt className="st-faint">{t.chartTableStatus}</dt>
-                  <dd className="tnum mt-0.5 text-base font-bold">{tx(t.chartActiveCount, { count: chart.data.activeLines })} · {tx(t.chartCancelledCount, { count: chart.data.cancelledLines })}</dd>
+                  <dd className="tnum mt-0.5 break-words text-base font-bold">{tx(t.chartActiveCount, { count: chart.data.activeLines })} · {tx(t.chartCancelledCount, { count: chart.data.cancelledLines })}</dd>
                 </div>
               </dl>
               <ChartToolbar
@@ -5818,7 +5911,7 @@ export function CaseChartPage() {
                       <ul className="mt-1 flex flex-col gap-1">
                         {chart.data.unmappedLines.map((line) => (
                           <li key={line.lineId} className="flex justify-between gap-2">
-                            <span className="truncate" title={line.catalogName}>{line.catalogName}</span>
+                            <span className="min-w-0 break-words" title={line.catalogName}>{line.catalogName}</span>
                             <span className="tnum st-mute shrink-0">{line.shade}</span>
                           </li>
                         ))}

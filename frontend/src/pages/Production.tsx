@@ -177,9 +177,9 @@ function ForecastStrip({ orgId }: { orgId: string }) {
 
 function SummaryFact({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-[var(--r-sm)] border border-[var(--border)] p-2">
-      <p className="text-xs st-faint">{label}</p>
-      <p className="tnum text-base font-bold">{value}</p>
+    <div className="min-w-0 rounded-[var(--r-sm)] border border-[var(--border)] p-2">
+      <p className="break-words text-xs leading-snug st-faint">{label}</p>
+      <p className="tnum break-words text-base font-bold leading-tight">{value}</p>
     </div>
   );
 }
@@ -278,10 +278,10 @@ function BoardView({ orgId, memberName, roster }: {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-end gap-2">
-        <div className="md:hidden">
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-end">
+        <div className="min-w-0 md:hidden">
           <Field label={t.status}>
-            <Select value={stage} onChange={(e) => commit({ stage: e.target.value })} aria-label={t.status}>
+            <Select value={stage} onChange={(e) => commit({ stage: e.target.value })} aria-label={t.status} className="!py-1 text-xs sm:!w-auto">
               <option value="Open">{t.taskOpen}</option>
               <option value="InProgress">{t.taskInProgress}</option>
               <option value="Blocked">{t.taskBlocked}</option>
@@ -289,35 +289,39 @@ function BoardView({ orgId, memberName, roster }: {
             </Select>
           </Field>
         </div>
-        <Field label={t.priority}>
-          <Select
-            value={prio}
-            onChange={(e) => commit({ priority: e.target.value || null })}
-            aria-label={t.priority}
-            className="!w-auto !py-1 text-xs"
-          >
-            <option value="">{t.all}</option>
-            {['Low', 'Normal', 'High', 'Urgent'].map((p) => (
-              <option key={p} value={p}>{priorityLabel(t, p)}</option>
-            ))}
-          </Select>
-        </Field>
-        <Field label={t.kindRework}>
-          <Select
-            value={kind}
-            onChange={(e) => {
-              const p = new URLSearchParams(params);
-              if (e.target.value) p.set('kind', 'Rework');
-              else p.delete('kind');
-              setParams(p);
-            }}
-            aria-label={t.kindRework}
-            className="!w-auto !py-1 text-xs"
-          >
-            <option value="">{t.all}</option>
-            <option value="Rework">{t.kindRework}</option>
-          </Select>
-        </Field>
+        <div className="min-w-0">
+          <Field label={t.priority}>
+            <Select
+              value={prio}
+              onChange={(e) => commit({ priority: e.target.value || null })}
+              aria-label={t.priority}
+              className="!py-1 text-xs sm:!w-auto"
+            >
+              <option value="">{t.all}</option>
+              {['Low', 'Normal', 'High', 'Urgent'].map((p) => (
+                <option key={p} value={p}>{priorityLabel(t, p)}</option>
+              ))}
+            </Select>
+          </Field>
+        </div>
+        <div className="col-span-2 min-w-0 sm:col-span-1">
+          <Field label={t.kindRework}>
+            <Select
+              value={kind}
+              onChange={(e) => {
+                const p = new URLSearchParams(params);
+                if (e.target.value) p.set('kind', 'Rework');
+                else p.delete('kind');
+                setParams(p);
+              }}
+              aria-label={t.kindRework}
+              className="!py-1 text-xs sm:!w-auto"
+            >
+              <option value="">{t.all}</option>
+              <option value="Rework">{t.kindRework}</option>
+            </Select>
+          </Field>
+        </div>
       </div>
       {assignError ? <ErrorBox error={assignError} /> : null}
       {startError ? <ErrorBox error={startError} /> : null}
@@ -417,7 +421,7 @@ function BoardColumn({ orgId, status, title, kind, priority, hiddenOnMobile, mem
           <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${COLUMN_ACCENT[status] ?? 'bg-[var(--ink-3)]'}`} />
           <h2 className="truncate text-sm font-bold">{title}</h2>
         </div>
-        <span className="tnum inline-flex min-w-[1.75rem] items-center justify-center rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-xs font-bold tabular-nums shadow-[var(--shadow-1)]">
+        <span className="tnum inline-flex min-w-[1.75rem] shrink-0 items-center justify-center rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-xs font-bold tabular-nums shadow-[var(--shadow-1)]">
           {col.data ? formatCount(col.data.total, lang) : '—'}
         </span>
       </div>
@@ -446,11 +450,11 @@ function BoardColumn({ orgId, status, title, kind, priority, hiddenOnMobile, mem
             >
               <Link
                 to={`/org/${orgId}/cases/${task.caseId}#task-${task.taskId}`}
-                className="tnum block truncate pe-5 font-semibold hover:text-[var(--accent-ink)]"
+                className="tnum line-clamp-2 break-words font-semibold hover:text-[var(--accent-ink)]"
               >
                 {task.title}
               </Link>
-              <p className="tnum truncate text-xs st-faint">{caseNumberOf(task.caseId)}</p>
+              <p className="tnum break-words text-xs st-faint">{caseNumberOf(task.caseId)}</p>
               <p className="mt-1 flex flex-wrap items-center gap-1">
                 <Pill tone={priorityTone(task.priority)}>{priorityLabel(t, task.priority)}</Pill>
                 {task.kind === 'Rework' ? <Pill tone="warn">{t.kindRework}</Pill> : null}
@@ -464,9 +468,9 @@ function BoardColumn({ orgId, status, title, kind, priority, hiddenOnMobile, mem
                   {tx(t.stageAge, { days: formatCount(stageAgeDays(task, Date.now()), lang) })}
                 </span>
               </p>
-              {task.statusNote ? <p className="mt-1 text-xs">{task.statusNote}</p> : null}
+              {task.statusNote ? <p className="mt-1 break-words text-xs">{task.statusNote}</p> : null}
               {task.status === 'Blocked' ? <WaitingOn taskId={task.taskId} /> : null}
-              <p className="tnum mt-1 truncate text-xs st-faint">{memberName(task.assignedMembershipId)}</p>
+              <p className="tnum mt-1 break-words text-xs st-faint">{memberName(task.assignedMembershipId)}</p>
               {task.status === 'Open' && task.assignedMembershipId ? (
                 <SecondaryButton
                   onClick={() => void onStart(task.taskId, col.refresh)}
@@ -482,7 +486,7 @@ function BoardColumn({ orgId, status, title, kind, priority, hiddenOnMobile, mem
                   if (e.target.value) void onAssign(task, e.target.value, col.refresh);
                 }}
                 aria-label={`${t.taskReassign}: ${task.title}`}
-                className="mt-1.5 min-h-[44px] !w-auto !py-1 text-xs"
+                className="mt-1.5 min-h-[44px] !py-1 text-xs sm:!w-auto"
               >
                 <option value="">{t.unassigned}</option>
                 {roster.map((m) => (
@@ -512,15 +516,15 @@ function TaskRow({ orgId, task, memberName, caseNumber, overdue, skillName, show
     <li>
       <Link
         to={`/org/${orgId}/cases/${task.caseId}#task-${task.taskId}`}
-        className="flex min-h-[44px] min-w-0 flex-1 items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 text-sm transition-colors hover:border-[var(--accent)]"
+        className="flex min-h-[44px] min-w-0 flex-1 flex-col gap-1.5 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 text-sm transition-colors hover:border-[var(--accent)] sm:flex-row sm:items-center sm:justify-between sm:gap-2"
       >
-        <span className="min-w-0">
-          <span className="block truncate font-semibold">{caseNumber ? <span className="tnum st-faint">{caseNumber} · </span> : null}{task.title}</span>
-          <span className="tnum block truncate text-xs st-faint">
+        <span className="min-w-0 flex-1">
+          <span className="block break-words font-semibold sm:truncate">{caseNumber ? <span className="tnum st-faint">{caseNumber} · </span> : null}{task.title}</span>
+          <span className="tnum mt-0.5 block break-words text-xs st-faint sm:truncate">
             {[who, task.dueDate ? `${t.dueDate}: ${formatDateOnly(task.dueDate, lang)}` : null, task.kind === 'Rework' ? t.kindRework : null, skillName && task.requiredSkillId ? `${t.requiredSkill}: ${skillName(task.requiredSkillId)}` : null, task.statusNote].filter(Boolean).join(' · ') || '—'}
           </span>
         </span>
-        <span className="flex shrink-0 items-center gap-1.5">
+        <span className="flex shrink-0 flex-wrap items-center gap-1.5">
           {overdue ? <Pill tone="err">{t.overdue}</Pill> : null}
           <Pill tone={task.status === 'Completed' ? 'ok' : task.status === 'Blocked' ? 'err' : 'mute'}>
             <StatusText code={task.status} />
@@ -597,10 +601,10 @@ function MineView({ orgId, memberName }: { orgId: string; memberName: (id?: stri
               <li key={c.caseId}>
                 <Link
                   to={`/org/${orgId}/cases/${c.caseId}`}
-                  className="flex min-h-[44px] items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 text-sm transition-colors hover:border-[var(--accent)]"
+                  className="flex min-h-[44px] flex-col gap-1.5 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 text-sm transition-colors hover:border-[var(--accent)] sm:flex-row sm:items-center sm:justify-between sm:gap-2"
                 >
-                  <span className="tnum block truncate font-semibold">{c.caseNumber} · {c.patientRef}</span>
-                  <span className="flex shrink-0 items-center gap-1.5">
+                  <span className="tnum min-w-0 break-words font-semibold">{c.caseNumber} · {c.patientRef}</span>
+                  <span className="flex shrink-0 flex-wrap items-center gap-1.5">
                     {c.priority === 'Rush' ? <Pill tone="warn">{t.rush}</Pill> : null}
                     <Pill tone={c.status === 'Accepted' ? 'ok' : 'mute'}><StatusText code={c.status} /></Pill>
                   </span>
@@ -630,13 +634,13 @@ function CaseLinkRow({ orgId, c }: {
     <li>
       <Link
         to={`/org/${orgId}/cases/${c.caseId}`}
-        className="flex min-h-[44px] items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 text-sm transition-colors hover:border-[var(--accent)]"
+        className="flex min-h-[44px] flex-col gap-1.5 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 text-sm transition-colors hover:border-[var(--accent)] sm:flex-row sm:items-center sm:justify-between sm:gap-2"
       >
         <span className="min-w-0">
-          <span className="tnum block truncate font-semibold">{c.caseNumber} · {c.patientRef}</span>
-          <span className="tnum block truncate text-xs st-faint">{c.dueDate ? `${t.dueDate}: ${formatDateOnly(c.dueDate, lang)}` : t.priority}</span>
+          <span className="tnum block break-words font-semibold">{c.caseNumber} · {c.patientRef}</span>
+          <span className="tnum mt-0.5 block break-words text-xs st-faint">{c.dueDate ? `${t.dueDate}: ${formatDateOnly(c.dueDate, lang)}` : t.priority}</span>
         </span>
-        <span className="flex shrink-0 items-center gap-1.5">
+        <span className="flex shrink-0 flex-wrap items-center gap-1.5">
           {c.priority === 'Rush' ? <Pill tone="warn">{t.rush}</Pill> : null}
           <Pill tone={c.status === 'Accepted' ? 'ok' : 'mute'}><StatusText code={c.status} /></Pill>
         </span>
@@ -719,9 +723,9 @@ function DeadlinesView({ orgId, memberName }: { orgId: string; memberName: (id?:
             { count: overdue.data?.total, label: t.overdue, to: `/org/${orgId}/queue?due=overdue` },
             { count: (reworkOpen.data?.total ?? 0) + (reworkProg.data?.total ?? 0), label: t.kindRework, to: `/org/${orgId}/production?tab=board&kind=Rework` },
           ].map((m) => (
-            <div key={m.to} className="rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-center shadow-[var(--shadow-1)] transition-[box-shadow,transform] duration-[var(--dur-std)] ease-[var(--ease-out)] motion-safe:hover:-translate-y-0.5 hover:shadow-[var(--shadow-2)]">
+            <div key={m.to} className="min-w-0 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-center shadow-[var(--shadow-1)] transition-[box-shadow,transform] duration-[var(--dur-std)] ease-[var(--ease-out)] motion-safe:hover:-translate-y-0.5 hover:shadow-[var(--shadow-2)]">
               <dd className="tnum text-xl font-bold tabular-nums">{m.count === undefined ? '—' : formatCount(m.count, lang)}</dd>
-              <dt className="mt-0.5 text-xs st-mute">
+              <dt className="mt-0.5 break-words text-xs leading-snug st-mute">
                 <Link to={m.to} className="underline decoration-dotted underline-offset-2 hover:text-[var(--accent-ink)]">
                   {m.label}
                 </Link>
@@ -848,17 +852,17 @@ function WorkloadView({ orgId, roster, loading }: {
               const e = byMember.get(m.membershipId) ?? { open: 0, prog: 0, blocked: 0 };
               const total = e.open + e.prog + e.blocked;
               return (
-                <li key={m.membershipId} className="flex min-h-[44px] flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2 text-sm">
+                <li key={m.membershipId} className="flex min-h-[44px] flex-wrap items-center justify-between gap-x-2 gap-y-1.5 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2 text-sm">
                   <Link
                     to={`/org/${orgId}/queue?view=tasks&assignedTo=${m.membershipId}`}
-                    className="tnum min-w-0 truncate font-semibold hover:text-[var(--accent-ink)]"
+                    className="min-w-0 max-w-full break-words font-semibold hover:text-[var(--accent-ink)]"
                   >
                     {m.userName}
                   </Link>
-                  <span className="tnum flex shrink-0 items-center gap-2 text-xs st-mute">
-                    <span>{t.taskOpen}: {formatCount(e.open, lang)}</span>
-                    <span>{t.taskInProgress}: {formatCount(e.prog, lang)}</span>
-                    <span>{t.taskBlocked}: {formatCount(e.blocked, lang)}</span>
+                  <span className="tnum flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs st-mute">
+                    <span className="whitespace-nowrap">{t.taskOpen}: {formatCount(e.open, lang)}</span>
+                    <span className="whitespace-nowrap">{t.taskInProgress}: {formatCount(e.prog, lang)}</span>
+                    <span className="whitespace-nowrap">{t.taskBlocked}: {formatCount(e.blocked, lang)}</span>
                     <Pill tone={total > 0 ? 'info' : 'mute'}>{formatCount(total, lang)}</Pill>
                   </span>
                 </li>
@@ -890,10 +894,10 @@ function WorkloadView({ orgId, roster, loading }: {
         ) : (
           <ul className="flex flex-col gap-2">
             {unassignedOpen.data.items.map((task) => (
-              <li key={task.taskId} className="flex min-h-[44px] flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2 text-sm">
+              <li key={task.taskId} className="flex min-h-[44px] flex-col gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2.5 text-sm sm:flex-row sm:items-center sm:justify-between">
                 <Link
                   to={`/org/${orgId}/cases/${task.caseId}#task-${task.taskId}`}
-                  className="tnum min-w-0 flex-1 truncate font-semibold hover:text-[var(--accent-ink)]"
+                  className="min-w-0 break-words font-semibold hover:text-[var(--accent-ink)]"
                 >
                   {task.title}
                 </Link>
@@ -903,7 +907,7 @@ function WorkloadView({ orgId, roster, loading }: {
                     if (e.target.value) void assign(task.taskId, e.target.value);
                   }}
                   aria-label={`${t.taskReassign}: ${task.title}`}
-                  className="min-h-[44px] !w-auto max-w-[180px] !py-1 text-xs"
+                  className="min-h-[44px] !py-1 text-xs sm:!w-auto sm:max-w-[180px]"
                 >
                   <option value="">{t.unassigned}</option>
                   {roster.map((m) => (
