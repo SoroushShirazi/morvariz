@@ -283,5 +283,7 @@ Non-blocking design boundaries:
 5. **Legacy organizations:** preset backfill runs on role listing or portal
    team access; until then only the seeded Dentist role exists.
 
-Module 02 (Case Collaboration Center) has not been started; it is the next
-module per the sequential gate.
+Module 02 (Case Collaboration Center) is now `COMPLETE` (acceptance gate
+passed 2026-12-18; see `docs/features/feature-02-case-collaboration-center.md`)
+and preserved all Module 01 portal routes/capabilities. Module 03 has not been
+started; it is the next module per the sequential gate.

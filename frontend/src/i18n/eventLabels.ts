@@ -14,6 +14,42 @@ type L4 = Record<Lang, string>;
 
 /** Full-code overrides: irregulars that do not compose cleanly. */
 const SPECIAL: Record<string, L4> = {
+  'collab.conversation-created': {
+    en: 'Conversation started', fa: 'شروع گفت‌وگو', ar: 'بدء محادثة',
+    de: 'Konversation gestartet', ru: 'Обсуждение создано',
+  },
+  'collab.conversation-archived': {
+    en: 'Conversation archived', fa: 'بایگانی گفت‌وگو', ar: 'أرشفة محادثة',
+    de: 'Konversation archiviert', ru: 'Обсуждение архивировано',
+  },
+  'collab.conversation-restored': {
+    en: 'Conversation restored', fa: 'بازیابی گفت‌وگو', ar: 'استعادة محادثة',
+    de: 'Konversation wiederhergestellt', ru: 'Обсуждение восстановлено',
+  },
+  'collab.participant-added': {
+    en: 'Participant added', fa: 'افزودن مشارکت‌کننده', ar: 'إضافة مشارك',
+    de: 'Teilnehmende Person hinzugefügt', ru: 'Участник добавлен',
+  },
+  'collab.participant-removed': {
+    en: 'Participant removed', fa: 'حذف مشارکت‌کننده', ar: 'إزالة مشارك',
+    de: 'Teilnehmende Person entfernt', ru: 'Участник удалён',
+  },
+  'collab.message-posted': {
+    en: 'Message posted', fa: 'ارسال پیام', ar: 'نشر رسالة',
+    de: 'Nachricht veröffentlicht', ru: 'Сообщение опубликовано',
+  },
+  'collab.message-edited': {
+    en: 'Message edited', fa: 'ویرایش پیام', ar: 'تعديل رسالة',
+    de: 'Nachricht bearbeitet', ru: 'Сообщение изменено',
+  },
+  'collab.message-withdrawn': {
+    en: 'Message withdrawn', fa: 'پس‌گرفتن پیام', ar: 'سحب رسالة',
+    de: 'Nachricht zurückgezogen', ru: 'Сообщение отозвано',
+  },
+  'collab.attachment-removed': {
+    en: 'Attachment removed', fa: 'حذف پیوست', ar: 'إزالة مرفق',
+    de: 'Anhang entfernt', ru: 'Вложение удалено',
+  },
   'auth.login': {
     en: 'Sign-in',
     fa: 'ورود به حساب',

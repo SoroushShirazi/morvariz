@@ -16,6 +16,7 @@ import { Button as PrimaryButton } from '@/components/ui/button';
 import { useApi } from '../components/useApi';
 import { useBranding } from '../branding/BrandingContext';
 import { PortalCollaborationSection } from './PortalCollaboration';
+import { CaseCollaborationCenter } from './CaseCollaborationCenter';
 import { PortalPrescriptionSection } from './PortalPrescription';
 import { PortalTrackingPanel } from './PortalTracking';
 import { PortalUpdates } from './PortalUpdates';
@@ -1280,6 +1281,17 @@ export function PortalCasePage() {
               </>
             )}
           </Section>
+          {/* Module 02: clinic-visible case conversations (internal threads are
+              never exposed on portal routes). */}
+          <CaseCollaborationCenter
+            mode="portal"
+            caseId={caseId ?? ''}
+            canWrite={effectiveCanWrite && perms.ready && perms.can('portal.communicate')}
+            canClinicVisible
+            canUpload={effectiveCanWrite && perms.ready && perms.can('portal.orders.create')}
+            onChanged={() => detail.refresh()}
+            anchor="portal-case-collaboration"
+          />
           {/* Feature 39 collaboration workspace: discussions, shared files,
               tickets, annotations, approvals and history — all server-authorized
               per case; SSE hints only trigger an authorized REST refresh. */}

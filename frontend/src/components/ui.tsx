@@ -661,7 +661,7 @@ export function SearchSelect({
   );
 }
 
-export function TextArea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+export function TextArea(props: React.ComponentPropsWithRef<'textarea'>) {
   return <textarea {...props} className={`${fieldCls} min-h-[96px] resize-y leading-6 ${props.className ?? ''}`} />;
 }
 

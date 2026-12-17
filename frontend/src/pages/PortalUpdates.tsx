@@ -80,6 +80,9 @@ export function PortalUpdates() {
     if (type === 'tracking-delay-resolved') return t.trkUpdDelayResolved;
     if (type === 'tracking-reply') return t.trkUpdReply;
     if (type === 'tracking-customer-comment') return t.trkEvtComment;
+    if (type === 'collab-message') return t.notifTitleCollabMessage;
+    if (type === 'collab-reply') return t.notifTitleCollabReply;
+    if (type === 'collab-mention') return t.notifTitleCollabMention;
     return t.trkUpdStatus;
   }
 

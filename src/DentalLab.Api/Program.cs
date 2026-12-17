@@ -543,6 +543,7 @@ app.MapPortal();
 app.MapPortalAccount();
 app.MapPortalTracking();
 app.MapPortalCollaboration();
+app.MapCollaboration();
 app.MapBranding();
 app.MapCustomerSuccess();
 app.MapAssets();

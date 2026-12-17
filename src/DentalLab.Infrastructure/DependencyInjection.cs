@@ -507,6 +507,9 @@ public static class InfrastructureServices
     services.AddScoped<DentalLab.Application.Portal.PortalNotificationPreferenceService>();
     services.AddScoped<DentalLab.Application.Portal.PortalApprovalService>();
     services.AddScoped<DentalLab.Application.Portal.PortalDeliveryService>();
+    services.AddScoped<DentalLab.Application.Collaboration.Ports.ICollaborationStore,
+        DentalLab.Infrastructure.Collaboration.CollaborationStore>();
+    services.AddScoped<DentalLab.Application.Collaboration.CollaborationService>();
         services.AddScoped<TaskSavedViewService>();
         services.AddScoped<CasePreflightService>();
         services.AddScoped<CaseChartService>();

@@ -24,6 +24,7 @@ import { isFavorite, toggleFavorite } from '../components/navMeta';
 import { ChartLegend, ChartToolbar, Odontogram, ToothTable, type CaseChart, type ChartTooth, type ChartView, type DentitionView, type Notation } from './Odontogram';
 import { ToothDetailPanel } from './ToothDetail';
 import { CaseMaterialsSection } from './Inventory';
+import { CaseCollaborationCenter } from './CaseCollaborationCenter';
 import { isParsableModel } from '../studio/formats';
 import { DeliverDialog, FailReturnDialog, HandoverDialog, shipmentTone } from './Shipments';
 
@@ -384,6 +385,7 @@ const CASE_NAV_IDS = [
   'case-revisions',
   'case-history',
   'case-notes',
+  'case-collaboration',
 ] as const;
 
 export function CaseDetailBody() {
@@ -1202,7 +1204,9 @@ export function CaseDetailBody() {
                   { href: '#case-revisions', label: t.revisions },
                   { href: '#case-history', label: t.history },
                   { href: '#case-notes', label: t.notes },
+                  { href: '#case-collaboration', label: t.ccSectionTitle },
                 ].filter((item) => {
+                  if (item.href === '#case-collaboration' && !(can('messages.internal') || can('messages.customer'))) return false;
                   if (item.href === '#case-lines' && status !== 'Accepted' && status !== 'Completed') return false;
                   if (item.href === '#case-production' && !(can('tasks.read') || can('quality.read'))) return false;
                   if (item.href === '#case-desk' && !can('support.manage')) return false;
@@ -2047,6 +2051,19 @@ export function CaseDetailBody() {
             </Section>
 
             <NotesSection caseId={caseId ?? ''} orgId={orgId ?? ''} files={attachments} onChanged={refreshAll} />
+            {(can('messages.internal') || can('messages.customer')) ? (
+              <CaseCollaborationCenter
+                mode="lab"
+                caseId={caseId ?? ''}
+                orgId={orgId ?? ''}
+                canWrite
+                canInternal={can('messages.internal')}
+                canClinicVisible={can('messages.customer')}
+                canUpload={can('assets.upload')}
+                canShare={can('assets.share')}
+                onChanged={refreshAll}
+              />
+            ) : null}
           </div>
           {summaryPrimary || summaryNext ? (
             <div className="sticky bottom-[calc(6rem+env(safe-area-inset-bottom,0px))] z-20 mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface)] px-3 py-3 shadow-[var(--shadow-2)] md:bottom-0 md:pb-[max(0.75rem,env(safe-area-inset-bottom))]">

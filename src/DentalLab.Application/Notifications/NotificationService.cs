@@ -50,6 +50,11 @@ public static class NotificationEvents
     public const string ReviewAnnotationResolved = "review-annotation-resolved";
     public const string CollaborationFileShared = "collab-file-shared";
     public const string CollaborationApprovalDecided = "collab-approval-decided";
+    // Module 02: case collaboration center events. Kept in Collaboration so
+    // the existing portal notification preferences category applies.
+    public const string CollabMessage = "collab-message";
+    public const string CollabReply = "collab-reply";
+    public const string CollabMention = "collab-mention";
     // Feature 44: scheduled report artifact delivered to its owner.
     public const string ReportReady = "report-ready";
     // Feature 45: subscription/billing lifecycle update.
@@ -70,7 +75,8 @@ public static class NotificationEvents
         ReviewSessionInvited, ReviewItemAssigned, ReviewCommentAdded, ReviewResolved,
         ReviewRejected, ReviewSessionClosed, ReviewAnnotationAdded, ReviewAnnotationResolved,
         TicketAssigned, TicketWaiting, TicketResponded, TicketResolved, TicketClosed,
-        CollaborationFileShared, CollaborationApprovalDecided
+        CollaborationFileShared, CollaborationApprovalDecided,
+        CollabMessage, CollabReply, CollabMention
     };
 
     public static readonly IReadOnlySet<string> All = new HashSet<string>(StringComparer.Ordinal)
@@ -82,7 +88,8 @@ public static class NotificationEvents
         ReviewCommentAdded, ReviewSessionClosed,
         TrackingUpdate, TrackingDelay, TrackingDelayResolved, TrackingReply, TrackingCustomerComment,
         TicketWaiting, TicketResponded, ReviewAnnotationAdded, ReviewAnnotationResolved,
-        CollaborationFileShared, CollaborationApprovalDecided, ReportReady, BillingUpdate,
+        CollaborationFileShared, CollaborationApprovalDecided,
+        CollabMessage, CollabReply, CollabMention, ReportReady, BillingUpdate,
         WorkflowTaskAssigned, MemberJoined
     };
 

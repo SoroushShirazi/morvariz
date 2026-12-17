@@ -10,6 +10,7 @@ using DentalLab.Domain.Cases;
 using DentalLab.Domain.Analytics;
 using DentalLab.Domain.Crm;
 using DentalLab.Domain.Reviews;
+using DentalLab.Domain.Collaboration;
 using DentalLab.Domain.Equipment;
 using DentalLab.Domain.Governance;
 using DentalLab.Domain.Integration;
@@ -176,6 +177,13 @@ public sealed class OperationsDbContext(
     public DbSet<ReviewActivity> ReviewActivity => Set<ReviewActivity>();
     public DbSet<ReviewPresenceConnection> ReviewPresence => Set<ReviewPresenceConnection>();
     public DbSet<CollaborationAnnotation> CollaborationAnnotations => Set<CollaborationAnnotation>();
+    // Module 02: case collaboration center (schema collab).
+    public DbSet<CaseConversation> CaseConversations => Set<CaseConversation>();
+    public DbSet<CaseConversationParticipant> CaseConversationParticipants => Set<CaseConversationParticipant>();
+    public DbSet<CaseMessage> CaseMessages => Set<CaseMessage>();
+    public DbSet<CaseMessageRevision> CaseMessageRevisions => Set<CaseMessageRevision>();
+    public DbSet<CaseMessageAttachment> CaseMessageAttachments => Set<CaseMessageAttachment>();
+    public DbSet<CaseMessageMention> CaseMessageMentions => Set<CaseMessageMention>();
     public DbSet<CaseMeasurement> CaseMeasurements => Set<CaseMeasurement>();
     public DbSet<Invoice> Invoices => Set<Invoice>();
     public DbSet<InvoiceLine> InvoiceLines => Set<InvoiceLine>();
@@ -400,7 +408,15 @@ public sealed class OperationsDbContext(
         modelBuilder.Entity<ReviewAssignment>().HasQueryFilter(a => a.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<ReviewActivity>().HasQueryFilter(a => a.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<ReviewPresenceConnection>().HasQueryFilter(p => p.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.HasSequence<long>("MessageSequence", "collab").StartsAt(1).IncrementsBy(1);
         modelBuilder.Entity<CollaborationAnnotation>().HasQueryFilter(a => a.OrgId == _tenantScope.CurrentTenantId);
+        // Module 02: fail-closed tenant filters on every collaboration root/row.
+        modelBuilder.Entity<CaseConversation>().HasQueryFilter(c => c.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<CaseConversationParticipant>().HasQueryFilter(p => p.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<CaseMessage>().HasQueryFilter(m => m.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<CaseMessageRevision>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<CaseMessageAttachment>().HasQueryFilter(a => a.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<CaseMessageMention>().HasQueryFilter(m => m.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<CaseAssetLink>().HasQueryFilter(l => l.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<CaseMeasurement>().HasQueryFilter(m => m.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<DentalLab.Domain.Notifications.Notification>().HasQueryFilter(n => n.OrgId == _tenantScope.CurrentTenantId);

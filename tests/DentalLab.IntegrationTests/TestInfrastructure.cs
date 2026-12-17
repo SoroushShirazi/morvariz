@@ -270,7 +270,7 @@ public static class TestDatabaseSetup
             // Every business schema: tests own the whole Test DB (history table lives in dbo, untouched).
             // cases/files/studio were added with M06/M07/M10 — omitting them leaked rows across tests
             // (order-dependent flakes); all business schemas must reset together.
-            SchemasToInclude = ["platform", "identity", "org", "audit", "crm", "catalog", "cases", "files", "studio", "billing", "inventory", "dispatch", "procurement", "import", "knowledge", "integration", "quality", "equipment", "governance", "analytics", "saas", "documents", "branding", "commercial", "scheduling", "licensing"],
+            SchemasToInclude = ["platform", "identity", "org", "audit", "crm", "catalog", "cases", "files", "studio", "billing", "inventory", "dispatch", "procurement", "import", "knowledge", "integration", "quality", "equipment", "governance", "analytics", "saas", "documents", "branding", "commercial", "scheduling", "licensing", "collab"],
             DbAdapter = DbAdapter.SqlServer
         });
         await respawner.ResetAsync(conn);

@@ -52,6 +52,7 @@ public sealed class CaseTrackingService(
     INotificationStore notificationStore,
     ReviewService reviewService,
     SupportDeskService supportDesk,
+    DentalLab.Application.Collaboration.Ports.ICollaborationStore collabStore,
     IUnitOfWork uow,
     IClock clock) : ICaseTrackingNotifier
 {
@@ -743,6 +744,16 @@ public sealed class CaseTrackingService(
             return await reviewService.CanAccessSessionAsync(ctx, row.ResourceId.Value, ct);
         if (row.ResourceType == "ticket" && row.ResourceId.HasValue)
             return await supportDesk.CanAccessTicketAsync(ctx, row.ResourceId.Value, ct);
+        if (row.ResourceType == "collab-conversation" && row.ResourceId.HasValue)
+        {
+            // Internal discussions never surface in clinic updates; clinic-visible
+            // rows stay gated by the portal's own clinic scope.
+            if (ctx.PortalClinicId is not { } clinicId) return false;
+            var conversation = await collabStore.GetConversationAsync(ctx.OrgId, row.ResourceId.Value, ct);
+            return conversation is not null && conversation.OrgId == ctx.OrgId
+                && conversation.VisibilityScope == DentalLab.Domain.Collaboration.ConversationVisibilities.ClinicVisible
+                && conversation.ClinicId == clinicId;
+        }
         return true;
     }
 
