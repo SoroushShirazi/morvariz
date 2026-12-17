@@ -387,7 +387,7 @@ function ReviewNotesPanel({ caseId, assetId, orgId }: { caseId: string; assetId:
               <div className="mt-1 flex gap-1.5">
                 <SecondaryButton
                   type="button"
-                  className="!min-h-[36px] !py-1 text-xs"
+                  className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                   onClick={() => setReplyTo(n.caseNoteId)}
                 >
                   {t.reply}
@@ -428,7 +428,7 @@ function ReviewNotesPanel({ caseId, assetId, orgId }: { caseId: string; assetId:
         />
         {submitError ? <ErrorBox error={submitError} /> : null}
         <div>
-          <SecondaryButton type="button" className="!min-h-[36px] !py-1 text-xs" disabled={busy || !body.trim()} onClick={() => void post()}>
+          <SecondaryButton type="button" className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs" disabled={busy || !body.trim()} onClick={() => void post()}>
             {t.postNote}
           </SecondaryButton>
         </div>
@@ -630,7 +630,7 @@ function HandoffPanel({ caseId, assetId, assetVersion, orgId }: {
           {submitError ? <ErrorBox error={submitError} /> : null}
           {doneId ? <p className="tnum mt-1.5 text-xs st-mute">{t.handoffDone}: <span dir="ltr" title={doneId}>{doneId.slice(0, 8)}…</span></p> : null}
           <div className="mt-1.5">
-            <SecondaryButton type="button" className="!min-h-[36px] !py-1 text-xs" disabled={busy || !preflight?.ready} onClick={() => void confirm()}>
+            <SecondaryButton type="button" className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs" disabled={busy || !preflight?.ready} onClick={() => void confirm()}>
               {t.handoffConfirm}
             </SecondaryButton>
           </div>
@@ -653,7 +653,7 @@ function HandoffPanel({ caseId, assetId, assetVersion, orgId }: {
                     <span className="text-xs st-faint">{t.handoffIncoming}</span>
                   )}
                   {h.status === 'Active' ? (
-                    <SecondaryButton type="button" className="!min-h-[36px] !py-1 text-xs" disabled={busy} onClick={() => void cancel(h.handoffId)}>
+                    <SecondaryButton type="button" className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs" disabled={busy} onClick={() => void cancel(h.handoffId)}>
                       {t.handoffCancel}
                     </SecondaryButton>
                   ) : null}
@@ -874,7 +874,7 @@ function ModelCard({ m, active, collections, multiChecked, formatLabel, onToggle
               />
               <SecondaryButton
                 type="button"
-                className="!min-h-[36px] !py-1 text-xs"
+                className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                 disabled={!!m.locked}
                 title={m.locked ? t.lockedModel : undefined}
                 onClick={() => onPatch({ scaleFactor: 1, scaleConfirmed: false }, true)}
@@ -2502,18 +2502,18 @@ export function StudioPage() {
                 aria-label={t.newCollection}
                 className="tnum min-h-[36px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
               />
-              <SecondaryButton type="submit" disabled={!colName.trim()} className="!min-h-[36px] !py-1 text-xs">
+              <SecondaryButton type="submit" disabled={!colName.trim()} className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs">
                 {t.addCollection}
               </SecondaryButton>
             </form>
             {multiSel.length > 0 ? (
               <div className="mb-2 flex flex-wrap items-center gap-1.5 rounded-[var(--r-sm)] border border-[var(--accent)] px-2 py-1.5 text-xs" role="group" aria-label={t.bulkActions}>
                 <span className="tnum font-semibold">{multiSel.length} ✓</span>
-                <SecondaryButton type="button" className="!min-h-[36px] !py-1 text-xs" onClick={() => bulkApply({ visible: true })}>{t.showAll}</SecondaryButton>
-                <SecondaryButton type="button" className="!min-h-[36px] !py-1 text-xs" onClick={() => bulkApply({ visible: false })}>{t.hideAll}</SecondaryButton>
+                <SecondaryButton type="button" className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs" onClick={() => bulkApply({ visible: true })}>{t.showAll}</SecondaryButton>
+                <SecondaryButton type="button" className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs" onClick={() => bulkApply({ visible: false })}>{t.hideAll}</SecondaryButton>
                 <SecondaryButton
                   type="button"
-                  className="!min-h-[36px] !py-1 text-xs"
+                  className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                   onClick={() => {
                     pushHistory();
                     setLoadedModels((prev) => prev.map((m) => ({ ...m, visible: multiSel.includes(m.id) })));
@@ -2523,7 +2523,7 @@ export function StudioPage() {
                 </SecondaryButton>
                 <SecondaryButton
                   type="button"
-                  className="!min-h-[36px] !py-1 text-xs"
+                  className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                   onClick={() => {
                     pushHistory();
                     setLoadedModels((prev) => prev.map((m) => ({ ...m, visible: true })));
@@ -2546,7 +2546,7 @@ export function StudioPage() {
                     <option key={c.id} value={c.id}>{c.name}</option>
                   ))}
                 </select>
-                <SecondaryButton type="button" className="!min-h-[36px] !py-1 text-xs" onClick={() => setMultiSel([])}>{t.clearSelection}</SecondaryButton>
+                <SecondaryButton type="button" className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs" onClick={() => setMultiSel([])}>{t.clearSelection}</SecondaryButton>
               </div>
             ) : null}
             {loadedModels.length === 0 ? (
@@ -2592,12 +2592,12 @@ export function StudioPage() {
                                 aria-label={t.renameCollection}
                                 className="tnum min-h-[36px] w-24 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
                               />
-                              <SecondaryButton type="submit" className="!min-h-[36px] !px-2 !py-1 text-xs">{t.save}</SecondaryButton>
+                              <SecondaryButton type="submit" className="!min-h-[36px] max-sm:!min-h-[44px] !px-2 !py-1 text-xs">{t.save}</SecondaryButton>
                             </form>
                           ) : (
                             <SecondaryButton
                               type="button"
-                              className="!min-h-[36px] !px-2 !py-1 text-xs"
+                              className="!min-h-[36px] max-sm:!min-h-[44px] !px-2 !py-1 text-xs"
                               onClick={() => { setRenamingColId(group.id!); setRenamingColName(group.name); }}
                             >
                               {t.rename}
@@ -2606,7 +2606,7 @@ export function StudioPage() {
                           <SecondaryButton
                             type="button"
                             title={t.deleteCollection}
-                            className="!min-h-[36px] !px-2 !py-1 text-xs"
+                            className="!min-h-[36px] max-sm:!min-h-[44px] !px-2 !py-1 text-xs"
                             onClick={() => {
                               pushHistory();
                               setLoadedModels((prev) => prev.map((m) => (m.collectionId === group.id ? { ...m, collectionId: null } : m)));
@@ -2774,7 +2774,7 @@ export function StudioPage() {
                       {j.status === 'error' ? (
                         <SecondaryButton
                           type="button"
-                          className="!min-h-[36px] !py-1 text-xs"
+                          className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                           onClick={() => setImportJobs((prev) => prev.map((x) => (x.id === j.id ? { ...x, status: 'queued' as const, error: null } : x)))}
                         >
                           {t.retry}
@@ -2783,7 +2783,7 @@ export function StudioPage() {
                       {j.status === 'queued' || j.status === 'active' ? (
                         <SecondaryButton
                           type="button"
-                          className="!min-h-[36px] !py-1 text-xs"
+                          className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                           onClick={() => {
                             cancelledJobsRef.current.add(j.id);
                             setImportJobs((prev) => prev.filter((x) => x.id !== j.id));
@@ -2794,7 +2794,7 @@ export function StudioPage() {
                       ) : (
                         <SecondaryButton
                           type="button"
-                          className="!min-h-[36px] !py-1 text-xs"
+                          className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                           onClick={() => setImportJobs((prev) => prev.filter((x) => x.id !== j.id))}
                         >
                           {t.dismiss}
@@ -3076,7 +3076,7 @@ export function StudioPage() {
                 <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
                   <SecondaryButton
                     type="button"
-                    className="!min-h-[36px] !py-1 text-xs"
+                    className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                     onClick={() => {
                       if (!selected) return;
                       const topology = weldedTopology(selected.geometry);
@@ -3148,7 +3148,7 @@ export function StudioPage() {
                       <SecondaryButton
                         key={p.id}
                         type="button"
-                        className="!min-h-[36px] !py-1 text-xs"
+                        className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                         title={t.sectionPresets}
                         onClick={() => {
                           pushHistory();
@@ -3166,7 +3166,7 @@ export function StudioPage() {
                       <span className="text-xs font-semibold">{t.extraPlanes} ({extraPlanes.length})</span>
                       <SecondaryButton
                         type="button"
-                        className="!min-h-[36px] !py-1 text-xs"
+                        className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                         disabled={stats.triangles === 0}
                         onClick={() => {
                           pushHistory();
@@ -3203,7 +3203,7 @@ export function StudioPage() {
                         />
                         <SecondaryButton
                           type="button"
-                          className="!min-h-[36px] !px-2 !py-1 text-xs"
+                          className="!min-h-[36px] max-sm:!min-h-[44px] !px-2 !py-1 text-xs"
                           aria-pressed={p.flip}
                           onClick={() => setExtraPlanes((prev) => prev.map((x, k) => (k === i ? { ...x, flip: !x.flip } : x)))}
                         >
@@ -3211,7 +3211,7 @@ export function StudioPage() {
                         </SecondaryButton>
                         <SecondaryButton
                           type="button"
-                          className="!min-h-[36px] !px-2 !py-1 text-xs"
+                          className="!min-h-[36px] max-sm:!min-h-[44px] !px-2 !py-1 text-xs"
                           aria-label={`${t.delete}: ${t.extraPlanes} ${i + 2}`}
                           onClick={() => {
                             pushHistory();
@@ -3369,14 +3369,14 @@ export function StudioPage() {
                 <div className="mt-1.5 flex gap-1.5">
                   <SecondaryButton
                     type="button"
-                    className="!min-h-[36px] !py-1 text-xs"
+                    className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                     onClick={() => selected && handleRef.current?.focusPoint(probe.point)}
                   >
                     {t.focusProbe}
                   </SecondaryButton>
                   <SecondaryButton
                     type="button"
-                    className="!min-h-[36px] !py-1 text-xs"
+                    className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                     onClick={() => setProbe(null)}
                   >
                     {t.dismiss}
@@ -3398,7 +3398,7 @@ export function StudioPage() {
                 <div className="mt-1.5 flex gap-1.5">
                   <SecondaryButton
                     type="button"
-                    className="!min-h-[36px] !py-1 text-xs"
+                    className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                     disabled={areaFaces.length === 0}
                     onClick={() => setAreaFaces((prev) => prev.slice(0, -1))}
                   >
@@ -3406,7 +3406,7 @@ export function StudioPage() {
                   </SecondaryButton>
                   <SecondaryButton
                     type="button"
-                    className="!min-h-[36px] !py-1 text-xs"
+                    className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                     disabled={areaFaces.length === 0}
                     onClick={() => { setAreaFaces([]); setAreaTotal(0); }}
                   >
@@ -3470,7 +3470,7 @@ export function StudioPage() {
                   <div className="mt-1 flex gap-1.5">
                     <SecondaryButton
                       type="button"
-                      className="!min-h-[36px] !py-1 text-xs"
+                      className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                       onClick={() => setPending((prev) => prev.slice(0, -1))}
                     >
                       {t.removeLast}
@@ -3892,7 +3892,7 @@ export function StudioPage() {
                 {!scaleOpen ? (
                   <SecondaryButton
                     type="button"
-                    className="!min-h-[36px] !py-1 text-xs"
+                    className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                     onClick={() => {
                       setScaleOpen(true);
                       setScaleFactor(String(selected.scaleFactor ?? 1));
@@ -3955,7 +3955,7 @@ export function StudioPage() {
                     <div className="flex flex-wrap gap-1.5">
                       <SecondaryButton
                         type="button"
-                        className="!min-h-[36px] !py-1 text-xs"
+                        className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                         disabled={selected.locked || (scaleUnit === 'custom' && selectedLargestExtent === null)}
                         title={selected.locked ? t.lockedModel : undefined}
                         onClick={() => {
@@ -3980,7 +3980,7 @@ export function StudioPage() {
                       </SecondaryButton>
                       <SecondaryButton
                         type="button"
-                        className="!min-h-[36px] !py-1 text-xs"
+                        className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                         onClick={() => setScaleOpen(false)}
                       >
                         {t.cancel}
@@ -4034,7 +4034,7 @@ export function StudioPage() {
                   <>
                     <SecondaryButton
                       type="button"
-                      className="!min-h-[36px] !py-1 text-xs"
+                      className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                       aria-pressed={alignArmed}
                       onClick={() => {
                         setAlignArmed((v) => {
@@ -4060,7 +4060,7 @@ export function StudioPage() {
                     <div className="flex flex-wrap gap-1.5">
                       <SecondaryButton
                         type="button"
-                        className="!min-h-[36px] !py-1 text-xs"
+                        className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                         disabled={alignPairs.length < 3}
                         onClick={() => {
                           const src = alignPairs.map((p) => p.s);
@@ -4072,7 +4072,7 @@ export function StudioPage() {
                       </SecondaryButton>
                       <SecondaryButton
                         type="button"
-                        className="!min-h-[36px] !py-1 text-xs"
+                        className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                         disabled={alignPairs.length === 0}
                         onClick={() => { setAlignPairs([]); setAlignStage(null); setAlignResult(null); setDeviation(null); }}
                       >
@@ -4088,7 +4088,7 @@ export function StudioPage() {
                         <div className="flex flex-wrap gap-1.5">
                           <SecondaryButton
                             type="button"
-                            className="!min-h-[36px] !py-1 text-xs"
+                            className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                             onClick={() => {
                               const m = loadedModels.find((x) => x.id === alignSourceId);
                               if (m && !alignPre) setAlignPre({ position: { ...m.position }, quaternion: m.quaternion });
@@ -4113,7 +4113,7 @@ export function StudioPage() {
                           </SecondaryButton>
                           <SecondaryButton
                             type="button"
-                            className="!min-h-[36px] !py-1 text-xs"
+                            className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                             onClick={() => {
                               pushHistory();
                               const lock = loadedModels.find((x) => x.id === alignSourceId)?.locked ?? false;
@@ -4124,7 +4124,7 @@ export function StudioPage() {
                           </SecondaryButton>
                           <SecondaryButton
                             type="button"
-                            className="!min-h-[36px] !py-1 text-xs"
+                            className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                             disabled={!alignPre}
                             onClick={() => {
                               if (!alignPre) return;
@@ -4144,7 +4144,7 @@ export function StudioPage() {
                         <div className="flex flex-wrap gap-1.5">
                           <SecondaryButton
                             type="button"
-                            className="!min-h-[36px] !py-1 text-xs"
+                            className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                             onClick={() => {
                               const s = loadedModels.find((x) => x.id === alignSourceId);
                               const r = loadedModels.find((x) => x.id === alignRefId);
@@ -4225,7 +4225,7 @@ export function StudioPage() {
                           aria-label={t.renameCollection}
                           className="tnum min-h-[36px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
                         />
-                        <SecondaryButton type="submit" className="!min-h-[36px] !px-2 !py-1 text-xs">{t.save}</SecondaryButton>
+                        <SecondaryButton type="submit" className="!min-h-[36px] max-sm:!min-h-[44px] !px-2 !py-1 text-xs">{t.save}</SecondaryButton>
                       </form>
                     ) : (
                       <button
@@ -4244,7 +4244,7 @@ export function StudioPage() {
                     )}
                     <SecondaryButton
                       type="button"
-                      className="!min-h-[36px] !px-2 !py-1 text-xs"
+                      className="!min-h-[36px] max-sm:!min-h-[44px] !px-2 !py-1 text-xs"
                       onClick={() => { setRenamingColId(`layer:${l.id}`); setRenamingColName(l.name); }}
                     >
                       {t.rename}
@@ -4252,7 +4252,7 @@ export function StudioPage() {
                     {layers.length > 1 ? (
                       <SecondaryButton
                         type="button"
-                        className="!min-h-[36px] !px-2 !py-1 text-xs"
+                        className="!min-h-[36px] max-sm:!min-h-[44px] !px-2 !py-1 text-xs"
                         aria-label={`${t.delete}: ${l.name}`}
                         onClick={() => {
                           const next = layers.filter((x) => x.id !== l.id);
@@ -4289,14 +4289,14 @@ export function StudioPage() {
                 aria-label={t.newLayer}
                 className="tnum min-h-[36px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
               />
-              <SecondaryButton type="submit" disabled={!layerName.trim()} className="!min-h-[36px] !py-1 text-xs">
+              <SecondaryButton type="submit" disabled={!layerName.trim()} className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs">
                 {t.addLayer}
               </SecondaryButton>
             </form>
             <div className="flex flex-wrap gap-1.5">
               <SecondaryButton
                 type="button"
-                className="!min-h-[36px] !py-1 text-xs"
+                className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                 aria-pressed={lineMode}
                 onClick={() => {
                   setLineMode((v) => !v);
@@ -4329,7 +4329,7 @@ export function StudioPage() {
                     />
                     <SecondaryButton
                       type="button"
-                      className="!min-h-[36px] !py-1 text-xs"
+                      className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                       onClick={() => {
                         const [a, b] = linePending;
                         setLines((prev) => [...prev, { id: newId('line'), label: label.trim() || `line ${prev.length + 1}`, a: { ...a }, b: { ...b } }]);
@@ -4343,7 +4343,7 @@ export function StudioPage() {
                 ) : null}
                 <SecondaryButton
                   type="button"
-                  className="!min-h-[36px] !py-1 text-xs"
+                  className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                   onClick={() => setLinePending([])}
                 >
                   {t.discard}
@@ -4393,7 +4393,7 @@ export function StudioPage() {
                 aria-label={t.viewpointName}
                 className="tnum min-h-[36px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
               />
-              <SecondaryButton type="submit" className="!min-h-[36px] !py-1 text-xs">{t.saveViewpoint}</SecondaryButton>
+              <SecondaryButton type="submit" className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs">{t.saveViewpoint}</SecondaryButton>
             </form>
             {viewpoints.length > 0 ? (
               <ul className="mb-2 flex flex-col gap-1">
@@ -4401,14 +4401,14 @@ export function StudioPage() {
                   <li key={v.id} className="flex items-center gap-1.5 text-xs">
                     <SecondaryButton
                       type="button"
-                      className="!min-h-[36px] flex-1 !py-1 text-start text-xs"
+                      className="!min-h-[36px] max-sm:!min-h-[44px] flex-1 !py-1 text-start text-xs"
                       onClick={() => handleRef.current?.setCameraState(v.position, v.target)}
                     >
                       <span className="block truncate">{v.name}</span>
                     </SecondaryButton>
                     <SecondaryButton
                       type="button"
-                      className="!min-h-[36px] !px-2 !py-1 text-xs"
+                      className="!min-h-[36px] max-sm:!min-h-[44px] !px-2 !py-1 text-xs"
                       aria-label={`${t.delete}: ${v.name}`}
                       onClick={() => {
                         const next = viewpoints.filter((x) => x.id !== v.id);
@@ -4450,7 +4450,7 @@ export function StudioPage() {
                 aria-label={t.snapshotName}
                 className="tnum min-h-[36px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
               />
-              <SecondaryButton type="submit" className="!min-h-[36px] !py-1 text-xs">{t.saveSnapshot}</SecondaryButton>
+              <SecondaryButton type="submit" className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs">{t.saveSnapshot}</SecondaryButton>
             </form>
             {snapshots.length > 0 ? (
               <ul className="mb-2 flex flex-col gap-1">
@@ -4458,7 +4458,7 @@ export function StudioPage() {
                   <li key={s.id} className="flex items-center gap-1.5 text-xs">
                     <SecondaryButton
                       type="button"
-                      className="!min-h-[36px] flex-1 !py-1 text-start text-xs"
+                      className="!min-h-[36px] max-sm:!min-h-[44px] flex-1 !py-1 text-start text-xs"
                       onClick={() => {
                         handleRef.current?.setCameraState(s.camera.position, s.camera.target);
                         pushHistory();
@@ -4471,7 +4471,7 @@ export function StudioPage() {
                     </SecondaryButton>
                     <SecondaryButton
                       type="button"
-                      className="!min-h-[36px] !px-2 !py-1 text-xs"
+                      className="!min-h-[36px] max-sm:!min-h-[44px] !px-2 !py-1 text-xs"
                       aria-label={`${t.delete}: ${s.name}`}
                       onClick={() => {
                         const next = snapshots.filter((x) => x.id !== s.id);
@@ -4505,7 +4505,7 @@ export function StudioPage() {
                 aria-label={t.sessionName}
                 className="tnum min-h-[36px] min-w-0 flex-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-xs"
               />
-              <SecondaryButton type="submit" className="!min-h-[36px] !py-1 text-xs">{t.saveSession}</SecondaryButton>
+              <SecondaryButton type="submit" className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs">{t.saveSession}</SecondaryButton>
             </form>
             {sessions.length > 0 ? (
               <ul className="mb-2 flex flex-col gap-1">
@@ -4513,7 +4513,7 @@ export function StudioPage() {
                   <li key={s.id} className="flex items-center gap-1.5 text-xs">
                     <SecondaryButton
                       type="button"
-                      className="!min-h-[36px] flex-1 !py-1 text-start text-xs"
+                      className="!min-h-[36px] max-sm:!min-h-[44px] flex-1 !py-1 text-start text-xs"
                       onClick={() => {
                         setLighting(s.lighting);
                         setNavProfileId(s.navProfile);
@@ -4528,7 +4528,7 @@ export function StudioPage() {
                     </SecondaryButton>
                     <SecondaryButton
                       type="button"
-                      className="!min-h-[36px] !px-2 !py-1 text-xs"
+                      className="!min-h-[36px] max-sm:!min-h-[44px] !px-2 !py-1 text-xs"
                       aria-label={`${t.delete}: ${s.name}`}
                       onClick={() => {
                         const next = sessions.filter((x) => x.id !== s.id);
@@ -4551,7 +4551,7 @@ export function StudioPage() {
             <div className="flex flex-wrap gap-1.5">
               <SecondaryButton
                 type="button"
-                className="!min-h-[36px] !py-1 text-xs"
+                className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                 disabled={exporting}
                 onClick={() => void exportReview('json')}
               >
@@ -4559,7 +4559,7 @@ export function StudioPage() {
               </SecondaryButton>
               <SecondaryButton
                 type="button"
-                className="!min-h-[36px] !py-1 text-xs"
+                className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                 disabled={exporting || (measurements.length === 0 && lines.length === 0 && pending.length === 0)}
                 onClick={() => void exportReview('csv')}
               >
@@ -4567,7 +4567,7 @@ export function StudioPage() {
               </SecondaryButton>
               <SecondaryButton
                 type="button"
-                className="!min-h-[36px] !py-1 text-xs"
+                className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                 disabled={exporting}
                 onClick={() => void exportReview('png')}
               >

@@ -760,7 +760,7 @@ export function AppShell() {
         {/* Mobile + tablet top bar: one compact row. Brand + page context on the
             inline-start side, quick actions on the end side. No second row for a
             lone control — settings live in the drawer, search opens the palette. */}
-        <header id="app-topbar-mobile" data-shell-mobile-header className="sticky top-0 z-30 flex h-14 items-center gap-1 border-b border-[var(--border)] bg-[var(--surface)] px-2 lg:hidden">
+        <header id="app-topbar-mobile" data-shell-mobile-header className="app-mobile-bar sticky top-0 z-30 flex h-14 items-center gap-1 border-b border-[var(--border)] px-2 lg:hidden">
           {/* Tablet (md..lg): expand-on-demand drawer trigger. Phones use the
               bottom-nav More button; desktop needs no trigger. */}
           <button
@@ -852,7 +852,7 @@ export function AppShell() {
               onLogout={() => void logout()}
               membershipId={myMembership?.membershipId ?? null}
             />
-            <main id="main-content" tabIndex={-1} className="route-surface pb-24 md:pb-10">
+            <main id="main-content" tabIndex={-1} className="route-surface pb-28 md:pb-10">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={location.pathname}
@@ -875,13 +875,13 @@ export function AppShell() {
           </div>
         </div>
 
-        {/* Mobile bottom nav: Home · Members · Studio · More */}
+        {/* Mobile bottom nav: Home · Members · Studio · More — a floating glass
+            dock inset from the screen edges (modern phone feel, safe-area aware). */}
         <nav
           id="app-bottomnav"
           data-shell-bottom-nav
           aria-label={t.navMobile}
-          className="fixed inset-x-0 bottom-0 z-[var(--z-nav)] flex border-t border-[var(--border)] bg-[var(--surface)] md:hidden"
-          style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+          className="nav-dock fixed inset-x-2 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[var(--z-nav)] flex items-stretch gap-0.5 rounded-[1.75rem] border border-[var(--border)] px-1.5 py-1.5 md:hidden"
         >
           <BottomLink to={base} label={labels.home} icon={icons.home} end />
           <BottomLink to={bottomSecond.to} label={bottomSecond.label} icon={bottomSecond.icon} />
@@ -894,10 +894,12 @@ export function AppShell() {
               drawerOpener.current = 'more';
               setDrawer(true);
             }}
-            className="flex min-h-[56px] flex-1 flex-col items-center justify-center gap-1 text-xs st-mute"
+            className={`group relative flex min-h-[56px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[1.35rem] text-[0.625rem] transition-colors ${drawer ? 'is-active font-bold text-[var(--accent-ink)]' : 'st-mute'}`}
           >
-            <Icon d="M4 6.5h12M4 10h12M4 13.5h12" />
-            {t.more}
+            <span aria-hidden className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors ${drawer ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'group-hover:bg-[var(--bg)]'}`}>
+              <Icon d="M4 6.5h12M4 10h12M4 13.5h12" />
+            </span>
+            <span className="max-w-full truncate px-0.5">{t.more}</span>
           </button>
         </nav>
 
@@ -2257,11 +2259,20 @@ function BottomLink({ to, label, icon, end }: { to: string; label: string; icon:
       title={label}
       aria-label={label}
       className={({ isActive }) =>
-        `bottom-nav-link relative flex min-h-[56px] min-w-0 flex-1 flex-col items-center justify-center gap-1 text-[0.6875rem] ${isActive ? 'is-active font-bold text-[var(--accent)]' : 'st-mute'}`
+        `bottom-nav-link group relative flex min-h-[56px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[1.35rem] text-[0.625rem] transition-colors ${isActive ? 'is-active font-bold text-[var(--accent-ink)]' : 'st-mute'}`
       }
     >
-      <Icon d={icon} />
-      <span className="max-w-full truncate px-1">{label}</span>
+      {({ isActive }) => (
+        <>
+          <span
+            aria-hidden
+            className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors ${isActive ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'group-hover:bg-[var(--bg)]'}`}
+          >
+            <Icon d={icon} />
+          </span>
+          <span className="max-w-full truncate px-0.5">{label}</span>
+        </>
+      )}
     </NavLink>
   );
 }

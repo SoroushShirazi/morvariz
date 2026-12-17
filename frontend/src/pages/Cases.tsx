@@ -2108,7 +2108,7 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                                 aria-label={`${t.wsInspect}: ${c.caseNumber}`}
                                 title={t.wsInspect}
                                 onClick={() => setInspectId(c.caseId)}
-                                className="!min-h-[36px] !min-w-[36px] !px-0"
+                                className="!min-h-[36px] max-sm:!min-h-[44px] !min-w-[36px] !px-0"
                               >
                                 <span aria-hidden>···</span>
                               </UiButton>

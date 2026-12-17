@@ -128,7 +128,7 @@ export function PortalUpdates() {
                   aria-label={t.trkRefresh}
                   title={t.trkRefresh}
                   onClick={updates.refresh}
-                  className="!min-h-[36px] !min-w-[36px] sm:!min-h-[44px] sm:!min-w-[44px]"
+                  className="!min-h-[36px] max-sm:!min-h-[44px] !min-w-[36px] sm:!min-h-[44px] sm:!min-w-[44px]"
                 >
                   <RefreshCw aria-hidden className="h-4 w-4" />
                 </PrimaryButton>

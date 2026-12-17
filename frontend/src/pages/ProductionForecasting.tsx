@@ -376,7 +376,7 @@ function VolumePanel({ mode, target, setTarget, horizon, setHorizon, forecast, g
               <label className="inline-flex items-center gap-2 rounded-[var(--r-sm)] px-1.5 py-0.5">
                 <span className="shrink-0 text-xs font-semibold st-mute">{t.forecastTarget}</span>
                 <Select value={target} onChange={(e) => { setTarget(e.target.value); }}
-                  className="!min-h-[36px] !w-auto !border-0 !bg-transparent !px-1 !py-0 !shadow-none text-sm font-semibold">
+                  className="!min-h-[36px] max-sm:!min-h-[44px] !w-auto !border-0 !bg-transparent !px-1 !py-0 !shadow-none text-sm font-semibold">
                   {TARGETS.map((x) => <option key={x} value={x}>{targetLabel(t, x)}</option>)}
                 </Select>
               </label>
@@ -384,7 +384,7 @@ function VolumePanel({ mode, target, setTarget, horizon, setHorizon, forecast, g
             <label className="inline-flex items-center gap-2 rounded-[var(--r-sm)] px-1.5 py-0.5">
               <span className="shrink-0 text-xs font-semibold st-mute">{t.forecastHorizon}</span>
               <Select value={String(horizon)} onChange={(e) => setHorizon(Number(e.target.value))}
-                className="!min-h-[36px] !w-auto !border-0 !bg-transparent !px-1 !py-0 !shadow-none text-sm font-semibold">
+                className="!min-h-[36px] max-sm:!min-h-[44px] !w-auto !border-0 !bg-transparent !px-1 !py-0 !shadow-none text-sm font-semibold">
                 {[7, 14, 30].map((d) => <option key={d} value={d}>{d} {t.forecastDays}</option>)}
               </Select>
             </label>

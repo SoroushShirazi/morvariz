@@ -402,7 +402,7 @@ function BucketView({ orgId, bucket, page, size, onSize, onPage, onBack }: {
                         {unassignedBucket ? t.unassigned : reasonLabel(item.reason, t)}
                       </Pill>
                       {startable ? (
-                        <SecondaryButton type="button" disabled={mutation.busy} onClick={() => void start(item)} className="!min-h-[36px] !py-1 text-xs">
+                        <SecondaryButton type="button" disabled={mutation.busy} onClick={() => void start(item)} className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs">
                           {t.startNow}
                         </SecondaryButton>
                       ) : null}
@@ -432,7 +432,7 @@ function BucketView({ orgId, bucket, page, size, onSize, onPage, onBack }: {
                     value={String(size)}
                     onChange={(e) => onSize(Number(e.target.value))}
                     aria-label={t.pageSize}
-                    className="!min-h-[36px] !w-auto !py-1 text-xs"
+                    className="!min-h-[36px] max-sm:!min-h-[44px] !w-auto !py-1 text-xs"
                   >
                     {PAGE_SIZES.map((s) => (
                       <option key={s} value={s}>{s}</option>

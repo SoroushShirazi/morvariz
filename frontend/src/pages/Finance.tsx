@@ -246,7 +246,7 @@ export function FinancePage() {
                     </span>
                     <ChevronDown aria-hidden className="h-4 w-4 shrink-0 text-[var(--ink-2)] transition-transform duration-200 group-open:rotate-180" />
                   </summary>
-                  <div className="absolute start-0 top-[calc(100%+6px)] z-30 w-[21rem] max-w-[calc(100vw-2rem)]">
+                  <div className="absolute start-0 top-[calc(100%+6px)] z-30 w-[21rem] max-w-[calc(100vw-2rem)] max-sm:fixed max-sm:inset-x-3 max-sm:bottom-4 max-sm:top-auto max-sm:z-[60] max-sm:max-h-[72dvh] max-sm:w-auto max-sm:max-w-none max-sm:overflow-y-auto max-sm:rounded-[var(--r-lg)] max-sm:bg-[var(--bg)] max-sm:p-1 max-sm:shadow-[var(--shadow-2)]">
                     <CalendarRangeSelect
                       value={{ from: isoToLocalDate(from), to: isoToLocalDate(to) }}
                       onChange={(range: CalendarRange) => {

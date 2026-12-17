@@ -184,12 +184,12 @@ export function CatalogPage() {
               list.refresh();
             }}
           >
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 w-full sm:w-auto sm:flex-1">
               <Field label={t.search}>
                 <TextInput value={q} onChange={(e) => setQ(e.target.value)} type="search" maxLength={200} placeholder={t.search} />
               </Field>
             </div>
-            <div className="w-36">
+            <div className="flex-1 min-w-[8rem] sm:flex-initial sm:w-36">
               <Field label={t.category}>
                 <TextInput value={category} onChange={(e) => setCategory(e.target.value)} maxLength={200} placeholder={t.category} />
               </Field>

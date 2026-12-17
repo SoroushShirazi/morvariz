@@ -678,7 +678,7 @@ export function Button({
       disabled={disabled}
       form={form}
       onClick={onClick}
-      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--r-sm)] bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--on-accent)] shadow-[var(--shadow-1)] transition-colors hover:bg-[var(--accent-ink)] disabled:opacity-50"
+      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--r-sm)] bg-[linear-gradient(180deg,rgb(255_255_255/0.16),rgb(255_255_255/0)_55%)] bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--on-accent)] shadow-[0_12px_26px_-14px_var(--accent),0_1px_2px_rgb(16_24_40/0.18)] transition-[filter,background-color] hover:brightness-110 disabled:opacity-50"
     >
       {children}
     </motion.button>
@@ -693,7 +693,7 @@ export function SecondaryButton({
   return (
     <button
       {...props}
-      className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-[var(--ink)] shadow-[var(--shadow-1)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-ink)] disabled:opacity-50 dark:hover:text-[var(--accent)] ${className ?? ''}`.trim()}
+      className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-[var(--ink)] shadow-[var(--shadow-1)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--surface-hover)] hover:text-[var(--accent-ink)] disabled:opacity-50 dark:hover:text-[var(--accent)] ${className ?? ''}`.trim()}
     >
       {children}
     </button>
@@ -963,7 +963,7 @@ export function Dialog({
         transition={reduce ? { duration: 0 } : { duration: 0.24, ease: [0.2, 0.7, 0.3, 1] }}
         ref={panelRef}
         tabIndex={-1}
-        className={`max-h-[92dvh] w-full ${wide ? 'max-w-xl' : 'max-w-md'} overflow-auto rounded-t-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-2)] sm:rounded-2xl`}
+        className={`max-h-[92dvh] w-full ${wide ? 'max-w-xl' : 'max-w-md'} overflow-auto rounded-t-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-2)] before:mx-auto before:mb-3 before:block before:h-1.5 before:w-11 before:rounded-full before:bg-[var(--border-strong)] before:content-[''] sm:rounded-[1.5rem] sm:before:hidden`}
         role="dialog"
         aria-modal="true"
         aria-label={title}

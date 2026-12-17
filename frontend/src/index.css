@@ -557,8 +557,8 @@ html[lang="ar"] .tnum {
   --on-err: #ffffff;
   --info: #2764b6;
   --info-soft: #e3ecfd;
-  --shadow-1: 0 1px 2px rgb(29 33 38 / 0.07);
-  --shadow-2: 0 10px 32px -12px rgb(29 33 38 / 0.25);
+  --shadow-1: 0 1px 2px rgb(16 24 40 / 0.04), 0 10px 26px -18px rgb(16 24 40 / 0.28);
+  --shadow-2: 0 26px 60px -22px rgb(16 24 40 / 0.34), 0 6px 18px -8px rgb(16 24 40 / 0.14);
   --rail: #0b5cad;
 
   /* Phase 62: premium deep-navy sidebar (both themes — the reference identity).
@@ -579,9 +579,9 @@ html[lang="ar"] .tnum {
   --sp-8: 2rem;
   --sp-12: 3rem;
 
-  --r-sm: 0.4375rem;
-  --r-md: 0.75rem;
-  --r-lg: 1.125rem;
+  --r-sm: 0.625rem;
+  --r-md: 0.875rem;
+  --r-lg: 1.25rem;
   --r-pill: 999px;
 
   /* MP09 layering: single owner for stacking. Values match the pre-token
@@ -655,8 +655,8 @@ html[lang="ar"] .tnum {
   --on-err: #0b1526;
   --info: #6ea8f2;
   --info-soft: #1b2c47;
-  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.5);
-  --shadow-2: 0 16px 40px -12px rgb(0 0 0 / 0.6);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 14px 32px -20px rgb(0 0 0 / 0.7);
+  --shadow-2: 0 28px 70px -24px rgb(0 0 0 / 0.72), 0 8px 22px -10px rgb(0 0 0 / 0.5);
   --rail: #6ea8f2;
 
   /* Phase 62: sidebar stays deep navy in dark mode too, one step darker. */
@@ -895,8 +895,10 @@ html {
 body {
   font-family: var(--font-sans);
   background:
-    radial-gradient(1200px 320px at 85% -80px, var(--accent-soft) 0%, transparent 60%),
+    radial-gradient(1100px 380px at 100% -140px, var(--accent-soft) 0%, transparent 62%),
+    radial-gradient(900px 340px at 0% 108%, color-mix(in srgb, var(--accent-2) 9%, transparent) 0%, transparent 62%),
     var(--bg);
+  background-attachment: fixed;
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -904,8 +906,14 @@ body {
 
 [data-theme="dark"] body {
   background:
-    radial-gradient(1000px 300px at 80% -100px, rgb(110 168 242 / 0.12) 0%, transparent 60%),
+    radial-gradient(1000px 360px at 85% -120px, rgb(110 168 242 / 0.14) 0%, transparent 62%),
+    radial-gradient(800px 300px at 0% 108%, rgb(74 208 195 / 0.06) 0%, transparent 60%),
     var(--bg);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /* Display headings: tight tracking for Latin only — never negative tracking on
@@ -1626,6 +1634,40 @@ html[data-font="xl"] {
   accent-color: var(--accent);
 }
 
+:where(input, select, textarea) {
+  transition-property: border-color, box-shadow, background-color;
+  transition-duration: var(--dur-micro);
+  transition-timing-function: var(--ease-out);
+}
+
+/* Native selects: the platform glyph hugged the inline-end border (in RTL it
+   nearly touched the left edge of the field). Replace it with one consistent
+   chevron, inset with breathing room, and reserve matching inline-end padding
+   so labels never collide with it. Controls that paint their own chevron wrap
+   the select in `.appearance-none` and are excluded. */
+select:not(.appearance-none):not([multiple]):not([size]):not([class~="!border-0"]) {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%235b6b7c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 6 4.5 4.5L12.5 6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 0.8125rem 0.8125rem;
+  padding-inline-end: 2.5rem;
+}
+
+[dir="rtl"] select:not(.appearance-none):not([multiple]):not([size]):not([class~="!border-0"]) {
+  background-position: left 0.85rem center;
+}
+
+[data-theme="dark"] select:not(.appearance-none):not([multiple]):not([size]):not([class~="!border-0"]) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a3b4c8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 6 4.5 4.5L12.5 6'/%3E%3C/svg%3E");
+}
+
+select:not(.appearance-none):not([multiple]):not([size]):not([class~="!border-0"]):disabled {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238b98a8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 6 4.5 4.5L12.5 6'/%3E%3C/svg%3E");
+  opacity: 0.7;
+}
+
 :where(button, a, [role="button"]) {
   /* Phase 63 jitter gate: NO transform here. Framer-motion drives transforms
      per-frame (drawer slide, whileTap scale); a CSS transform transition makes
@@ -1664,23 +1706,8 @@ html[data-font="xl"] {
   display: none;
 }
 
-.bottom-nav-link::before {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: 26%;
-  height: 2px;
-  border-radius: 0 0 var(--r-pill) var(--r-pill);
-  background: var(--accent);
-  content: "";
-  transform: scaleX(0.35);
-  opacity: 0;
-  transition: transform var(--dur-std) var(--ease-out), opacity var(--dur-std) var(--ease-out);
-}
-
-.bottom-nav-link.is-active::before {
-  transform: scaleX(1);
-  opacity: 1;
-}
+/* Bottom nav active state is drawn by the icon pill in BottomLink / More (no
+   bar stuck to the top edge of the floating dock). */
 
 .route-surface {
   /* NOTE: no isolation/transform/filter here — fixed overlays (dialogs) render
@@ -2999,5 +3026,56 @@ html[lang="ar"] [class~="uppercase"] {
   main#main-content h1 {
     break-after: avoid;
     page-break-after: avoid;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Mobile chrome refresh: glass top bar + floating dock.
+   Unlayered so the translucent surface wins over Tailwind's opaque bg utility;
+   layout/hit targets stay in the JSX.
+   --------------------------------------------------------------------------- */
+.app-mobile-bar {
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  backdrop-filter: blur(18px) saturate(1.35);
+}
+
+.nav-dock {
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow:
+    0 18px 40px -18px rgb(8 18 38 / 0.42),
+    0 2px 8px rgb(8 18 38 / 0.10);
+}
+
+[data-theme="dark"] .nav-dock {
+  box-shadow:
+    0 22px 46px -16px rgb(0 0 0 / 0.72),
+    0 0 0 1px rgb(255 255 255 / 0.04);
+}
+
+@media print {
+  .nav-dock {
+    display: none !important;
+  }
+}
+
+/* Russian labels run longer than the other locales: one step smaller keeps the
+   full "Цифровая студия" visible inside a 4-item dock on 360px phones. */
+html[lang="ru"] #app-bottomnav :where(a, button) {
+  font-size: 0.5625rem;
+  letter-spacing: normal;
+}
+
+/* Phones: compact 36px pills / segmented options (built for dense desktop
+   toolbars) grow to the 44px touch-target floor. Attribute selectors match the
+   exact utility tokens regardless of Tailwind's layer order. */
+@media (max-width: 767px) {
+  :where(button, a, select, input, [role="button"])[class~="h-9"],
+  :where(button, a, select, input, [role="button"])[class~="min-h-[36px]"] {
+    min-height: 2.75rem;
   }
 }

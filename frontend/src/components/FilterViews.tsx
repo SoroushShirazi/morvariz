@@ -170,7 +170,7 @@ export function FilterViews({ scope, current, onApply }: {
 
   return (
     <div className="flex flex-wrap items-end gap-2">
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 w-full sm:w-auto sm:flex-1">
         <Field label={t.localViews}>
           <Select
             value={active}
@@ -189,7 +189,7 @@ export function FilterViews({ scope, current, onApply }: {
           </Select>
         </Field>
       </div>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 w-full sm:w-auto sm:flex-1">
         <Field label={t.saveCurrentView}>
           <TextInput
             value={name}

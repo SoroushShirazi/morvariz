@@ -871,7 +871,7 @@ function JobDetailPanel({ detail, orgId, lang, onChanged }: { detail: JobDetail;
                   <div className="flex flex-wrap gap-1.5">
                     <SecondaryButton
                       type="button"
-                      className="!min-h-[36px] !py-1 text-xs"
+                      className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs"
                       onClick={() => setPreviewAsset(previewAsset?.assetId === a.assetId ? null : a)}
                     >
                       {previewAsset?.assetId === a.assetId ? t.pvHidePreview : t.pvPreview}
