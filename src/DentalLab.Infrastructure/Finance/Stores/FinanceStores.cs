@@ -33,6 +33,27 @@ public sealed class InvoiceStore(OperationsDbContext db) : IInvoiceStore
         return new InvoicePage(items, total);
     }
 
+    public async Task<InvoicePage> SearchPortalAsync(Guid orgId, Guid clinicId, Guid? caseId, string? status,
+        int page, int pageSize, CancellationToken ct = default)
+    {
+        var query = db.Invoices.IgnoreQueryFilters().AsNoTracking()
+            .Where(i => i.OrgId == orgId && i.ClinicId == clinicId && i.Status != InvoiceStatus.Draft);
+        if (caseId.HasValue) query = query.Where(i => i.CaseId == caseId.Value);
+        if (status is not null) query = query.Where(i => i.Status.ToString() == status);
+        var total = await query.CountAsync(ct);
+        var items = await query.OrderByDescending(i => i.IssuedAtUtc ?? i.CreatedAtUtc)
+            .ThenByDescending(i => i.CreatedAtUtc)
+            .Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(ct);
+        return new InvoicePage(items, total);
+    }
+
+    public async Task<List<Invoice>> ListOutstandingByClinicAsync(
+        Guid orgId, Guid clinicId, CancellationToken ct = default) =>
+        await db.Invoices.IgnoreQueryFilters().AsNoTracking()
+            .Where(i => i.OrgId == orgId && i.ClinicId == clinicId
+                && (i.Status == InvoiceStatus.Issued || i.Status == InvoiceStatus.PartiallyPaid))
+            .ToListAsync(ct);
+
     public async Task<int> CountForNumberPrefixAsync(Guid orgId, string prefix, CancellationToken ct = default) =>
         await db.Invoices.IgnoreQueryFilters().AsNoTracking().CountAsync(i => i.OrgId == orgId && i.InvoiceNumber.StartsWith(prefix), ct);
 

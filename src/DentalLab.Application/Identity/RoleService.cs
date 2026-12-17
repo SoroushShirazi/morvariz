@@ -155,6 +155,7 @@ public sealed class RoleService(
         MembershipContext ctx, CancellationToken ct = default)
     {
         if (!ctx.Has("roles.manage")) return Result<IReadOnlyList<RoleDetails>>.Fail(Errors.Forbidden());
+        await EnsurePortalPresetsAsync(ctx.OrgId, ct);
         var all = await roles.ListByOrgAsync(ctx.OrgId, ct);
         var counts = await roles.CountGrantsByOrgAsync(ctx.OrgId, ct);
         var result = new List<RoleDetails>();
@@ -162,5 +163,40 @@ public sealed class RoleService(
             result.Add(new RoleDetails(role.RoleId, role.Name, await roles.GetPermissionsAsync(role.RoleId, ct),
                 counts.TryGetValue(role.RoleId, out var n) ? n : 0));
         return Result<IReadOnlyList<RoleDetails>>.Ok(result);
+    }
+
+    /// <summary>Feature 01: backfill built-in clinic portal presets the first
+    /// time an organization's roles are listed. New organizations are seeded at
+    /// creation; this keeps pre-existing organizations on the same role model
+    /// without a destructive data migration. Only the exact legacy Dentist
+    /// baseline is migrated; customized roles are never widened.</summary>
+    private async Task EnsurePortalPresetsAsync(Guid orgId, CancellationToken ct)
+    {
+        var existing = await roles.ListByOrgAsync(orgId, ct);
+        var changed = false;
+        foreach (var preset in PortalRolePresets.All)
+        {
+            var role = existing.FirstOrDefault(r => r.Name == preset.Name);
+            if (role is null)
+            {
+                var created = new OrgRole { OrgId = orgId, Name = preset.Name, CreatedAtUtc = clock.UtcNow };
+                await roles.AddAsync(created, ct);
+                await roles.SetPermissionsAsync(created.RoleId, preset.Permissions, ct);
+                existing.Add(created);
+                changed = true;
+                continue;
+            }
+            if (preset.Name == OrganizationService.DentistRoleName)
+            {
+                var current = new HashSet<string>(await roles.GetPermissionsAsync(role.RoleId, ct), StringComparer.Ordinal);
+                if (current.SetEquals(PermissionCatalog.LegacyDentistBaseline))
+                {
+                    current.UnionWith(PermissionCatalog.DentistRolePermissions);
+                    await roles.SetPermissionsAsync(role.RoleId, current, ct);
+                    changed = true;
+                }
+            }
+        }
+        if (changed) await uow.SaveChangesAsync(ct);
     }
 }

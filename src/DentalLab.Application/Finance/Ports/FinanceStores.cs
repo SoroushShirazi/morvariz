@@ -12,6 +12,14 @@ public interface IInvoiceStore
     Task<Invoice?> GetAsync(Guid invoiceId, CancellationToken ct = default);
     Task<InvoicePage> SearchAsync(Guid orgId, Guid? caseId, Guid? clinicId, string? status,
         int page, int pageSize, CancellationToken ct = default, string? number = null, Guid? branchId = null);
+    /// <summary>Feature 01: clinic-portal invoice list. Draft invoices are
+    /// internal working documents and are never returned to the clinic; records
+    /// are always scoped to one clinic and one organization.</summary>
+    Task<InvoicePage> SearchPortalAsync(Guid orgId, Guid clinicId, Guid? caseId, string? status,
+        int page, int pageSize, CancellationToken ct = default);
+    /// <summary>Feature 01: outstanding (Issued / PartiallyPaid) invoices for one
+    /// clinic, used by the portal dashboard summary.</summary>
+    Task<List<Invoice>> ListOutstandingByClinicAsync(Guid orgId, Guid clinicId, CancellationToken ct = default);
     Task<int> CountForNumberPrefixAsync(Guid orgId, string prefix, CancellationToken ct = default);
     Task<bool> NumberExistsAsync(Guid orgId, string invoiceNumber, CancellationToken ct = default);
     Task<Invoice?> FindActiveByCaseAsync(Guid orgId, Guid caseId, CancellationToken ct = default);

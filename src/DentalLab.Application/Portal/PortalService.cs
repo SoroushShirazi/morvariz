@@ -123,7 +123,7 @@ public sealed class PortalService(ICaseStore cases, ICaseLineStore lines, ICaseH
         return Result<PortalAccountContext>.Ok(new PortalAccountContext(clinicId, clinic.Name, status?.ToString(), CustomerAccountPolicy.AllowsPortalRead(status), CustomerAccountPolicy.AllowsPortalWrite(status)));
     }
 
-    public async Task<Result<PortalCasePage>> SearchMyCasesAsync(MembershipContext ctx, string? status, int page, int pageSize, CancellationToken ct = default(CancellationToken))
+    public async Task<Result<PortalCasePage>> SearchMyCasesAsync(MembershipContext ctx, string? status, int page, int pageSize, string? query = null, string? sort = null, CancellationToken ct = default(CancellationToken))
     {
         if (!TryPortalClinic(ctx, out var clinicId))
         {
@@ -138,17 +138,26 @@ public sealed class PortalService(ICaseStore cases, ICaseLineStore lines, ICaseH
         {
             return Result<PortalCasePage>.Fail(Errors.Validation("Unknown status filter."));
         }
+        var normalizedSort = string.IsNullOrWhiteSpace(sort) ? "due" : sort.Trim().ToLowerInvariant();
+        if (normalizedSort is not ("due" or "number" or "newest"))
+        {
+            return Result<PortalCasePage>.Fail(Errors.Validation("Unknown sort option."));
+        }
+        var search = (query ?? string.Empty).Trim();
+        if (search.Length > 100)
+        {
+            return Result<PortalCasePage>.Fail(Errors.Validation("Search text must be 100 characters or fewer."));
+        }
         ICaseStore caseStore = cases;
         Guid orgId = ctx.OrgId;
         Guid? clinicId2 = clinicId;
         int page2 = ((page <= 0) ? 1 : page);
-        bool flag = ((pageSize < 1 || pageSize > 200) ? true : false);
-        DentalLab.Application.Cases.Ports.CasePage result2 = await caseStore.SearchAsync(orgId, null, status, null, clinicId2, includeClosed: true, "due", page2, flag ? 50 : pageSize, null, onlyUnassigned: false, null, null, ct);
+        int size = ((pageSize < 1 || pageSize > 200) ? 50 : pageSize);
+        DentalLab.Application.Cases.Ports.CasePage result2 = await caseStore.SearchPortalAsync(orgId, clinicId, string.IsNullOrEmpty(search) ? null : search, status, normalizedSort, page2, size, ct);
         List<PortalCaseItem> items = new List<PortalCaseItem>();
         foreach (Case kase in result2.Items)
         {
-            List<PortalCaseItem> list = items;
-            list.Add(await ToItemAsync(ctx.OrgId, kase, ct));
+            items.Add(await ToItemAsync(ctx.OrgId, kase, ct));
         }
         return Result<PortalCasePage>.Ok(new PortalCasePage(items, result2.Total));
     }

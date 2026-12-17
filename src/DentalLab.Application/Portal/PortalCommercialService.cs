@@ -23,7 +23,7 @@ public sealed class PortalCommercialService(
         var clinic = await clinics.GetAsync(clinicId, ct);
         if (clinic is null || clinic.OrgId != ctx.OrgId)
             return Result<IReadOnlyList<PortalAgreement>>.Fail(Errors.NotFound("clinic", clinicId.ToString()));
-        var rows = await agreements.ListForClinicAsync(ctx, clinicId, ct);
+        var rows = await agreements.ListForPortalAsync(ctx, clinicId, ct);
         if (rows.IsFailure) return Result<IReadOnlyList<PortalAgreement>>.Fail(rows.Error!);
         return Result<IReadOnlyList<PortalAgreement>>.Ok(rows.Value!
             .Where(a => a.IsActive)

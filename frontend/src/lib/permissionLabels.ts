@@ -184,6 +184,13 @@ export const PERMISSION_LABELS: Record<string, string> = {
   // Clinic portal, branding and customer success
   'portal.read': 'perm_portal_read',
   'portal.orders.create': 'perm_portal_orders_create',
+  'portal.files.upload': 'perm_portal_files_upload',
+  'portal.revision.request': 'perm_portal_revision_request',
+  'portal.communicate': 'perm_portal_communicate',
+  'portal.profile.manage': 'perm_portal_profile_manage',
+  'portal.users.manage': 'perm_portal_users_manage',
+  'portal.invoices.read': 'perm_portal_invoices_read',
+  'portal.payments.read': 'perm_portal_payments_read',
   'branding.read': 'perm_branding_read',
   'branding.manage': 'perm_branding_manage',
   'customer-success.read': 'perm_customer_success_read',

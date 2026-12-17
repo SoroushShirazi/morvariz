@@ -36,6 +36,24 @@ public sealed class MembershipService(
         CancellationToken ct = default)
     {
         if (!ctx.Has("users.invite")) return Result<Guid>.Fail(Errors.Forbidden());
+        return await InviteCoreAsync(ctx, email, roleIds, clinicId, ct);
+    }
+
+    /// <summary>Feature 01: a clinic portal manager invites a roster dentist
+    /// into their own clinic. The clinic is always forced from the server-side
+    /// portal scope and every granted role stays inside the portal ceiling.</summary>
+    public async Task<Result<Guid>> PortalInviteAsync(
+        MembershipContext ctx, string email, IReadOnlyList<Guid> roleIds, CancellationToken ct = default)
+    {
+        if (!ctx.Has("portal.users.manage") || !ctx.PortalClinicId.HasValue)
+            return Result<Guid>.Fail(Errors.Forbidden("Portal team management requires a clinic-scoped membership."));
+        return await InviteCoreAsync(ctx, email, roleIds, ctx.PortalClinicId.Value, ct);
+    }
+
+    private async Task<Result<Guid>> InviteCoreAsync(
+        MembershipContext ctx, string email, IReadOnlyList<Guid> roleIds, Guid? clinicId,
+        CancellationToken ct)
+    {
         var writable = await EnsureWritableAsync(ctx.OrgId, ct);
         if (writable.IsFailure) return Result<Guid>.Fail(writable.Error);
         if (!IsEmail(email)) return Result<Guid>.Fail(Errors.Validation("A valid email is required."));
@@ -95,6 +113,7 @@ public sealed class MembershipService(
                 var dentistRole = await EnsureDentistRoleAsync(ctx.OrgId, ct);
                 effectiveRoleIds = [dentistRole];
             }
+            // Explicitly named roles must be registered in this organization.
             foreach (var id in effectiveRoleIds)
             {
                 var perms = await roles.GetPermissionsAsync(id, ct);
@@ -329,6 +348,221 @@ public sealed class MembershipService(
         return Result.Ok();
     }
 
+    // ---------- Feature 01: clinic portal team management ----------
+    // Every method requires portal.users.manage and forces the clinic from the
+    // server-side portal scope. Targets must be portal-scoped to that same
+    // clinic; staff memberships of the same organization are invisible (404).
+
+    public async Task<Result<PortalTeamOverview>> GetPortalTeamAsync(
+        MembershipContext ctx, CancellationToken ct = default)
+    {
+        if (!ctx.Has("portal.users.manage") || !ctx.PortalClinicId.HasValue)
+            return Result<PortalTeamOverview>.Fail(Errors.Forbidden("Portal team management requires a clinic-scoped membership."));
+        var clinicId = ctx.PortalClinicId.Value;
+
+        // Backfill built-in presets for organizations created before Feature 01.
+        await EnsurePortalRolesAsync(ctx.OrgId, ct);
+        await uow.SaveChangesAsync(ct);
+
+        var orgRoles = await roles.ListByOrgAsync(ctx.OrgId, ct);
+        var permissionsByRole = new Dictionary<Guid, IReadOnlyList<string>>();
+        foreach (var role in orgRoles)
+            permissionsByRole[role.RoleId] = (await roles.GetPermissionsAsync(role.RoleId, ct)).OrderBy(p => p, StringComparer.Ordinal).ToList();
+
+        bool Assignable(IReadOnlyList<string> perms) =>
+            perms.Count > 0 && perms.All(PermissionCatalog.PortalCeiling.Contains)
+            && PermissionCatalog.IsValidPortalGrantSet(perms);
+
+        PortalTeamRole ToTeamRole(OrgRole role) => new(
+            role.RoleId, role.Name, PortalRolePresets.KeyForName(role.Name),
+            permissionsByRole.TryGetValue(role.RoleId, out var p) ? p : []);
+
+        var assignableRoles = orgRoles
+            .Where(r => permissionsByRole.TryGetValue(r.RoleId, out var p) && Assignable(p))
+            .OrderBy(r => r.Name, StringComparer.Ordinal)
+            .Select(ToTeamRole)
+            .ToList();
+        var roleById = orgRoles.ToDictionary(r => r.RoleId);
+
+        var scopeRows = await scopes.ListByClinicAsync(ctx.OrgId, clinicId, ct);
+        var members = new List<PortalTeamMember>();
+        foreach (var scope in scopeRows)
+        {
+            if (scope.OrgId != ctx.OrgId || scope.ClinicId != clinicId) continue;
+            var membership = await memberships.GetAsync(scope.MembershipId, ct);
+            if (membership is null || membership.OrgId != ctx.OrgId) continue;
+            var user = await users.FindByIdAsync(membership.UserId, ct);
+            var roleIds = await roles.GetMemberRoleIdsAsync(membership.MembershipId, ct);
+            var memberRoles = roleIds
+                .Where(roleById.ContainsKey)
+                .Select(id => ToTeamRole(roleById[id]))
+                .OrderBy(r => r.Name, StringComparer.Ordinal)
+                .ToList();
+            members.Add(new PortalTeamMember(
+                membership.MembershipId, user?.UserName ?? "?", user?.Email ?? "?",
+                membership.Status.ToString(), membership.MembershipId == ctx.MembershipId,
+                membership.CreatedAtUtc, memberRoles));
+        }
+        members = members.OrderBy(m => m.JoinedAtUtc).ThenBy(m => m.UserName, StringComparer.Ordinal).ToList();
+
+        var pending = await invitations.ListPendingByOrgAsync(ctx.OrgId, ct);
+        var pendingInvites = new List<PortalTeamInvitation>();
+        foreach (var invitation in pending.Where(i => i.ClinicId == clinicId))
+        {
+            List<Guid> requested;
+            try { requested = System.Text.Json.JsonSerializer.Deserialize<List<Guid>>(invitation.InvitedRoleIds) ?? []; }
+            catch (System.Text.Json.JsonException) { requested = []; }
+            var inviteRoles = requested
+                .Where(roleById.ContainsKey)
+                .Select(id => ToTeamRole(roleById[id]))
+                .OrderBy(r => r.Name, StringComparer.Ordinal)
+                .ToList();
+            pendingInvites.Add(new PortalTeamInvitation(
+                invitation.InvitationId, invitation.Email, invitation.ExpiresAtUtc, invitation.CreatedAtUtc,
+                invitation.ExpiresAtUtc <= clock.UtcNow, inviteRoles));
+        }
+        pendingInvites = pendingInvites.OrderByDescending(i => i.CreatedAtUtc).ToList();
+
+        return Result<PortalTeamOverview>.Ok(new PortalTeamOverview(members, pendingInvites, assignableRoles));
+    }
+
+    public async Task<Result> PortalRevokeInvitationAsync(
+        MembershipContext ctx, Guid invitationId, CancellationToken ct = default)
+    {
+        if (!ctx.Has("portal.users.manage") || !ctx.PortalClinicId.HasValue)
+            return Result.Fail(Errors.Forbidden("Portal team management requires a clinic-scoped membership."));
+        var writable = await EnsureWritableAsync(ctx.OrgId, ct);
+        if (writable.IsFailure) return writable;
+        var invitation = await invitations.GetAsync(invitationId, ct);
+        if (invitation is null || invitation.OrgId != ctx.OrgId
+            || invitation.ClinicId != ctx.PortalClinicId.Value)
+            return Result.Fail(Errors.NotFound("invitation", invitationId.ToString()));
+        if (invitation.State != InvitationState.Pending)
+            return Result.Fail(Errors.Conflict("Only pending invitations can be revoked."));
+        invitation.State = InvitationState.Revoked;
+        await invitations.UpdateAsync(invitation, ct);
+        await uow.SaveChangesAsync(ct);
+        await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "portal.invitation.revoked",
+            "invitation", invitationId.ToString(), "success", ct: ct);
+        return Result.Ok();
+    }
+
+    public async Task<Result> PortalSetMemberRolesAsync(
+        MembershipContext ctx, Guid membershipId, IReadOnlyList<Guid> roleIds, CancellationToken ct = default)
+    {
+        if (!ctx.Has("portal.users.manage") || !ctx.PortalClinicId.HasValue)
+            return Result.Fail(Errors.Forbidden("Portal team management requires a clinic-scoped membership."));
+        var writable = await EnsureWritableAsync(ctx.OrgId, ct);
+        if (writable.IsFailure) return writable;
+        if (membershipId == ctx.MembershipId)
+            return Result.Fail(Errors.Forbidden("You cannot change your own roles."));
+        var target = await memberships.GetAsync(membershipId, ct);
+        var scope = await scopes.GetByMembershipAsync(membershipId, ct);
+        if (target is null || target.OrgId != ctx.OrgId || scope is null
+            || scope.OrgId != ctx.OrgId || scope.ClinicId != ctx.PortalClinicId.Value)
+            return Result.Fail(Errors.NotFound("membership", membershipId.ToString()));
+        if (await memberships.IsOwnerAsync(target.MembershipId, ct))
+            return Result.Fail(Errors.Forbidden("The organization owner is not a portal member."));
+        if (roleIds.Count == 0)
+            return Result.Fail(Errors.Validation("At least one portal role is required."));
+
+        var orgRoles = await roles.ListByOrgAsync(ctx.OrgId, ct);
+        var granted = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var roleId in roleIds.Distinct())
+        {
+            var role = orgRoles.FirstOrDefault(r => r.RoleId == roleId);
+            if (role is null)
+                return Result.Fail(Errors.Validation("Unknown role for this organization."));
+            var perms = await roles.GetPermissionsAsync(roleId, ct);
+            if (perms.Count == 0 || perms.Any(p => !PermissionCatalog.PortalCeiling.Contains(p))
+                || !PermissionCatalog.IsPortalRole(perms)
+                || !PermissionCatalog.IsValidPortalGrantSet(perms))
+                return Result.Fail(Errors.Validation("Clinic portal members may only hold portal roles."));
+            foreach (var p in perms) granted.Add(p);
+        }
+        if (!ctx.IsOwner)
+        {
+            var missing = granted.Where(p => !ctx.Has(p)).OrderBy(p => p, StringComparer.Ordinal).ToList();
+            if (missing.Count > 0)
+                return Result.Fail(Errors.Forbidden("You cannot grant permissions you do not hold: " + string.Join(",", missing)));
+        }
+
+        await roles.SetMemberRolesAsync(target.MembershipId, roleIds.Distinct().ToList(), ct);
+        target.TokenVersion++;
+        await memberships.UpdateAsync(target, ct);
+        await uow.SaveChangesAsync(ct);
+        await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "portal.member.roles-changed",
+            "membership", target.MembershipId.ToString(), "success", detail: string.Join(",", roleIds), ct: ct);
+        return Result.Ok();
+    }
+
+    public Task<Result> PortalSuspendMemberAsync(
+        MembershipContext ctx, Guid membershipId, string reason, CancellationToken ct = default) =>
+        SetPortalMemberStatusAsync(ctx, membershipId, MembershipStatus.Suspended, reason, "portal.member.suspended", ct);
+
+    public Task<Result> PortalRemoveMemberAsync(
+        MembershipContext ctx, Guid membershipId, string reason, CancellationToken ct = default) =>
+        SetPortalMemberStatusAsync(ctx, membershipId, MembershipStatus.Removed, reason, "portal.member.removed", ct);
+
+    public Task<Result> PortalReactivateMemberAsync(
+        MembershipContext ctx, Guid membershipId, CancellationToken ct = default) =>
+        SetPortalMemberStatusAsync(ctx, membershipId, MembershipStatus.Active, "reactivated", "portal.member.reactivated", ct);
+
+    private async Task<Result> SetPortalMemberStatusAsync(
+        MembershipContext ctx, Guid membershipId, MembershipStatus next, string reason,
+        string action, CancellationToken ct)
+    {
+        if (!ctx.Has("portal.users.manage") || !ctx.PortalClinicId.HasValue)
+            return Result.Fail(Errors.Forbidden("Portal team management requires a clinic-scoped membership."));
+        var writable = await EnsureWritableAsync(ctx.OrgId, ct);
+        if (writable.IsFailure) return writable;
+        if (membershipId == ctx.MembershipId)
+            return Result.Fail(Errors.Forbidden("You cannot change your own membership."));
+        if (next is MembershipStatus.Suspended or MembershipStatus.Removed
+            && string.IsNullOrWhiteSpace(reason))
+            return Result.Fail(Errors.Validation("A reason is required."));
+        if (reason.Length > 500)
+            return Result.Fail(Errors.Validation("Reason must be 500 characters or fewer."));
+
+        var target = await memberships.GetAsync(membershipId, ct);
+        var scope = await scopes.GetByMembershipAsync(membershipId, ct);
+        if (target is null || target.OrgId != ctx.OrgId || scope is null
+            || scope.OrgId != ctx.OrgId || scope.ClinicId != ctx.PortalClinicId.Value)
+            return Result.Fail(Errors.NotFound("membership", membershipId.ToString()));
+        if (await memberships.IsOwnerAsync(target.MembershipId, ct))
+            return Result.Fail(Errors.Conflict("The organization owner is not a portal member."));
+
+        if (next == MembershipStatus.Active)
+        {
+            if (target.Status == MembershipStatus.Active) return Result.Ok();
+            if (target.Status != MembershipStatus.Suspended)
+                return Result.Fail(Errors.Conflict("Only suspended portal members can be reactivated; re-invite removed members."));
+            var guarded = await quotas.GuardAsync(ctx.OrgId, DentalLab.Application.Saas.SaasQuotaService.MeterMembers, 1, async () =>
+            {
+                target.Status = MembershipStatus.Active;
+                target.TokenVersion++;
+                await memberships.UpdateAsync(target, ct);
+                return Result.Ok();
+            }, ct);
+            if (guarded.IsFailure) return guarded;
+            await uow.SaveChangesAsync(ct);
+        }
+        else
+        {
+            if (next == MembershipStatus.Suspended && target.Status == MembershipStatus.Removed)
+                return Result.Fail(Errors.Conflict("Removed portal members must be re-invited."));
+            if (target.Status == next) return Result.Ok();
+            target.Status = next;
+            target.TokenVersion++;
+            await memberships.UpdateAsync(target, ct);
+            await uow.SaveChangesAsync(ct);
+        }
+        await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), action,
+            "membership", target.MembershipId.ToString(), "success",
+            reason: next == MembershipStatus.Active ? null : reason.Trim(), ct: ct);
+        return Result.Ok();
+    }
+
     public async Task<Result> SuspendAsync(MembershipContext ctx, Guid membershipId, string reason, CancellationToken ct = default) =>
         await SetStatusAsync(ctx, membershipId, MembershipStatus.Suspended, reason, "membership.suspended", ct);
 
@@ -496,12 +730,40 @@ public sealed class MembershipService(
                 : Result.Ok();
     }
 
-    /// <summary>G06-S1 backfill for orgs created before the Dentist role existed.
-    /// Phase 71 also tops up an existing role to the current ceiling (additive
-    /// only: never removes grants, never adds staff permissions), mirroring
-    /// <see cref="OrganizationService.EnsureDentistRoleAsync"/>. The one-time
-    /// portal-approve data migration repairs deployed data; this lazy path keeps
-    /// a manually recreated/renamed Dentist role from regressing future invites.</summary>
+    /// <summary>Feature 01: lazy backfill of the clinic portal role presets for
+    /// organizations created before the presets existed. Existing roles are never
+    /// widened except the exact legacy seeded Dentist shape (read + orders +
+    /// approve), which migrates to the expanded dentist baseline.</summary>
+    private async Task EnsurePortalRolesAsync(Guid orgId, CancellationToken ct)
+    {
+        var existing = await roles.ListByOrgAsync(orgId, ct);
+        foreach (var preset in PortalRolePresets.All)
+        {
+            var role = existing.FirstOrDefault(r => r.Name == preset.Name);
+            if (role is null)
+            {
+                var created = new OrgRole { OrgId = orgId, Name = preset.Name, CreatedAtUtc = clock.UtcNow };
+                await roles.AddAsync(created, ct);
+                await roles.SetPermissionsAsync(created.RoleId, preset.Permissions, ct);
+                existing.Add(created);
+                continue;
+            }
+            if (preset.Name == OrganizationService.DentistRoleName)
+            {
+                var current = new HashSet<string>(await roles.GetPermissionsAsync(role.RoleId, ct), StringComparer.Ordinal);
+                if (current.SetEquals(PermissionCatalog.LegacyDentistBaseline))
+                {
+                    current.UnionWith(PermissionCatalog.DentistRolePermissions);
+                    await roles.SetPermissionsAsync(role.RoleId, current, ct);
+                }
+            }
+        }
+    }
+
+    /// <summary>Backfill for the built-in Dentist portal role. The expanded
+    /// dentist baseline adds uploads, revision requests and communication; a
+    /// customized role is left untouched and the invite ceiling check decides
+    /// whether it may still be assigned to a clinic user.</summary>
     private async Task<Guid> EnsureDentistRoleAsync(Guid orgId, CancellationToken ct)
     {
         var existing = (await roles.ListByOrgAsync(orgId, ct))
@@ -509,24 +771,19 @@ public sealed class MembershipService(
         if (existing is not null)
         {
             var current = new HashSet<string>(await roles.GetPermissionsAsync(existing.RoleId, ct), StringComparer.Ordinal);
-            // Only a genuine portal role is topped up: a repurposed/staff role
-            // named "Dentist" must not gain portal capabilities. The invite's
-            // ceiling check below rejects assigning such a role to a clinic user.
-            if (PermissionCatalog.IsPortalRole(current)
-                && !PermissionCatalog.PortalCeiling.IsSubsetOf(current))
+            if (current.SetEquals(PermissionCatalog.LegacyDentistBaseline))
             {
-                current.UnionWith(PermissionCatalog.PortalCeiling);
+                current.UnionWith(PermissionCatalog.DentistRolePermissions);
                 await roles.SetPermissionsAsync(existing.RoleId, current, ct);
-                // Save immediately: SetPermissionsAsync deletes the old rows before
-                // the new ones are tracked, and a later invitation failure must not
-                // leave the role without its permissions.
+                // Save immediately: SetPermissionsAsync replaces grant rows and a
+                // later invitation failure must not leave the role without grants.
                 await uow.SaveChangesAsync(ct);
             }
             return existing.RoleId;
         }
         var dentist = new OrgRole { OrgId = orgId, Name = OrganizationService.DentistRoleName, CreatedAtUtc = clock.UtcNow };
         await roles.AddAsync(dentist, ct);
-        await roles.SetPermissionsAsync(dentist.RoleId, PermissionCatalog.PortalCeiling, ct);
+        await roles.SetPermissionsAsync(dentist.RoleId, PermissionCatalog.DentistRolePermissions, ct);
         return dentist.RoleId;
     }
 

@@ -145,14 +145,14 @@ public sealed class DentistPortalScopeTests : IClassFixture<ApiFactory>, IClassF
         var scoped = _factory.CreateClient();
         scoped.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
 
-        // Effective permissions are exactly the ceiling.
+        // Effective permissions are exactly the dentist baseline.
         var effective = await setup.Owner.GetFromJsonAsync<JsonElement>(
             $"/api/v1/memberships/{scopedMembershipId}/effective-permissions");
         var perms = effective.GetProperty("permissions").EnumerateArray()
             .Select(p => p.GetProperty("permission").GetString()!)
             .OrderBy(p => p, StringComparer.Ordinal).ToList();
         Assert.Equal(
-            PermissionCatalog.PortalCeiling.OrderBy(p => p, StringComparer.Ordinal).ToList(), perms);
+            PermissionCatalog.DentistRolePermissions.OrderBy(p => p, StringComparer.Ordinal).ToList(), perms);
 
         // Confinement: authenticated (not 401) but forbidden everywhere outside the portal.
         Assert.Equal(HttpStatusCode.Forbidden,

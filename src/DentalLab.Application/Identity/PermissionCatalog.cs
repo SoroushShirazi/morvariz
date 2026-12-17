@@ -20,7 +20,7 @@ public static class PermissionCatalog
         "scheduling.read", "scheduling.manage", "scheduling.approve", "scheduling.publish",
         "tasks.read", "tasks.create", "tasks.update", "tasks.cancel", "tasks.assign",
         "meetings.read", "meetings.organize", "meetings.cancel", "minutes.approve",
-        "design.read", "design.upload", "design.review", "design.decide", "portal.approve",
+        "design.read", "design.upload", "design.review", "design.decide",
         "messages.internal", "messages.customer",
         "quality.read", "quality.inspect", "quality.override", "quality.export", "capa.manage",
         "inventory.read", "inventory.item.manage", "inventory.receive", "inventory.adjust", "inventory.reserve", "inventory.consume", "inventory.export",
@@ -44,7 +44,9 @@ public static class PermissionCatalog
         "users.read", "users.invite", "users.manage", "users.suspend",
         "roles.manage", "ownership.transfer", "organization.manage", "branches.manage", "users.export",
         "audit.read", "audit.export", "retention.manage", "platform.admin",
-        "portal.read", "portal.orders.create",
+        "portal.read", "portal.orders.create", "portal.files.upload", "portal.revision.request",
+        "portal.communicate", "portal.approve", "portal.profile.manage", "portal.users.manage",
+        "portal.invoices.read", "portal.payments.read",
         "branding.read", "branding.manage",
         "customer-success.read"
     };
@@ -60,16 +62,22 @@ public static class PermissionCatalog
     /// 403 on approve/reject while the UI offers the action.</summary>
     public static readonly IReadOnlySet<string> PortalCeiling = new HashSet<string>(StringComparer.Ordinal)
     {
-        "portal.read", "portal.orders.create", "portal.approve"
+        "portal.read", "portal.orders.create", "portal.files.upload", "portal.revision.request",
+        "portal.communicate", "portal.approve", "portal.profile.manage", "portal.users.manage",
+        "portal.invoices.read", "portal.payments.read"
     };
 
-    /// <summary>Phase 71: the grants the Dentist (clinic-portal) role must always
-    /// carry for the portal UI to remain truthful. The role itself is seeded from
-    /// <see cref="PortalCeiling"/> so it automatically gains future portal
-    /// capabilities; this baseline exists so a ceiling shrink (e.g. dropping
-    /// portal.approve while the collaboration decision action is still offered)
-    /// fails the catalog test instead of silently 403ing live clinic users.</summary>
-    public static readonly IReadOnlySet<string> DentistRolePermissions = new HashSet<string>(StringComparer.Ordinal)
+    /// <summary>Dentist (clinic-portal) baseline: the portal capabilities the
+    /// core clinic workflows require (read, order drafting, uploads, revision
+    /// requests, communication, version approvals). Administrative clinic
+    /// capabilities (profile, team, billing) live in the other presets.</summary>
+    public static readonly IReadOnlySet<string> DentistRolePermissions =
+        PortalRolePresets.Dentist.Permissions;
+
+    /// <summary>Pre-expansion Dentist grant shape, used only to migrate the
+    /// original seeded role to the expanded dentist baseline without widening a
+    /// customized role.</summary>
+    internal static readonly IReadOnlySet<string> LegacyDentistBaseline = new HashSet<string>(StringComparer.Ordinal)
     {
         "portal.read", "portal.orders.create", "portal.approve"
     };
@@ -86,17 +94,16 @@ public static class PermissionCatalog
         return set.Contains("portal.read") && set.All(PortalCeiling.Contains);
     }
 
-    /// <summary>Portal grant coherence: <c>portal.approve</c> requires
-    /// <c>portal.read</c>. The collaboration decision route is gated on
-    /// approve, but the portal UI surfaces it alongside read-gated views;
-    /// a clinic grant carrying approve without read offers an action that
-    /// can never be reached truthfully. Clinic assignment paths
+    /// <summary>Portal grant coherence: every <c>portal.*</c> capability requires
+    /// <c>portal.read</c> (the portal shell, case views and account gate all rely
+    /// on it). In particular <c>portal.approve</c> without read would offer an
+    /// action whose surrounding views are unreachable. Clinic assignment paths
     /// (invite/accept/set-roles/role-edit) reject such sets.</summary>
     public static bool IsValidPortalGrantSet(IEnumerable<string> permissions)
     {
         var set = permissions as IReadOnlySet<string>
             ?? new HashSet<string>(permissions, StringComparer.Ordinal);
-        if (set.Contains("portal.approve") && !set.Contains("portal.read"))
+        if (set.Any(p => p.StartsWith("portal.", StringComparison.Ordinal)) && !set.Contains("portal.read"))
             return false;
         return true;
     }

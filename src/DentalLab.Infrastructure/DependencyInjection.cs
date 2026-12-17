@@ -500,6 +500,9 @@ public static class InfrastructureServices
         services.AddScoped<DentalLab.Application.Enterprise.ClinicAgreementService>();
         services.AddScoped<DentalLab.Application.Enterprise.EnterpriseService>();
     services.AddScoped<DentalLab.Application.Portal.PortalService>();
+    services.AddScoped<DentalLab.Application.Portal.PortalProfileService>();
+    services.AddScoped<DentalLab.Application.Portal.PortalBillingService>();
+    services.AddScoped<DentalLab.Application.Portal.PortalDashboardService>();
         services.AddScoped<TaskSavedViewService>();
         services.AddScoped<CasePreflightService>();
         services.AddScoped<CaseChartService>();

@@ -95,12 +95,12 @@ public static class PortalEndpoints
 
         portal.MapGet("/cases", async (
                 PortalService service, HttpContext http, CancellationToken ct,
-                string? status = null, int page = 1, int pageSize = 50) =>
+                string? status = null, int page = 1, int pageSize = 50, string? q = null, string? sort = null) =>
             {
                 var ctx = Ctx(http);
                 if (ctx is null) return Fail(DomainErrors.AuthenticationFailed(), http);
                 (page, pageSize) = Paged.Of(page, pageSize);
-                var outcome = await service.SearchMyCasesAsync(ctx, status, page, pageSize, ct);
+                var outcome = await service.SearchMyCasesAsync(ctx, status, page, pageSize, q, sort, ct);
                 return outcome.IsSuccess
                     ? Results.Ok(Paged.Of(outcome.Value.Items, outcome.Value.Total, page, pageSize))
                     : Fail(outcome.Error, http);

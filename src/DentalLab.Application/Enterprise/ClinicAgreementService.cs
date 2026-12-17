@@ -49,6 +49,22 @@ public sealed class ClinicAgreementService(
         return Result<IReadOnlyList<ClinicAgreementDetails>>.Ok(rows.Select(a => ToDetails(a, clinic.Name)).ToList());
     }
 
+    /// <summary>Feature 01: clinic-portal read path. Only the caller's own
+    /// server-forced clinic is accepted; staff <c>crm.read</c> is not required
+    /// and never implied.</summary>
+    public async Task<Result<IReadOnlyList<ClinicAgreementDetails>>> ListForPortalAsync(
+        MembershipContext ctx, Guid clinicId, CancellationToken ct = default)
+    {
+        if (!ctx.Has("portal.read") || ctx.PortalClinicId != clinicId)
+            return Result<IReadOnlyList<ClinicAgreementDetails>>.Fail(
+                Errors.Forbidden("Portal access requires a clinic-scoped membership."));
+        var clinic = await clinics.GetAsync(clinicId, ct);
+        if (clinic is null || clinic.OrgId != ctx.OrgId)
+            return Result<IReadOnlyList<ClinicAgreementDetails>>.Fail(Errors.NotFound("clinic", clinicId.ToString()));
+        var rows = await agreements.ListForClinicAsync(ctx.OrgId, clinicId, ct);
+        return Result<IReadOnlyList<ClinicAgreementDetails>>.Ok(rows.Select(a => ToDetails(a, clinic.Name)).ToList());
+    }
+
     public async Task<Result<ClinicAgreementDetails>> CreateAsync(
         MembershipContext ctx, Guid clinicId, string reference,
         DateOnly? validFrom, DateOnly? validTo, string? notes, CancellationToken ct = default)

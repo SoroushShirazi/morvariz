@@ -14,6 +14,13 @@ public interface ICaseStore
         Guid? assignedTo = null, bool onlyUnassigned = false,
         DateOnly? dueFrom = null, DateOnly? dueTo = null,
         CancellationToken ct = default, Guid? branchId = null);
+    /// <summary>Feature 01: clinic-portal search. Always scoped to one clinic,
+    /// matches only case number and patient reference (never internal notes),
+    /// and includes closed cases so the clinic can review its full history.</summary>
+    Task<CasePage> SearchPortalAsync(Guid orgId, Guid clinicId, string? query, string? status,
+        string sort, int page, int pageSize, CancellationToken ct = default);
+    /// <summary>Feature 01: per-status case totals for the clinic dashboard.</summary>
+    Task<Dictionary<string, int>> CountByStatusForClinicAsync(Guid orgId, Guid clinicId, CancellationToken ct = default);
     Task<int> CountForNumberPrefixAsync(Guid orgId, string prefix, CancellationToken ct = default);
     Task<bool> NumberExistsAsync(Guid orgId, string caseNumber, CancellationToken ct = default);
     Task<List<Case>> ListOpenByClinicPatientAsync(Guid orgId, Guid clinicId, string patientRef,

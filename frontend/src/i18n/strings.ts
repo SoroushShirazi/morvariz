@@ -12877,6 +12877,13 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   perm_portal_read: 'مشاهدهٔ پورتال کلینیک',
 
   perm_portal_orders_create: 'ایجاد سفارش در پورتال',
+  perm_portal_files_upload: 'بارگذاری فایل در پورتال کلینیک',
+  perm_portal_revision_request: 'درخواست بازنگری در پورتال کلینیک',
+  perm_portal_communicate: 'ارتباط با آزمایشگاه از طریق پورتال',
+  perm_portal_profile_manage: 'ویرایش پروفایل و مخاطبان کلینیک',
+  perm_portal_users_manage: 'مدیریت کاربران پورتال کلینیک',
+  perm_portal_invoices_read: 'مشاهده فاکتورهای کلینیک',
+  perm_portal_payments_read: 'مشاهده وضعیت پرداخت‌ها',
 
   perm_branding_read: 'مشاهدهٔ برندسازی',
 
@@ -23320,6 +23327,13 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   perm_portal_read: 'View clinic portal',
 
   perm_portal_orders_create: 'Create portal orders',
+  perm_portal_files_upload: 'Upload clinic portal files',
+  perm_portal_revision_request: 'Request revisions in clinic portal',
+  perm_portal_communicate: 'Communicate with the lab via portal',
+  perm_portal_profile_manage: 'Edit clinic profile and contacts',
+  perm_portal_users_manage: 'Manage clinic portal users',
+  perm_portal_invoices_read: 'View clinic invoices',
+  perm_portal_payments_read: 'View payment status',
 
   perm_branding_read: 'View branding',
 
@@ -33765,6 +33779,13 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   perm_portal_read: 'عرض بوابة طبيب الأسنان',
 
   perm_portal_orders_create: 'إنشاء طلبات البوابة',
+  perm_portal_files_upload: 'رفع ملفات بوابة العيادة',
+  perm_portal_revision_request: 'طلب مراجعات في بوابة العيادة',
+  perm_portal_communicate: 'التواصل مع المختبر عبر البوابة',
+  perm_portal_profile_manage: 'تعديل ملف العيادة وجهات الاتصال',
+  perm_portal_users_manage: 'إدارة مستخدمي بوابة العيادة',
+  perm_portal_invoices_read: 'عرض فواتير العيادة',
+  perm_portal_payments_read: 'عرض حالة المدفوعات',
 
   perm_branding_read: 'عرض العلامة التجارية',
 
@@ -44206,6 +44227,13 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   perm_portal_read: 'Zahnarzt-Portal ansehen',
 
   perm_portal_orders_create: 'Portalbestellungen anlegen',
+  perm_portal_files_upload: 'Dateien im Zahnarzt-Portal hochladen',
+  perm_portal_revision_request: 'Überarbeitungen im Portal anfordern',
+  perm_portal_communicate: 'Über das Portal mit dem Labor kommunizieren',
+  perm_portal_profile_manage: 'Klinikprofil und Kontakte bearbeiten',
+  perm_portal_users_manage: 'Portalbenutzer der Klinik verwalten',
+  perm_portal_invoices_read: 'Klinikrechnungen anzeigen',
+  perm_portal_payments_read: 'Zahlungsstatus anzeigen',
 
   perm_branding_read: 'Branding ansehen',
 
@@ -54789,6 +54817,13 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
   perm_portal_read: 'Посмотреть портал клиники',
 
   perm_portal_orders_create: 'Создание заказов на портале',
+  perm_portal_files_upload: 'Загрузка файлов в портале клиники',
+  perm_portal_revision_request: 'Запрос исправлений в портале клиники',
+  perm_portal_communicate: 'Связь с лабораторией через портал',
+  perm_portal_profile_manage: 'Редактирование профиля и контактов клиники',
+  perm_portal_users_manage: 'Управление пользователями портала клиники',
+  perm_portal_invoices_read: 'Просмотр счетов клиники',
+  perm_portal_payments_read: 'Просмотр статуса платежей',
 
   perm_branding_read: 'Посмотреть брендинг',
 

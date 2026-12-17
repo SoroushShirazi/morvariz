@@ -540,6 +540,7 @@ app.MapCases();
 app.MapCasePresentation();
 app.MapProductionVisualization();
 app.MapPortal();
+app.MapPortalAccount();
 app.MapPortalTracking();
 app.MapPortalCollaboration();
 app.MapBranding();

@@ -56,9 +56,11 @@ public sealed class OrganizationService(
 
     /// <summary>Seeded roles whose names are load-bearing invariants (backend
     /// lookups and portal guarantees depend on them). They cannot be renamed
-    /// or deleted through the roles API.</summary>
+    /// or deleted through the roles API. Clinic portal presets are included so
+    /// their permission sets cannot be silently repurposed.</summary>
     public static bool IsBuiltInRoleName(string name) =>
-        name is AdministratorRoleName or MemberRoleName or DentistRoleName;
+        name is AdministratorRoleName or MemberRoleName or DentistRoleName
+        || PortalRolePresets.BuiltInNames.Contains(name, StringComparer.Ordinal);
 
     public async Task<Result<Guid>> CreateAsync(
         Guid userId, string legalName, string timeZone, CancellationToken ct = default)
@@ -87,14 +89,21 @@ public sealed class OrganizationService(
 
         var admin = new OrgRole { OrgId = org.OrgId, Name = AdministratorRoleName, CreatedAtUtc = clock.UtcNow };
         var member = new OrgRole { OrgId = org.OrgId, Name = MemberRoleName, CreatedAtUtc = clock.UtcNow };
-        var dentist = new OrgRole { OrgId = org.OrgId, Name = DentistRoleName, CreatedAtUtc = clock.UtcNow };
         await roles.AddAsync(admin, ct);
         await roles.AddAsync(member, ct);
-        await roles.AddAsync(dentist, ct);
         await roles.SetPermissionsAsync(admin.RoleId, AdministratorPermissions, ct);
         await roles.SetPermissionsAsync(member.RoleId, MemberPermissions, ct);
-        await roles.SetPermissionsAsync(dentist.RoleId, PermissionCatalog.PortalCeiling, ct);
         await roles.SetMemberRolesAsync(owner.MembershipId, [admin.RoleId], ct);
+
+        // Built-in clinic portal presets: Owner, Administrator, Dentist,
+        // Coordinator, Billing, Read-only. Materializing them per org keeps
+        // invitations and the portal team screen on the ordinary OrgRole path.
+        foreach (var preset in PortalRolePresets.All)
+        {
+            var role = new OrgRole { OrgId = org.OrgId, Name = preset.Name, CreatedAtUtc = clock.UtcNow };
+            await roles.AddAsync(role, ct);
+            await roles.SetPermissionsAsync(role.RoleId, preset.Permissions, ct);
+        }
 
         await uow.SaveChangesAsync(ct);
         await audit.WriteAsync(org.OrgId, "user", userId.ToString(), "organization.created",
@@ -111,25 +120,41 @@ public sealed class OrganizationService(
     /// ceiling check then rejects assigning it to a clinic membership.</summary>
     public async Task<Result<Guid>> EnsureDentistRoleAsync(Guid orgId, CancellationToken ct = default)
     {
-        var existing = (await roles.ListByOrgAsync(orgId, ct))
-            .FirstOrDefault(r => r.Name == DentistRoleName);
-        if (existing is not null)
+        await EnsurePortalRolesAsync(orgId, ct);
+        var role = (await roles.ListByOrgAsync(orgId, ct))
+            .FirstOrDefault(r => r.Name == DentistRoleName)
+            ?? throw new InvalidOperationException("Portal role presets could not be ensured.");
+        return Result<Guid>.Ok(role.RoleId);
+    }
+
+    /// <summary>Idempotent backfill of the built-in clinic portal presets for
+    /// organizations created before Feature 01. A legacy seeded Dentist role
+    /// (exactly the old three-permission baseline) is migrated to the expanded
+    /// dentist baseline; any customized role is left untouched.</summary>
+    public async Task EnsurePortalRolesAsync(Guid orgId, CancellationToken ct = default)
+    {
+        var existing = await roles.ListByOrgAsync(orgId, ct);
+        foreach (var preset in PortalRolePresets.All)
         {
-            var current = new HashSet<string>(await roles.GetPermissionsAsync(existing.RoleId, ct), StringComparer.Ordinal);
-            // Top up only a genuine portal role: never widen a repurposed or
-            // staff role that happens to carry the name "Dentist".
-            if (PermissionCatalog.IsPortalRole(current)
-                && !PermissionCatalog.PortalCeiling.IsSubsetOf(current))
+            var role = existing.FirstOrDefault(r => r.Name == preset.Name);
+            if (role is null)
             {
-                current.UnionWith(PermissionCatalog.PortalCeiling);
-                await roles.SetPermissionsAsync(existing.RoleId, current, ct);
+                var created = new OrgRole { OrgId = orgId, Name = preset.Name, CreatedAtUtc = clock.UtcNow };
+                await roles.AddAsync(created, ct);
+                await roles.SetPermissionsAsync(created.RoleId, preset.Permissions, ct);
+                existing.Add(created);
+                continue;
             }
-            return Result<Guid>.Ok(existing.RoleId);
+            if (preset.Name == DentistRoleName)
+            {
+                var current = new HashSet<string>(await roles.GetPermissionsAsync(role.RoleId, ct), StringComparer.Ordinal);
+                if (current.SetEquals(PermissionCatalog.LegacyDentistBaseline))
+                {
+                    current.UnionWith(PermissionCatalog.DentistRolePermissions);
+                    await roles.SetPermissionsAsync(role.RoleId, current, ct);
+                }
+            }
         }
-        var dentist = new OrgRole { OrgId = orgId, Name = DentistRoleName, CreatedAtUtc = clock.UtcNow };
-        await roles.AddAsync(dentist, ct);
-        await roles.SetPermissionsAsync(dentist.RoleId, PermissionCatalog.PortalCeiling, ct);
-        return Result<Guid>.Ok(dentist.RoleId);
     }
 
     public async Task<Result> TransferOwnershipAsync(

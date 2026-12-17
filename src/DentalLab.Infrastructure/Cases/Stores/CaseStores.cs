@@ -51,6 +51,40 @@ public sealed class CaseStore(OperationsDbContext db) : ICaseStore
         return new CasePage(items, total);
     }
 
+    public async Task<CasePage> SearchPortalAsync(Guid orgId, Guid clinicId, string? query, string? status,
+        string sort, int page, int pageSize, CancellationToken ct = default)
+    {
+        var q = db.Cases.IgnoreQueryFilters().AsNoTracking()
+            .Where(c => c.OrgId == orgId && c.ClinicId == clinicId);
+        if (!string.IsNullOrWhiteSpace(status) && Enum.TryParse<CaseStatus>(status, ignoreCase: true, out var st))
+            q = q.Where(c => c.Status == st);
+        if (!string.IsNullOrWhiteSpace(query))
+        {
+            var term = query.Trim();
+            q = q.Where(c => c.CaseNumber.Contains(term) || c.PatientRef.Contains(term));
+        }
+        var total = await q.CountAsync(ct);
+        q = sort switch
+        {
+            "due" => q.OrderByDescending(c => c.Priority).ThenBy(c => c.DueDate == null).ThenBy(c => c.DueDate).ThenByDescending(c => c.CreatedAtUtc),
+            "number" => q.OrderBy(c => c.CaseNumber),
+            _ => q.OrderByDescending(c => c.CreatedAtUtc),
+        };
+        var items = await q.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(ct);
+        return new CasePage(items, total);
+    }
+
+    public async Task<Dictionary<string, int>> CountByStatusForClinicAsync(
+        Guid orgId, Guid clinicId, CancellationToken ct = default)
+    {
+        var rows = await db.Cases.IgnoreQueryFilters().AsNoTracking()
+            .Where(c => c.OrgId == orgId && c.ClinicId == clinicId)
+            .GroupBy(c => c.Status)
+            .Select(g => new { Status = g.Key, Count = g.Count() })
+            .ToListAsync(ct);
+        return rows.ToDictionary(r => r.Status.ToString(), r => r.Count, StringComparer.Ordinal);
+    }
+
     public Task<int> CountForNumberPrefixAsync(Guid orgId, string prefix, CancellationToken ct = default) =>
         db.Cases.IgnoreQueryFilters().CountAsync(c => c.OrgId == orgId && c.CaseNumber.StartsWith(prefix), ct);
 
