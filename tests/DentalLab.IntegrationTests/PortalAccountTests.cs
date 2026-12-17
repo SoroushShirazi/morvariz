@@ -6,6 +6,8 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using DentalLab.Application.Identity;
+using DentalLab.Domain.Files;
+using DentalLab.Infrastructure.Persistence;
 using DentalLab.Infrastructure.Processing;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -521,6 +523,11 @@ public sealed class PortalAccountTests : IClassFixture<ApiFactory>, IClassFixtur
         // Status filters: Draft is never a valid portal filter; PartiallyPaid matches.
         var badFilter = await clinicOwner.GetAsync("/api/v1/portal/invoices?status=Draft");
         Assert.True(badFilter.StatusCode is HttpStatusCode.BadRequest or HttpStatusCode.UnprocessableEntity);
+        // Outstanding filter matches Issued + PartiallyPaid only.
+        var outstanding = await clinicOwner.GetFromJsonAsync<JsonElement>("/api/v1/portal/invoices?status=outstanding");
+        Assert.Equal(1, outstanding.GetProperty("total").GetInt32());
+        Assert.Equal(invoiceA, outstanding.GetProperty("items").EnumerateArray().Single().GetProperty("invoiceId").GetGuid());
+
         var partial = await clinicOwner.GetFromJsonAsync<JsonElement>("/api/v1/portal/invoices?status=PartiallyPaid");
         Assert.Equal(1, partial.GetProperty("total").GetInt32());
 
@@ -554,15 +561,41 @@ public sealed class PortalAccountTests : IClassFixture<ApiFactory>, IClassFixtur
 
         // Dashboard: real status counts, pending approvals, currency-grouped balance and recent communication.
         await CreateDraftCaseAsync(s.Owner, s.OrgId, s.ClinicA, "BILL-DRAFT2");
+        // Seed one portal-visible laboratory asset with no clinic decision for its exact version.
+        var pendingAssetId = Guid.NewGuid();
+        using (var seedScope = _factory.Services.CreateScope())
+        {
+            var db = seedScope.ServiceProvider.GetRequiredService<OperationsDbContext>();
+            db.DigitalAssets.Add(new DigitalAsset
+            {
+                AssetId = pendingAssetId, OrgId = s.OrgId, FileName = "design-v1.stl",
+                ContentType = "model/stl", SizeBytes = 128, Sha256 = new string('a', 64),
+                StorageKey = $"{s.OrgId:N}/pending-test.stl", UploadedByMembershipId = Guid.NewGuid(),
+                CreatedAtUtc = DateTimeOffset.UtcNow, Version = 1
+            });
+            db.CaseAssetLinks.Add(new CaseAssetLink
+            {
+                CaseAssetLinkId = Guid.NewGuid(), OrgId = s.OrgId, CaseId = caseA,
+                AssetId = pendingAssetId, PortalVisible = true, CreatedAtUtc = DateTimeOffset.UtcNow,
+                CreatedByMembershipId = Guid.NewGuid()
+            });
+            await db.SaveChangesAsync();
+        }
         var clinicNote = await clinicOwner.PostAsJsonAsync($"/api/v1/portal/cases/{caseA}/notes",
             new { body = "Clinic dashboard recent message check" });
         Assert.Equal(HttpStatusCode.Created, clinicNote.StatusCode);
+        var pending = await clinicOwner.GetFromJsonAsync<JsonElement>("/api/v1/portal/approvals/pending");
+        var pendingItem = Assert.Single(pending.EnumerateArray());
+        Assert.Equal("design-v1.stl", pendingItem.GetProperty("fileName").GetString());
+        Assert.Equal(1, pendingItem.GetProperty("assetVersion").GetInt32());
+        Assert.Equal(caseA, pendingItem.GetProperty("caseId").GetGuid());
+        Assert.Equal(0, (await clinicOwner.GetFromJsonAsync<JsonElement>("/api/v1/portal/shipments")).GetArrayLength());
         var dash = await clinicOwner.GetFromJsonAsync<JsonElement>("/api/v1/portal/dashboard");
         Assert.Equal(1, dash.GetProperty("awaitingClinicAction").GetInt32());
         Assert.Equal(2, dash.GetProperty("activeCases").GetInt32());
         Assert.Equal(2, dash.GetProperty("inProduction").GetInt32());
         Assert.Equal(0, dash.GetProperty("completedCases").GetInt32());
-        Assert.Equal(0, dash.GetProperty("pendingApprovals").GetInt32());
+        Assert.Equal(1, dash.GetProperty("pendingApprovals").GetInt32());
         Assert.Equal(1, dash.GetProperty("outstandingInvoiceCount").GetInt32());
         var usd = Assert.Single(dash.GetProperty("outstandingByCurrency").EnumerateArray());
         Assert.Equal("USD", usd.GetProperty("currency").GetString());
@@ -572,6 +605,9 @@ public sealed class PortalAccountTests : IClassFixture<ApiFactory>, IClassFixtur
         Assert.Equal("Clinic dashboard recent message check", recent.GetProperty("preview").GetString());
         Assert.True(recent.GetProperty("isMine").GetBoolean());
         Assert.Equal(caseA, recent.GetProperty("caseId").GetGuid());
+        // Clinic B's billing member must not see clinic A's pending approvals.
+        var pendingB = await billingB.GetFromJsonAsync<JsonElement>("/api/v1/portal/approvals/pending");
+        Assert.Equal(0, pendingB.GetArrayLength());
     }
 
     [Fact]
@@ -580,6 +616,7 @@ public sealed class PortalAccountTests : IClassFixture<ApiFactory>, IClassFixtur
         var s = await SetupAsync("q1");
         await CreateDraftCaseAsync(s.Owner, s.OrgId, s.ClinicA, "PAT-ALPHA", "internal-secret-note");
         await CreateDraftCaseAsync(s.Owner, s.OrgId, s.ClinicA, "PAT-BETA", "another internal note");
+        await CreateAcceptedCaseAsync(s.Owner, s.OrgId, s.ClinicA, "PAT-ACTIVE");
         await CreateDraftCaseAsync(s.Owner, s.OrgId, s.ClinicB, "PAT-GAMMA", "clinic b note");
 
         var ownerEmail = "searchowner@q1.test";
@@ -587,9 +624,16 @@ public sealed class PortalAccountTests : IClassFixture<ApiFactory>, IClassFixtur
         var clinicOwner = await LoginClientAsync(ownerEmail, Pw, s.OrgId);
 
         var all = await clinicOwner.GetFromJsonAsync<JsonElement>("/api/v1/portal/cases");
-        Assert.Equal(2, all.GetProperty("total").GetInt32());
+        Assert.Equal(3, all.GetProperty("total").GetInt32());
         Assert.DoesNotContain(all.GetProperty("items").EnumerateArray(),
             c => c.GetProperty("patientRef").GetString() == "PAT-GAMMA");
+        var activeBucket = await clinicOwner.GetFromJsonAsync<JsonElement>("/api/v1/portal/cases?bucket=active");
+        var activeItem = Assert.Single(activeBucket.GetProperty("items").EnumerateArray());
+        Assert.Equal("PAT-ACTIVE", activeItem.GetProperty("patientRef").GetString());
+        var badBucket = await clinicOwner.GetAsync("/api/v1/portal/cases?bucket=unknown");
+        Assert.True(badBucket.StatusCode is HttpStatusCode.BadRequest or HttpStatusCode.UnprocessableEntity);
+        var conflicting = await clinicOwner.GetAsync("/api/v1/portal/cases?bucket=active&status=Draft");
+        Assert.True(conflicting.StatusCode is HttpStatusCode.BadRequest or HttpStatusCode.UnprocessableEntity);
 
         var alpha = await clinicOwner.GetFromJsonAsync<JsonElement>("/api/v1/portal/cases?q=ALPHA");
         var alphaItem = Assert.Single(alpha.GetProperty("items").EnumerateArray());
@@ -600,7 +644,7 @@ public sealed class PortalAccountTests : IClassFixture<ApiFactory>, IClassFixtur
         Assert.Equal(0, noteProbe.GetProperty("total").GetInt32());
 
         var byNumber = await clinicOwner.GetFromJsonAsync<JsonElement>("/api/v1/portal/cases?sort=number");
-        Assert.Equal(2, byNumber.GetProperty("items").GetArrayLength());
+        Assert.Equal(3, byNumber.GetProperty("items").GetArrayLength());
         var badSort = await clinicOwner.GetAsync("/api/v1/portal/cases?sort=bogus");
         Assert.True(badSort.StatusCode is HttpStatusCode.BadRequest or HttpStatusCode.UnprocessableEntity);
         var tooLong = await clinicOwner.GetAsync($"/api/v1/portal/cases?q={new string('a', 101)}");

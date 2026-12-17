@@ -6,6 +6,7 @@
 // written here.
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type MouseEvent } from 'react';
+import { useSearchParams } from 'react-router';
 import { api, ApiError, apiDownload } from '../api/client';
 import { useCaseTrackingStream } from '../components/useCaseTrackingStream';
 import { resolvePortalCanApprove } from './portalApprovalAccess';
@@ -113,7 +114,14 @@ export function PortalCollaborationSection({
   caseId: string; canWrite: boolean; refreshKey: number; onChanged?: () => void;
 }) {
   const { t } = useLang();
-  const [tab, setTab] = useState<Tab>('discussions');
+  const [searchParams] = useSearchParams();
+  const initialTab = searchParams.get('tab');
+  const [tab, setTab] = useState<Tab>(
+    initialTab === 'files' || initialTab === 'requests' || initialTab === 'annotations'
+      || initialTab === 'approvals' || initialTab === 'history'
+      ? initialTab
+      : 'discussions',
+  );
   const [pulse, setPulse] = useState(false);
   const [globalError, setGlobalError] = useState<unknown>(null);
 

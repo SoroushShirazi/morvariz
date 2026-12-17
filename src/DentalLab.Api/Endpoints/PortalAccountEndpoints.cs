@@ -174,6 +174,26 @@ public static class PortalAccountEndpoints
             .WithName("PortalSetContactStatus").RequireAuthorization("perm:portal.profile.manage");
 
         // ---------- clinic team ----------
+        portal.MapGet("/approvals/pending", async (
+                PortalApprovalService service, HttpContext http, CancellationToken ct) =>
+            {
+                var ctx = Ctx(http);
+                if (ctx is null) return Fail(DomainErrors.AuthenticationFailed(), http);
+                var outcome = await service.ListPendingAsync(ctx, ct);
+                return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
+            })
+            .WithName("PortalPendingApprovals").RequireAuthorization("perm:portal.read");
+
+        portal.MapGet("/shipments", async (
+                PortalDeliveryService service, HttpContext http, CancellationToken ct) =>
+            {
+                var ctx = Ctx(http);
+                if (ctx is null) return Fail(DomainErrors.AuthenticationFailed(), http);
+                var outcome = await service.ListShipmentsAsync(ctx, ct);
+                return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
+            })
+            .WithName("PortalShipments").RequireAuthorization("perm:portal.read");
+
         portal.MapGet("/notification-preferences", async (
                 PortalNotificationPreferenceService service, HttpContext http, CancellationToken ct) =>
             {

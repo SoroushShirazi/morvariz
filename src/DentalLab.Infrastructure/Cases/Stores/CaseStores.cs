@@ -52,12 +52,14 @@ public sealed class CaseStore(OperationsDbContext db) : ICaseStore
     }
 
     public async Task<CasePage> SearchPortalAsync(Guid orgId, Guid clinicId, string? query, string? status,
-        string sort, int page, int pageSize, CancellationToken ct = default)
+        string sort, int page, int pageSize, CancellationToken ct = default, string? bucket = null)
     {
         var q = db.Cases.IgnoreQueryFilters().AsNoTracking()
             .Where(c => c.OrgId == orgId && c.ClinicId == clinicId);
         if (!string.IsNullOrWhiteSpace(status) && Enum.TryParse<CaseStatus>(status, ignoreCase: true, out var st))
             q = q.Where(c => c.Status == st);
+        if (string.Equals(bucket, "active", StringComparison.OrdinalIgnoreCase))
+            q = q.Where(c => c.Status == CaseStatus.Submitted || c.Status == CaseStatus.Accepted);
         if (!string.IsNullOrWhiteSpace(query))
         {
             var term = query.Trim();

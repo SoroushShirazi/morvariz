@@ -74,7 +74,7 @@ export function PortalInvoicesPage() {
   const canRead = perms.ready && perms.can('portal.invoices.read');
   const [params] = useSearchParams();
   const caseId = params.get('caseId') ?? '';
-  const [status, setStatus] = useState('');
+  const [status, setStatus] = useState(params.get('status') ?? '');
   const [page, setPage] = useState(1);
   const [openId, setOpenId] = useState<string | null>(null);
 
@@ -126,6 +126,7 @@ export function PortalInvoicesPage() {
                 onChange={(e) => { setStatus(e.target.value); setPage(1); setOpenId(null); }}
               >
                 <option value="">{t.all}</option>
+                <option value="outstanding">{t.pDashOutstanding}</option>
                 {STATUSES.map((s) => (
                   <option key={s} value={s}><StatusText code={s} /></option>
                 ))}

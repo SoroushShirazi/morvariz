@@ -308,6 +308,7 @@ public sealed class DentistPortalTests : IClassFixture<ApiFactory>, IClassFixtur
         var listed = list.EnumerateArray().Single();
         Assert.Equal(assetId, listed.GetProperty("assetId").GetGuid());
         Assert.Equal("scan.png", listed.GetProperty("fileName").GetString());
+        Assert.Equal(1, listed.GetProperty("version").GetInt32());
         Assert.False(listed.TryGetProperty("uploadedByMembershipId", out _), "portal must not leak uploader identity");
         Assert.False(listed.TryGetProperty("storageKey", out _), "portal must not leak storage keys");
 

@@ -18,7 +18,7 @@ public interface ICaseStore
     /// matches only case number and patient reference (never internal notes),
     /// and includes closed cases so the clinic can review its full history.</summary>
     Task<CasePage> SearchPortalAsync(Guid orgId, Guid clinicId, string? query, string? status,
-        string sort, int page, int pageSize, CancellationToken ct = default);
+        string sort, int page, int pageSize, CancellationToken ct = default, string? bucket = null);
     /// <summary>Feature 01: per-status case totals for the clinic dashboard.</summary>
     Task<Dictionary<string, int>> CountByStatusForClinicAsync(Guid orgId, Guid clinicId, CancellationToken ct = default);
     Task<int> CountForNumberPrefixAsync(Guid orgId, string prefix, CancellationToken ct = default);

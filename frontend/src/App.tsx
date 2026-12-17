@@ -166,6 +166,8 @@ const PortalOrderPage = page(() => import('./pages/PortalOrder'), 'PortalOrderPa
 const PortalTeamPage = page(() => import('./pages/PortalTeam'), 'PortalTeamPage');
 const PortalProfilePage = page(() => import('./pages/PortalProfile'), 'PortalProfilePage');
 const PortalInvoicesPage = page(() => import('./pages/PortalInvoices'), 'PortalInvoicesPage');
+const PortalApprovalsPage = page(() => import('./pages/PortalApprovals'), 'PortalApprovalsPage');
+const PortalShipmentsPage = page(() => import('./pages/PortalShipments'), 'PortalShipmentsPage');
 
 const CopilotPage = page(() => import('./pages/Copilot'), 'CopilotPage');
 const IntakePage = page(() => import('./pages/Intake'), 'IntakePage');
@@ -234,6 +236,8 @@ export function App() {
                     <Route path="team" element={<PortalTeamPage />} />
                     <Route path="profile" element={<PortalProfilePage />} />
                     <Route path="invoices" element={<PortalInvoicesPage />} />
+                    <Route path="approvals" element={<PortalApprovalsPage />} />
+                    <Route path="shipments" element={<PortalShipmentsPage />} />
                     <Route path="cases/:caseId" element={<PortalCasePage />} />
                     <Route
                       path="cases/:caseId/presentation"

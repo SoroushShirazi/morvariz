@@ -46,10 +46,10 @@ public sealed class PortalBillingService(
     IClinicStore clinics,
     ICustomerAccountStore customerAccounts)
 {
-    private static readonly HashSet<string> PortalStatuses = new(StringComparer.Ordinal)
+    private static readonly HashSet<string> PortalStatuses = new(StringComparer.OrdinalIgnoreCase)
     {
         nameof(InvoiceStatus.Issued), nameof(InvoiceStatus.PartiallyPaid),
-        nameof(InvoiceStatus.Paid), nameof(InvoiceStatus.Cancelled)
+        nameof(InvoiceStatus.Paid), nameof(InvoiceStatus.Cancelled), "outstanding"
     };
 
     private async Task<Result<Guid>> AuthorizeAsync(

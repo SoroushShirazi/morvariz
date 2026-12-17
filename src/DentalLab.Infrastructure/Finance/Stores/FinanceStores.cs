@@ -39,7 +39,13 @@ public sealed class InvoiceStore(OperationsDbContext db) : IInvoiceStore
         var query = db.Invoices.IgnoreQueryFilters().AsNoTracking()
             .Where(i => i.OrgId == orgId && i.ClinicId == clinicId && i.Status != InvoiceStatus.Draft);
         if (caseId.HasValue) query = query.Where(i => i.CaseId == caseId.Value);
-        if (status is not null) query = query.Where(i => i.Status.ToString() == status);
+        if (status is not null)
+        {
+            if (string.Equals(status, "outstanding", StringComparison.OrdinalIgnoreCase))
+                query = query.Where(i => i.Status == InvoiceStatus.Issued || i.Status == InvoiceStatus.PartiallyPaid);
+            else
+                query = query.Where(i => i.Status.ToString() == status);
+        }
         var total = await query.CountAsync(ct);
         var items = await query.OrderByDescending(i => i.IssuedAtUtc ?? i.CreatedAtUtc)
             .ThenByDescending(i => i.CreatedAtUtc)

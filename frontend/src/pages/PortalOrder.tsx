@@ -51,6 +51,7 @@ interface PortalDraftFile {
   fileName: string;
   contentType: string;
   sizeBytes: number;
+  version?: number;
 }
 
 /** Horizontal step rail: numbered circles over a progress track. Circles sit
@@ -509,6 +510,11 @@ export function PortalOrderPage() {
                             <span className="tnum shrink-0 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 text-[0.625rem] font-bold st-mute">
                               {fileExt(f.fileName)}
                             </span>
+                            {typeof f.version === 'number' ? (
+                              <span className="tnum shrink-0 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg-deep)] px-1.5 py-0.5 text-[0.625rem] font-bold text-[var(--ink)]">
+                                v{f.version}
+                              </span>
+                            ) : null}
                           </span>
                         </span>
                         <PrimaryButton

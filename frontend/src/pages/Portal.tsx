@@ -72,6 +72,7 @@ interface PortalFile {
   fileName: string;
   contentType: string;
   sizeBytes: number;
+  version?: number;
   createdAtUtc: string;
 }
 
@@ -217,9 +218,12 @@ export function PortalShell() {
   // Persistent clinic identity from the server-forced scope (one cheap call;
   // every row carries the same clinic). No switcher: switching is unsupported.
   const ctx = useApi<{ items: PortalCase[]; total: number }>('/portal/cases?page=1&pageSize=1');
+  const me = useApi<{ userName: string; email: string }>('/me/overview');
   const clinicName = ctx.data?.items[0]?.clinicName;
   const displayName = brand?.displayName?.trim() || t.portal;
   const initial = (brand?.shortName?.trim() || displayName).trim().charAt(0).toUpperCase();
+  const userLabel = me.data?.userName?.trim() || me.data?.email?.trim() || '';
+  const userInitial = (userLabel || '?').trim().charAt(0).toUpperCase();
   const topLevel = pathname === '/portal' || pathname === '/portal/'
     || pathname === '/portal/invoices' || pathname === '/portal/team' || pathname === '/portal/profile';
   const showTabs = topLevel;
@@ -229,6 +233,20 @@ export function PortalShell() {
     { to: '/portal/team', label: t.pNavTeam, show: canTeam },
     { to: '/portal/profile', label: t.pNavProfile, show: true },
   ].filter((item) => item.show);
+  const crumbs: { to?: string; label: string }[] = [];
+  if (pathname !== '/portal' && pathname !== '/portal/') {
+    crumbs.push({ to: '/portal', label: t.portal });
+    if (pathname.startsWith('/portal/order')) crumbs.push({ label: t.pOrderNew });
+    else if (pathname.startsWith('/portal/team')) crumbs.push({ label: t.pNavTeam });
+    else if (pathname.startsWith('/portal/profile')) crumbs.push({ label: t.pNavProfile });
+    else if (pathname.startsWith('/portal/invoices')) crumbs.push({ label: t.pNavInvoices });
+    else if (pathname.startsWith('/portal/approvals')) crumbs.push({ label: t.pDashPendingApprovals });
+    else if (pathname.startsWith('/portal/shipments')) crumbs.push({ label: t.shipments });
+    else if (pathname.startsWith('/portal/cases/')) {
+      crumbs.push({ to: '/portal', label: t.pMyCases });
+      crumbs.push({ label: t.pInvCase });
+    }
+  }
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-4xl flex-col gap-3 px-3 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-[max(0.5rem,env(safe-area-inset-top))] sm:gap-4 sm:px-4 md:pb-4">
       <header className="sticky top-0 z-[var(--z-sticky)] -mx-3 flex min-h-[56px] items-center justify-between gap-2 border-b border-[var(--border)]/70 bg-[var(--bg)] px-3 py-2 sm:-mx-4 sm:px-4 md:static md:mx-0 md:rounded-[var(--r-lg)] md:border md:border-[var(--border)] md:bg-[var(--surface)] md:px-4 md:shadow-[var(--shadow-1)]">
@@ -267,7 +285,17 @@ export function PortalShell() {
             );
           })}
         </nav>
-        <span className="flex shrink-0 items-center gap-2">
+        <span className="flex shrink-0 items-center gap-1.5">
+          <Link
+            to="/portal/profile"
+            className="hidden min-h-[44px] max-w-[220px] items-center gap-2 rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-semibold lg:inline-flex"
+            title={userLabel || t.pNavProfile}
+          >
+            <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)]">
+              {userInitial}
+            </span>
+            <span className="min-w-0 truncate">{userLabel || t.pNavProfile}</span>
+          </Link>
           <PortalUpdates />
           <SecondaryButton
             type="button"
@@ -278,6 +306,24 @@ export function PortalShell() {
         </span>
       </header>
       <main className={`min-w-0 flex-1 ${showTabs ? 'pb-20 md:pb-0' : ''}`}>
+        {crumbs.length > 0 ? (
+          <nav aria-label={t.pBreadcrumb} className="mb-2">
+            <ol className="flex flex-wrap items-center gap-1 text-xs st-mute">
+              {crumbs.map((c, i) => (
+                <li key={`${c.label}-${i}`} className="inline-flex items-center gap-1">
+                  {i > 0 ? <ChevronRight aria-hidden className="h-3 w-3 rtl:rotate-180" /> : null}
+                  {c.to ? (
+                    <Link to={c.to} className="inline-flex min-h-[32px] items-center underline-offset-4 hover:underline">
+                      {c.label}
+                    </Link>
+                  ) : (
+                    <span aria-current="page" className="font-semibold text-[var(--ink)]">{c.label}</span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        ) : null}
         {brand?.welcomeText ? (
           <p className="mb-3 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm st-mute">
             {brand.welcomeText}
@@ -403,6 +449,7 @@ export function PortalCasesPage() {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const status = params.get('status') ?? '';
+  const bucket = params.get('bucket') ?? '';
   const query = (params.get('q') ?? '').trim();
   const sort = params.get('sort') ?? 'due';
   const page = Math.max(1, Number(params.get('page') ?? '1') || 1);
@@ -414,6 +461,7 @@ export function PortalCasesPage() {
   const dash = useApi<PortalDashboard>('/portal/dashboard');
   const listQuery = new URLSearchParams({ page: String(page), pageSize: '25' });
   if (status) listQuery.set('status', status);
+  if (bucket) listQuery.set('bucket', bucket);
   if (query) listQuery.set('q', query);
   if (sort) listQuery.set('sort', sort);
   const list = useApi<{ items: PortalCase[]; total: number }>(`/portal/cases?${listQuery.toString()}`);
@@ -429,13 +477,15 @@ export function PortalCasesPage() {
   const done = items.filter((c) => c.status === 'Completed');
   const pages = Math.max(1, Math.ceil((list.data?.total ?? 0) / 25));
 
-  function updateParams(next: { status?: string; q?: string; sort?: string; page?: number }) {
+  function updateParams(next: { status?: string; q?: string; sort?: string; page?: number; bucket?: string }) {
     const p = new URLSearchParams();
     const nextStatus = next.status ?? status;
     const nextQuery = next.q ?? query;
     const nextSort = next.sort ?? params.get('sort') ?? '';
+    const nextBucket = next.bucket ?? (next.status !== undefined ? '' : bucket);
     const nextPage = next.page ?? 1;
     if (nextStatus) p.set('status', nextStatus);
+    if (nextBucket) p.set('bucket', nextBucket);
     if (nextQuery) p.set('q', nextQuery);
     if (nextSort && nextSort !== 'due') p.set('sort', nextSort);
     if (nextPage > 1) p.set('page', String(nextPage));
@@ -443,13 +493,13 @@ export function PortalCasesPage() {
   }
 
   const dashData = dash.data;
-  const stats: { label: string; value: string; hint?: string; tone: 'accent' | 'warn' | 'ok' | 'mute' }[] = [
-    { label: t.pDashActive, value: dashData ? formatCount(dashData.activeCases, lang) : '—', tone: 'accent' },
-    { label: t.pDashAwaiting, value: dashData ? formatCount(dashData.awaitingClinicAction, lang) : '—', tone: 'warn' },
-    { label: t.pDashPendingApprovals, value: dashData ? formatCount(dashData.pendingApprovals, lang) : '—', tone: 'warn' },
-    { label: t.pDashProduction, value: dashData ? formatCount(dashData.inProduction, lang) : '—', tone: 'accent' },
-    { label: t.pDashCompleted, value: dashData ? formatCount(dashData.completedCases, lang) : '—', tone: 'ok' },
-    { label: t.pDashOpenShipments, value: dashData ? formatCount(dashData.openShipments, lang) : '—', tone: 'mute' },
+  const stats: { label: string; value: string; to: string; tone: 'accent' | 'warn' | 'ok' | 'mute' }[] = [
+    { label: t.pDashActive, value: dashData ? formatCount(dashData.activeCases, lang) : '—', to: '/portal?bucket=active', tone: 'accent' },
+    { label: t.pDashAwaiting, value: dashData ? formatCount(dashData.awaitingClinicAction, lang) : '—', to: '/portal?status=Draft', tone: 'warn' },
+    { label: t.pDashPendingApprovals, value: dashData ? formatCount(dashData.pendingApprovals, lang) : '—', to: '/portal/approvals', tone: 'warn' },
+    { label: t.pDashProduction, value: dashData ? formatCount(dashData.inProduction, lang) : '—', to: '/portal?status=Accepted', tone: 'accent' },
+    { label: t.pDashCompleted, value: dashData ? formatCount(dashData.completedCases, lang) : '—', to: '/portal?status=Completed', tone: 'ok' },
+    { label: t.pDashOpenShipments, value: dashData ? formatCount(dashData.openShipments, lang) : '—', to: '/portal/shipments', tone: 'mute' },
   ];
 
   return (
@@ -497,28 +547,30 @@ export function PortalCasesPage() {
             ) : dash.error && !dash.data ? (
               <ErrorBox error={dash.error} onRetry={dash.refresh} />
             ) : (
-              <dl className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-3 lg:grid-cols-6">
+              <ul className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-3 lg:grid-cols-4">
                 {stats.map((s) => (
-                  <div key={s.label} className="min-w-0 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-1)]">
-                    <dt className="text-[0.6875rem] font-semibold leading-snug st-mute">{s.label}</dt>
-                    <dd className="tnum mt-2 text-2xl font-bold leading-none tracking-tight">{s.value}</dd>
-                  </div>
+                  <li key={s.label} className="min-w-0">
+                    <Link to={s.to} className="flex h-full min-w-0 flex-col rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-1)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-tint)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-soft)]">
+                      <span className="text-[0.6875rem] font-semibold leading-snug st-mute">{s.label}</span>
+                      <span className="tnum mt-2 text-2xl font-bold leading-none tracking-tight">{s.value}</span>
+                    </Link>
+                  </li>
                 ))}
-                <div className="col-span-2 min-w-0 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-1)] sm:col-span-1">
-                  <dt className="text-[0.6875rem] font-semibold leading-snug st-mute">{t.pDashOutstanding}</dt>
-                  <dd className="mt-2 text-sm font-bold leading-snug">
-                    {!dashData ? '—' : dashData.outstandingByCurrency.length === 0 ? (
-                      <span className="st-mute">{t.pDashNoOutstanding}</span>
-                    ) : (
-                      <ul className="flex flex-col gap-0.5">
-                        {dashData.outstandingByCurrency.map((o) => (
-                          <li key={o.currency} className="tnum">{formatMoney(o.amount, o.currency, lang)}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </dd>
-                </div>
-              </dl>
+                <li className="col-span-2 min-w-0 sm:col-span-1">
+                  <Link to="/portal/invoices?status=outstanding" className="flex h-full min-w-0 flex-col rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-1)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-tint)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-soft)]">
+                    <span className="text-[0.6875rem] font-semibold leading-snug st-mute">{t.pDashOutstanding}</span>
+                    <span className="mt-2 flex flex-col gap-0.5 text-sm font-bold leading-snug">
+                      {!dashData ? '—' : dashData.outstandingByCurrency.length === 0 ? (
+                        <span className="st-mute">{t.pDashNoOutstanding}</span>
+                      ) : (
+                        dashData.outstandingByCurrency.map((o) => (
+                          <span key={o.currency} className="tnum">{formatMoney(o.amount, o.currency, lang)}</span>
+                        ))
+                      )}
+                    </span>
+                  </Link>
+                </li>
+              </ul>
             )}
           </Section>
 
@@ -549,6 +601,17 @@ export function PortalCasesPage() {
             title={t.pMyCases}
             hint={t.portalCasesHint}
           >
+            {bucket === 'active' ? (
+              <p className="mb-2">
+                <Link
+                  to="/portal"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[var(--r-pill)] border border-[var(--accent)] bg-[var(--accent-soft)] px-3 text-xs font-semibold text-[var(--accent-ink)]"
+                >
+                  {t.pDashActive}
+                  <span aria-hidden>×</span>
+                </Link>
+              </p>
+            ) : null}
             <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-end">
               <form
                 className="flex w-full min-w-0 items-end gap-2 sm:w-auto"
@@ -606,7 +669,7 @@ export function PortalCasesPage() {
             ) : list.error && !list.data ? (
               <ErrorBox error={list.error} onRetry={list.refresh} />
             ) : !list.data || list.data.items.length === 0 ? (
-              <Empty>{status || query ? t.portalNoCases : t.pEmptyActive}</Empty>
+              <Empty>{status || query || bucket ? t.portalNoCases : t.pEmptyActive}</Empty>
             ) : (
               <>
                 {list.error ? <div className="mb-2"><ErrorBox error={list.error} onRetry={list.refresh} /></div> : null}
@@ -1125,6 +1188,11 @@ export function PortalCasePage() {
                         <span className="tnum shrink-0 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 text-[0.625rem] font-bold st-mute">
                           {fileExt(f.fileName)}
                         </span>
+                        {typeof f.version === 'number' ? (
+                          <span className="tnum shrink-0 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--bg-deep)] px-1.5 py-0.5 text-[0.625rem] font-bold text-[var(--ink)]">
+                            v{f.version}
+                          </span>
+                        ) : null}
                       </span>
                       <span className="tnum mt-0.5 block truncate text-xs st-faint">{formatKB(f.sizeBytes)} · {formatDateTime(f.createdAtUtc, lang)}</span>
                     </span>

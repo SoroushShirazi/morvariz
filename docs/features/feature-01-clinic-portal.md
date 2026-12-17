@@ -139,7 +139,9 @@ All routes live under `/api/v1/portal` and derive the clinic from the caller's
 
 | Method | Path | Permission | Purpose |
 |---|---|---|---|
-| GET | `/portal/dashboard` | `portal.read` | Real status counts, open shipments, outstanding balances by currency |
+| GET | `/portal/dashboard` | `portal.read` | Real status counts, open shipments, pending approvals, outstanding balances by currency, recent messages |
+| GET | `/portal/approvals/pending` | `portal.read` | Pending-approval worklist (lab-uploaded portal-visible files undecided for exact version) |
+| GET | `/portal/shipments` | `portal.read` | Clinic-scoped shipment list with status/tracking and case links |
 | GET | `/portal/profile` | `portal.read` | Clinic profile |
 | PUT | `/portal/profile` | `portal.profile.manage` | Update permitted clinic contact/preference fields |
 | GET | `/portal/contacts` | `portal.read` | Authorized contacts (incl. inactive) |
@@ -162,8 +164,13 @@ All routes live under `/api/v1/portal` and derive the clinic from the caller's
 
 Extended existing contract (backward compatible):
 
-- `GET /api/v1/portal/cases` adds optional `q` (max 100 chars) and `sort`
-  (`due` | `newest` | `number`).
+- `GET /api/v1/portal/cases` adds optional `q` (max 100 chars), `sort`
+  (`due` | `newest` | `number`) and `bucket=active` (Submitted+Accepted; cannot
+  be combined with `status`).
+- `GET /api/v1/portal/invoices` accepts `status=outstanding` (Issued +
+  PartiallyPaid) in addition to the four visible statuses.
+- `GET /api/v1/portal/cases/{id}/files` now includes the immutable `version`
+  integer of each asset.
 
 ## 5. Database and persistence
 
@@ -174,7 +181,8 @@ Extended existing contract (backward compatible):
 - Store read additions (application ports + Infrastructure EF implementations):
   - `ICaseStore.SearchPortalAsync`, `ICaseStore.CountByStatusForClinicAsync`
   - `ICaseHistoryStore.ListRecentPortalMessagesForClinicAsync`
-  - `ICaseAssetLinkStore.CountPortalPendingApprovalsForClinicAsync`
+  - `ICaseAssetLinkStore.CountPortalPendingApprovalsForClinicAsync`,
+    `ICaseAssetLinkStore.ListPortalPendingApprovalsForClinicAsync`
   - `IInvoiceStore.SearchPortalAsync`, `IInvoiceStore.ListOutstandingByClinicAsync`
 - Notification preference store: `IPortalNotificationPreferenceStore`
   (`PortalNotificationPreferenceStore`).
@@ -199,16 +207,24 @@ Extended existing contract (backward compatible):
 - `/portal/invoices` — status filter, paginated invoice cards, expandable
   detail with lines and payments; supports `?caseId=` filter.
 - `/portal/cases/:caseId` — added invoices section with link to billing view.
-- `/portal` — dashboard cards incl. pending approvals and recent communication.
-- Shared portal shell: desktop nav and mobile tab bar include new destinations.
-
-Localization: all new UI copy lives in `portalAccountStrings` (final 163 keys × 5
-locales: 12 pre-existing account-state keys + 151 added across Feature 01) with
+- `/portal` — clickable dashboard cards linked to filtered records, pending
+  approvals, open shipments, outstanding invoices, recent communication.
+- `/portal/approvals` — pending-approval worklist with file, exact version,
+  case link and deep link to the case approvals tab (`?tab=approvals`).
+- `/portal/shipments` — clinic-scoped shipment list with status, method,
+  tracking reference and case link.
+- Shared portal shell: desktop nav + user identity chip (`/me/overview`),
+  breadcrumbs on non-home routes and mobile tab bar include new destinations.
+- File lists show immutable asset version badges (`v{n}`).
+- Localization: all new UI copy lives in `portalAccountStrings` (final 168 keys × 5
+locales: 12 pre-existing account-state keys + 156 added across Feature 01) with
 parity tests; 7 new permission labels added to `strings.ts` and
 `lib/permissionLabels.ts` (catalogue now 148 scopes, labelled in fa/en/ar/de/ru).
 
 ## 7. Verification evidence
 
+- Inventory and classifications:
+  `docs/product-expansion/module-01-implementation-inventory.md`.
 - Backend unit tests: **861 passed** (incl. 3 new
   `PortalNotificationPreferencesTests`).
 - Targeted backend integration tests: **39 passed** across
@@ -226,16 +242,20 @@ parity tests; 7 new permission labels added to `strings.ts` and
   - case search excluding internal notes, sort validation, clinic scoping;
   - membership history (audit relay, actor/reason redaction, clinic scoping);
   - notification preference defaults/update/isolation and recent messages /
-    pending approval dashboard fields; agreements portal read path.
-- Frontend `npm run verify`: encoding 1908 text files clean, i18n 5296 keys +
+    pending approval dashboard fields; agreements portal read path;
+  - pending-approval worklist positive/negative (clinic-scoped, hidden from
+    other clinic), shipments list, `outstanding` invoice filter, `bucket=active`
+    case filter, portal file `version` metadata.
+- Frontend `npm run verify`: encoding 1913 text files clean, i18n 5296 keys +
   5 locales clean, permissions 148 scopes labelled, TypeScript clean, **452 unit
   tests passed (33 files)**, production build clean.
 - Live browser check (real dev API + Vite, clinic-owner/coordinator/billing
   accounts): new routes at 1440×900 and 390×844 across fa/ar/en/de/ru — no axe
   violations, no horizontal overflow, no interactive control under 44×44, no
-  unexpected 403s; dashboard stats/recent messages, team history, profile
-  notification preference save+reload persistence, invoices, invoice expansion,
-  case search and case invoices verified with real data.
+  unexpected 403s; dashboard cards and filtered links, approvals worklist,
+  shipments page, breadcrumbs, user chip, team history, notification preference
+  save+reload persistence, invoices/filters, case search and case invoices
+  verified with real data.
 
 ## 8. Acceptance status and non-blocking design boundaries
 

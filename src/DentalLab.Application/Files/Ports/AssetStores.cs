@@ -36,6 +36,10 @@ public interface IAssetStore
 /// <summary>Asset→case link rows for batch case resolution (single query per page).</summary>
 public sealed record CaseAssetRef(Guid AssetId, Guid CaseId);
 
+public sealed record PendingPortalApproval(
+    Guid CaseId, string CaseNumber, Guid AssetId, string FileName, int AssetVersion,
+    DateTimeOffset SharedAtUtc);
+
 public interface ICaseAssetLinkStore
 {
     Task<bool> ExistsAsync(Guid orgId, Guid caseId, Guid assetId, CancellationToken ct = default);
@@ -47,6 +51,10 @@ public interface ICaseAssetLinkStore
     /// clinic's cases that have no clinic decision for their exact version yet.
     /// This is the authoritative "awaiting clinic approval" dashboard count.</summary>
     Task<int> CountPortalPendingApprovalsForClinicAsync(Guid orgId, Guid clinicId, CancellationToken ct = default);
+    /// <summary>Feature 01: bounded list backing the portal pending-approvals
+    /// worklist (same definition as the dashboard count).</summary>
+    Task<List<PendingPortalApproval>> ListPortalPendingApprovalsForClinicAsync(
+        Guid orgId, Guid clinicId, int take, CancellationToken ct = default);
     Task<List<CaseAssetLink>> ListLinksAsync(Guid orgId, Guid caseId, CancellationToken ct = default);
     Task AddAsync(CaseAssetLink link, CancellationToken ct = default);
     Task RemoveAsync(Guid orgId, Guid caseId, Guid assetId, CancellationToken ct = default);

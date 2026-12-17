@@ -21,7 +21,7 @@ evidence-backed verification.
 
 | # | Feature | Status | Backend | Database | API | Frontend | UI/UX | Mobile | Security | Localization | Tests | Dependencies | Remaining Issues | Acceptance |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 01 | Clinic Portal | COMPLETE | Granular portal permissions + 6 role presets, team lifecycle, history, profile/contacts, notification preferences, billing reads, dashboard, scoped search | M139 `PortalNotificationPreferences`; 5 new read methods; preset backfill | `/portal/{dashboard,profile,contacts,notification-preferences,team,team/history,invoices}`; `/portal/cases` `q`/`sort` | `/portal`, `/portal/team`, `/portal/profile`, `/portal/invoices`, case invoices section, shell nav | Desktop+mobile live browser audit clean across 5 langs, 44px controls, RTL | Permission-aware nav/tab bar; responsive forms/lists | Cross-clinic, ceiling/anti-escalation, token kill, draft/foreign invoice 404, field redaction, actor/reason redaction | 163 satellite keys ×5, 7 permission labels ×5; 148 scopes | Unit 861; targeted integration 39 (PortalAccountTests 4); frontend 452; live Playwright+axe clean | Existing identity, CRM, finance, delivery/outbox, SaaS quota | Non-blocking boundaries only (roster lab-side, prefs cover outbox in-app, real settings fields) | PASS |
+| 01 | Clinic Portal | COMPLETE | Granular portal permissions + 6 role presets, team lifecycle, history, profile/contacts, notification preferences, billing reads, dashboard, scoped search, pending-approval worklist, shipment list | M139 `PortalNotificationPreferences`; 6 new read methods; preset backfill | `/portal/{dashboard,approvals/pending,shipments,profile,contacts,notification-preferences,team,team/history,invoices}`; `/portal/cases` `q`/`sort`/`bucket` | `/portal`, `/portal/approvals`, `/portal/shipments`, `/portal/team`, `/portal/profile`, `/portal/invoices`, case invoices, file version badges, breadcrumbs/user chip | Desktop+mobile live browser audit clean across 5 langs, 44px controls, RTL, clickable dashboard cards | Permission-aware nav/tab bar; responsive forms/lists | Cross-clinic, ceiling/anti-escalation, token kill, draft/foreign invoice 404, field redaction, actor/reason redaction, pending-approval clinic isolation | 168 satellite keys ×5, 7 permission labels ×5; 148 scopes | Unit 861; targeted integration 39 (PortalAccountTests 4); frontend 452; live Playwright+axe clean | Existing identity, CRM, finance, delivery/outbox, SaaS quota | Non-blocking boundaries only (roster lab-side, prefs cover outbox in-app, real settings fields, single clinic per membership by existing architecture) | PASS |
 | 02 | Case Collaboration Center | NOT STARTED | Existing PortalCollaboration/reviews/SupportDesk code observed; formal discovery not started | — | — | — | — | — | — | — | — | Feature 01 gate (passed) | Start with Section 29 technical plan + gap analysis | — |
 | 03 | Smart Prescription Builder | NOT STARTED | Existing intake/prescription code noted; not assessed | — | — | — | — | — | — | — | — | Feature 02 gate | — | — |
 | 04 | Case 360° Workspace | NOT STARTED | — | — | — | — | — | — | — | — | — | Feature 03 gate | — | — |
@@ -92,6 +92,44 @@ Completion increment adds:
 - `tests/DentalLab.IntegrationTests/PortalAccountTests.cs`
 - `tests/DentalLab.UnitTests/PortalNotificationPreferencesTests.cs` (new)
 - `docs/features/feature-01-clinic-portal.md`, this tracker
+
+## Module 01 final directive pass (2026-12-17, after d4660770)
+
+- Added pending-approval worklist (`GET /api/v1/portal/approvals/pending`,
+  `/portal/approvals` page) with deep link to case `?tab=approvals`.
+- Added clinic shipment list (`GET /api/v1/portal/shipments`,
+  `/portal/shipments` page) used by the dashboard "Open shipments" card.
+- Dashboard cards/outstanding metric are now links to meaningfully filtered
+  records (`?bucket=active`, `?status=Draft|Accepted|Completed`, approvals
+  worklist, shipments list, `invoices?status=outstanding`).
+- Added portal case filter `bucket=active` and invoice filter
+  `status=outstanding`.
+- Portal files now expose immutable `version`; UI shows `v{n}` badges.
+- Portal shell: user identity chip from `/me/overview`, breadcrumbs on all
+  non-home routes, permission-aware navigation; mobile tab bar preserved.
+- Localization additions: +5 keys ×5 locales (168 keys per locale total).
+- Tests extended: pending-approval positive/negative isolation, shipments,
+  outstanding invoice filter, active bucket filter, file version metadata.
+- Full inventory: `docs/product-expansion/module-01-implementation-inventory.md`.
+
+## Files added/changed in final directive pass
+
+- `src/DentalLab.Application/Portal/PortalApprovalService.cs` (new)
+- `src/DentalLab.Application/Portal/PortalDeliveryService.cs` (new)
+- `src/DentalLab.Application/Portal/PortalService.cs`, `PortalBillingService.cs`
+- `src/DentalLab.Application/Cases/Ports/CaseStores.cs`
+- `src/DentalLab.Application/Files/Ports/AssetStores.cs`
+- `src/DentalLab.Infrastructure/Cases/Stores/CaseStores.cs`
+- `src/DentalLab.Infrastructure/Files/AssetStores.cs`
+- `src/DentalLab.Infrastructure/Finance/Stores/FinanceStores.cs`
+- `src/DentalLab.Infrastructure/DependencyInjection.cs`
+- `src/DentalLab.Api/Endpoints/PortalEndpoints.cs`, `PortalAccountEndpoints.cs`
+- `frontend/src/App.tsx`, `pages/Portal.tsx`, `PortalApprovals.tsx` (new),
+  `PortalShipments.tsx` (new), `PortalInvoices.tsx`, `PortalOrder.tsx`,
+  `PortalCollaboration.tsx`, `i18n/portalAccountStrings.ts`
+- `tests/DentalLab.IntegrationTests/PortalAccountTests.cs`, `DentistPortalTests.cs`
+- `docs/features/feature-01-clinic-portal.md`,
+  `docs/product-expansion/module-01-implementation-inventory.md` (new), this tracker
 
 ## Continuation checklist (next session)
 

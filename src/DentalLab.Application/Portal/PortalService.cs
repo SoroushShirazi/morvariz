@@ -51,7 +51,7 @@ public sealed record PortalNote(
     Guid? AttachmentAssetId = null);
 
 public sealed record PortalFile(
-    Guid AssetId, string FileName, string ContentType, long SizeBytes, DateTimeOffset CreatedAtUtc);
+    Guid AssetId, string FileName, string ContentType, long SizeBytes, DateTimeOffset CreatedAtUtc, int Version = 1);
 
 public sealed record PortalCasePage(IReadOnlyList<PortalCaseItem> Items, int Total);
 
@@ -123,7 +123,7 @@ public sealed class PortalService(ICaseStore cases, ICaseLineStore lines, ICaseH
         return Result<PortalAccountContext>.Ok(new PortalAccountContext(clinicId, clinic.Name, status?.ToString(), CustomerAccountPolicy.AllowsPortalRead(status), CustomerAccountPolicy.AllowsPortalWrite(status)));
     }
 
-    public async Task<Result<PortalCasePage>> SearchMyCasesAsync(MembershipContext ctx, string? status, int page, int pageSize, string? query = null, string? sort = null, CancellationToken ct = default(CancellationToken))
+    public async Task<Result<PortalCasePage>> SearchMyCasesAsync(MembershipContext ctx, string? status, int page, int pageSize, string? query = null, string? sort = null, CancellationToken ct = default(CancellationToken), string? bucket = null)
     {
         if (!TryPortalClinic(ctx, out var clinicId))
         {
@@ -143,6 +143,15 @@ public sealed class PortalService(ICaseStore cases, ICaseLineStore lines, ICaseH
         {
             return Result<PortalCasePage>.Fail(Errors.Validation("Unknown sort option."));
         }
+        var normalizedBucket = string.IsNullOrWhiteSpace(bucket) ? null : bucket.Trim().ToLowerInvariant();
+        if (normalizedBucket is not (null or "active"))
+        {
+            return Result<PortalCasePage>.Fail(Errors.Validation("Unknown case filter."));
+        }
+        if (normalizedBucket is not null && status is not null)
+        {
+            return Result<PortalCasePage>.Fail(Errors.Validation("Status and bucket filters cannot be combined."));
+        }
         var search = (query ?? string.Empty).Trim();
         if (search.Length > 100)
         {
@@ -153,7 +162,7 @@ public sealed class PortalService(ICaseStore cases, ICaseLineStore lines, ICaseH
         Guid? clinicId2 = clinicId;
         int page2 = ((page <= 0) ? 1 : page);
         int size = ((pageSize < 1 || pageSize > 200) ? 50 : pageSize);
-        DentalLab.Application.Cases.Ports.CasePage result2 = await caseStore.SearchPortalAsync(orgId, clinicId, string.IsNullOrEmpty(search) ? null : search, status, normalizedSort, page2, size, ct);
+        DentalLab.Application.Cases.Ports.CasePage result2 = await caseStore.SearchPortalAsync(orgId, clinicId, string.IsNullOrEmpty(search) ? null : search, status, normalizedSort, page2, size, ct, normalizedBucket);
         List<PortalCaseItem> items = new List<PortalCaseItem>();
         foreach (Case kase in result2.Items)
         {
@@ -212,7 +221,7 @@ public sealed class PortalService(ICaseStore cases, ICaseLineStore lines, ICaseH
         {
             return Result<IReadOnlyList<PortalFile>>.Fail(outcome.Error);
         }
-        return Result<IReadOnlyList<PortalFile>>.Ok(outcome.Value.Select((AssetDetails a) => new PortalFile(a.AssetId, a.FileName, a.ContentType, a.SizeBytes, a.CreatedAtUtc)).ToList());
+        return Result<IReadOnlyList<PortalFile>>.Ok(outcome.Value.Select((AssetDetails a) => new PortalFile(a.AssetId, a.FileName, a.ContentType, a.SizeBytes, a.CreatedAtUtc, a.Version)).ToList());
     }
 
     public async Task<Result<PortalFile>> PostMyFileAsync(MembershipContext ctx, Guid caseId, string fileName, string contentType, long declaredSize, Stream content, CancellationToken ct = default(CancellationToken))
@@ -238,7 +247,7 @@ public sealed class PortalService(ICaseStore cases, ICaseLineStore lines, ICaseH
         }
         AssetDetails a = outcome.Value;
         trackingRealtime.Publish(ctx.OrgId, kase.ClinicId, kase.CaseId, "attachment", a.AssetId);
-        return Result<PortalFile>.Ok(new PortalFile(a.AssetId, a.FileName, a.ContentType, a.SizeBytes, a.CreatedAtUtc));
+        return Result<PortalFile>.Ok(new PortalFile(a.AssetId, a.FileName, a.ContentType, a.SizeBytes, a.CreatedAtUtc, a.Version));
     }
 
     public async Task<Result<DownloadedAsset>> DownloadMyFileAsync(MembershipContext ctx, Guid caseId, Guid assetId, CancellationToken ct = default(CancellationToken))

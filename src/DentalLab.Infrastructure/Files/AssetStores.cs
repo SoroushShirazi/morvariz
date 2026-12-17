@@ -152,6 +152,25 @@ public sealed class CaseAssetLinkStore(OperationsDbContext db) : ICaseAssetLinkS
                    d.OrgId == orgId && d.CaseId == l.CaseId && d.AssetId == l.AssetId && d.AssetVersion == a.Version)
          select l.CaseAssetLinkId).CountAsync(ct);
 
+    public Task<List<PendingPortalApproval>> ListPortalPendingApprovalsForClinicAsync(
+        Guid orgId, Guid clinicId, int take, CancellationToken ct = default)
+    {
+        var limit = Math.Clamp(take, 1, 100);
+        return (from l in db.CaseAssetLinks.IgnoreQueryFilters().AsNoTracking()
+                join a in db.DigitalAssets.IgnoreQueryFilters().AsNoTracking() on l.AssetId equals a.AssetId
+                join c in db.Cases.IgnoreQueryFilters().AsNoTracking() on l.CaseId equals c.CaseId
+                where l.OrgId == orgId && l.PortalVisible && a.OrgId == orgId && !a.IsDeleted
+                      && c.OrgId == orgId && c.ClinicId == clinicId
+                      && !db.DentistPortalScopes.IgnoreQueryFilters().Any(s =>
+                          s.OrgId == orgId && s.MembershipId == a.UploadedByMembershipId)
+                      && !db.DesignApprovals.IgnoreQueryFilters().Any(d =>
+                          d.OrgId == orgId && d.CaseId == l.CaseId && d.AssetId == l.AssetId && d.AssetVersion == a.Version)
+                orderby l.CreatedAtUtc descending
+                select new PendingPortalApproval(
+                    c.CaseId, c.CaseNumber, a.AssetId, a.FileName, a.Version, l.CreatedAtUtc))
+            .Take(limit).ToListAsync(ct);
+    }
+
     public async Task<IReadOnlyList<CaseAssetRef>> ListCaseRefsAsync(
         Guid orgId, IReadOnlyList<Guid> assetIds, CancellationToken ct = default)
     {
