@@ -37,7 +37,7 @@ public sealed class M37EmailOtpTests : IClassFixture<TestDatabase>
             new AllowDeliveryGate(),
             new AllowDeliveryThrottle(),
             clock,
-            options ?? new OtpOptions());
+            options ?? new OtpOptions { CodePepper = "test-only-otp-pepper-min-16-chars-0123456789" });
         return (db, svc, clock, queue);
     }
 
@@ -88,7 +88,7 @@ public sealed class M37EmailOtpTests : IClassFixture<TestDatabase>
     public async Task Request_Cooldown_Blocks_Resend_Then_Allows_After_Window()
     {
         await TestDatabaseSetup.ResetAsync();
-        var (db, svc, clock, queue) = New(new OtpOptions { ResendCooldownSeconds = 60 });
+        var (db, svc, clock, queue) = New(new OtpOptions { CodePepper = "test-only-otp-pepper-min-16-chars-0123456789", ResendCooldownSeconds = 60 });
         using (db)
         {
             Assert.True((await svc.RequestAsync(Email, Purpose)).IsSuccess);
@@ -107,7 +107,7 @@ public sealed class M37EmailOtpTests : IClassFixture<TestDatabase>
     public async Task Verify_WrongCode_CountsAttempt_UniformMessage()
     {
         await TestDatabaseSetup.ResetAsync();
-        var (db, svc, _, queue) = New(new OtpOptions { MaxAttempts = 3 });
+        var (db, svc, _, queue) = New(new OtpOptions { CodePepper = "test-only-otp-pepper-min-16-chars-0123456789", MaxAttempts = 3 });
         using (db)
         {
             Assert.True((await svc.RequestAsync(Email, Purpose)).IsSuccess);
@@ -129,7 +129,7 @@ public sealed class M37EmailOtpTests : IClassFixture<TestDatabase>
     public async Task Verify_ExpiredChallenge_Fails()
     {
         await TestDatabaseSetup.ResetAsync();
-        var (db, svc, clock, queue) = New(new OtpOptions { TtlMinutes = 5 });
+        var (db, svc, clock, queue) = New(new OtpOptions { CodePepper = "test-only-otp-pepper-min-16-chars-0123456789", TtlMinutes = 5 });
         using (db)
         {
             Assert.True((await svc.RequestAsync(Email, Purpose)).IsSuccess);
@@ -159,7 +159,7 @@ public sealed class M37EmailOtpTests : IClassFixture<TestDatabase>
     public async Task NewCode_Invalidates_PreviousChallenge()
     {
         await TestDatabaseSetup.ResetAsync();
-        var (db, svc, clock, queue) = New(new OtpOptions { ResendCooldownSeconds = 0 });
+        var (db, svc, clock, queue) = New(new OtpOptions { CodePepper = "test-only-otp-pepper-min-16-chars-0123456789", ResendCooldownSeconds = 0 });
         using (db)
         {
             Assert.True((await svc.RequestAsync(Email, Purpose)).IsSuccess);

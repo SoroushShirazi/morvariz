@@ -429,6 +429,7 @@ public sealed class M36CookieSessionTests : IClassFixture<ApiFactory>, IClassFix
                 ["Jwt:AccessMinutes"] = "15",
                 ["Membership:InvitationTtlDays"] = "7",
                 ["Otp:NationalCodePepper"] = "test-only-pepper-min-16-chars-0123456789abcdef",
+                ["Otp:CodePepper"] = "test-only-otp-pepper-min-16-chars-0123456789",
                 // A Production host WITH a configured provider delivers: the
                 // gate only fails closed when no provider exists. File keeps
                 // tokens in-process for assertions (never real delivery).

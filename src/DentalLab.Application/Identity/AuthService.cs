@@ -81,8 +81,25 @@ public sealed class AuthService(
             ?? await users.FindByEmailAsync(userNameOrEmail, ct);
         if (user is null)
         {
+            // Uniform work factor: verify against a dummy hash so an unknown
+            // identity is not measurably faster than a wrong password.
+            await users.CheckPasswordAsync(Guid.Empty, password, ct);
             await audit.WriteAsync(Guid.Empty, "anonymous", "unknown", "auth.login",
                 "user", userNameOrEmail, "failure", detail: "unknown-identity", ct: ct);
+            await uow.SaveChangesAsync(ct);
+            return Result<LoginOutcome>.Fail(Errors.AuthenticationFailed());
+        }
+
+        // Verify the credential BEFORE revealing lockout state. Otherwise an
+        // unauthenticated probe could enumerate accounts (and their lock state)
+        // without knowing the password. A locked account with a wrong password
+        // still gets the uniform 401; only a valid password learns it is locked.
+        if (!await users.CheckPasswordAsync(user.UserId, password, ct))
+        {
+            if (!await users.IsLockedOutAsync(user.UserId, ct))
+                await users.RecordFailedLoginAsync(user.UserId, ct);
+            await audit.WriteAsync(Guid.Empty, "user", user.UserId.ToString(), "auth.login",
+                "user", user.UserId.ToString(), "failure", detail: "bad-credential", ct: ct);
             await uow.SaveChangesAsync(ct);
             return Result<LoginOutcome>.Fail(Errors.AuthenticationFailed());
         }
@@ -99,15 +116,6 @@ public sealed class AuthService(
         // the confirmation state means the actionable error is only ever shown to
         // someone who already knows the password — no account enumeration — while a
         // new user finally gets a way forward instead of a generic 401.
-        if (!await users.CheckPasswordAsync(user.UserId, password, ct))
-        {
-            await users.RecordFailedLoginAsync(user.UserId, ct);
-            await audit.WriteAsync(Guid.Empty, "user", user.UserId.ToString(), "auth.login",
-                "user", user.UserId.ToString(), "failure", detail: "bad-credential", ct: ct);
-            await uow.SaveChangesAsync(ct);
-            return Result<LoginOutcome>.Fail(Errors.AuthenticationFailed());
-        }
-
         if (!user.EmailConfirmed)
         {
             await audit.WriteAsync(Guid.Empty, "user", user.UserId.ToString(), "auth.login",
@@ -253,6 +261,11 @@ public sealed class AuthService(
         var email = IdentityBinding.NormalizeEmail(emailInput);
         if (email is null)
             return Result<DateTimeOffset>.Fail(Errors.Validation("Email address is invalid."));
+        // Anonymous surface: only the sign-in purpose is requestable here. Other
+        // purposes (email-change / link) are issued by their authenticated flows
+        // so nobody can trigger security emails for an account they do not control.
+        if (!string.Equals(purpose, OtpPurposes.EmailLogin, StringComparison.Ordinal))
+            return Result<DateTimeOffset>.Fail(Errors.Validation("Purpose is not allowed."));
         Result<EmailOtpRequestResult> created;
         try
         {

@@ -35,6 +35,7 @@ public sealed class PartnerTinyRateFactory : WebApplicationFactory<Program>
             ["Jwt:AccessMinutes"] = "15",
             ["Membership:InvitationTtlDays"] = "7",
             ["Otp:NationalCodePepper"] = "test-only-pepper-min-16-chars-0123456789abcdef",
+            ["Otp:CodePepper"] = "test-only-otp-pepper-min-16-chars-0123456789",
             ["PartnerWebhooks:HmacMasterSecret"] = "test-only-webhook-master-secret-0123456789abcdef",
             ["PartnerWebhooks:WorkerEnabled"] = "false",
             ["RateLimit:PartnerPerMinute"] = "5"

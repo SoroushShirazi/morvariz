@@ -33,7 +33,7 @@ public sealed class EmailOtpService(
     public async Task<Result<EmailOtpRequestResult>> RequestAsync(
         string emailInput, string purpose, CancellationToken ct = default)
     {
-        if (string.IsNullOrWhiteSpace(purpose) || !options.AllowedPurposes.Contains(purpose))
+        if (!PurposeAllowed(purpose))
             return Result<EmailOtpRequestResult>.Fail(Errors.Validation("Purpose is not allowed."));
         var email = IdentityBinding.NormalizeEmail(emailInput);
         if (email is null)
@@ -89,7 +89,7 @@ public sealed class EmailOtpService(
         string emailInput, string purpose, string codeInput, CancellationToken ct = default)
     {
         var email = IdentityBinding.NormalizeEmail(emailInput);
-        if (email is null || string.IsNullOrWhiteSpace(purpose) || !options.AllowedPurposes.Contains(purpose))
+        if (email is null || !PurposeAllowed(purpose))
             return Result.Fail(Errors.Validation("Code is invalid or expired."));
         var now = clock.UtcNow;
         var latest = await challenges.FindLatestByEmailAsync(email, purpose, ct);
@@ -123,8 +123,18 @@ public sealed class EmailOtpService(
         return sb.ToString();
     }
 
-    internal static string Hash(string salt, string code) =>
-        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"email-otp:{salt}:{code}")));
+    /// <summary>Allowed purposes are the configured named purposes plus the
+    /// per-user bound email-change purpose (`email-change:{userId}`) so a change
+    /// code requested by one account can never be redeemed by another.</summary>
+    private bool PurposeAllowed(string purpose)
+    {
+        if (string.IsNullOrWhiteSpace(purpose)) return false;
+        if (options.AllowedPurposes.Contains(purpose)) return true;
+        return purpose.StartsWith(OtpPurposes.EmailChange + ":", StringComparison.Ordinal)
+            && Guid.TryParseExact(purpose[(OtpPurposes.EmailChange.Length + 1)..], "N", out _);
+    }
+
+    private string Hash(string salt, string code) => OtpService.HashCode(options.CodePepper, "email-otp", salt, code);
 
     private static bool FixedTimeEquals(string a, string b)
     {

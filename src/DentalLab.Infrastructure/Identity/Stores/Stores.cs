@@ -72,6 +72,14 @@ public sealed class EfUnitOfWork(OperationsDbContext db) : IUnitOfWork
 
 public sealed class UserAccounts(UserManager<LabUser> users, OperationsDbContext db) : IUserAccounts
 {
+    // Uniform failure work factor: unknown identities are verified against this
+    // startup-generated Identity v3 hash so probing a missing account costs the
+    // same as a wrong password (no account-existence timing oracle).
+    private static readonly string DummyHash =
+        new PasswordHasher<LabUser>().HashPassword(
+            new LabUser(),
+            Convert.ToBase64String(System.Security.Cryptography.RandomNumberGenerator.GetBytes(24)));
+
     public async Task<UserRef?> FindByNameAsync(string userName, CancellationToken ct = default) =>
         ToRef(await users.FindByNameAsync(userName));
     public async Task<UserRef?> FindByEmailAsync(string email, CancellationToken ct = default) =>
@@ -95,6 +103,13 @@ public sealed class UserAccounts(UserManager<LabUser> users, OperationsDbContext
 
     public async Task<bool> CheckPasswordAsync(Guid userId, string password, CancellationToken ct = default)
     {
+        if (userId == Guid.Empty)
+        {
+            // Dummy verification for unknown identities (see AuthService.LoginAsync).
+            try { users.PasswordHasher.VerifyHashedPassword(new LabUser(), DummyHash, password); }
+            catch (Exception ex) when (ex is not OperationCanceledException) { /* timing-only */ }
+            return false;
+        }
         var user = await users.FindByIdAsync(userId.ToString());
         return user is not null && await users.CheckPasswordAsync(user, password);
     }
@@ -215,15 +230,16 @@ public sealed class UserAccounts(UserManager<LabUser> users, OperationsDbContext
     public async Task<bool> RedeemSecurityTokenAsync(
         Guid userId, string purpose, string token, CancellationToken ct = default)
     {
+        var now = DateTimeOffset.UtcNow;
         var hash = Sha256Of(token);
-        var row = await db.SecurityTokens.FirstOrDefaultAsync(
-            t => t.TokenHash == hash && t.ConsumedAtUtc == null, ct);
-        if (row is null || row.UserId != userId || row.Purpose != purpose
-            || row.ExpiresAtUtc <= DateTimeOffset.UtcNow)
-            return false;
-        row.ConsumedAtUtc = DateTimeOffset.UtcNow;
-        await db.SaveChangesAsync(ct);
-        return true;
+        // Atomic single-use consumption: the conditional UPDATE is the authority.
+        // The previous read-then-write let two concurrent requests both observe
+        // ConsumedAtUtc == null; now exactly one row can transition per token.
+        var affected = await db.SecurityTokens
+            .Where(t => t.TokenHash == hash && t.UserId == userId && t.Purpose == purpose
+                && t.ConsumedAtUtc == null && t.ExpiresAtUtc > now)
+            .ExecuteUpdateAsync(s => s.SetProperty(t => t.ConsumedAtUtc, now), ct);
+        return affected == 1;
     }
 
     private static string Sha256Of(string value) =>

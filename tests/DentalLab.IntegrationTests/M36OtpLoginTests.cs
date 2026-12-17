@@ -236,7 +236,7 @@ public sealed class M36OtpLoginTests : IClassFixture<ApiFactory>, IClassFixture<
     {
         await TestDatabaseSetup.ResetAsync();
         var pepper = "test-only-pepper-min-16-chars-0123456789abcdef";
-        var options = new DentalLab.Application.Identity.OtpOptions { NationalCodePepper = pepper };
+        var options = new DentalLab.Application.Identity.OtpOptions { CodePepper = "test-only-otp-pepper-min-16-chars-0123456789", NationalCodePepper = pepper };
         using var arrangeDb = TestServices.NewDbContext(new DentalLab.Infrastructure.Tenancy.AsyncLocalTenantScope());
         var arrangeQueue = new CaptureDeliveryQueue();
         var arrangeClock = new TestClock(DateTimeOffset.UtcNow);
@@ -311,7 +311,8 @@ public sealed class M36OtpFailClosedTests : IClassFixture<TestDatabase>
                 ["Jwt:SigningKey"] = "test-only-signing-key-min-32-chars-0123456789abcdef",
                 ["Jwt:AccessMinutes"] = "15",
                 ["Membership:InvitationTtlDays"] = "7",
-                ["Otp:NationalCodePepper"] = "test-only-pepper-min-16-chars-0123456789abcdef"
+                ["Otp:NationalCodePepper"] = "test-only-pepper-min-16-chars-0123456789abcdef",
+                ["Otp:CodePepper"] = "test-only-otp-pepper-min-16-chars-0123456789",
             }));
         }
     }
@@ -375,6 +376,7 @@ public sealed class M36OtpFailClosedTests : IClassFixture<TestDatabase>
                 ["Jwt:AccessMinutes"] = "15",
                 ["Membership:InvitationTtlDays"] = "7",
                 ["Otp:NationalCodePepper"] = "test-only-pepper-min-16-chars-0123456789abcdef",
+                ["Otp:CodePepper"] = "test-only-otp-pepper-min-16-chars-0123456789",
                 ["RateLimit:LoginPerMinute"] = "0"
             }));
         }

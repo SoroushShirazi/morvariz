@@ -38,6 +38,13 @@ public sealed class OtpOptions
     /// MUST supply it via environment/secret store, never committed.</summary>
     [MinLength(16, ErrorMessage = "NationalCodePepper must be at least 16 characters.")]
     public string NationalCodePepper { get; set; } = string.Empty;
+
+    /// <summary>Server-side key for the HMAC-SHA256 of OTP codes at rest. REQUIRED:
+    /// a low-entropy numeric code must never be stored as a plain salted fast hash —
+    /// anyone reading the database could enumerate every active code offline. The
+    /// pepper is a separate secret from NationalCodePepper (no key reuse).</summary>
+    [MinLength(16, ErrorMessage = "CodePepper must be at least 16 characters.")]
+    public string CodePepper { get; set; } = string.Empty;
 }
 
 public sealed record OtpRequestResult(Guid ChallengeId, DateTimeOffset ExpiresAtUtc);
@@ -145,8 +152,20 @@ public sealed class OtpService(
         return sb.ToString();
     }
 
-    internal static string Hash(string salt, string code) =>
-        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"otp:{salt}:{code}")));
+    /// <summary>Keyed hash of an OTP code: HMAC-SHA256 under the server-held pepper.
+    /// The salt is stored beside the hash, so a plain SHA-256 would let a database
+    /// reader brute-force the 6-digit code space instantly; without the pepper the
+    /// stored digest is useless.</summary>
+    private string Hash(string salt, string code) => HashCode(options.CodePepper, "otp", salt, code);
+
+    internal static string HashCode(string pepper, string channel, string salt, string code)
+    {
+        if (string.IsNullOrEmpty(pepper))
+            throw new InvalidOperationException("Otp:CodePepper is not configured.");
+        var key = Encoding.UTF8.GetBytes(pepper);
+        var payload = Encoding.UTF8.GetBytes($"{channel}:{salt}:{code}");
+        return Convert.ToHexString(HMACSHA256.HashData(key, payload));
+    }
     private static bool FixedTimeEquals(string a, string b)
     {
         var ab = Encoding.UTF8.GetBytes(a);

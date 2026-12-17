@@ -157,7 +157,7 @@ public sealed class IdentityCenterService(
         Result<EmailOtpRequestResult> created;
         try
         {
-            created = await emailOtp.RequestAsync(email, OtpPurposes.EmailChange, ct);
+            created = await emailOtp.RequestAsync(email, EmailChangePurpose(userId), ct);
         }
         catch (InvalidOperationException)
         {
@@ -178,7 +178,7 @@ public sealed class IdentityCenterService(
     {
         var email = IdentityBinding.NormalizeEmail(newEmailInput);
         if (email is null) return Result.Fail(Errors.Validation("Code is invalid or expired."));
-        if ((await emailOtp.VerifyAsync(email, OtpPurposes.EmailChange, codeInput, ct)).IsFailure)
+        if ((await emailOtp.VerifyAsync(email, EmailChangePurpose(userId), codeInput, ct)).IsFailure)
         {
             await audit.WriteAsync(Guid.Empty, "user", userId.ToString(), "identity.email-change.verified",
                 "user", IdentityBinding.MaskEmail(email), "failure", detail: "bad-credential", ct: ct);
@@ -199,4 +199,8 @@ public sealed class IdentityCenterService(
         await uow.SaveChangesAsync(ct);
         return Result.Ok();
     }
+
+    /// <summary>Email-change OTP challenges are bound to the requesting account:
+    /// a code requested by one user can never be redeemed by another.</summary>
+    private static string EmailChangePurpose(Guid userId) => $"{OtpPurposes.EmailChange}:{userId:N}";
 }

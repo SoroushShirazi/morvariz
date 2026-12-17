@@ -52,9 +52,11 @@ public sealed class IdentityBindingTests
 
     public static TheoryData<OtpOptions, bool> PepperCases => new()
     {
-        { new OtpOptions { NationalCodePepper = "" }, false },
-        { new OtpOptions { NationalCodePepper = "short" }, false },
-        { new OtpOptions { NationalCodePepper = Pepper }, true },
+        { new OtpOptions { CodePepper = "test-only-otp-pepper-min-16-chars-0123456789", NationalCodePepper = "" }, false },
+        { new OtpOptions { CodePepper = "test-only-otp-pepper-min-16-chars-0123456789", NationalCodePepper = "short" }, false },
+        { new OtpOptions { CodePepper = "", NationalCodePepper = Pepper }, false },
+        { new OtpOptions { CodePepper = "short", NationalCodePepper = Pepper }, false },
+        { new OtpOptions { CodePepper = "test-only-otp-pepper-min-16-chars-0123456789", NationalCodePepper = Pepper }, true },
     };
 
     [Theory]

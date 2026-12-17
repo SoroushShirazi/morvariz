@@ -470,6 +470,7 @@ public static class TenantIsolationFixture
             ["Jwt:SigningKey"] = "test-only-signing-key-min-32-chars-0123456789abcdef",
             ["Membership:InvitationTtlDays"] = "7",
             ["Otp:NationalCodePepper"] = "test-only-pepper-min-16-chars-0123456789abcdef",
+            ["Otp:CodePepper"] = "test-only-otp-pepper-min-16-chars-0123456789",
             ["DeliveryWebhooks:Secret"] = "integration-test-delivery-webhook-secret-0123456789abcdef",
             ["PartnerWebhooks:HmacMasterSecret"] = "test-only-webhook-master-secret-0123456789abcdef",
             ["PartnerWebhooks:WorkerEnabled"] = "false",

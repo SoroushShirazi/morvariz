@@ -29,6 +29,7 @@ public sealed class M36OtpRateLimitTests : IClassFixture<TestDatabase>
                 ["Jwt:AccessMinutes"] = "15",
                 ["Membership:InvitationTtlDays"] = "7",
                 ["Otp:NationalCodePepper"] = "test-only-pepper-min-16-chars-0123456789abcdef",
+                ["Otp:CodePepper"] = "test-only-otp-pepper-min-16-chars-0123456789",
                 ["RateLimit:LoginPerMinute"] = "2",
                 ["RateLimit:RegisterPerMinute"] = "2"
             }));
