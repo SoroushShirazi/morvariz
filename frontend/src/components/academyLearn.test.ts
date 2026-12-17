@@ -15,7 +15,7 @@ import {
   setActiveJourney,
 } from './academyLearn';
 
-const LANGS: Lang[] = ['fa', 'en', 'ar', 'de'];
+const LANGS: Lang[] = ['fa', 'en', 'ar', 'de', 'ru'];
 
 function installMemoryStorage(prefill: Record<string, string> = {}) {
   const store = new Map<string, string>(Object.entries(prefill));

@@ -7,28 +7,31 @@ import { strings } from './strings';
 const NOON = '2026-11-05T12:00:00.000Z';
 
 describe('locale registry', () => {
-  it('supports exactly fa/en/ar/de with Persian default fallback', () => {
-    expect(LANGS).toEqual(['fa', 'en', 'ar', 'de']);
+  it('supports exactly fa/en/ar/de/ru with Persian default fallback', () => {
+    expect(LANGS).toEqual(['fa', 'en', 'ar', 'de', 'ru']);
     expect(isLang('xx')).toBe(false);
     expect(isLang('fa')).toBe(true);
+    expect(isLang('ru')).toBe(true);
   });
 
-  it('resolves RTL for fa/ar and LTR for en/de', () => {
+  it('resolves RTL for fa/ar and LTR for en/de/ru', () => {
     expect(dirOf('fa')).toBe('rtl');
     expect(dirOf('ar')).toBe('rtl');
     expect(dirOf('en')).toBe('ltr');
     expect(dirOf('de')).toBe('ltr');
+    expect(dirOf('ru')).toBe('ltr');
   });
 
   it('keeps BCP-47 base locales stable', () => {
-    expect(LOCALES).toEqual({ fa: 'fa-IR', en: 'en-US', ar: 'ar-SA', de: 'de-DE' });
+    expect(LOCALES).toEqual({ fa: 'fa-IR', en: 'en-US', ar: 'ar-SA', de: 'de-DE', ru: 'ru-RU' });
   });
 
-  it('pins business calendars: Jalali for fa, Gregorian for ar/en/de', () => {
+  it('pins business calendars: Jalali for fa, Gregorian for ar/en/de/ru', () => {
     expect(dateLocaleOf('fa')).toBe('fa-IR-u-ca-persian');
     expect(dateLocaleOf('ar')).toBe('ar-SA-u-ca-gregory');
     expect(dateLocaleOf('en')).toBe('en-US-u-ca-gregory');
     expect(dateLocaleOf('de')).toBe('de-DE-u-ca-gregory');
+    expect(dateLocaleOf('ru')).toBe('ru-RU-u-ca-gregory');
   });
 });
 
@@ -37,11 +40,12 @@ describe('date formatting', () => {
     expect(formatDateTime(NOON, 'fa')).toContain('۱۴۰۵');
   });
 
-  it('renders Gregorian years for ar/en/de (never Hijri for business dates)', () => {
+  it('renders Gregorian years for ar/en/de/ru (never Hijri for business dates)', () => {
     expect(formatDateTime(NOON, 'ar')).toContain('٢٠٢٦');
     expect(formatDateTime(NOON, 'ar')).not.toContain('١٤٤٨');
     expect(formatDateTime(NOON, 'en')).toContain('2026');
     expect(formatDateTime(NOON, 'de')).toContain('2026');
+    expect(formatDateTime(NOON, 'ru')).toContain('2026');
   });
 
   it('passes invalid input through unchanged', () => {
@@ -53,6 +57,7 @@ describe('date formatting', () => {
 describe('numbers and terminology', () => {
   it('groups counts per locale without altering value', () => {
     expect(formatCount(1234567, 'de')).toBe('1.234.567');
+    expect(formatCount(1234567, 'ru').replace(/\s/g, ' ')).toBe('1 234 567');
     expect(formatCount(0, 'fa')).toBeTruthy();
   });
 

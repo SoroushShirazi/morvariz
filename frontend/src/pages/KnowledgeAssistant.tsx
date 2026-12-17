@@ -244,7 +244,7 @@ function StatusPill({ verified, superseded, t }: { verified: boolean; superseded
 function SourceChips({ hit, t, lang }: {
   hit: Pick<SearchHit, 'sourceKind' | 'declaredRevision' | 'pageNumber' | 'processingState'>;
   t: Dict;
-  lang: 'fa' | 'en' | 'ar' | 'de';
+  lang: 'fa' | 'en' | 'ar' | 'de' | 'ru';
 }) {
   return (
     <span className="flex flex-wrap items-center gap-1">
@@ -266,7 +266,7 @@ function EvidenceCard({
 }: {
   evidence: Evidence;
   t: Dict;
-  lang: 'fa' | 'en' | 'ar' | 'de';
+  lang: 'fa' | 'en' | 'ar' | 'de' | 'ru';
   onCitation: (id: string) => void;
   resolving: string | null;
 }) {

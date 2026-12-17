@@ -44,7 +44,7 @@ function saasTone(status: string): 'ok' | 'warn' | 'info' | 'mute' {
 }
 
 function money(amount: number, currency: string, lang: string): string {
-  const locale = lang === 'fa' ? 'fa-IR' : lang === 'ar' ? 'ar-EG' : lang === 'de' ? 'de-DE' : 'en-US';
+  const locale = lang === 'fa' ? 'fa-IR' : lang === 'ar' ? 'ar-EG' : lang === 'de' ? 'de-DE' : lang === 'ru' ? 'ru-RU' : 'en-US';
   try {
     // No fraction-digit cap: the currency's own minor unit applies (e.g. KWD/BHD use 3).
     return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(amount);

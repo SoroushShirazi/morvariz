@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { auditActionLabel } from './eventLabels';
 import type { Lang } from './lang';
 
-const LANGS: Lang[] = ['fa', 'en', 'ar', 'de'];
+const LANGS: Lang[] = ['fa', 'en', 'ar', 'de', 'ru'];
 
 const KNOWN_ACTIONS = [
   'ai.automation-advised',
@@ -471,6 +471,7 @@ describe('audit action labels', () => {
     expect(auditActionLabel('case.branch-transfer-requested', 'fa')).toBe('درخواست انتقال شعبه پرونده');
     expect(auditActionLabel('case.line-added', 'en')).toBe('Case line added');
     expect(auditActionLabel('user.registered', 'de')).toBe('Benutzerregistrierung');
+    expect(auditActionLabel('user.registered', 'ru')).toBe('Регистрация пользователя');
     expect(auditActionLabel('payment.recorded', 'ar')).toBe('تسجيل الدفعة');
     expect(auditActionLabel('shipment.delivered', 'fa')).toBe('تحویل مرسوله');
     expect(auditActionLabel('equipment.retired', 'en')).toBe('Equipment retired');
@@ -484,10 +485,11 @@ describe('audit action labels', () => {
     }
   });
 
-  it('keeps word order per locale (verb-first fa/ar, entity-first en/de)', () => {
+  it('keeps word order per locale (verb-first fa/ar, entity-first en/de/ru)', () => {
     expect(auditActionLabel('invoice.issued', 'fa').startsWith('صدور')).toBe(true);
     expect(auditActionLabel('invoice.issued', 'ar').startsWith('إصدار')).toBe(true);
     expect(auditActionLabel('invoice.issued', 'en').startsWith('Invoice')).toBe(true);
     expect(auditActionLabel('invoice.issued', 'de').startsWith('Rechnung')).toBe(true);
+    expect(auditActionLabel('invoice.issued', 'ru').startsWith('Счет')).toBe(true);
   });
 });

@@ -9,7 +9,7 @@ import { ApiError } from '../api/client';
 import { interpretApiError } from './errors';
 import { strings, type Lang } from './strings';
 
-const LANGS: Lang[] = ['fa', 'en', 'ar', 'de'];
+const LANGS: Lang[] = ['fa', 'en', 'ar', 'de', 'ru'];
 
 const CODE_TO_KEY = {
   validation: 'errValidation',
@@ -30,7 +30,7 @@ const CODES = Object.keys(CODE_TO_KEY) as (keyof typeof CODE_TO_KEY)[];
 
 describe('problem-code messages are localized per selected language', () => {
   for (const code of CODES) {
-    it(`${code} has four distinct translations and never leaks the code`, () => {
+    it(`${code} has five distinct translations and never leaks the code`, () => {
       const messages = LANGS.map((lang) => {
         const problem = {
           code,
@@ -49,8 +49,8 @@ describe('problem-code messages are localized per selected language', () => {
         return interpreted.message;
       });
 
-      expect(new Set(messages).size, `translations for ${code}: ${messages.join(' | ')}`).toBe(4);
-      for (const lang of ['fa', 'ar', 'de'] as const) {
+      expect(new Set(messages).size, `translations for ${code}: ${messages.join(' | ')}`).toBe(5);
+      for (const lang of ['fa', 'ar', 'de', 'ru'] as const) {
         expect(messages[LANGS.indexOf(lang)], `${code}/${lang} must not fall back to English`)
           .not.toBe(messages[LANGS.indexOf('en')]);
       }

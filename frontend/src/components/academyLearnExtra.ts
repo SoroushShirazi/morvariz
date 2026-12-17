@@ -5,9 +5,9 @@
 // the mistakes that actually cost time.
 import type { JourneyDef, LessonDef, LList, LText } from './academyLearn';
 
-const T = (fa: string, en: string, ar: string, de: string): LText => ({ fa, en, ar, de });
+const T = (fa: string, en: string, ar: string, de: string, ru: string): LText => ({ fa, en, ar, de, ru });
 /** Four locales, same bullet count so the reader never shifts. */
-const LL = (fa: string[], en: string[], ar: string[], de: string[]): LList => ({ fa, en, ar, de });
+const LL = (fa: string[], en: string[], ar: string[], de: string[], ru: string[]): LList => ({ fa, en, ar, de, ru });
 
 export const EXTRA_LESSONS: LessonDef[] = [
   {
@@ -22,6 +22,8 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'كشف حساب العيادة يجمع فواتيرها في فترة محددة؛ إذا تغيرت الفترة تغيّر المجموع.'],
       ['Die Finanzseite macht aus einem Fall kein Geld; sie zeigt ausgestellte Rechnungen, erfasste Zahlungen und den daraus berechneten Saldo. Eine stornierte Rechnung zählt nirgends.',
        'Eine Klinikabrechnung summiert die Rechnungen dieser Klinik für einen Zeitraum; ändert sich der Zeitraum, ändert sich die Summe.'],
+      ['Финансовая страница не превращает дело в деньги; он показывает выставленные счета, зарегистрированные платежи и рассчитанный на их основе баланс. Аннулированный счет-фактура ничего не дает.',
+       'В выписке клиники суммируются счета клиники за определенный диапазон дат; измените диапазон и общие изменения.']
     ),
     steps: LL(
       ['از خود پرونده فاکتور بساز و خطوط و تخفیف را بررسی کن.',
@@ -40,6 +42,10 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'Stelle sie aus; vorher ist sie Entwurf und zählt nicht.',
        'Erfasse eine Teilzahlung und beobachte den Saldo in der Rechnungsliste.',
        'Öffne die Klinikabrechnung und vergleiche die Zeilen mit der Summe.'],
+      ['Создайте счет-фактуру из обращения и проверьте его строки и скидку.',
+       'Выдайте его; перед выпуском он является черновиком и не входит в итоговые суммы.',
+       'Запишите частичный платеж и наблюдайте за обновлением баланса в списке счетов.',
+       'Откройте выписку клиники и сравните итоговое значение диапазона с его строками.']
     ),
     mistakes: LL(
       ['فاکتور صادرشده را دستی تغییر نده؛ مسیر درست لغو و صدور مجدد است.',
@@ -50,8 +56,10 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'لا تخلط رصيد الفاتورة (دين) بإيرادات الفترة.'],
       ['Eine ausgestellte Rechnung nicht von Hand ändern; stornieren und neu ausstellen ist sicher.',
        'Rechnungssaldo (Schuld) nicht mit Periodenumsatz verwechseln.'],
+      ['Не редактируйте выставленный счет вручную; отменить и перевыпустить — безопасный путь.',
+       'Не путайте баланс счета (долг) с доходом за период.']
     ),
-    exercise: { kind: 'visit', route: '/finance', verifyLabel: T('صفحهٔ مالی را باز کن', 'Open the finance page', 'افتح صفحة المالية', 'Finanzseite öffnen') },
+    exercise: { kind: 'visit', route: '/finance', verifyLabel: T('صفحهٔ مالی را باز کن', 'Open the finance page', 'افتح صفحة المالية', 'Finanzseite öffnen', 'Откройте страницу финансов') },
   },
   {
     id: 'shipping-delivery', journeyId: 'money',
@@ -65,6 +73,8 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'التسليم واقعة مسجلة: لا يُسجَّل مرتين ويبقى اسم المستلم ووقته.'],
       ['Ein Versand ist erst erlaubt, wenn die Qualitätsfreigabe des Falls vorliegt; der Server erzwingt das, die Seite erklärt nur.',
        'Die Übergabe ist eine erfasste Tatsache: sie lässt sich nicht doppelt buchen und behält Empfänger und Zeit.'],
+      ['Отгрузка разрешена только в том случае, если корпус имеет утвержденную версию качества; сервер применяет это, а страница только объясняет отказ.',
+       'Доставка является зафиксированным фактом: она не может быть записана дважды и сохраняет имя и время получателя.']
     ),
     steps: LL(
       ['بخش ارسال پرونده را باز کن و وضعیت آزادسازی کیفیت را ببین.',
@@ -83,6 +93,10 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'Steht dort keine Freigabe, schließe zuerst das Qualitätszentrum ab.',
        'Versand bereitstellen, dann die Übergabe mit Empfängernamen erfassen.',
        'Sendungsnummer in der Versandliste suchen.'],
+      ['Откройте панель отгрузки корпуса и проверьте состояние выпуска.',
+       'Если там написано, что выпуска нет, сначала завершите работу Центра качества.',
+       'Отметьте посылку как готовую, затем запишите доставку, указав имя получателя.',
+       'Найдите ссылку для отслеживания в списке отправлений.']
     ),
     mistakes: LL(
       ['پیش از آزادسازی کیفیت، وضعیت ارسال را دستی جلو نبر؛ سرور رد می‌کند.',
@@ -93,8 +107,10 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'لا تسجّل التسليم مرتين؛ يُسجَّل مرة واحدة.'],
       ['Versand nicht vor der Qualitätsfreigabe vorziehen; der Server lehnt ab.',
        'Übergabe nicht doppelt buchen; sie wird einmal erfasst.'],
+      ['Не продвигайте поставку вперед до выхода качественного релиза; сервер отказывает в этом.',
+       'Не пытайтесь доставить дважды; факт фиксируется один раз.']
     ),
-    exercise: { kind: 'visit', route: '/shipments', verifyLabel: T('فهرست ارسال‌ها را باز کن', 'Open the shipments list', 'افتح قائمة الشحنات', 'Versandliste öffnen') },
+    exercise: { kind: 'visit', route: '/shipments', verifyLabel: T('فهرست ارسال‌ها را باز کن', 'Open the shipments list', 'افتح قائمة الشحنات', 'Versandliste öffnen', 'Открыть список отправлений') },
   },
   {
     id: 'clinics-dentists', journeyId: 'crm',
@@ -108,6 +124,8 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'لا تُحذف العيادة؛ تُعطَّل ليبقى السجل والكشوف سليمة.'],
       ['Die Klinik ist das Hauptkonto; Zahnärzte gehören dazu und klinikspezifische Preise hängen an der Klinik.',
        'Kliniken werden nie gelöscht, sondern deaktiviert, damit Historie und Abrechnungen erhalten bleiben.'],
+      ['В клинике ведется основной учет; к нему принадлежат стоматологи, и в клинике установлены цены для конкретной клиники.',
+       'Клиники никогда не удаляются; они деактивированы, поэтому история и заявления остаются нетронутыми.']
     ),
     steps: LL(
       ['کلینیک را با نام و راه تماس بساز.',
@@ -126,14 +144,19 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'Zahnarzt unter dieser Klinik hinzufügen.',
        'Einen klinikspezifischen Preis für eine Katalogposition setzen.',
        'Klinik deaktivieren, wieder aktivieren und die Wirkung prüfen.'],
+      ['Создайте клинику с ее названием и контактными данными.',
+       'Добавьте дантиста в эту клинику.',
+       'Установите цену для конкретной клиники на одну позицию каталога.',
+       'Деактивируйте и повторно активируйте клинику и наблюдайте, что изменится.']
     ),
     mistakes: LL(
       ['کلینیک تکراری نساز؛ اول با نام یا تلفن جست‌وجو کن.'],
       ['Do not create a duplicate clinic; search by name or phone first.'],
       ['لا تنشئ عيادة مكررة؛ ابحث بالاسم أو الهاتف أولًا.'],
       ['Keine doppelte Klinik anlegen; zuerst nach Name oder Telefon suchen.'],
+      ['Не создавайте дублирующую клинику; сначала выполните поиск по имени или телефону.']
     ),
-    exercise: { kind: 'visit', route: '/clinics', verifyLabel: T('فهرست کلینیک‌ها را باز کن', 'Open the clinic list', 'افتح قائمة العيادات', 'Klinikliste öffnen') },
+    exercise: { kind: 'visit', route: '/clinics', verifyLabel: T('فهرست کلینیک‌ها را باز کن', 'Open the clinic list', 'افتح قائمة العيادات', 'Klinikliste öffnen', 'Открыть список клиник') },
   },
   {
     id: 'accounts-balance', journeyId: 'crm',
@@ -147,6 +170,8 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'الرصيد = الفواتير السارية ناقص المدفوعات المسجلة؛ الفاتورة الملغاة تُحسب صفرًا.'],
       ['Ein Kundenkonto bündelt alle Rechnungen und Zahlungen eines Geschäftspartners.',
        'Saldo = gültige Rechnungen minus erfasste Zahlungen; stornierte Rechnungen zählen null.'],
+      ['На счете клиента собираются все счета и платежи одного контрагента.',
+       'Баланс = действительные счета минус зарегистрированные платежи; аннулированный счет-фактура считается нулевым.']
     ),
     steps: LL(
       ['از فهرست حساب‌ها یکی را باز کن.',
@@ -165,14 +190,19 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'Zeitraum ändern und die Summe beobachten.',
        'Eine überfällige Rechnung von derselben Seite öffnen.',
        'Das Konto mit der Abrechnung vergleichen.'],
+      ['Откройте один аккаунт из списка.',
+       'Измените диапазон дат и наблюдайте за общим ходом.',
+       'Откройте просроченный счет на той же странице.',
+       'Прочтите книгу и сравните ее с заявлением.']
     ),
     mistakes: LL(
       ['ماندهٔ منفی یعنی پرداخت بیش از فاکتور ثبت شده؛ آن را بستانکاری واقعی ندان تا بررسی شود.'],
       ['A negative balance means a payment exceeded the invoices; treat it as something to review, not real credit.'],
       ['الرصيد السالب يعني دفعة تجاوزت الفواتير؛ راجعه ولا تعتبره رصيدًا دائنًا حقيقيًا.'],
       ['Ein negativer Saldo heißt Zahlung über Rechnungsbetrag; prüfen, nicht als Guthaben buchen.'],
+      ['Отрицательный баланс означает, что платеж превысил счета-фактуры; относитесь к этому как к чему-то, что стоит рассмотреть, а не как к настоящей заслуге.']
     ),
-    exercise: { kind: 'visit', route: '/customer-accounts', verifyLabel: T('حساب‌های مشتری را باز کن', 'Open customer accounts', 'افتح حسابات العملاء', 'Kundenkonten öffnen') },
+    exercise: { kind: 'visit', route: '/customer-accounts', verifyLabel: T('حساب‌های مشتری را باز کن', 'Open customer accounts', 'افتح حسابات العملاء', 'Kundenkonten öffnen', 'Открытие счетов клиентов') },
   },
   {
     id: 'members-roles', journeyId: 'team',
@@ -186,6 +216,8 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'الصلاحيات يفرضها الخادم؛ إخفاء الزر تجربة استخدام لا أمان.'],
       ['Jedes Mitglied hat eine Rolle, und eine Rolle ist eine Menge von Rechten; Buttons erscheinen danach.',
        'Rechte prüft der Server; einen Button auszublenden ist UX, keine Sicherheit.'],
+      ['Каждый член имеет роль, а роль — это набор областей; Кнопки страниц отображаются в соответствии с этими областями.',
+       'Области применяются сервером; скрытие кнопки — это удобство для пользователя, а не безопасность.']
     ),
     steps: LL(
       ['از فهرست اعضا یک عضو را باز کن.',
@@ -204,14 +236,19 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'Rolle mit den nötigen Rechten vergleichen.',
        'Einladung senden (wenn E-Mail hier eingerichtet ist).',
        'Eine eigene Rolle mit minimalen Rechten anlegen.'],
+      ['Откройте участника из списка.',
+       'Сравните их роль с объемами, необходимыми для работы.',
+       'Отправьте приглашение (если эта установка может доставлять электронную почту).',
+       'Создайте пользовательскую роль с минимальными областями.']
     ),
     mistakes: LL(
       ['برای راحتی به همه نقش Owner نده؛ حداقل دسترسی را بده.'],
       ['Do not hand out Owner for convenience; grant the minimum access.'],
       ['لا تمنح الجميع دور المالك للراحة؛ امنح أقل صلاحية.'],
       ['Owner nicht aus Bequemlichkeit verteilen; minimale Rechte vergeben.'],
+      ['Не раздавайте Владельцу для удобства; предоставить минимальный доступ.']
     ),
-    exercise: { kind: 'visit', route: '/members', verifyLabel: T('فهرست اعضا را باز کن', 'Open the member list', 'افتح قائمة الأعضاء', 'Mitgliederliste öffnen') },
+    exercise: { kind: 'visit', route: '/members', verifyLabel: T('فهرست اعضا را باز کن', 'Open the member list', 'افتح قائمة الأعضاء', 'Mitgliederliste öffnen', 'Открыть список участников') },
   },
   {
     id: 'branches-structure', journeyId: 'team',
@@ -225,6 +262,8 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'نقل الحالة بين الفروع يُسجَّل في السجل.'],
       ['Die Filiale ist die operierende Einheit; die Organisationsstruktur zeigt die übergeordneten Einheiten.',
        'Ein Fallumzug zwischen Filialen hinterlässt einen eigenen Eintrag.'],
+      ['Филиал — это операционная единица; в организационной структуре показаны подразделения, находящиеся над ней.',
+       'Перемещение дела между филиалами оставляет свой след в истории.']
     ),
     steps: LL(
       ['شعبه‌ها را باز کن و یکی را انتخاب کن.',
@@ -243,14 +282,19 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'Organisationsstruktur ansehen und die richtige Einheit finden.',
        'Ein Mitglied der richtigen Filiale zuordnen.',
        'Einen Umzug erfassen und die Historie lesen.'],
+      ['Откройте ветки и выберите одну.',
+       'Посмотрите на структуру организации и найдите подходящее подразделение.',
+       'Прикрепите участника к правильной ветке.',
+       'Запишите передачу и прочитайте историю.']
     ),
     mistakes: LL(
       ['شعبهٔ غیرفعال را حذف نکن؛ دوباره فعالش کن.'],
       ['Do not delete a deactivated branch; reactivate it.'],
       ['لا تحذف فرعًا معطلًا؛ أعد تفعيله.'],
       ['Eine deaktivierte Filiale nicht löschen; reaktivieren.'],
+      ['Не удалять деактивированную ветку; активируйте его повторно.']
     ),
-    exercise: { kind: 'visit', route: '/branches', verifyLabel: T('شعبه‌ها را باز کن', 'Open branches', 'افتح الفروع', 'Filialen öffnen') },
+    exercise: { kind: 'visit', route: '/branches', verifyLabel: T('شعبه‌ها را باز کن', 'Open branches', 'افتح الفروع', 'Filialen öffnen', 'Открытые филиалы') },
   },
   {
     id: 'reports-analytics', journeyId: 'insight',
@@ -264,6 +308,8 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'التقارير تستخدم بيانات الصفحات نفسها؛ الاختلاف يعني فلترًا أو فترة مختلفة.'],
       ['Jede Karte nennt Definition, Einheit und Quelle; ohne diese ist eine Zahl nicht belegbar.',
        'Berichte nutzen dieselben Daten wie die Seiten; Abweichungen bedeuten anderen Filter oder Zeitraum.'],
+      ['На каждой карточке указано ее определение, единица измерения и источник; число без них не может быть указано.',
+       'В отчетах используются те же данные, что и на страницах; несоответствие означает другой фильтр или диапазон.']
     ),
     steps: LL(
       ['گزارش را باز کن و بازه را تعیین کن.',
@@ -282,14 +328,19 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'Eine Karte mit der Liste derselben Seite vergleichen.',
        'CSV exportieren und Kopfzeilen prüfen.',
        'Filter löschen und den Ausgangswert prüfen.'],
+      ['Откройте отчет и задайте диапазон.',
+       'Сравните одну карточку со списком на той же странице.',
+       'Экспортируйте CSV и проверьте заголовки.',
+       'Очистите фильтры и подтвердите возврат числа.']
     ),
     mistakes: LL(
       ['دو دوره را با فیلتر متفاوت مقایسه نکن.'],
       ['Do not compare two periods with different filters.'],
       ['لا تقارن فترتين بفلاتر مختلفة.'],
       ['Zwei Zeiträume nicht mit unterschiedlichen Filtern vergleichen.'],
+      ['Не сравнивайте два периода с разными фильтрами.']
     ),
-    exercise: { kind: 'visit', route: '/reports', verifyLabel: T('گزارش‌ها را باز کن', 'Open reports', 'افتح التقارير', 'Berichte öffnen') },
+    exercise: { kind: 'visit', route: '/reports', verifyLabel: T('گزارش‌ها را باز کن', 'Open reports', 'افتح التقارير', 'Berichte öffnen', 'Открыть отчеты') },
   },
   {
     id: 'audit-records', journeyId: 'insight',
@@ -303,6 +354,8 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'لتتبع خلاف، ابحث بمعرّف الحالة أو المستخدم واقرأ الترتيب الزمني.'],
       ['Das Audit ist nur anhängend; ein Storno löscht keinen Eintrag.',
        'Zur Klärung nach Fall- oder Benutzer-ID suchen und chronologisch lesen.'],
+      ['Аудит доступен только для добавления; отмена записи не стирает ее.',
+       'Чтобы исследовать спор, выполните поиск по делу или идентификатору пользователя и прочитайте в хронологическом порядке.']
     ),
     steps: LL(
       ['حسابرسی را باز کن و یک اقدام را انتخاب کن.',
@@ -317,14 +370,18 @@ export const EXTRA_LESSONS: LessonDef[] = [
       ['Audit öffnen und eine Aktion wählen.',
        'Zeit- und Benutzerfilter anwenden.',
        'Exportieren und Zeilen mit dem Filter vergleichen.'],
+      ['Откройте страницу аудита и выберите действие.',
+       'Примените фильтр по времени и пользователям.',
+       'Экспортируйте и сравнивайте строки с помощью фильтра.']
     ),
     mistakes: LL(
       ['حسابرسی را «آخرین وضعیت» نخوان؛ ترتیب رویدادهاست.'],
       ['Do not read audit as current state; it is an ordered event log.'],
       ['لا تقرأ التدقيق كحالة حالية؛ إنه سجل أحداث مرتب.'],
       ['Audit nicht als aktuellen Zustand lesen; es ist ein geordnetes Ereignisprotokoll.'],
+      ['Не воспринимайте аудит как текущее состояние; это упорядоченный журнал событий.']
     ),
-    exercise: { kind: 'visit', route: '/audit', verifyLabel: T('حسابرسی را باز کن', 'Open audit', 'افتح التدقيق', 'Audit öffnen') },
+    exercise: { kind: 'visit', route: '/audit', verifyLabel: T('حسابرسی را باز کن', 'Open audit', 'افتح التدقيق', 'Audit öffnen', 'Открытый аудит') },
   },
   {
     id: 'profile-security', journeyId: 'account',
@@ -338,6 +395,8 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'إذا لم يكن الإرسال متاحًا، يُذكر ذلك صراحة بدل الفشل.'],
       ['Im Konto änderst du das Passwort, schließt andere Sitzungen und siehst Geräte.',
        'Ohne E-Mail/SMS wird das ausdrücklich gesagt statt zu scheitern.'],
+      ['В своей учетной записи вы можете изменить пароль, закрыть другие сеансы и просмотреть устройства, на которых выполнен вход.',
+       'Если эта установка не может отправлять электронную почту или SMS, измените адрес электронной почты и войдите в систему с мобильного устройства, а не сбой.']
     ),
     steps: LL(
       ['در حساب کاربری، نشست جاری را پیدا کن.',
@@ -352,6 +411,9 @@ export const EXTRA_LESSONS: LessonDef[] = [
       ['Aktuelle Sitzung im Konto finden.',
        'Andere Sitzung schließen und prüfen, dass die aktuelle bleibt.',
        'Passwort mit korrektem aktuellem Passwort ändern.'],
+      ['Найдите текущую сессию на странице аккаунта.',
+       'Закройте еще один сеанс и подтвердите сохранение текущего.',
+       'Измените пароль на правильный текущий.']
     ),
     mistakes: LL(
       ['حساب را بین چند نفر به اشتراک نگذار؛ حسابرسی نام شما را ثبت می‌کند.'],
@@ -359,8 +421,9 @@ export const EXTRA_LESSONS: LessonDef[] = [
       ['لا تشارك حسابًا واحدًا؛ التدقيق يسجل اسمك.',
       ],
       ['Kein Konto teilen; das Audit schreibt Ihren Namen zu jeder Aktion.'],
+      ['Не используйте одну учетную запись; аудит записывает ваше имя для каждого действия.']
     ),
-    exercise: { kind: 'visit', route: '/account', verifyLabel: T('حساب کاربری را باز کن', 'Open your account', 'افتح حسابك', 'Konto öffnen') },
+    exercise: { kind: 'visit', route: '/account', verifyLabel: T('حساب کاربری را باز کن', 'Open your account', 'افتح حسابك', 'Konto öffnen', 'Откройте свой аккаунт') },
   },
   {
     id: 'copilot-help', journeyId: 'account',
@@ -374,6 +437,8 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'بلا بيانات كافية يعطي جوابًا حتميًا دون اختلاق.'],
       ['Der Assistent antwortet nur aus Daten, die du lesen darfst; Quellen stehen unter der Antwort.',
        'Ohne genug Daten antwortet er deterministisch und erfindet nichts.'],
+      ['Помощник отвечает только на основе данных, которые вы можете прочитать; его источники указаны под ответом.',
+       'Без достаточного количества данных он дает детерминированный ответ и никогда не придумывает число или имя.']
     ),
     steps: LL(
       ['دستیار را باز کن و دربارهٔ یک پروندهٔ واقعی بپرس.',
@@ -388,14 +453,18 @@ export const EXTRA_LESSONS: LessonDef[] = [
       ['Copilot öffnen und zu einem echten Fall fragen.',
        'Engine- und Quellenpanel lesen.',
        'Antwort mit der Fallseite vergleichen.'],
+      ['Откройте второй пилот и спросите о реальном случае.',
+       'Прочтите панель движка и источников.',
+       'Сравните ответ со страницей дела.']
     ),
     mistakes: LL(
       ['پاسخ مدل را دستور اجرایی ندان؛ تصمیم نهایی با توست.'],
       ['Do not treat a model answer as an instruction; the decision is yours.'],
       ['لا تعتبر جواب النموذج أمرًا تنفيذيًا؛ القرار لك.'],
       ['Eine Modellantwort ist keine Anweisung; die Entscheidung liegt bei dir.'],
+      ['Не воспринимайте типовой ответ как инструкцию; решение за вами.']
     ),
-    exercise: { kind: 'visit', route: '/copilot', verifyLabel: T('دستیار را باز کن', 'Open the copilot', 'افتح المساعد', 'Copilot öffnen') },
+    exercise: { kind: 'visit', route: '/copilot', verifyLabel: T('دستیار را باز کن', 'Open the copilot', 'افتح المساعد', 'Copilot öffnen', 'Откройте второй пилот') },
   },
   {
     id: 'digital-studio', journeyId: 'digital',
@@ -409,6 +478,8 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'كل نسخة تُسجَّل؛ لا تُحذف النسخ القديمة.'],
       ['Das Studio zeigt Falldateien und liest Maße aus der echten Geometrie; ohne Geometrie keine Zahl.',
        'Jede Dateiversion wird erfasst; alte bleiben erhalten.'],
+      ['Студия показывает файлы дела и считывает размеры с реальной геометрии; без геометрии он не показывает числа.',
+       'Записывается каждая версия файла; старые версии сохраняются.']
     ),
     steps: LL(
       ['از پرونده، استودیو را باز کن.',
@@ -423,6 +494,9 @@ export const EXTRA_LESSONS: LessonDef[] = [
       ['Studio aus einem Fall öffnen.',
        'Datei wählen und Maße lesen.',
        'Neue Version hochladen und Versionsnummer prüfen.'],
+      ['Откройте студию из кейса.',
+       'Выберите файл и прочитайте его размеры.',
+       'Загрузите новую версию и проверьте номер версии.']
     ),
     mistakes: LL(
       ['فایل را بدون بررسی واحد (میلی‌متر) مقیاس نکن.'],
@@ -430,8 +504,9 @@ export const EXTRA_LESSONS: LessonDef[] = [
       ['لا تغيّر مقياس الملف قبل التحقق من الوحدة.',
       ],
       ['Datei nicht skalieren, ohne die Einheit (Millimeter) zu prüfen.'],
+      ['Не изменяйте масштаб файла до проверки единицы измерения (миллиметры).']
     ),
-    exercise: { kind: 'visit', route: '/studio', verifyLabel: T('استودیو را باز کن', 'Open the studio', 'افتح الاستوديو', 'Studio öffnen') },
+    exercise: { kind: 'visit', route: '/studio', verifyLabel: T('استودیو را باز کن', 'Open the studio', 'افتح الاستوديو', 'Studio öffnen', 'Открыть студию') },
   },
   {
     id: 'cadcam-board', journeyId: 'digital',
@@ -445,6 +520,8 @@ export const EXTRA_LESSONS: LessonDef[] = [
        'كل تغيير يمر عبر واجهة الحالة والمهمة نفسها، فالقواعد نفسها.'],
       ['Das ist die Fertigungsstation: Auftrag zuweisen, starten/blockieren/abschließen und Vorgänge erfassen.',
        'Jede Änderung nutzt dieselbe Fall-/Aufgaben-API, also gelten dieselben Regeln.'],
+      ['Это производственная станция: назначьте выбранное задание, запустите/заблокируйте/завершите его и запишите операции (мельница, агломерат…).',
+       'Каждое изменение проходит через один и тот же API дела/задачи, поэтому здесь применяются одни и те же правила.']
     ),
     steps: LL(
       ['یک کار را از فهرست انتخاب کن.',
@@ -459,14 +536,18 @@ export const EXTRA_LESSONS: LessonDef[] = [
       ['Auftrag aus der Liste wählen.',
        'Ohne Verantwortlichen „Mir zuweisen“ wählen.',
        '„Vorgang hinzufügen“, Typ eingeben, starten und abschließen.'],
+      ['Выберите работу из списка.',
+       'Если у него нет владельца, выберите «Назначить мне».',
+       'Используйте «Добавить операцию», введите тип, затем начните и завершите его.']
     ),
     mistakes: LL(
       ['کار مسدود را بدون رفع مسدودی تکمیل نکن؛ سرور رد می‌کند.'],
       ['Do not complete a blocked job without unblocking it; the server refuses.'],
       ['لا تكمل مهمة محظورة دون رفع الحظر؛ الخادم يرفض.'],
       ['Blockierten Auftrag nicht ohne Aufhebung abschließen; der Server lehnt ab.'],
+      ['Не завершайте заблокированное задание, не разблокировав его; сервер отказывается.']
     ),
-    exercise: { kind: 'visit', route: '/cadcam', verifyLabel: T('تختهٔ CAD/CAM را باز کن', 'Open the CAD/CAM board', 'افتح لوحة CAD/CAM', 'CAD/CAM-Board öffnen') },
+    exercise: { kind: 'visit', route: '/cadcam', verifyLabel: T('تختهٔ CAD/CAM را باز کن', 'Open the CAD/CAM board', 'افتح لوحة CAD/CAM', 'CAD/CAM-Board öffnen', 'Откройте плату CAD/CAM') },
   },
 ];
 

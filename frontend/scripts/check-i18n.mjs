@@ -1,5 +1,5 @@
 // MP06 translation governance: key-set parity + empty values + placeholder
-// consistency across fa/en/ar/de. Run: npm run check:i18n
+// consistency across fa/en/ar/de/ru. Run: npm run check:i18n
 // Exit non-zero on missing/extra/empty keys or {placeholder} mismatches.
 // Identical wording across locales is allowed (shared terms, codes, names).
 import { readFileSync, readdirSync } from 'node:fs';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const src = readFileSync(resolve(root, 'src/i18n/strings.ts'), 'utf8');
 
-const LOCALES = ['fa', 'en', 'ar', 'de'];
+const LOCALES = ['fa', 'en', 'ar', 'de', 'ru'];
 // Split the flat file into per-locale blocks: `const fa = {`, `const en ...` etc.
 // The source of truth is `fa`; others are `Record<keyof typeof fa, string>`.
 function blockOf(locale) {
@@ -73,7 +73,7 @@ const byLocale = new Map(LOCALES.map((l) => [l, new Set(keysOf(blockOf(l)))]));
 const faKeys = [...byLocale.get('fa')];
 
 // 1. Parity: every non-fa locale must match fa's key set exactly.
-for (const locale of ['en', 'ar', 'de']) {
+for (const locale of ['en', 'ar', 'de', 'ru']) {
   const set = byLocale.get(locale);
   for (const k of faKeys) if (!set.has(k)) fail(`missing key '${k}' in '${locale}'`);
   for (const k of set) if (!byLocale.get('fa').has(k)) fail(`extra key '${k}' in '${locale}'`);
@@ -94,7 +94,7 @@ for (const locale of LOCALES) {
   const faBlock = blockOf('fa');
   for (const k of faKeys) {
     const faPh = placeholders(valueOf(faBlock, k) ?? '');
-    for (const locale of ['en', 'ar', 'de']) {
+    for (const locale of ['en', 'ar', 'de', 'ru']) {
       const v = valueOf(blockOf(locale), k);
       if (v === null) continue; // already reported above
       const other = placeholders(v);
@@ -118,7 +118,7 @@ if (kaBody) {
   }
   const kaFaBlock = kaBlocks.get('fa');
   const kaFaKeys = kaFaBlock ? [...keysOf(kaFaBlock)] : [];
-  for (const locale of ['en', 'ar', 'de']) {
+  for (const locale of ['en', 'ar', 'de', 'ru']) {
     const block = kaBlocks.get(locale);
     if (!block) continue;
     const set = new Set(keysOf(block));
@@ -154,7 +154,7 @@ if (autoBody) {
   }
   const autoFaBlock = autoBlocks.get('fa');
   const autoFaKeys = autoFaBlock ? [...keysOf(autoFaBlock)] : [];
-  for (const locale of ['en', 'ar', 'de']) {
+  for (const locale of ['en', 'ar', 'de', 'ru']) {
     const block = autoBlocks.get(locale);
     if (!block) continue;
     const set = new Set(keysOf(block));
@@ -190,7 +190,7 @@ if (ctBody) {
   }
   const ctFaBlock = ctBlocks.get('fa');
   const ctFaKeys = ctFaBlock ? [...keysOf(ctFaBlock)] : [];
-  for (const locale of ['en', 'ar', 'de']) {
+  for (const locale of ['en', 'ar', 'de', 'ru']) {
     const block = ctBlocks.get(locale);
     if (!block) continue;
     const set = new Set(keysOf(block));
@@ -236,7 +236,7 @@ try {
     if (!blocks.has('fa')) continue;
     const faBlock = blocks.get('fa');
     const faKeys = [...keysOf(faBlock)];
-    for (const locale of ['en', 'ar', 'de']) {
+    for (const locale of ['en', 'ar', 'de', 'ru']) {
       const block = blocks.get(locale);
       if (!block) { fail(`satellite ${file}: block missing for '${locale}'`); continue; }
       const set = new Set(keysOf(block));

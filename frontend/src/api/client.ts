@@ -54,7 +54,7 @@ export class ApiError extends Error {
   }
 }
 
-const LANGS = new Set(['fa', 'en', 'ar', 'de']);
+const LANGS = new Set(['fa', 'en', 'ar', 'de', 'ru']);
 
 /** Request locale = the same user-scoped preference the language provider reads
  * (`readPref`), so after sign-in the server receives the persisted account

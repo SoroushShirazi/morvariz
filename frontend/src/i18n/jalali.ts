@@ -101,11 +101,12 @@ export const JALALI_MONTHS: Record<Lang, string[]> = {
   en: ['Farvardin', 'Ordibehesht', 'Khordad', 'Tir', 'Mordad', 'Shahrivar', 'Mehr', 'Aban', 'Azar', 'Dey', 'Bahman', 'Esfand'],
   ar: ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'],
   de: ['Farvardin', 'Ordibehesht', 'Khordad', 'Tir', 'Mordad', 'Shahrivar', 'Mehr', 'Aban', 'Azar', 'Dey', 'Bahman', 'Esfand'],
+  ru: ['Farvardin', 'Ordibehesht', 'Khordad', 'Tir', 'Mordad', 'Shahrivar', 'Mehr', 'Aban', 'Azar', 'Dey', 'Bahman', 'Esfand'],
 };
 
 /** First weekday per locale: 0 = Sunday … 6 = Saturday. */
 export function weekStart(lang: Lang): number {
   if (lang === 'fa' || lang === 'ar') return 6; // Saturday
-  if (lang === 'de') return 1; // Monday
+  if (lang === 'de' || lang === 'ru') return 1; // Monday
   return 0; // Sunday
 }

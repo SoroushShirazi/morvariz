@@ -642,4 +642,316 @@ const de: Record<keyof typeof fa, string> = {
   coDeepLinkHint: 'Direktlink zum Zieldatensatz; der Server autorisiert weiterhin.',
 };
 
-export const commercialStrings = { fa, en, ar, de };
+const ru: Record<keyof typeof fa, string> = {
+
+  coTitle: 'Передовая коммерческая разведка',
+
+  coEyebrow: 'Контракты, скидки, договорные цены и правила ценообразования',
+
+  coHint: 'Внутренняя система ценообразования является единым органом расчета; никакая сумма никогда не вычисляется в браузере.',
+
+  coTabOverview: 'Обзор',
+
+  coTabRules: 'Правила ценообразования',
+
+  coTabContracts: 'Контракты',
+
+  coContractsHint: 'Читает контракты с сервера; выбор строки открывает ее строки и поправки.',
+
+  coTabDiscounts: 'Скидки',
+
+  coDiscountsHint: 'Считывает скидки с сервера; боковая кнопка переключает режим «Архивировано» или «Активно».',
+
+  coTabNegotiations: 'Цена договорная',
+
+  coNegotiationsHint: 'Считывает договорные цены с сервера; Кнопки строк «Отправить», «Утвердить», «Отклонить» или «Отменить».',
+
+  coTabChanges: 'Изменения цен',
+
+  coChangesHint: 'Читает запросы на изменение цен; Кнопки строк «Отправить», «Утвердить», «Применить» или «Отменить».',
+
+  coTabApprovals: 'Разрешения',
+
+  coApprovalsHint: 'Считывает ожидающие утверждения и историю с сервера; только отображение, никаких действий.',
+
+  coTabPolicies: 'Правила утверждения',
+
+  coTabAssignments: 'Задания прайс-листа',
+
+  coAssignmentsHint: 'Читает задания прайс-листа; кнопка «Завершить» закрывает активное задание.',
+
+  coTabHistory: 'История цен',
+
+  coHistoryHint: 'Загружается с сервера после того, как вы выбираете предмет; без предмета это только руководство.',
+
+  coTabEvaluate: 'Оценка и моделирование',
+
+  coOverviewHint: 'Каждое число считывается из реальных записанных строк.',
+
+  coActiveRules: 'Активные правила',
+
+  coActiveContracts: 'Активные контракты',
+
+  coActiveDiscounts: 'Активные скидки',
+
+  coApprovedNegotiations: 'Утвержденные договорные цены',
+
+  coPendingApprovals: 'Ожидает одобрения',
+
+  coPendingChanges: 'Открытые запросы на изменение',
+
+  coActiveAssignments: 'Активные задания',
+
+  coName: 'Имя',
+
+  coType: 'Тип',
+
+  coValue: 'Значение',
+
+  coScope: 'Область применения',
+
+  coPriority: 'Приоритет',
+
+  coStatus: 'Статус',
+
+  coValidFrom: 'Действительно с',
+
+  coValidTo: 'Действительно до',
+
+  coScopeAll: 'Все услуги',
+
+  coScopeService: 'Специальная услуга',
+
+  coScopeCategory: 'Конкретная категория',
+
+  coTypePercentage: 'Процент',
+
+  coTypeFixed: 'Фиксированная сумма',
+
+  coCreateRule: 'Создать правило',
+
+  coRuleHint: 'Правила накладываются поверх базовой цены и никогда не заменяют договорную или договорную цену.',
+
+  coRuleCreated: 'Правило создано.',
+
+  coNoRules: 'Правила еще не определены.',
+
+  coArchive: 'Архив',
+
+  coActivate: 'Активировать',
+
+  coNumber: 'Номер договора',
+
+  coContractTitle: 'Название',
+
+  coClinic: 'Клиника',
+
+  coStartDate: 'Дата начала',
+
+  coEndDate: 'Дата окончания',
+
+  coCurrency: 'Валюта',
+
+  coCreateContract: 'Создать контракт',
+
+  coNoContracts: 'Контрактов пока не зафиксировано.',
+
+  coLines: 'Коммерческие условия',
+
+  coAddLine: 'Добавить термин',
+
+  coUnitPrice: 'Цена за единицу',
+
+  coDiscountPercent: 'Скидка %',
+
+  coVersion: 'Версия',
+
+  coVersions: 'Версии',
+
+  coAmend: 'Изменить',
+
+  coAmendReason: 'Причина внесения поправки',
+
+  coTerminate: 'Прекратить',
+
+  coActivateContract: 'Активировать',
+
+  coSuspend: 'Приостановить',
+
+  coMinAmount: 'Минимальная сумма',
+
+  coMinQuantity: 'Минимальное количество',
+
+  coStacking: 'Политика штабелирования',
+
+  coStackingNone: 'Нет штабелирования',
+
+  coStackingBestOnly: 'Только лучшее',
+
+  coStackingAll: 'Сложить все',
+
+  coCreateDiscount: 'Создать скидку',
+
+  coNoDiscounts: 'Скидки пока не определены.',
+
+  coPropose: 'Предложить',
+
+  coProposalReason: 'Причина соглашения',
+
+  coSubmit: 'Отправить на рассмотрение',
+
+  coApprove: 'Утвердить',
+
+  coReject: 'Отклонить',
+
+  coRevoke: 'Отозвать',
+
+  coRejectReason: 'Причина отклонения (обязательно)',
+
+  coNoNegotiations: 'Договорных цен пока не зарегистрировано.',
+
+  coCurrentPrice: 'Текущая цена',
+
+  coDeviation: 'Отклонение',
+
+  coChangeList: 'Целевой прайс-лист',
+
+  coEffectiveDate: 'Дата вступления в силу',
+
+  coChangeReason: 'Изменить причину',
+
+  coNewPrice: 'Новая цена',
+
+  coOldPrice: 'Старая цена',
+
+  coCreateChange: 'Создать запрос на изменение',
+
+  coNoChanges: 'Запросов на изменение пока не зарегистрировано.',
+
+  coApply: 'Применить изменение',
+
+  coCancel: 'Отменить',
+
+  coRequiresApproval: 'Требуется одобрение',
+
+  coMaxIncrease: 'Максимальное увеличение',
+
+  coPending: 'В ожидании',
+
+  coNoApprovals: 'Ничего не ожидает одобрения.',
+
+  coApprovalTarget: 'Цель',
+
+  coRequestedBy: 'По запросу',
+
+  coDecisionReason: 'Причина решения',
+
+  coDimension: 'Размерность',
+
+  coDimPriceChangePercent: 'Изменение цены (%)',
+
+  coDimPriceChangeAbsolute: 'Изменение цены (сумма)',
+
+  coDimNegotiatedDeviationPercent: 'Договорное отклонение цены (%)',
+
+  coDimDiscountPercent: 'Скидка (%)',
+
+  coThreshold: 'Порог',
+
+  coEnabled: 'Включено',
+
+  coCreatePolicy: 'Создать правило утверждения',
+
+  coNoPolicies: 'Правила утверждения не определены; Изменения ниже порогового значения одобряются автоматически.',
+
+  coAssign: 'Назначить список',
+
+  coEndAssignment: 'Завершить задание',
+
+  coNoAssignments: 'Задания пока не записаны.',
+
+  coItem: 'Сервис',
+
+  coHistoryEmpty: 'Для этой услуги не зарегистрирована история цен.',
+
+  coSource: 'Источник цен',
+
+  coQuantity: 'Количество',
+
+  coEvaluate: 'Оценить цену',
+
+  coEvaluateHint: 'Запрашивает серверную систему ценообразования для выбранного товара и клиники.',
+
+  coSimulate: 'Имитировать',
+
+  coSimulatedUnitPrice: 'Предлагаемая цена за единицу (моделирование)',
+
+  coSimulatedDiscount: 'Предлагаемая скидка % (моделирование)',
+
+  coSimulatedRule: 'Корректировка правила % (моделирование)',
+
+  coLineTotal: 'Итоговая сумма строки',
+
+  coListAmount: 'Сумма до скидки',
+
+  coDiscountTotal: 'Общая скидка',
+
+  coBreakdown: 'Этапы расчета',
+
+  coSimulationNote: 'Только моделирование; ничего не сохраняется.',
+
+  coCasePreview: 'Оценка случая',
+
+  coCaseId: 'Идентификатор обращения',
+
+  coPreviewHint: 'Оценка на основе действующей коммерческой конфигурации; в реальных счетах-фактурах всегда используются снимки времени принятия.',
+
+  coPreviewNote: 'Только оценка: действующая коммерческая конфигурация. В выставленных счетах используются снимки дел во время принятия.',
+
+  coPreviewEstimate: 'Оценка',
+
+  coNoCases: 'Оценка недоступна.',
+
+  coIneligible: 'Не соответствует критериям',
+
+  coExcluded: 'Исключено',
+
+  coConflictNote: 'Перекрывающиеся коммерческие источники сообщаются детерминистически; цена никогда не выбирается произвольно.',
+
+  coOverlapLists: 'Этот список перекрывает другой активный список; включить перекрытие для списков конкретных клиник.',
+
+  coAllowOverlap: 'Разрешить дублирование (список для конкретной клиники)',
+
+  coSelfApproveBlocked: 'Самоутверждение не допускается (разделение обязанностей).',
+
+  coAuditNote: 'Каждое коммерческое изменение регистрируется действующим участником.',
+
+  coNoData: 'Еще ничего не записано.',
+
+  coHistoryChange: 'Изменение по сравнению с предыдущей строкой',
+
+  coHistoryActor: 'Актер',
+
+  coHistorySourceFilter: 'Фильтровать по источнику',
+
+  coHistoryAllSources: 'Все источники',
+
+  coViewTarget: 'Посмотреть цель',
+
+  coCopyLink: 'Копировать ссылку',
+
+  coCopied: 'Ссылка скопирована.',
+
+  coItemCurrency: 'Валюта предмета',
+
+  coContractCurrency: 'Валюта контракта',
+
+  coCurrencyMismatch: 'Валюта товара ({item}) должна совпадать с валютой контракта ({contract}).',
+
+  coPolicyContext: 'Политика: {dimension} выше {threshold}',
+
+  coDeepLinkHint: 'Прямая ссылка на целевую запись; сервер по-прежнему разрешает доступ.',
+
+};
+
+export const commercialStrings = { fa, en, ar, de, ru };

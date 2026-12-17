@@ -778,5 +778,379 @@ export const autoStrings = {
 
   },
 
+  ru: {
+
+    autoTitle: 'Автоматизация',
+
+    automations: 'Автоматизация',
+
+    autoEyebrow: 'Строитель автоматизации',
+
+    autoBuilder: 'Строитель автоматизации',
+
+    autoHint: 'Проектируйте, моделируйте, утверждайте и отслеживайте повторяющиеся административные процессы с помощью типизированных триггеров, условий и разрешенных действий.',
+
+    autoReadOnly: 'Выполнение начинается только с утвержденной опубликованной версии.',
+
+    autoProviderNone: 'Черновики автоматизации создаются с использованием детерминированных шаблонов на основе реального каталога; для их генерации не вызывается никакая языковая модель.',
+
+    autoCreateBlank: 'Создать из пустого',
+
+    autoBlankHint: 'Добавьте триггер, действие и конечный узел.',
+
+    autoName: 'Имя автоматизации',
+
+    autoDesc: 'Описание',
+
+    autoCategory: 'Категория',
+
+    autoTrigger: 'Курок',
+
+    autoCreate: 'Создать черновик',
+
+    autoUntitled: 'Без названия автоматизация',
+
+    autoAiTitle: 'Черновик из описания',
+
+    autoAiHint: 'Опишите процесс; предлагаются только зарегистрированные возможности.',
+
+    autoPrompt: 'Что следует автоматизировать?',
+
+    autoPromptPh: 'например При создании нового дела уведомить руководителя производства',
+
+    autoDeterministic: 'Детерминированные шаблоны; нет генеративной модели и автоматической публикации.',
+
+    autoAiApproveNote: 'Предложения представляют собой только черновики; публикация и активация требуют отдельного одобрения автоматизации, а предложения, созданные с помощью ИИ, требуют дополнительного одобрения ИИ.',
+
+    autoGenerateNoPerm: 'Для создания черновика требуется Automation.manage.',
+
+    autoGenerate: 'Создать черновик',
+
+    autoGenerating: 'Генерация…',
+
+    autoList: 'Автоматизация',
+
+    autoEmpty: 'Никакой автоматизации еще не создано.',
+
+    autoListHint: 'Щелкните любую карточку, чтобы открыть ее холст, настройки и запуски; таблетка показывает активацию.',
+
+    autoTemplates: 'Начните с шаблона',
+
+    autoTemplateHint: 'Шаблон создает только черновик; публикация и активация все еще требуют проверки.',
+
+    autoTplCaseCreatedNotifyName: 'Уведомить о новом случае',
+
+    autoTplCaseCreatedNotifyDescription: 'При создании обращения уведомите об этом лицо, зарегистрировавшее его, чтобы немедленно началось дальнейшее рассмотрение.',
+
+    autoTplCaseCreatedNotifyNote: 'Только уведомление. Он не принимает, не планирует и не изменяет дело.',
+
+    autoTplCaseCreatedNotifyCategory: 'Ведение дел',
+
+    autoTplCaseAcceptedTaskName: 'Продолжение принятого дела',
+
+    autoTplCaseAcceptedTaskDescription: 'Когда обращение принято, создайте для него производственную задачу по контролю.',
+
+    autoTplCaseAcceptedTaskNote: 'Создает только задачу. Он никогда не меняет статус производства и не утверждает работы.',
+
+    autoTplCaseAcceptedTaskCategory: 'Производство',
+
+    autoTplNcrReviewNotifyName: 'Напоминание о проверке качества',
+
+    autoTplNcrReviewNotifyDescription: 'При возникновении несоответствия уведомите ответственного за качество о необходимости его рассмотрения.',
+
+    autoTplNcrReviewNotifyNote: 'Только уведомление. Он никогда не закрывает НКР и не снимает удержание.',
+
+    autoTplNcrReviewNotifyCategory: 'Качественная поддержка',
+
+    autoTplDailyReminderName: 'Напоминание о ежедневном обзоре',
+
+    autoTplDailyReminderDescription: 'Каждый день в 09:00 UTC уведомляйте владельца автоматизации о необходимости проверки открытых работ.',
+
+    autoTplDailyReminderNote: 'Только напоминание. Меняйте расписание только после подтверждения часового пояса организации.',
+
+    autoTplDailyReminderCategory: 'Уведомления',
+
+    autoUseTemplate: 'Использовать шаблон',
+
+    autoCreating: 'Создание…',
+
+    autoNoTemplates: 'Шаблон недоступен.',
+
+    autoBpView: 'План',
+
+    autoBpViewLabel: 'Вид редактора',
+
+    autoBpKind: 'Добрый',
+
+    autoBpEngine: 'Двигатель',
+
+    autoBpRuleBased: 'Основанный на правилах; нет генеративного ИИ',
+
+    autoBpGenerative: 'Генеративный ИИ',
+
+    autoBpStatus: 'Статус',
+
+    autoBpCanvasLabel: 'Схема графика автоматизации',
+
+    autoBpStepsLabel: 'Шаги графа',
+
+    autoBpEmpty: 'Нет графика для показа',
+
+    autoBpEmptyHint: 'Начните с шаблона ниже или создайте узлы на холсте.',
+
+    autoBpTemplates: 'Шаблоны каталогов',
+
+    autoBpTemplatesHint: 'Те же шаблоны, которые знает сервер; Использование загружает его в текущий черновик.',
+
+    autoCancelRun: 'Отменить запуск',
+
+    autoCancelling: 'Отмена…',
+
+    autoBack: 'Вернуться к списку',
+
+    autoSave: 'Сохранить черновик',
+
+    autoSaved: 'Сохранено',
+
+    autoUnsaved: 'Несохраненные изменения',
+
+    autoValidate: 'Подтвердить',
+
+    autoValid: 'График действителен',
+
+    autoInvalid: 'График недействителен',
+
+    autoSimulate: 'Имитировать',
+
+    autoSimulation: 'Результат моделирования',
+
+    autoNoSideEffects: 'никаких реальных побочных эффектов',
+
+    autoNodeLibrary: 'Библиотека узлов',
+
+    autoNodeHint: 'Перетащите узел, чтобы переместить его; добавьте соединения под холстом.',
+
+    autoCanvasTouch: 'Перетащите холст для панорамирования; ущипните двумя пальцами, чтобы увеличить масштаб. Перетащите узел, чтобы переместить его.',
+
+    autoZoomIn: 'Увеличить масштаб',
+
+    autoZoomOut: 'Уменьшить масштаб',
+
+    autoFit: 'Подходит для просмотра',
+
+    autoMore: 'Еще действия',
+
+    autoTriggerNode: 'Триггер',
+
+    autoActionNode: 'Действие',
+
+    autoConditionNode: 'Состояние',
+
+    autoEndNode: 'Конец',
+
+    autoDeleteNode: 'Удалить узел',
+
+    autoCanvas: 'Холст графика',
+
+    autoConfig: 'Конфигурация узла',
+
+    autoConfigHint: 'Поля принадлежат выбранному узлу холста; любое изменение делает черновик грязным.',
+
+    autoSelectNode: 'Выберите узел.',
+
+    autoField: 'Поле',
+
+    autoOperator: 'Оператор',
+
+    autoValue: 'Значение',
+
+    autoTime: 'Время работы (ЧЧ:мм)',
+
+    autoTimezone: 'Часовой пояс (IANA)',
+
+    autoWeekday: 'Будний день',
+
+    autoAction: 'Действие',
+
+    autoRecipient: 'Получатель',
+
+    autoEventType: 'Тип события',
+
+    autoNotifCategory: 'Категория уведомления',
+
+    autoCaseId: 'Идентификатор обращения',
+
+    autoTaskTitle: 'Название задачи',
+
+    autoNotes: 'Примечания',
+
+    autoPriority: 'Приоритет',
+
+    autoAssignee: 'Правопреемник',
+
+    autoFrom: 'Из',
+
+    autoTo: 'Чтобы',
+
+    autoLabel: 'Метка подключения',
+
+    autoAddEdge: 'Добавить соединение',
+
+    autoDiagnostics: 'Валидация и моделирование',
+
+    autoDiagnosticsHint: 'Подтвердите и смоделируйте пример события.',
+
+    autoEventAction: 'Тестовое событие',
+
+    autoResourceId: 'Идентификатор ресурса',
+
+    autoRisk: 'Риск',
+
+    autoPermissions: 'Разрешения',
+
+    autoApprovalRequired: 'Требуется одобрение',
+
+    autoApprovalNotRequired: 'Нет обязательного одобрения',
+
+    autoSubmit: 'Отправить на рассмотрение',
+
+    autoApprove: 'Утвердить',
+
+    autoReject: 'Отклонить',
+
+    autoPublish: 'Опубликовать',
+
+    autoEnable: 'Включить',
+
+    autoPause: 'Пауза',
+
+    autoResume: 'Резюме',
+
+    autoDisable: 'Отключить',
+
+    autoRetire: 'Уходить в отставку',
+
+    autoExecute: 'Запустить вручную',
+
+    autoExecutions: 'Казни',
+
+    autoExecutionHint: 'Только расстрелы от этой организации.',
+
+    autoNoExecutions: 'Ни одного казни не зафиксировано.',
+
+    autoExecutionDetail: 'Детали исполнения',
+
+    autoNodeRuns: 'Узел работает',
+
+    autoVersion: 'Версия',
+
+    autoVersions: 'Версии',
+
+    autoVersionsHint: 'Опубликованная версия является неизменяемой; дальнейшие изменения создают новый черновик и требуют примечания к проверке.',
+
+    autoPublishedPinned: 'Опубликованная версия является неизменяемой; дальнейшие изменения создают новый черновик.',
+
+    autoReviewNote: 'Примечание к обзору',
+
+    autoChangeNote: 'Сводка изменений',
+
+    autoTrig_manual_start: 'Ручной запуск',
+
+    autoTrig_case_created: 'Дело создано',
+
+    autoTrig_case_accepted: 'Дело принято',
+
+    autoTrig_quality_ncr_created: 'Несоответствие создано',
+
+    autoTrig_document_uploaded: 'Документ загружен',
+
+    autoTrig_schedule_daily: 'Распорядок дня',
+
+    autoTrig_schedule_weekly: 'Еженедельный график',
+
+    autoAct_notification_send: 'Отправить уведомление в приложении',
+
+    autoAct_task_create: 'Создать производственное задание',
+
+    autoStPublished: 'Опубликовано',
+
+    autoStEnabled: 'Включено',
+
+    autoStDisabled: 'Отключено',
+
+    autoStPaused: 'Приостановлено',
+
+    autoStInReview: 'Инревью',
+
+    autoStRunning: 'Бег',
+
+    autoStSucceeded: 'Удалось',
+
+    autoStPending: 'В ожидании',
+
+    autoSaveFirst: 'Сначала сохраните изменения — проверка выполняется на сохраненном черновике.',
+
+    autoStale: 'Последнее обновление не удалось. Возможно, это представление устарело.',
+
+    autoSideEffects: 'с реальными побочными эффектами',
+
+    autoPublishConfirm: 'Публикация деактивирует автоматизацию в реальном времени и требует отдельного шага включения.',
+
+    autoDeleteEdge: 'Удалить соединение',
+
+    autoIssueTriggerUnknown: 'Выбранный триггер не зарегистрирован; выберите действительный триггер.',
+
+    autoIssueGraphEmpty: 'Добавьте на график триггер и хотя бы одно действие.',
+
+    autoIssueGraphLimit: 'В графе превышено допустимое количество узлов или соединений.',
+
+    autoIssueNodeIdentity: 'Каждому узлу нужен уникальный идентификатор.',
+
+    autoIssueNodeType: 'Этот тип узла не поддерживается.',
+
+    autoIssueActionUnknown: 'Выбранное действие не зарегистрировано.',
+
+    autoIssueActionInput: 'Для этого действия требуется значение «{0}», и в настоящее время оно пусто.',
+
+    autoIssueFieldValue: 'Обязательное значение для этого действия пусто.',
+
+    autoIssueNotificationEvent: 'Тип события уведомления не поддерживается.',
+
+    autoIssueNotificationCategory: 'Категория уведомлений не поддерживается.',
+
+    autoIssueConditionField: 'Поле данных условия не поддерживается.',
+
+    autoIssueConditionOperator: 'Оператор условия не поддерживается.',
+
+    autoIssueTriggerMismatch: 'Узел триггера должен соответствовать триггеру этой версии.',
+
+    autoIssueTriggerCount: 'Требуется ровно один триггерный узел.',
+
+    autoIssueActionMissing: 'Требуется хотя бы одно действие.',
+
+    autoIssueEndMissing: 'Добавьте конечный узел на график.',
+
+    autoIssueEdgeMissing: 'Соединение ссылается на несуществующий узел.',
+
+    autoIssueEdgeSelf: 'Узел не может соединиться сам с собой.',
+
+    autoIssueConditionBranches: 'Для каждого условия требуется одна истинная и одна ложная связь.',
+
+    autoIssueDeadEnd: 'Этот узел не имеет исходящего соединения.',
+
+    autoIssueUnreachable: 'Этот узел недоступен для триггера.',
+
+    autoIssueCycle: 'Граф автоматизации не может содержать циклы.',
+
+    autoIssueSelfTrigger: 'Это действие записывает событие, которое его запускает, которое будет зацикливаться.',
+
+    autoIssueScheduleTime: 'Требуется расписание времени.',
+
+    autoIssueScheduleTimezone: 'Укажите часовой пояс расписания.',
+
+    autoIssueGeneric: 'Эта часть графика недействительна; проверьте настройки узла.',
+
+  },
+
 } as const;
 

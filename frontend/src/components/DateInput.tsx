@@ -179,7 +179,7 @@ export function DateInput({
   }, [cursor, lang]);
 
   const weekdayLabels = useMemo(() => {
-    const fmt = new Intl.DateTimeFormat(lang === 'fa' ? 'fa-IR' : lang === 'ar' ? 'ar-SA' : lang === 'de' ? 'de-DE' : 'en-US', { weekday: 'narrow' });
+    const fmt = new Intl.DateTimeFormat(lang === 'fa' ? 'fa-IR' : lang === 'ar' ? 'ar-SA' : lang === 'de' ? 'de-DE' : lang === 'ru' ? 'ru-RU' : 'en-US', { weekday: 'narrow' });
     const start = weekStart(lang);
     // 2024-01-07 is a Sunday, used as a stable anchor week.
     return Array.from({ length: 7 }, (_, i) => fmt.format(new Date(Date.UTC(2024, 0, 7 + ((start + i) % 7)))));
@@ -187,11 +187,11 @@ export function DateInput({
 
   const monthTitle = useMemo(() => {
     if (lang === 'fa') return `${JALALI_MONTHS.fa[cursor.m - 1]} ${new Intl.NumberFormat('fa-IR', { useGrouping: false }).format(cursor.y)}`;
-    return new Intl.DateTimeFormat(lang === 'ar' ? 'ar-SA' : lang === 'de' ? 'de-DE' : 'en-US', { month: 'long', year: 'numeric' })
+    return new Intl.DateTimeFormat(lang === 'ar' ? 'ar-SA' : lang === 'de' ? 'de-DE' : lang === 'ru' ? 'ru-RU' : 'en-US', { month: 'long', year: 'numeric' })
       .format(new Date(Date.UTC(cursor.y, cursor.m - 1, 1)));
   }, [cursor, lang]);
 
-  const dayFmt = useMemo(() => new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : lang === 'ar' ? 'ar-SA' : lang === 'de' ? 'de-DE' : 'en-US', { useGrouping: false }), [lang]);
+  const dayFmt = useMemo(() => new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : lang === 'ar' ? 'ar-SA' : lang === 'de' ? 'de-DE' : lang === 'ru' ? 'ru-RU' : 'en-US', { useGrouping: false }), [lang]);
 
   function onGridKey(event: React.KeyboardEvent) {
     const base = focusIso ?? today;

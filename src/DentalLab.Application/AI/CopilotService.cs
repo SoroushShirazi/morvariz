@@ -385,6 +385,7 @@ public sealed class CopilotService(
                 "fa" => "Persian (Farsi)",
                 "ar" => "Arabic",
                 "de" => "German",
+                "ru" => "Russian",
                 _ => "English",
             };
             var systemPrompt = "You are the Morvariz laboratory copilot. Rewrite the draft answer below in natural "

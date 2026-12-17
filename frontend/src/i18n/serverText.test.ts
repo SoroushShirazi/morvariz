@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { strings, type Lang } from './strings';
 import { serverText, serverTextKey, serverTextList } from './serverText';
 
-const LANGS: Lang[] = ['fa', 'en', 'ar', 'de'];
+const LANGS: Lang[] = ['fa', 'en', 'ar', 'de', 'ru'];
 
 const CODES = [
   'inventory.note.derivedQuantities',
@@ -61,10 +61,10 @@ describe('server text codes', () => {
     }
   });
 
-  it('renders localized copy, not English, for Persian, Arabic and German', () => {
+  it('renders localized copy, not English, for Persian, Arabic, German and Russian', () => {
     for (const code of CODES) {
       const english = serverText(strings.en, code, '');
-      for (const lang of ['fa', 'ar', 'de'] as Lang[]) {
+      for (const lang of ['fa', 'ar', 'de', 'ru'] as Lang[]) {
         expect(serverText(strings[lang], code, ''), `${code} (${lang})`).not.toBe(english);
       }
     }

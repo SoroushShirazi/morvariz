@@ -110,13 +110,13 @@ public sealed partial class CopilotDocumentsTool(
     private static string LandingLabel(string lang, string family) =>
         family switch
         {
-            "Prescription" => lang == "fa" ? "نسخه" : lang == "ar" ? "وصفة" : lang == "de" ? "Rezept" : "Prescription",
-            "Manufacturer" => lang == "fa" ? "سازنده" : lang == "ar" ? "مصنّع" : lang == "de" ? "Hersteller" : "Manufacturer",
-            "ProductDocumentation" => lang == "fa" ? "مستندات محصول" : lang == "ar" ? "مستندات المنتج" : lang == "de" ? "Produktdokumentation" : "Product documentation",
-            "Technical" => lang == "fa" ? "فنی" : lang == "ar" ? "فني" : lang == "de" ? "Technisch" : "Technical",
-            "Quality" => lang == "fa" ? "کیفیت" : lang == "ar" ? "جودة" : lang == "de" ? "Qualität" : "Quality",
-            "Clinical" => lang == "fa" ? "بالینی" : lang == "ar" ? "سريري" : lang == "de" ? "Klinisch" : "Clinical",
-            "Unclassified" => lang == "fa" ? "طبقه‌بندی‌نشده" : lang == "ar" ? "غير مصنف" : lang == "de" ? "Nicht klassifiziert" : "Unclassified",
+            "Prescription" => lang == "fa" ? "نسخه" : lang == "ar" ? "وصفة" : lang == "de" ? "Rezept" : lang == "ru" ? "Рецепт" : "Prescription",
+            "Manufacturer" => lang == "fa" ? "سازنده" : lang == "ar" ? "مصنّع" : lang == "de" ? "Hersteller" : lang == "ru" ? "Производитель" : "Manufacturer",
+            "ProductDocumentation" => lang == "fa" ? "مستندات محصول" : lang == "ar" ? "مستندات المنتج" : lang == "de" ? "Produktdokumentation" : lang == "ru" ? "Документация продукта" : "Product documentation",
+            "Technical" => lang == "fa" ? "فنی" : lang == "ar" ? "فني" : lang == "de" ? "Technisch" : lang == "ru" ? "Техническая" : "Technical",
+            "Quality" => lang == "fa" ? "کیفیت" : lang == "ar" ? "جودة" : lang == "de" ? "Qualität" : lang == "ru" ? "Качество" : "Quality",
+            "Clinical" => lang == "fa" ? "بالینی" : lang == "ar" ? "سريري" : lang == "de" ? "Klinisch" : lang == "ru" ? "Клиническая" : "Clinical",
+            "Unclassified" => lang == "fa" ? "طبقه‌بندی‌نشده" : lang == "ar" ? "غير مصنف" : lang == "de" ? "Nicht klassifiziert" : lang == "ru" ? "Неклассифицировано" : "Unclassified",
             _ => family
         };
 }

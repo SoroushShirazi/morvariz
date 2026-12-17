@@ -11,7 +11,7 @@ namespace DentalLab.Api.Localization;
 
 public static class ApiLocales
 {
-    public static readonly string[] Supported = ["fa", "en", "ar", "de"];
+    public static readonly string[] Supported = ["fa", "en", "ar", "de", "ru"];
     public const string Fallback = "en";
 
     public static bool IsSupported(string? value) =>

@@ -177,7 +177,7 @@ function tabLabel(t: Dict, tab: Tab): string {
 }
 
 function qty(value: number, unit: string, lang: string): string {
-  const formatted = new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : lang === 'ar' ? 'ar-SA' : lang === 'de' ? 'de-DE' : 'en-US', {
+  const formatted = new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : lang === 'ar' ? 'ar-SA' : lang === 'de' ? 'de-DE' : lang === 'ru' ? 'ru-RU' : 'en-US', {
     maximumFractionDigits: 4,
   }).format(value);
   return `${formatted} ${unit}`;

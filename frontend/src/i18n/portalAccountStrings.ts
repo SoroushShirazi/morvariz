@@ -56,4 +56,18 @@ export const portalAccountStrings = {
     pAcct_statusClosed: 'Geschlossen',
     pAcct_statusUnknown: 'Unbekannt',
   },
+  ru: {
+    pAcct_readOnlyTitle: 'Учетная запись клиента, доступная только для чтения',
+    pAcct_readOnlyHint: 'Новые заказы, сообщения и загрузки отключены, пока эта учетная запись ограничена или неактивна. Имеющиеся дела и документы остаются доступными.',
+    pAcct_closedTitle: 'Доступ к аккаунту клиента закрыт',
+    pAcct_closedHint: 'Доступ к порталу данной клиники закрыт. Свяжитесь с лабораторией, если вы считаете, что это ошибка.',
+    pAcct_status: 'Статус аккаунта',
+    pAcct_statusOnboarding: 'Настройка учетной записи',
+    pAcct_statusPending: 'Ожидается проверка',
+    pAcct_statusActive: 'Активный',
+    pAcct_statusRestricted: 'Ограничено',
+    pAcct_statusDormant: 'Спящий',
+    pAcct_statusClosed: 'Закрыто',
+    pAcct_statusUnknown: 'Неизвестно',
+  },
 };

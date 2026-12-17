@@ -1,4 +1,4 @@
-// Language + direction + locale: fa/ar are RTL, en/de are LTR. Locale (for Intl date/number
+// Language + direction + locale: fa/ar are RTL, en/de/ru are LTR. Locale (for Intl date/number
 // formatting) and direction are derived from the language but kept as separate values so content
 // direction is never confused with UI direction. dir/lang applied to <html>; persisted across
 // reloads in localStorage; unknown stored values fall back to Persian (product default).
@@ -8,7 +8,7 @@ import type { ReactNode } from 'react';
 import { strings, type Dict, type Lang } from './strings';
 
 export type { Lang };
-export const LANGS: readonly Lang[] = ['fa', 'en', 'ar', 'de'];
+export const LANGS: readonly Lang[] = ['fa', 'en', 'ar', 'de', 'ru'];
 
 /** Native names — identical in every language, never translated. */
 export const LANG_NAMES: Record<Lang, string> = {
@@ -16,6 +16,7 @@ export const LANG_NAMES: Record<Lang, string> = {
   en: 'English',
   ar: 'العربية',
   de: 'Deutsch',
+  ru: 'Русский',
 };
 
 const RTL: ReadonlySet<Lang> = new Set(['fa', 'ar']);
@@ -26,10 +27,11 @@ export const LOCALES: Record<Lang, string> = {
   en: 'en-US',
   ar: 'ar-SA',
   de: 'de-DE',
+  ru: 'ru-RU',
 };
 
 export function isLang(value: unknown): value is Lang {
-  return value === 'fa' || value === 'en' || value === 'ar' || value === 'de';
+  return value === 'fa' || value === 'en' || value === 'ar' || value === 'de' || value === 'ru';
 }
 
 export function dirOf(lang: Lang): 'rtl' | 'ltr' {
@@ -53,7 +55,7 @@ export function tx(template: string, vars: Record<string, string | number>): str
  * Centralized locale registry (MP06 §2). One source of truth for direction,
  * Intl locale, business calendar policy, and digit policy. Business rule:
  * fa renders the Jalali calendar, ar renders Gregorian (business dates —
- * never Hijri unless a product requirement says so), en/de Gregorian.
+ * never Hijri unless a product requirement says so), en/de/ru Gregorian.
  * Stored values are never transformed; only display formatting uses this.
  */
 export interface LocaleMeta {
@@ -71,6 +73,7 @@ export const LOCALE_REGISTRY: Record<Lang, LocaleMeta> = {
   en: { lang: 'en', locale: 'en-US', dir: 'ltr', calendar: 'gregory', nativeName: 'English' },
   ar: { lang: 'ar', locale: 'ar-SA', dir: 'rtl', calendar: 'gregory', nativeName: 'العربية' },
   de: { lang: 'de', locale: 'de-DE', dir: 'ltr', calendar: 'gregory', nativeName: 'Deutsch' },
+  ru: { lang: 'ru', locale: 'ru-RU', dir: 'ltr', calendar: 'gregory', nativeName: 'Русский' },
 };
 
 /** Locale tag for Intl date formatting, with the business calendar pinned. */

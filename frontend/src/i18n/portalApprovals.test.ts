@@ -10,7 +10,7 @@ const NOON = '2026-11-05T12:00:00.000Z';
 
 describe('portal approvals denied copy', () => {
   it('exists in all four locales with no placeholders', () => {
-    for (const lang of ['fa', 'en', 'ar', 'de'] as const) {
+    for (const lang of ['fa', 'en', 'ar', 'de', 'ru'] as const) {
       const copy = portalCollaborationStrings[lang].collabNoApprovePermission;
       expect(copy.trim().length).toBeGreaterThan(0);
       expect(copy).not.toMatch(/\{.+\}/);

@@ -1449,7 +1449,7 @@ export function LanguageSelect({
             value={lang}
             onChange={(e) => {
               const next = e.target.value;
-              if (next === 'fa' || next === 'en' || next === 'ar' || next === 'de') setLang(next);
+              if (next === 'fa' || next === 'en' || next === 'ar' || next === 'de' || next === 'ru') setLang(next);
             }}
             className={
               quiet
@@ -1478,7 +1478,7 @@ export function LanguageSelect({
           value={lang}
           onChange={(e) => {
             const next = e.target.value;
-            if (next === 'fa' || next === 'en' || next === 'ar' || next === 'de') setLang(next);
+            if (next === 'fa' || next === 'en' || next === 'ar' || next === 'de' || next === 'ru') setLang(next);
           }}
           className={`${widthStable}min-h-[44px] cursor-pointer rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] ps-2 pe-3 py-1.5 text-[var(--ink)]`}
         >

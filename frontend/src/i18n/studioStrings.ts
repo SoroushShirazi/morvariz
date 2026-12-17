@@ -67,4 +67,18 @@ export const studioStrings = {
     mcNotComparableHint:
       'Der gemeldete Abstand liegt weit außerhalb der geladenen Mesh-Grenzen und wird deshalb nicht angezeigt. Einheitenkontext prüfen und Vergleich erneut ausführen.',
   },
+  ru: {
+    studioHcCaseAccepted: 'Дело принято',
+    studioHcAssetAvailable: 'Доступный актив',
+    studioHcAssetLinked: 'Актив связан с делом',
+    studioHcVersionExact: 'Точная сохраненная версия',
+    studioHcOrgWritable: 'Организация с возможностью записи',
+    studioHcNoDuplicate: 'Никакой дублирующей передачи',
+    studioHcTaskReady: 'Получение готовой задачи',
+    studioHcFailed: 'Эта проверка должна пройти перед тем, как можно будет создать передачу обслуживания.',
+    studioScaleUnavailable: 'Размеры появляются после загрузки сетки.',
+    studioViewportHint: '3D-окно просмотра. Колесный зум работает, пока он сфокусирован; нажмите Escape, чтобы освободить его.',
+    mcNotComparable: 'Несопоставимо',
+    mcNotComparableHint: 'Заявленное расстояние находится далеко за пределами границ загруженной сетки, поэтому оно не отображается. Перепроверьте контекст устройства и снова запустите сравнение.',
+  },
 } as const;

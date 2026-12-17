@@ -50,7 +50,7 @@ type RangeProps = CalendarBaseProps & {
 
 export type CalendarProps = SingleProps | RangeProps;
 
-const WEEK_START: Record<Lang, number> = { fa: 6, ar: 6, en: 0, de: 1 };
+const WEEK_START: Record<Lang, number> = { fa: 6, ar: 6, en: 0, de: 1, ru: 1 };
 
 const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const toView = (d: Date, jalali: boolean): { year: number; month: number } => {
