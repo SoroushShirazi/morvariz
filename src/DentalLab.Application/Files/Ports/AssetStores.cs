@@ -43,6 +43,10 @@ public interface ICaseAssetLinkStore
     Task<List<DigitalAsset>> ListAssetsForCaseAsync(Guid orgId, Guid caseId, CancellationToken ct = default);
     // Feature 37: portal-visible assets only (M115 flag).
     Task<List<DigitalAsset>> ListPortalAssetsForCaseAsync(Guid orgId, Guid caseId, CancellationToken ct = default);
+    /// <summary>Feature 01: portal-visible laboratory-uploaded assets for a
+    /// clinic's cases that have no clinic decision for their exact version yet.
+    /// This is the authoritative "awaiting clinic approval" dashboard count.</summary>
+    Task<int> CountPortalPendingApprovalsForClinicAsync(Guid orgId, Guid clinicId, CancellationToken ct = default);
     Task<List<CaseAssetLink>> ListLinksAsync(Guid orgId, Guid caseId, CancellationToken ct = default);
     Task AddAsync(CaseAssetLink link, CancellationToken ct = default);
     Task RemoveAsync(Guid orgId, Guid caseId, Guid assetId, CancellationToken ct = default);

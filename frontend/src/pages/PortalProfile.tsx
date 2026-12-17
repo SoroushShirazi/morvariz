@@ -78,6 +78,40 @@ export function PortalProfilePage() {
   const [contactError, setContactError] = useState<unknown>(null);
   const [contactNotice, setContactNotice] = useState('');
 
+  const prefsApi = useApi<{
+    caseUpdates: boolean; collaboration: boolean; delivery: boolean; billing: boolean;
+  }>('/portal/notification-preferences');
+  const [prefForm, setPrefForm] = useState({
+    caseUpdates: true, collaboration: true, delivery: true, billing: true,
+  });
+  const [prefSaving, setPrefSaving] = useState(false);
+  const [prefError, setPrefError] = useState<unknown>(null);
+  const [prefNotice, setPrefNotice] = useState('');
+
+  useEffect(() => {
+    if (prefsApi.data) setPrefForm(prefsApi.data);
+  }, [prefsApi.data]);
+
+  async function savePreferences(event: FormEvent) {
+    event.preventDefault();
+    if (prefSaving) return;
+    setPrefSaving(true);
+    setPrefError(null);
+    setPrefNotice('');
+    try {
+      await api('/portal/notification-preferences', {
+        method: 'PUT',
+        body: JSON.stringify(prefForm),
+      });
+      setPrefNotice(t.pNotifySaved);
+      prefsApi.refresh();
+    } catch (err) {
+      setPrefError(err);
+    } finally {
+      setPrefSaving(false);
+    }
+  }
+
   useEffect(() => {
     const p = profile.data;
     if (!p) return;
@@ -394,6 +428,42 @@ export function PortalProfilePage() {
                 </div>
               </form>
             ) : null}
+          </Section>
+
+          <Section title={t.pNotifyTitle} hint={t.pNotifyHint}>
+            {prefsApi.loading && !prefsApi.data ? (
+              <Skeleton lines={2} />
+            ) : prefsApi.error && !prefsApi.data ? (
+              <ErrorBox error={prefsApi.error} onRetry={prefsApi.refresh} />
+            ) : (
+              <form className="flex flex-col gap-2" onSubmit={(e) => void savePreferences(e)}>
+                {prefNotice ? (
+                  <p role="status" className="rounded-[var(--r-md)] border border-[var(--ok)] bg-[var(--ok-soft)] px-3 py-2 text-sm">{prefNotice}</p>
+                ) : null}
+                {prefError ? <ErrorBox error={prefError} /> : null}
+                {([
+                  ['caseUpdates', t.pNotifyCaseUpdates],
+                  ['collaboration', t.pNotifyCollaboration],
+                  ['delivery', t.pNotifyDelivery],
+                  ['billing', t.pNotifyBilling],
+                ] as const).map(([key, label]) => (
+                  <label key={key} className="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-3 text-sm">
+                    <input
+                      type="checkbox"
+                      className="h-5 w-5 shrink-0 accent-[var(--accent)]"
+                      checked={prefForm[key]}
+                      onChange={(e) => setPrefForm({ ...prefForm, [key]: e.target.checked })}
+                    />
+                    <span>{label}</span>
+                  </label>
+                ))}
+                <div>
+                  <PrimaryButton type="submit" disabled={prefSaving}>
+                    {prefSaving ? t.pNotifySaving : t.pNotifySave}
+                  </PrimaryButton>
+                </div>
+              </form>
+            )}
           </Section>
         </div>
       )}

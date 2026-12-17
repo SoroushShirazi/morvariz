@@ -45,6 +45,42 @@ interface PortalTeamOverview {
   roles: PortalRole[];
 }
 
+interface PortalHistoryEntry {
+  id: string;
+  action: string;
+  target: string;
+  actor: string;
+  outcome: string;
+  reason?: string | null;
+  occurredAtUtc: string;
+}
+
+function historyActionLabel(action: string, t: ReturnType<typeof useLang>['t']): string {
+  switch (action) {
+    case 'invitation.created': return t.pHistInviteCreated;
+    case 'invitation.accepted': return t.pHistInviteAccepted;
+    case 'invitation.revoked':
+    case 'portal.invitation.revoked': return t.pHistInviteRevoked;
+    case 'portal-scope.created': return t.pHistScopeCreated;
+    case 'portal.member.roles-changed':
+    case 'role.changed': return t.pHistRolesChanged;
+    case 'portal.member.suspended':
+    case 'membership.suspended': return t.pHistSuspended;
+    case 'portal.member.removed':
+    case 'membership.removed': return t.pHistRemoved;
+    case 'portal.member.reactivated':
+    case 'membership.reactivated': return t.pHistReactivated;
+    default: return t.pHistOther;
+  }
+}
+
+function historyActorLabel(actor: string, t: ReturnType<typeof useLang>['t']): string {
+  if (actor === 'you') return t.pTeamActorYou;
+  if (actor === 'clinic') return t.pTeamActorClinic;
+  if (actor === 'system') return t.pTeamActorSystem;
+  return t.pTeamActorLaboratory;
+}
+
 function roleLabel(role: PortalRole, t: ReturnType<typeof useLang>['t']): string {
   switch (role.presetKey) {
     case 'clinic-owner': return t.pRoleClinicOwner;
@@ -69,6 +105,7 @@ export function PortalTeamPage() {
   const perms = usePermissions(activeOrgId ?? undefined);
   const allowed = perms.ready && perms.can('portal.users.manage');
   const team = useApi<PortalTeamOverview>(allowed ? '/portal/team' : null);
+  const history = useApi<PortalHistoryEntry[]>(allowed ? '/portal/team/history' : null);
 
   const [inviteEmail, setInviteEmail] = useState('');
   const [inviteRoleIds, setInviteRoleIds] = useState<string[]>([]);
@@ -93,6 +130,7 @@ export function PortalTeamPage() {
       await action();
       setNotice(successMessage);
       team.refresh();
+      history.refresh();
     } catch (err) {
       setError(err);
     } finally {
@@ -392,6 +430,34 @@ export function PortalTeamPage() {
                 </PrimaryButton>
               </div>
             </form>
+          </Section>
+
+          <Section title={t.pTeamHistoryTitle} hint={t.pTeamHistoryHint}>
+            {history.loading && !history.data ? (
+              <Skeleton lines={3} />
+            ) : history.error && !history.data ? (
+              <ErrorBox error={history.error} onRetry={history.refresh} />
+            ) : (history.data ?? []).length === 0 ? (
+              <p className="text-sm st-mute">{t.pTeamHistoryEmpty}</p>
+            ) : (
+              <ul className="flex flex-col gap-2">
+                {(history.data ?? []).map((h) => (
+                  <li key={h.id} className="rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2 text-sm">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="font-semibold">{historyActionLabel(h.action, t)}</p>
+                        <p className="mt-0.5 break-all text-xs st-mute" dir="ltr">{h.target}</p>
+                        {h.reason ? <p className="mt-1 break-words text-xs st-mute">{t.pTeamReason}: {h.reason}</p> : null}
+                      </div>
+                      <div className="text-end text-xs st-mute">
+                        <p>{historyActorLabel(h.actor, t)}</p>
+                        <p className="tnum mt-0.5">{formatDateTime(h.occurredAtUtc, lang)}</p>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
           </Section>
         </div>
       )}

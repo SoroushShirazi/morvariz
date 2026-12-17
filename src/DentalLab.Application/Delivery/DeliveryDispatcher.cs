@@ -4,6 +4,7 @@
 // routes, enforces expiry uniformly, and keeps every secret out of logs.
 
 using System.Text.Json;
+using DentalLab.Application.Identity;
 using DentalLab.Application.Identity.Ports;
 using DentalLab.Application.Notifications;
 using DentalLab.Application.Notifications.Ports;
@@ -29,6 +30,8 @@ public sealed class DeliveryDispatcher(
     NotificationService notifications,
     INotificationStore notificationStore,
     IMembershipStore memberships,
+    IDentistPortalScopeStore portalScopes,
+    IPortalNotificationPreferenceStore portalNotificationPreferences,
     IUnitOfWork uow,
     IClock clock) : IDeliveryDispatcher
 {
@@ -113,6 +116,17 @@ public sealed class DeliveryDispatcher(
             return Result.Fail(Errors.Validation("Delivery tenant does not match notification organization."));
         var active = await memberships.FindActiveAsync(payload.RecipientUserId, payload.OrgId, ct);
         if (active is null) return Result.Ok();
+        // Feature 01: portal members can mute notification categories on their own
+        // membership. Outbox-delivered in-app notices honor the stored preference.
+        if (await portalScopes.GetByMembershipAsync(active.MembershipId, ct) is not null)
+        {
+            var stored = await portalNotificationPreferences.GetAsync(active.MembershipId, ct);
+            var prefs = stored is null
+                ? PortalNotificationPreferences.Default
+                : new PortalNotificationPreferences(
+                    stored.CaseUpdates, stored.Collaboration, stored.Delivery, stored.Billing);
+            if (!prefs.Allows(payload.Category, payload.EventType)) return Result.Ok();
+        }
         var outcome = await notifications.CreateAsync(
             payload.OrgId, payload.RecipientUserId, payload.EventType, payload.Category,
             payload.ResourceType, payload.ResourceId, payload.CaseId, payload.ActorMembershipId, ct,

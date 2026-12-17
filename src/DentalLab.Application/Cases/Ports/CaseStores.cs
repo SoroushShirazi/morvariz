@@ -40,9 +40,18 @@ public interface ICaseLineStore
     Task RemoveAsync(CaseLine line, CancellationToken ct = default);
 }
 
+/// <summary>Feature 01: portal-safe recent clinic message for the dashboard
+/// (only Message-kind notes; internal notes are never included).</summary>
+public sealed record ClinicRecentMessage(
+    Guid CaseId, string CaseNumber, string Body, Guid AuthorMembershipId, DateTimeOffset CreatedAtUtc);
+
 public interface ICaseHistoryStore
 {
     Task<List<CaseRevision>> ListRevisionsAsync(Guid orgId, Guid caseId, CancellationToken ct = default);
+    /// <summary>Feature 01: bounded recent portal-visible messages across all
+    /// cases of one clinic (dashboard recency panel).</summary>
+    Task<List<ClinicRecentMessage>> ListRecentPortalMessagesForClinicAsync(
+        Guid orgId, Guid clinicId, int take, CancellationToken ct = default);
     Task<int> CountRevisionsAsync(Guid orgId, Guid caseId, CancellationToken ct = default);
     Task AddRevisionAsync(CaseRevision revision, CancellationToken ct = default);
     Task<List<CaseEvent>> ListEventsAsync(Guid orgId, Guid caseId, CancellationToken ct = default);

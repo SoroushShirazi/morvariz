@@ -7118,6 +7118,44 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                     b.ToTable("OtpChallenges", "identity");
                 });
 
+            modelBuilder.Entity("DentalLab.Domain.Identity.PortalNotificationPreference", b =>
+                {
+                    b.Property<Guid>("MembershipId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("Billing")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("CaseUpdates")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Collaboration")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Delivery")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<DateTimeOffset>("UpdatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("MembershipId");
+
+                    b.HasIndex("OrgId", "MembershipId")
+                        .HasDatabaseName("IX_PortalNotifPref_Org_Member");
+
+                    b.ToTable("PortalNotificationPreferences", "identity");
+                });
+
             modelBuilder.Entity("DentalLab.Domain.Identity.RolePermission", b =>
                 {
                     b.Property<Guid>("RoleId")

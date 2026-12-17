@@ -7,6 +7,7 @@ using DentalLab.Application.Cases.Ports;
 using DentalLab.Application.Crm;
 using DentalLab.Application.Crm.Ports;
 using DentalLab.Application.Dispatch.Ports;
+using DentalLab.Application.Files.Ports;
 using DentalLab.Application.Finance.Ports;
 using DentalLab.Application.Identity;
 using DentalLab.Domain.Cases;
@@ -17,6 +18,9 @@ namespace DentalLab.Application.Portal;
 
 public sealed record PortalOutstandingCurrency(string Currency, decimal Amount, int InvoiceCount);
 
+public sealed record PortalRecentMessage(
+    Guid CaseId, string CaseNumber, string Preview, bool IsMine, DateTimeOffset CreatedAtUtc);
+
 public sealed record PortalDashboard(
     int ActiveCases,
     int AwaitingClinicAction,
@@ -24,13 +28,17 @@ public sealed record PortalDashboard(
     int CompletedCases,
     int OpenShipments,
     int OutstandingInvoiceCount,
-    IReadOnlyList<PortalOutstandingCurrency> OutstandingByCurrency);
+    int PendingApprovals,
+    IReadOnlyList<PortalOutstandingCurrency> OutstandingByCurrency,
+    IReadOnlyList<PortalRecentMessage> RecentMessages);
 
 public sealed class PortalDashboardService(
     ICaseStore cases,
     IInvoiceStore invoices,
     IPaymentStore payments,
     IShipmentStore shipments,
+    ICaseAssetLinkStore assetLinks,
+    ICaseHistoryStore caseHistory,
     IClinicStore clinics,
     ICustomerAccountStore customerAccounts)
 {
@@ -81,6 +89,15 @@ public sealed class PortalDashboardService(
             openShipments += page.Total;
         }
 
+        var pendingApprovals = await assetLinks.CountPortalPendingApprovalsForClinicAsync(ctx.OrgId, clinicId, ct);
+        var recent = await caseHistory.ListRecentPortalMessagesForClinicAsync(ctx.OrgId, clinicId, 5, ct);
+        var recentMessages = recent.Select(m =>
+        {
+            var flat = string.Join(' ', (m.Body ?? string.Empty).Split(['\r', '\n', '\t'], StringSplitOptions.RemoveEmptyEntries)).Trim();
+            var preview = flat.Length > 140 ? flat[..139] + "…" : flat;
+            return new PortalRecentMessage(m.CaseId, m.CaseNumber, preview, m.AuthorMembershipId == ctx.MembershipId, m.CreatedAtUtc);
+        }).ToList();
+
         return Result<PortalDashboard>.Ok(new PortalDashboard(
             ActiveCases: submitted + accepted,
             AwaitingClinicAction: draft,
@@ -88,6 +105,8 @@ public sealed class PortalDashboardService(
             CompletedCases: completed,
             OpenShipments: openShipments,
             OutstandingInvoiceCount: outstandingCount,
-            OutstandingByCurrency: totals));
+            PendingApprovals: pendingApprovals,
+            OutstandingByCurrency: totals,
+            RecentMessages: recentMessages));
     }
 }

@@ -137,6 +137,13 @@ public interface IDentistPortalScopeStore
     Task AddAsync(DentistPortalScope scope, CancellationToken ct = default);
 }
 
+public interface IPortalNotificationPreferenceStore
+{
+    Task<PortalNotificationPreference?> GetAsync(Guid membershipId, CancellationToken ct = default);
+    Task AddAsync(PortalNotificationPreference preference, CancellationToken ct = default);
+    Task UpdateAsync(PortalNotificationPreference preference, CancellationToken ct = default);
+}
+
 public interface IRefreshTokenStore
 {
     Task AddAsync(RefreshToken token, CancellationToken ct = default);

@@ -363,6 +363,14 @@ interface PortalOutstandingCurrency {
   invoiceCount: number;
 }
 
+interface PortalRecentMessage {
+  caseId: string;
+  caseNumber: string;
+  preview: string;
+  isMine: boolean;
+  createdAtUtc: string;
+}
+
 interface PortalDashboard {
   activeCases: number;
   awaitingClinicAction: number;
@@ -370,7 +378,9 @@ interface PortalDashboard {
   completedCases: number;
   openShipments: number;
   outstandingInvoiceCount: number;
+  pendingApprovals: number;
   outstandingByCurrency: PortalOutstandingCurrency[];
+  recentMessages: PortalRecentMessage[];
 }
 
 interface PortalInvoiceSummary {
@@ -436,6 +446,7 @@ export function PortalCasesPage() {
   const stats: { label: string; value: string; hint?: string; tone: 'accent' | 'warn' | 'ok' | 'mute' }[] = [
     { label: t.pDashActive, value: dashData ? formatCount(dashData.activeCases, lang) : '—', tone: 'accent' },
     { label: t.pDashAwaiting, value: dashData ? formatCount(dashData.awaitingClinicAction, lang) : '—', tone: 'warn' },
+    { label: t.pDashPendingApprovals, value: dashData ? formatCount(dashData.pendingApprovals, lang) : '—', tone: 'warn' },
     { label: t.pDashProduction, value: dashData ? formatCount(dashData.inProduction, lang) : '—', tone: 'accent' },
     { label: t.pDashCompleted, value: dashData ? formatCount(dashData.completedCases, lang) : '—', tone: 'ok' },
     { label: t.pDashOpenShipments, value: dashData ? formatCount(dashData.openShipments, lang) : '—', tone: 'mute' },
@@ -508,6 +519,29 @@ export function PortalCasesPage() {
                   </dd>
                 </div>
               </dl>
+            )}
+          </Section>
+
+          <Section title={t.pDashRecentMessages}>
+            {dash.loading && !dash.data ? (
+              <Skeleton lines={2} />
+            ) : !dashData || dashData.recentMessages.length === 0 ? (
+              <p className="text-sm st-mute">{t.pDashNoMessages}</p>
+            ) : (
+              <ul className="flex flex-col gap-2">
+                {dashData.recentMessages.map((m) => (
+                  <li key={`${m.caseId}-${m.createdAtUtc}`} className="rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] px-3 py-2 text-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs st-mute">
+                      <Link to={`/portal/cases/${m.caseId}`} className="tnum inline-flex min-h-[32px] items-center font-semibold text-[var(--accent-ink)] underline underline-offset-4">
+                        {m.caseNumber}
+                      </Link>
+                      <span className="tnum">{formatDateTime(m.createdAtUtc, lang)}</span>
+                    </div>
+                    <p className="mt-0.5 break-words" dir="auto">{m.preview}</p>
+                    <p className="mt-0.5 text-xs st-mute">{m.isMine ? t.pTeamActorYou : t.pTeamActorLaboratory}</p>
+                  </li>
+                ))}
+              </ul>
             )}
           </Section>
 

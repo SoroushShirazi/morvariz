@@ -11,86 +11,97 @@ evidence-backed verification.
 
 ## Current position
 
-- **Active module:** Feature 01 — Clinic Portal.
-- **Status:** `IN TESTING` (core implementation + verification complete; residual
-  items documented in `docs/features/feature-01-clinic-portal.md` §8).
-- **Rule in force:** Feature 02 has NOT begun; Section 2.4/29 gate holds until
-  Feature 01 residual items are closed and accepted.
+- **Module 01 — Clinic Portal:** `COMPLETE` (acceptance gate passed 2026-12-17;
+  see `docs/features/feature-01-clinic-portal.md`).
+- **Next module:** Feature 02 — Case Collaboration Center (`NOT STARTED`).
+- **Rule in force:** Feature 02 begins only after Feature 01 acceptance (now
+  satisfied). Sequential gate remains for every following module.
 
 ## Master tracker
 
-| # | Feature | Status | Backend | Database | API | Frontend | UI/UX | Security | Localization | Tests | Dependencies | Remaining Issues | Acceptance |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 01 | Clinic Portal | IN TESTING | Done: granular portal permissions, role presets, team lifecycle, profile/contacts, billing reads, dashboard, scoped search | No migration; existing tables + 4 new store read methods; preset roles backfilled | New `/portal/{dashboard,profile,contacts,team,invoices}` routes; extended `/portal/cases` with `q`/`sort` | `/portal` dashboard+search/sort, `/portal/team`, `/portal/profile`, `/portal/invoices`, case invoice section, shell nav/tab bar | Desktop+mobile+5 langs live browser audit clean; 44px controls; RTL | Cross-clinic tests, ceiling/anti-escalation, token kill, draft/foreign invoice 404, internal field redaction | 123 keys ×5 locales + 7 permission labels ×5 | Unit 858; targeted integration 39 (incl. new PortalAccountTests 4); frontend 452; live Playwright/axe | Existing Membership/DentistPortalScope, Clinic, Finance, SaaS quota, Delivery | Membership history UI; dashboard approval/recent-message counters; default-ordering settings model; portal-side roster admin intentionally not enabled | PARTIAL — core criteria pass; residual items §8 |
-| 02 | Case Collaboration Center | NOT STARTED | Existing code noted (PortalCollaboration/reviews); discovery not started for program | — | — | — | — | — | — | — | Feature 01 gate | Do not start before 01 acceptance | — |
-| 03 | Smart Prescription Builder | NOT STARTED | Existing intake/prescription code noted; not assessed | — | — | — | — | — | — | — | Feature 02 gate | — | — |
-| 04 | Case 360° Workspace | NOT STARTED | — | — | — | — | — | — | — | — | Feature 03 gate | — | — |
-| 05 | Advanced Production Optimization | NOT STARTED | Existing scheduling/forecasting code noted; not assessed | — | — | — | — | — | — | — | Feature 04 gate | — | — |
-| 06 | Workforce & Skills Management | NOT STARTED | Existing workforce/skills code noted; not assessed | — | — | — | — | — | — | — | Feature 05 gate | — | — |
-| 07 | Advanced Quality Plans | NOT STARTED | Existing quality/template code noted; not assessed | — | — | — | — | — | — | — | Feature 06 gate | — | — |
-| 08 | CAPA & Root Cause Analysis | NOT STARTED | Existing nonconformance code noted; not assessed | — | — | — | — | — | — | — | Feature 07 gate | — | — |
-| 09 | Job Costing & Profitability | NOT STARTED | — | — | — | — | — | — | — | — | Feature 08 gate | — | — |
-| 10 | Advanced Inventory & Traceability | NOT STARTED | Existing inventory/lot code noted; not assessed | — | — | — | — | — | — | — | Feature 09 gate | — | — |
-| 11 | Procurement & Supplier Management | NOT STARTED | Existing supply/procurement code noted; not assessed | — | — | — | — | — | — | — | Feature 10 gate | — | — |
-| 12 | Equipment Lifecycle Management | NOT STARTED | Existing equipment code noted; not assessed | — | — | — | — | — | — | — | Feature 11 gate | — | — |
-| 13 | Smart Dispatch & Delivery Tracking | NOT STARTED | Existing shipment/dispatch code noted; not assessed | — | — | — | — | — | — | — | Feature 12 gate | — | — |
-| 14 | Quotation & Pricing Workflow | NOT STARTED | Existing commercial/pricing code noted; not assessed | — | — | — | — | — | — | — | Feature 13 gate | — | — |
-| 15 | Advanced Financial Operations | NOT STARTED | Existing finance code noted; not assessed | — | — | — | — | — | — | — | Feature 14 gate | — | — |
-| 16 | Rules & SLA Automation Engine | NOT STARTED | Existing automation code noted; not assessed | — | — | — | — | — | — | — | Feature 15 gate | — | — |
-| 17 | Global Search & Smart Workspaces | NOT STARTED | Existing global search/saved views code noted; not assessed | — | — | — | — | — | — | — | Feature 16 gate | — | — |
-| 18 | Advanced Business Intelligence | NOT STARTED | Existing analytics/reporting code noted; not assessed | — | — | — | — | — | — | — | Feature 17 gate | — | — |
-| 19 | SaaS Control Plane | NOT STARTED | Existing SaaS/billing code noted; not assessed | — | — | — | — | — | — | — | Feature 18 gate | — | — |
-| 20 | Mobile PWA & Offline Operations | NOT STARTED | — | — | — | — | — | — | — | — | Feature 19 gate | — | — |
+| # | Feature | Status | Backend | Database | API | Frontend | UI/UX | Mobile | Security | Localization | Tests | Dependencies | Remaining Issues | Acceptance |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 01 | Clinic Portal | COMPLETE | Granular portal permissions + 6 role presets, team lifecycle, history, profile/contacts, notification preferences, billing reads, dashboard, scoped search | M139 `PortalNotificationPreferences`; 5 new read methods; preset backfill | `/portal/{dashboard,profile,contacts,notification-preferences,team,team/history,invoices}`; `/portal/cases` `q`/`sort` | `/portal`, `/portal/team`, `/portal/profile`, `/portal/invoices`, case invoices section, shell nav | Desktop+mobile live browser audit clean across 5 langs, 44px controls, RTL | Permission-aware nav/tab bar; responsive forms/lists | Cross-clinic, ceiling/anti-escalation, token kill, draft/foreign invoice 404, field redaction, actor/reason redaction | 163 satellite keys ×5, 7 permission labels ×5; 148 scopes | Unit 861; targeted integration 39 (PortalAccountTests 4); frontend 452; live Playwright+axe clean | Existing identity, CRM, finance, delivery/outbox, SaaS quota | Non-blocking boundaries only (roster lab-side, prefs cover outbox in-app, real settings fields) | PASS |
+| 02 | Case Collaboration Center | NOT STARTED | Existing PortalCollaboration/reviews/SupportDesk code observed; formal discovery not started | — | — | — | — | — | — | — | — | Feature 01 gate (passed) | Start with Section 29 technical plan + gap analysis | — |
+| 03 | Smart Prescription Builder | NOT STARTED | Existing intake/prescription code noted; not assessed | — | — | — | — | — | — | — | — | Feature 02 gate | — | — |
+| 04 | Case 360° Workspace | NOT STARTED | — | — | — | — | — | — | — | — | — | Feature 03 gate | — | — |
+| 05 | Advanced Production Optimization | NOT STARTED | Existing scheduling/forecasting code noted; not assessed | — | — | — | — | — | — | — | — | Feature 04 gate | — | — |
+| 06 | Workforce & Skills Management | NOT STARTED | Existing workforce/skills code noted; not assessed | — | — | — | — | — | — | — | — | Feature 05 gate | — | — |
+| 07 | Advanced Quality Plans | NOT STARTED | Existing quality/template code noted; not assessed | — | — | — | — | — | — | — | — | Feature 06 gate | — | — |
+| 08 | CAPA & Root Cause Analysis | NOT STARTED | Existing nonconformance code noted; not assessed | — | — | — | — | — | — | — | — | Feature 07 gate | — | — |
+| 09 | Job Costing & Profitability | NOT STARTED | — | — | — | — | — | — | — | — | — | Feature 08 gate | — | — |
+| 10 | Advanced Inventory & Traceability | NOT STARTED | Existing inventory/lot code noted; not assessed | — | — | — | — | — | — | — | — | Feature 09 gate | — | — |
+| 11 | Procurement & Supplier Management | NOT STARTED | Existing supply/procurement code noted; not assessed | — | — | — | — | — | — | — | — | Feature 10 gate | — | — |
+| 12 | Equipment Lifecycle Management | NOT STARTED | Existing equipment code noted; not assessed | — | — | — | — | — | — | — | — | Feature 11 gate | — | — |
+| 13 | Smart Dispatch & Delivery Tracking | NOT STARTED | Existing shipment/dispatch code noted; not assessed | — | — | — | — | — | — | — | — | Feature 12 gate | — | — |
+| 14 | Quotation & Pricing Workflow | NOT STARTED | Existing commercial/pricing code noted; not assessed | — | — | — | — | — | — | — | — | Feature 13 gate | — | — |
+| 15 | Advanced Financial Operations | NOT STARTED | Existing finance code noted; not assessed | — | — | — | — | — | — | — | — | Feature 14 gate | — | — |
+| 16 | Rules & SLA Automation Engine | NOT STARTED | Existing automation code noted; not assessed | — | — | — | — | — | — | — | — | Feature 15 gate | — | — |
+| 17 | Global Search & Smart Workspaces | NOT STARTED | Existing global search/saved views code noted; not assessed | — | — | — | — | — | — | — | — | Feature 16 gate | — | — |
+| 18 | Advanced Business Intelligence | NOT STARTED | Existing analytics/reporting code noted; not assessed | — | — | — | — | — | — | — | — | Feature 17 gate | — | — |
+| 19 | SaaS Control Plane | NOT STARTED | Existing SaaS/billing code noted; not assessed | — | — | — | — | — | — | — | — | Feature 18 gate | — | — |
+| 20 | Mobile PWA & Offline Operations | NOT STARTED | — | — | — | — | — | — | — | — | — | Feature 19 gate | — | — |
 
-## Feature 01 evidence log (2026-12-17)
+## Feature 01 completion log (2026-12-17)
 
-- Discovery: audited existing portal endpoints/services/pages, membership and
-  scope model, role catalogue, invitation flow, billing and shipment stores,
-  and existing portal tests.
-- Implementation: see commit `feat(portal)` for this increment and
-  `docs/features/feature-01-clinic-portal.md`.
-- Files changed:
-  - `src/DentalLab.Application/Identity/PermissionCatalog.cs`
-  - `src/DentalLab.Application/Identity/PortalRolePresets.cs` (new)
-  - `src/DentalLab.Application/Identity/PortalTeamContracts.cs` (new)
-  - `src/DentalLab.Application/Identity/MembershipService.cs`
-  - `src/DentalLab.Application/Identity/RoleService.cs`
-  - `src/DentalLab.Application/Identity/OrganizationService.cs`
-  - `src/DentalLab.Application/Portal/PortalService.cs`
-  - `src/DentalLab.Application/Portal/PortalProfileService.cs` (new)
-  - `src/DentalLab.Application/Portal/PortalBillingService.cs` (new)
-  - `src/DentalLab.Application/Portal/PortalDashboardService.cs` (new)
-  - `src/DentalLab.Application/Portal/PortalCommercialService.cs`
-  - `src/DentalLab.Application/Enterprise/ClinicAgreementService.cs`
-  - `src/DentalLab.Application/Cases/Ports/CaseStores.cs`
-  - `src/DentalLab.Infrastructure/Cases/Stores/CaseStores.cs`
-  - `src/DentalLab.Application/Finance/Ports/FinanceStores.cs`
-  - `src/DentalLab.Infrastructure/Finance/Stores/FinanceStores.cs`
-  - `src/DentalLab.Infrastructure/DependencyInjection.cs`
-  - `src/DentalLab.Api/Program.cs`
-  - `src/DentalLab.Api/Endpoints/PortalEndpoints.cs`
-  - `src/DentalLab.Api/Endpoints/PortalAccountEndpoints.cs` (new)
-  - `frontend/src/pages/Portal.tsx`, `PortalTeam.tsx` (new),
-    `PortalProfile.tsx` (new), `PortalInvoices.tsx` (new), `App.tsx`
-  - `frontend/src/i18n/portalAccountStrings.ts` (+123 keys ×5),
-    `portalAccountStrings.test.ts` (new), `strings.ts` (7 permission labels ×5)
-  - `frontend/src/lib/permissionLabels.ts`
-  - `tests/DentalLab.IntegrationTests/PortalAccountTests.cs` (new)
-  - `tests/DentalLab.IntegrationTests/DentistPortalScopeTests.cs` (updated
-    Dentist baseline expectation)
-- Tests:
-  - `dotnet test tests/DentalLab.UnitTests` → 858 passed.
-  - Targeted integration (PortalAccount, DentistPortalScope, DentistPortal,
-    PortalCollaboration, PortalPrescription) → 39 passed.
-  - `npm run verify` (frontend) → encoding, i18n, permissions, tsc, 452 unit
-    tests, build all pass.
-  - Live dev browser smoke (Playwright + axe) on new portal surfaces across
-    fa/ar/en/de/ru at 1440 and 390 → no violations/overflow.
+Baseline commit: `1da8d9cb` (portal account/team/profile/billing/account surfaces).
+Completion increment adds:
+- `GET /api/v1/portal/team/history` + team history UI (audit-derived, clinic
+  scoped; staff identities/reasons redacted, portal reasons visible).
+- Dashboard: `pendingApprovals` + `recentMessages` (five latest clinic-visible
+  messages) backed by new store queries; dashboard UI cards/list.
+- Persisted notification preferences: `identity.PortalNotificationPreferences`
+  table via migration `20261217183757_M139_PortalNotificationPreferences`,
+  `GET/PUT /portal/notification-preferences`, profile UI checkboxes, dispatcher
+  enforcement for outbox in-app portal notices, unit tests for mapping.
+- Tests: backend unit **861/861**, targeted portal integration **39/39**
+  (incl. `PortalAccountTests` 4), frontend `npm run verify` **452/452** (33
+  files), encoding 1908 clean, i18n 5296 keys + satellites clean, permissions
+  148 scopes labelled.
+- Live dev browser (real API + Vite, Playwright + axe): `/portal`,
+  `/portal/team`, `/portal/profile` at 1440×900 and 390×844 across fa/ar/en/de/ru
+  — zero axe violations, zero overflow, zero sub-44px controls, history and
+  recent-message panels populated, notification preference save+reload
+  persisted, zero unexpected 4xx/5xx or page errors.
+- Dev database: `identity.PortalNotificationPreferences` applied manually in
+  `Morvariz_Platform_Dev` (matches M139). Test DB applies M139 through normal
+  EF migration path.
+
+## Files added/changed in completion increment
+
+- `src/DentalLab.Domain/Identity/PortalNotificationPreference.cs` (new)
+- `src/DentalLab.Application/Identity/PortalNotificationPreferences.cs` (new)
+- `src/DentalLab.Application/Identity/Ports/Stores.cs`
+- `src/DentalLab.Application/Identity/PortalTeamContracts.cs`
+- `src/DentalLab.Application/Identity/MembershipService.cs`
+- `src/DentalLab.Application/Portal/PortalNotificationPreferenceService.cs` (new)
+- `src/DentalLab.Application/Portal/PortalDashboardService.cs`
+- `src/DentalLab.Application/Delivery/DeliveryDispatcher.cs`
+- `src/DentalLab.Application/Cases/Ports/CaseStores.cs`
+- `src/DentalLab.Application/Files/Ports/AssetStores.cs`
+- `src/DentalLab.Infrastructure/Cases/Stores/CaseStores.cs`
+- `src/DentalLab.Infrastructure/Files/AssetStores.cs`
+- `src/DentalLab.Infrastructure/Identity/Stores/Stores.cs`
+- `src/DentalLab.Infrastructure/Persistence/OperationsDbContext.cs`
+- `src/DentalLab.Infrastructure/Persistence/Configurations/IdentityConfigurations.cs`
+- `src/DentalLab.Infrastructure/Persistence/Migrations/20261217183757_M139_PortalNotificationPreferences*.cs` (new)
+- `src/DentalLab.Infrastructure/DependencyInjection.cs`
+- `src/DentalLab.Api/Endpoints/PortalAccountEndpoints.cs`
+- `frontend/src/pages/Portal.tsx`, `PortalTeam.tsx`, `PortalProfile.tsx`
+- `frontend/src/i18n/portalAccountStrings.ts` (+28 keys ×5)
+- `tests/DentalLab.IntegrationTests/PortalAccountTests.cs`
+- `tests/DentalLab.UnitTests/PortalNotificationPreferencesTests.cs` (new)
+- `docs/features/feature-01-clinic-portal.md`, this tracker
 
 ## Continuation checklist (next session)
 
-1. Close Feature 01 residual items (§8 of the feature doc), re-run evidence and
-   mark Feature 01 `COMPLETE` only when all Section 4.6 criteria are evidenced.
-2. Start Feature 02 — Case Collaboration Center with discovery against existing
-   `PortalCollaboration` / reviews code; do not duplicate implemented pieces.
+1. Begin **Feature 02 — Case Collaboration Center**: inspect existing
+   `PortalCollaboration` endpoints/services, `ReviewService`, `SupportDesk`,
+   `DesignApproval`, case notes and notification integrations; produce the
+   Section 29 technical plan (visibility `INTERNAL` vs `CLINIC_VISIBLE`,
+   threads/replies, mentions, version-linked comments, attachments, read state,
+   search within case, notifications, mobile UX).
+2. Compare existing behavior to Module 02 requirements and implement only real
+   gaps, keeping backward compatibility with existing portal collaboration
+   tests.
 3. Keep commits local only; do not push to GitHub.

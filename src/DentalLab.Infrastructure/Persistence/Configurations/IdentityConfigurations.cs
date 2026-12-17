@@ -149,6 +149,17 @@ public sealed class DentistPortalScopeConfiguration : IEntityTypeConfiguration<D
     }
 }
 
+public sealed class PortalNotificationPreferenceConfiguration : IEntityTypeConfiguration<PortalNotificationPreference>
+{
+    public void Configure(EntityTypeBuilder<PortalNotificationPreference> b)
+    {
+        b.ToTable("PortalNotificationPreferences", "identity");
+        b.HasKey(x => x.MembershipId);
+        b.Property(x => x.RowVersion).IsRowVersion();
+        b.HasIndex(x => new { x.OrgId, x.MembershipId }).HasDatabaseName("IX_PortalNotifPref_Org_Member");
+    }
+}
+
 public sealed class OrganizationConfiguration : IEntityTypeConfiguration<Organization>
 {
     public void Configure(EntityTypeBuilder<Organization> b)

@@ -346,6 +346,25 @@ public sealed class DentistPortalScopeStore(OperationsDbContext db) : IDentistPo
     }
 }
 
+public sealed class PortalNotificationPreferenceStore(OperationsDbContext db) : IPortalNotificationPreferenceStore
+{
+    public Task<PortalNotificationPreference?> GetAsync(Guid membershipId, CancellationToken ct = default) =>
+        db.PortalNotificationPreferences.IgnoreQueryFilters()
+            .FirstOrDefaultAsync(p => p.MembershipId == membershipId, ct);
+
+    public Task AddAsync(PortalNotificationPreference preference, CancellationToken ct = default)
+    {
+        db.PortalNotificationPreferences.Add(preference);
+        return Task.CompletedTask;
+    }
+
+    public Task UpdateAsync(PortalNotificationPreference preference, CancellationToken ct = default)
+    {
+        StoreUpdates.UpdateTracked(db, db.PortalNotificationPreferences, preference);
+        return Task.CompletedTask;
+    }
+}
+
 public sealed class HomeLayoutStore(OperationsDbContext db) : IHomeLayoutStore
 {
     public Task<MemberHomeLayout?> GetAsync(Guid membershipId, CancellationToken ct = default) =>

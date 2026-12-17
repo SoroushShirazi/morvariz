@@ -170,6 +170,7 @@ public static class InfrastructureServices
         services.AddScoped<IRoleStore, RoleStore>();
         services.AddScoped<IInvitationStore, InvitationStore>();
         services.AddScoped<IDentistPortalScopeStore, DentistPortalScopeStore>();
+    services.AddScoped<DentalLab.Application.Identity.Ports.IPortalNotificationPreferenceStore, PortalNotificationPreferenceStore>();
         services.AddScoped<IRefreshTokenStore, RefreshTokenStore>();
         services.AddScoped<IClinicStore, ClinicStore>();
         services.AddScoped<IDentistStore, DentistStore>();
@@ -503,6 +504,7 @@ public static class InfrastructureServices
     services.AddScoped<DentalLab.Application.Portal.PortalProfileService>();
     services.AddScoped<DentalLab.Application.Portal.PortalBillingService>();
     services.AddScoped<DentalLab.Application.Portal.PortalDashboardService>();
+    services.AddScoped<DentalLab.Application.Portal.PortalNotificationPreferenceService>();
         services.AddScoped<TaskSavedViewService>();
         services.AddScoped<CasePreflightService>();
         services.AddScoped<CaseChartService>();

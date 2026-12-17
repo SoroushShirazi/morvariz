@@ -48,6 +48,9 @@ public sealed class PortalContactValidator : AbstractValidator<PortalContactRequ
 
 public sealed record PortalContactStatusRequest(bool Active);
 
+public sealed record PortalNotificationPreferencesRequest(
+    bool CaseUpdates, bool Collaboration, bool Delivery, bool Billing);
+
 public sealed record PortalTeamInviteRequest(string? Email, List<Guid>? RoleIds);
 
 public sealed class PortalTeamInviteValidator : AbstractValidator<PortalTeamInviteRequest>
@@ -171,6 +174,28 @@ public static class PortalAccountEndpoints
             .WithName("PortalSetContactStatus").RequireAuthorization("perm:portal.profile.manage");
 
         // ---------- clinic team ----------
+        portal.MapGet("/notification-preferences", async (
+                PortalNotificationPreferenceService service, HttpContext http, CancellationToken ct) =>
+            {
+                var ctx = Ctx(http);
+                if (ctx is null) return Fail(DomainErrors.AuthenticationFailed(), http);
+                var outcome = await service.GetAsync(ctx, ct);
+                return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
+            })
+            .WithName("PortalGetNotificationPreferences").RequireAuthorization("perm:portal.read");
+
+        portal.MapPut("/notification-preferences", async (
+                PortalNotificationPreferencesRequest dto, PortalNotificationPreferenceService service,
+                HttpContext http, CancellationToken ct) =>
+            {
+                var ctx = Ctx(http);
+                if (ctx is null) return Fail(DomainErrors.AuthenticationFailed(), http);
+                var outcome = await service.UpdateAsync(ctx, new PortalNotificationPreferenceInput(
+                    dto.CaseUpdates, dto.Collaboration, dto.Delivery, dto.Billing), ct);
+                return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
+            })
+            .WithName("PortalUpdateNotificationPreferences").RequireAuthorization("perm:portal.read");
+
         portal.MapGet("/team", async (
                 MembershipService service, HttpContext http, CancellationToken ct) =>
             {
@@ -180,6 +205,16 @@ public static class PortalAccountEndpoints
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
             })
             .WithName("PortalTeam").RequireAuthorization("perm:portal.users.manage");
+
+        portal.MapGet("/team/history", async (
+                MembershipService service, HttpContext http, CancellationToken ct) =>
+            {
+                var ctx = Ctx(http);
+                if (ctx is null) return Fail(DomainErrors.AuthenticationFailed(), http);
+                var outcome = await service.GetPortalTeamHistoryAsync(ctx, ct);
+                return outcome.IsSuccess ? Results.Ok(outcome.Value) : Fail(outcome.Error, http);
+            })
+            .WithName("PortalTeamHistory").RequireAuthorization("perm:portal.users.manage");
 
         portal.MapPost("/team/invitations", async (
                 PortalTeamInviteRequest dto, MembershipService service, HttpContext http, CancellationToken ct) =>

@@ -139,6 +139,19 @@ public sealed class CaseAssetLinkStore(OperationsDbContext db) : ICaseAssetLinkS
          orderby l.CreatedAtUtc
          select a).ToListAsync(ct);
 
+    public Task<int> CountPortalPendingApprovalsForClinicAsync(
+        Guid orgId, Guid clinicId, CancellationToken ct = default) =>
+        (from l in db.CaseAssetLinks.IgnoreQueryFilters().AsNoTracking()
+         join a in db.DigitalAssets.IgnoreQueryFilters().AsNoTracking() on l.AssetId equals a.AssetId
+         join c in db.Cases.IgnoreQueryFilters().AsNoTracking() on l.CaseId equals c.CaseId
+         where l.OrgId == orgId && l.PortalVisible && a.OrgId == orgId && !a.IsDeleted
+               && c.OrgId == orgId && c.ClinicId == clinicId
+               && !db.DentistPortalScopes.IgnoreQueryFilters().Any(s =>
+                   s.OrgId == orgId && s.MembershipId == a.UploadedByMembershipId)
+               && !db.DesignApprovals.IgnoreQueryFilters().Any(d =>
+                   d.OrgId == orgId && d.CaseId == l.CaseId && d.AssetId == l.AssetId && d.AssetVersion == a.Version)
+         select l.CaseAssetLinkId).CountAsync(ct);
+
     public async Task<IReadOnlyList<CaseAssetRef>> ListCaseRefsAsync(
         Guid orgId, IReadOnlyList<Guid> assetIds, CancellationToken ct = default)
     {

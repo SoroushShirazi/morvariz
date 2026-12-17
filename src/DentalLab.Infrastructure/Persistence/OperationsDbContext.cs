@@ -58,6 +58,7 @@ public sealed class OperationsDbContext(
     public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
     public DbSet<Invitation> Invitations => Set<Invitation>();
     public DbSet<DentistPortalScope> DentistPortalScopes => Set<DentistPortalScope>();
+    public DbSet<PortalNotificationPreference> PortalNotificationPreferences => Set<PortalNotificationPreference>();
     public DbSet<MemberHomeLayout> MemberHomeLayouts => Set<MemberHomeLayout>();
     public DbSet<LeaveRequest> LeaveRequests => Set<LeaveRequest>();
     public DbSet<Skill> Skills => Set<Skill>();

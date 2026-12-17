@@ -6,6 +6,8 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using DentalLab.Application.Identity;
+using DentalLab.Infrastructure.Processing;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace DentalLab.IntegrationTests;
 
@@ -203,6 +205,25 @@ public sealed class PortalAccountTests : IClassFixture<ApiFactory>, IClassFixtur
         Assert.Equal($"Acct Clinic A {s.Tag}", profile.GetProperty("name").GetString());
         Assert.Equal(HttpStatusCode.OK, (await clinicOwner.GetAsync("/api/v1/portal/commercial/agreements")).StatusCode);
 
+        // Notification preferences: defaults, persistence and own-membership isolation.
+        var prefDefaults = await clinicOwner.GetFromJsonAsync<JsonElement>("/api/v1/portal/notification-preferences");
+        Assert.True(prefDefaults.GetProperty("caseUpdates").GetBoolean());
+        Assert.True(prefDefaults.GetProperty("collaboration").GetBoolean());
+        Assert.True(prefDefaults.GetProperty("delivery").GetBoolean());
+        Assert.True(prefDefaults.GetProperty("billing").GetBoolean());
+        var prefPut = await clinicOwner.PutAsJsonAsync("/api/v1/portal/notification-preferences",
+            new { caseUpdates = false, collaboration = true, delivery = false, billing = false });
+        Assert.Equal(HttpStatusCode.OK, prefPut.StatusCode);
+        var prefSaved = await clinicOwner.GetFromJsonAsync<JsonElement>("/api/v1/portal/notification-preferences");
+        Assert.False(prefSaved.GetProperty("caseUpdates").GetBoolean());
+        Assert.False(prefSaved.GetProperty("delivery").GetBoolean());
+        // Second update exercises the existing-row update path.
+        Assert.Equal(HttpStatusCode.OK, (await clinicOwner.PutAsJsonAsync("/api/v1/portal/notification-preferences",
+            new { caseUpdates = false, collaboration = false, delivery = true, billing = true })).StatusCode);
+        var prefSaved2 = await clinicOwner.GetFromJsonAsync<JsonElement>("/api/v1/portal/notification-preferences");
+        Assert.False(prefSaved2.GetProperty("collaboration").GetBoolean());
+        Assert.True(prefSaved2.GetProperty("delivery").GetBoolean());
+
         var update = await clinicOwner.PutAsJsonAsync("/api/v1/portal/profile", new
         {
             contactName = "Front Desk", email = "front@clinic-a.test", phone = "+98 21 555",
@@ -263,6 +284,15 @@ public sealed class PortalAccountTests : IClassFixture<ApiFactory>, IClassFixtur
         var reader = await LoginClientAsync(readEmail, Pw, s.OrgId);
         Assert.Equal(HttpStatusCode.OK, (await reader.GetAsync("/api/v1/portal/profile")).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await reader.GetAsync("/api/v1/portal/contacts")).StatusCode);
+        // Another member keeps independent preference defaults; own updates do not touch the owner's row.
+        var readerPrefs = await reader.GetFromJsonAsync<JsonElement>("/api/v1/portal/notification-preferences");
+        Assert.True(readerPrefs.GetProperty("caseUpdates").GetBoolean());
+        Assert.True(readerPrefs.GetProperty("billing").GetBoolean());
+        Assert.Equal(HttpStatusCode.OK, (await reader.PutAsJsonAsync("/api/v1/portal/notification-preferences",
+            new { caseUpdates = true, collaboration = true, delivery = true, billing = false })).StatusCode);
+        var ownerPrefsAfter = await clinicOwner.GetFromJsonAsync<JsonElement>("/api/v1/portal/notification-preferences");
+        Assert.False(ownerPrefsAfter.GetProperty("caseUpdates").GetBoolean());
+        Assert.True(ownerPrefsAfter.GetProperty("billing").GetBoolean());
         Assert.Equal(HttpStatusCode.Forbidden, (await reader.PostAsJsonAsync("/api/v1/portal/contacts", new
         {
             fullName = "Blocked Contact", category = "General", email = (string?)null,
@@ -322,6 +352,7 @@ public sealed class PortalAccountTests : IClassFixture<ApiFactory>, IClassFixtur
 
         var coordinator = await LoginClientAsync(coordEmail, Pw, s.OrgId);
         Assert.Equal(HttpStatusCode.Forbidden, (await coordinator.GetAsync("/api/v1/portal/team")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await coordinator.GetAsync("/api/v1/portal/team/history")).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await coordinator.GetAsync("/api/v1/portal/cases")).StatusCode);
 
         // A portal coordinator cannot be escalated to staff Administrator.
@@ -404,6 +435,32 @@ public sealed class PortalAccountTests : IClassFixture<ApiFactory>, IClassFixtur
         var teamA = await clinicOwner.GetFromJsonAsync<JsonElement>("/api/v1/portal/team");
         Assert.DoesNotContain(teamA.GetProperty("members").EnumerateArray(),
             m => m.GetProperty("membershipId").GetGuid() == memberBId);
+
+        // Membership history is clinic-scoped and never exposes staff reasons/identities.
+        // Audit events are persisted by the outbox relay (asynchronous in the running host).
+        using (var relayScope = _factory.Services.CreateScope())
+            await relayScope.ServiceProvider.GetRequiredService<OutboxRelay>().DispatchDueBatchAsync(CancellationToken.None);
+        var history = (await clinicOwner.GetFromJsonAsync<JsonElement>("/api/v1/portal/team/history"))
+            .EnumerateArray().ToList();
+        Assert.Contains(history, e =>
+            e.GetProperty("action").GetString() == "invitation.created"
+            && e.GetProperty("target").GetString() == ownerEmail
+            && e.GetProperty("actor").GetString() == "laboratory"
+            && e.GetProperty("reason").ValueKind == JsonValueKind.Null);
+        Assert.Contains(history, e =>
+            e.GetProperty("action").GetString() == "portal.member.suspended"
+            && e.GetProperty("target").GetString() == coordEmail
+            && e.GetProperty("actor").GetString() == "you");
+        Assert.Contains(history, e =>
+            e.GetProperty("action").GetString() == "portal.member.reactivated"
+            && e.GetProperty("target").GetString() == coordEmail);
+        Assert.Contains(history, e =>
+            e.GetProperty("action").GetString() == "portal.member.removed"
+            && e.GetProperty("target").GetString() == coordEmail);
+        var historyB = await ownerB.GetFromJsonAsync<JsonElement>("/api/v1/portal/team/history");
+        Assert.DoesNotContain(historyB.EnumerateArray(), e =>
+            e.GetProperty("target").GetString() == coordEmail
+            || e.GetProperty("target").GetString() == ownerEmail);
     }
 
     [Fact]
@@ -495,18 +552,26 @@ public sealed class PortalAccountTests : IClassFixture<ApiFactory>, IClassFixtur
         Assert.Equal(invoiceB, listB.GetProperty("items").EnumerateArray().Single().GetProperty("invoiceId").GetGuid());
         Assert.Equal(HttpStatusCode.NotFound, (await billingB.GetAsync($"/api/v1/portal/invoices/{invoiceA}")).StatusCode);
 
-        // Dashboard: real status counts and currency-grouped outstanding balance.
+        // Dashboard: real status counts, pending approvals, currency-grouped balance and recent communication.
         await CreateDraftCaseAsync(s.Owner, s.OrgId, s.ClinicA, "BILL-DRAFT2");
+        var clinicNote = await clinicOwner.PostAsJsonAsync($"/api/v1/portal/cases/{caseA}/notes",
+            new { body = "Clinic dashboard recent message check" });
+        Assert.Equal(HttpStatusCode.Created, clinicNote.StatusCode);
         var dash = await clinicOwner.GetFromJsonAsync<JsonElement>("/api/v1/portal/dashboard");
         Assert.Equal(1, dash.GetProperty("awaitingClinicAction").GetInt32());
         Assert.Equal(2, dash.GetProperty("activeCases").GetInt32());
         Assert.Equal(2, dash.GetProperty("inProduction").GetInt32());
         Assert.Equal(0, dash.GetProperty("completedCases").GetInt32());
+        Assert.Equal(0, dash.GetProperty("pendingApprovals").GetInt32());
         Assert.Equal(1, dash.GetProperty("outstandingInvoiceCount").GetInt32());
         var usd = Assert.Single(dash.GetProperty("outstandingByCurrency").EnumerateArray());
         Assert.Equal("USD", usd.GetProperty("currency").GetString());
         Assert.Equal(60m, usd.GetProperty("amount").GetDecimal());
         Assert.Equal(1, usd.GetProperty("invoiceCount").GetInt32());
+        var recent = Assert.Single(dash.GetProperty("recentMessages").EnumerateArray());
+        Assert.Equal("Clinic dashboard recent message check", recent.GetProperty("preview").GetString());
+        Assert.True(recent.GetProperty("isMine").GetBoolean());
+        Assert.Equal(caseA, recent.GetProperty("caseId").GetGuid());
     }
 
     [Fact]

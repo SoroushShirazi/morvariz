@@ -28,6 +28,7 @@ public sealed class MembershipService(
     DentalLab.Application.Saas.SaasQuotaService quotas,
     IOptions<MembershipOptions> membershipOptions,
     IAuditWriter audit,
+    IAuditReader auditReader,
     IUnitOfWork uow,
     IClock clock)
 {
@@ -424,6 +425,76 @@ public sealed class MembershipService(
         pendingInvites = pendingInvites.OrderByDescending(i => i.CreatedAtUtc).ToList();
 
         return Result<PortalTeamOverview>.Ok(new PortalTeamOverview(members, pendingInvites, assignableRoles));
+    }
+
+    public async Task<Result<IReadOnlyList<PortalTeamHistoryEntry>>> GetPortalTeamHistoryAsync(
+        MembershipContext ctx, CancellationToken ct = default)
+    {
+        if (!ctx.Has("portal.users.manage") || !ctx.PortalClinicId.HasValue)
+            return Result<IReadOnlyList<PortalTeamHistoryEntry>>.Fail(
+                Errors.Forbidden("Portal team management requires a clinic-scoped membership."));
+        var clinicId = ctx.PortalClinicId.Value;
+
+        var scopeRows = await scopes.ListByClinicAsync(ctx.OrgId, clinicId, ct);
+        var scopedIds = scopeRows.Where(s => s.OrgId == ctx.OrgId && s.ClinicId == clinicId)
+            .Select(s => s.MembershipId).ToHashSet();
+        var memberLabels = new Dictionary<Guid, string>();
+        foreach (var membershipId in scopedIds)
+        {
+            var member = await memberships.GetAsync(membershipId, ct);
+            if (member is null || member.OrgId != ctx.OrgId) continue;
+            var user = await users.FindByIdAsync(member.UserId, ct);
+            memberLabels[membershipId] = user?.Email ?? user?.UserName ?? "?";
+        }
+        var invitationLabels = (await invitations.ListByOrgAsync(ctx.OrgId, ct))
+            .Where(i => i.ClinicId == clinicId)
+            .GroupBy(i => i.InvitationId)
+            .ToDictionary(g => g.Key, g => g.First().Email);
+
+        var relevant = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "invitation.created", "invitation.accepted", "invitation.revoked",
+            "portal.invitation.revoked", "portal-scope.created",
+            "portal.member.roles-changed", "portal.member.suspended",
+            "portal.member.removed", "portal.member.reactivated",
+            "membership.suspended", "membership.removed", "membership.reactivated", "role.changed"
+        };
+        var page = await auditReader.QueryAsync(ctx.OrgId, action: null, from: null, to: null,
+            page: 1, pageSize: 200, ct: ct);
+        var entries = new List<PortalTeamHistoryEntry>();
+        foreach (var evt in page.Items)
+        {
+            if (entries.Count >= 50) break;
+            if (!relevant.Contains(evt.Action)) continue;
+            string? target = null;
+            if (evt.ResourceKind == "membership" && Guid.TryParse(evt.ResourceId, out var memberId)
+                && scopedIds.Contains(memberId) && memberLabels.TryGetValue(memberId, out var memberEmail))
+                target = memberEmail;
+            else if (evt.ResourceKind == "invitation" && Guid.TryParse(evt.ResourceId, out var invitationId)
+                && invitationLabels.TryGetValue(invitationId, out var inviteEmail))
+                target = inviteEmail;
+            if (target is null) continue;
+
+            string actor;
+            if (evt.ActorId == ctx.MembershipId.ToString())
+                actor = "you";
+            else if (evt.Action == "invitation.accepted")
+                actor = "clinic";
+            else if (Guid.TryParse(evt.ActorId, out var actorMembershipId) && scopedIds.Contains(actorMembershipId))
+                actor = "clinic";
+            else if (evt.ActorKind == "system")
+                actor = "system";
+            else
+                actor = "laboratory";
+
+            // Laboratory-entered free-text reasons are not relayed to the clinic;
+            // portal-entered reasons stay visible for accountability.
+            var reason = actor == "laboratory" ? null : (evt.Reason is { Length: > 0 }
+                ? (evt.Reason.Length > 300 ? evt.Reason[..300] : evt.Reason) : null);
+            entries.Add(new PortalTeamHistoryEntry(
+                evt.Id, evt.Action, target, actor, evt.Outcome, reason, evt.OccurredAtUtc));
+        }
+        return Result<IReadOnlyList<PortalTeamHistoryEntry>>.Ok(entries);
     }
 
     public async Task<Result> PortalRevokeInvitationAsync(

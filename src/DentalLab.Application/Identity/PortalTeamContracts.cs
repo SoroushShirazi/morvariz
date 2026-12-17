@@ -19,3 +19,9 @@ public sealed record PortalTeamOverview(
     IReadOnlyList<PortalTeamMember> Members,
     IReadOnlyList<PortalTeamInvitation> Invitations,
     IReadOnlyList<PortalTeamRole> Roles);
+
+/// <summary>Safe clinic team history entry. Raw staff identities are never
+/// exposed; actor is reduced to you / clinic / laboratory / system.</summary>
+public sealed record PortalTeamHistoryEntry(
+    Guid Id, string Action, string Target, string Actor, string Outcome,
+    string? Reason, DateTimeOffset OccurredAtUtc);

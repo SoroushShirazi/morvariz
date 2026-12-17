@@ -165,6 +165,18 @@ public sealed class CaseHistoryStore(OperationsDbContext db) : ICaseHistoryStore
         db.CaseRevisions.IgnoreQueryFilters().AsNoTracking().Where(r => r.OrgId == orgId && r.CaseId == caseId)
             .OrderBy(r => r.RevisionNumber).ToListAsync(ct);
 
+    public Task<List<ClinicRecentMessage>> ListRecentPortalMessagesForClinicAsync(
+        Guid orgId, Guid clinicId, int take, CancellationToken ct = default)
+    {
+        var limit = Math.Clamp(take, 1, 20);
+        return (from n in db.CaseNotes.IgnoreQueryFilters().AsNoTracking()
+                join c in db.Cases.IgnoreQueryFilters().AsNoTracking() on n.CaseId equals c.CaseId
+                where n.OrgId == orgId && c.OrgId == orgId && c.ClinicId == clinicId && n.Kind == "Message"
+                orderby n.CreatedAtUtc descending
+                select new ClinicRecentMessage(c.CaseId, c.CaseNumber, n.Body, n.AuthorMembershipId, n.CreatedAtUtc))
+            .Take(limit).ToListAsync(ct);
+    }
+
     public Task<int> CountRevisionsAsync(Guid orgId, Guid caseId, CancellationToken ct = default) =>
         db.CaseRevisions.IgnoreQueryFilters().CountAsync(r => r.OrgId == orgId && r.CaseId == caseId, ct);
 
