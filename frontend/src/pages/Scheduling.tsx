@@ -532,7 +532,7 @@ export function SchedulePlanPage() {
             {variance.loading && !variance.data ? <Skeleton lines={2} /> : variance.error && !variance.data ? (
               <ErrorBox error={variance.error} onRetry={variance.refresh} />
             ) : !variance.data || variance.data.length === 0 ? <Empty>{t.schedNoVariance}</Empty> : (
-              <div className="table-scroll">
+              <div tabIndex={0} className="table-scroll">
                 <table className="w-full min-w-[36rem] text-sm">
                   <thead>
                     <tr className="text-xs st-mute">

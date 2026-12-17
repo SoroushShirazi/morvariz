@@ -296,12 +296,15 @@ const STATUS_KEYS: Record<string, string> = {
   Monitoring: 'stMonitoring',
 };
 
+export function statusText(t: Record<string, unknown>, code: string): string {
+  const key = STATUS_KEYS[code];
+  const dict = t as Record<string, string>;
+  return key === undefined ? code : (dict[key] ?? code);
+}
+
 export function StatusText({ code }: { code: string }) {
   const { t } = useLang();
-  const dict = t as unknown as Record<string, string>;
-  const key = STATUS_KEYS[code];
-  const label = key === undefined ? code : (dict[key] ?? code);
-  return <>{label}</>;
+  return <>{statusText(t as unknown as Record<string, unknown>, code)}</>;
 }
 
 /** Direction-aware progress arrows: forward points inline-end, back points

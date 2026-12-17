@@ -330,7 +330,7 @@ export function ViewerEmpty({
         <p className="text-sm font-semibold text-white">{title}</p>
         <p className="max-w-xs text-xs leading-relaxed text-white/60">{body}</p>
         {detail ? (
-          <p className="max-w-xs break-words font-mono text-[0.66rem] tabular-nums text-white/40" dir="ltr">
+          <p className="max-w-xs break-words font-mono text-[0.66rem] tabular-nums text-white/65" dir="ltr">
             {detail}
           </p>
         ) : null}
@@ -374,7 +374,7 @@ export function ViewerStatusLine({ children, className }: { children: ReactNode;
   return (
     <p
       className={cn(
-        'flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.66rem] tabular-nums text-white/40',
+        'flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.66rem] tabular-nums text-white/55',
         className,
       )}
     >

@@ -402,7 +402,7 @@ function KpiSection({ title, children }: { title: string; children: React.ReactN
   const { t } = useLang();
   return (
     <Section title={title} hint={t.csKpiHint}>
-      <dl className="grid grid-cols-2 gap-1.5">{children}</dl>
+      <div className="grid grid-cols-2 gap-1.5">{children}</div>
     </Section>
   );
 }
@@ -412,9 +412,9 @@ function Kpi({ label, value, hint, tone }: {
 }) {
   return (
     <div className="rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-tint)] px-2 py-1.5">
-      <dt className="text-[11px] st-mute">{label}{hint ? <span className="tnum ms-1 st-faint">{hint}</span> : null}</dt>
-      <dd className={`tnum mt-0.5 text-sm font-bold ${
-        tone === 'warn' ? 'st-warn' : tone === 'err' ? 'st-err' : tone === 'ok' ? 'st-ok' : ''}`}>{value}</dd>
+      <p className="text-[11px] st-mute">{label}{hint ? <span className="tnum ms-1 st-faint">{hint}</span> : null}</p>
+      <p className={`tnum mt-0.5 text-sm font-bold ${
+        tone === 'warn' ? 'st-warn' : tone === 'err' ? 'st-err' : tone === 'ok' ? 'st-ok' : ''}`}>{value}</p>
     </div>
   );
 }

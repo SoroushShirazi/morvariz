@@ -4692,7 +4692,7 @@ function HandoffsSection({ caseId, orgId, onChanged }: { caseId: string; orgId: 
                     </a>
                   ) : null}
                   {h.status === 'Active' ? (
-                    <SecondaryButton type="button" className="!min-h-[36px] max-lg:!min-h-[44px] !py-1 text-xs" disabled={busy} onClick={() => void cancel(h.handoffId)}>
+                    <SecondaryButton type="button" className="!min-h-[36px] max-[1279px]:!min-h-[44px] !py-1 text-xs" disabled={busy} onClick={() => void cancel(h.handoffId)}>
                       {t.opsCancelHandoff}
                     </SecondaryButton>
                   ) : null}

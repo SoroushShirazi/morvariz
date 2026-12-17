@@ -157,7 +157,7 @@ function RecordList({
           );
         })}
       </ul>
-      <div className="table-scroll hidden md:block">
+      <div tabIndex={0} className="table-scroll hidden md:block">
         <table className="w-full text-sm">
           <thead>
             <tr>

@@ -485,7 +485,7 @@ export function RolesPage() {
           ) : coverage.filter(([, roles]) => roles.length === 0).length === 0 ? (
             <Empty>{t.noUncoveredPermissions}</Empty>
           ) : (
-            <ul className="flex max-h-72 flex-col gap-1 overflow-y-auto pe-1">
+            <ul tabIndex={0} className="flex max-h-72 flex-col gap-1 overflow-y-auto overscroll-contain pe-1">
               {coverage.filter(([, roles]) => roles.length === 0).map(([perm]) => (
                 <li key={perm} className="tnum flex items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs transition-colors hover:border-[var(--border-strong)]">
                   <span className="min-w-0 truncate"><ScopeName scope={perm} /></span>
@@ -798,7 +798,7 @@ export function BranchesPage() {
               ))}
             </ul>
             {/* Desktop: dense sheet with a sticky, blurred header. */}
-            <div className="table-scroll hidden md:block">
+            <div tabIndex={0} className="table-scroll hidden md:block">
               <table className="w-full text-sm">
                 <thead>
                   <tr>
@@ -988,7 +988,7 @@ export function InvitationsPage() {
               ))}
             </ul>
             {/* Desktop: dense sheet with a sticky, blurred header. */}
-            <div className="table-scroll hidden md:block">
+            <div tabIndex={0} className="table-scroll hidden md:block">
               <table className="w-full text-sm">
                 <thead>
                   <tr>
@@ -1385,7 +1385,7 @@ export function AuditPage() {
               ))}
             </ul>
             {/* Desktop: dense sheet with a sticky, blurred header. */}
-            <div className="table-scroll hidden md:block">
+            <div tabIndex={0} className="table-scroll hidden md:block">
               <table className="w-full text-sm">
                 <thead>
                   <tr>

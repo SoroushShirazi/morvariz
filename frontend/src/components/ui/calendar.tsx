@@ -108,6 +108,19 @@ function CalendarRoot(props: CalendarProps) {
     return out;
   }, [firstOfMonth, monthLength]);
 
+  // ARIA rows must be real rows: chunk leading pads + month days into weeks of
+  // seven so grid → rowgroup → row → gridcell is a valid hierarchy.
+  const weeks = React.useMemo(() => {
+    const slots: Array<{ date: Date; dayNumber: number } | null> = [
+      ...Array.from({ length: leading }, () => null),
+      ...days,
+    ];
+    while (slots.length % 7 !== 0) slots.push(null);
+    const out: Array<Array<{ date: Date; dayNumber: number } | null>> = [];
+    for (let i = 0; i < slots.length; i += 7) out.push(slots.slice(i, i + 7));
+    return out;
+  }, [leading, days]);
+
   const weekdayLabels = React.useMemo(() => {
     const fmt = new Intl.DateTimeFormat(locale, { weekday: 'narrow' });
     const base = new Date(2024, 0, 7); // a Sunday
@@ -212,51 +225,55 @@ function CalendarRoot(props: CalendarProps) {
             </span>
           ))}
         </div>
-        <div role="rowgroup" className="grid grid-cols-7 gap-y-0.5">
-          {Array.from({ length: leading }).map((_, i) => (
-            <span key={`pad-${i}`} aria-hidden className="h-10" />
+        <div role="rowgroup" className="flex flex-col gap-y-0.5">
+          {weeks.map((week, wi) => (
+            <div key={`week-${wi}`} role="row" className="grid grid-cols-7">
+              {week.map((cell, ci) => {
+                if (!cell) {
+                  return <div key={`pad-${wi}-${ci}`} role="gridcell" aria-disabled="true" className="h-10" />;
+                }
+                const { date, dayNumber } = cell;
+                const isFocused = sameDay(date, focused);
+                const isFrom = sameDay(date, selectedFrom);
+                const isTo = sameDay(date, selectedTo);
+                const inRange = !!selectedFrom && !!selectedTo && date > selectedFrom && date < selectedTo;
+                const isSelected = isFrom || isTo;
+                const isToday = sameDay(date, new Date());
+                const isDisabled = disabled?.(date) ?? false;
+                const edgeStart = isFrom;
+                const edgeEnd = isTo;
+                return (
+                  <div key={date.getTime()} role="gridcell" aria-selected={isSelected} className="relative">
+                    {inRange ? <span aria-hidden className="absolute inset-y-0 -inset-x-px bg-[var(--accent-soft)]" /> : null}
+                    <button
+                      id={`dl-cal-${date.getTime()}`}
+                      type="button"
+                      tabIndex={isFocused ? 0 : -1}
+                      aria-current={isToday ? 'date' : undefined}
+                      aria-disabled={isDisabled || undefined}
+                      disabled={isDisabled}
+                      onClick={() => select(date)}
+                      onFocus={() => setFocused(date)}
+                      className={cn(
+                        'relative z-10 mx-auto flex h-10 w-10 items-center justify-center rounded-full text-[0.8125rem] font-semibold transition-colors',
+                        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--surface)]',
+                        isSelected
+                          ? 'bg-[var(--accent)] text-[var(--on-accent)] shadow-[var(--shadow-1)]'
+                          : 'text-[var(--ink)] hover:bg-[var(--surface-tint)]',
+                        inRange && !isSelected ? 'rounded-none bg-transparent hover:bg-[var(--accent-soft)]' : '',
+                        edgeStart && selectedTo ? 'rounded-s-full rounded-e-none' : '',
+                        edgeEnd && selectedFrom ? 'rounded-e-full rounded-s-none' : '',
+                        isToday && !isSelected ? 'ring-1 ring-inset ring-[var(--accent)]' : '',
+                        isDisabled ? 'cursor-not-allowed opacity-40' : '',
+                      )}
+                    >
+                      {digit.format(dayNumber)}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
           ))}
-          {days.map(({ date, dayNumber }) => {
-            const isFocused = sameDay(date, focused);
-            const isFrom = sameDay(date, selectedFrom);
-            const isTo = sameDay(date, selectedTo);
-            const inRange = !!selectedFrom && !!selectedTo && date > selectedFrom && date < selectedTo;
-            const isSelected = isFrom || isTo;
-            const isToday = sameDay(date, new Date());
-            const isDisabled = disabled?.(date) ?? false;
-            const edgeStart = isFrom;
-            const edgeEnd = isTo;
-            return (
-              <div key={date.getTime()} role="gridcell" className="relative">
-                {inRange ? <span aria-hidden className="absolute inset-y-0 -inset-x-px bg-[var(--accent-soft)]" /> : null}
-                <button
-                  id={`dl-cal-${date.getTime()}`}
-                  type="button"
-                  tabIndex={isFocused ? 0 : -1}
-                  aria-selected={isSelected}
-                  aria-current={isToday ? 'date' : undefined}
-                  aria-disabled={isDisabled || undefined}
-                  disabled={isDisabled}
-                  onClick={() => select(date)}
-                  onFocus={() => setFocused(date)}
-                  className={cn(
-                    'relative z-10 mx-auto flex h-10 w-10 items-center justify-center rounded-full text-[0.8125rem] font-semibold transition-colors',
-                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--surface)]',
-                    isSelected
-                      ? 'bg-[var(--accent)] text-[var(--on-accent)] shadow-[var(--shadow-1)]'
-                      : 'text-[var(--ink)] hover:bg-[var(--surface-tint)]',
-                    inRange && !isSelected ? 'rounded-none bg-transparent hover:bg-[var(--accent-soft)]' : '',
-                    edgeStart && selectedTo ? 'rounded-s-full rounded-e-none' : '',
-                    edgeEnd && selectedFrom ? 'rounded-e-full rounded-s-none' : '',
-                    isToday && !isSelected ? 'ring-1 ring-inset ring-[var(--accent)]' : '',
-                    isDisabled ? 'cursor-not-allowed opacity-40' : '',
-                  )}
-                >
-                  {digit.format(dayNumber)}
-                </button>
-              </div>
-            );
-          })}
         </div>
       </div>
       {footer ? <div className="mt-2 border-t border-[var(--border)] pt-2">{footer}</div> : null}

@@ -242,7 +242,7 @@ export function QualityIntelligencePage() {
             <Select
               value={String(days)}
               onChange={(e) => chooseDays(Number(e.target.value))}
-              className="!min-h-[36px] max-lg:!min-h-[44px] !w-auto !border-0 !bg-transparent !px-1 !py-0 !shadow-none text-sm font-semibold"
+              className="!min-h-[36px] max-[1279px]:!min-h-[44px] !w-auto !border-0 !bg-transparent !px-1 !py-0 !shadow-none text-sm font-semibold"
             >
               {TARGET_DAYS.map((d) => <option key={d} value={d}>{d} {t.forecastDays}</option>)}
             </Select>

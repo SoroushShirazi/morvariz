@@ -433,7 +433,7 @@ export function InventoryPage() {
               })}
             </ul>
             {/* Desktop: dense position table, sticky header, toned stock states. */}
-            <div className="table-scroll hidden md:block">
+            <div tabIndex={0} className="table-scroll hidden md:block">
               <table className="w-full text-sm">
                 <thead>
                   <tr>
@@ -1253,7 +1253,7 @@ function ItemSection(props: {
             ))}
           </ul>
           {/* Desktop: catalog table with a sticky header and inline actions. */}
-          <div className="table-scroll hidden md:block">
+          <div tabIndex={0} className="table-scroll hidden md:block">
             <table className="w-full text-sm">
               <thead>
                 <tr>

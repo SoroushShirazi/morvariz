@@ -447,7 +447,7 @@ export function WorkflowIntelligencePage() {
             <Select value={workflow} onChange={(e) => commit({
               workflow: e.target.value, tab: null, insight: null,
               status: null, page: null, kind: null, workcell: null, q: null,
-            })} className="!min-h-[36px] max-lg:!min-h-[44px] !w-auto !border-0 !bg-transparent !px-1 !py-0 !shadow-none text-sm font-semibold">
+            })} className="!min-h-[36px] max-[1279px]:!min-h-[44px] !w-auto !border-0 !bg-transparent !px-1 !py-0 !shadow-none text-sm font-semibold">
               <option value="production">{t.wfProduction}</option>
               <option value="case">{t.wfCase}</option>
             </Select>
@@ -456,7 +456,7 @@ export function WorkflowIntelligencePage() {
             <span className="shrink-0 text-xs font-semibold st-mute">{t.wfPeriod}</span>
             <Select value={String(days)} onChange={(e) => commit({
               days: e.target.value, page: null, insight: null,
-            })} className="!min-h-[36px] max-lg:!min-h-[44px] !w-auto !border-0 !bg-transparent !px-1 !py-0 !shadow-none text-sm font-semibold">
+            })} className="!min-h-[36px] max-[1279px]:!min-h-[44px] !w-auto !border-0 !bg-transparent !px-1 !py-0 !shadow-none text-sm font-semibold">
               <option value="7">{t.wfDays7}</option>
               <option value="30">{t.wfDays30}</option>
               <option value="90">{t.wfDays90}</option>
@@ -523,7 +523,7 @@ export function WorkflowIntelligencePage() {
               </button>
             ))}
           </div>
-            <div className="mt-3 max-h-[68vh] overflow-auto rounded-[var(--r-md)] border border-[var(--border)]">
+            <div tabIndex={0} className="mt-3 max-h-[68vh] overflow-auto rounded-[var(--r-md)] border border-[var(--border)]">
             <table className="w-full min-w-[620px] text-xs" aria-label={t.wfTransitions}>
               <thead>
                 <tr className={tableHeadRow}>

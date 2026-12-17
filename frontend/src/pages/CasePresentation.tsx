@@ -999,7 +999,7 @@ function DocumentsSection({ pres, documents, lang, onOpen, error }: {
                   {a.role ? <p className="mt-0.5 st-faint">{a.role}</p> : null}
                 </div>
                 {pres.permissions.canDownloadAssets ? (
-                  <SecondaryButton type="button" className="!min-h-[36px] max-lg:!min-h-[44px] !py-1 text-xs" onClick={() => void onOpen(a)}>
+                  <SecondaryButton type="button" className="!min-h-[36px] max-[1279px]:!min-h-[44px] !py-1 text-xs" onClick={() => void onOpen(a)}>
                     {t.preview}
                   </SecondaryButton>
                 ) : null}

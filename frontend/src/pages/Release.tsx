@@ -95,7 +95,7 @@ export function ReleasePage() {
               {health.data.database.applied.length === 0 ? (
                 <Empty title={t.releaseApplied}>{dbNote}</Empty>
               ) : (
-                <ol className="flex max-h-72 flex-col gap-0.5 overflow-auto rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--bg)] p-1.5">
+                <ol tabIndex={0} className="flex max-h-72 flex-col gap-0.5 overflow-auto overscroll-contain rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--bg)] p-1.5">
                   {health.data.database.applied.map((m) => (
                     <MigrationRow key={m} short={shortMigrationName(m)} full={m} />
                   ))}

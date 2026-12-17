@@ -311,7 +311,7 @@ function Overview({ readiness, runs, models, onOpen }: {
         {readiness.loading && !readiness.data ? <Skeleton lines={3} /> : readiness.error ? (
           <ErrorBox error={readiness.error} onRetry={readiness.refresh} />
         ) : rows.length === 0 ? <Empty>{t.forecastNoAccess}</Empty> : (
-          <div className={tableWrap}>
+          <div tabIndex={0} className={tableWrap}>
             <table className="w-full min-w-[720px] text-sm">
               <thead><tr className={tableHeadRow}>
                 <th className={tableHeadCell}>{t.forecastTarget}</th>
@@ -376,7 +376,7 @@ function VolumePanel({ mode, target, setTarget, horizon, setHorizon, forecast, g
               <label className="inline-flex items-center gap-2 rounded-[var(--r-sm)] px-1.5 py-0.5">
                 <span className="shrink-0 text-xs font-semibold st-mute">{t.forecastTarget}</span>
                 <Select value={target} onChange={(e) => { setTarget(e.target.value); }}
-                  className="!min-h-[36px] max-lg:!min-h-[44px] !w-auto !border-0 !bg-transparent !px-1 !py-0 !shadow-none text-sm font-semibold">
+                  className="!min-h-[36px] max-[1279px]:!min-h-[44px] !w-auto !border-0 !bg-transparent !px-1 !py-0 !shadow-none text-sm font-semibold">
                   {TARGETS.map((x) => <option key={x} value={x}>{targetLabel(t, x)}</option>)}
                 </Select>
               </label>
@@ -384,7 +384,7 @@ function VolumePanel({ mode, target, setTarget, horizon, setHorizon, forecast, g
             <label className="inline-flex items-center gap-2 rounded-[var(--r-sm)] px-1.5 py-0.5">
               <span className="shrink-0 text-xs font-semibold st-mute">{t.forecastHorizon}</span>
               <Select value={String(horizon)} onChange={(e) => setHorizon(Number(e.target.value))}
-                className="!min-h-[36px] max-lg:!min-h-[44px] !w-auto !border-0 !bg-transparent !px-1 !py-0 !shadow-none text-sm font-semibold">
+                className="!min-h-[36px] max-[1279px]:!min-h-[44px] !w-auto !border-0 !bg-transparent !px-1 !py-0 !shadow-none text-sm font-semibold">
                 {[7, 14, 30].map((d) => <option key={d} value={d}>{d} {t.forecastDays}</option>)}
               </Select>
             </label>
@@ -453,7 +453,7 @@ function ForecastResult({ forecast }: { forecast: AggregateForecast }) {
           <Fact label={t.forecastTestDays} value={String(forecast.metrics.testDays)} />
         </div>
       ) : null}
-      <div className={tableWrap}>
+      <div tabIndex={0} className={tableWrap}>
         <table className="w-full min-w-[520px] text-sm">
           <thead><tr className={tableHeadRow}>
             <th className={tableHeadCell}>{t.forecastPeriod}</th>
@@ -796,7 +796,7 @@ function DelayPanel({ orgId }: { orgId: string }) {
               {' '}({summary.comparableMisses}/{summary.comparableCompletedSamples}) · {t.forecastNoCalibrated}
             </p>
             {summary.rows.length === 0 ? <Empty>{t.forecastNoDueRisk}</Empty> : (
-              <div className={tableWrap}>
+              <div tabIndex={0} className={tableWrap}>
                 <table className="w-full min-w-[760px] text-sm">
                   <thead><tr className={tableHeadRow}>
                     <th className={tableHeadCell}>{t.forecastTask}</th>
@@ -1026,7 +1026,7 @@ function ModelPanel({ orgId, models, coverage, runs }: {
               <Stat label={t.forecastCandidateMae} value={fmt(monitoring.data.latestCandidateMae)} />
               <Stat label={t.forecastCoverage} value={pct(monitoring.data.latestCoverage)} />
             </div>
-            <div className={tableWrap}>
+            <div tabIndex={0} className={tableWrap}>
               <table className="w-full min-w-[560px] text-sm">
                 <thead><tr className={tableHeadRow}>
                   <th className={tableHeadCell}>{t.forecastMonitorSignal}</th>
@@ -1056,7 +1056,7 @@ function ModelPanel({ orgId, models, coverage, runs }: {
         {coverage.loading && !coverage.data ? <Skeleton lines={2} /> : coverage.error ? (
           <ErrorBox error={coverage.error} onRetry={coverage.refresh} />
         ) : (
-          <div className={tableWrap}>
+          <div tabIndex={0} className={tableWrap}>
             <table className="w-full min-w-[640px] text-sm">
               <thead><tr className={tableHeadRow}>
                 <th className={tableHeadCell}>{t.forecastTarget}</th>

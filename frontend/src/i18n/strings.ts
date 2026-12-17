@@ -3235,6 +3235,7 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   tzSystem: 'سیستم',
 
   overview: 'نمای عملیات',
+    overviewFigures: 'شاخص‌های کلیدی',
 
   overviewHint: 'وضعیت زنده‌ی فضای کاری — فقط از داده‌های واقعی و مجاز.',
 
@@ -13680,6 +13681,7 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   tzSystem: 'System',
 
   overview: 'Operations overview',
+    overviewFigures: 'Key figures',
 
   overviewHint: 'Live workspace state — only real, authorized data.',
 
@@ -24126,6 +24128,7 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   tzSystem: 'النظام',
 
   overview: 'نظرة على العمليات',
+    overviewFigures: 'الأرقام الرئيسية',
 
   overviewHint: 'حالة مساحة العمل لحظة بلحظة — من بيانات حقيقية ومصرّح بها فقط.',
 
@@ -34566,6 +34569,7 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   tzSystem: 'System',
 
   overview: 'Betriebsüberblick',
+    overviewFigures: 'Kennzahlen',
 
   overviewHint: 'Live-Zustand des Arbeitsbereichs — nur echte, freigegebene Daten.',
 
@@ -45008,6 +45012,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
   tzSystem: 'Система',
 
   overview: 'Обзор операций',
+    overviewFigures: 'Ключевые показатели',
 
   overviewHint: 'Живое состояние рабочей области — только реальные, авторизованные данные.',
 

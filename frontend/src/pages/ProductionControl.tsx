@@ -391,14 +391,16 @@ export function ProductionControlPage() {
           </Section>
 
           <Section title={t.ctDataQuality} hint={t.ctDataQualityHint}>
-            <ul className="flex flex-col gap-1 text-sm">
-              {data.dataQuality.codes.length === 0 ? <Empty>{t.ctNoItems}</Empty> : data.dataQuality.codes.map((code) => (
-                <li key={code} className="flex items-center justify-between gap-2">
-                  <span>{qualityLabel(t, code)}</span>
-                  <span className="tabular-nums">{formatCount(qualityCount(data.dataQuality, code), lang)}</span>
-                </li>
-              ))}
-            </ul>
+            {data.dataQuality.codes.length === 0 ? <Empty>{t.ctNoItems}</Empty> : (
+              <ul className="flex flex-col gap-1 text-sm">
+                {data.dataQuality.codes.map((code) => (
+                  <li key={code} className="flex items-center justify-between gap-2">
+                    <span>{qualityLabel(t, code)}</span>
+                    <span className="tabular-nums">{formatCount(qualityCount(data.dataQuality, code), lang)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </Section>
         </div>
       </div>
@@ -422,7 +424,7 @@ export function ProductionControlPage() {
               </div>
               <details className="mt-2 text-xs">
                 <summary className="min-h-[44px] cursor-pointer py-2 st-mute">{t.ctTrendTable}</summary>
-                <div className="table-scroll">
+                <div tabIndex={0} className="table-scroll">
                 <table className="mt-1 w-full min-w-[24rem]">
                   <thead>
                     <tr className="text-xs st-mute">
@@ -500,7 +502,7 @@ export function ProductionControlPage() {
 
       <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <Section title={t.ctBranches} hint={t.ctBranchesHint}>
-          <div className="table-scroll">
+          <div tabIndex={0} className="table-scroll">
             <table className="w-full min-w-[36rem] text-sm">
               <thead>
                 <tr className="text-start text-xs st-mute">
@@ -597,7 +599,7 @@ export function ProductionControlPage() {
             {isBlockerDrill ? (
               <div className="min-h-0 flex-1 overflow-y-auto p-3">
                 {data.blockers.length === 0 ? <Empty>{t.ctNoBlockers}</Empty> : (
-                  <div className="table-scroll">
+                  <div tabIndex={0} className="table-scroll">
                   <table className="w-full min-w-[28rem] text-sm">
                     <thead>
                       <tr className="text-start text-xs st-mute">
@@ -634,7 +636,7 @@ export function ProductionControlPage() {
                       : !cases.data || cases.data.items.length === 0 ? (
                       <Empty>{t.ctNoItems}</Empty>
                     ) : (
-                      <div className="table-scroll">
+                      <div tabIndex={0} className="table-scroll">
                       <table className="w-full min-w-[34rem] text-sm">
                         <thead>
                           <tr className="text-start text-xs st-mute">
@@ -666,7 +668,7 @@ export function ProductionControlPage() {
                   ) : !work.data || work.data.items.length === 0 ? (
                     <Empty>{t.ctNoItems}</Empty>
                   ) : (
-                    <div className="table-scroll">
+                    <div tabIndex={0} className="table-scroll">
                     <table className="w-full min-w-[38rem] text-sm">
                       <thead>
                         <tr className="text-start text-xs st-mute">

@@ -1147,7 +1147,7 @@ function DashboardBody(props: {
       props.auditTotal,
     );
     return (
-      <section aria-label={t.overview} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <section aria-label={t.overviewFigures} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <KpiCard
           delay={0}
           label={t.membersActive}

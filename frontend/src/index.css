@@ -3057,6 +3057,16 @@ html[lang="ar"] [class~="uppercase"] {
     0 0 0 1px rgb(255 255 255 / 0.04);
 }
 
+/* Inactive dock items sit on a translucent surface: the default muted ink ran
+   under 4.5:1 where content passed behind the glass, so idle labels/icons use
+   a deeper ink on light themes (and a brighter one on dark). */
+.nav-dock :where(a, button):not(.is-active) {
+  color: color-mix(in srgb, var(--ink) 70%, var(--ink-2));
+}
+[data-theme="dark"] .nav-dock :where(a, button):not(.is-active) {
+  color: #b9c7d9;
+}
+
 @media print {
   .nav-dock {
     display: none !important;
@@ -3073,7 +3083,7 @@ html[lang="ru"] #app-bottomnav :where(a, button) {
 /* Phones: compact 36px pills / segmented options (built for dense desktop
    toolbars) grow to the 44px touch-target floor. Attribute selectors match the
    exact utility tokens regardless of Tailwind's layer order. */
-@media (max-width: 1023px) {
+@media (max-width: 1279px) {
   :where(button, a, select, input, [role="button"])[class~="h-9"],
   :where(button, a, select, input, [role="button"])[class~="min-h-[36px]"] {
     min-height: 2.75rem;

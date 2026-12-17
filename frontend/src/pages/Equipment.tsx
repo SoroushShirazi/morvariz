@@ -9,7 +9,7 @@ import { Link, useParams, useSearchParams } from 'react-router';
 import { api, apiDownload } from '../api/client';
 import { formatDateOnly, formatDateTime } from '../i18n/format';
 import { useLang, tx } from '../i18n/lang';
-import { ConfirmDialog, Dialog, Empty, ErrorBox, Field, Page, Pill, ReasonDialog, SecondaryButton, Section, Select, Skeleton, StatusText, TextInput } from '../components/ui';
+import { ConfirmDialog, Dialog, Empty, ErrorBox, Field, Page, Pill, ReasonDialog, SecondaryButton, Section, Select, Skeleton, StatusText, statusText, TextInput } from '../components/ui';
 import { DateInput } from '../components/DateInput';
 import { Button } from '../components/ui/button';
 import { LearnLink } from '../components/LearnLink';
@@ -416,7 +416,7 @@ export function EquipmentPage() {
                     next.set('eqstatus', s);
                     setParams(next);
                   }}
-                  aria-label={`${s}: ${list.data ? n : '—'}`}
+                  aria-label={`${statusText(t as unknown as Record<string, unknown>, s)}: ${list.data ? n : '—'}`}
                   className={`inline-flex min-h-[44px] items-center rounded-[var(--r-pill)] border px-1 transition-colors duration-[var(--dur-std)] ${appliedStatus === s ? 'border-[var(--accent)] bg-[var(--accent-soft)]' : 'border-transparent hover:bg-[var(--surface-tint)]'}`}
                 >
                   <Pill tone={s === 'Active' ? 'ok' : s === 'Retired' ? 'mute' : 'warn'}>

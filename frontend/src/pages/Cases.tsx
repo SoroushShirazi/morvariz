@@ -1888,7 +1888,7 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                       aria-pressed={isActive}
                       onClick={() => applySelect({ status: option.value })}
                       className={cn(
-                        'min-h-[44px] cursor-pointer rounded-[var(--r-pill)] border px-3 text-xs font-semibold transition-colors lg:min-h-[36px]',
+                        'min-h-[44px] cursor-pointer rounded-[var(--r-pill)] border px-3 text-xs font-semibold transition-colors xl:min-h-[36px]',
                         isActive
                           ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-ink)]'
                           : 'border-[var(--border)] bg-[var(--surface)] st-mute hover:border-[var(--accent)] hover:text-[var(--ink)]',
@@ -1903,7 +1903,7 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="ms-auto inline-flex min-h-[44px] items-center gap-1 rounded-[var(--r-pill)] px-2.5 text-xs font-semibold st-mute transition-colors hover:bg-[var(--surface-tint)] hover:text-[var(--ink)] lg:min-h-[36px]"
+                  className="ms-auto inline-flex min-h-[44px] items-center gap-1 rounded-[var(--r-pill)] px-2.5 text-xs font-semibold st-mute transition-colors hover:bg-[var(--surface-tint)] hover:text-[var(--ink)] xl:min-h-[36px]"
                 >
                   <X aria-hidden className="h-3.5 w-3.5" />
                   {t.clearFilters}
@@ -2108,7 +2108,7 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                                 aria-label={`${t.wsInspect}: ${c.caseNumber}`}
                                 title={t.wsInspect}
                                 onClick={() => setInspectId(c.caseId)}
-                                className="!min-h-[36px] max-lg:!min-h-[44px] !min-w-[36px] !px-0"
+                                className="!min-h-[36px] max-[1279px]:!min-h-[44px] !min-w-[36px] !px-0"
                               >
                                 <span aria-hidden>···</span>
                               </UiButton>

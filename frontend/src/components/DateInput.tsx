@@ -274,7 +274,7 @@ export function DateInput({
               type="button"
               data-date={cell.iso}
               tabIndex={isFocused ? 0 : -1}
-              aria-selected={selected}
+              aria-pressed={selected}
               aria-current={isToday ? 'date' : undefined}
               aria-label={formatDateOnly(cell.iso, lang, { dateStyle: 'full' })}
               disabled={isDisabled}
@@ -324,18 +324,20 @@ export function DateInput({
         onClick={() => (open ? setOpen(false) : openPanel())}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={ariaLabel}
+        // WCAG 2.5.3: the visible date/placeholder must be part of the button's
+        // accessible name. aria-required is not allowed on a button.
+        aria-label={ariaLabel ? `${ariaLabel}: ${value ? label : (placeholder ?? t.datePick)}` : undefined}
         aria-invalid={ariaInvalid}
         aria-describedby={describedBy}
-        aria-required={required}
         className="flex min-h-[44px] w-full min-w-0 items-center justify-between gap-2 rounded-[var(--r-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-start text-sm shadow-[var(--shadow-1)] transition-colors hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:cursor-not-allowed disabled:bg-[var(--bg)] disabled:text-[var(--ink-3)]"
       >
         <span className={`truncate ${value ? '' : 'st-faint'}`}>{value ? label : (placeholder ?? t.datePick)}</span>
         <span className="flex shrink-0 items-center gap-1">
           {value && !required ? (
+            // Mouse-only affordance inside the trigger button: no role/tabIndex
+            // (nested interactive controls inside a button are invalid); the
+            // keyboard/AT clear action lives in the dialog footer.
             <span
-              role="button"
-              tabIndex={-1}
               aria-hidden
               onClick={(e) => { e.stopPropagation(); onChange?.({ target: { value: '' } }); }}
               className="inline-flex h-6 w-6 items-center justify-center rounded-full st-faint hover:bg-[var(--surface-tint)]"

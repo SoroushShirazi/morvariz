@@ -465,7 +465,7 @@ function LogoRow({ variant, label, ref_, orgId, busy, onUpload, onRemove }: {
           {t.brUploadLogo}
         </label>
         {ref_ ? (
-          <SecondaryButton type="button" disabled={busy} onClick={() => void onRemove(variant)} className="!min-h-[36px] max-lg:!min-h-[44px] !px-2.5 text-xs">
+          <SecondaryButton type="button" disabled={busy} onClick={() => void onRemove(variant)} className="!min-h-[36px] max-[1279px]:!min-h-[44px] !px-2.5 text-xs">
             {t.brRemoveLogo}
           </SecondaryButton>
         ) : null}
@@ -786,17 +786,17 @@ function DomainSection({ domains, loading, orgId, mutate, busy }: {
               {d.status === 'Verified' ? <p className="mt-1.5 text-[11px] st-mute">{t.brDomainActivateBlocked}</p> : null}
               <span className="mt-2 flex flex-wrap gap-1.5">
                 {(d.status === 'Pending' || d.status === 'Failed') ? (
-                  <SecondaryButton type="button" disabled={busy} onClick={() => void mutate(() => api(`/orgs/${orgId}/branding/domains/${d.domainId}/verify`, { method: 'POST' }))} className="!min-h-[36px] max-lg:!min-h-[44px] !px-2.5 text-xs">
+                  <SecondaryButton type="button" disabled={busy} onClick={() => void mutate(() => api(`/orgs/${orgId}/branding/domains/${d.domainId}/verify`, { method: 'POST' }))} className="!min-h-[36px] max-[1279px]:!min-h-[44px] !px-2.5 text-xs">
                     {t.brDomainVerify}
                   </SecondaryButton>
                 ) : null}
                 {d.status !== 'Disabled' && d.status !== 'Removed' ? (
-                  <SecondaryButton type="button" disabled={busy} onClick={() => void mutate(() => api(`/orgs/${orgId}/branding/domains/${d.domainId}/disable`, { method: 'POST', body: JSON.stringify({ reason: null }) }))} className="!min-h-[36px] max-lg:!min-h-[44px] !px-2.5 text-xs">
+                  <SecondaryButton type="button" disabled={busy} onClick={() => void mutate(() => api(`/orgs/${orgId}/branding/domains/${d.domainId}/disable`, { method: 'POST', body: JSON.stringify({ reason: null }) }))} className="!min-h-[36px] max-[1279px]:!min-h-[44px] !px-2.5 text-xs">
                     {t.brDomainDisable}
                   </SecondaryButton>
                 ) : null}
                 {d.status !== 'Removed' ? (
-                  <SecondaryButton type="button" disabled={busy} onClick={() => void mutate(async () => { await api(`/orgs/${orgId}/branding/domains/${d.domainId}`, { method: 'DELETE' }); return true; })} className="!min-h-[36px] max-lg:!min-h-[44px] !px-2.5 text-xs">
+                  <SecondaryButton type="button" disabled={busy} onClick={() => void mutate(async () => { await api(`/orgs/${orgId}/branding/domains/${d.domainId}`, { method: 'DELETE' }); return true; })} className="!min-h-[36px] max-[1279px]:!min-h-[44px] !px-2.5 text-xs">
                     {t.brDomainRemove}
                   </SecondaryButton>
                 ) : null}

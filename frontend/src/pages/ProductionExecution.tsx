@@ -626,7 +626,7 @@ function WorkspaceView({ workspace, orgId, stage, headingRef }: {
 
       <Section title={t.exOperations} hint={t.exOperationsHint}>
         {workspace.operations.length === 0 ? <p className="text-sm st-mute">{t.exNoOperations}</p> : (
-          <div className="table-scroll">
+          <div tabIndex={0} className="table-scroll">
             <table className="w-full min-w-[34rem] text-sm">
               <thead><tr className="text-xs st-mute"><th scope="col" className="p-2 text-start">{t.docColType}</th><th scope="col" className="p-2 text-start">{t.status}</th><th scope="col" className="p-2 text-start">{t.exDimEquipment}</th><th scope="col" className="p-2 text-start">{t.exDimOperator}</th><th scope="col" className="p-2 text-start">{t.docRunsStarted}</th><th scope="col" className="p-2 text-start">{t.docRunsCompleted}</th><th scope="col" className="p-2 text-start">{t.movements}</th></tr></thead>
               <tbody>
