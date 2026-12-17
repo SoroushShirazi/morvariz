@@ -757,66 +757,63 @@ export function AppShell() {
         >
           {t.skipToContent}
         </a>
-        {/* Mobile top bar */}
-        <header id="app-topbar-mobile" data-shell-mobile-header className="flex flex-col gap-1 border-b border-[var(--border)] bg-[var(--surface)] px-3 py-2 lg:hidden">
-          <div className="flex items-center justify-between gap-2">
-          <span className="flex min-w-0 items-center gap-2">
-            {/* Tablet (md..lg): expand-on-demand drawer trigger. Mobile uses
-                the bottom-nav More button; desktop needs no trigger. */}
-            <button
-              ref={menuRef}
-              type="button"
-              aria-label={t.more}
-              title={t.more}
-              aria-expanded={drawer}
-              onClick={() => {
-                drawerOpener.current = 'menu';
-                setDrawer(true);
-              }}
-              className="hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--r-sm)] hover:bg-[var(--bg)] md:flex"
-            >
-              <Icon d="M4 6.5h12M4 10h12M4 13.5h12" />
-            </button>
+        {/* Mobile + tablet top bar: one compact row. Brand + page context on the
+            inline-start side, quick actions on the end side. No second row for a
+            lone control — settings live in the drawer, search opens the palette. */}
+        <header id="app-topbar-mobile" data-shell-mobile-header className="sticky top-0 z-30 flex h-14 items-center gap-1 border-b border-[var(--border)] bg-[var(--surface)] px-2 lg:hidden">
+          {/* Tablet (md..lg): expand-on-demand drawer trigger. Phones use the
+              bottom-nav More button; desktop needs no trigger. */}
+          <button
+            ref={menuRef}
+            type="button"
+            aria-label={t.more}
+            title={t.more}
+            aria-expanded={drawer}
+            aria-controls="app-drawer"
+            onClick={() => {
+              drawerOpener.current = 'menu';
+              setDrawer(true);
+            }}
+            className="hidden min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[var(--r-sm)] text-[var(--ink-2)] transition-colors hover:bg-[var(--bg)] hover:text-[var(--ink)] md:flex"
+          >
+            <Icon d="M4 6.5h12M4 10h12M4 13.5h12" />
+          </button>
+          <Link
+            to={base}
+            aria-label={t.appName}
+            className="flex min-h-[44px] min-w-0 shrink-0 items-center gap-2 rounded-[var(--r-sm)] px-1"
+          >
             <BrandMark />
             <span className="font-display truncate text-[0.95rem] font-bold">{t.appName}</span>
+          </Link>
+          <span className="hidden min-w-0 flex-1 items-center gap-2 md:flex">
+            <span aria-hidden className="h-5 w-px shrink-0 bg-[var(--border)]" />
+            <span className="truncate text-sm font-semibold st-mute">{labels[activeRouteKey as NavLabelKey] ?? t.appName}</span>
           </span>
-          <div className="flex items-center gap-1">
+          <span className="min-w-0 flex-1 md:hidden" />
+          <div className="flex shrink-0 items-center gap-0.5">
+            <button
+              type="button"
+              onClick={() => setPalette(true)}
+              data-palette-trigger
+              aria-label={t.searchPlaceholder}
+              aria-keyshortcuts="Control+k Meta+k"
+              title={t.searchPlaceholder}
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--r-sm)] text-[var(--ink-2)] transition-colors hover:bg-[var(--bg)] hover:text-[var(--ink)]"
+            >
+              <Icon d="M9 4a5 5 0 1 0 3.4 8.7L16 16.3" />
+            </button>
             {orgId ? (
               <Link
-                to={`/org/${orgId}/copilot`}
+                to={`${base}/copilot`}
                 aria-label={t.copTitle}
                 title={t.copTitle}
-                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--r-sm)] hover:bg-[var(--bg)]"
+                className="hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--r-sm)] text-[var(--ink-2)] transition-colors hover:bg-[var(--bg)] hover:text-[var(--ink)] sm:flex md:flex"
               >
                 <Icon d={icons.copilot} />
               </Link>
             ) : null}
             <NotificationBell />
-            <button
-              type="button"
-              aria-label={t.appearance}
-              title={t.appearance}
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--r-sm)] hover:bg-[var(--bg)]"
-              onClick={() => {
-                drawerOpener.current = 'menu';
-                setDrawer(true);
-              }}
-            >
-              <Icon d={PALETTE_PATH} />
-            </button>
-          </div>
-          </div>
-          <div className="flex min-w-0 items-center justify-between gap-2">
-            <p className="min-w-0 truncate text-xs font-semibold st-mute" aria-current="page">{labels[activeRouteKey as NavLabelKey] ?? t.appName}</p>
-            <button
-              type="button"
-              onClick={() => setPalette(true)}
-              aria-label={t.searchPlaceholder}
-              title={t.searchPlaceholder}
-              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[var(--r-sm)] border border-[var(--border)] px-2 text-xs st-mute hover:border-[var(--accent)] hover:text-[var(--ink)]"
-            >
-              <Icon d="M9 4a5 5 0 1 0 3.4 8.7L16 16.3" />
-            </button>
           </div>
         </header>
 
@@ -917,14 +914,16 @@ export function AppShell() {
               onClick={() => setDrawer(false)}
             >
               <motion.div
+                id="app-drawer"
                 // Direction-aware entry: the drawer docks at the inline-START edge
                 // (start-0 below), so it slides in from that side: from the left
-                // in LTR, from the right in RTL. Reduced-motion users get a fade.
+                // in LTR, from the right in RTL. A critically-damped spring gives
+                // the sheet weight without wobble; reduced-motion users get a fade.
                 initial={reduceMotion ? { opacity: 0 } : { x: dir === 'rtl' ? '100%' : '-100%' }}
                 animate={reduceMotion ? { opacity: 1 } : { x: 0 }}
                 exit={reduceMotion ? { opacity: 0 } : { x: dir === 'rtl' ? '100%' : '-100%' }}
-                transition={reduceMotion ? { duration: 0 } : { duration: 0.28, ease: [0.2, 0.7, 0.3, 1] }}
-                className="shell-side absolute inset-y-0 start-0 flex w-80 max-w-[88vw] flex-col overflow-auto bg-[var(--side-bg)] p-4"
+                transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 40, mass: 0.85 }}
+                className="shell-side absolute inset-y-0 start-0 flex w-80 max-w-[88vw] flex-col overflow-hidden rounded-e-[1.25rem] border-e border-[var(--side-line)] bg-[var(--side-bg)] shadow-[0_18px_50px_rgba(4,10,26,0.45)]"
                 role="dialog"
                 aria-modal="true"
                 aria-label={t.navMobile}
@@ -932,22 +931,26 @@ export function AppShell() {
                 onKeyDown={onDrawerKeyDown}
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="flex items-center gap-2">
+                {/* Sticky header: the close button never scrolls out of reach. */}
+                <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--side-line)] px-4 py-3">
+                  <span className="flex min-w-0 items-center gap-2">
                     <span className="brand-badge"><BrandMark /></span>
-                    <strong className="font-display">{t.appName}</strong>
+                    <strong className="font-display truncate">{t.appName}</strong>
                   </span>
                   <button
                     autoFocus
                     aria-label={t.close}
                     title={t.close}
                     onClick={() => setDrawer(false)}
-                    className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--r-sm)] border border-[var(--side-line)]"
+                    className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[var(--r-sm)] border border-[var(--side-line)] transition-colors hover:bg-[var(--side-hover)]"
                   >
                     <Icon d="M5 5l10 10M15 5 5 15" />
                   </button>
                 </div>
-                <div className="flex flex-col gap-1">
+                {/* Scrolling body: one filter row, one controls row, recents and
+                    the grouped module tree. Settings (language/theme/font/account)
+                    live in the controls row above — no duplicated footer panel. */}
+                <div className="drawer-body flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overflow-x-hidden px-4 pb-4 pt-3">
                   <SidebarBody {...shared} dests={visibleDests} orgId={orgId ?? ''} membershipId={myMembership?.membershipId ?? null} orgName={shellOrgName} role={shellRole} onCommand={() => { setDrawer(false); setPalette(true); }} onPick={() => setDrawer(false)} compact
                     nav={{
                       rail: false,
@@ -967,7 +970,6 @@ export function AppShell() {
                     }}
                   />
                 </div>
-                <DrawerSettings accountTo={shellAccountTo} onLogout={() => void logout()} />
               </motion.div>
             </motion.div>
           ) : null}
@@ -1079,108 +1081,6 @@ function NotificationBell({ onAction }: { onAction?: () => void }) {
   );
 }
 
-/** Mobile drawer footer: the shell controls that the desktop topbar exposes
- * (language, theme, accent) plus sign-out. Without this a phone user cannot
- * change the interface language or appearance at all. */
-function DrawerSettings({ accountTo, onLogout }: { accountTo: string; onLogout: () => void }) {
-  const { t, lang, setLang } = useLang();
-  const { theme, setTheme, accent, setAccent, resetAppearance } = useTheme();
-  const accentName: Record<Accent, string> = {
-    blue: t.accentBlue,
-    teal: t.accentTeal,
-    violet: t.accentViolet,
-    graphite: t.accentGraphite,
-    rose: t.accentRose,
-  };
-  const accentDot: Record<Accent, string> = {
-    blue: '#1d52de',
-    teal: '#0b6e64',
-    violet: '#5a3ec9',
-    graphite: '#59616e',
-    rose: '#b21e5a',
-  };
-  const themes: { value: typeof theme; label: string }[] = [
-    { value: 'light', label: t.themeLight },
-    { value: 'dark', label: t.themeDark },
-    { value: 'sepia', label: t.themeSepia },
-    { value: 'system', label: t.themeSystem },
-  ];
-  return (
-    <div className="mt-2 flex flex-col gap-3 border-t border-[var(--auth-stage-line,var(--border))] pt-3">
-      <div>
-        <p className="eyebrow mb-1.5">{t.language}</p>
-        <div className="grid grid-cols-4 gap-1.5">
-          {(Object.keys(LANG_NAMES) as (keyof typeof LANG_NAMES)[]).map((code) => (
-            <button
-              key={code}
-              type="button"
-              onClick={() => setLang(code)}
-              aria-pressed={lang === code}
-              className={`min-h-[44px] rounded-[var(--r-sm)] border px-1 text-xs font-semibold transition-colors ${lang === code ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-ink)]' : 'border-[var(--border)] text-[var(--ink-2)] hover:border-[var(--accent)]'}`}
-            >
-              {LANG_NAMES[code]}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div>
-        <p className="eyebrow mb-1.5">{t.theme}</p>
-        <div className="grid grid-cols-2 gap-1.5">
-          {themes.map((option) => (
-            <button
-              key={option.value}
-              type="button"
-              onClick={() => setTheme(option.value)}
-              aria-pressed={theme === option.value}
-              className={`min-h-[44px] rounded-[var(--r-sm)] border px-2 text-xs font-semibold transition-colors ${theme === option.value ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-ink)]' : 'border-[var(--border)] text-[var(--ink-2)] hover:border-[var(--accent)]'}`}
-            >
-              {option.label}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div>
-        <p className="eyebrow mb-1.5">{t.accent}</p>
-        <div role="radiogroup" aria-label={t.accent} className="grid grid-cols-3 gap-1.5">
-          {ACCENTS.map((a) => (
-            <button
-              key={a}
-              type="button"
-              role="radio"
-              aria-checked={accent === a}
-              aria-label={accentName[a]}
-              onClick={() => setAccent(a)}
-              className={`flex min-h-[44px] min-w-0 flex-col items-center justify-center gap-1 rounded-[var(--r-sm)] border px-1 py-1 text-[0.6875rem] font-semibold leading-tight ${accent === a ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-ink)]' : 'border-[var(--border)]'}`}
-            >
-              <span aria-hidden className="h-4 w-4 rounded-full border border-black/10" style={{ background: accentDot[a] }} />
-              <span className="w-full truncate text-center">{accentName[a]}</span>
-            </button>
-          ))}
-        </div>
-        <button
-          type="button"
-          onClick={() => resetAppearance()}
-          className="mt-1 flex min-h-[44px] items-center text-xs font-medium underline decoration-dotted underline-offset-2"
-        >
-          {t.reset}
-        </button>
-      </div>
-      <Link
-        to={accountTo}
-        className="flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[var(--border)] px-3 text-sm font-medium hover:border-[var(--accent)]"
-      >
-        {t.account}
-      </Link>
-      <button
-        type="button"
-        onClick={onLogout}
-        className="flex min-h-[44px] items-center rounded-[var(--r-sm)] px-3 text-sm font-medium underline decoration-dotted underline-offset-2 hover:text-[var(--accent-ink)]"
-      >
-        {t.logout}
-      </button>
-    </div>
-  );
-}
 
 /** Phase 62: compact topbar/shell controls. Globe = language + region (incl.
  * timezone, no separate control); palette = theme; Aa = type scale; avatar =
@@ -2430,9 +2330,12 @@ function SidebarBody({ orgId, membershipId, labels, dests, orgName, role, logout
   // remounts on navigation so memoization would go stale). Org-scoped inside
   // navMeta; filtered to currently permitted dests so revoked modules vanish.
   const [, setRecentTick] = useState(0);
-  const recentEntries = !nav.rail
+  const allRecents = !nav.rail
     ? readRecents(orgId).filter((e) => dests.some((d) => d.key === e.key))
     : [];
+  // The compact drawer keeps shortcuts fresh without pushing the module tree
+  // out of reach: three most-recent modules only.
+  const recentEntries = compact ? allRecents.slice(0, 3) : allRecents;
 
   const q = nav.query.trim().toLowerCase();
   const matches = (key: NavLabelKey) =>
@@ -2509,28 +2412,42 @@ function SidebarBody({ orgId, membershipId, labels, dests, orgName, role, logout
         </div>
       ) : null}
       {!nav.rail ? (
-        <div className="relative mb-3">
-          <input
-            id="side-search"
-            value={nav.query}
-            onChange={(e) => nav.onQueryChange(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') {
-                nav.onQueryChange('');
-              } else if (e.key === 'ArrowDown' && nav.query.trim().length > 0) {
-                e.preventDefault();
-                searchResultsRef.current?.querySelector<HTMLElement>('a, button')?.focus();
-              }
-            }}
-            type="search"
-            role="searchbox"
-            aria-label={t.navSearch}
-            placeholder={t.navSearch}
-            className="side-search min-h-[44px] w-full rounded-[var(--r-sm)] border bg-[var(--side-bg-deep)] py-2 pe-3 ps-10 text-xs outline-none placeholder:text-[var(--side-faint)] focus:border-[var(--accent)]"
-          />
-          <span aria-hidden className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 st-faint">
-            <Icon d="M9 4a5 5 0 1 0 3.4 8.7L16 16.3" />
-          </span>
+        <div className="mb-3 flex items-center gap-1.5">
+          <div className="relative min-w-0 flex-1">
+            <input
+              id="side-search"
+              value={nav.query}
+              onChange={(e) => nav.onQueryChange(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') {
+                  nav.onQueryChange('');
+                } else if (e.key === 'ArrowDown' && nav.query.trim().length > 0) {
+                  e.preventDefault();
+                  searchResultsRef.current?.querySelector<HTMLElement>('a, button')?.focus();
+                }
+              }}
+              type="search"
+              role="searchbox"
+              aria-label={t.navSearch}
+              placeholder={t.navSearch}
+              className="side-search min-h-[44px] w-full rounded-[var(--r-sm)] border bg-[var(--side-bg-deep)] py-2 pe-3 ps-10 text-xs outline-none placeholder:text-[var(--side-faint)] focus:border-[var(--accent)]"
+            />
+            <span aria-hidden className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 st-faint">
+              <Icon d="M9 4a5 5 0 1 0 3.4 8.7L16 16.3" />
+            </span>
+          </div>
+          {compact ? (
+            <button
+              type="button"
+              onClick={onCommand}
+              data-palette-trigger
+              aria-label={t.searchPlaceholder}
+              title={t.searchPlaceholder}
+              className="side-search flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[var(--r-sm)] border hover:border-[var(--accent)]"
+            >
+              <Icon d={icons.copilot} />
+            </button>
+          ) : null}
         </div>
       ) : nav.canExpand ? (
         <button
@@ -2548,11 +2465,11 @@ function SidebarBody({ orgId, membershipId, labels, dests, orgName, role, logout
           <Icon d="M9 4a5 5 0 1 0 3.4 8.7L16 16.3" />
         </button>
       ) : null}
-      {/* Global search shortcut. On an expanded desktop sidebar the topbar already
-          exposes the same palette, so only the icon rail and the mobile drawer (where
-          that topbar is hidden) render it here — otherwise two identical magnifier
-          fields stack on top of each other. */}
-      {nav.rail || compact ? (
+      {/* Global search shortcut: icon rail only. The expanded sidebar has the
+          filter field above (plus the topbar palette button) and the drawer
+          pairs its filter with one compact palette icon — never a second
+          stacked search field. */}
+      {nav.rail && !compact ? (
         <button
           type="button"
           onClick={onCommand}
@@ -2562,11 +2479,10 @@ function SidebarBody({ orgId, membershipId, labels, dests, orgName, role, logout
           className="side-search mb-3 flex min-h-[44px] w-full items-center gap-2 rounded-[var(--r-sm)] border bg-[var(--side-bg-deep)] px-3 text-xs hover:border-[var(--accent)]"
         >
           <Icon d="M9 4a5 5 0 1 0 3.4 8.7L16 16.3" />
-          {!nav.rail ? <span className="min-w-0 flex-1 truncate text-start">{t.searchPlaceholder}</span> : null}
         </button>
       ) : null}
       {compact ? (
-        <div className="side-controls mb-3 flex flex-wrap items-center gap-0.5 overflow-x-auto rounded-[var(--r-md)] border px-1">
+        <div className="side-controls mb-3 flex flex-wrap items-center gap-0.5 rounded-[var(--r-md)] border px-1">
           <ShellControls orgName={orgName} role={role} accountTo={accountTo} onLogout={logout} onAction={onPick} membershipId={membershipId} />
         </div>
       ) : null}

@@ -824,14 +824,37 @@ html[lang="ar"] .tnum {
      instead — full-width dropdown sheet. Desktop topbar is unaffected. */
   .shell-side .side-controls {
     position: relative;
+    /* Never clip: overflow-x:auto here forces overflow-y to compute to auto,
+       which traps the top:100% popover sheet inside the row's scroll area
+       (invisible + unclickable in the drawer). The row wraps instead. */
+    overflow: visible;
+    /* The opened sheet must paint above later drawer blocks. */
+    z-index: 2;
   }
   .shell-side .side-controls > div {
     position: static;
+    /* One tidy row: six controls share the width evenly instead of wrapping
+       the avatar alone onto a second line. width:100% matters — with an auto
+       width the flex children's zero basis collapsed the row to its min-content. */
+    width: 100%;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0;
+    min-width: 0;
   }
   /* Popover roots are grandchildren (ShellControls renders the row). Without
      this they stayed 44px wide and the panel inherited that width on phones. */
   .shell-side .side-controls [data-popover-root] {
     position: static;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .shell-side .side-controls [data-popover-root] > button {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 0;
+    gap: 2px;
   }
   .shell-side .side-controls [data-popover-panel] {
     inset-inline-start: 0;
@@ -841,6 +864,27 @@ html[lang="ar"] .tnum {
     width: auto;
     max-width: none;
   }
+}
+
+/* Mobile drawer content cascade: blocks settle in sequence after the sheet
+   slides in. Transform/opacity only; off for reduced-motion users. */
+@keyframes drawer-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.drawer-body > * {
+  /* `backwards` (not `both`): once the entrance ends the block must drop its
+     transform completely, otherwise every sibling becomes a stacking context
+     in DOM order and later blocks paint over the controls' popover sheet. */
+  animation: drawer-rise 0.34s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+.drawer-body > *:nth-child(1) { animation-delay: 0.05s; }
+.drawer-body > *:nth-child(2) { animation-delay: 0.09s; }
+.drawer-body > *:nth-child(3) { animation-delay: 0.13s; }
+.drawer-body > *:nth-child(4) { animation-delay: 0.17s; }
+.drawer-body > *:nth-child(n+5) { animation-delay: 0.21s; }
+@media (prefers-reduced-motion: reduce) {
+  .drawer-body > * { animation: none; }
 }
 
 html {
@@ -870,7 +914,8 @@ body {
   font-family: var(--font-display);
 }
 html[lang="en"] .font-display,
-html[lang="de"] .font-display {
+html[lang="de"] .font-display,
+html[lang="ru"] .font-display {
   letter-spacing: -0.015em;
 }
 
@@ -935,11 +980,13 @@ html[lang="ar"] .font-display {
 /* Per-language font stacks: Persian/Arabic get their own script-designed faces;
    English/German get Inter. Never one stack for simplicity. */
 html[lang="en"] body,
-html[lang="de"] body {
+html[lang="de"] body,
+html[lang="ru"] body {
   font-family: var(--font-latin);
 }
 html[lang="en"] .font-display,
-html[lang="de"] .font-display {
+html[lang="de"] .font-display,
+html[lang="ru"] .font-display {
   font-family: var(--font-latin);
 }
 html[lang="ar"] body {
@@ -1030,7 +1077,8 @@ html[lang="ar"] .font-display {
   color: var(--ink-2);
 }
 html[lang="en"] .eyebrow,
-html[lang="de"] .eyebrow {
+html[lang="de"] .eyebrow,
+html[lang="ru"] .eyebrow {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -1145,7 +1193,8 @@ html[lang="ar"] .marketing .m-display {
    headlines. Deliberately en/de only — Persian/Arabic shaping relies on the
    font's own GSUB (lam-alef joins etc.) and is never overridden here. */
 html[lang="en"] .marketing :is(h1, h2, h3),
-html[lang="de"] .marketing :is(h1, h2, h3) {
+html[lang="de"] .marketing :is(h1, h2, h3),
+html[lang="ru"] .marketing :is(h1, h2, h3) {
   text-rendering: optimizeLegibility;
   font-kerning: normal;
   font-variant-ligatures: common-ligatures contextual;
@@ -1313,7 +1362,8 @@ html[lang="ar"] :is(
 }
 /* German display copy hyphenates like print copy (html[lang] drives the
    hyphenation dictionary); Latin/English stays unhyphenated. */
-html[lang="de"] .marketing :is(h1, h2, h3) {
+html[lang="de"] .marketing :is(h1, h2, h3),
+html[lang="ru"] .marketing :is(h1, h2, h3) {
   hyphens: auto;
 }
 /* Progressive text wrapping: balanced headlines, pretty paragraph edges.
