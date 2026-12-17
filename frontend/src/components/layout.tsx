@@ -820,7 +820,7 @@ export function AppShell() {
         <div className="md:flex">
           {/* Desktop sidebar: expanded on wide screens, icon rail below lg or
               when the user collapses it. Logical properties keep LTR/RTL mirroring. */}
-          <nav id="app-sidebar" aria-label={t.navPrimary} className={`shell-side sticky top-0 hidden h-dvh shrink-0 flex-col overflow-y-auto border-e border-[var(--side-line)] md:flex ${rail ? 'w-[76px]' : 'w-[272px]'}`}>
+          <nav id="app-sidebar" aria-label={t.navPrimary} className={`shell-side sticky top-0 hidden h-dvh shrink-0 flex-col overflow-x-hidden overflow-y-auto border-e border-[var(--side-line)] md:flex ${rail ? 'w-[76px]' : 'w-[272px]'}`}>
             <SidebarBody {...shared} dests={visibleDests} orgId={orgId ?? ''} membershipId={myMembership?.membershipId ?? null} orgName={shellOrgName} role={shellRole} onCommand={() => setPalette(true)}
               nav={{
                 rail,
@@ -2695,31 +2695,35 @@ function SidebarBody({ orgId, membershipId, labels, dests, orgName, role, logout
       {/* Phase 62: slim pinned footer — identity + role + sign-out only. Theme,
       font, timezone and language moved to the compact topbar/drawer popovers,
       so the footer never crowds the nav on short viewports. */}
-      <div className="side-foot mt-auto shrink-0 border-t bg-[var(--side-bg-deep)] px-3 pb-2 pt-3">
-        <div className="flex min-h-[44px] items-center gap-2.5">
-          <Avatar name={orgName} size="md" tone="accent" />
-          {!nav.rail ? (
-            <>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold" title={orgName}>{orgName || '—'}</span>
-                {role ? <span className="block truncate text-xs st-faint">{role}</span> : null}
-              </span>
-              <button type="button" className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center px-2 text-xs font-medium underline" onClick={logout}>
-                {t.logout}
-              </button>
-            </>
-          ) : (
+      <div className={`side-foot mt-auto shrink-0 border-t bg-[var(--side-bg-deep)] pb-2 pt-3 ${nav.rail ? 'px-1.5' : 'px-3'}`}>
+        {nav.rail ? (
+          // Icon rail (76px): stack the avatar over the sign-out icon — side by
+          // side they exceeded the rail width and forced a horizontal scrollbar
+          // onto the whole sidebar.
+          <div className="flex min-h-[44px] flex-col items-center gap-1">
+            <Avatar name={orgName} size="md" tone="accent" />
             <button
               type="button"
-              className="mx-auto flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[var(--r-sm)] p-1 text-xs font-medium underline"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--r-sm)] p-1 text-xs font-medium underline hover:bg-[var(--side-hover)]"
               onClick={logout}
               aria-label={t.logout}
               title={t.logout}
             >
               <Icon d="M13.5 3.5H6.5v13h7M4 10h9.5M11 6.5 14.5 10 11 13.5" />
             </button>
-          )}
-        </div>
+          </div>
+        ) : (
+          <div className="flex min-h-[44px] items-center gap-2.5">
+            <Avatar name={orgName} size="md" tone="accent" />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-semibold" title={orgName}>{orgName || '—'}</span>
+              {role ? <span className="block truncate text-xs st-faint">{role}</span> : null}
+            </span>
+            <button type="button" className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center px-2 text-xs font-medium underline" onClick={logout}>
+              {t.logout}
+            </button>
+          </div>
+        )}
       </div>
     </>
   );
