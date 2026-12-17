@@ -842,6 +842,7 @@ export function Dialog({
   onClose,
   children,
   wide,
+  fill,
   describedBy,
 }: {
   title: string;
@@ -849,6 +850,10 @@ export function Dialog({
   children: ReactNode;
   /** Opt-in wider panel for content-rich overlays (command center). Default stays narrow. */
   wide?: boolean;
+  /** Fixed header + internally scrolling body (command palette). The panel
+   *  itself never scrolls, so there is exactly one scrollbar inside the body
+   *  and the title/search stays pinned while results move. */
+  fill?: boolean;
   /** id of the body copy that explains the consequence; exposes it as the
    * dialog's accessible description. Omit for self-explanatory panels. */
   describedBy?: string;
@@ -963,15 +968,15 @@ export function Dialog({
         transition={reduce ? { duration: 0 } : { duration: 0.24, ease: [0.2, 0.7, 0.3, 1] }}
         ref={panelRef}
         tabIndex={-1}
-        className={`max-h-[92dvh] w-full ${wide ? 'max-w-xl' : 'max-w-md'} overflow-auto rounded-t-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-2)] before:mx-auto before:mb-3 before:block before:h-1.5 before:w-11 before:rounded-full before:bg-[var(--border-strong)] before:content-[''] sm:rounded-[1.5rem] sm:before:hidden`}
+        className={`max-h-[92dvh] w-full ${wide ? 'max-w-xl' : 'max-w-md'} ${fill ? 'flex flex-col overflow-hidden' : 'overflow-auto'} rounded-t-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-2)] before:mx-auto before:mb-3 before:block before:h-1.5 before:w-11 before:shrink-0 before:rounded-full before:bg-[var(--border-strong)] before:content-[''] sm:rounded-[1.5rem] sm:before:hidden`}
         role="dialog"
         aria-modal="true"
         aria-label={title}
         aria-describedby={describedBy}
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="font-display mb-3 text-base font-bold">{title}</h2>
-        {children}
+        <h2 className="font-display mb-3 shrink-0 text-base font-bold">{title}</h2>
+        {fill ? <div className="flex min-h-0 flex-1 flex-col">{children}</div> : children}
       </motion.div>
     </motion.div>
   );

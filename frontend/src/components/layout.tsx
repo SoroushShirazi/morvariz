@@ -1765,8 +1765,8 @@ function CommandPalette({ dests, labels, orgId, onClose, commands, activeKey }: 
     onClose();
   }
   return (
-    <Dialog title={t.searchPlaceholder} onClose={onClose} wide>
-      <div ref={paletteRootRef} onKeyDown={onPaletteKeyDown}>
+    <Dialog title={t.searchPlaceholder} onClose={onClose} wide fill>
+      <div ref={paletteRootRef} onKeyDown={onPaletteKeyDown} className="flex min-h-0 flex-1 flex-col">
       <TextInput
         autoFocus
         data-autofocus
@@ -1825,7 +1825,7 @@ function CommandPalette({ dests, labels, orgId, onClose, commands, activeKey }: 
           {t.cmdPartial}
         </p>
       ) : null}
-      <div ref={listRef} id="palette-results" onKeyDown={onListKeyDown}>
+      <div ref={listRef} id="palette-results" onKeyDown={onListKeyDown} className="mt-2 flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overscroll-contain pe-1 -me-1">
       {exact !== null ? (
         <section aria-label={t.cmdExactMatch}>
           <p className="eyebrow px-2 pb-1 pt-2">{t.cmdExactMatch}</p>
@@ -1958,7 +1958,7 @@ function CommandPalette({ dests, labels, orgId, onClose, commands, activeKey }: 
         </section>
       ) : null}
       {visibleHits.length > 0 || (!searching && visibleCommands.length === 0 && exact === null && recentSugs.length === 0 && pinnedSugs.length === 0 && favSugs.length === 0 && (recordCount === 0 || !isRecordScope)) ? (
-      <ul aria-label={t.navMatches} className="mt-2 flex max-h-64 flex-col gap-1 overflow-auto">
+      <ul aria-label={t.navMatches} className="flex flex-col gap-1">
         {visibleHits.length === 0 ? (
           <li className="px-2 py-4 text-center text-sm st-mute" role="status">{searching ? t.loading : t.noResults}</li>
         ) : (
@@ -1981,7 +1981,7 @@ function CommandPalette({ dests, labels, orgId, onClose, commands, activeKey }: 
       </ul>
       ) : null}
       {isRecordScope && recordCount > 0 ? (
-        <div className="mt-2 flex max-h-72 flex-col gap-3 overflow-auto border-t border-[var(--border)] pt-2">
+        <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-2">
           {cases.length > 0 ? (
             <section aria-label={t.cases}>
               <p className="eyebrow px-2 pb-1">{t.cases}</p>
