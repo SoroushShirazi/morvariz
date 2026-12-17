@@ -687,6 +687,142 @@ public sealed class CaseService(
     }
 
     /// <summary>
+    /// Module 03: controlled prescription amendment applied by the clinic against
+    /// a submitted or accepted case. Uses the existing revision/quality-release
+    /// invalidation rules and replaces active lines while preserving history.
+    /// </summary>
+    public async Task<Result> AmendPrescriptionIntakeAsync(
+        MembershipContext ctx, Guid caseId, string patientRef, string priority,
+        DateOnly? dueDate, string? notes, IReadOnlyList<CaseLineInput> lineInputs,
+        string reason, CancellationToken ct = default)
+    {
+        reason = (reason ?? string.Empty).Trim();
+        if (reason.Length is < 3 or > 500)
+            return Result.Fail(Errors.Validation("An amendment reason of 3-500 characters is required."));
+        var writable = await EnsureWritableAsync(ctx.OrgId, ct);
+        if (writable.IsFailure) return writable;
+        var kase = await cases.GetAsync(caseId, ct);
+        if (kase is null || kase.OrgId != ctx.OrgId)
+            return Result.Fail(Errors.NotFound("case", caseId.ToString()));
+        var branchDenial = BranchScope.RequireBranchAccess(ctx, kase.BranchId);
+        if (branchDenial is not null) return Result.Fail(branchDenial);
+        if (!ctx.Has("cases.update") && !CanPortalIntake(ctx, kase.ClinicId))
+            return Result.Fail(Errors.Forbidden());
+        if (kase.Status is not (CaseStatus.Submitted or CaseStatus.Accepted))
+            return Result.Fail(Errors.Conflict($"Only submitted or accepted cases can be amended (current: {kase.Status})."));
+
+        patientRef = (patientRef ?? string.Empty).Trim();
+        if (patientRef.Length < 1 || patientRef.Length > 100)
+            return Result.Fail(Errors.Validation("Patient reference is required (1-100 characters, opaque)."));
+        if (!Enum.TryParse<CasePriority>(priority, ignoreCase: true, out var prio))
+            return Result.Fail(Errors.Validation("Priority must be Normal or Rush."));
+        var today = DateOnly.FromDateTime(clock.UtcNow.UtcDateTime);
+        if (dueDate.HasValue && dueDate.Value < today)
+            return Result.Fail(Errors.Validation("Due date cannot be in the past."));
+        notes = BlankToNull(notes);
+        if (notes is not null && notes.Length > 2000)
+            return Result.Fail(Errors.Validation("Notes are limited to 2000 characters."));
+        if (lineInputs is null || lineInputs.Count == 0)
+            return Result.Fail(Errors.Validation("At least one case line is required."));
+        if (lineInputs.Count > 64)
+            return Result.Fail(Errors.Validation("A case holds at most 64 lines."));
+        foreach (var input in lineInputs)
+        {
+            var lineError = await ValidateLineAsync(ctx.OrgId, input, ct);
+            if (lineError is not null) return Result.Fail(lineError);
+        }
+
+        var existingLines = await lines.ListByCaseAsync(ctx.OrgId, caseId, ct);
+        var linesChanged = existingLines.Count != lineInputs.Count
+            || existingLines.Select((line, index) => !LineMatches(line, lineInputs[index])).Any(changed => changed);
+        var headerChanged = !string.Equals(kase.PatientRef, patientRef, StringComparison.Ordinal)
+            || kase.Priority != prio
+            || kase.DueDate != dueDate
+            || !string.Equals(kase.Notes, notes, StringComparison.Ordinal);
+        if (!headerChanged && !linesChanged)
+            return Result.Fail(Errors.Validation("The amendment changes nothing."));
+
+        var diff = new Dictionary<string, object?>
+        {
+            ["patientRef"] = new { from = kase.PatientRef, to = patientRef },
+            ["priority"] = new { from = kase.Priority.ToString(), to = prio.ToString() },
+            ["dueDate"] = new { from = kase.DueDate?.ToString("yyyy-MM-dd"), to = dueDate?.ToString("yyyy-MM-dd") },
+            ["notes"] = new { from = kase.Notes, to = notes },
+            ["lines"] = new
+            {
+                from = existingLines.Select(l => new
+                {
+                    l.CatalogItemId, l.Tooth, l.Shade, l.Material, l.Quantity, l.Notes,
+                    l.ShadeSystem, l.ImplantSystem, l.ImplantComponentRef,
+                    l.ProsthesisGroupId, l.UnitRole
+                }),
+                to = lineInputs.Select(l => new
+                {
+                    l.CatalogItemId, l.Tooth, l.Shade, l.Material, l.Quantity, l.Notes,
+                    l.ShadeSystem, l.ImplantSystem, l.ImplantComponentRef,
+                    l.ProsthesisGroupId, l.UnitRole
+                }),
+            },
+        };
+        var number = await history.CountRevisionsAsync(ctx.OrgId, caseId, ct) + 1;
+        await history.AddRevisionAsync(new CaseRevision
+        {
+            OrgId = ctx.OrgId, CaseId = caseId, RevisionNumber = number,
+            ChangedByMembershipId = ctx.MembershipId, Reason = reason,
+            DiffJson = JsonSerializer.Serialize(diff), CreatedAtUtc = clock.UtcNow
+        }, ct);
+
+        var wasAccepted = kase.Status == CaseStatus.Accepted;
+        kase.PatientRef = patientRef;
+        kase.Priority = prio;
+        kase.DueDate = dueDate;
+        kase.Notes = notes;
+        if (wasAccepted)
+        {
+            kase.Status = CaseStatus.Submitted;
+            foreach (var release in await qualityReleases.ListForCaseAsync(ctx.OrgId, caseId, ct))
+            {
+                if (release.Status is QualityReleaseStatus.Approved or QualityReleaseStatus.Pending)
+                {
+                    release.Status = QualityReleaseStatus.Restricted;
+                    release.RestrictedByMembershipId = ctx.MembershipId;
+                    release.RestrictedAtUtc = clock.UtcNow;
+                    release.RestrictionReason = $"Prescription amended (r{number}); re-approval required.";
+                    await qualityReleases.UpdateAsync(release, ct);
+                }
+            }
+        }
+        await cases.UpdateAsync(kase, ct);
+
+        if (linesChanged)
+        {
+            foreach (var old in existingLines) await lines.RemoveAsync(old, ct);
+            foreach (var input in lineInputs)
+            {
+                var line = new CaseLine
+                {
+                    OrgId = ctx.OrgId, CaseId = caseId, CatalogItemId = input.CatalogItemId,
+                    Tooth = input.Tooth.Trim(), Shade = input.Shade.Trim(),
+                    Material = BlankToNull(input.Material), Quantity = input.Quantity,
+                    Notes = BlankToNull(input.Notes), CreatedAtUtc = clock.UtcNow
+                };
+                ApplyDentalFields(line, input);
+                await lines.AddAsync(line, ct);
+            }
+        }
+        try { await uow.SaveChangesAsync(ct); }
+        catch (ConcurrencyConflictException)
+        { return Result.Fail(Errors.Conflict("Case changed concurrently; refresh and retry.")); }
+
+        await AddEventAsync(ctx, caseId, "case.revised",
+            $"r{number} prescription amendment{(wasAccepted ? " (re-approval required)" : "")}: {reason}", ct);
+        await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(),
+            "prescription.amendment-applied", "case", caseId.ToString(), "success",
+            reason: reason, ct: ct);
+        return Result.Ok();
+    }
+
+    /// <summary>
     /// Post-accept change (REQ-CSE-05/07): records an immutable revision and returns the case
     /// to Submitted for re-approval. Due-date changes always ride this path (never silent edits).
     /// </summary>

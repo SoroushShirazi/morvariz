@@ -83,6 +83,9 @@ export function PortalUpdates() {
     if (type === 'collab-message') return t.notifTitleCollabMessage;
     if (type === 'collab-reply') return t.notifTitleCollabReply;
     if (type === 'collab-mention') return t.notifTitleCollabMention;
+    if (type === 'prescription-submitted') return t.rxNotifTitleSubmitted;
+    if (type === 'prescription-amendment-requested') return t.rxNotifTitleAmendmentRequested;
+    if (type === 'prescription-amendment-submitted') return t.rxNotifTitleAmendmentSubmitted;
     return t.trkUpdStatus;
   }
 

@@ -83,6 +83,24 @@ public sealed class DigitalAssetService(
             caseId, superseded, "asset.uploaded", portalVisible: false, ct);
     }
 
+    /// <summary>Module 03: clinic prescription attachment upload. Reuses the
+    /// same hardened store pipeline (allowlist/size/sniffing/tenant key) but
+    /// the asset is not linked to a case until the prescription is submitted.</summary>
+    public async Task<Result<AssetDetails>> UploadPrescriptionAssetAsync(
+        MembershipContext ctx, string fileName, string contentType, long declaredSize,
+        Stream content, CancellationToken ct = default)
+    {
+        if (!ctx.Has("portal.read") || !ctx.Has("portal.orders.create") || ctx.PortalClinicId is null)
+            return Result<AssetDetails>.Fail(Errors.Forbidden(
+                "Prescription attachments require a clinic-scoped ordering membership."));
+        var writable = await EnsureWritableAsync(ctx.OrgId, ct);
+        if (writable.IsFailure) return Result<AssetDetails>.Fail(writable.Error);
+        var basic = CheckUploadBasics(fileName, contentType, declaredSize);
+        if (basic.IsFailure) return Result<AssetDetails>.Fail(basic.Error);
+        return await StoreNewAssetAsync(ctx, fileName, contentType, declaredSize, content,
+            caseId: null, superseded: null, "portal.prescription-file-uploaded", portalVisible: false, ct);
+    }
+
     /// <summary>G06-S4: clinic file upload through the dentist portal. Same
     /// hardened store pipeline (allowlist, byte cap, signature sniffing,
     /// tenant-keyed keys), but scoped to the caller's clinic, always attached

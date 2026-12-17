@@ -55,6 +55,10 @@ public static class NotificationEvents
     public const string CollabMessage = "collab-message";
     public const string CollabReply = "collab-reply";
     public const string CollabMention = "collab-mention";
+    // Module 03: smart prescription builder events.
+    public const string PrescriptionSubmitted = "prescription-submitted";
+    public const string PrescriptionAmendmentRequested = "prescription-amendment-requested";
+    public const string PrescriptionAmendmentSubmitted = "prescription-amendment-submitted";
     // Feature 44: scheduled report artifact delivered to its owner.
     public const string ReportReady = "report-ready";
     // Feature 45: subscription/billing lifecycle update.
@@ -76,7 +80,7 @@ public static class NotificationEvents
         ReviewRejected, ReviewSessionClosed, ReviewAnnotationAdded, ReviewAnnotationResolved,
         TicketAssigned, TicketWaiting, TicketResponded, TicketResolved, TicketClosed,
         CollaborationFileShared, CollaborationApprovalDecided,
-        CollabMessage, CollabReply, CollabMention
+        CollabMessage, CollabReply, CollabMention, PrescriptionAmendmentRequested
     };
 
     public static readonly IReadOnlySet<string> All = new HashSet<string>(StringComparer.Ordinal)
@@ -89,7 +93,9 @@ public static class NotificationEvents
         TrackingUpdate, TrackingDelay, TrackingDelayResolved, TrackingReply, TrackingCustomerComment,
         TicketWaiting, TicketResponded, ReviewAnnotationAdded, ReviewAnnotationResolved,
         CollaborationFileShared, CollaborationApprovalDecided,
-        CollabMessage, CollabReply, CollabMention, ReportReady, BillingUpdate,
+        CollabMessage, CollabReply, CollabMention, PrescriptionSubmitted,
+        PrescriptionAmendmentRequested, PrescriptionAmendmentSubmitted,
+        ReportReady, BillingUpdate,
         WorkflowTaskAssigned, MemberJoined
     };
 

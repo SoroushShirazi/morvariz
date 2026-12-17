@@ -15,8 +15,10 @@ evidence-backed verification.
   see `docs/features/feature-01-clinic-portal.md`).
 - **Module 02 — Case Collaboration Center:** `COMPLETE` (acceptance gate passed 2026-12-18;
   see `docs/features/feature-02-case-collaboration-center.md`).
-- **Next module:** Feature 03 — Smart Prescription Builder (`NOT STARTED`).
-- **Rule in force:** Feature 03 begins only after Feature 02 acceptance (now
+- **Module 03 — Smart Prescription Builder:** `COMPLETE` (acceptance gate passed 2026-12-18;
+  see `docs/features/feature-03-smart-prescription-builder.md`).
+- **Next module:** Feature 04 — Case 360° Workspace (`NOT STARTED`).
+- **Rule in force:** Feature 04 begins only after Feature 03 acceptance (now
   satisfied). Sequential gate remains for every following module.
 
 ## Master tracker
@@ -25,8 +27,8 @@ evidence-backed verification.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 01 | Clinic Portal | COMPLETE | Granular portal permissions + 6 role presets, team lifecycle, history, profile/contacts, notification preferences, billing reads, dashboard, scoped search, pending-approval worklist, shipment list | M139 `PortalNotificationPreferences`; 6 new read methods; preset backfill | `/portal/{dashboard,approvals/pending,shipments,profile,contacts,notification-preferences,team,team/history,invoices}`; `/portal/cases` `q`/`sort`/`bucket` | `/portal`, `/portal/approvals`, `/portal/shipments`, `/portal/team`, `/portal/profile`, `/portal/invoices`, case invoices, file version badges, breadcrumbs/user chip | Desktop+mobile live browser audit clean across 5 langs, 44px controls, RTL, clickable dashboard cards | Permission-aware nav/tab bar; responsive forms/lists | Cross-clinic, ceiling/anti-escalation, token kill, draft/foreign invoice 404, field redaction, actor/reason redaction, pending-approval clinic isolation | 168 satellite keys ×5, 7 permission labels ×5; 148 scopes | Unit 861; targeted integration 39 (PortalAccountTests 4); frontend 452; live Playwright+axe clean | Existing identity, CRM, finance, delivery/outbox, SaaS quota | Non-blocking boundaries only (roster lab-side, prefs cover outbox in-app, real settings fields, single clinic per membership by existing architecture) | PASS |
 | 02 | Case Collaboration Center | COMPLETE | Case-scoped conversation/message domain: immutable Internal vs ClinicVisible, participants, threads/replies, mentions, read cursor, mute, edit revisions, soft withdrawal, idempotency, mutation/query stores | M140 `collab` schema: 6 tables + `MessageSequence`; fail-closed tenant filters; tested migration | `/api/v1/orgs/{orgId}/cases/{caseId}/collaboration/*` + `/api/v1/portal/cases/{caseId}/collaboration/*`: conversations, messages, replies, edit/withdraw, revisions, attachments download/remove, mention candidates, participants, read/mute, search, targeted SSE stream, eligible participants | `CaseCollaborationCenter` shared panel in lab Case 360 (`#case-collaboration`) + portal case page (`#portal-case-collaboration`); notifications and audit labels | Two-pane desktop / mobile list-thread flow; unmistakable audience banner + composer reminder; replies, mentions, attachments, history, withdraw, archive, draft preservation/retry, states | Validated 390x844 in fa/ar/en/de/ru list+thread on both surfaces; back nav, 44px targets, zero overflow | Actor/tenant/case/clinic/participant recheck; blind 404 internal for clinic; immutable visibility; mention audience; attachment revalidation; SSE targeted+revoked; notification prefs/mute; audit body redaction | 126 keys x5 `collaborationCenterStrings`; notification + audit labels x5; satellite parity clean | Unit 868; targeted integration 59 (CaseCollaboration 9) + AuthorizationMatrix 10; frontend verify 460 (35 files); live Playwright+axe 22 audits + functional clean | Existing auth/membership/portal scope, DigitalAsset/FileStore, CaseAssetLink, NotificationService/Preferences, CaseTrackingBroker, Audit outbox | Non-blocking: no email/push provider; single-instance SSE broker; plain-text content; upload busy-state (no byte progress) | PASS |
-| 03 | Smart Prescription Builder | NOT STARTED | Existing intake/prescription code noted; not assessed | — | — | — | — | — | — | — | — | Feature 02 gate | — | — |
-| 04 | Case 360° Workspace | NOT STARTED | — | — | — | — | — | — | — | — | — | Feature 03 gate | — | — |
+| 03 | Smart Prescription Builder | COMPLETE | Declarative template/schema + closed condition AST + value validator + diff; template/version/lookup/draft/submission/amendment services; idempotent submit/amend using CaseService; org-configurable shade lookups | M141 `prescription` schema: 8 tables + filtered unique indexes (one Published/template, one Open amendment/submission, draft/submission idempotency, lookup kind/code) + fail-closed tenant filters | Staff `/api/v1/orgs/{orgId}/prescriptions/*` (templates/draft/validate/preview/publish/archive/duplicate/versions/compare/lookups/case panel/amendment request) + portal `/api/v1/portal/prescriptions/*` (templates/lookups/drafts/uploads/submissions/amendments) | Admin directory + lookup manager + builder (metadata, sections/fields, safe conditions/rules, preview, validate, publish, versions/compare) `/org/:orgId/prescriptions[/:templateId]`; clinic directory, guided fill/resume, detail, amendment `/portal/prescriptions/*`; staff Case 360 panel | Desktop builder with live desktop/mobile preview + validation report; mobile-first guided form step flow + review checklist + structured 422 jump-to-field + success snapshot; RTL logical layout | Validated 1440x900 + 390x844 in fa/ar/en/de/ru across 5 pages (50 audits): 0 axe, 0 overflow, 0 sub-44px controls, RTL/LTR correct | Creator/clinic/org-scoped drafts + blind 404; staged asset ownership/link validation; stale template 409; immutable published versions/snapshots; forged schema/keys rejected; structured 422; cross-tenant/cross-clinic/unauthorized/injection/double-submit/audit-redaction tests | New 5-locale satellite `prescriptionBuilderStrings` + notification/update labels; UI, validation, upload, tooth status and lookup copy in fa/ar/en/de/ru | Unit 875/875 (new engine 7); targeted integration 46/46 incl. `SmartPrescriptionTests` 5/5 + `AuthorizationMatrixTests` 10/10; frontend verify 472/472 (36 files); live Playwright+axe tag 6RQ86: 32 functional checks, 50 audits clean | Existing MembershipContext/permissions, CaseService, Catalog/Inventory, ToothNumbering, DigitalAssetService/IFileStore, NotificationService, audit outbox, UI/i18n/nav | Non-blocking boundaries: no outbound email/push; flat condition-group editor (nested AST readable in historical viewer); no auto-migration of old documents; lookup list page cap | PASS |
+| 04 | Case 360° Workspace | NOT STARTED | — | — | — | — | — | — | — | — | — | Feature 03 gate (satisfied; not started) | — | — |
 | 05 | Advanced Production Optimization | NOT STARTED | Existing scheduling/forecasting code noted; not assessed | — | — | — | — | — | — | — | — | Feature 04 gate | — | — |
 | 06 | Workforce & Skills Management | NOT STARTED | Existing workforce/skills code noted; not assessed | — | — | — | — | — | — | — | — | Feature 05 gate | — | — |
 | 07 | Advanced Quality Plans | NOT STARTED | Existing quality/template code noted; not assessed | — | — | — | — | — | — | — | — | Feature 06 gate | — | — |
@@ -210,12 +212,118 @@ No parallel file store, notification service, or realtime broker was created.
 - `frontend/src/components/collaborationUi.test.ts` (new), `frontend/src/i18n/collaborationCenterStrings.test.ts` (new)
 - `docs/features/feature-02-case-collaboration-center.md` (new), `docs/features/feature-01-clinic-portal.md`, this tracker
 
+## Feature 03 completion log (2026-12-18)
+
+Baseline: Module 01 complete at `dd6ccd39`; Module 02 complete at `88e90b66`.
+Completion increment adds:
+
+- **Domain / persistence (M141 `20261217213124_M141_SmartPrescriptionBuilder`):**
+  new `prescription` schema with 8 tables (`Templates`, `TemplateVersions`,
+  `LookupOptions`, `Drafts`, `Submissions`, `SubmissionValues`,
+  `SubmissionAttachments`, `AmendmentRequests`), filtered unique indexes (one
+  Published version per template, one Open amendment per submission,
+  idempotency unique scopes, lookup kind/code) and fail-closed tenant query
+  filters in `OperationsDbContext`. Applied to `Morvariz_Platform_Dev`; test
+  database resets include the `prescription` schema.
+- **Declarative engine:** data-only schema and closed condition AST with no JS/
+  SQL/eval; 19 field types; visibility/requiredWhen/cross-field rules; strict
+  publication checks (sections, required fields, 5-locale translations, options,
+  bindings, shade-system references, attachment allowlists/limits, cycles);
+  server value validation/normalization with hidden-field dropping, bound case
+  extraction, canonical FDI teeth, foreign-option/catalog/material/shade checks;
+  schema diff/compatibility; structured field/path issue outcomes mapped to 422.
+- **Services/API:** template CRUD lifecycle, draft versions, preview, strict
+  validation, publish, archive, duplicate, immutable version history/detail and
+  compare; org shade lookup add/update; clinic discovery/drafts/validation/
+  discard/idempotent submit; staged upload/download through hardened
+  `DigitalAssetService`; immutable submission snapshots returned with exact
+  historical schema; staff case panel + amendment request; clinic amendment
+  submit through `CaseService.AmendPrescriptionIntakeAsync` (new revision,
+  snapshot preservation, case line update, Accepted→Submitted, quality-release
+  restriction, case event/audit/notifications). Delivered via
+  `PrescriptionEndpoints.cs` on staff `/api/v1/orgs/{orgId}/prescriptions/*` and
+  portal `/api/v1/portal/prescriptions/*`.
+- **Frontend:** admin directory with search/filter/create/duplicate/archive and
+  shade lookup manager; builder with metadata/sections/field library/quick-add,
+  per-field inspector (types, localized labels/help/placeholders, bindings,
+  options, validation limits, conditions, attachment config, shade link),
+  cross-field rule editor, desktop/mobile live preview + server preview run,
+  validation report, publish notes, version history/detail/compare; portal
+  directory/drafts/submissions, guided mobile-first fill with dynamic renderer,
+  FDI/Universal/Palmer tooth display over canonical FDI values, cascading shade,
+  material/catalog lookups, uploads/downloads, draft save/resume, validate,
+  structured 422 jump-to-field, review checklist, real-case submit success;
+  submission detail/amendment screens; staff `CasePrescriptionsPanel` in
+  `CaseDetail`; staff/portal navigation entries; notification/update labels.
+- **Localization/accessibility:** `prescriptionBuilderStrings.ts` 287 keys ×5
+  merged into `strings.ts`; notification/event labels; fa/ar RTL with logical
+  layout; en/de/ru LTR; 44px interactive targets; semantic labels/fieldsets/
+  alerts/status; tooth chart contained in an LTR horizontal-scroll wrapper.
+- **Boundaries:** documented in feature doc section 7 (no outbound email/push;
+  flat condition-group builder editor while nested AST stays readable;
+  historical docs are never auto-migrated; existing catalog/inventory lookup
+  page caps).
+
+### Tests executed
+
+- Backend unit **875/875** passed (`PrescriptionEngineTests` 7/7 new).
+- Targeted integration **46/46** passed in the final combined run, including
+  new `SmartPrescriptionTests` **5/5** and existing `CaseCollaborationTests`,
+  `PortalAccountTests`, `PortalCollaborationTests` and
+  `AuthorizationMatrixTests` **10/10**.
+- Frontend `npm run verify` **472/472** tests (36 files), encoding clean,
+  i18n base 5296 keys ×5 + 287 satellite keys ×5 clean, permissions 148 scopes
+  labelled, TypeScript + production build pass.
+- Live dev browser (real API + Vite, Playwright + axe, tag `6RQ86`):
+  **32 functional checks** passed across clinic fill/upload/save/resume/422/
+  validate/submit, staff revision request, clinic amendment revision 2 with new
+  upload and snapshot preservation, lookup add, builder draft/validate/preview/
+  publish/compare and historical snapshot rendering; **50 audits** (5 pages ×
+  fa/ar/en/de/ru × desktop 1440x900 + mobile 390x844) with **0 axe violations,
+  0 overflow, 0 sub-44px controls, correct RTL/LTR**; 0 page errors.
+
+## Files added/changed in Module 03
+
+- `src/DentalLab.Domain/Prescriptions/PrescriptionDomain.cs` (new)
+- `src/DentalLab.Application/Prescriptions/` (new: `PrescriptionSchema.cs`,
+  `PrescriptionConditionEvaluator.cs`, `PrescriptionSchemaValidator.cs`,
+  `PrescriptionValueValidator.cs`, `PrescriptionSchemaDiff.cs`,
+  `PrescriptionContracts.cs`, `PrescriptionLookupService.cs`,
+  `PrescriptionTemplateService.cs`, `PrescriptionSubmissionService.cs`,
+  `Ports/PrescriptionStores.cs`)
+- `src/DentalLab.Infrastructure/Prescriptions/PrescriptionStore.cs` (new)
+- `src/DentalLab.Infrastructure/Persistence/Configurations/PrescriptionConfigurations.cs` (new)
+- `src/DentalLab.Infrastructure/Persistence/Migrations/20261217213124_M141_SmartPrescriptionBuilder*.cs` (new)
+- `src/DentalLab.Infrastructure/Persistence/OperationsDbContext.cs`, `OperationsDbContextModelSnapshot.cs`
+- `src/DentalLab.Infrastructure/DependencyInjection.cs`
+- `src/DentalLab.Application/Cases/CaseService.cs` (`AmendPrescriptionIntakeAsync`)
+- `src/DentalLab.Application/Files/DigitalAssetService.cs` (prescription staging upload)
+- `src/DentalLab.Application/Notifications/NotificationService.cs`
+- `src/DentalLab.Api/Endpoints/PrescriptionEndpoints.cs` (new), `Program.cs`
+- `frontend/src/components/prescriptions/` (new: `model.ts`, `condition.ts`,
+  `helpers.ts`, `PrescriptionFormRenderer.tsx`,
+  `PrescriptionTemplateEditors.tsx`, `CasePrescriptionsPanel.tsx`,
+  `prescriptions.test.ts`)
+- `frontend/src/pages/PrescriptionTemplates.tsx`,
+  `PrescriptionTemplateBuilder.tsx`, `PortalPrescriptions.tsx`,
+  `PortalPrescriptionFill.tsx` (new)
+- `frontend/src/components/studio/ToothSelection/` (`fdi.ts` notation helper,
+  `ToothButton.tsx`, `ToothArchMap.tsx`)
+- `frontend/src/i18n/prescriptionBuilderStrings.ts` (new), `strings.ts`
+- `frontend/src/App.tsx`, `pages/Portal.tsx`, `pages/PortalUpdates.tsx`,
+  `pages/CaseDetail.tsx`, `components/layout.tsx`, `components/navMeta.ts`,
+  `components/navMeta.test.ts`, `notifications.ts`, `notifications.test.ts`
+- `tests/DentalLab.UnitTests/PrescriptionEngineTests.cs` (new)
+- `tests/DentalLab.IntegrationTests/SmartPrescriptionTests.cs` (new),
+  `TestInfrastructure.cs` (`prescription` reset schema)
+- `docs/features/feature-03-smart-prescription-builder.md` (new), this tracker
+
 ## Continuation checklist (next session)
 
-1. Begin **Feature 03 — Smart Prescription Builder** only after reading its full
-   directive and inspecting existing intake/prescription/template code.
-2. Produce the Section 29 technical plan and gap analysis before implementation;
-   reuse existing intake/prescription schema, permission model, file and audit
-   infrastructure without duplicating Module 01/02 capabilities.
-3. Keep Module 01/02 surfaces functional and all commits local only (no push).
+1. Begin **Feature 04 — Case 360° Workspace** only after reading its full
+   directive and inspecting existing case/detail/panel code.
+2. Produce the discovery/gap analysis and technical plan before implementation;
+   reuse existing authorization, panels, file, notification and audit
+   infrastructure without duplicating Modules 01–03.
+3. Keep Modules 01–03 surfaces functional and all commits local only (no push).
 

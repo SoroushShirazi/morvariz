@@ -11,6 +11,7 @@ using DentalLab.Domain.Analytics;
 using DentalLab.Domain.Crm;
 using DentalLab.Domain.Reviews;
 using DentalLab.Domain.Collaboration;
+using DentalLab.Domain.Prescriptions;
 using DentalLab.Domain.Equipment;
 using DentalLab.Domain.Governance;
 using DentalLab.Domain.Integration;
@@ -184,6 +185,15 @@ public sealed class OperationsDbContext(
     public DbSet<CaseMessageRevision> CaseMessageRevisions => Set<CaseMessageRevision>();
     public DbSet<CaseMessageAttachment> CaseMessageAttachments => Set<CaseMessageAttachment>();
     public DbSet<CaseMessageMention> CaseMessageMentions => Set<CaseMessageMention>();
+    // Module 03: smart prescription builder (schema prescription).
+    public DbSet<PrescriptionTemplate> PrescriptionTemplates => Set<PrescriptionTemplate>();
+    public DbSet<PrescriptionTemplateVersion> PrescriptionTemplateVersions => Set<PrescriptionTemplateVersion>();
+    public DbSet<PrescriptionLookupOption> PrescriptionLookupOptions => Set<PrescriptionLookupOption>();
+    public DbSet<PrescriptionDraft> PrescriptionDrafts => Set<PrescriptionDraft>();
+    public DbSet<PrescriptionSubmission> PrescriptionSubmissions => Set<PrescriptionSubmission>();
+    public DbSet<PrescriptionSubmissionValue> PrescriptionSubmissionValues => Set<PrescriptionSubmissionValue>();
+    public DbSet<PrescriptionSubmissionAttachment> PrescriptionSubmissionAttachments => Set<PrescriptionSubmissionAttachment>();
+    public DbSet<PrescriptionAmendmentRequest> PrescriptionAmendmentRequests => Set<PrescriptionAmendmentRequest>();
     public DbSet<CaseMeasurement> CaseMeasurements => Set<CaseMeasurement>();
     public DbSet<Invoice> Invoices => Set<Invoice>();
     public DbSet<InvoiceLine> InvoiceLines => Set<InvoiceLine>();
@@ -417,6 +427,15 @@ public sealed class OperationsDbContext(
         modelBuilder.Entity<CaseMessageRevision>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<CaseMessageAttachment>().HasQueryFilter(a => a.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<CaseMessageMention>().HasQueryFilter(m => m.OrgId == _tenantScope.CurrentTenantId);
+        // Module 03: fail-closed tenant filters on every prescription row.
+        modelBuilder.Entity<PrescriptionTemplate>().HasQueryFilter(t => t.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<PrescriptionTemplateVersion>().HasQueryFilter(v => v.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<PrescriptionLookupOption>().HasQueryFilter(o => o.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<PrescriptionDraft>().HasQueryFilter(d => d.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<PrescriptionSubmission>().HasQueryFilter(s => s.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<PrescriptionSubmissionValue>().HasQueryFilter(v => v.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<PrescriptionSubmissionAttachment>().HasQueryFilter(a => a.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<PrescriptionAmendmentRequest>().HasQueryFilter(a => a.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<CaseAssetLink>().HasQueryFilter(l => l.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<CaseMeasurement>().HasQueryFilter(m => m.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<DentalLab.Domain.Notifications.Notification>().HasQueryFilter(n => n.OrgId == _tenantScope.CurrentTenantId);

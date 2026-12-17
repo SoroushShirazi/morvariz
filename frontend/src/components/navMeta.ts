@@ -14,7 +14,7 @@ export type NavLabelKey =
   | 'reports' | 'exceptions' | 'imports' | 'assets' | 'equipment' | 'knowledge'
   | 'knowledgeAssistant' | 'automations' | 'integrations' | 'partners' | 'subscription' | 'analytics' | 'enterprise'
   | 'academy' | 'account' | 'copilot' | 'intake' | 'workflow' | 'workflows' | 'tasks' | 'documents' | 'forecasting' | 'branding'
-  | 'orgStructure';
+  | 'orgStructure' | 'prescriptions';
 
 export interface LandingOption {
   key: NavLabelKey;
@@ -43,6 +43,7 @@ export const LANDING_OPTIONS: LandingOption[] = [
   { key: 'orgStructure', path: '/org-structure', need: 'org.structure.read' },
   { key: 'copilot', path: '/copilot', need: 'ai.read' },
   { key: 'intake', path: '/intake', need: 'cases.read' },
+  { key: 'prescriptions', path: '/prescriptions', need: 'catalog.manage' },
   { key: 'studio', path: '/studio' },
   { key: 'documents', path: '/documents', need: 'assets.read' },
   { key: 'forecasting', path: '/forecasting', need: 'tasks.read' },
@@ -107,7 +108,7 @@ export function destPath(key: string | null): string | null {
     'shipments', 'inventory', 'procurement', 'finance', 'reports', 'commercial', 'priceLists', 'branding',
     'exceptions', 'imports', 'assets', 'equipment', 'knowledge', 'automations',
     'integrations', 'partners', 'subscription', 'analytics', 'enterprise',
-    'academy', 'account', 'orgStructure',
+    'academy', 'account', 'orgStructure', 'prescriptions',
   ];
   return (known as string[]).includes(key ?? '') ? `/${key}` : null;
 }

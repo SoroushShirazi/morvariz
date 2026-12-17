@@ -47,6 +47,7 @@ describe('labels and copy', () => {
       'review-annotation-added', 'review-annotation-resolved',
       'collab-file-shared', 'collab-approval-decided',
       'workflow-task-assigned', 'member-joined',
+      'prescription-submitted', 'prescription-amendment-requested', 'prescription-amendment-submitted',
     ]) {
       expect(eventCopy(e, t).title).not.toContain('Unknown');
       expect(eventCopy(e, t).hint).toBeTruthy();

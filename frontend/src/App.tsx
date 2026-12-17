@@ -168,6 +168,12 @@ const PortalProfilePage = page(() => import('./pages/PortalProfile'), 'PortalPro
 const PortalInvoicesPage = page(() => import('./pages/PortalInvoices'), 'PortalInvoicesPage');
 const PortalApprovalsPage = page(() => import('./pages/PortalApprovals'), 'PortalApprovalsPage');
 const PortalShipmentsPage = page(() => import('./pages/PortalShipments'), 'PortalShipmentsPage');
+const PortalPrescriptionsPage = page(() => import('./pages/PortalPrescriptions'), 'PortalPrescriptionsPage');
+const PortalPrescriptionDetailPage = page(() => import('./pages/PortalPrescriptions'), 'PortalPrescriptionDetailPage');
+const PortalPrescriptionFillPage = page(() => import('./pages/PortalPrescriptionFill'), 'PortalPrescriptionFillPage');
+const PortalPrescriptionAmendPage = page(() => import('./pages/PortalPrescriptionFill'), 'PortalPrescriptionAmendPage');
+const PrescriptionTemplatesPage = page(() => import('./pages/PrescriptionTemplates'), 'PrescriptionTemplatesPage');
+const PrescriptionTemplateBuilderPage = page(() => import('./pages/PrescriptionTemplateBuilder'), 'PrescriptionTemplateBuilderPage');
 
 const CopilotPage = page(() => import('./pages/Copilot'), 'CopilotPage');
 const IntakePage = page(() => import('./pages/Intake'), 'IntakePage');
@@ -238,6 +244,10 @@ export function App() {
                     <Route path="invoices" element={<PortalInvoicesPage />} />
                     <Route path="approvals" element={<PortalApprovalsPage />} />
                     <Route path="shipments" element={<PortalShipmentsPage />} />
+                    <Route path="prescriptions" element={<PortalPrescriptionsPage />} />
+                    <Route path="prescriptions/fill/:draftId" element={<PortalPrescriptionFillPage />} />
+                    <Route path="prescriptions/submissions/:submissionId" element={<PortalPrescriptionDetailPage />} />
+                    <Route path="prescriptions/submissions/:submissionId/amend" element={<PortalPrescriptionAmendPage />} />
                     <Route path="cases/:caseId" element={<PortalCasePage />} />
                     <Route
                       path="cases/:caseId/presentation"
@@ -269,6 +279,8 @@ export function App() {
                     <Route path="cases/:caseId" element={<CaseDetailPage />} />
                     <Route path="intake" element={<IntakePage />} />
                     <Route path="intake/:caseId" element={<IntakePage />} />
+                    <Route path="prescriptions" element={<PrescriptionTemplatesPage />} />
+                    <Route path="prescriptions/:templateId" element={<PrescriptionTemplateBuilderPage />} />
                     <Route path="workflow" element={<WorkflowIntelligencePage />} />
                     <Route
                       path="cases/:caseId/presentation"

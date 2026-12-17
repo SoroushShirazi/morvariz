@@ -25,6 +25,7 @@ import { ChartLegend, ChartToolbar, Odontogram, ToothTable, type CaseChart, type
 import { ToothDetailPanel } from './ToothDetail';
 import { CaseMaterialsSection } from './Inventory';
 import { CaseCollaborationCenter } from './CaseCollaborationCenter';
+import { CasePrescriptionsPanel } from '../components/prescriptions/CasePrescriptionsPanel';
 import { isParsableModel } from '../studio/formats';
 import { DeliverDialog, FailReturnDialog, HandoverDialog, shipmentTone } from './Shipments';
 
@@ -1203,10 +1204,12 @@ export function CaseDetailBody() {
                   { href: '#case-handoffs', label: t.handoffPanel },
                   { href: '#case-revisions', label: t.revisions },
                   { href: '#case-history', label: t.history },
+                  { href: '#case-prescriptions', label: t.rxNavTitle },
                   { href: '#case-notes', label: t.notes },
                   { href: '#case-collaboration', label: t.ccSectionTitle },
                 ].filter((item) => {
                   if (item.href === '#case-collaboration' && !(can('messages.internal') || can('messages.customer'))) return false;
+                  if (item.href === '#case-prescriptions' && !can('cases.read')) return false;
                   if (item.href === '#case-lines' && status !== 'Accepted' && status !== 'Completed') return false;
                   if (item.href === '#case-production' && !(can('tasks.read') || can('quality.read'))) return false;
                   if (item.href === '#case-desk' && !can('support.manage')) return false;
@@ -2049,6 +2052,8 @@ export function CaseDetailBody() {
                 </>
               )}
             </Section>
+
+            <CasePrescriptionsPanel caseId={caseId ?? ''} orgId={orgId ?? ''} />
 
             <NotesSection caseId={caseId ?? ''} orgId={orgId ?? ''} files={attachments} onChanged={refreshAll} />
             {(can('messages.internal') || can('messages.customer')) ? (

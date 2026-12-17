@@ -104,6 +104,7 @@ const icons: Record<NavLabelKey, string> = {
   orgStructure: 'M3 13h2V8H3v5zM9 13h2V4H9v9zM15 13h2V5h-2v8zM3 18h18v-2H3v2z',
   forecasting: 'M3 16.5h14M4 16.5V11l3-2v7.5M9.5 16.5V7l3 2v7.5M15 16.5V9l2 1.5v6M4 5.5c2.5 2 4.5 2.5 7 1.5',
   branding: 'M4 5.5h12v4H4zM4 12h12M4 16.5h7M16.5 13.5l1.5 1.5 3-3',
+  prescriptions: 'M6 3.5h8l2.5 2.5v10.5H6zM9 3.5V7h4M9 10h4M9 13h2.5',
 };
 
 function BrandMark() {
@@ -147,7 +148,7 @@ interface NavGroup {
 // duplicated module lists. Every dest appears in exactly one group.
 const NAV_GROUPS: NavGroup[] = [
   { id: 'workspace', titleKey: 'navGroupWorkspace', keys: ['home', 'work', 'overview', 'copilot', 'automations'] },
-  { id: 'cases', titleKey: 'navGroupCases', keys: ['cases', 'intake', 'clinics', 'customers', 'queue', 'desk', 'catalog'] },
+  { id: 'cases', titleKey: 'navGroupCases', keys: ['cases', 'intake', 'prescriptions', 'clinics', 'customers', 'queue', 'desk', 'catalog'] },
   { id: 'production', titleKey: 'navGroupProduction', keys: ['production', 'execution', 'controlTower', 'scheduling', 'workflows', 'tasks', 'workflow', 'forecasting', 'cadcam', 'equipment', 'shipments', 'inventory', 'procurement'] },
   { id: 'commercial', titleKey: 'navGroupCommercial', keys: ['commercial', 'priceLists', 'finance', 'subscription', 'reports'] },
   { id: 'digital', titleKey: 'navGroupDigital', keys: ['studioHome', 'studio', 'assets', 'documents', 'quality', 'qualityCenter', 'qualityIntelligence'] },
@@ -220,6 +221,7 @@ const NAV_LABEL_KEYS: Record<NavLabelKey, string> = {
   documents: 'documents',
   forecasting: 'forecastShort',
   branding: 'branding',
+  prescriptions: 'rxNavTitle',
 };
 
 /** Localized label for one nav key (fallback: the key, never a raw crash). */
@@ -384,6 +386,7 @@ export function AppShell() {
       { key: 'customers', to: `${base}/customer-accounts` },
       { key: 'cases', to: `${base}/cases` },
       { key: 'intake', to: `${base}/intake` },
+      { key: 'prescriptions', to: `${base}/prescriptions` },
       { key: 'workflow', to: `${base}/workflow` },
       { key: 'workflows', to: `${base}/workflows` },
       { key: 'tasks', to: `${base}/tasks` },
@@ -493,6 +496,7 @@ export function AppShell() {
         case 'scheduling': return hasPerm('scheduling.read');
         case 'copilot': return hasPerm('ai.read');
         case 'intake': return hasPerm('cases.read');
+        case 'prescriptions': return hasPerm('catalog.manage');
         case 'workflow': return hasPerm('tasks.read');
         case 'workflows': return hasPerm('workflow.read');
         case 'tasks': return hasPerm('tasks.read');

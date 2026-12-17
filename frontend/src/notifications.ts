@@ -67,6 +67,9 @@ const COPY: Record<string, { title: keyof Dict; hint: keyof Dict }> = {
   'acknowledgment-required': { title: 'notifTitleAcknowledgmentRequired', hint: 'notifHintAcknowledgmentRequired' },
   'report-ready': { title: 'notifTitleReportReady', hint: 'notifHintReportReady' },
   'billing-update': { title: 'notifTitleBillingUpdate', hint: 'notifHintBillingUpdate' },
+  'prescription-submitted': { title: 'rxNotifTitleSubmitted', hint: 'rxNotifHintSubmitted' },
+  'prescription-amendment-requested': { title: 'rxNotifTitleAmendmentRequested', hint: 'rxNotifHintAmendmentRequested' },
+  'prescription-amendment-submitted': { title: 'rxNotifTitleAmendmentSubmitted', hint: 'rxNotifHintAmendmentSubmitted' },
 };
 
 export function eventCopy(eventType: string, t: Dict): { title: string; hint: string } {
@@ -118,6 +121,7 @@ const ACTIONABLE = new Set([
   'workflow-task-assigned',
   'assessment-assigned',
   'acknowledgment-required',
+  'prescription-amendment-requested',
 ]);
 
 export function isActionRequired(eventType: string): boolean {

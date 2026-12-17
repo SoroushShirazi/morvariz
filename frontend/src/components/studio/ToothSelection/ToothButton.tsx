@@ -7,7 +7,8 @@
 // an LTR island (`dir="ltr"`, `.tnum`) so RTL pages cannot mirror "16" into "61".
 
 import type { KeyboardEvent } from 'react';
-import type { ToothDescriptor, ToothStatus } from './fdi';
+import type { ToothDescriptor, ToothNotation, ToothStatus } from './fdi';
+import { toothNotation } from './fdi';
 
 const STATUS_FRAME: Record<ToothStatus, string> = {
   anatomical: 'border-transparent hover:border-[var(--border-strong)] hover:bg-[var(--surface-tint)]',
@@ -38,6 +39,7 @@ export function ToothButton({
   onFocusCode,
   onHoverCode,
   onKeyNavigate,
+  notation = 'fdi',
 }: {
   tooth: ToothDescriptor;
   kindLabel: string;
@@ -50,15 +52,18 @@ export function ToothButton({
   onFocusCode: (code: string) => void;
   onHoverCode: (code: string | null) => void;
   onKeyNavigate: (event: KeyboardEvent<HTMLButtonElement>, code: string) => void;
+  /** Visible notation; the stored/announced canonical code remains FDI. */
+  notation?: ToothNotation;
 }) {
+  const shown = toothNotation(tooth, notation);
   return (
     <button
       type="button"
       data-tooth={tooth.code}
       tabIndex={tabIndex}
       aria-pressed={selected}
-      aria-label={`${tooth.code} · ${kindLabel} · ${statusLabel}`}
-      title={`${tooth.code} · ${kindLabel} · ${statusLabel}`}
+      aria-label={`${shown} ${statusLabel}${notation === 'fdi' ? '' : ` · FDI ${tooth.code}`} · ${kindLabel}`}
+      title={`${shown} · ${kindLabel} · ${statusLabel}`}
       onClick={() => onSelect(tooth.code)}
       onFocus={() => onFocusCode(tooth.code)}
       onMouseEnter={() => onHoverCode(tooth.code)}
@@ -78,8 +83,8 @@ export function ToothButton({
       }`}
     >
       <bdi dir="ltr" className="tnum text-sm font-bold leading-none">
-        {tooth.code}
-      </bdi>
+        {shown}
+      </bdi>{' '}
       <span className="max-w-full truncate px-0.5 text-[0.6rem] font-semibold leading-tight st-mute">
         {statusLabel}
       </span>

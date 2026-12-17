@@ -58,6 +58,8 @@ describe('landing', () => {
     expect(destPath('cases')).toBe('/cases');
     expect(destPath('controlTower')).toBe('/control-tower');
     expect(destPath('orgStructure')).toBe('/org-structure');
+    expect(destPath('prescriptions')).toBe('/prescriptions');
+    expect(landingPath('prescriptions')).toBe('/prescriptions');
     expect(destPath('nope')).toBeNull();
     expect(destPath(null)).toBeNull();
   });

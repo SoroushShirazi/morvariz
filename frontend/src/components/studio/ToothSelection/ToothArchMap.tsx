@@ -13,7 +13,7 @@ import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { Empty, ErrorBox, Loading, SegmentedControl } from '../../ui';
 import { useLang } from '../../../i18n/lang';
 import { archDisplayRows, resolveToothStatus, screenReaderLabel } from './fdi';
-import type { Dentition, ToothCaseContext, ToothDescriptor } from './fdi';
+import type { Dentition, ToothCaseContext, ToothDescriptor, ToothNotation } from './fdi';
 import { DEFAULT_SELECTION_STRINGS, kindLabel, statusLabel } from './labels';
 import type { ToothSelectionStrings } from './labels';
 import { ToothButton } from './ToothButton';
@@ -33,6 +33,7 @@ function QuadrantGroup({
   onHoverCode,
   onKeyNav,
   strings,
+  notation,
 }: {
   id: string;
   label: string;
@@ -45,6 +46,7 @@ function QuadrantGroup({
   onHoverCode: (code: string | null) => void;
   onKeyNav: (event: ReactKeyboardEvent<HTMLButtonElement>, code: string) => void;
   strings: ToothSelectionStrings;
+  notation: ToothNotation;
 }) {
   const { t } = useLang();
   return (
@@ -66,6 +68,7 @@ function QuadrantGroup({
               onFocusCode={onFocusCode}
               onHoverCode={onHoverCode}
               onKeyNavigate={onKeyNav}
+              notation={notation}
             />
           );
         })}
@@ -87,6 +90,7 @@ export function ToothArchMap({
   error,
   onRetry,
   strings = DEFAULT_SELECTION_STRINGS,
+  notation = 'fdi',
 }: {
   dentition: Dentition;
   onDentitionChange: (dentition: Dentition) => void;
@@ -101,6 +105,8 @@ export function ToothArchMap({
   error?: unknown;
   onRetry?: () => void;
   strings?: ToothSelectionStrings;
+  /** Display-only notation; selection remains canonical FDI. */
+  notation?: ToothNotation;
 }) {
   const { t } = useLang();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -174,6 +180,7 @@ export function ToothArchMap({
             onHoverCode={onHoverCode}
             onKeyNav={onKeyNav}
             strings={strings}
+            notation={notation}
           />
           <QuadrantGroup
             id="ul"
@@ -187,6 +194,7 @@ export function ToothArchMap({
             onHoverCode={onHoverCode}
             onKeyNav={onKeyNav}
             strings={strings}
+            notation={notation}
           />
         </div>
         <div className="flex items-center gap-3 py-0.5" aria-hidden>
@@ -209,6 +217,7 @@ export function ToothArchMap({
             onHoverCode={onHoverCode}
             onKeyNav={onKeyNav}
             strings={strings}
+            notation={notation}
           />
           <QuadrantGroup
             id="lr"
@@ -222,6 +231,7 @@ export function ToothArchMap({
             onHoverCode={onHoverCode}
             onKeyNav={onKeyNav}
             strings={strings}
+            notation={notation}
           />
         </div>
         <div className="flex items-center justify-between px-1 text-[0.62rem] st-faint">

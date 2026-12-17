@@ -544,6 +544,7 @@ app.MapPortalAccount();
 app.MapPortalTracking();
 app.MapPortalCollaboration();
 app.MapCollaboration();
+app.MapPrescriptions();
 app.MapBranding();
 app.MapCustomerSuccess();
 app.MapAssets();

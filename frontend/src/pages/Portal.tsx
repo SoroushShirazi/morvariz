@@ -170,6 +170,7 @@ function PortalTabBar({ showInvoices, showTeam }: { showInvoices: boolean; showT
   const { pathname } = useLocation();
   const items = [
     { to: '/portal', label: t.pMyCases, icon: ListChecks },
+    { to: '/portal/prescriptions', label: t.rxNavTitle, icon: FileText },
     { to: '/portal/order', label: t.pOrderNew, icon: Plus },
     ...(showInvoices ? [{ to: '/portal/invoices', label: t.pNavInvoices, icon: Receipt }] : []),
     ...(showTeam ? [{ to: '/portal/team', label: t.pNavTeam, icon: Users }] : []),
@@ -226,10 +227,12 @@ export function PortalShell() {
   const userLabel = me.data?.userName?.trim() || me.data?.email?.trim() || '';
   const userInitial = (userLabel || '?').trim().charAt(0).toUpperCase();
   const topLevel = pathname === '/portal' || pathname === '/portal/'
-    || pathname === '/portal/invoices' || pathname === '/portal/team' || pathname === '/portal/profile';
+    || pathname === '/portal/invoices' || pathname === '/portal/team' || pathname === '/portal/profile'
+    || pathname === '/portal/prescriptions';
   const showTabs = topLevel;
   const portalNav = [
     { to: '/portal', label: t.pMyCases, show: true },
+    { to: '/portal/prescriptions', label: t.rxNavTitle, show: true },
     { to: '/portal/invoices', label: t.pNavInvoices, show: canInvoices },
     { to: '/portal/team', label: t.pNavTeam, show: canTeam },
     { to: '/portal/profile', label: t.pNavProfile, show: true },
@@ -243,6 +246,7 @@ export function PortalShell() {
     else if (pathname.startsWith('/portal/invoices')) crumbs.push({ label: t.pNavInvoices });
     else if (pathname.startsWith('/portal/approvals')) crumbs.push({ label: t.pDashPendingApprovals });
     else if (pathname.startsWith('/portal/shipments')) crumbs.push({ label: t.shipments });
+    else if (pathname.startsWith('/portal/prescriptions')) crumbs.push({ to: '/portal/prescriptions', label: t.rxNavTitle });
     else if (pathname.startsWith('/portal/cases/')) {
       crumbs.push({ to: '/portal', label: t.pMyCases });
       crumbs.push({ label: t.pInvCase });

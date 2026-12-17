@@ -23,9 +23,17 @@
 import { isValidFdiTooth } from '../../../utils/tooth';
 import type { Dict } from '../../../i18n/strings';
 
+export type ToothNotation = 'fdi' | 'universal' | 'palmer';
 export type Dentition = 'permanent' | 'deciduous';
 export type ToothArch = 'maxilla' | 'mandible';
 export type ToothKind = 'incisor' | 'canine' | 'premolar' | 'molar';
+
+/** Display notation for one catalog tooth while canonical identity stays FDI. */
+export function toothNotation(tooth: ToothDescriptor, notation: ToothNotation = 'fdi'): string {
+  if (notation === 'universal') return tooth.universal;
+  if (notation === 'palmer') return tooth.palmer;
+  return tooth.code;
+}
 
 /** Case-aware presence of one FDI position. Never a treatment record. */
 export type ToothStatus =
