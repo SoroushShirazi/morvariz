@@ -254,7 +254,7 @@ export function InventoryCenterPage() {
       actions={<Link className="text-sm font-semibold text-[var(--accent-ink)] underline" to={`/org/${id}/inventory`}>{t.icOpenLegacy}</Link>}
     >
       <div className="flex flex-col gap-4">
-        <div role="tablist" aria-label={t.icTitle} className="flex flex-wrap gap-1 rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface-tint)] p-1">
+        <div role="tablist" aria-label={t.icTitle} className="flex flex-wrap gap-1 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-1">
           {TAB_KEYS.map((key) => (
             <button
               key={key}

@@ -262,7 +262,7 @@ export function ProductionExecutionPage() {
       actions={<Link className="text-sm font-semibold text-[var(--accent-ink)] underline" to={`/org/${id}/control-tower`}>{t.exControlTower}</Link>}
     >
       <div className="flex flex-col gap-4">
-        <div role="tablist" aria-label={t.exTitle} className="inline-flex max-w-full flex-wrap gap-1 self-start rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface-tint)] p-1 shadow-[var(--shadow-1)]"
+        <div role="tablist" aria-label={t.exTitle} className="inline-flex max-w-full flex-wrap gap-1 self-start rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-1 shadow-[var(--shadow-1)]"
           onKeyDown={(event) => {
             const current = TABS.indexOf(tab);
             if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft' && event.key !== 'Home' && event.key !== 'End') return;

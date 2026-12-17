@@ -152,7 +152,7 @@ function QueuePager({ page, pages, size, prevLabel, nextLabel, sizeLabel, onPrev
   extra?: ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface)] px-2 py-1.5 shadow-[var(--shadow-1)]">
+    <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] px-2 py-1.5 shadow-[var(--shadow-1)]">
       <ConsoleButton
         variant="secondary"
         size="sm"

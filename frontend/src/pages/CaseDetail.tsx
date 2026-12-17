@@ -1393,7 +1393,7 @@ export function CaseDetailBody() {
               }
             >
               <div className="mb-3 flex flex-wrap items-center gap-2">
-                <div role="group" className="inline-flex flex-wrap items-center gap-0.5 rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface-tint)] p-1">
+                <div role="group" className="inline-flex flex-wrap items-center gap-0.5 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-1">
                   {(['planned', 'completed', 'all', 'history'] as const).map((tab) => (
                     <button
                       key={tab}
@@ -4692,7 +4692,7 @@ function HandoffsSection({ caseId, orgId, onChanged }: { caseId: string; orgId: 
                     </a>
                   ) : null}
                   {h.status === 'Active' ? (
-                    <SecondaryButton type="button" className="!min-h-[36px] max-sm:!min-h-[44px] !py-1 text-xs" disabled={busy} onClick={() => void cancel(h.handoffId)}>
+                    <SecondaryButton type="button" className="!min-h-[36px] max-lg:!min-h-[44px] !py-1 text-xs" disabled={busy} onClick={() => void cancel(h.handoffId)}>
                       {t.opsCancelHandoff}
                     </SecondaryButton>
                   ) : null}

@@ -95,8 +95,8 @@ export function ViewerToolGroup({ children, className }: { children: ReactNode; 
   return (
     <div
       className={cn(
-        'pointer-events-auto flex flex-wrap items-center gap-0.5 rounded-[var(--r-pill)] border border-white/10',
-        'bg-[#0c1218]/85 p-0.5 shadow-[0_10px_28px_-14px_rgb(0_0_0/0.9)] backdrop-blur-md',
+        'pointer-events-auto flex flex-wrap items-center gap-1 rounded-[var(--r-md)] border border-white/10',
+        'bg-[#0c1218]/85 p-1 shadow-[0_10px_28px_-14px_rgb(0_0_0/0.9)] backdrop-blur-md',
         className,
       )}
     >
@@ -135,7 +135,7 @@ export function ViewerTool({
         'text-white/70 transition-colors duration-[var(--dur-micro)] outline-none',
         'hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0f14]',
         'disabled:pointer-events-none disabled:opacity-45',
-        active && 'bg-[var(--accent)]/25 text-white shadow-[inset_0_0_0_1px_var(--accent)] hover:bg-[var(--accent)]/30',
+        active && 'bg-[var(--accent)] text-[var(--on-accent)] shadow-[0_8px_18px_-10px_var(--accent)] hover:bg-[var(--accent)]',
       )}
     >
       <Icon aria-hidden className="h-3.5 w-3.5 shrink-0" />
@@ -169,8 +169,8 @@ export function ViewerToolStripGroup({ children, className }: { children: ReactN
   return (
     <div
       className={cn(
-        'flex flex-wrap items-center gap-0.5 rounded-[var(--r-pill)] border border-[var(--border)]',
-        'bg-[var(--surface)] p-0.5 shadow-[var(--shadow-1)]',
+        'flex flex-wrap items-center gap-1 rounded-[var(--r-md)] border border-[var(--border)]',
+        'bg-[var(--surface-tint)] p-1 shadow-[var(--shadow-1)]',
         className,
       )}
     >
@@ -207,9 +207,9 @@ export function ViewerToolLight({
       className={cn(
         'inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-[var(--r-pill)] px-2.5 text-[0.72rem] font-semibold',
         'text-[var(--ink-2)] transition-colors duration-[var(--dur-micro)] outline-none',
-        'hover:bg-[var(--surface-tint)] hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]',
+        'hover:bg-[var(--surface)] hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]',
         'disabled:pointer-events-none disabled:opacity-45',
-        active && 'bg-[var(--accent-soft)] text-[var(--accent-ink)] shadow-[inset_0_0_0_1px_var(--accent)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-ink)]',
+        active && 'bg-[var(--accent)] text-[var(--on-accent)] shadow-[0_8px_18px_-10px_var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)]',
         className,
       )}
     >

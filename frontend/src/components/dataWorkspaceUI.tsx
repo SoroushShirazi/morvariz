@@ -48,7 +48,7 @@ export function ColumnManager({ columns, visibleIds, onChange, onReset }: {
                 aria-label={`${t.dashboardMoveUp}: ${t[c.labelKey as keyof typeof t] as string}`}
                 title={`${t.dashboardMoveUp}: ${t[c.labelKey as keyof typeof t] as string}`}
                 disabled={ix === 0}
-                className="!min-h-[44px] !min-w-[44px] !px-2.5 md:!min-h-[36px] max-sm:!min-h-[44px] md:!min-w-0"
+                className="!min-h-[44px] !min-w-[44px] !px-2.5 md:!min-h-[36px] max-lg:!min-h-[44px] md:!min-w-0"
                 onClick={() => move(c.id, -1)}
               >
                 ↑
@@ -58,7 +58,7 @@ export function ColumnManager({ columns, visibleIds, onChange, onReset }: {
                 aria-label={`${t.dashboardMoveDown}: ${t[c.labelKey as keyof typeof t] as string}`}
                 title={`${t.dashboardMoveDown}: ${t[c.labelKey as keyof typeof t] as string}`}
                 disabled={ix === visible.length - 1}
-                className="!min-h-[44px] !min-w-[44px] !px-2.5 md:!min-h-[36px] max-sm:!min-h-[44px] md:!min-w-0"
+                className="!min-h-[44px] !min-w-[44px] !px-2.5 md:!min-h-[36px] max-lg:!min-h-[44px] md:!min-w-0"
                 onClick={() => move(c.id, 1)}
               >
                 ↓
@@ -68,7 +68,7 @@ export function ColumnManager({ columns, visibleIds, onChange, onReset }: {
                 aria-label={`${t.remove}: ${t[c.labelKey as keyof typeof t] as string}`}
                 disabled={!!c.mandatory}
                 title={c.mandatory ? t.wsMandatory : `${t.remove}: ${t[c.labelKey as keyof typeof t] as string}`}
-                className="!min-h-[44px] !min-w-[44px] !px-2.5 md:!min-h-[36px] max-sm:!min-h-[44px] md:!min-w-0"
+                className="!min-h-[44px] !min-w-[44px] !px-2.5 md:!min-h-[36px] max-lg:!min-h-[44px] md:!min-w-0"
                 onClick={() => toggle(c.id)}
               >
                 ×
@@ -83,7 +83,7 @@ export function ColumnManager({ columns, visibleIds, onChange, onReset }: {
           <ul className="flex flex-wrap gap-1.5">
             {hidden.map((c) => (
               <li key={c.id}>
-                <SecondaryButton type="button" className="!min-h-[44px] md:!min-h-[36px] max-sm:!min-h-[44px]" onClick={() => toggle(c.id)}>
+                <SecondaryButton type="button" className="!min-h-[44px] md:!min-h-[36px] max-lg:!min-h-[44px]" onClick={() => toggle(c.id)}>
                   + {t[c.labelKey as keyof typeof t] as string}
                 </SecondaryButton>
               </li>
@@ -92,7 +92,7 @@ export function ColumnManager({ columns, visibleIds, onChange, onReset }: {
         </div>
       ) : null}
       <div className="mt-2">
-        <SecondaryButton type="button" className="!min-h-[44px] md:!min-h-[36px] max-sm:!min-h-[44px]" onClick={onReset}>
+        <SecondaryButton type="button" className="!min-h-[44px] md:!min-h-[36px] max-lg:!min-h-[44px]" onClick={onReset}>
           {t.dashboardReset}
         </SecondaryButton>
       </div>
@@ -134,7 +134,7 @@ export function QuickInspector({ title, onClose, children, detailHref }: {
     >
       <div className="flex items-center justify-between gap-2">
         <h2 className="truncate text-base font-bold">{title}</h2>
-        <SecondaryButton type="button" className="!min-h-[36px] max-sm:!min-h-[44px]" onClick={onClose} aria-label={t.close} title={t.close}>
+        <SecondaryButton type="button" className="!min-h-[36px] max-lg:!min-h-[44px]" onClick={onClose} aria-label={t.close} title={t.close}>
           ×
         </SecondaryButton>
       </div>

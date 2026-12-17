@@ -140,7 +140,7 @@ function TabPills<T extends string>({ label, value, options, onChange }: {
     <div
       role="tablist"
       aria-label={label}
-      className="mb-4 flex max-w-full flex-wrap items-center gap-1 rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface-tint)] p-1"
+      className="mb-4 flex max-w-full flex-wrap items-center gap-1 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-1"
     >
       {options.map((option) => {
         const active = option.value === value;

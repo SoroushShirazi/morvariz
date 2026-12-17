@@ -365,7 +365,7 @@ function EquipmentCenterHome({ orgId }: { orgId: string }) {
       actions={can('equipment.manage') ? <Button type="button" onClick={() => setRegisterOpen(true)}>{t.ecRegister}</Button> : null}
     >
       <div className="flex flex-col gap-4">
-        <div role="group" aria-label={t.ecTitle} className="flex flex-wrap gap-1 rounded-[var(--r-pill)] border border-[var(--border)] bg-[var(--surface-tint)] p-1">
+        <div role="group" aria-label={t.ecTitle} className="flex flex-wrap gap-1 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-1">
           {TAB_KEYS.map((key) => (
             <button
               key={key}

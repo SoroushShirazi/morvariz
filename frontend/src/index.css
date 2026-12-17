@@ -3073,7 +3073,7 @@ html[lang="ru"] #app-bottomnav :where(a, button) {
 /* Phones: compact 36px pills / segmented options (built for dense desktop
    toolbars) grow to the 44px touch-target floor. Attribute selectors match the
    exact utility tokens regardless of Tailwind's layer order. */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   :where(button, a, select, input, [role="button"])[class~="h-9"],
   :where(button, a, select, input, [role="button"])[class~="min-h-[36px]"] {
     min-height: 2.75rem;
