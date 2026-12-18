@@ -10,6 +10,7 @@ using DentalLab.Application.Identity;
 using DentalLab.Application.Queue;
 using DentalLab.Domain.Common;
 using Microsoft.Extensions.Logging;
+using DentalLab.Application.Delivery.Ports;
 
 namespace DentalLab.Infrastructure.Delivery;
 

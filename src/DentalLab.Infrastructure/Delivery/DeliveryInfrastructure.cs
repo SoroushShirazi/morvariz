@@ -13,6 +13,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
+using DentalLab.Application.Delivery.Ports;
 
 namespace DentalLab.Infrastructure.Delivery;
 

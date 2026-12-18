@@ -14,6 +14,7 @@ using DentalLab.Domain.Common;
 using DentalLab.Domain.Identity;
 using DentalLab.Domain.Licensing;
 using Microsoft.Extensions.Options;
+using DentalLab.Application.Licensing.Ports;
 
 namespace DentalLab.Application.Licensing;
 

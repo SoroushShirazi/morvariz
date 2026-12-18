@@ -13,18 +13,6 @@ public sealed record OpenedFile(Stream Content, long SizeBytes, string ContentTy
     public void Dispose() => Content.Dispose();
 }
 
-public interface IFileStore
-{
-    Task<Result<StoredFile>> StoreAsync(
-        Stream content, string contentType, string suggestedName, Guid tenantId,
-        CancellationToken cancellationToken = default);
-
-    Task<Result<OpenedFile>> OpenReadAsync(
-        string key, Guid tenantId, CancellationToken cancellationToken = default);
-
-    Task<Result> DeleteAsync(
-        string key, Guid tenantId, CancellationToken cancellationToken = default);
-}
 
 /// <summary>Pure filename guard (INV-018). The filename is NEVER a path: it is sanitized for
 /// metadata echo only, while storage keys are always generated. Unit-tested.</summary>

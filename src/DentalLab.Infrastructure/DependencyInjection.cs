@@ -128,11 +128,11 @@ public static class InfrastructureServices
         services.AddScoped<DentalLab.Application.Delivery.IDeliveryQueue, Delivery.DbDeliveryQueue>();
         services.AddSingleton<DentalLab.Application.Delivery.IDeliveryGate, Delivery.DeliveryGate>();
         services.AddScoped<DentalLab.Application.Delivery.IDeliveryThrottle, Delivery.DeliveryThrottle>();
-        services.AddScoped<DentalLab.Application.Delivery.IDeliveryLogStore, Delivery.EfDeliveryLogStore>();
-        services.AddScoped<DentalLab.Application.Delivery.IDeliveryMessageStore, Delivery.EfDeliveryMessageStore>();
-        services.AddScoped<DentalLab.Application.Delivery.IDeliveryReceiptStore, Delivery.EfDeliveryReceiptStore>();
-        services.AddScoped<DentalLab.Application.Delivery.IDeliverySuppressionStore, Delivery.EfDeliverySuppressionStore>();
-        services.AddScoped<DentalLab.Application.Delivery.IDeliveryAdminStore, Delivery.EfDeliveryAdminStore>();
+        services.AddScoped<DentalLab.Application.Delivery.Ports.IDeliveryLogStore, Delivery.EfDeliveryLogStore>();
+        services.AddScoped<DentalLab.Application.Delivery.Ports.IDeliveryMessageStore, Delivery.EfDeliveryMessageStore>();
+        services.AddScoped<DentalLab.Application.Delivery.Ports.IDeliveryReceiptStore, Delivery.EfDeliveryReceiptStore>();
+        services.AddScoped<DentalLab.Application.Delivery.Ports.IDeliverySuppressionStore, Delivery.EfDeliverySuppressionStore>();
+        services.AddScoped<DentalLab.Application.Delivery.Ports.IDeliveryAdminStore, Delivery.EfDeliveryAdminStore>();
         services.AddScoped<DentalLab.Application.Delivery.DeliveryWebhookService>();
         services.AddScoped<DentalLab.Application.Delivery.DeliveryAdminService>();
         services.AddSingleton<DentalLab.Application.Delivery.IDeliveryMetrics, Delivery.DeliveryMetrics>();
@@ -334,6 +334,9 @@ public static class InfrastructureServices
         services.AddSingleton<DentalLab.Application.Integration.Ports.IWebhookDispatcher,
             DentalLab.Infrastructure.Integration.Dispatch.HttpWebhookDispatcher>();
         services.AddScoped<DentalLab.Application.Integration.IntegrationActivityService>();
+        // Fresh-scope diagnostics writer (scope creation stays in Infrastructure).
+        services.AddScoped<DentalLab.Application.Integration.Ports.IIntegrationActivityLog,
+            DentalLab.Infrastructure.Integration.ScopedIntegrationActivityLog>();
         services.AddOptions<DentalLab.Application.Integration.PartnerWebhookOptions>()
             .Bind(configuration.GetSection("PartnerWebhooks"));
         services.AddHostedService<DentalLab.Infrastructure.Integration.Dispatch.WebhookDeliveryWorker>();
@@ -369,6 +372,8 @@ public static class InfrastructureServices
         services.AddScoped<DentalLab.Application.Saas.SaasQuotaService>();
         services.AddScoped<DentalLab.Application.Saas.SaasCatalogService>();
         services.AddScoped<DentalLab.Application.Saas.SaasBillingService>();
+        services.AddScoped<DentalLab.Application.Saas.Ports.ISaasBillingScopeRunner,
+            DentalLab.Infrastructure.Saas.SaasBillingScopeRunner>();
         services.AddScoped<DentalLab.Application.Saas.SaasPlanChangeService>();
         services.AddScoped<DentalLab.Application.Saas.SaasRevenueService>();
         services.AddScoped<DentalLab.Application.Saas.SaasPlatformService>();
@@ -408,7 +413,7 @@ public static class InfrastructureServices
         // Licensing: online rows, offline .lic verification, operator issuance.
         services.AddOptions<DentalLab.Application.Licensing.LicensingOptions>()
             .Bind(configuration.GetSection(DentalLab.Application.Licensing.LicensingOptions.SectionName));
-        services.AddScoped<DentalLab.Application.Licensing.ILicenseStore,
+        services.AddScoped<DentalLab.Application.Licensing.Ports.ILicenseStore,
             DentalLab.Infrastructure.Licensing.EfLicenseStore>();
         services.AddSingleton<DentalLab.Application.Licensing.ILicenseFileSource,
             DentalLab.Infrastructure.Licensing.LicenseFileSource>();
@@ -453,10 +458,10 @@ public static class InfrastructureServices
         services.AddScoped<ProductionVisualizationService>();
         services.AddScoped<DentalLab.Application.Workflows.WorkflowIntelligenceService>();
         // 2026-11-12: configurable workflow engine + organizational structure.
-        services.AddScoped<DentalLab.Application.Workflows.Engine.IWorkflowStore,
+        services.AddScoped<DentalLab.Application.Workflows.Engine.Ports.IWorkflowStore,
             DentalLab.Infrastructure.Workflows.WorkflowStore>();
         services.AddScoped<DentalLab.Application.Workflows.Engine.WorkflowEngineService>();
-        services.AddScoped<DentalLab.Application.OrgStructure.IOrgStructureStore,
+        services.AddScoped<DentalLab.Application.OrgStructure.Ports.IOrgStructureStore,
             DentalLab.Infrastructure.OrgStructure.OrgStructureStore>();
         services.AddScoped<DentalLab.Application.OrgStructure.OrgStructureService>();
         // 2026-11-12: global search, onboarding, role context.

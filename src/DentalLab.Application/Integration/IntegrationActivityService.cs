@@ -7,7 +7,6 @@ using DentalLab.Application.Identity.Ports;
 using DentalLab.Application.Integration.Ports;
 using DentalLab.Domain.Common;
 using DentalLab.Domain.Integration;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace DentalLab.Application.Integration;
 
@@ -52,18 +51,6 @@ public sealed class IntegrationActivityService(
             await uow.SaveChangesAsync(ct);
         }
         catch (Exception) { /* diagnostics must never break traffic */ }
-    }
-
-    public static async Task LogAsync(
-        IServiceProvider services, Guid orgId, Guid? partnerId, string kind,
-        string? endpoint, string? method, string outcome, int? httpStatus,
-        long? durationMs, string? errorCategory, string? correlationId,
-        CancellationToken ct = default)
-    {
-        using var scope = services.CreateScope();
-        var svc = scope.ServiceProvider.GetRequiredService<IntegrationActivityService>();
-        await svc.LogAsync(orgId, partnerId, kind, endpoint, method, outcome,
-            httpStatus, durationMs, errorCategory, correlationId, ct);
     }
 
     public async Task<Result<IReadOnlyList<IntegrationActivityDetails>>> SearchAsync(

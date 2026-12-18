@@ -14,6 +14,7 @@ using DentalLab.Application.Audit;
 using DentalLab.Application.Identity;
 using DentalLab.Application.Saas;
 using DentalLab.Domain.Common;
+using DentalLab.Application.Delivery.Ports;
 
 namespace DentalLab.Application.Delivery;
 
@@ -171,69 +172,6 @@ public sealed class NullDeliveryMetrics : IDeliveryMetrics
     public void Receipt(string provider, string status) { }
 }
 
-/// <summary>State mutation port. Implementations write in the caller's unit of
-/// work where noted; every method is idempotent for a terminal state so a
-/// replayed job or webhook cannot regress a message.</summary>
-public interface IDeliveryMessageStore
-{
-    /// <summary>Stages the row without SaveChanges; the caller commits it with
-    /// the job/business write (transactional outbox guarantee).</summary>
-    Task AddAsync(
-        DeliveryRequest request, Guid tenantId, DeliveryState initialState,
-        CancellationToken ct = default);
-
-    Task MarkSendingAsync(Guid messageId, CancellationToken ct = default);
-    Task MarkSentAsync(
-        Guid messageId, string provider, string? providerMessageId,
-        CancellationToken ct = default);
-    Task MarkExpiredAsync(Guid messageId, CancellationToken ct = default);
-    Task MarkRetryAsync(Guid messageId, string failureCode, CancellationToken ct = default);
-    Task MarkFailedAsync(Guid messageId, string failureCode, CancellationToken ct = default);
-    Task MarkDeliveredAsync(
-        Guid messageId, string provider, string? providerMessageId,
-        DateTimeOffset occurredAtUtc, CancellationToken ct = default);
-    Task MarkSuppressedAsync(Guid messageId, string reasonCode, CancellationToken ct = default);
-    Task<DeliveryMessageSnapshot?> GetAsync(Guid messageId, CancellationToken ct = default);
-    Task<DeliveryMessageSnapshot?> FindByProviderMessageIdAsync(
-        string provider, string providerMessageId, CancellationToken ct = default);
-}
-
-public interface IDeliveryReceiptStore
-{
-    /// <summary>True when inserted; false for a duplicate provider event.</summary>
-    Task<bool> TryAddAsync(DeliveryReceiptRecord receipt, CancellationToken ct = default);
-}
-
-public interface IDeliverySuppressionStore
-{
-    Task<bool> IsSuppressedAsync(
-        DeliveryChannel channel, string recipientHash, DateTimeOffset now,
-        CancellationToken ct = default);
-
-    Task AddAsync(
-        Guid tenantId, DeliveryChannel channel, string recipientHash,
-        string reasonCode, DateTimeOffset? expiresAtUtc,
-        CancellationToken ct = default);
-
-    Task<bool> RemoveAsync(
-        DeliveryChannel channel, string recipientHash, CancellationToken ct = default);
-
-    Task<(bool Found, Guid TenantId, string ReasonCode)> FindAsync(
-        DeliveryChannel channel, string recipientHash, CancellationToken ct = default);
-}
-
-public interface IDeliveryAdminStore
-{
-    Task<IReadOnlyList<DeliveryAdminRow>> ListAsync(
-        DeliveryAdminFilter filter, CancellationToken ct = default);
-    Task<DeliveryAdminSummary> SummaryAsync(Guid? tenantId, CancellationToken ct = default);
-    /// <summary>Cancels only a Queued message; the job row is closed and its
-    /// secret payload is redacted. Any other state is a conflict.</summary>
-    Task<Result<DeliveryMessageSnapshot>> CancelAsync(
-        Guid messageId, CancellationToken ct = default);
-    Task<bool> RemoveSuppressionAsync(
-        DeliveryChannel channel, string recipientHash, CancellationToken ct = default);
-}
 
 /// <summary>HMAC-SHA256 over "{unixTimestamp}.{rawBody}", constant-time
 /// compared. The timestamp is part of the signed material so a captured body

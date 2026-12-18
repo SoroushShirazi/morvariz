@@ -8,6 +8,7 @@ using DentalLab.Application.Files;
 using DentalLab.Domain.Common;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using DentalLab.Application.Files.Ports;
 
 namespace DentalLab.Infrastructure.Files;
 

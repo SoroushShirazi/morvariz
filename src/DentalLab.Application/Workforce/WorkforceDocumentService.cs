@@ -10,6 +10,7 @@ using DentalLab.Application.Identity.Ports;
 using DentalLab.Application.Workforce.Ports;
 using DentalLab.Domain.Common;
 using DentalLab.Domain.Workforce;
+using DentalLab.Application.Files.Ports;
 
 namespace DentalLab.Application.Workforce;
 

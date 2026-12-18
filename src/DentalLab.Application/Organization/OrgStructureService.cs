@@ -7,6 +7,7 @@ using DentalLab.Application.Identity;
 using DentalLab.Application.Identity.Ports;
 using DentalLab.Domain.Common;
 using DentalLab.Domain.Organization;
+using DentalLab.Application.OrgStructure.Ports;
 
 namespace DentalLab.Application.OrgStructure;
 

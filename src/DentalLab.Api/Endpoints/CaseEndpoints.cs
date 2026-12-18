@@ -7,6 +7,8 @@ using DentalLab.Api.Errors;
 using DomainErrors = DentalLab.Domain.Common.Errors;
 using DentalLab.Api.Identity;
 using DentalLab.Api.Cases;
+using DentalLab.Api.Contracts;
+using static DentalLab.Api.Contracts.CaseEntityMappers;
 using DentalLab.Api.Middleware;
 using DentalLab.Api.Query;
 using DentalLab.Application.Cases;
@@ -1204,29 +1206,6 @@ public static class CaseEndpoints
         return app;
     }
 
-    private static object ToTaskEntityDto(DentalLab.Domain.Cases.ProductionTask t) => new
-    {
-        taskId = t.TaskId,
-        caseId = t.CaseId,
-        kind = t.Kind.ToString(),
-        sourceInspectionId = t.SourceInspectionId,
-        parentTaskId = t.ParentTaskId,
-        title = t.Title,
-        notes = t.Notes,
-        status = t.Status.ToString(),
-        priority = t.Priority.ToString(),
-        assignedMembershipId = t.AssignedMembershipId,
-        requiredSkillId = t.RequiredSkillId,
-        dueDate = t.DueDate,
-        statusNote = t.StatusNote,
-        createdByMembershipId = t.CreatedByMembershipId,
-        createdAtUtc = t.CreatedAtUtc,
-        startedAtUtc = t.StartedAtUtc,
-        completedAtUtc = t.CompletedAtUtc,
-        // Base64 rowversion token: echo as expectedRowVersion on task updates.
-        rowVersion = RowVersionCodec.ToToken(t.RowVersion)
-    };
-
     private static object ToTaskDto(TaskDetails d) => new
     {
         taskId = d.TaskId,
@@ -1264,23 +1243,6 @@ public static class CaseEndpoints
     {
         succeeded = r.Succeeded.Select(s => new { taskId = s.TaskId, status = s.Status }),
         failed = r.Failed.Select(f => new { taskId = f.TaskId, code = f.Code, message = f.Message })
-    };
-
-    private static object ToTicketEntityDto(DentalLab.Domain.Cases.SupportTicket t) => new
-    {
-        ticketId = t.TicketId,
-        caseId = t.CaseId,
-        clinicId = t.ClinicId,
-        category = t.Category.ToString(),
-        priority = t.Priority.ToString(),
-        title = t.Title,
-        status = t.Status.ToString(),
-        ownerMembershipId = t.OwnerMembershipId,
-        dueDate = t.DueDate,
-        createdAtUtc = t.CreatedAtUtc,
-        firstResponseAtUtc = t.FirstResponseAtUtc,
-        resolvedAtUtc = t.ResolvedAtUtc,
-        closedAtUtc = t.ClosedAtUtc
     };
 
     private static object ToTicketDto(TicketDetails d) => new

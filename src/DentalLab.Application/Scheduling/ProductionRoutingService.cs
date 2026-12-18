@@ -271,8 +271,16 @@ public sealed class ProductionRoutingService(
                 return Result<AppliedRoutingView>.Fail(Errors.Conflict(
                     $"Case already has routing snapshot {existing.RoutingCode} v{existing.VersionNumber}; routing snapshots are immutable."));
             var details = await store.ListTaskPlanningDetailsForCaseAsync(ctx.OrgId, caseId, ct);
+            // Replays return the same deterministic order as the first apply: the
+            // immutable snapshot captured the operation order, and every task row
+            // was created with the same CreatedAtUtc tick, so ordering by that
+            // timestamp + random TaskId reshuffled the list.
+            var operationOrder = SnapshotOperationOrder(existing.SnapshotJson);
             var ids = details.Where(d => d.RoutingVersionId == version.VersionId)
-                .OrderBy(d => d.CreatedAtUtc).ThenBy(d => d.TaskId).Select(d => d.TaskId).ToList();
+                .OrderBy(d => OperationIndexOf(operationOrder, d.OperationKey))
+                .ThenBy(d => d.OperationKey ?? string.Empty, StringComparer.Ordinal)
+                .ThenBy(d => d.TaskId)
+                .Select(d => d.TaskId).ToList();
             return Result<AppliedRoutingView>.Ok(new AppliedRoutingView(
                 existing.SnapshotId, caseId, existing.RoutingId, existing.RoutingVersionId,
                 existing.RoutingCode, existing.RoutingName, existing.ProductCategory,
@@ -521,6 +529,44 @@ public sealed class ProductionRoutingService(
     {
         try { return JsonSerializer.Deserialize<List<RoutingOperationDefinition>>(json, Json) ?? []; }
         catch (JsonException) { return []; }
+    }
+
+    private static IReadOnlyList<string> SnapshotOperationOrder(string? snapshotJson)
+    {
+        if (string.IsNullOrWhiteSpace(snapshotJson)) return [];
+        try
+        {
+            using var doc = JsonDocument.Parse(snapshotJson);
+            foreach (var prop in doc.RootElement.EnumerateObject())
+            {
+                if (!string.Equals(prop.Name, "operations", StringComparison.OrdinalIgnoreCase)
+                    || prop.Value.ValueKind != JsonValueKind.Array) continue;
+                var keys = new List<string>();
+                foreach (var item in prop.Value.EnumerateArray())
+                {
+                    if (item.ValueKind != JsonValueKind.Object) continue;
+                    foreach (var field in item.EnumerateObject())
+                    {
+                        if (!string.Equals(field.Name, "key", StringComparison.OrdinalIgnoreCase)
+                            || field.Value.ValueKind != JsonValueKind.String) continue;
+                        var value = field.Value.GetString();
+                        if (!string.IsNullOrWhiteSpace(value)) keys.Add(value);
+                        break;
+                    }
+                }
+                return keys;
+            }
+        }
+        catch (JsonException) { }
+        return [];
+    }
+
+    private static int OperationIndexOf(IReadOnlyList<string> order, string? operationKey)
+    {
+        if (string.IsNullOrWhiteSpace(operationKey)) return int.MaxValue;
+        for (var i = 0; i < order.Count; i++)
+            if (string.Equals(order[i], operationKey, StringComparison.OrdinalIgnoreCase)) return i;
+        return int.MaxValue;
     }
 
     private static RoutingSummaryView ToSummary(ProductionRouting r, IReadOnlyList<ProductionRoutingVersion> versions)

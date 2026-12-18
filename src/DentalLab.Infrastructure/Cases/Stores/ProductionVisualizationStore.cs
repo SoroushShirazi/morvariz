@@ -14,6 +14,7 @@ using DentalLab.Domain.Quality;
 using DentalLab.Infrastructure.Identity;
 using DentalLab.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using DentalLab.Application.Cases.Ports;
 using DomainEquipment = DentalLab.Domain.Equipment.Equipment;
 
 namespace DentalLab.Infrastructure.Cases.Stores;

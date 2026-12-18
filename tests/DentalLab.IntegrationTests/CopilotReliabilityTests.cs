@@ -40,7 +40,10 @@ public sealed class CopilotReliabilityTests : IClassFixture<TestDatabase>
                 ProviderMode.Timeout => Task.FromException<AiCompletionResponse>(
                     new TaskCanceledException("synthetic provider deadline")),
                 _ => Task.FromResult(new AiCompletionResponse(
-                    "Grounded wording only.", Name, Model, 120, 22, false)),
+                    // Must pass the entailment gate: every content token of the
+                    // composed answer has to be supported by the deterministic draft,
+                    // verified facts or source labels (see CopilotCompositionGuard).
+                    "Case status is Draft with priority Normal.", Name, Model, 120, 22, false)),
             };
         }
     }
@@ -293,7 +296,7 @@ public sealed class CopilotReliabilityTests : IClassFixture<TestDatabase>
         var body = await response.Content.ReadFromJsonAsync<JsonElement>();
         var answer = body.GetProperty("answer").GetString() ?? string.Empty;
         Assert.False(string.IsNullOrWhiteSpace(answer));
-        Assert.DoesNotContain("Grounded wording only.", answer);
+        Assert.DoesNotContain("Case status is Draft with priority Normal.", answer);
         Assert.Equal(0, factory.Provider.Calls);
     }
 
@@ -308,7 +311,7 @@ public sealed class CopilotReliabilityTests : IClassFixture<TestDatabase>
         var raw = await response.Content.ReadAsStringAsync();
         Assert.True(response.StatusCode == HttpStatusCode.OK, $"{(int)response.StatusCode}: {raw}");
         var doc = JsonDocument.Parse(raw).RootElement;
-        Assert.Equal("Grounded wording only.", doc.GetProperty("answer").GetString());
+        Assert.Equal("Case status is Draft with priority Normal.", doc.GetProperty("answer").GetString());
         Assert.Equal("openai-compatible", doc.GetProperty("engine").GetProperty("provider").GetString());
         var sources = doc.GetProperty("sources").EnumerateArray().ToList();
         Assert.NotEmpty(sources);

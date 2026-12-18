@@ -17,6 +17,7 @@ using DentalLab.Domain.Licensing;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
+using DentalLab.Application.Licensing.Ports;
 
 namespace DentalLab.IntegrationTests;
 

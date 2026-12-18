@@ -5,6 +5,7 @@ using DentalLab.Domain.Identity;
 using DentalLab.Domain.Organization;
 using DentalLab.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using DentalLab.Application.OrgStructure.Ports;
 
 namespace DentalLab.Infrastructure.OrgStructure;
 

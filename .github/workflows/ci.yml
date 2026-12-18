@@ -145,6 +145,10 @@ jobs:
             *) echo "::error::Refusing to run: TEST_DB_NAME is not a dedicated CI database."; exit 1 ;;
           esac
 
+      - name: Install Linux PDF rendering dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libfontconfig1 fonts-dejavu-core
       - name: Integration tests
         run: >
           dotnet test tests/DentalLab.IntegrationTests/DentalLab.IntegrationTests.csproj

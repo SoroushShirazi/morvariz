@@ -120,8 +120,8 @@ public sealed class WorkflowChecklistGateTests : IClassFixture<TestDatabase>
     }
 
     /// <summary>Start → Task(with a required checklist item) → End. The checklist
-    /// lives on the start stage because that is the task the instance activates
-    /// first, which is exactly the dialog QA opened.</summary>
+    /// lives on the Task stage that the instance activates first (the Start stage is
+    /// an automatic entry point, never a task), which is exactly the dialog QA opened.</summary>
     private static async Task<Guid> CreateChecklistWorkflowAsync(ServiceProvider root, MembershipContext ctx)
     {
         Guid defId;
@@ -133,9 +133,9 @@ public sealed class WorkflowChecklistGateTests : IClassFixture<TestDatabase>
         {
             Ok(await scope.ServiceProvider.GetRequiredService<WorkflowEngineService>().UpdateDraftAsync(
                 ctx, defId, new WorkflowDraftInput("Checklist gate", [
-                    new WorkflowStageInput("start", "Start", "Start", 0,
+                    new WorkflowStageInput("start", "Start", "Start", 0),
+                    new WorkflowStageInput("process", "Process", "Task", 1,
                         Checklist: [new WorkflowChecklistItemInput(RequiredKey, "QA check one", true)]),
-                    new WorkflowStageInput("process", "Process", "Task", 1),
                     new WorkflowStageInput("end", "End", "End", 2),
                 ], [
                     new WorkflowTransitionInput("start", "process", "Complete", "Start", SortOrder: 0),

@@ -13,7 +13,6 @@ using DentalLab.Application.Saas.Ports;
 using DentalLab.Domain.Common;
 using DentalLab.Domain.Organization;
 using DentalLab.Domain.Saas;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
 namespace DentalLab.Application.Saas;
@@ -49,7 +48,7 @@ public sealed class SaasBillingService(
     IUnitOfWork uow,
     IClock clock,
     IOptions<SaasBillingOptions> options,
-    IServiceScopeFactory scopes)
+    ISaasBillingScopeRunner scopeRunner)
 {
     public const int HistoryCap = 100;
 
@@ -148,7 +147,7 @@ public sealed class SaasBillingService(
         string rawBody, string? signature, CancellationToken ct = default)
         => ProcessWebhookAsync(rawBody, signature, 1, ct);
 
-    private async Task<Result> ProcessWebhookAsync(
+    public async Task<Result> ProcessWebhookAsync(
         string rawBody, string? signature, int contentionBudget, CancellationToken ct)
     {
         var verified = await provider.VerifyAndParseAsync(rawBody, signature, ct);
@@ -166,7 +165,7 @@ public sealed class SaasBillingService(
             case WebhookOutcome.Handled:
                 return Result.Ok();
             case WebhookOutcome.DispatchFailed:
-                await PersistFailureAsync(incoming, rawBody, dispatchError!, ct);
+                await scopeRunner.PersistFailureInFreshScopeAsync(incoming, rawBody, dispatchError?.Message, ct);
                 return Result.Fail(Errors.DependencyUnavailable("billing event processing"));
             default:
             {
@@ -176,9 +175,8 @@ public sealed class SaasBillingService(
                 // scope so the retry observes the winner's committed row
                 // (fresh tracker, and the re-read blocks on the winner's
                 // locks until it commits).
-                using var contentionScope = scopes.CreateScope();
-                return await contentionScope.ServiceProvider.GetRequiredService<SaasBillingService>()
-                    .ProcessWebhookAsync(rawBody, signature, contentionBudget - 1, ct);
+                return await scopeRunner.RetryWebhookInFreshScopeAsync(
+                    rawBody, signature, contentionBudget - 1, ct);
             }
         }
     }
@@ -261,23 +259,25 @@ public sealed class SaasBillingService(
         }
     }
 
-    private async Task PersistFailureAsync(
-        BillingWebhookEvent incoming, string rawBody, Exception ex, CancellationToken ct)
+    /// <summary>Writes the Failed inbox marker on this instance's (fresh-scope)
+    /// stores and unit of work. Invoked by ISaasBillingScopeRunner after the claim
+    /// transaction rolled back; best-effort by design.</summary>
+    public async Task PersistFailureAsync(
+        BillingWebhookEvent incoming, string rawBody, string? failureMessage, CancellationToken ct = default)
     {
         try
         {
-            using var scope = scopes.CreateScope();
-            var failureEvents = scope.ServiceProvider.GetRequiredService<ISaasBillingEventStore>();
-            var failureUow = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
             var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
                 System.Text.Encoding.UTF8.GetBytes(rawBody))).ToLowerInvariant();
-            var message = ex.Message ?? "billing event processing failed.";
+            var message = string.IsNullOrWhiteSpace(failureMessage)
+                ? "billing event processing failed."
+                : failureMessage;
             if (message.Length > 1000) message = message[..1000];
             var now = clock.UtcNow;
-            var failed = await failureEvents.GetAsync(provider.Key, incoming.ProviderEventId, ct);
+            var failed = await events.GetAsync(provider.Key, incoming.ProviderEventId, ct);
             if (failed is null)
             {
-                await failureEvents.AddAsync(new SaasBillingEvent
+                await events.AddAsync(new SaasBillingEvent
                 {
                     EventId = Guid.NewGuid(),
                     Provider = provider.Key,
@@ -297,9 +297,9 @@ public sealed class SaasBillingService(
                 failed.Status = SaasBillingEventStatus.Failed;
                 failed.Error = message;
                 failed.ProcessedAtUtc = now;
-                await failureEvents.UpdateAsync(failed, ct);
+                await events.UpdateAsync(failed, ct);
             }
-            await failureUow.SaveChangesAsync(ct);
+            await uow.SaveChangesAsync(ct);
         }
         catch (Exception) { /* failure marker is best-effort; the original error stands */ }
     }

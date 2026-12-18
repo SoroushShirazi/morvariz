@@ -434,16 +434,33 @@ public sealed class InventoryService(
         }
         var itemRows = (await items.SearchAsync(ctx.OrgId, null, null, null, 1, 200, ct)).Items
             .Where(i => !itemId.HasValue || i.ItemId == itemId.Value).ToList();
-        var locationRows = await locations.ListAsync(ctx.OrgId, true, ct);
+        var locationRows = (await locations.ListAsync(ctx.OrgId, true, ct))
+            .Where(l => !locationId.HasValue || l.LocationId == locationId.Value).ToList();
         var result = new List<StockBalanceDetails>();
+        if (itemRows.Count == 0 || locationRows.Count == 0)
+            return Result<IReadOnlyList<StockBalanceDetails>>.Ok(result);
+
+        // Batched projections: three grouped reads regardless of page size (the
+        // previous per-cell loop was 5 commands per item×location cell).
+        var itemIds = itemRows.Select(i => i.ItemId).ToList();
+        var locationIds = locationRows.Select(l => l.LocationId).ToList();
+        var today = DateOnly.FromDateTime(clock.UtcNow.UtcDateTime);
+        var onHandByCell = await movements.OnHandByCellAsync(ctx.OrgId, itemIds, locationIds, ct);
+        var reservedByCell = await reservations.ReservedTotalByCellAsync(ctx.OrgId, itemIds, locationIds, ct);
+        var requiresExpiryByItem = itemRows.ToDictionary(i => i.ItemId, i => i.RequiresExpiry);
+        var ineligibleByCell = await movements.IneligibleOnHandByCellAsync(
+            ctx.OrgId, itemIds, locationIds, requiresExpiryByItem, today, ct);
+
         foreach (var item in itemRows)
         {
-            foreach (var location in locationRows.Where(l => !locationId.HasValue || l.LocationId == locationId.Value))
+            foreach (var location in locationRows)
             {
-                var onHand = await movements.OnHandAsync(ctx.OrgId, item.ItemId, location.LocationId, ct);
-                var reserved = await reservations.ReservedTotalAsync(ctx.OrgId, item.ItemId, location.LocationId, ct);
+                var key = (item.ItemId, location.LocationId);
+                var onHand = onHandByCell.GetValueOrDefault(key);
+                var reserved = reservedByCell.GetValueOrDefault(key);
                 if (onHand == 0 && reserved == 0) continue;
-                var available = await AvailableAsync(ctx.OrgId, item, location, ct);
+                var blocked = location.IsQuarantine ? onHand : ineligibleByCell.GetValueOrDefault(key);
+                var available = Math.Max(0m, onHand - reserved - blocked);
                 result.Add(new StockBalanceDetails(item.ItemId, item.Sku, item.Name, item.Unit,
                     location.LocationId, location.Name, onHand, reserved, available,
                     item.ReorderThreshold.HasValue && available < item.ReorderThreshold.Value));

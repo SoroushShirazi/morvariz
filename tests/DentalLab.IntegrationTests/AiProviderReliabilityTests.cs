@@ -461,6 +461,21 @@ public sealed class AiProviderReliabilityTests
                 [], [], ["base limitation"], [], null));
     }
 
+    /// <summary>Non-meta intent with a citable source: the only path where the model
+    /// is allowed to compose (meta answers never call it, and composition requires
+    /// at least one verified source).</summary>
+    private sealed class CaseSearchStub : ICopilotTool
+    {
+        public string Intent => CopilotIntent.CaseSearch;
+        public string Permission => "cases.read";
+        public Task<CopilotToolResult> ExecuteAsync(MembershipContext ctx, CopilotToolRequest request, CancellationToken ct = default) =>
+            Task.FromResult(new CopilotToolResult(
+                Intent, "Case search", "Template answer from verified records.",
+                [new CopilotFact("status", "Status", "Draft")],
+                [new CopilotSource("case", Guid.NewGuid().ToString(), "Case demo", $"/org/{ctx.OrgId}/cases")],
+                [], [], null));
+    }
+
     private sealed class UnknownStub : ICopilotTool
     {
         public string Intent => CopilotIntent.Unknown;
@@ -514,12 +529,12 @@ public sealed class AiProviderReliabilityTests
     }
 
     [Fact]
-    public async Task Copilot_ProviderFailure_KeepsTemplate_AddsVisibleNotice_AndReleasesHold()
+    public async Task Copilot_ProviderFailure_ReturnsTypedFailure_NotStaleTemplate()
     {
         var orgId = Guid.NewGuid();
         var audit = new CaptureAudit();
         var ledger = new LedgerBudget();
-        var registry = new CopilotToolRegistry([new CapabilitiesStub(), new UnknownStub()]);
+        var registry = new CopilotToolRegistry([new CaseSearchStub(), new UnknownStub()]);
         var svc = new CopilotService(
             registry, null!, null!, new ThrowingProvider("provider-timeout"), audit,
             new NoopUow(), new FakeClock(DateTimeOffset.UtcNow),
@@ -527,20 +542,17 @@ public sealed class AiProviderReliabilityTests
         var ctx = new MembershipContext(Guid.NewGuid(), Guid.NewGuid(), orgId, null, false, ["ai.read"], 1);
 
         var result = await svc.AskAsync(ctx,
-            new CopilotAskRequest("What can you do?", "en", null, null, ConsentExternal: true));
+            new CopilotAskRequest("Status of this case", "en", null, null, ConsentExternal: true));
 
-        Assert.True(result.IsSuccess, result.Error?.ToString());
-        Assert.Equal("Template answer from verified records.", result.Value.Answer);
-        // Visible, not silent: the notice names the deterministic template.
-        Assert.Contains(result.Value.Limitations, l => l.Contains("deterministic template only"));
-        Assert.Contains("providerFailure=provider-timeout", audit.LastDetail);
+        // Current contract: a compose failure is fail-closed (typed error), never a
+        // successful reply that silently substitutes the deterministic draft.
+        Assert.True(result.IsFailure);
+        Assert.Equal("ai-provider-unavailable", result.Error!.Code);
         Assert.Equal(1, ledger.Reserves);
-        Assert.Equal(1, ledger.Releases);
-        var grounded = new AiGroundedAnswer(
-            result.Value.Intent, result.Value.Answer, [], result.Value.Limitations.ToList(),
-            null, null, result.Value.DataAsOfUtc, result.Value.GeneratedAtUtc,
-            result.Value.Engine.Provider, result.Value.Engine.Model);
-        Assert.Null(AiOutputValidator.Validate(grounded));
+        // The hold is bounded by TTL; the failure path neither releases it nor writes
+        // a success audit row claiming a fallback answer was shown.
+        Assert.Equal(0, ledger.Releases);
+        Assert.Equal("", audit.LastDetail);
     }
 
     [Fact]
@@ -550,7 +562,7 @@ public sealed class AiProviderReliabilityTests
         var audit = new CaptureAudit();
         var ledger = new LedgerBudget();
         var provider = new BlockingProvider();
-        var registry = new CopilotToolRegistry([new CapabilitiesStub(), new UnknownStub()]);
+        var registry = new CopilotToolRegistry([new CaseSearchStub(), new UnknownStub()]);
         var svc = new CopilotService(
             registry, null!, null!, provider, audit,
             new NoopUow(), new FakeClock(DateTimeOffset.UtcNow),
@@ -559,7 +571,7 @@ public sealed class AiProviderReliabilityTests
         using var cts = new CancellationTokenSource();
 
         var ask = svc.AskAsync(ctx,
-            new CopilotAskRequest("What can you do?", "en", null, null, ConsentExternal: true), cts.Token);
+            new CopilotAskRequest("Status of this case", "en", null, null, ConsentExternal: true), cts.Token);
         await provider.Started.Task.WaitAsync(TimeSpan.FromSeconds(2));
         await cts.CancelAsync();
 

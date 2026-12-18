@@ -11,6 +11,8 @@ using DentalLab.Application.Workflows.Engine;
 using DentalLab.Domain.Common;
 using DentalLab.Domain.Identity;
 using DentalLab.Domain.Organization;
+using DentalLab.Application.OrgStructure.Ports;
+using DentalLab.Application.Workflows.Engine.Ports;
 
 namespace DentalLab.Application.Onboarding;
 

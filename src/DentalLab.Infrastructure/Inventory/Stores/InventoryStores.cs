@@ -157,6 +157,24 @@ public sealed class StockMovementStore(OperationsDbContext db) : IStockMovementS
             .SumAsync(m => (decimal?)m.Quantity, ct)
             .ContinueWith(t => t.Result ?? 0m, ct);
 
+    public async Task<Dictionary<(Guid ItemId, Guid LocationId), decimal>> OnHandByCellAsync(
+        Guid orgId, IReadOnlyCollection<Guid> itemIds, IReadOnlyCollection<Guid> locationIds,
+        CancellationToken ct = default)
+    {
+        var cells = new Dictionary<(Guid ItemId, Guid LocationId), decimal>();
+        if (itemIds.Count == 0 || locationIds.Count == 0) return cells;
+        var ids = itemIds.ToArray();
+        var locs = locationIds.ToArray();
+        var rows = await db.StockMovements.IgnoreQueryFilters().AsNoTracking()
+            .Where(m => m.OrgId == orgId && ids.Contains(m.ItemId) && m.LocationId != null
+                && locs.Contains(m.LocationId.Value) && OnHandTypes.Contains(m.Type))
+            .GroupBy(m => new { m.ItemId, m.LocationId })
+            .Select(g => new { g.Key.ItemId, LocationId = g.Key.LocationId!.Value, Quantity = g.Sum(x => x.Quantity) })
+            .ToListAsync(ct);
+        foreach (var row in rows) cells[(row.ItemId, row.LocationId)] = row.Quantity;
+        return cells;
+    }
+
     public Task<decimal> OnHandByLotAsync(Guid orgId, Guid lotId, Guid? locationId = null,
         CancellationToken ct = default) =>
         db.StockMovements.IgnoreQueryFilters().AsNoTracking()
@@ -204,6 +222,59 @@ public sealed class StockMovementStore(OperationsDbContext db) : IStockMovementS
             if (ineligible) blocked += row.Quantity;
         }
         return blocked;
+    }
+
+    public async Task<Dictionary<(Guid ItemId, Guid LocationId), decimal>> IneligibleOnHandByCellAsync(
+        Guid orgId, IReadOnlyCollection<Guid> itemIds, IReadOnlyCollection<Guid> locationIds,
+        IReadOnlyDictionary<Guid, bool> requiresExpiryByItem, DateOnly today,
+        CancellationToken ct = default)
+    {
+        var result = new Dictionary<(Guid ItemId, Guid LocationId), decimal>();
+        if (itemIds.Count == 0 || locationIds.Count == 0) return result;
+        var ids = itemIds.ToArray();
+        var locs = locationIds.ToArray();
+        var rows = (await db.StockMovements.IgnoreQueryFilters().AsNoTracking()
+            .Where(m => m.OrgId == orgId && ids.Contains(m.ItemId) && m.LocationId != null
+                && locs.Contains(m.LocationId.Value) && m.LotId != null && OnHandTypes.Contains(m.Type))
+            .GroupBy(m => new { m.ItemId, m.LocationId, m.LotId })
+            .Select(g => new
+            {
+                g.Key.ItemId,
+                LocationId = g.Key.LocationId!.Value,
+                LotId = g.Key.LotId!.Value,
+                Quantity = g.Sum(x => x.Quantity)
+            })
+            .ToListAsync(ct))
+            .Where(r => r.Quantity > 0)
+            .ToList();
+        if (rows.Count == 0) return result;
+
+        var lotIds = rows.Select(r => r.LotId).Distinct().ToList();
+        var lots = await db.InventoryLots.IgnoreQueryFilters().AsNoTracking()
+            .Where(l => l.OrgId == orgId && lotIds.Contains(l.LotId))
+            .Select(l => new { l.LotId, l.Status, l.ExpiryDate })
+            .ToDictionaryAsync(l => l.LotId, ct);
+        var heldSet = (await db.QualityHolds.IgnoreQueryFilters().AsNoTracking()
+                .Where(h => h.OrgId == orgId && h.ScopeKind == HoldScopeKind.InventoryLot
+                    && h.Status == QualityHoldStatus.Active && lotIds.Contains(h.ScopeId))
+                .Select(h => h.ScopeId)
+                .Distinct()
+                .ToListAsync(ct))
+            .ToHashSet();
+
+        foreach (var row in rows)
+        {
+            if (!lots.TryGetValue(row.LotId, out var lot)) continue;
+            var requiresExpiry = requiresExpiryByItem.TryGetValue(row.ItemId, out var re) && re;
+            var ineligible = lot.Status != InventoryLotStatus.Accepted
+                || (lot.ExpiryDate.HasValue && lot.ExpiryDate.Value < today)
+                || (requiresExpiry && !lot.ExpiryDate.HasValue)
+                || heldSet.Contains(row.LotId);
+            if (!ineligible) continue;
+            var key = (row.ItemId, row.LocationId);
+            result[key] = result.GetValueOrDefault(key) + row.Quantity;
+        }
+        return result;
     }
 
     public async Task<List<LotLocationQuantity>> LotQuantitiesAsync(Guid orgId, Guid? itemId,
@@ -283,6 +354,24 @@ public sealed class ReservationStore(OperationsDbContext db) : IReservationStore
                 && r.Status == ReservationStatus.Active)
             .SumAsync(r => (decimal?)r.RemainingQty, ct)
             .ContinueWith(t => t.Result ?? 0m, ct);
+
+    public async Task<Dictionary<(Guid ItemId, Guid LocationId), decimal>> ReservedTotalByCellAsync(
+        Guid orgId, IReadOnlyCollection<Guid> itemIds, IReadOnlyCollection<Guid> locationIds,
+        CancellationToken ct = default)
+    {
+        var cells = new Dictionary<(Guid ItemId, Guid LocationId), decimal>();
+        if (itemIds.Count == 0 || locationIds.Count == 0) return cells;
+        var ids = itemIds.ToArray();
+        var locs = locationIds.ToArray();
+        var rows = await db.Reservations.IgnoreQueryFilters().AsNoTracking()
+            .Where(r => r.OrgId == orgId && ids.Contains(r.ItemId) && locs.Contains(r.LocationId)
+                && r.Status == ReservationStatus.Active)
+            .GroupBy(r => new { r.ItemId, r.LocationId })
+            .Select(g => new { g.Key.ItemId, g.Key.LocationId, Quantity = g.Sum(x => x.RemainingQty) })
+            .ToListAsync(ct);
+        foreach (var row in rows) cells[(row.ItemId, row.LocationId)] = row.Quantity;
+        return cells;
+    }
 
     public Task<decimal> ReservedTotalForLotAsync(Guid orgId, Guid itemId, Guid locationId, Guid lotId,
         CancellationToken ct = default) =>

@@ -48,6 +48,11 @@ public interface IStockMovementStore
         Guid? caseId, Guid? taskId, string? type, CancellationToken ct = default,
         Guid? reservationId = null);
     Task<decimal> OnHandAsync(Guid orgId, Guid itemId, Guid locationId, CancellationToken ct = default);
+    /// <summary>Batched on-hand per (item, location) for list screens: one grouped
+    /// query instead of one per cell.</summary>
+    Task<Dictionary<(Guid ItemId, Guid LocationId), decimal>> OnHandByCellAsync(
+        Guid orgId, IReadOnlyCollection<Guid> itemIds, IReadOnlyCollection<Guid> locationIds,
+        CancellationToken ct = default);
     Task<decimal> OnHandByLotAsync(Guid orgId, Guid lotId, Guid? locationId = null,
         CancellationToken ct = default);
     /// <summary>On-hand quantity parked in lots that cannot be issued: not Accepted,
@@ -55,6 +60,12 @@ public interface IStockMovementStore
     /// Availability projections subtract this so quarantined stock is never offered.</summary>
     Task<decimal> IneligibleOnHandAsync(Guid orgId, Guid itemId, Guid locationId, DateOnly today,
         bool requiresExpiry, CancellationToken ct = default);
+    /// <summary>Batched ineligible on-hand per (item, location) with the same lot and
+    /// quality-hold rules as IneligibleOnHandAsync, in a fixed number of queries.</summary>
+    Task<Dictionary<(Guid ItemId, Guid LocationId), decimal>> IneligibleOnHandByCellAsync(
+        Guid orgId, IReadOnlyCollection<Guid> itemIds, IReadOnlyCollection<Guid> locationIds,
+        IReadOnlyDictionary<Guid, bool> requiresExpiryByItem, DateOnly today,
+        CancellationToken ct = default);
     Task<List<LotLocationQuantity>> LotQuantitiesAsync(Guid orgId, Guid? itemId, Guid? lotId,
         CancellationToken ct = default);
     /// <summary>Physical ledger quantities at one location, grouped by item/lot.
@@ -74,6 +85,10 @@ public interface IReservationStore
     Task<ReservationPage> SearchAsync(Guid orgId, Guid? itemId, Guid? caseId, Guid? taskId,
         string? status, int page, int pageSize, CancellationToken ct = default);
     Task<decimal> ReservedTotalAsync(Guid orgId, Guid itemId, Guid locationId, CancellationToken ct = default);
+    /// <summary>Batched active reservation totals per (item, location).</summary>
+    Task<Dictionary<(Guid ItemId, Guid LocationId), decimal>> ReservedTotalByCellAsync(
+        Guid orgId, IReadOnlyCollection<Guid> itemIds, IReadOnlyCollection<Guid> locationIds,
+        CancellationToken ct = default);
     Task<decimal> ReservedTotalForLotAsync(Guid orgId, Guid itemId, Guid locationId, Guid lotId,
         CancellationToken ct = default);
     Task<List<Reservation>> ListActiveForLotAsync(Guid orgId, Guid lotId, int cap,

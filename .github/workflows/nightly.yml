@@ -77,6 +77,10 @@ jobs:
       - name: Build integration test project
         run: dotnet build tests/DentalLab.IntegrationTests/DentalLab.IntegrationTests.csproj --configuration Release --no-restore
 
+      - name: Install Linux PDF rendering dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libfontconfig1 fonts-dejavu-core
       - name: Integration tests
         run: >
           dotnet test tests/DentalLab.IntegrationTests/DentalLab.IntegrationTests.csproj

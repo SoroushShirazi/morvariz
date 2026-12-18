@@ -4,6 +4,7 @@
 using System.Security.Cryptography;
 using DentalLab.Application.Files;
 using Microsoft.Extensions.DependencyInjection;
+using DentalLab.Application.Files.Ports;
 
 namespace DentalLab.IntegrationTests;
 

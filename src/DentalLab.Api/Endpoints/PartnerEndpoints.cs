@@ -244,7 +244,8 @@ public static class PartnerV1Endpoints
             .RequireRateLimiting(RateLimitPolicies.Partner);
 
         static async Task<(PartnerContext? Ctx, IResult? Fail)> Partner(
-            HttpContext http, IPartnerStore partners, IPartnerCredentialStore credentials, string scope)
+            HttpContext http, IPartnerStore partners, IPartnerCredentialStore credentials,
+            PartnerCredentialService credentialService, IIntegrationActivityLog activityLog, string scope)
         {
             http.Request.Headers.TryGetValue(PartnerAuth.HeaderName, out var values);
             var (outcome, resolved) = await PartnerAuth.ResolveWithIdentityAsync(
@@ -257,7 +258,7 @@ public static class PartnerV1Endpoints
                 if (resolved is not null)
                 {
                     var deniedScope = outcome.Error!.Message.Contains("Scope", StringComparison.Ordinal);
-                    await IntegrationActivityService.LogAsync(http.RequestServices,
+                    await activityLog.LogAsync(
                         resolved.OrgId, resolved.PartnerId,
                         deniedScope ? IntegrationActivityKinds.ScopeDenied : IntegrationActivityKinds.AuthFailure,
                         http.Request.Path.Value, http.Request.Method, "denied", StatusCodes.Status403Forbidden,
@@ -268,16 +269,16 @@ public static class PartnerV1Endpoints
                     CorrelationIdMiddleware.GetCorrelationId(http), http));
             }
             // Best-effort last-used tracking; never fails the request.
-            await http.RequestServices.GetRequiredService<PartnerCredentialService>()
-                .TouchAsync(outcome.Value!.CredentialId, http.RequestAborted);
+            await credentialService.TouchAsync(outcome.Value!.CredentialId, http.RequestAborted);
             return (outcome.Value, null);
         }
 
         v1.MapGet("/clinics", async (
                 HttpContext http, IPartnerStore partners, IPartnerCredentialStore credentials,
+                PartnerCredentialService credentialService, IIntegrationActivityLog activityLog,
                 PartnerApiService api, CancellationToken ct) =>
             {
-                var (pctx, fail) = await Partner(http, partners, credentials, Domain.Integration.PartnerScopes.CasesRead);
+                var (pctx, fail) = await Partner(http, partners, credentials, credentialService, activityLog, Domain.Integration.PartnerScopes.CasesRead);
                 if (fail is not null || pctx is null) return fail!;
                 var outcome = await api.ListClinicsAsync(pctx, ct);
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Problem(outcome.Error!, http);
@@ -285,9 +286,10 @@ public static class PartnerV1Endpoints
 
         v1.MapGet("/cases", async (
                 HttpContext http, IPartnerStore partners, IPartnerCredentialStore credentials,
+                PartnerCredentialService credentialService, IIntegrationActivityLog activityLog,
                 PartnerApiService api, Guid clinicId, string? status = null, int page = 1, CancellationToken ct = default) =>
             {
-                var (pctx, fail) = await Partner(http, partners, credentials, Domain.Integration.PartnerScopes.CasesRead);
+                var (pctx, fail) = await Partner(http, partners, credentials, credentialService, activityLog, Domain.Integration.PartnerScopes.CasesRead);
                 if (fail is not null || pctx is null) return fail!;
                 var outcome = await api.ListCasesAsync(pctx, clinicId, status, page, ct);
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Problem(outcome.Error!, http);
@@ -295,9 +297,10 @@ public static class PartnerV1Endpoints
 
         v1.MapGet("/cases/{caseNumber}", async (
                 string caseNumber, HttpContext http, IPartnerStore partners, IPartnerCredentialStore credentials,
+                PartnerCredentialService credentialService, IIntegrationActivityLog activityLog,
                 PartnerApiService api, CancellationToken ct) =>
             {
-                var (pctx, fail) = await Partner(http, partners, credentials, Domain.Integration.PartnerScopes.CasesRead);
+                var (pctx, fail) = await Partner(http, partners, credentials, credentialService, activityLog, Domain.Integration.PartnerScopes.CasesRead);
                 if (fail is not null || pctx is null) return fail!;
                 var outcome = await api.GetCaseAsync(pctx, caseNumber, ct);
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Problem(outcome.Error!, http);
@@ -305,9 +308,10 @@ public static class PartnerV1Endpoints
 
         v1.MapGet("/handoffs", async (
                 HttpContext http, IPartnerStore partners, IPartnerCredentialStore credentials,
+                PartnerCredentialService credentialService, IIntegrationActivityLog activityLog,
                 PartnerApiService api, string caseNumber, CancellationToken ct) =>
             {
-                var (pctx, fail) = await Partner(http, partners, credentials, Domain.Integration.PartnerScopes.HandoffsRead);
+                var (pctx, fail) = await Partner(http, partners, credentials, credentialService, activityLog, Domain.Integration.PartnerScopes.HandoffsRead);
                 if (fail is not null || pctx is null) return fail!;
                 var outcome = await api.GetHandoffAsync(pctx, caseNumber, ct);
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Problem(outcome.Error!, http);
@@ -315,9 +319,10 @@ public static class PartnerV1Endpoints
 
         v1.MapGet("/shipments/{shipmentNumber}", async (
                 string shipmentNumber, HttpContext http, IPartnerStore partners, IPartnerCredentialStore credentials,
+                PartnerCredentialService credentialService, IIntegrationActivityLog activityLog,
                 PartnerApiService api, CancellationToken ct) =>
             {
-                var (pctx, fail) = await Partner(http, partners, credentials, Domain.Integration.PartnerScopes.ShipmentsRead);
+                var (pctx, fail) = await Partner(http, partners, credentials, credentialService, activityLog, Domain.Integration.PartnerScopes.ShipmentsRead);
                 if (fail is not null || pctx is null) return fail!;
                 var outcome = await api.GetShipmentAsync(pctx, shipmentNumber, ct);
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Problem(outcome.Error!, http);
@@ -325,9 +330,10 @@ public static class PartnerV1Endpoints
 
         v1.MapGet("/catalog/items", async (
                 HttpContext http, IPartnerStore partners, IPartnerCredentialStore credentials,
+                PartnerCredentialService credentialService, IIntegrationActivityLog activityLog,
                 PartnerApiService api, CancellationToken ct) =>
             {
-                var (pctx, fail) = await Partner(http, partners, credentials, Domain.Integration.PartnerScopes.CatalogRead);
+                var (pctx, fail) = await Partner(http, partners, credentials, credentialService, activityLog, Domain.Integration.PartnerScopes.CatalogRead);
                 if (fail is not null || pctx is null) return fail!;
                 var outcome = await api.ListCatalogAsync(pctx, ct);
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Problem(outcome.Error!, http);
@@ -335,9 +341,10 @@ public static class PartnerV1Endpoints
 
         v1.MapGet("/invoices", async (
                 HttpContext http, IPartnerStore partners, IPartnerCredentialStore credentials,
+                PartnerCredentialService credentialService, IIntegrationActivityLog activityLog,
                 PartnerApiService api, Guid clinicId, CancellationToken ct) =>
             {
-                var (pctx, fail) = await Partner(http, partners, credentials, Domain.Integration.PartnerScopes.InvoicesRead);
+                var (pctx, fail) = await Partner(http, partners, credentials, credentialService, activityLog, Domain.Integration.PartnerScopes.InvoicesRead);
                 if (fail is not null || pctx is null) return fail!;
                 var outcome = await api.ListInvoicesAsync(pctx, clinicId, ct);
                 return outcome.IsSuccess ? Results.Ok(outcome.Value) : Problem(outcome.Error!, http);
@@ -345,7 +352,8 @@ public static class PartnerV1Endpoints
 
         v1.MapPost("/callbacks/shipment-tracking", async (
                 PartnerCallbackTrackingRequest dto, HttpContext http, IPartnerStore partners,
-                IPartnerCredentialStore credentials, CallbackService callbacks,
+                IPartnerCredentialStore credentials, PartnerCredentialService credentialService,
+                IIntegrationActivityLog activityLog, CallbackService callbacks,
                 DentalLab.Application.Identity.Ports.IMembershipStore memberships, CancellationToken ct) =>
             {
                 http.Request.Headers.TryGetValue(PartnerAuth.HeaderName, out var keyValues);
@@ -354,14 +362,13 @@ public static class PartnerV1Endpoints
                 if (outcome.IsFailure)
                 {
                     if (resolved is not null)
-                        await IntegrationActivityService.LogAsync(http.RequestServices,
+                        await activityLog.LogAsync(
                             resolved.OrgId, resolved.PartnerId, IntegrationActivityKinds.AuthFailure,
                             http.Request.Path.Value, http.Request.Method, "denied", StatusCodes.Status403Forbidden,
                             null, "auth-failed", CorrelationIdMiddleware.GetCorrelationId(http).ToString("N"), ct);
                     return ProblemFactory.ToResult(outcome.Error!, CorrelationIdMiddleware.GetCorrelationId(http), http);
                 }
-                await http.RequestServices.GetRequiredService<PartnerCredentialService>()
-                    .TouchAsync(outcome.Value!.CredentialId, ct);
+                await credentialService.TouchAsync(outcome.Value!.CredentialId, ct);
                 var result = await callbacks.RecordTrackingAsync(outcome.Value!, memberships,
                     dto.ShipmentNumber, dto.TrackingRef, dto.IdempotencyKey, ct);
                 return result.IsSuccess

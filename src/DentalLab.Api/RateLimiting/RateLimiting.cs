@@ -128,8 +128,8 @@ public static class RateLimitingSetup
                                         System.Text.Encoding.UTF8.GetBytes(candidate.KeyHash),
                                         System.Text.Encoding.UTF8.GetBytes(hash)))
                                 {
-                                    await DentalLab.Application.Integration.IntegrationActivityService.LogAsync(
-                                        http.RequestServices, candidate.OrgId, candidate.PartnerId,
+                                    await http.RequestServices.GetRequiredService<DentalLab.Application.Integration.Ports.IIntegrationActivityLog>().LogAsync(
+                                        candidate.OrgId, candidate.PartnerId,
                                         DentalLab.Domain.Integration.IntegrationActivityKinds.RateLimited,
                                         http.Request.Path.Value, http.Request.Method, "denied",
                                         StatusCodes.Status429TooManyRequests, null, "rate-limited",
