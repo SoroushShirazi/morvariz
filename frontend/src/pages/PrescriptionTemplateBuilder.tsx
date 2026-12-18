@@ -700,11 +700,11 @@ function CoreQuickAdd({
 function VersionHistoryPanel({
   orgId,
   templateId,
-  refreshToken,
+  versionsToken,
 }: {
   orgId: string;
   templateId: string;
-  refreshToken: number;
+  versionsToken: number;
 }) {
   const { t, lang } = useLang();
   const versions = useApi<PrescriptionTemplateVersionSummary[]>(
@@ -717,15 +717,15 @@ function VersionHistoryPanel({
   const [compareError, setCompareError] = useState<unknown>(null);
   const [viewedVersion, setViewedVersion] = useState<PrescriptionTemplateVersionDetail | null>(null);
   const [viewError, setViewError] = useState<unknown>(null);
-  const [token, setToken] = useState(refreshToken);
+  const [token, setToken] = useState(versionsToken);
 
   useEffect(() => {
-    if (refreshToken !== token) {
-      setToken(refreshToken);
+    if (versionsToken !== token) {
+      setToken(versionsToken);
       versions.refresh();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [refreshToken]);
+  }, [versionsToken]);
 
   useEffect(() => {
     const list = versions.data ?? [];
@@ -1855,7 +1855,7 @@ export function PrescriptionTemplateBuilderPage() {
             </Section>
           ) : null}
 
-          <VersionHistoryPanel orgId={orgId} templateId={templateId} refreshToken={versionsToken} />
+          <VersionHistoryPanel orgId={orgId} templateId={templateId} versionsToken={versionsToken} />
         </div>
 
         <div className="flex min-w-0 flex-col gap-4 xl:sticky xl:top-4 xl:self-start">

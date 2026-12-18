@@ -161,9 +161,11 @@ jobs:
           if (-not $localdb) {
             $roots = @("$env:ProgramFiles\Microsoft SQL Server", "${env:ProgramFiles(x86)}\Microsoft SQL Server") |
               Where-Object { $_ -and (Test-Path $_) }
-            $localdb = foreach ($root in $roots) {
+            # Windows PowerShell 7 rejects `foreach (...) { } | ...`; collect first.
+            $candidates = foreach ($root in $roots) {
               Get-ChildItem -Path $root -Recurse -Filter SqlLocalDB.exe -File -ErrorAction SilentlyContinue
-            } | Select-Object -First 1
+            }
+            $localdb = $candidates | Select-Object -First 1
           }
           if (-not $localdb) { throw 'SqlLocalDB.exe was not found on the runner.' }
           $localDbExe = if ($localdb.Source) { $localdb.Source } else { $localdb.FullName }
@@ -177,9 +179,10 @@ jobs:
           if (-not $sqlcmd) {
             $roots = @("$env:ProgramFiles\Microsoft SQL Server", "${env:ProgramFiles(x86)}\Microsoft SQL Server") |
               Where-Object { $_ -and (Test-Path $_) }
-            $sqlcmd = foreach ($root in $roots) {
+            $candidates = foreach ($root in $roots) {
               Get-ChildItem -Path $root -Recurse -Filter sqlcmd.exe -File -ErrorAction SilentlyContinue
-            } | Select-Object -First 1
+            }
+            $sqlcmd = $candidates | Select-Object -First 1
           }
           if (-not $sqlcmd) { throw 'sqlcmd.exe was not found; the E2E database guard requires it.' }
           $sqlcmdPath = if ($sqlcmd.Source) { $sqlcmd.Source } else { $sqlcmd.FullName }

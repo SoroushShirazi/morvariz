@@ -58,8 +58,15 @@ public sealed class DeliveryCapabilityEndpointTests : IClassFixture<TestDatabase
         var email = body.GetProperty("email");
         Assert.False(email.GetProperty("available").GetBoolean());
         Assert.Equal("not-configured", email.GetProperty("reason").GetString());
+        // SMS has its own capability block since the two channels are configured
+        // independently; without a provider it must be unavailable too.
+        var sms = body.GetProperty("sms");
+        Assert.False(sms.GetProperty("available").GetBoolean());
+        Assert.Equal("not-configured", sms.GetProperty("reason").GetString());
         // No host, credential or vendor key may ever be exposed.
-        Assert.Single(body.EnumerateObject());
+        Assert.Equal(
+            new[] { "email", "sms" },
+            body.EnumerateObject().Select(p => p.Name).Order().ToArray());
         Assert.Equal(
             new[] { "available", "reason" },
             email.EnumerateObject().Select(p => p.Name).Order().ToArray());
