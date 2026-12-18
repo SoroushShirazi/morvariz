@@ -573,6 +573,7 @@ app.MapProductionOptimization();
 app.MapIntegration();
 app.MapQuality();
 app.MapAdvancedQuality();
+app.MapAdvancedCapa();
 app.MapEnterprise();
 app.MapCustomer();
 app.MapSupply();

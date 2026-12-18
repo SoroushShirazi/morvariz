@@ -23,6 +23,10 @@ public static class PermissionCatalog
         "design.read", "design.upload", "design.review", "design.decide",
         "messages.internal", "messages.customer",
         "quality.read", "quality.inspect", "quality.override", "quality.export", "capa.manage",
+        // Module 08: CAPA & Root Cause Analysis governance.
+        "capa.read", "capa.review", "capa.rootcause.review", "capa.actions.approve",
+        "capa.effectiveness.verify", "capa.close", "capa.reopen", "capa.analytics",
+        "capa.export", "capa.settings.manage", "capa.containment.approve",
         // Module 07: advanced quality plan governance and controlled decisions.
         "quality.plans.manage", "quality.plans.approve", "quality.review", "quality.release",
         "inventory.read", "inventory.item.manage", "inventory.receive", "inventory.adjust", "inventory.reserve", "inventory.consume", "inventory.export",

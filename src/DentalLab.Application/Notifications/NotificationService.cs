@@ -114,6 +114,33 @@ public static class NotificationEvents
     public const string QualityReleaseRequested = "quality-release-requested";
     public const string QualityReleaseApproved = "quality-release-approved";
     public const string QualityReleaseRejected = "quality-release-rejected";
+    // Module 08: CAPA & root cause analysis events (best-effort in-app copy, no confidential evidence previews).
+    public const string CapaCreated = "capa-created";
+    public const string CapaSubmitted = "capa-submitted";
+    public const string CapaAssigned = "capa-assigned";
+    public const string CapaRiskEscalated = "capa-risk-escalated";
+    public const string CapaContainmentCreated = "capa-containment-created";
+    public const string CapaContainmentOverdue = "capa-containment-overdue";
+    public const string CapaContainmentCompleted = "capa-containment-completed";
+    public const string CapaInvestigationStarted = "capa-investigation-started";
+    public const string CapaFindingSubmitted = "capa-finding-submitted";
+    public const string CapaRootCauseProposed = "capa-rootcause-proposed";
+    public const string CapaRootCauseApproved = "capa-rootcause-approved";
+    public const string CapaRootCauseRejected = "capa-rootcause-rejected";
+    public const string CapaActionCreated = "capa-action-created";
+    public const string CapaActionAssigned = "capa-action-assigned";
+    public const string CapaActionOverdue = "capa-action-overdue";
+    public const string CapaActionBlocked = "capa-action-blocked";
+    public const string CapaActionCompleted = "capa-action-completed";
+    public const string CapaPreventiveActionApproved = "capa-preventive-action-approved";
+    public const string CapaEffectivenessDue = "capa-effectiveness-due";
+    public const string CapaEffectivenessFailed = "capa-effectiveness-failed";
+    public const string CapaEffectivenessApproved = "capa-effectiveness-approved";
+    public const string CapaClosureRequested = "capa-closure-requested";
+    public const string CapaClosed = "capa-closed";
+    public const string CapaReopened = "capa-reopened";
+    public const string CapaRelatedIncidentDetected = "capa-related-incident-detected";
+    public const string CapaRecurrenceReviewDue = "capa-recurrence-review-due";
 
     public static readonly IReadOnlySet<string> Tracking = new HashSet<string>(StringComparer.Ordinal)
     {
@@ -157,7 +184,14 @@ public static class NotificationEvents
         QualityInspectionPassed, QualityInspectionFailed, QualityReviewRequired,
         QualityEvidenceRequested, QualityReinspectionRequested, QualityNonconformanceCreated,
         QualityReworkAssigned, QualityHoldCreated, QualityHoldReleased, QualityReleaseRequested,
-        QualityReleaseApproved, QualityReleaseRejected
+        QualityReleaseApproved, QualityReleaseRejected,
+        CapaCreated, CapaSubmitted, CapaAssigned, CapaRiskEscalated, CapaContainmentCreated,
+        CapaContainmentOverdue, CapaContainmentCompleted, CapaInvestigationStarted,
+        CapaFindingSubmitted, CapaRootCauseProposed, CapaRootCauseApproved, CapaRootCauseRejected,
+        CapaActionCreated, CapaActionAssigned, CapaActionOverdue, CapaActionBlocked,
+        CapaActionCompleted, CapaPreventiveActionApproved, CapaEffectivenessDue,
+        CapaEffectivenessFailed, CapaEffectivenessApproved, CapaClosureRequested, CapaClosed,
+        CapaReopened, CapaRelatedIncidentDetected, CapaRecurrenceReviewDue
     };
 
     public static readonly IReadOnlySet<string> Categories = new HashSet<string>(StringComparer.Ordinal)

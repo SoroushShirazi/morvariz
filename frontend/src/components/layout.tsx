@@ -67,6 +67,7 @@ const icons: Record<NavLabelKey, string> = {
   quality: 'M10 2.8 3.5 6.2v3.6c0 4 2.8 6.6 6.5 7.4 3.7-.8 6.5-3.4 6.5-7.4V6.2L10 2.8Zm-3.5 6.5 2.5 2.5 4-4.5',
   qualityCenter: 'M5 3.5h10v13H5zM8 7l1.5 1.5L12 5.5M8 12h4M8 14.5h4',
   qualityPlans: 'M5 3.5h10v13H5zM8 7h4M8 10h4M8 13h2.5M15.5 8.5a2.5 2.5 0 1 1-3.5 2.2',
+  capa: 'M5 3.5h10v13H5zM8 7h4M8 10h4M8 13h2.5M13 3.5l2 2v8.5',
   qualityIntelligence: 'M3 16.5h14M4.5 16.5V10l3-2v8.5M9.5 16.5V6l3 2.5v8M14.5 16.5V9l2-1.5v9M4 5.5c2.5 2 4.5 2.5 7 1.5',
   desk: 'M4 4.5h12v11H4zM7 12.5l1.5 1.5 3-3.5M7 8.5h6',
   shipments: 'M2.5 6.5h11v9h-11zM13.5 9.5h3l2 2.5v3.5h-5M5.5 15.5a1.5 1.5 0 1 0 0 .01M14.5 15.5a1.5 1.5 0 1 0 0 .01',
@@ -154,7 +155,7 @@ const NAV_GROUPS: NavGroup[] = [
   { id: 'cases', titleKey: 'navGroupCases', keys: ['cases', 'intake', 'prescriptions', 'clinics', 'customers', 'queue', 'desk', 'catalog'] },
   { id: 'production', titleKey: 'navGroupProduction', keys: ['production', 'execution', 'controlTower', 'scheduling', 'productionPlanning', 'workflows', 'tasks', 'workflow', 'forecasting', 'cadcam', 'equipment', 'shipments', 'inventory', 'procurement'] },
   { id: 'commercial', titleKey: 'navGroupCommercial', keys: ['commercial', 'priceLists', 'finance', 'subscription', 'reports'] },
-  { id: 'digital', titleKey: 'navGroupDigital', keys: ['studioHome', 'studio', 'assets', 'documents', 'quality', 'qualityCenter', 'qualityPlans', 'qualityIntelligence'] },
+  { id: 'digital', titleKey: 'navGroupDigital', keys: ['studioHome', 'studio', 'assets', 'documents', 'quality', 'qualityCenter', 'qualityPlans', 'qualityIntelligence', 'capa'] },
   { id: 'knowledge', titleKey: 'navGroupKnowledge', keys: ['knowledge', 'knowledgeAssistant', 'integrations', 'partners', 'analytics'] },
   { id: 'organization', titleKey: 'navGroupOrganization', keys: ['members', 'roles', 'invitations', 'branches', 'orgStructure', 'workforce', 'branding', 'enterprise', 'academy'] },
   { id: 'governance', titleKey: 'navGroupGovernance', keys: ['audit', 'records', 'ops', 'release', 'exceptions', 'imports', 'notifications', 'account'] },
@@ -210,6 +211,7 @@ const NAV_LABEL_KEYS: Record<NavLabelKey, string> = {
   qualityCenter: 'qualityCenter',
   qualityPlans: 'qualityPlans',
   qualityIntelligence: 'qualityIntelligence',
+  capa: 'capa_nav',
   procurement: 'procurement',
   finance: 'finance',
   reports: 'reports',
@@ -251,6 +253,7 @@ function routeKeyOf(pathname: string): string {
   if (slug === 'quality-center') return 'qualityCenter';
   if (slug === 'quality-plans') return 'qualityPlans';
   if (slug === 'quality-intelligence') return 'qualityIntelligence';
+  if (slug === 'capa') return 'capa';
   if (slug === 'knowledge-assistant') return 'knowledgeAssistant';
   if (slug === 'equipment-center') return 'equipment';
   if (slug === 'inventory-center') return 'inventory';
@@ -407,6 +410,7 @@ export function AppShell() {
       { key: 'qualityCenter', to: `${base}/quality-center` },
       { key: 'qualityPlans', to: `${base}/quality-plans` },
       { key: 'qualityIntelligence', to: `${base}/quality-intelligence` },
+      { key: 'capa', to: `${base}/capa` },
       { key: 'desk', to: `${base}/desk` },
       { key: 'notifications', to: `${base}/notifications` },
       { key: 'shipments', to: `${base}/shipments` },
@@ -516,6 +520,7 @@ export function AppShell() {
         case 'forecasting': return hasPerm('tasks.read');
         case 'qualityIntelligence': return hasPerm('quality.read');
        case 'qualityPlans': return hasPerm('quality.read');
+        case 'capa': return hasPerm('capa.read');
         case 'notifications': return hasPerm('notifications.read');
         case 'partners': return hasPerm('partners.read');
         case 'subscription': return hasPerm('saas.read');

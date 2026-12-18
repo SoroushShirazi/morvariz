@@ -12,6 +12,7 @@ import { executionCenterStrings } from './executionCenterStrings';
 
 import { qualityCenterStrings } from './qualityCenterStrings';
 import { qualityPlanStrings } from './qualityPlanStrings';
+import { capaStrings } from './capaStrings';
 
 import { customerAccountStrings } from './customerAccountStrings';
 
@@ -2586,7 +2587,7 @@ const aiUxStrings = {
 
 
 
-const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...aiUxStrings.fa, ...autoStrings.fa, ...controlTowerStrings.fa, ...schedulingStrings.fa, ...equipmentCenterStrings.fa, ...inventoryCenterStrings.fa, ...executionCenterStrings.fa, ...qualityCenterStrings.fa, ...qualityPlanStrings.fa, ...customerAccountStrings.fa, ...portalAccountStrings.fa, ...portalBrandingStrings.fa, ...portalCollaborationStrings.fa, ...portalPrescriptionStrings.fa, ...case360Strings.fa, ...productionOptimizationStrings.fa, ...workforceStrings.fa, ...workforceFeatureStrings.fa, perm_workforce_read: 'مشاهده سوابق نیروی انسانی', perm_workforce_manage: 'مدیریت پروفایل‌های نیروی انسانی', perm_workforce_skills_manage: 'مدیریت مهارت‌ها و الزامات', perm_workforce_assess: 'زمان‌بندی و ثبت ارزیابی‌ها', perm_workforce_verify: 'تأیید شایستگی و گواهی‌نامه‌ها', perm_workforce_availability_manage: 'مدیریت دسترس‌پذیری و شیفت‌ها', perm_workforce_development_manage: 'مدیریت برنامه‌های رشد', perm_workforce_documents_read: 'دریافت اسناد خصوصی نیروی انسانی', perm_workforce_export: 'خروجی داده‌های نیروی انسانی', ...prescriptionBuilderStrings.fa, ...portalTrackingStrings.fa, ...collaborationCenterStrings.fa, ...customerSuccessStrings.fa, ...commercialStrings.fa, ...branchStrings.fa, ...analyticsBiStrings.fa, ...saasBillingStrings.fa, ...serverCopyStrings.fa, ...studioStrings.fa,
+const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...aiUxStrings.fa, ...autoStrings.fa, ...controlTowerStrings.fa, ...schedulingStrings.fa, ...equipmentCenterStrings.fa, ...inventoryCenterStrings.fa, ...executionCenterStrings.fa, ...qualityCenterStrings.fa, ...qualityPlanStrings.fa, ...capaStrings.fa, ...customerAccountStrings.fa, ...portalAccountStrings.fa, ...portalBrandingStrings.fa, ...portalCollaborationStrings.fa, ...portalPrescriptionStrings.fa, ...case360Strings.fa, ...productionOptimizationStrings.fa, ...workforceStrings.fa, ...workforceFeatureStrings.fa, perm_workforce_read: 'مشاهده سوابق نیروی انسانی', perm_workforce_manage: 'مدیریت پروفایل‌های نیروی انسانی', perm_workforce_skills_manage: 'مدیریت مهارت‌ها و الزامات', perm_workforce_assess: 'زمان‌بندی و ثبت ارزیابی‌ها', perm_workforce_verify: 'تأیید شایستگی و گواهی‌نامه‌ها', perm_workforce_availability_manage: 'مدیریت دسترس‌پذیری و شیفت‌ها', perm_workforce_development_manage: 'مدیریت برنامه‌های رشد', perm_workforce_documents_read: 'دریافت اسناد خصوصی نیروی انسانی', perm_workforce_export: 'خروجی داده‌های نیروی انسانی', ...prescriptionBuilderStrings.fa, ...portalTrackingStrings.fa, ...collaborationCenterStrings.fa, ...customerSuccessStrings.fa, ...commercialStrings.fa, ...branchStrings.fa, ...analyticsBiStrings.fa, ...saasBillingStrings.fa, ...serverCopyStrings.fa, ...studioStrings.fa,
 
   appName: 'Morvariz',
 
@@ -12725,6 +12726,17 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   perm_quality_release: 'آزادسازی محصول و رفع توقف کیفیت',
 
   perm_capa_manage: 'مدیریت اقدامات اصلاحی و پیشگیرانه',
+  perm_capa_read: 'مشاهده سوابق CAPA',
+  perm_capa_review: 'بازبینی و تصمیم‌گیری درباره CAPA و ریسک',
+  perm_capa_rootcause_review: 'تأیید علت ریشه‌ای و نتیجه بررسی',
+  perm_capa_actions_approve: 'تأیید اقدامات و تمدید مهلت',
+  perm_capa_effectiveness_verify: 'ثبت و تأیید اثربخشی',
+  perm_capa_close: 'تأیید بستن CAPA',
+  perm_capa_reopen: 'بازگشایی CAPA',
+  perm_capa_analytics: 'مشاهده تحلیل‌ها و مرکز فرمان CAPA',
+  perm_capa_export: 'خروجی داده‌های CAPA',
+  perm_capa_settings_manage: 'مدیریت تنظیمات و مدل‌های ریسک CAPA',
+  perm_capa_containment_approve: 'تأیید و آزادسازی کنترل فوری',
 
   perm_inventory_read: 'مشاهدهٔ انبار',
 
@@ -13046,7 +13058,7 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
 
 
 
-const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraStrings.en, ...kaStrings.en, ...aiUxStrings.en, ...autoStrings.en, ...controlTowerStrings.en, ...schedulingStrings.en, ...equipmentCenterStrings.en, ...inventoryCenterStrings.en, ...executionCenterStrings.en, ...qualityCenterStrings.en, ...qualityPlanStrings.en, ...customerAccountStrings.en, ...portalAccountStrings.en, ...portalBrandingStrings.en, ...portalCollaborationStrings.en, ...portalPrescriptionStrings.en, ...case360Strings.en, ...productionOptimizationStrings.en, ...workforceStrings.en, ...workforceFeatureStrings.en, perm_workforce_read: 'View workforce records', perm_workforce_manage: 'Manage workforce profiles', perm_workforce_skills_manage: 'Manage skills and requirements', perm_workforce_assess: 'Schedule and complete assessments', perm_workforce_verify: 'Verify competencies and certifications', perm_workforce_availability_manage: 'Manage availability and shifts', perm_workforce_development_manage: 'Manage development plans', perm_workforce_documents_read: 'Download private workforce documents', perm_workforce_export: 'Export workforce data', ...prescriptionBuilderStrings.en, ...portalTrackingStrings.en, ...collaborationCenterStrings.en, ...customerSuccessStrings.en, ...commercialStrings.en, ...branchStrings.en, ...analyticsBiStrings.en, ...saasBillingStrings.en, ...serverCopyStrings.en, ...studioStrings.en,  appName: 'Morvariz',
+const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraStrings.en, ...kaStrings.en, ...aiUxStrings.en, ...autoStrings.en, ...controlTowerStrings.en, ...schedulingStrings.en, ...equipmentCenterStrings.en, ...inventoryCenterStrings.en, ...executionCenterStrings.en, ...qualityCenterStrings.en, ...qualityPlanStrings.en, ...capaStrings.en, ...customerAccountStrings.en, ...portalAccountStrings.en, ...portalBrandingStrings.en, ...portalCollaborationStrings.en, ...portalPrescriptionStrings.en, ...case360Strings.en, ...productionOptimizationStrings.en, ...workforceStrings.en, ...workforceFeatureStrings.en, perm_workforce_read: 'View workforce records', perm_workforce_manage: 'Manage workforce profiles', perm_workforce_skills_manage: 'Manage skills and requirements', perm_workforce_assess: 'Schedule and complete assessments', perm_workforce_verify: 'Verify competencies and certifications', perm_workforce_availability_manage: 'Manage availability and shifts', perm_workforce_development_manage: 'Manage development plans', perm_workforce_documents_read: 'Download private workforce documents', perm_workforce_export: 'Export workforce data', ...prescriptionBuilderStrings.en, ...portalTrackingStrings.en, ...collaborationCenterStrings.en, ...customerSuccessStrings.en, ...commercialStrings.en, ...branchStrings.en, ...analyticsBiStrings.en, ...saasBillingStrings.en, ...serverCopyStrings.en, ...studioStrings.en,  appName: 'Morvariz',
 
   licExpiringTitle: 'License expiring soon',
 
@@ -23180,6 +23192,17 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   perm_quality_release: 'Release products and clear quality holds',
 
   perm_capa_manage: 'Manage CAPA records',
+  perm_capa_read: 'View CAPA records',
+  perm_capa_review: 'Review CAPA and risk decisions',
+  perm_capa_rootcause_review: 'Verify root causes and investigation conclusions',
+  perm_capa_actions_approve: 'Approve actions and deadline extensions',
+  perm_capa_effectiveness_verify: 'Record and verify effectiveness',
+  perm_capa_close: 'Approve CAPA closure',
+  perm_capa_reopen: 'Reopen closed CAPAs',
+  perm_capa_analytics: 'View CAPA analytics and command center',
+  perm_capa_export: 'Export CAPA data',
+  perm_capa_settings_manage: 'Manage CAPA settings and risk models',
+  perm_capa_containment_approve: 'Approve and release containment actions',
 
   perm_inventory_read: 'View inventory',
 
@@ -23503,7 +23526,7 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
 
 export type Dict = Record<keyof typeof fa, string>;
 
-const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar, ...aiUxStrings.ar, ...autoStrings.ar, ...controlTowerStrings.ar, ...schedulingStrings.ar, ...equipmentCenterStrings.ar, ...inventoryCenterStrings.ar, ...executionCenterStrings.ar, ...qualityCenterStrings.ar, ...qualityPlanStrings.ar, ...customerAccountStrings.ar, ...portalAccountStrings.ar, ...portalBrandingStrings.ar, ...portalCollaborationStrings.ar, ...portalPrescriptionStrings.ar, ...case360Strings.ar, ...productionOptimizationStrings.ar, ...workforceStrings.ar, ...workforceFeatureStrings.ar, perm_workforce_read: 'عرض سجلات القوى العاملة', perm_workforce_manage: 'إدارة ملفات القوى العاملة', perm_workforce_skills_manage: 'إدارة المهارات والمتطلبات', perm_workforce_assess: 'جدولة التقييمات وإكمالها', perm_workforce_verify: 'التحقق من الكفاءات والشهادات', perm_workforce_availability_manage: 'إدارة التوافر والمناوبات', perm_workforce_development_manage: 'إدارة خطط التطوير', perm_workforce_documents_read: 'تنزيل مستندات القوى العاملة الخاصة', perm_workforce_export: 'تصدير بيانات القوى العاملة', ...prescriptionBuilderStrings.ar, ...portalTrackingStrings.ar, ...collaborationCenterStrings.ar, ...customerSuccessStrings.ar, ...commercialStrings.ar, ...branchStrings.ar, ...analyticsBiStrings.ar, ...saasBillingStrings.ar, ...serverCopyStrings.ar, ...studioStrings.ar,
+const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar, ...aiUxStrings.ar, ...autoStrings.ar, ...controlTowerStrings.ar, ...schedulingStrings.ar, ...equipmentCenterStrings.ar, ...inventoryCenterStrings.ar, ...executionCenterStrings.ar, ...qualityCenterStrings.ar, ...qualityPlanStrings.ar, ...capaStrings.ar, ...customerAccountStrings.ar, ...portalAccountStrings.ar, ...portalBrandingStrings.ar, ...portalCollaborationStrings.ar, ...portalPrescriptionStrings.ar, ...case360Strings.ar, ...productionOptimizationStrings.ar, ...workforceStrings.ar, ...workforceFeatureStrings.ar, perm_workforce_read: 'عرض سجلات القوى العاملة', perm_workforce_manage: 'إدارة ملفات القوى العاملة', perm_workforce_skills_manage: 'إدارة المهارات والمتطلبات', perm_workforce_assess: 'جدولة التقييمات وإكمالها', perm_workforce_verify: 'التحقق من الكفاءات والشهادات', perm_workforce_availability_manage: 'إدارة التوافر والمناوبات', perm_workforce_development_manage: 'إدارة خطط التطوير', perm_workforce_documents_read: 'تنزيل مستندات القوى العاملة الخاصة', perm_workforce_export: 'تصدير بيانات القوى العاملة', ...prescriptionBuilderStrings.ar, ...portalTrackingStrings.ar, ...collaborationCenterStrings.ar, ...customerSuccessStrings.ar, ...commercialStrings.ar, ...branchStrings.ar, ...analyticsBiStrings.ar, ...saasBillingStrings.ar, ...serverCopyStrings.ar, ...studioStrings.ar,
 
   appName: 'Morvariz',
 
@@ -33637,6 +33660,17 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   perm_quality_release: 'إطلاق المنتجات ورفع تعليقات الجودة',
 
   perm_capa_manage: 'إدارة الإجراءات التصحيحية والوقائية',
+  perm_capa_read: 'عرض سجلات CAPA',
+  perm_capa_review: 'مراجعة قرارات CAPA والمخاطر',
+  perm_capa_rootcause_review: 'توثيق الأسباب الجذرية ونتائج التحقيق',
+  perm_capa_actions_approve: 'اعتماد الإجراءات وتمديد المواعيد',
+  perm_capa_effectiveness_verify: 'تسجيل الفعالية والتحقق منها',
+  perm_capa_close: 'اعتماد إغلاق CAPA',
+  perm_capa_reopen: 'إعادة فتح حالات CAPA المغلقة',
+  perm_capa_analytics: 'عرض تحليلات CAPA ومركز القيادة',
+  perm_capa_export: 'تصدير بيانات CAPA',
+  perm_capa_settings_manage: 'إدارة إعدادات CAPA ونماذج المخاطر',
+  perm_capa_containment_approve: 'اعتماد إجراءات الاحتواء وتحريرها',
 
   perm_inventory_read: 'عرض المخزون',
 
@@ -33958,7 +33992,7 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
 
 
 
-const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de, ...aiUxStrings.de, ...autoStrings.de, ...controlTowerStrings.de, ...schedulingStrings.de, ...equipmentCenterStrings.de, ...inventoryCenterStrings.de, ...executionCenterStrings.de, ...qualityCenterStrings.de, ...qualityPlanStrings.de, ...customerAccountStrings.de, ...portalAccountStrings.de, ...portalBrandingStrings.de, ...portalCollaborationStrings.de, ...portalPrescriptionStrings.de, ...case360Strings.de, ...productionOptimizationStrings.de, ...workforceStrings.de, ...workforceFeatureStrings.de, perm_workforce_read: 'Personaldaten anzeigen', perm_workforce_manage: 'Personalprofile verwalten', perm_workforce_skills_manage: 'Qualifikationen und Anforderungen verwalten', perm_workforce_assess: 'Beurteilungen planen und abschließen', perm_workforce_verify: 'Kompetenzen und Zertifikate bestätigen', perm_workforce_availability_manage: 'Verfügbarkeit und Schichten verwalten', perm_workforce_development_manage: 'Entwicklungspläne verwalten', perm_workforce_documents_read: 'Private Personaldokumente herunterladen', perm_workforce_export: 'Personaldaten exportieren', ...prescriptionBuilderStrings.de, ...portalTrackingStrings.de, ...collaborationCenterStrings.de, ...customerSuccessStrings.de, ...commercialStrings.de, ...branchStrings.de, ...analyticsBiStrings.de, ...saasBillingStrings.de, ...serverCopyStrings.de, ...studioStrings.de,  appName: 'Morvariz',
+const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de, ...aiUxStrings.de, ...autoStrings.de, ...controlTowerStrings.de, ...schedulingStrings.de, ...equipmentCenterStrings.de, ...inventoryCenterStrings.de, ...executionCenterStrings.de, ...qualityCenterStrings.de, ...qualityPlanStrings.de, ...capaStrings.de, ...customerAccountStrings.de, ...portalAccountStrings.de, ...portalBrandingStrings.de, ...portalCollaborationStrings.de, ...portalPrescriptionStrings.de, ...case360Strings.de, ...productionOptimizationStrings.de, ...workforceStrings.de, ...workforceFeatureStrings.de, perm_workforce_read: 'Personaldaten anzeigen', perm_workforce_manage: 'Personalprofile verwalten', perm_workforce_skills_manage: 'Qualifikationen und Anforderungen verwalten', perm_workforce_assess: 'Beurteilungen planen und abschließen', perm_workforce_verify: 'Kompetenzen und Zertifikate bestätigen', perm_workforce_availability_manage: 'Verfügbarkeit und Schichten verwalten', perm_workforce_development_manage: 'Entwicklungspläne verwalten', perm_workforce_documents_read: 'Private Personaldokumente herunterladen', perm_workforce_export: 'Personaldaten exportieren', ...prescriptionBuilderStrings.de, ...portalTrackingStrings.de, ...collaborationCenterStrings.de, ...customerSuccessStrings.de, ...commercialStrings.de, ...branchStrings.de, ...analyticsBiStrings.de, ...saasBillingStrings.de, ...serverCopyStrings.de, ...studioStrings.de,  appName: 'Morvariz',
 
   licExpiringTitle: 'Lizenz läuft bald ab',
 
@@ -44090,6 +44124,17 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   perm_quality_release: 'Produkte freigeben und Qualitätssperren aufheben',
 
   perm_capa_manage: 'CAPA-Aufzeichnungen verwalten',
+  perm_capa_read: 'CAPA-Aufzeichnungen anzeigen',
+  perm_capa_review: 'CAPA- und Risikoentscheidungen prüfen',
+  perm_capa_rootcause_review: 'Ursachen und Untersuchungsergebnisse verifizieren',
+  perm_capa_actions_approve: 'Maßnahmen und Fristverlängerungen freigeben',
+  perm_capa_effectiveness_verify: 'Wirksamkeit erfassen und verifizieren',
+  perm_capa_close: 'CAPA-Abschluss freigeben',
+  perm_capa_reopen: 'Geschlossene CAPAs wiedereröffnen',
+  perm_capa_analytics: 'CAPA-Analysen und Command Center anzeigen',
+  perm_capa_export: 'CAPA-Daten exportieren',
+  perm_capa_settings_manage: 'CAPA-Einstellungen und Risikomodelle verwalten',
+  perm_capa_containment_approve: 'Sofortmaßnahmen freigeben und beenden',
 
   perm_inventory_read: 'Inventar ansehen',
 
@@ -44409,7 +44454,7 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
 
 };
 
-const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru, ...aiUxStrings.ru, ...autoStrings.ru, ...controlTowerStrings.ru, ...schedulingStrings.ru, ...equipmentCenterStrings.ru, ...inventoryCenterStrings.ru, ...executionCenterStrings.ru, ...qualityCenterStrings.ru, ...qualityPlanStrings.ru, ...customerAccountStrings.ru, ...portalAccountStrings.ru, ...portalBrandingStrings.ru, ...portalCollaborationStrings.ru, ...portalPrescriptionStrings.ru, ...case360Strings.ru, ...productionOptimizationStrings.ru, ...workforceStrings.ru, ...workforceFeatureStrings.ru, perm_workforce_read: 'Просмотр кадровых данных', perm_workforce_manage: 'Управление кадровыми профилями', perm_workforce_skills_manage: 'Управление навыками и требованиями', perm_workforce_assess: 'Назначать и проводить оценки', perm_workforce_verify: 'Подтверждать компетенции и сертификаты', perm_workforce_availability_manage: 'Управление доступностью и сменами', perm_workforce_development_manage: 'Управление планами развития', perm_workforce_documents_read: 'Скачивание личных кадровых документов', perm_workforce_export: 'Экспорт кадровых данных', ...prescriptionBuilderStrings.ru, ...portalTrackingStrings.ru, ...collaborationCenterStrings.ru, ...customerSuccessStrings.ru, ...commercialStrings.ru, ...branchStrings.ru, ...analyticsBiStrings.ru, ...saasBillingStrings.ru, ...serverCopyStrings.ru, ...studioStrings.ru,  appName: 'Морвариз',
+const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru, ...aiUxStrings.ru, ...autoStrings.ru, ...controlTowerStrings.ru, ...schedulingStrings.ru, ...equipmentCenterStrings.ru, ...inventoryCenterStrings.ru, ...executionCenterStrings.ru, ...qualityCenterStrings.ru, ...qualityPlanStrings.ru, ...capaStrings.ru, ...customerAccountStrings.ru, ...portalAccountStrings.ru, ...portalBrandingStrings.ru, ...portalCollaborationStrings.ru, ...portalPrescriptionStrings.ru, ...case360Strings.ru, ...productionOptimizationStrings.ru, ...workforceStrings.ru, ...workforceFeatureStrings.ru, perm_workforce_read: 'Просмотр кадровых данных', perm_workforce_manage: 'Управление кадровыми профилями', perm_workforce_skills_manage: 'Управление навыками и требованиями', perm_workforce_assess: 'Назначать и проводить оценки', perm_workforce_verify: 'Подтверждать компетенции и сертификаты', perm_workforce_availability_manage: 'Управление доступностью и сменами', perm_workforce_development_manage: 'Управление планами развития', perm_workforce_documents_read: 'Скачивание личных кадровых документов', perm_workforce_export: 'Экспорт кадровых данных', ...prescriptionBuilderStrings.ru, ...portalTrackingStrings.ru, ...collaborationCenterStrings.ru, ...customerSuccessStrings.ru, ...commercialStrings.ru, ...branchStrings.ru, ...analyticsBiStrings.ru, ...saasBillingStrings.ru, ...serverCopyStrings.ru, ...studioStrings.ru,  appName: 'Морвариз',
 
   licExpiringTitle: 'Срок действия лицензии скоро истекает',
 
@@ -54684,6 +54729,17 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
   perm_quality_release: 'Выпуск продукции и снятие блокировок качества',
 
   perm_capa_manage: 'Управление записями CAPA',
+  perm_capa_read: 'Просмотр записей CAPA',
+  perm_capa_review: 'Проверка решений CAPA и рисков',
+  perm_capa_rootcause_review: 'Подтверждение первопричин и выводов расследования',
+  perm_capa_actions_approve: 'Утверждение действий и продлений сроков',
+  perm_capa_effectiveness_verify: 'Фиксация и проверка результативности',
+  perm_capa_close: 'Утверждение закрытия CAPA',
+  perm_capa_reopen: 'Повторное открытие закрытых CAPA',
+  perm_capa_analytics: 'Просмотр аналитики CAPA и командного центра',
+  perm_capa_export: 'Экспорт данных CAPA',
+  perm_capa_settings_manage: 'Управление настройками CAPA и моделями риска',
+  perm_capa_containment_approve: 'Утверждение и снятие мер локализации',
 
   perm_inventory_read: 'Просмотр инвентаря',
 

@@ -549,6 +549,25 @@ public static class InfrastructureServices
         services.AddScoped<DentalLab.Application.Quality.QualityPlanNonconformanceService>();
         services.AddScoped<DentalLab.Application.Quality.QualityPlanInspectionService>();
         services.AddScoped<DentalLab.Application.Quality.QualityPlanAnalyticsService>();
+        // Module 08: CAPA & root cause analysis services and persistence.
+        services.AddScoped<DentalLab.Application.Capa.Ports.ICapaStore,
+            DentalLab.Infrastructure.Capa.Stores.EfCapaStore>();
+        services.AddScoped<DentalLab.Application.Capa.Ports.ICapaSourceResolver,
+            DentalLab.Infrastructure.Capa.Stores.EfCapaSourceResolver>();
+        services.AddScoped<DentalLab.Application.Capa.Ports.ICapaChangeControlVerifier,
+            DentalLab.Infrastructure.Capa.Stores.EfCapaChangeControlVerifier>();
+        services.AddScoped<DentalLab.Application.Capa.CapaCatalogService>();
+        services.AddScoped<DentalLab.Application.Capa.CapaManagementService>();
+        services.AddScoped<DentalLab.Application.Capa.CapaContainmentService>();
+        services.AddScoped<DentalLab.Application.Capa.CapaRiskService>();
+        services.AddScoped<DentalLab.Application.Capa.CapaInvestigationService>();
+        services.AddScoped<DentalLab.Application.Capa.CapaActionService>();
+        services.AddScoped<DentalLab.Application.Capa.CapaEffectivenessService>();
+        services.AddScoped<DentalLab.Application.Capa.CapaClosureService>();
+        services.AddScoped<DentalLab.Application.Capa.CapaCollaborationService>();
+        services.AddScoped<DentalLab.Application.Capa.CapaAnalyticsService>();
+        services.AddScoped<DentalLab.Application.Capa.CapaMaintenanceService>();
+        services.AddTransient<IJobHandler, DentalLab.Infrastructure.Capa.CapaMaintenanceJobHandler>();
         services.AddScoped<DentalLab.Application.QualityIntelligence.Ports.IQualityAnalyticsStore,
             DentalLab.Infrastructure.QualityIntelligence.EfQualityAnalyticsStore>();
         services.AddScoped<DentalLab.Application.QualityIntelligence.Ports.IQualityInsightStore,

@@ -87,6 +87,17 @@ export const PERMISSION_LABELS: Record<string, string> = {
   'quality.release': 'perm_quality_release',
   'quality.export': 'perm_quality_export',
   'capa.manage': 'perm_capa_manage',
+  'capa.read': 'perm_capa_read',
+  'capa.review': 'perm_capa_review',
+  'capa.rootcause.review': 'perm_capa_rootcause_review',
+  'capa.actions.approve': 'perm_capa_actions_approve',
+  'capa.effectiveness.verify': 'perm_capa_effectiveness_verify',
+  'capa.close': 'perm_capa_close',
+  'capa.reopen': 'perm_capa_reopen',
+  'capa.analytics': 'perm_capa_analytics',
+  'capa.export': 'perm_capa_export',
+  'capa.settings.manage': 'perm_capa_settings_manage',
+  'capa.containment.approve': 'perm_capa_containment_approve',
 
   // Inventory and procurement
   'inventory.read': 'perm_inventory_read',

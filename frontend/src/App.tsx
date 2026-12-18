@@ -102,6 +102,7 @@ const SaasPage = page(() => import('./pages/Saas'), 'SaasPage');
 const AnalyticsPage = page(() => import('./pages/Analytics'), 'AnalyticsPage');
 
 const QualityCenterPage = page(() => import('./pages/QualityCenter'), 'QualityCenterPage');
+const CapaPage = page(() => import('./pages/Capa'), 'CapaPage');
 const QualityPlansPage = page(() => import('./pages/QualityPlans'), 'QualityPlansPage');
 const QualityIntelligencePage = page(
   () => import('./pages/QualityIntelligence'),
@@ -345,6 +346,7 @@ export function App() {
                     <Route path="integrations" element={<IntegrationsPage />} />
                     <Route path="quality-center" element={<QualityCenterPage />} />
                     <Route path="quality-plans" element={<QualityPlansPage />} />
+                    <Route path="capa" element={<CapaPage />} />
                     <Route path="quality-intelligence" element={<QualityIntelligencePage />} />
                     <Route path="enterprise" element={<EnterpriseCenterPage />} />
                     <Route path="academy" element={<AcademyPage />} />

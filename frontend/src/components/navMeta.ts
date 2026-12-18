@@ -9,7 +9,7 @@ import { readPref, writePref } from '../theme/prefs';
 export type NavLabelKey =
   | 'home' | 'work' | 'overview' | 'members' | 'roles' | 'invitations' | 'branches'
   | 'audit' | 'records' | 'ops' | 'release' | 'studio' | 'studioHome' | 'clinics' | 'customers' | 'catalog'
-  | 'priceLists' | 'commercial' | 'cases' | 'queue' | 'production' | 'execution' | 'controlTower' | 'scheduling' | 'productionPlanning' | 'cadcam' | 'quality' | 'qualityCenter' | 'qualityPlans' | 'qualityIntelligence'
+  | 'priceLists' | 'commercial' | 'cases' | 'queue' | 'production' | 'execution' | 'controlTower' | 'scheduling' | 'productionPlanning' | 'cadcam' | 'quality' | 'qualityCenter' | 'qualityPlans' | 'qualityIntelligence' | 'capa'
   | 'desk' | 'notifications' | 'shipments' | 'inventory' | 'procurement' | 'finance'
   | 'reports' | 'exceptions' | 'imports' | 'assets' | 'equipment' | 'knowledge'
   | 'knowledgeAssistant' | 'automations' | 'integrations' | 'partners' | 'subscription' | 'analytics' | 'enterprise'
@@ -55,6 +55,7 @@ export const LANDING_OPTIONS: LandingOption[] = [
   { key: 'quality', path: '/quality' },
   { key: 'qualityPlans', path: '/quality-plans', need: 'quality.read' },
   { key: 'qualityIntelligence', path: '/quality-intelligence', need: 'quality.read' },
+  { key: 'capa', path: '/capa', need: 'capa.read' },
   { key: 'knowledgeAssistant', path: '/knowledge-assistant', need: 'knowledge.read' },
   { key: 'automations', path: '/automations', need: 'automation.read' },
   { key: 'members', path: '/members', need: 'users.read' },
@@ -98,6 +99,7 @@ export function destPath(key: string | null): string | null {
   if (key === 'qualityCenter') return '/quality-center';
   if (key === 'qualityPlans') return '/quality-plans';
   if (key === 'qualityIntelligence') return '/quality-intelligence';
+  if (key === 'capa') return '/capa';
   if (key === 'knowledgeAssistant') return '/knowledge-assistant';
   if (key === 'equipment') return '/equipment-center';
   if (key === 'inventory') return '/inventory-center';
@@ -108,7 +110,7 @@ export function destPath(key: string | null): string | null {
   const known: NavLabelKey[] = [
     'work', 'overview', 'members', 'roles', 'invitations', 'branches',
     'audit', 'records', 'ops', 'release', 'studio', 'clinics', 'catalog',
-    'cases', 'queue', 'production', 'execution', 'controlTower', 'scheduling', 'cadcam', 'copilot', 'intake', 'workflow', 'workflows', 'tasks', 'documents', 'forecasting', 'quality', 'qualityPlans', 'qualityIntelligence', 'desk', 'notifications',
+    'cases', 'queue', 'production', 'execution', 'controlTower', 'scheduling', 'cadcam', 'copilot', 'intake', 'workflow', 'workflows', 'tasks', 'documents', 'forecasting', 'quality', 'qualityPlans', 'qualityIntelligence', 'capa', 'desk', 'notifications',
     'shipments', 'inventory', 'procurement', 'finance', 'reports', 'commercial', 'priceLists', 'branding',
     'exceptions', 'imports', 'assets', 'equipment', 'knowledge', 'automations',
     'integrations', 'partners', 'subscription', 'analytics', 'enterprise',
@@ -162,7 +164,7 @@ const RECENT_CAP = 8;
 const ALL_NAV_KEYS: NavLabelKey[] = [
   'home', 'work', 'overview', 'members', 'roles', 'invitations', 'branches',
   'audit', 'records', 'ops', 'release', 'studio', 'clinics', 'customers', 'catalog',
-  'priceLists', 'commercial', 'cases', 'queue', 'production', 'execution', 'controlTower', 'scheduling', 'cadcam', 'quality', 'qualityCenter', 'qualityPlans', 'qualityIntelligence',
+  'priceLists', 'commercial', 'cases', 'queue', 'production', 'execution', 'controlTower', 'scheduling', 'cadcam', 'quality', 'qualityCenter', 'qualityPlans', 'qualityIntelligence', 'capa',
   'desk', 'notifications', 'shipments', 'inventory', 'procurement', 'finance',
   'reports', 'exceptions', 'imports', 'assets', 'equipment', 'knowledge',
   'knowledgeAssistant', 'automations', 'integrations', 'partners', 'subscription', 'analytics', 'enterprise',
