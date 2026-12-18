@@ -443,6 +443,12 @@ public sealed class CaseWorkspaceService(
             }
             foreach (var n in data.Nonconformances.Where(n => n.OwnerMembershipId.HasValue))
                 ids.Add(n.OwnerMembershipId!.Value);
+            foreach (var pi in data.PlanInspections ?? [])
+                if (pi.AssignedInspectorMembershipId is { } iid) ids.Add(iid);
+            foreach (var pn in data.PlanNonconformances ?? [])
+                if (pn.AssignedToMembershipId is { } aid) ids.Add(aid);
+            foreach (var ph in data.PlanHolds ?? [])
+                if (ph.AssignedToMembershipId is { } hid) ids.Add(hid);
             var names = ids.Count == 0
                 ? new Dictionary<Guid, string>()
                 : await store.GetMemberNamesAsync(ctx.OrgId, ids.ToList(), ct);
@@ -471,6 +477,19 @@ public sealed class CaseWorkspaceService(
                 n.ResolutionNote, n.CreatedAtUtc)).ToList();
             var holds = data.Holds.Select(h => new CaseWorkspaceQualityHoldView(
                 h.HoldId, h.ScopeKind, h.ScopeId, h.Reason, h.CreatedAtUtc)).ToList();
+            var planStages = (data.PlanInspections ?? []).Select(p => new CaseWorkspaceQualityPlanStageView(
+                p.InspectionId, p.PlanId, p.PlanCode, p.PlanName, p.PlanVersionNumber, p.StageCode,
+                p.StageName, p.Status, p.DecisionOutcome, p.DecisionSummary, p.DueDateUtc,
+                p.AssignedInspectorMembershipId, Name(p.AssignedInspectorMembershipId),
+                p.SubmittedAtUtc, p.CompletedAtUtc)).ToList();
+            var planNcrs = (data.PlanNonconformances ?? []).Select(p => new CaseWorkspaceQualityPlanNonconformanceView(
+                p.NcrId, p.InspectionId, p.PlanVersionId, null, p.StageCode, p.Category, p.Severity,
+                p.Title, p.Status, p.Disposition, p.AssignedToMembershipId, Name(p.AssignedToMembershipId),
+                p.ReworkTaskId, p.ReinspectionId, p.CreatedAtUtc)).ToList();
+            var planHolds = (data.PlanHolds ?? []).Select(p => new CaseWorkspaceQualityPlanHoldView(
+                p.HoldId, p.InspectionId, p.NcrId, p.ScopeKind, p.ScopeId, p.Reason, p.Trigger,
+                p.Status, p.AssignedToMembershipId, Name(p.AssignedToMembershipId),
+                p.CreatedAtUtc, p.ReleasedAtUtc, p.ReleaseNote)).ToList();
             var summary = new CaseWorkspaceQualitySummaryView(
                 inspections.Count,
                 inspections.Count(i => i.Verdict == "Pass"),
@@ -479,7 +498,9 @@ public sealed class CaseWorkspaceService(
                 inspections.Count(i => i.ReviewStatus == "Approved"),
                 inspections.Count(i => i.ReviewStatus is "Rejected" or "ChangesRequested"),
                 ncrs.Count(n => n.Status is not "Resolved" and not "Closed"),
-                inspections, releases, ncrs, holds);
+                inspections, releases, ncrs, holds, planStages, planNcrs, planHolds,
+                planNcrs.Count(n => n.Status is not "Closed" and not "Cancelled"),
+                planHolds.Count(h => h.Status is not "Released" and not "Cancelled"));
             return CaseWorkspaceSection<CaseWorkspaceQualitySummaryView>.Ok(summary);
         }, ct);
     }

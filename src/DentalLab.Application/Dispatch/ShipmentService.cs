@@ -14,6 +14,7 @@ using DentalLab.Application.Dispatch.Ports;
 using DentalLab.Application.Identity;
 using DentalLab.Application.Identity.Ports;
 using DentalLab.Application.Portal;
+using DentalLab.Application.Quality;
 using DentalLab.Domain.Cases;
 using DentalLab.Domain.Common;
 using DentalLab.Domain.Dispatch;
@@ -28,6 +29,7 @@ public sealed class ShipmentService(
     IClinicStore clinics,
     IOrganizationStore orgs,
     IQualityReleaseStore qualityReleases,
+    QualityPlanGateService qualityPlanGates,
     IAuditWriter audit,
     IUnitOfWork uow,
     IClock clock,
@@ -60,6 +62,8 @@ public sealed class ShipmentService(
         if (approvedRelease is null)
             return Result<ShipmentDetails>.Fail(Errors.Conflict(
                 "This case has no approved quality release; it cannot be dispatched."));
+        var planGate = await EnsureQualityPlanGateAsync(ctx.OrgId, caseId, ct);
+        if (planGate.IsFailure) return Result<ShipmentDetails>.Fail(planGate.Error);
 
         var live = await shipments.FindLiveByCaseAsync(ctx.OrgId, caseId, ct);
         if (live is not null)
@@ -288,6 +292,8 @@ public sealed class ShipmentService(
             if (approvedRelease is null)
                 return Result<ShipmentDetails>.Fail(Errors.Conflict(
                     "This case has no approved quality release; it cannot be dispatched."));
+            var planGate = await EnsureQualityPlanGateAsync(ctx.OrgId, shipment.CaseId, ct);
+            if (planGate.IsFailure) return Result<ShipmentDetails>.Fail(planGate.Error);
         }
         apply(shipment);
         shipment.UpdatedAtUtc = clock.UtcNow;
@@ -358,6 +364,21 @@ public sealed class ShipmentService(
             candidate = $"{prefix}{seq:D4}";
         }
         return candidate;
+    }
+
+    private async Task<Result> EnsureQualityPlanGateAsync(Guid orgId, Guid caseId, CancellationToken ct)
+    {
+        var gate = await qualityPlanGates.EvaluateForCaseAsync(orgId, caseId, clock.UtcNow, ct);
+        if (gate is null || !gate.IsBlocked) return Result.Ok();
+        var reasons = new List<string>();
+        if (gate.Decision == ApplicabilityDecisions.Conflict) reasons.Add("applicable plans conflict");
+        if (gate.Decision == ApplicabilityDecisions.MissingPlan) reasons.Add("a published quality plan is required");
+        if (gate.HasBlockingStages)
+            reasons.Add("mandatory inspections incomplete: " + string.Join(", ",
+                gate.BlockingStages.Select(s => $"{s.StageCode}={s.Outcome}")));
+        if (gate.BlockingHolds.Count > 0) reasons.Add($"{gate.BlockingHolds.Count} blocking quality hold(s)");
+        if (gate.OpenNonconformances.Count > 0) reasons.Add($"{gate.OpenNonconformances.Count} open quality nonconformance(s)");
+        return Result.Fail(Errors.Conflict("Quality plan gate blocks dispatch: " + string.Join("; ", reasons) + "."));
     }
 
     private async Task<Result> EnsureWritableAsync(Guid orgId, CancellationToken ct)

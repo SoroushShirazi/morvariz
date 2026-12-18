@@ -274,6 +274,55 @@ public sealed record CaseWorkspaceQualityHoldView(
     string Reason,
     DateTimeOffset CreatedAtUtc);
 
+public sealed record CaseWorkspaceQualityPlanStageView(
+    Guid InspectionId,
+    Guid PlanId,
+    string PlanCode,
+    string PlanName,
+    int PlanVersionNumber,
+    string StageCode,
+    string StageName,
+    string Status,
+    string DecisionOutcome,
+    string? DecisionSummary,
+    DateTimeOffset? DueDateUtc,
+    Guid? AssignedInspectorMembershipId,
+    string? AssignedInspectorName,
+    DateTimeOffset? SubmittedAtUtc,
+    DateTimeOffset? CompletedAtUtc);
+
+public sealed record CaseWorkspaceQualityPlanNonconformanceView(
+    Guid NcrId,
+    Guid? InspectionId,
+    Guid? PlanVersionId,
+    string? PlanCode,
+    string? StageCode,
+    string Category,
+    string Severity,
+    string Title,
+    string Status,
+    string Disposition,
+    Guid? AssignedToMembershipId,
+    string? AssignedToName,
+    Guid? ReworkTaskId,
+    Guid? ReinspectionId,
+    DateTimeOffset CreatedAtUtc);
+
+public sealed record CaseWorkspaceQualityPlanHoldView(
+    Guid HoldId,
+    Guid? InspectionId,
+    Guid? NcrId,
+    string ScopeKind,
+    Guid ScopeId,
+    string Reason,
+    string Trigger,
+    string Status,
+    Guid? AssignedToMembershipId,
+    string? AssignedToName,
+    DateTimeOffset CreatedAtUtc,
+    DateTimeOffset? ReleasedAtUtc,
+    string? ReleaseNote);
+
 public sealed record CaseWorkspaceQualitySummaryView(
     int TotalInspections,
     int Passed,
@@ -285,7 +334,12 @@ public sealed record CaseWorkspaceQualitySummaryView(
     IReadOnlyList<CaseWorkspaceInspectionView> Inspections,
     IReadOnlyList<CaseWorkspaceQualityReleaseView> Releases,
     IReadOnlyList<CaseWorkspaceNonconformanceView> Nonconformances,
-    IReadOnlyList<CaseWorkspaceQualityHoldView> ActiveHolds);
+    IReadOnlyList<CaseWorkspaceQualityHoldView> ActiveHolds,
+    IReadOnlyList<CaseWorkspaceQualityPlanStageView>? PlanStages = null,
+    IReadOnlyList<CaseWorkspaceQualityPlanNonconformanceView>? PlanNonconformances = null,
+    IReadOnlyList<CaseWorkspaceQualityPlanHoldView>? PlanHolds = null,
+    int OpenPlanNonconformances = 0,
+    int ActivePlanHolds = 0);
 
 public sealed record CaseWorkspaceApprovalView(
     Guid ApprovalId,

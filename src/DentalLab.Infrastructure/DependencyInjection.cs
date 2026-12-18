@@ -220,6 +220,11 @@ public static class InfrastructureServices
         services.AddScoped<DentalLab.Application.Quality.Ports.ICapaEffectivenessReviewStore, CapaEffectivenessReviewStore>();
         services.AddScoped<DentalLab.Application.Quality.Ports.IQualityHoldStore, QualityHoldStore>();
         services.AddScoped<DentalLab.Application.Quality.Ports.IQualityReleaseStore, QualityReleaseStore>();
+        // Module 07: advanced quality plans.
+        services.AddScoped<DentalLab.Application.Quality.Ports.IAdvancedQualityStore,
+            DentalLab.Infrastructure.Quality.Stores.EfAdvancedQualityStore>();
+        services.AddScoped<DentalLab.Application.Quality.Ports.IQualityInspectorQualificationProvider,
+            DentalLab.Infrastructure.Workforce.Stores.WorkforceQualityInspectorQualificationProvider>();
         services.AddScoped<DentalLab.Application.Enterprise.Ports.IWorkcellStore, WorkcellStore>();
         services.AddScoped<DentalLab.Application.Enterprise.Ports.IWorkcellEquipmentLinkStore, WorkcellEquipmentLinkStore>();
         services.AddScoped<DentalLab.Application.Enterprise.Ports.ICaseBranchTransferStore, CaseBranchTransferStore>();
@@ -535,6 +540,15 @@ public static class InfrastructureServices
         services.AddScoped<DentalLab.Application.Quality.QualityReleaseService>();
         services.AddScoped<DentalLab.Application.Quality.ProductGenealogyService>();
         services.AddScoped<DentalLab.Application.Quality.QualityMetricsService>();
+        // Module 07: advanced quality plans services.
+        services.AddScoped<DentalLab.Application.Quality.QualityPlanCatalogService>();
+        services.AddScoped<DentalLab.Application.Quality.QualityPlanTemplateService>();
+        services.AddScoped<DentalLab.Application.Quality.QualityPlanService>();
+        services.AddScoped<DentalLab.Application.Quality.QualityPlanGateService>();
+        services.AddScoped<DentalLab.Application.Quality.QualityPlanHoldService>();
+        services.AddScoped<DentalLab.Application.Quality.QualityPlanNonconformanceService>();
+        services.AddScoped<DentalLab.Application.Quality.QualityPlanInspectionService>();
+        services.AddScoped<DentalLab.Application.Quality.QualityPlanAnalyticsService>();
         services.AddScoped<DentalLab.Application.QualityIntelligence.Ports.IQualityAnalyticsStore,
             DentalLab.Infrastructure.QualityIntelligence.EfQualityAnalyticsStore>();
         services.AddScoped<DentalLab.Application.QualityIntelligence.Ports.IQualityInsightStore,

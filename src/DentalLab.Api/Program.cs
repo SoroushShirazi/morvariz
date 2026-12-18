@@ -572,6 +572,7 @@ app.MapScheduling();
 app.MapProductionOptimization();
 app.MapIntegration();
 app.MapQuality();
+app.MapAdvancedQuality();
 app.MapEnterprise();
 app.MapCustomer();
 app.MapSupply();

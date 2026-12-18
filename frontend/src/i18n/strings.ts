@@ -11,6 +11,7 @@ import { inventoryCenterStrings } from './inventoryCenterStrings';
 import { executionCenterStrings } from './executionCenterStrings';
 
 import { qualityCenterStrings } from './qualityCenterStrings';
+import { qualityPlanStrings } from './qualityPlanStrings';
 
 import { customerAccountStrings } from './customerAccountStrings';
 
@@ -2585,7 +2586,7 @@ const aiUxStrings = {
 
 
 
-const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...aiUxStrings.fa, ...autoStrings.fa, ...controlTowerStrings.fa, ...schedulingStrings.fa, ...equipmentCenterStrings.fa, ...inventoryCenterStrings.fa, ...executionCenterStrings.fa, ...qualityCenterStrings.fa, ...customerAccountStrings.fa, ...portalAccountStrings.fa, ...portalBrandingStrings.fa, ...portalCollaborationStrings.fa, ...portalPrescriptionStrings.fa, ...case360Strings.fa, ...productionOptimizationStrings.fa, ...workforceStrings.fa, ...workforceFeatureStrings.fa, perm_workforce_read: 'مشاهده سوابق نیروی انسانی', perm_workforce_manage: 'مدیریت پروفایل‌های نیروی انسانی', perm_workforce_skills_manage: 'مدیریت مهارت‌ها و الزامات', perm_workforce_assess: 'زمان‌بندی و ثبت ارزیابی‌ها', perm_workforce_verify: 'تأیید شایستگی و گواهی‌نامه‌ها', perm_workforce_availability_manage: 'مدیریت دسترس‌پذیری و شیفت‌ها', perm_workforce_development_manage: 'مدیریت برنامه‌های رشد', perm_workforce_documents_read: 'دریافت اسناد خصوصی نیروی انسانی', perm_workforce_export: 'خروجی داده‌های نیروی انسانی', ...prescriptionBuilderStrings.fa, ...portalTrackingStrings.fa, ...collaborationCenterStrings.fa, ...customerSuccessStrings.fa, ...commercialStrings.fa, ...branchStrings.fa, ...analyticsBiStrings.fa, ...saasBillingStrings.fa, ...serverCopyStrings.fa, ...studioStrings.fa,
+const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...aiUxStrings.fa, ...autoStrings.fa, ...controlTowerStrings.fa, ...schedulingStrings.fa, ...equipmentCenterStrings.fa, ...inventoryCenterStrings.fa, ...executionCenterStrings.fa, ...qualityCenterStrings.fa, ...qualityPlanStrings.fa, ...customerAccountStrings.fa, ...portalAccountStrings.fa, ...portalBrandingStrings.fa, ...portalCollaborationStrings.fa, ...portalPrescriptionStrings.fa, ...case360Strings.fa, ...productionOptimizationStrings.fa, ...workforceStrings.fa, ...workforceFeatureStrings.fa, perm_workforce_read: 'مشاهده سوابق نیروی انسانی', perm_workforce_manage: 'مدیریت پروفایل‌های نیروی انسانی', perm_workforce_skills_manage: 'مدیریت مهارت‌ها و الزامات', perm_workforce_assess: 'زمان‌بندی و ثبت ارزیابی‌ها', perm_workforce_verify: 'تأیید شایستگی و گواهی‌نامه‌ها', perm_workforce_availability_manage: 'مدیریت دسترس‌پذیری و شیفت‌ها', perm_workforce_development_manage: 'مدیریت برنامه‌های رشد', perm_workforce_documents_read: 'دریافت اسناد خصوصی نیروی انسانی', perm_workforce_export: 'خروجی داده‌های نیروی انسانی', ...prescriptionBuilderStrings.fa, ...portalTrackingStrings.fa, ...collaborationCenterStrings.fa, ...customerSuccessStrings.fa, ...commercialStrings.fa, ...branchStrings.fa, ...analyticsBiStrings.fa, ...saasBillingStrings.fa, ...serverCopyStrings.fa, ...studioStrings.fa,
 
   appName: 'Morvariz',
 
@@ -8233,6 +8234,7 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   ix_connectorIdPh: 'شناسه اتصال…',
 
   qualityCenter: 'مرکز کیفیت',
+  qualityPlans: 'برنامه‌های کیفیت',
 
   qualityIntelligence: 'هوش کیفیت',
 
@@ -12717,6 +12719,10 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
   perm_quality_override: 'تغییر تصمیم کیفیت',
 
   perm_quality_export: 'خروجی سوابق کیفیت',
+  perm_quality_plans_manage: 'مدیریت برنامه‌ها و قالب‌های کیفیت',
+  perm_quality_plans_approve: 'تأیید و انتشار برنامه‌ها و قالب‌های کیفیت',
+  perm_quality_review: 'بازبینی مستقل بازرسی‌های کیفیت',
+  perm_quality_release: 'آزادسازی محصول و رفع توقف کیفیت',
 
   perm_capa_manage: 'مدیریت اقدامات اصلاحی و پیشگیرانه',
 
@@ -13040,7 +13046,7 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
 
 
 
-const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraStrings.en, ...kaStrings.en, ...aiUxStrings.en, ...autoStrings.en, ...controlTowerStrings.en, ...schedulingStrings.en, ...equipmentCenterStrings.en, ...inventoryCenterStrings.en, ...executionCenterStrings.en, ...qualityCenterStrings.en, ...customerAccountStrings.en, ...portalAccountStrings.en, ...portalBrandingStrings.en, ...portalCollaborationStrings.en, ...portalPrescriptionStrings.en, ...case360Strings.en, ...productionOptimizationStrings.en, ...workforceStrings.en, ...workforceFeatureStrings.en, perm_workforce_read: 'View workforce records', perm_workforce_manage: 'Manage workforce profiles', perm_workforce_skills_manage: 'Manage skills and requirements', perm_workforce_assess: 'Schedule and complete assessments', perm_workforce_verify: 'Verify competencies and certifications', perm_workforce_availability_manage: 'Manage availability and shifts', perm_workforce_development_manage: 'Manage development plans', perm_workforce_documents_read: 'Download private workforce documents', perm_workforce_export: 'Export workforce data', ...prescriptionBuilderStrings.en, ...portalTrackingStrings.en, ...collaborationCenterStrings.en, ...customerSuccessStrings.en, ...commercialStrings.en, ...branchStrings.en, ...analyticsBiStrings.en, ...saasBillingStrings.en, ...serverCopyStrings.en, ...studioStrings.en,  appName: 'Morvariz',
+const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraStrings.en, ...kaStrings.en, ...aiUxStrings.en, ...autoStrings.en, ...controlTowerStrings.en, ...schedulingStrings.en, ...equipmentCenterStrings.en, ...inventoryCenterStrings.en, ...executionCenterStrings.en, ...qualityCenterStrings.en, ...qualityPlanStrings.en, ...customerAccountStrings.en, ...portalAccountStrings.en, ...portalBrandingStrings.en, ...portalCollaborationStrings.en, ...portalPrescriptionStrings.en, ...case360Strings.en, ...productionOptimizationStrings.en, ...workforceStrings.en, ...workforceFeatureStrings.en, perm_workforce_read: 'View workforce records', perm_workforce_manage: 'Manage workforce profiles', perm_workforce_skills_manage: 'Manage skills and requirements', perm_workforce_assess: 'Schedule and complete assessments', perm_workforce_verify: 'Verify competencies and certifications', perm_workforce_availability_manage: 'Manage availability and shifts', perm_workforce_development_manage: 'Manage development plans', perm_workforce_documents_read: 'Download private workforce documents', perm_workforce_export: 'Export workforce data', ...prescriptionBuilderStrings.en, ...portalTrackingStrings.en, ...collaborationCenterStrings.en, ...customerSuccessStrings.en, ...commercialStrings.en, ...branchStrings.en, ...analyticsBiStrings.en, ...saasBillingStrings.en, ...serverCopyStrings.en, ...studioStrings.en,  appName: 'Morvariz',
 
   licExpiringTitle: 'License expiring soon',
 
@@ -18687,6 +18693,7 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   ix_connectorIdPh: 'Connector id…',
 
   qualityCenter: 'Quality center',
+  qualityPlans: 'Quality plans',
 
   qualityIntelligence: 'Quality intelligence',
 
@@ -23167,6 +23174,10 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
   perm_quality_override: 'Override quality decisions',
 
   perm_quality_export: 'Export quality records',
+  perm_quality_plans_manage: 'Manage quality plans and templates',
+  perm_quality_plans_approve: 'Approve and publish quality plans and templates',
+  perm_quality_review: 'Independently review quality inspections',
+  perm_quality_release: 'Release products and clear quality holds',
 
   perm_capa_manage: 'Manage CAPA records',
 
@@ -23492,7 +23503,7 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
 
 export type Dict = Record<keyof typeof fa, string>;
 
-const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar, ...aiUxStrings.ar, ...autoStrings.ar, ...controlTowerStrings.ar, ...schedulingStrings.ar, ...equipmentCenterStrings.ar, ...inventoryCenterStrings.ar, ...executionCenterStrings.ar, ...qualityCenterStrings.ar, ...customerAccountStrings.ar, ...portalAccountStrings.ar, ...portalBrandingStrings.ar, ...portalCollaborationStrings.ar, ...portalPrescriptionStrings.ar, ...case360Strings.ar, ...productionOptimizationStrings.ar, ...workforceStrings.ar, ...workforceFeatureStrings.ar, perm_workforce_read: 'عرض سجلات القوى العاملة', perm_workforce_manage: 'إدارة ملفات القوى العاملة', perm_workforce_skills_manage: 'إدارة المهارات والمتطلبات', perm_workforce_assess: 'جدولة التقييمات وإكمالها', perm_workforce_verify: 'التحقق من الكفاءات والشهادات', perm_workforce_availability_manage: 'إدارة التوافر والمناوبات', perm_workforce_development_manage: 'إدارة خطط التطوير', perm_workforce_documents_read: 'تنزيل مستندات القوى العاملة الخاصة', perm_workforce_export: 'تصدير بيانات القوى العاملة', ...prescriptionBuilderStrings.ar, ...portalTrackingStrings.ar, ...collaborationCenterStrings.ar, ...customerSuccessStrings.ar, ...commercialStrings.ar, ...branchStrings.ar, ...analyticsBiStrings.ar, ...saasBillingStrings.ar, ...serverCopyStrings.ar, ...studioStrings.ar,
+const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar, ...aiUxStrings.ar, ...autoStrings.ar, ...controlTowerStrings.ar, ...schedulingStrings.ar, ...equipmentCenterStrings.ar, ...inventoryCenterStrings.ar, ...executionCenterStrings.ar, ...qualityCenterStrings.ar, ...qualityPlanStrings.ar, ...customerAccountStrings.ar, ...portalAccountStrings.ar, ...portalBrandingStrings.ar, ...portalCollaborationStrings.ar, ...portalPrescriptionStrings.ar, ...case360Strings.ar, ...productionOptimizationStrings.ar, ...workforceStrings.ar, ...workforceFeatureStrings.ar, perm_workforce_read: 'عرض سجلات القوى العاملة', perm_workforce_manage: 'إدارة ملفات القوى العاملة', perm_workforce_skills_manage: 'إدارة المهارات والمتطلبات', perm_workforce_assess: 'جدولة التقييمات وإكمالها', perm_workforce_verify: 'التحقق من الكفاءات والشهادات', perm_workforce_availability_manage: 'إدارة التوافر والمناوبات', perm_workforce_development_manage: 'إدارة خطط التطوير', perm_workforce_documents_read: 'تنزيل مستندات القوى العاملة الخاصة', perm_workforce_export: 'تصدير بيانات القوى العاملة', ...prescriptionBuilderStrings.ar, ...portalTrackingStrings.ar, ...collaborationCenterStrings.ar, ...customerSuccessStrings.ar, ...commercialStrings.ar, ...branchStrings.ar, ...analyticsBiStrings.ar, ...saasBillingStrings.ar, ...serverCopyStrings.ar, ...studioStrings.ar,
 
   appName: 'Morvariz',
 
@@ -29139,6 +29150,7 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   ix_connectorIdPh: 'معرف الموصل…',
 
   qualityCenter: 'مركز الجودة',
+  qualityPlans: 'خطط الجودة',
 
   qualityIntelligence: 'ذكاء الجودة',
 
@@ -33619,6 +33631,10 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
   perm_quality_override: 'تجاوز قرارات الجودة',
 
   perm_quality_export: 'تصدير سجلات الجودة',
+  perm_quality_plans_manage: 'إدارة خطط وقوالب الجودة',
+  perm_quality_plans_approve: 'اعتماد ونشر خطط وقوالب الجودة',
+  perm_quality_review: 'مراجعة فحوصات الجودة بشكل مستقل',
+  perm_quality_release: 'إطلاق المنتجات ورفع تعليقات الجودة',
 
   perm_capa_manage: 'إدارة الإجراءات التصحيحية والوقائية',
 
@@ -33942,7 +33958,7 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
 
 
 
-const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de, ...aiUxStrings.de, ...autoStrings.de, ...controlTowerStrings.de, ...schedulingStrings.de, ...equipmentCenterStrings.de, ...inventoryCenterStrings.de, ...executionCenterStrings.de, ...qualityCenterStrings.de, ...customerAccountStrings.de, ...portalAccountStrings.de, ...portalBrandingStrings.de, ...portalCollaborationStrings.de, ...portalPrescriptionStrings.de, ...case360Strings.de, ...productionOptimizationStrings.de, ...workforceStrings.de, ...workforceFeatureStrings.de, perm_workforce_read: 'Personaldaten anzeigen', perm_workforce_manage: 'Personalprofile verwalten', perm_workforce_skills_manage: 'Qualifikationen und Anforderungen verwalten', perm_workforce_assess: 'Beurteilungen planen und abschließen', perm_workforce_verify: 'Kompetenzen und Zertifikate bestätigen', perm_workforce_availability_manage: 'Verfügbarkeit und Schichten verwalten', perm_workforce_development_manage: 'Entwicklungspläne verwalten', perm_workforce_documents_read: 'Private Personaldokumente herunterladen', perm_workforce_export: 'Personaldaten exportieren', ...prescriptionBuilderStrings.de, ...portalTrackingStrings.de, ...collaborationCenterStrings.de, ...customerSuccessStrings.de, ...commercialStrings.de, ...branchStrings.de, ...analyticsBiStrings.de, ...saasBillingStrings.de, ...serverCopyStrings.de, ...studioStrings.de,  appName: 'Morvariz',
+const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de, ...aiUxStrings.de, ...autoStrings.de, ...controlTowerStrings.de, ...schedulingStrings.de, ...equipmentCenterStrings.de, ...inventoryCenterStrings.de, ...executionCenterStrings.de, ...qualityCenterStrings.de, ...qualityPlanStrings.de, ...customerAccountStrings.de, ...portalAccountStrings.de, ...portalBrandingStrings.de, ...portalCollaborationStrings.de, ...portalPrescriptionStrings.de, ...case360Strings.de, ...productionOptimizationStrings.de, ...workforceStrings.de, ...workforceFeatureStrings.de, perm_workforce_read: 'Personaldaten anzeigen', perm_workforce_manage: 'Personalprofile verwalten', perm_workforce_skills_manage: 'Qualifikationen und Anforderungen verwalten', perm_workforce_assess: 'Beurteilungen planen und abschließen', perm_workforce_verify: 'Kompetenzen und Zertifikate bestätigen', perm_workforce_availability_manage: 'Verfügbarkeit und Schichten verwalten', perm_workforce_development_manage: 'Entwicklungspläne verwalten', perm_workforce_documents_read: 'Private Personaldokumente herunterladen', perm_workforce_export: 'Personaldaten exportieren', ...prescriptionBuilderStrings.de, ...portalTrackingStrings.de, ...collaborationCenterStrings.de, ...customerSuccessStrings.de, ...commercialStrings.de, ...branchStrings.de, ...analyticsBiStrings.de, ...saasBillingStrings.de, ...serverCopyStrings.de, ...studioStrings.de,  appName: 'Morvariz',
 
   licExpiringTitle: 'Lizenz läuft bald ab',
 
@@ -39587,6 +39603,7 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   ix_connectorIdPh: 'Konnektor-ID…',
 
   qualityCenter: 'Qualitätszentrum',
+  qualityPlans: 'Qualitätspläne',
 
   qualityIntelligence: 'Qualitätsintelligenz',
 
@@ -44067,6 +44084,10 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
   perm_quality_override: 'Qualitätsentscheidungen überstimmen',
 
   perm_quality_export: 'Qualitätsaufzeichnungen exportieren',
+  perm_quality_plans_manage: 'Qualitätspläne und -vorlagen verwalten',
+  perm_quality_plans_approve: 'Qualitätspläne und -vorlagen genehmigen und veröffentlichen',
+  perm_quality_review: 'Qualitätsprüfungen unabhängig prüfen',
+  perm_quality_release: 'Produkte freigeben und Qualitätssperren aufheben',
 
   perm_capa_manage: 'CAPA-Aufzeichnungen verwalten',
 
@@ -44388,7 +44409,7 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
 
 };
 
-const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru, ...aiUxStrings.ru, ...autoStrings.ru, ...controlTowerStrings.ru, ...schedulingStrings.ru, ...equipmentCenterStrings.ru, ...inventoryCenterStrings.ru, ...executionCenterStrings.ru, ...qualityCenterStrings.ru, ...customerAccountStrings.ru, ...portalAccountStrings.ru, ...portalBrandingStrings.ru, ...portalCollaborationStrings.ru, ...portalPrescriptionStrings.ru, ...case360Strings.ru, ...productionOptimizationStrings.ru, ...workforceStrings.ru, ...workforceFeatureStrings.ru, perm_workforce_read: 'Просмотр кадровых данных', perm_workforce_manage: 'Управление кадровыми профилями', perm_workforce_skills_manage: 'Управление навыками и требованиями', perm_workforce_assess: 'Назначать и проводить оценки', perm_workforce_verify: 'Подтверждать компетенции и сертификаты', perm_workforce_availability_manage: 'Управление доступностью и сменами', perm_workforce_development_manage: 'Управление планами развития', perm_workforce_documents_read: 'Скачивание личных кадровых документов', perm_workforce_export: 'Экспорт кадровых данных', ...prescriptionBuilderStrings.ru, ...portalTrackingStrings.ru, ...collaborationCenterStrings.ru, ...customerSuccessStrings.ru, ...commercialStrings.ru, ...branchStrings.ru, ...analyticsBiStrings.ru, ...saasBillingStrings.ru, ...serverCopyStrings.ru, ...studioStrings.ru,  appName: 'Морвариз',
+const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru, ...aiUxStrings.ru, ...autoStrings.ru, ...controlTowerStrings.ru, ...schedulingStrings.ru, ...equipmentCenterStrings.ru, ...inventoryCenterStrings.ru, ...executionCenterStrings.ru, ...qualityCenterStrings.ru, ...qualityPlanStrings.ru, ...customerAccountStrings.ru, ...portalAccountStrings.ru, ...portalBrandingStrings.ru, ...portalCollaborationStrings.ru, ...portalPrescriptionStrings.ru, ...case360Strings.ru, ...productionOptimizationStrings.ru, ...workforceStrings.ru, ...workforceFeatureStrings.ru, perm_workforce_read: 'Просмотр кадровых данных', perm_workforce_manage: 'Управление кадровыми профилями', perm_workforce_skills_manage: 'Управление навыками и требованиями', perm_workforce_assess: 'Назначать и проводить оценки', perm_workforce_verify: 'Подтверждать компетенции и сертификаты', perm_workforce_availability_manage: 'Управление доступностью и сменами', perm_workforce_development_manage: 'Управление планами развития', perm_workforce_documents_read: 'Скачивание личных кадровых документов', perm_workforce_export: 'Экспорт кадровых данных', ...prescriptionBuilderStrings.ru, ...portalTrackingStrings.ru, ...collaborationCenterStrings.ru, ...customerSuccessStrings.ru, ...commercialStrings.ru, ...branchStrings.ru, ...analyticsBiStrings.ru, ...saasBillingStrings.ru, ...serverCopyStrings.ru, ...studioStrings.ru,  appName: 'Морвариз',
 
   licExpiringTitle: 'Срок действия лицензии скоро истекает',
 
@@ -50134,6 +50155,7 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
   ix_connectorIdPh: 'Идентификатор коннектора…',
 
   qualityCenter: 'Центр качества',
+  qualityPlans: 'Планы качества',
 
   qualityIntelligence: 'Аналитика качества',
 
@@ -54656,6 +54678,10 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
   perm_quality_override: 'Отменить решения по качеству',
 
   perm_quality_export: 'Рекорды качества экспорта',
+  perm_quality_plans_manage: 'Управление планами и шаблонами качества',
+  perm_quality_plans_approve: 'Утверждение и публикация планов и шаблонов качества',
+  perm_quality_review: 'Независимое согласование проверок качества',
+  perm_quality_release: 'Выпуск продукции и снятие блокировок качества',
 
   perm_capa_manage: 'Управление записями CAPA',
 

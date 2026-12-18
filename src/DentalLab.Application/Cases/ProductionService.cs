@@ -1050,6 +1050,83 @@ public sealed class ProductionService(
         return Result<TaskDetails>.Ok(ToDetails(task));
     }
 
+    /// <summary>Module 07: create an idempotent rework task for a failed advanced quality-plan
+    /// inspection. The source inspection reference is validated by the quality service; this
+    /// method owns task creation/rules exactly like legacy rework.</summary>
+    public async Task<Result<TaskDetails>> CreateQualityReworkTaskAsync(
+        MembershipContext ctx, Guid caseId, Guid sourceInspectionId, TaskInput input, CancellationToken ct = default)
+    {
+        if (!ctx.Has("tasks.create")) return Result<TaskDetails>.Fail(Errors.Forbidden());
+        var writable = await EnsureWritableAsync(ctx.OrgId, ct);
+        if (writable.IsFailure) return Result<TaskDetails>.Fail(writable.Error);
+        var kase = await cases.GetAsync(caseId, ct);
+        if (kase is null || kase.OrgId != ctx.OrgId)
+            return Result<TaskDetails>.Fail(Errors.NotFound("case", caseId.ToString()));
+        if (kase.Status != CaseStatus.Accepted)
+            return Result<TaskDetails>.Fail(Errors.Conflict("Rework requires an accepted case in production."));
+        if (sourceInspectionId == Guid.Empty)
+            return Result<TaskDetails>.Fail(Errors.Validation("A source inspection reference is required."));
+        var existing = (await tasks.SearchAsync(ctx.OrgId, caseId, null, false, null, "Rework", overdueOnly: false,
+                today: default, page: 1, pageSize: 200, ct: ct))
+            .Items.FirstOrDefault(t => t.SourceInspectionId == sourceInspectionId);
+        if (existing is not null) return Result<TaskDetails>.Ok(ToDetails(existing));
+        var title = (input.Title ?? string.Empty).Trim();
+        if (title.Length < 1 || title.Length > 200)
+            return Result<TaskDetails>.Fail(Errors.Validation("Task title is required (1-200 characters)."));
+        var priority = ProductionTaskPriority.Normal;
+        if (input.Priority is not null)
+        {
+            if (!Enum.TryParse<ProductionTaskPriority>(input.Priority, ignoreCase: true, out var parsed))
+                return Result<TaskDetails>.Fail(Errors.Validation("Unknown task priority (Low, Normal, High, Urgent)."));
+            priority = parsed;
+        }
+        Guid? assignee = null;
+        Guid assigneeUser = Guid.Empty;
+        if (input.AssignedMembershipId.HasValue)
+        {
+            var member = await memberships.GetAsync(input.AssignedMembershipId.Value, ct);
+            if (member is null || member.OrgId != ctx.OrgId || member.Status != Domain.Identity.MembershipStatus.Active)
+                return Result<TaskDetails>.Fail(Errors.Validation("Assignment requires an active member of this organization."));
+            assignee = member.MembershipId;
+            assigneeUser = member.UserId;
+        }
+        Domain.Identity.Skill? requiredSkill = null;
+        if (input.RequiredSkillId.HasValue)
+        {
+            var resolved = await ResolveRequiredSkillAsync(ctx, input.RequiredSkillId.Value, ct);
+            if (resolved.IsFailure) return Result<TaskDetails>.Fail(resolved.Error);
+            requiredSkill = resolved.Value;
+        }
+        if (assignee.HasValue)
+        {
+            var holds = await MemberHoldsSkillAsync(ctx, assignee.Value, requiredSkill, ct);
+            if (holds.IsFailure) return Result<TaskDetails>.Fail(holds.Error);
+        }
+        var task = new ProductionTask
+        {
+            TaskId = Guid.NewGuid(), OrgId = ctx.OrgId, CaseId = caseId,
+            Kind = ProductionTaskKind.Rework, SourceInspectionId = sourceInspectionId,
+            Title = title, Notes = BlankToNull(input.Notes), Status = ProductionTaskStatus.Open,
+            Priority = priority, AssignedMembershipId = assignee,
+            RequiredSkillId = requiredSkill?.SkillId, DueDate = input.DueDate,
+            CreatedByMembershipId = ctx.MembershipId, CreatedAtUtc = clock.UtcNow
+        };
+        await tasks.AddAsync(task, ct);
+        await history.AddEventAsync(new CaseEvent
+        {
+            OrgId = ctx.OrgId, CaseId = caseId, Action = "case.rework-created",
+            ActorMembershipId = ctx.MembershipId, Detail = title, CreatedAtUtc = clock.UtcNow
+        }, ct);
+        if (assigneeUser != Guid.Empty && assigneeUser != ctx.UserId)
+            _ = await notifications.CreateAsync(ctx.OrgId, assigneeUser, NotificationEvents.ReworkCreated,
+                "quality", "task", task.TaskId, caseId, ctx.MembershipId, ct,
+                dedupeKey: $"{NotificationEvents.ReworkCreated}:task:{task.TaskId:N}:{assigneeUser:N}");
+        await uow.SaveChangesAsync(ct);
+        await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "task.rework-created",
+            "case", caseId.ToString(), "success", detail: title, ct: ct);
+        return Result<TaskDetails>.Ok(ToDetails(task));
+    }
+
     private async Task<ProductionTask?> LoadTaskAsync(
         MembershipContext ctx, Guid taskId, CancellationToken ct)
     {

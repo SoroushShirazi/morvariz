@@ -8,6 +8,7 @@ using DentalLab.Application.Cases;
 using DentalLab.Application.Cases.Ports;
 using DentalLab.Application.Identity;
 using DentalLab.Application.Identity.Ports;
+using DentalLab.Application.Notifications;
 using DentalLab.Application.Quality.Ports;
 using DentalLab.Domain.Cases;
 using DentalLab.Domain.Common;
@@ -30,6 +31,10 @@ public sealed class QualityReleaseService(
     ICorrectiveActionStore actions,
     IQualityHoldStore holds,
     ICaseHistoryStore history,
+    IAdvancedQualityStore advancedStore,
+    QualityPlanGateService planGates,
+    NotificationService notifications,
+    IMembershipStore memberships,
     IAuditWriter audit,
     IUnitOfWork uow,
     IClock clock,
@@ -121,57 +126,139 @@ public sealed class QualityReleaseService(
         var inspectionsForCase = await inspections.ListForCaseAsync(ctx.OrgId, caseId, ct);
         var finalInspection = inspectionsForCase.Where(i => i.TaskId == null)
             .OrderByDescending(i => i.CreatedAtUtc).FirstOrDefault();
-        // Q-01/Q-05: the verdict alone is not evidence. Readiness re-evaluates the
-        // recorded observations against the pinned plan so a Pass cannot outlive a
-        // Fail observation, and an incomplete plan is reported as a blocker here
-        // instead of surfacing for the first time at review (or, worse, at release).
-        ReleaseCheckView? finalInspectionCheck = null;
-        if (finalInspection is null)
-        {
-            checks.Add(Check("final-inspection", ReleaseCheckStatus.Blocked, "final-inspection.none",
-                "No case-level final inspection is recorded.", "quality-inspection", null));
-        }
-        else
-        {
-            finalInspectionCheck = await EvaluateFinalInspectionEvidenceAsync(ctx, finalInspection, ct);
-            checks.Add(finalInspectionCheck);
-        }
-        checks.Add(finalInspection switch
-        {
-            null => Check("inspection-review", ReleaseCheckStatus.Blocked, "inspection-review.none",
-                "A final inspection must exist before review can be verified.", "quality-inspection", null),
-            { ReviewStatus: InspectionReviewStatus.Approved }
-                when finalInspectionCheck?.Status == ReleaseCheckStatus.Pass => Check("inspection-review",
-                    ReleaseCheckStatus.Pass, "inspection-review.pass",
-                    "The final inspection result is approved.", "quality-inspection",
-                    finalInspection.InspectionId.ToString()),
-            { ReviewStatus: InspectionReviewStatus.Approved } => Check("inspection-review",
-                ReleaseCheckStatus.Blocked, "inspection-review.evidence-changed",
-                "The approved review no longer matches the recorded inspection evidence.",
-                "quality-inspection", finalInspection.InspectionId.ToString()),
+        var planGate = await planGates.EvaluateForCaseAsync(ctx.OrgId, caseId, clock.UtcNow, ct);
+        Guid? finalInspectionReference = finalInspection?.InspectionId;
 
-            { ReviewStatus: InspectionReviewStatus.PendingReview } => Check("inspection-review",
-                ReleaseCheckStatus.Blocked, "inspection-review.pending",
-                "The final inspection is awaiting independent review.",
-                "quality-inspection", finalInspection.InspectionId.ToString()),
-            { ReviewStatus: InspectionReviewStatus.Rejected } => Check("inspection-review",
-                ReleaseCheckStatus.Blocked, "inspection-review.rejected",
-                "The final inspection was rejected.", "quality-inspection",
-                finalInspection.InspectionId.ToString(),
-                new[] { finalInspection.ReviewNote ?? "" },
-                finalInspection.ReviewNote ?? ""),
-            _ => Check("inspection-review", ReleaseCheckStatus.Blocked, "inspection-review.changes",
-                "The final inspection requires changes before release.", "quality-inspection",
-                finalInspection.InspectionId.ToString(),
-                new[] { finalInspection.ReviewNote ?? "" },
-                finalInspection.ReviewNote ?? "")
-        });
-
-        if (finalInspection is { Verdict: InspectionVerdict.Pass,
-            ReviewStatus: InspectionReviewStatus.Approved })
+        // Module 07: when published advanced quality plans apply, mandatory stage
+        // inspections and configured release gates replace the legacy final-only
+        // readiness path. Legacy behavior is preserved when no plan applies.
+        if (planGate is not null)
         {
-            var evidence = await EvidenceCheckAsync(ctx, finalInspection, ct);
-            if (evidence is not null) checks.Add(evidence);
+            if (planGate.Decision == ApplicabilityDecisions.Applicable)
+            {
+                var planCodes = planGate.Plans.Select(p => $"{p.Code} v{p.VersionNumber}").ToArray();
+                checks.Add(Check("quality-plan", ReleaseCheckStatus.Pass, "quality-plan.applicable",
+                    $"Published quality plan(s) apply: {string.Join(", ", planCodes)}.", "quality-plan",
+                    string.Join(",", planGate.Plans.Select(p => p.PlanVersionId)),
+                    planCodes));
+                var blockingStages = planGate.BlockingStages;
+                var blockingDetailValues = blockingStages.Select(s =>
+                    $"{s.PlanCode}:{s.StageCode}:{s.Outcome}").ToArray();
+                checks.Add(blockingStages.Count == 0
+                    ? Check("quality-plan-inspections", ReleaseCheckStatus.Pass,
+                        "quality-plan-inspections.pass",
+                        "All required quality plan stage inspections are passed, or validly conditionally accepted.",
+                        "quality-plan-inspection",
+                        string.Join(",", planGate.RequiredStages.Where(s => s.InspectionId.HasValue)
+                            .Select(s => s.InspectionId!.Value)))
+                    : Check("quality-plan-inspections", ReleaseCheckStatus.Blocked,
+                        "quality-plan-inspections.blocked",
+                        $"{blockingStages.Count} required quality plan stage inspection(s) are missing, incomplete, failed or expired.",
+                        "quality-plan-inspection",
+                        string.Join(",", blockingStages.Select(s => s.PlanVersionId)),
+                        blockingDetailValues,
+                        blockingStages.Select(s => $"{s.PlanCode} / {s.StageName}: {s.Outcome}").ToArray()));
+                finalInspectionReference = planGate.RequiredStages
+                    .Where(s => s.Outcome is "Passed" or "ConditionallyAccepted" && s.InspectionId.HasValue)
+                    .OrderByDescending(s => s.InspectionId).Select(s => s.InspectionId).FirstOrDefault()
+                    ?? finalInspectionReference;
+            }
+            else if (planGate.Decision == ApplicabilityDecisions.MissingPlan)
+            {
+                checks.Add(Check("quality-plan", ReleaseCheckStatus.Blocked, "quality-plan.required",
+                    planGate.Summary, "quality-plan", kase.CaseId.ToString()));
+            }
+            else if (planGate.Decision == ApplicabilityDecisions.Conflict)
+            {
+                var conflictValues = planGate.Conflicts.SelectMany(c => new[] { c.Code, c.Message })
+                    .Concat(planGate.Conflicts.SelectMany(c => c.PlanCodes)).ToArray();
+                checks.Add(Check("quality-plan", ReleaseCheckStatus.Blocked, "quality-plan.conflict",
+                    planGate.Summary, "quality-plan", kase.CaseId.ToString(), conflictValues,
+                    planGate.Conflicts.Select(c => c.Message).ToArray()));
+            }
+            else
+            {
+                checks.Add(Check("quality-plan", ReleaseCheckStatus.Pass, "quality-plan.none",
+                    "No published quality plan applies to this case.", "quality-plan", kase.CaseId.ToString()));
+            }
+
+            checks.Add(planGate.OpenNonconformances.Count == 0
+                ? Check("quality-plan-nonconformances", ReleaseCheckStatus.Pass,
+                    "quality-plan-nonconformances.clear",
+                    "No quality plan nonconformance remains open.", "quality-plan-ncr",
+                    kase.CaseId.ToString())
+                : Check("quality-plan-nonconformances", ReleaseCheckStatus.Blocked,
+                    "quality-plan-nonconformances.open",
+                    $"{planGate.OpenNonconformances.Count} quality plan nonconformance(s) remain open.",
+                    "quality-plan-ncr", string.Join(",", planGate.OpenNonconformances.Select(n => n.NcrId)),
+                    planGate.OpenNonconformances.SelectMany(n => new[] { n.Title, n.Status.ToString() }).ToArray(),
+                    planGate.OpenNonconformances.Select(n => $"{n.Title}: {n.Status}").ToArray()));
+            checks.Add(planGate.BlockingHolds.Count == 0
+                ? Check("quality-plan-holds", ReleaseCheckStatus.Pass, "quality-plan-holds.clear",
+                    "No blocking quality plan hold applies.", "quality-plan-hold",
+                    kase.CaseId.ToString())
+                : Check("quality-plan-holds", ReleaseCheckStatus.Blocked, "quality-plan-holds.active",
+                    $"{planGate.BlockingHolds.Count} blocking quality plan hold(s) apply.",
+                    "quality-plan-hold",
+                    string.Join(",", planGate.BlockingHolds.Select(h => h.HoldId)),
+                    planGate.BlockingHolds.SelectMany(h => new[] { h.ScopeKind, h.Reason }).ToArray(),
+                    planGate.BlockingHolds.Select(h => $"{h.ScopeKind}: {h.Reason}").ToArray()));
+        }
+
+        if (planGate is not { HasApplicablePlans: true })
+        {
+            // Q-01/Q-05: the verdict alone is not evidence. Readiness re-evaluates the
+            // recorded observations against the pinned plan so a Pass cannot outlive a
+            // Fail observation, and an incomplete plan is reported as a blocker here
+            // instead of surfacing for the first time at review (or, worse, at release).
+            ReleaseCheckView? finalInspectionCheck = null;
+            if (finalInspection is null)
+            {
+                checks.Add(Check("final-inspection", ReleaseCheckStatus.Blocked, "final-inspection.none",
+                    "No case-level final inspection is recorded.", "quality-inspection", null));
+            }
+            else
+            {
+                finalInspectionCheck = await EvaluateFinalInspectionEvidenceAsync(ctx, finalInspection, ct);
+                checks.Add(finalInspectionCheck);
+            }
+            checks.Add(finalInspection switch
+            {
+                null => Check("inspection-review", ReleaseCheckStatus.Blocked, "inspection-review.none",
+                    "A final inspection must exist before review can be verified.", "quality-inspection", null),
+                { ReviewStatus: InspectionReviewStatus.Approved }
+                    when finalInspectionCheck?.Status == ReleaseCheckStatus.Pass => Check("inspection-review",
+                        ReleaseCheckStatus.Pass, "inspection-review.pass",
+                        "The final inspection result is approved.", "quality-inspection",
+                        finalInspection.InspectionId.ToString()),
+                { ReviewStatus: InspectionReviewStatus.Approved } => Check("inspection-review",
+                    ReleaseCheckStatus.Blocked, "inspection-review.evidence-changed",
+                    "The approved review no longer matches the recorded inspection evidence.",
+                    "quality-inspection", finalInspection.InspectionId.ToString()),
+
+                { ReviewStatus: InspectionReviewStatus.PendingReview } => Check("inspection-review",
+                    ReleaseCheckStatus.Blocked, "inspection-review.pending",
+                    "The final inspection is awaiting independent review.",
+                    "quality-inspection", finalInspection.InspectionId.ToString()),
+                { ReviewStatus: InspectionReviewStatus.Rejected } => Check("inspection-review",
+                    ReleaseCheckStatus.Blocked, "inspection-review.rejected",
+                    "The final inspection was rejected.", "quality-inspection",
+                    finalInspection.InspectionId.ToString(),
+                    new[] { finalInspection.ReviewNote ?? "" },
+                    finalInspection.ReviewNote ?? ""),
+                _ => Check("inspection-review", ReleaseCheckStatus.Blocked, "inspection-review.changes",
+                    "The final inspection requires changes before release.", "quality-inspection",
+                    finalInspection.InspectionId.ToString(),
+                    new[] { finalInspection.ReviewNote ?? "" },
+                    finalInspection.ReviewNote ?? "")
+            });
+
+            if (finalInspection is { Verdict: InspectionVerdict.Pass,
+                ReviewStatus: InspectionReviewStatus.Approved })
+            {
+                var evidence = await EvidenceCheckAsync(ctx, finalInspection, ct);
+                if (evidence is not null) checks.Add(evidence);
+            }
         }
 
         var caseNcrs = await ncrs.ListForCaseAsync(ctx.OrgId, caseId, ct);
@@ -244,7 +331,7 @@ public sealed class QualityReleaseService(
 
         var decision = QualityReleasePolicy.Decide(checks);
         var readiness = new ReleaseReadinessView(caseId, kase.CaseNumber, decision, clock.UtcNow,
-            finalInspection?.InspectionId, checks,
+            finalInspectionReference, checks,
             checks.Where(c => c.Status == ReleaseCheckStatus.Blocked).Select(c => $"{c.Key}: {c.Summary}").ToList(),
             checks.Where(c => c.Status is ReleaseCheckStatus.Warning or ReleaseCheckStatus.Unknown)
                 .Select(c => $"{c.Key}: {c.Summary}").ToList());
@@ -430,6 +517,9 @@ public sealed class QualityReleaseService(
         await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(),
             "quality.release.requested", "quality-release", release.ReleaseId.ToString(),
             "success", detail: readiness.Decision, ct: ct);
+        await QualityPlanSupport.NotifyPermissionAsync(notifications, memberships, ctx.OrgId,
+            "quality.override", NotificationEvents.QualityReleaseRequested, "quality-release",
+            release.ReleaseId, caseId, ctx.MembershipId, "request", ct, uow);
         return Result<QualityReleaseDetails>.Ok(ToDetails(release, kase.CaseNumber));
     }
 
@@ -509,6 +599,14 @@ public sealed class QualityReleaseService(
             release.Status == QualityReleaseStatus.Approved
                 ? "quality.release.approved" : "quality.release.rejected",
             "quality-release", release.ReleaseId.ToString(), "success", ct: ct);
+        var releaseEvent = release.Status == QualityReleaseStatus.Approved
+            ? NotificationEvents.QualityReleaseApproved : NotificationEvents.QualityReleaseRejected;
+        await QualityPlanSupport.NotifyMembershipAsync(notifications, memberships, ctx.OrgId,
+            release.RequestedByMembershipId, releaseEvent, "quality-release", release.ReleaseId,
+            release.CaseId, ctx.MembershipId, "requester", ct, uow);
+        await QualityPlanSupport.NotifyPermissionAsync(notifications, memberships, ctx.OrgId,
+            "quality.inspect", releaseEvent, "quality-release", release.ReleaseId,
+            release.CaseId, ctx.MembershipId, "decided", ct, uow);
         return Result<QualityReleaseDetails>.Ok(ToDetails(release, kase.CaseNumber));
     }
 
@@ -563,6 +661,71 @@ public sealed class QualityReleaseService(
             return Result<IReadOnlyList<QualityReleaseDetails>>.Fail(Errors.Forbidden());
         var rows = await releases.ListForCaseAsync(ctx.OrgId, caseId, ct);
         return Result<IReadOnlyList<QualityReleaseDetails>>.Ok(rows.Select(r => ToDetails(r, kase.CaseNumber)).ToList());
+    }
+
+    public async Task<Result<QualityReleaseQueuePageView>> ListQueueAsync(
+        MembershipContext ctx, string? status = null, Guid? caseId = null,
+        int page = 1, int pageSize = 25, CancellationToken ct = default)
+    {
+        if (!ctx.Has("quality.read")) return Result<QualityReleaseQueuePageView>.Fail(Errors.Forbidden());
+        if (!string.IsNullOrWhiteSpace(status)
+            && !Enum.TryParse<QualityReleaseStatus>(status, true, out _))
+            return Result<QualityReleaseQueuePageView>.Fail(Errors.Validation(
+                "Release status must be Pending, Approved, Rejected or Restricted."));
+        page = Math.Max(1, page);
+        pageSize = pageSize is < 1 or > 200 ? 25 : pageSize;
+        var (rows, total) = await releases.SearchAsync(ctx.OrgId, status, caseId, page, pageSize, ct);
+        var items = await ToQueueItemsAsync(ctx.OrgId, rows, ct);
+        return Result<QualityReleaseQueuePageView>.Ok(new QualityReleaseQueuePageView(items, total, page, pageSize));
+    }
+
+    public async Task<Result<QualityReleaseQueueItemView>> GetQueueItemAsync(
+        MembershipContext ctx, Guid releaseId, CancellationToken ct = default)
+    {
+        if (!ctx.Has("quality.read")) return Result<QualityReleaseQueueItemView>.Fail(Errors.Forbidden());
+        var row = await releases.GetAsync(releaseId, ct);
+        if (row is null || row.OrgId != ctx.OrgId)
+            return Result<QualityReleaseQueueItemView>.Fail(Errors.NotFound("quality-release", releaseId.ToString()));
+        if (ctx.BranchId.HasValue && row.BranchId.HasValue && row.BranchId != ctx.BranchId)
+            return Result<QualityReleaseQueueItemView>.Fail(Errors.Forbidden());
+        var items = await ToQueueItemsAsync(ctx.OrgId, [row], ct);
+        return Result<QualityReleaseQueueItemView>.Ok(items[0]);
+    }
+
+    private async Task<IReadOnlyList<QualityReleaseQueueItemView>> ToQueueItemsAsync(
+        Guid orgId, IReadOnlyList<QualityRelease> rows, CancellationToken ct)
+    {
+        if (rows.Count == 0) return [];
+        var caseIds = rows.Select(r => r.CaseId).Distinct().ToList();
+        var casesByNumber = await advancedStore.GetCaseNumbersAsync(orgId, caseIds, ct);
+        var memberIds = rows.SelectMany(r => new[]
+        {
+            r.RequestedByMembershipId,
+            r.DecidedByMembershipId ?? Guid.Empty,
+            r.RestrictedByMembershipId ?? Guid.Empty
+        }).ToList();
+        var names = await advancedStore.GetMemberNamesAsync(orgId, memberIds, ct);
+        string? Name(Guid? id) => id.HasValue && names.TryGetValue(id.Value, out var n) ? n : null;
+        return rows.Select(r => new QualityReleaseQueueItemView(
+            r.ReleaseId, r.CaseId, casesByNumber.GetValueOrDefault(r.CaseId) ?? "?",
+            r.BranchId, r.Status.ToString(), r.FinalInspectionId, r.RequestNote,
+            r.RequestedByMembershipId, Name(r.RequestedByMembershipId), r.RequestedAtUtc,
+            r.DecidedByMembershipId, Name(r.DecidedByMembershipId), r.DecidedAtUtc,
+            r.DecisionNote, r.RestrictedByMembershipId, r.RestrictedAtUtc, r.RestrictionReason,
+            ParseChecks(r.RequestSnapshotJson), ParseChecks(r.DecisionSnapshotJson))).ToList();
+    }
+
+    private static IReadOnlyList<ReleaseCheckView> ParseChecks(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json)) return [];
+        try
+        {
+            return JsonSerializer.Deserialize<List<ReleaseCheckView>>(json) ?? [];
+        }
+        catch (JsonException)
+        {
+            return [];
+        }
     }
 
     private static QualityReleaseDetails ToDetails(QualityRelease r, string caseNumber) => new(

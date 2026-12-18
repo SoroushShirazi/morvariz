@@ -81,6 +81,10 @@ export const PERMISSION_LABELS: Record<string, string> = {
   'quality.read': 'perm_quality_read',
   'quality.inspect': 'perm_quality_inspect',
   'quality.override': 'perm_quality_override',
+  'quality.plans.manage': 'perm_quality_plans_manage',
+  'quality.plans.approve': 'perm_quality_plans_approve',
+  'quality.review': 'perm_quality_review',
+  'quality.release': 'perm_quality_release',
   'quality.export': 'perm_quality_export',
   'capa.manage': 'perm_capa_manage',
 

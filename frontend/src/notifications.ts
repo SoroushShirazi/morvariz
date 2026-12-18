@@ -91,6 +91,21 @@ const COPY: Record<string, { title: keyof Dict; hint: keyof Dict }> = {
   'workforce-development-milestone-due': { title: 'wf_ntf_development', hint: 'wf_nh_development' },
   'workforce-development-plan-overdue': { title: 'wf_ntf_development', hint: 'wf_nh_development' },
   'workforce-coverage-risk': { title: 'wf_ntf_development', hint: 'wf_nh_development' },
+  'quality-plan-published': { title: 'qp_notifTitlePlanPublished', hint: 'qp_notifHintPlanPublished' },
+  'quality-inspection-assigned': { title: 'qp_notifTitleInspectionAssigned', hint: 'qp_notifHintInspectionAssigned' },
+  'quality-inspection-submitted': { title: 'qp_notifTitleInspectionSubmitted', hint: 'qp_notifHintInspectionSubmitted' },
+  'quality-inspection-passed': { title: 'qp_notifTitleInspectionPassed', hint: 'qp_notifHintInspectionPassed' },
+  'quality-inspection-failed': { title: 'qp_notifTitleInspectionFailed', hint: 'qp_notifHintInspectionFailed' },
+  'quality-review-required': { title: 'qp_notifTitleReviewRequired', hint: 'qp_notifHintReviewRequired' },
+  'quality-evidence-requested': { title: 'qp_notifTitleEvidenceRequested', hint: 'qp_notifHintEvidenceRequested' },
+  'quality-reinspection-requested': { title: 'qp_notifTitleReinspectionRequested', hint: 'qp_notifHintReinspectionRequested' },
+  'quality-nonconformance-created': { title: 'qp_notifTitleNcrCreated', hint: 'qp_notifHintNcrCreated' },
+  'quality-rework-assigned': { title: 'qp_notifTitleReworkAssigned', hint: 'qp_notifHintReworkAssigned' },
+  'quality-hold-created': { title: 'qp_notifTitleHoldCreated', hint: 'qp_notifHintHoldCreated' },
+  'quality-hold-released': { title: 'qp_notifTitleHoldReleased', hint: 'qp_notifHintHoldReleased' },
+  'quality-release-requested': { title: 'qp_notifTitleReleaseRequested', hint: 'qp_notifHintReleaseRequested' },
+  'quality-release-approved': { title: 'qp_notifTitleReleaseApproved', hint: 'qp_notifHintReleaseApproved' },
+  'quality-release-rejected': { title: 'qp_notifTitleReleaseRejected', hint: 'qp_notifHintReleaseRejected' },
   'workforce-schedule-revalidation-required': { title: 'wf_ntf_development', hint: 'wf_nh_development' },
 };
 
@@ -150,6 +165,15 @@ const ACTIONABLE = new Set([
   'workforce-availability-submitted',
   'workforce-development-milestone-due',
   'workforce-schedule-revalidation-required',
+  'quality-inspection-assigned',
+  'quality-inspection-failed',
+  'quality-review-required',
+  'quality-evidence-requested',
+  'quality-reinspection-requested',
+  'quality-nonconformance-created',
+  'quality-rework-assigned',
+  'quality-hold-created',
+  'quality-release-requested',
 ]);
 
 export function isActionRequired(eventType: string): boolean {

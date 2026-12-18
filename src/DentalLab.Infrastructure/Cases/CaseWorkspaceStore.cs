@@ -193,6 +193,42 @@ public sealed class CaseWorkspaceStore(OperationsDbContext db) : ICaseWorkspaceS
             i.TemplateId, i.TemplateRevisionNumber, i.ReviewStatus.ToString(),
             i.ReviewedByMembershipId, i.ReviewedAtUtc, i.ReviewNote)).ToList();
 
+        var planInspectionEntities = await db.QualityPlanInspections.AsNoTracking()
+            .Where(i => i.OrgId == orgId && i.CaseId == caseId)
+            .OrderByDescending(i => i.CreatedAtUtc).Take(100).ToListAsync(ct);
+        var planIds = planInspectionEntities.Select(i => i.PlanId).Distinct().ToList();
+        var planHeaders = planIds.Count == 0 ? [] : await db.QualityPlans.AsNoTracking()
+            .Where(p => p.OrgId == orgId && planIds.Contains(p.PlanId))
+            .Select(p => new { p.PlanId, p.Code, p.Name }).ToListAsync(ct);
+        var planHeaderById = planHeaders.ToDictionary(p => p.PlanId);
+        var planInspections = planInspectionEntities.Select(i =>
+        {
+            planHeaderById.TryGetValue(i.PlanId, out var plan);
+            return new CaseWorkspacePlanInspectionRow(i.InspectionId, i.PlanId,
+                plan?.Code ?? "?", plan?.Name ?? "?", i.PlanVersionNumber, i.StageCode, i.StageName,
+                i.Status.ToString(), i.DecisionOutcome, i.DecisionSummary, i.DueDateUtc,
+                i.AssignedInspectorMembershipId, i.SubmittedAtUtc, i.CompletedAtUtc);
+        }).ToList();
+        var planNcrEntities = await db.QualityPlanNonconformances.AsNoTracking()
+            .Where(n => n.OrgId == orgId && n.CaseId == caseId)
+            .OrderByDescending(n => n.CreatedAtUtc).Take(50).ToListAsync(ct);
+        var planInspectionsById = planInspectionEntities.ToDictionary(i => i.InspectionId);
+        var planNcrs = planNcrEntities.Select(n =>
+        {
+            planInspectionsById.TryGetValue(n.InspectionId ?? Guid.Empty, out var pi);
+            return new CaseWorkspacePlanNcrRow(n.NcrId, n.InspectionId, pi?.PlanVersionId,
+                pi?.StageCode, n.Category, n.Severity, n.Title, n.Status.ToString(),
+                n.Disposition.ToString(), n.AssignedToMembershipId, n.ReworkTaskId,
+                n.ReinspectionId, n.CreatedAtUtc);
+        }).ToList();
+        var planHolds = await db.QualityPlanHolds.AsNoTracking()
+            .Where(h => h.OrgId == orgId && h.CaseId == caseId)
+            .OrderByDescending(h => h.CreatedAtUtc).Take(50)
+            .Select(h => new CaseWorkspacePlanHoldRow(h.HoldId, h.InspectionId, h.NcrId,
+                h.ScopeKind, h.ScopeId, h.Reason, h.Trigger, h.Status.ToString(),
+                h.AssignedToMembershipId, h.CreatedAtUtc, h.ReleasedAtUtc, h.ReleaseNote))
+            .ToListAsync(ct);
+
         return new CaseWorkspaceQualityData(
             inspections, observations,
             releases.Select(r => new CaseWorkspaceReleaseRow(
@@ -204,7 +240,7 @@ public sealed class CaseWorkspaceStore(OperationsDbContext db) : ICaseWorkspaceS
                 n.NcrId, n.InspectionId, n.TaskId, n.Category, n.Title, n.Description,
                 n.Status.ToString(), n.EvidenceAssetId, n.OwnerMembershipId, n.ReworkTaskId,
                 n.ResolutionNote, n.CreatedAtUtc)).ToList(),
-            holds);
+            holds, planInspections, planNcrs, planHolds);
     }
 
     public async Task<CaseWorkspaceApprovalData> GetApprovalsAsync(

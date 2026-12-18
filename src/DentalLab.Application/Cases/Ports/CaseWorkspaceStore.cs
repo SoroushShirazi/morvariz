@@ -136,7 +136,26 @@ public sealed record CaseWorkspaceQualityData(
     IReadOnlyList<CaseWorkspaceObservationRow> Observations,
     IReadOnlyList<CaseWorkspaceReleaseRow> Releases,
     IReadOnlyList<CaseWorkspaceNcrRow> Nonconformances,
-    IReadOnlyList<CaseWorkspaceHoldRow> Holds);
+    IReadOnlyList<CaseWorkspaceHoldRow> Holds,
+    IReadOnlyList<CaseWorkspacePlanInspectionRow>? PlanInspections = null,
+    IReadOnlyList<CaseWorkspacePlanNcrRow>? PlanNonconformances = null,
+    IReadOnlyList<CaseWorkspacePlanHoldRow>? PlanHolds = null);
+
+public sealed record CaseWorkspacePlanInspectionRow(
+    Guid InspectionId, Guid PlanId, string PlanCode, string PlanName, int PlanVersionNumber,
+    string StageCode, string StageName, string Status, string DecisionOutcome,
+    string? DecisionSummary, DateTimeOffset? DueDateUtc, Guid? AssignedInspectorMembershipId,
+    DateTimeOffset? SubmittedAtUtc, DateTimeOffset? CompletedAtUtc);
+
+public sealed record CaseWorkspacePlanNcrRow(
+    Guid NcrId, Guid? InspectionId, Guid? PlanVersionId, string? StageCode, string Category,
+    string Severity, string Title, string Status, string Disposition,
+    Guid? AssignedToMembershipId, Guid? ReworkTaskId, Guid? ReinspectionId, DateTimeOffset CreatedAtUtc);
+
+public sealed record CaseWorkspacePlanHoldRow(
+    Guid HoldId, Guid? InspectionId, Guid? NcrId, string ScopeKind, Guid ScopeId,
+    string Reason, string Trigger, string Status, Guid? AssignedToMembershipId,
+    DateTimeOffset CreatedAtUtc, DateTimeOffset? ReleasedAtUtc, string? ReleaseNote);
 
 public sealed record CaseWorkspaceApprovalRow(
     Guid ApprovalId,

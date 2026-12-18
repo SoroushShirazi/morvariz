@@ -199,6 +199,19 @@ public sealed class QualityReleaseStore(OperationsDbContext db) : IQualityReleas
                 && r.Status == QualityReleaseStatus.Approved)
             .OrderByDescending(r => r.DecidedAtUtc).FirstOrDefaultAsync(ct);
 
+    public async Task<(List<QualityRelease> Items, int Total)> SearchAsync(
+        Guid orgId, string? status, Guid? caseId, int page, int pageSize, CancellationToken ct = default)
+    {
+        var q = db.QualityReleases.IgnoreQueryFilters().AsNoTracking().Where(r => r.OrgId == orgId);
+        if (caseId.HasValue) q = q.Where(r => r.CaseId == caseId);
+        if (!string.IsNullOrWhiteSpace(status) && Enum.TryParse<QualityReleaseStatus>(status, true, out var parsed))
+            q = q.Where(r => r.Status == parsed);
+        var total = await q.CountAsync(ct);
+        var items = await q.OrderByDescending(r => r.RequestedAtUtc).ThenBy(r => r.ReleaseId)
+            .Skip((Math.Max(1, page) - 1) * pageSize).Take(pageSize).ToListAsync(ct);
+        return (items, total);
+    }
+
     public Task AddAsync(QualityRelease release, CancellationToken ct = default)
     {
         db.QualityReleases.Add(release);

@@ -98,6 +98,22 @@ public static class NotificationEvents
     public const string WorkforceDevelopmentPlanOverdue = "workforce-development-plan-overdue";
     public const string WorkforceCoverageRisk = "workforce-coverage-risk";
     public const string WorkforceScheduleRevalidationRequired = "workforce-schedule-revalidation-required";
+    // Module 07: advanced quality plan events.
+    public const string QualityPlanPublished = "quality-plan-published";
+    public const string QualityInspectionAssigned = "quality-inspection-assigned";
+    public const string QualityInspectionSubmitted = "quality-inspection-submitted";
+    public const string QualityInspectionPassed = "quality-inspection-passed";
+    public const string QualityInspectionFailed = "quality-inspection-failed";
+    public const string QualityReviewRequired = "quality-review-required";
+    public const string QualityEvidenceRequested = "quality-evidence-requested";
+    public const string QualityReinspectionRequested = "quality-reinspection-requested";
+    public const string QualityNonconformanceCreated = "quality-nonconformance-created";
+    public const string QualityReworkAssigned = "quality-rework-assigned";
+    public const string QualityHoldCreated = "quality-hold-created";
+    public const string QualityHoldReleased = "quality-hold-released";
+    public const string QualityReleaseRequested = "quality-release-requested";
+    public const string QualityReleaseApproved = "quality-release-approved";
+    public const string QualityReleaseRejected = "quality-release-rejected";
 
     public static readonly IReadOnlySet<string> Tracking = new HashSet<string>(StringComparer.Ordinal)
     {
@@ -136,7 +152,12 @@ public static class NotificationEvents
         WorkforceCertificationRenewalSubmitted, WorkforceCertificationRenewalDecided,
         WorkforceAvailabilitySubmitted, WorkforceAvailabilityDecided,
         WorkforceDevelopmentMilestoneDue, WorkforceDevelopmentPlanOverdue, WorkforceCoverageRisk,
-        WorkforceScheduleRevalidationRequired
+        WorkforceScheduleRevalidationRequired,
+        QualityPlanPublished, QualityInspectionAssigned, QualityInspectionSubmitted,
+        QualityInspectionPassed, QualityInspectionFailed, QualityReviewRequired,
+        QualityEvidenceRequested, QualityReinspectionRequested, QualityNonconformanceCreated,
+        QualityReworkAssigned, QualityHoldCreated, QualityHoldReleased, QualityReleaseRequested,
+        QualityReleaseApproved, QualityReleaseRejected
     };
 
     public static readonly IReadOnlySet<string> Categories = new HashSet<string>(StringComparer.Ordinal)

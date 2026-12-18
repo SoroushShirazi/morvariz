@@ -59,7 +59,7 @@ public sealed class ModuleBoundaryTests
         ["Prescriptions"] = ["Cases", "Catalog", "Collaboration", "Crm", "Files", "Inventory", "Notifications"],
         ["Procurement"] = ["Cases", "Catalog", "Enterprise", "Inventory", "Knowledge"],
         ["ProductionExecution"] = ["Cases", "Enterprise", "Equipment", "Inventory", "Quality", "Scheduling"],
-        ["Quality"] = ["Cases", "Catalog", "Crm", "Dispatch", "Enterprise", "Equipment", "Files", "Integration", "Inventory", "Studio"],
+        ["Quality"] = ["Cases", "Catalog", "Crm", "Dispatch", "Enterprise", "Equipment", "Files", "Integration", "Inventory", "Notifications", "Studio"],
         ["QualityIntelligence"] = ["Quality"],
         ["Reviews"] = ["Cases", "Comparison", "Crm", "Files", "Mesh", "Notifications", "Portal", "Studio"],
         ["Saas"] = ["Notifications", "Ops"],

@@ -251,6 +251,21 @@ public sealed class OperationsDbContext(
     public DbSet<QualityHold> QualityHolds => Set<QualityHold>();
     public DbSet<QualityRelease> QualityReleases => Set<QualityRelease>();
     public DbSet<QualityInsight> QualityInsights => Set<QualityInsight>();
+    // Module 07: advanced quality plans tables (existing `quality` schema).
+    public DbSet<QualityProgramSettings> QualityProgramSettings => Set<QualityProgramSettings>();
+    public DbSet<QualityStage> QualityStages => Set<QualityStage>();
+    public DbSet<QualityStageDependency> QualityStageDependencies => Set<QualityStageDependency>();
+    public DbSet<QualityPlan> QualityPlans => Set<QualityPlan>();
+    public DbSet<QualityPlanVersion> QualityPlanVersions => Set<QualityPlanVersion>();
+    public DbSet<QualityPlanApplicabilityRule> QualityPlanApplicabilityRules => Set<QualityPlanApplicabilityRule>();
+    public DbSet<QualityInspectionTemplate> QualityInspectionTemplates => Set<QualityInspectionTemplate>();
+    public DbSet<QualityInspectionTemplateVersion> QualityInspectionTemplateVersions => Set<QualityInspectionTemplateVersion>();
+    public DbSet<QualityPlanInspection> QualityPlanInspections => Set<QualityPlanInspection>();
+    public DbSet<QualityPlanInspectionResult> QualityPlanInspectionResults => Set<QualityPlanInspectionResult>();
+    public DbSet<QualityPlanInspectionEvidence> QualityPlanInspectionEvidence => Set<QualityPlanInspectionEvidence>();
+    public DbSet<QualityInspectionAssignmentHistory> QualityInspectionAssignmentHistories => Set<QualityInspectionAssignmentHistory>();
+    public DbSet<QualityPlanNonconformance> QualityPlanNonconformances => Set<QualityPlanNonconformance>();
+    public DbSet<QualityPlanHold> QualityPlanHolds => Set<QualityPlanHold>();
     public DbSet<Workcell> Workcells => Set<Workcell>();
     public DbSet<SupplierProduct> SupplierProducts => Set<SupplierProduct>();
     public DbSet<ReceivingDiscrepancy> ReceivingDiscrepancies => Set<ReceivingDiscrepancy>();
@@ -532,6 +547,21 @@ public sealed class OperationsDbContext(
         modelBuilder.Entity<QualityHold>().HasQueryFilter(h => h.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<QualityRelease>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<QualityInsight>().HasQueryFilter(i => i.OrgId == _tenantScope.CurrentTenantId);
+        // Module 07: advanced quality plan rows are tenant-bound and fail closed.
+        modelBuilder.Entity<QualityProgramSettings>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<QualityStage>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<QualityStageDependency>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<QualityPlan>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<QualityPlanVersion>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<QualityPlanApplicabilityRule>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<QualityInspectionTemplate>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<QualityInspectionTemplateVersion>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<QualityPlanInspection>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<QualityPlanInspectionResult>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<QualityPlanInspectionEvidence>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<QualityInspectionAssignmentHistory>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<QualityPlanNonconformance>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<QualityPlanHold>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<Workcell>().HasQueryFilter(w => w.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<SupplierProduct>().HasQueryFilter(s => s.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<ReceivingDiscrepancy>().HasQueryFilter(d => d.OrgId == _tenantScope.CurrentTenantId);
