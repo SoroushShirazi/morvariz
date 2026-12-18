@@ -574,6 +574,7 @@ app.MapIntegration();
 app.MapQuality();
 app.MapAdvancedQuality();
 app.MapAdvancedCapa();
+app.MapAdvancedCosting();
 app.MapEnterprise();
 app.MapCustomer();
 app.MapSupply();

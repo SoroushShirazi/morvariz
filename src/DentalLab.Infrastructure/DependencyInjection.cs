@@ -568,6 +568,22 @@ public static class InfrastructureServices
         services.AddScoped<DentalLab.Application.Capa.CapaAnalyticsService>();
         services.AddScoped<DentalLab.Application.Capa.CapaMaintenanceService>();
         services.AddTransient<IJobHandler, DentalLab.Infrastructure.Capa.CapaMaintenanceJobHandler>();
+        // Module 09: job costing & profitability.
+        services.AddScoped<DentalLab.Application.Costing.Ports.ICostingStore,
+            DentalLab.Infrastructure.Costing.Stores.EfCostingStore>();
+        services.AddScoped<DentalLab.Application.Costing.Ports.ICostingSourceReader,
+            DentalLab.Infrastructure.Costing.Stores.EfCostingSourceReader>();
+        services.AddScoped<DentalLab.Application.Costing.CostEntryWriter>();
+        services.AddScoped<DentalLab.Application.Costing.CostEntryViewService>();
+        services.AddScoped<DentalLab.Application.Costing.CostingCatalogService>();
+        services.AddScoped<DentalLab.Application.Costing.CostEstimateService>();
+        services.AddScoped<DentalLab.Application.Costing.CostLedgerService>();
+        services.AddScoped<DentalLab.Application.Costing.CostLaborEquipmentService>();
+        services.AddScoped<DentalLab.Application.Costing.CostOverheadService>();
+        services.AddScoped<DentalLab.Application.Costing.CostProfitabilityService>();
+        services.AddScoped<DentalLab.Application.Costing.CostFinalizationService>();
+        services.AddScoped<DentalLab.Application.Costing.CostingMaintenanceService>();
+        services.AddTransient<IJobHandler, DentalLab.Infrastructure.Costing.CostingMaintenanceJobHandler>();
         services.AddScoped<DentalLab.Application.QualityIntelligence.Ports.IQualityAnalyticsStore,
             DentalLab.Infrastructure.QualityIntelligence.EfQualityAnalyticsStore>();
         services.AddScoped<DentalLab.Application.QualityIntelligence.Ports.IQualityInsightStore,

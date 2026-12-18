@@ -14,7 +14,7 @@ export type NavLabelKey =
   | 'reports' | 'exceptions' | 'imports' | 'assets' | 'equipment' | 'knowledge'
   | 'knowledgeAssistant' | 'automations' | 'integrations' | 'partners' | 'subscription' | 'analytics' | 'enterprise'
   | 'academy' | 'account' | 'copilot' | 'intake' | 'workflow' | 'workflows' | 'tasks' | 'documents' | 'forecasting' | 'branding'
-  | 'orgStructure' | 'prescriptions' | 'workforce';
+  | 'orgStructure' | 'prescriptions' | 'workforce' | 'costing';
 
 export interface LandingOption {
   key: NavLabelKey;
@@ -50,6 +50,7 @@ export const LANDING_OPTIONS: LandingOption[] = [
   { key: 'documents', path: '/documents', need: 'assets.read' },
   { key: 'forecasting', path: '/forecasting', need: 'tasks.read' },
   { key: 'finance', path: '/finance' },
+  { key: 'costing', path: '/costing', need: 'costing.read' },
   { key: 'commercial', path: '/commercial', need: 'pricing.read' },
   { key: 'inventory', path: '/inventory-center' },
   { key: 'quality', path: '/quality' },
@@ -100,6 +101,7 @@ export function destPath(key: string | null): string | null {
   if (key === 'qualityPlans') return '/quality-plans';
   if (key === 'qualityIntelligence') return '/quality-intelligence';
   if (key === 'capa') return '/capa';
+  if (key === 'costing') return '/costing';
   if (key === 'knowledgeAssistant') return '/knowledge-assistant';
   if (key === 'equipment') return '/equipment-center';
   if (key === 'inventory') return '/inventory-center';
@@ -114,7 +116,7 @@ export function destPath(key: string | null): string | null {
     'shipments', 'inventory', 'procurement', 'finance', 'reports', 'commercial', 'priceLists', 'branding',
     'exceptions', 'imports', 'assets', 'equipment', 'knowledge', 'automations',
     'integrations', 'partners', 'subscription', 'analytics', 'enterprise',
-    'academy', 'account', 'orgStructure', 'prescriptions', 'workforce',
+    'academy', 'account', 'orgStructure', 'prescriptions', 'workforce', 'costing',
   ];
   return (known as string[]).includes(key ?? '') ? `/${key}` : null;
 }

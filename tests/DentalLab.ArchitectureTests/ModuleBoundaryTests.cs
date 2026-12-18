@@ -30,6 +30,7 @@ public sealed class ModuleBoundaryTests
         ["Automation"] = ["Cases", "Notifications"],
         ["Branding"] = ["Files"],
         ["Capa"] = ["Collaboration", "Files", "Notifications", "Quality"],
+        ["Costing"] = ["Notifications"],
         ["Cases"] = ["Catalog", "Collaboration", "Crm", "Dispatch", "Enterprise", "Equipment", "Files", "Finance", "Integration", "Inventory", "Notifications", "Portal", "Prescriptions", "Quality", "Studio"],
         ["Catalog"] = ["Crm"],
         ["Collaboration"] = ["Cases", "Crm", "Files", "Notifications", "Portal"],

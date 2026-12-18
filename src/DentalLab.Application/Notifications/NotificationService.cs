@@ -141,6 +141,29 @@ public static class NotificationEvents
     public const string CapaReopened = "capa-reopened";
     public const string CapaRelatedIncidentDetected = "capa-related-incident-detected";
     public const string CapaRecurrenceReviewDue = "capa-recurrence-review-due";
+    // Module 09: job costing & profitability events (generic copy only; amounts are never placed in notifications).
+    public const string CostingEstimateCreated = "costing-estimate-created";
+    public const string CostingEstimateSubmitted = "costing-estimate-submitted";
+    public const string CostingEstimateRevised = "costing-estimate-revised";
+    public const string CostingEstimateApproved = "costing-estimate-approved";
+    public const string CostingVarianceDetected = "costing-variance-detected";
+    public const string CostingSourceReceived = "costing-source-received";
+    public const string CostingEntryCreated = "costing-entry-created";
+    public const string CostingEntryAdjusted = "costing-entry-adjusted";
+    public const string CostingEntryReversed = "costing-entry-reversed";
+    public const string CostingMaterialUpdated = "costing-material-updated";
+    public const string CostingLaborRecorded = "costing-labor-recorded";
+    public const string CostingEquipmentRecorded = "costing-equipment-recorded";
+    public const string CostingOverheadAllocated = "costing-overhead-allocated";
+    public const string CostingFinalizationReady = "costing-finalization-ready";
+    public const string CostingFinalized = "costing-finalized";
+    public const string CostingReopened = "costing-reopened";
+    public const string CostingReconciliationFailed = "costing-reconciliation-failed";
+    public const string CostingLowMargin = "costing-low-margin";
+    public const string CostingNegativeMargin = "costing-negative-margin";
+    public const string CostingMissingData = "costing-missing-data";
+    public const string CostingPolicyApproved = "costing-policy-approved";
+    public const string CostingRateApproved = "costing-rate-approved";
 
     public static readonly IReadOnlySet<string> Tracking = new HashSet<string>(StringComparer.Ordinal)
     {
@@ -191,7 +214,13 @@ public static class NotificationEvents
         CapaActionCreated, CapaActionAssigned, CapaActionOverdue, CapaActionBlocked,
         CapaActionCompleted, CapaPreventiveActionApproved, CapaEffectivenessDue,
         CapaEffectivenessFailed, CapaEffectivenessApproved, CapaClosureRequested, CapaClosed,
-        CapaReopened, CapaRelatedIncidentDetected, CapaRecurrenceReviewDue
+        CapaReopened, CapaRelatedIncidentDetected, CapaRecurrenceReviewDue,
+        CostingEstimateCreated, CostingEstimateSubmitted, CostingEstimateRevised, CostingEstimateApproved,
+        CostingVarianceDetected, CostingSourceReceived, CostingEntryCreated, CostingEntryAdjusted,
+        CostingEntryReversed, CostingMaterialUpdated, CostingLaborRecorded, CostingEquipmentRecorded,
+        CostingOverheadAllocated, CostingFinalizationReady, CostingFinalized, CostingReopened,
+        CostingReconciliationFailed, CostingLowMargin, CostingNegativeMargin, CostingMissingData,
+        CostingPolicyApproved, CostingRateApproved
     };
 
     public static readonly IReadOnlySet<string> Categories = new HashSet<string>(StringComparer.Ordinal)

@@ -220,6 +220,32 @@ export const PERMISSION_LABELS: Record<string, string> = {
   'workforce.development.manage': 'perm_workforce_development_manage',
   'workforce.documents.read': 'perm_workforce_documents_read',
   'workforce.export': 'perm_workforce_export',
+
+  // Module 09: job costing and profitability
+  'costing.read': 'perm_costing_read',
+  'costing.settings.manage': 'perm_costing_settings_manage',
+  'costing.policies.manage': 'perm_costing_policies_manage',
+  'costing.policies.approve': 'perm_costing_policies_approve',
+  'costing.rates.manage': 'perm_costing_rates_manage',
+  'costing.rates.approve': 'perm_costing_rates_approve',
+  'costing.estimates.manage': 'perm_costing_estimates_manage',
+  'costing.estimates.approve': 'perm_costing_estimates_approve',
+  'costing.entries.manual': 'perm_costing_entries_manual',
+  'costing.entries.approve': 'perm_costing_entries_approve',
+  'costing.entries.adjust': 'perm_costing_entries_adjust',
+  'costing.labor.record': 'perm_costing_labor_record',
+  'costing.labor.approve': 'perm_costing_labor_approve',
+  'costing.equipment.record': 'perm_costing_equipment_record',
+  'costing.equipment.approve': 'perm_costing_equipment_approve',
+  'costing.overhead.manage': 'perm_costing_overhead_manage',
+  'costing.overhead.approve': 'perm_costing_overhead_approve',
+  'costing.overhead.run': 'perm_costing_overhead_run',
+  'costing.adjustments.approve': 'perm_costing_adjustments_approve',
+  'costing.finalize': 'perm_costing_finalize',
+  'costing.reopen': 'perm_costing_reopen',
+  'costing.profitability.read': 'perm_costing_profitability_read',
+  'costing.analytics': 'perm_costing_analytics',
+  'costing.export': 'perm_costing_export',
 };
 
 /** Localized label for a permission scope, or null when the scope is unknown

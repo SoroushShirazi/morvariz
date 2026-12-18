@@ -58,7 +58,15 @@ public static class PermissionCatalog
         // Module 06: workforce and skills management.
         "workforce.read", "workforce.manage", "workforce.skills.manage",
         "workforce.assess", "workforce.verify", "workforce.availability.manage",
-        "workforce.development.manage", "workforce.documents.read", "workforce.export"
+        "workforce.development.manage", "workforce.documents.read", "workforce.export",
+        // Module 09: job costing and profitability.
+        "costing.read", "costing.settings.manage", "costing.policies.manage", "costing.policies.approve",
+        "costing.rates.manage", "costing.rates.approve", "costing.estimates.manage", "costing.estimates.approve",
+        "costing.entries.manual", "costing.entries.approve", "costing.entries.adjust",
+        "costing.labor.record", "costing.labor.approve", "costing.equipment.record", "costing.equipment.approve",
+        "costing.overhead.manage", "costing.overhead.approve", "costing.overhead.run",
+        "costing.adjustments.approve", "costing.finalize", "costing.reopen",
+        "costing.profitability.read", "costing.analytics", "costing.export"
     };
 
     public static bool IsKnown(string permission) => All.Contains(permission);

@@ -103,6 +103,7 @@ const AnalyticsPage = page(() => import('./pages/Analytics'), 'AnalyticsPage');
 
 const QualityCenterPage = page(() => import('./pages/QualityCenter'), 'QualityCenterPage');
 const CapaPage = page(() => import('./pages/Capa'), 'CapaPage');
+const CostingPage = page(() => import('./pages/Costing'), 'CostingPage');
 const QualityPlansPage = page(() => import('./pages/QualityPlans'), 'QualityPlansPage');
 const QualityIntelligencePage = page(
   () => import('./pages/QualityIntelligence'),
@@ -347,6 +348,7 @@ export function App() {
                     <Route path="quality-center" element={<QualityCenterPage />} />
                     <Route path="quality-plans" element={<QualityPlansPage />} />
                     <Route path="capa" element={<CapaPage />} />
+                    <Route path="costing" element={<CostingPage />} />
                     <Route path="quality-intelligence" element={<QualityIntelligencePage />} />
                     <Route path="enterprise" element={<EnterpriseCenterPage />} />
                     <Route path="academy" element={<AcademyPage />} />
