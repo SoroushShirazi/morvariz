@@ -185,31 +185,25 @@ public sealed class ProductionPlanningQueryService(
                 reasons, mine, own);
         }).ToList();
 
-        var today = DateOnly.FromDateTime(now.UtcDateTime);
-        var fromDate = DateOnly.FromDateTime(from.UtcDateTime);
-        var toDate = DateOnly.FromDateTime(to.UtcDateTime);
-        var memberRows = (await store.GetTechnicianSourcesAsync(ctx.OrgId, effective, fromDate, toDate, ct))
-            .ToDictionary(m => m.MembershipId);
-        var manualBlocks = (await store.ListUnavailabilityAsync(ctx.OrgId, now, now.AddDays(1), ct))
-            .Where(b => b.ResourceKind == UnavailabilityResourceKinds.Membership)
-            .GroupBy(b => b.ResourceId).ToDictionary(g => g.Key, g => g.ToList());
+        var allSkillIds = snapshot.Technicians.SelectMany(t => t.SkillIds).Distinct().ToList();
+        var skillNameRows = allSkillIds.Count == 0 ? [] : await store.GetSkillNamesAsync(ctx.OrgId, allSkillIds, ct);
+        var skillNamesById = skillNameRows.GroupBy(s => s.SkillId).ToDictionary(g => g.Key, g => g.First().SkillName);
         var technicianViews = new List<PlanningTechnicianResourceView>();
         foreach (var tech in snapshot.Technicians.OrderBy(t => t.DisplayName, StringComparer.Ordinal))
         {
-            memberRows.TryGetValue(tech.MembershipId, out var member);
-            var reasons = new List<string>();
-            var leaveNow = member?.ApprovedLeaves.FirstOrDefault(l => l.FromDate <= today && l.ToDate >= today);
-            if (leaveNow is not null)
-                reasons.Add($"Approved leave {leaveNow.FromDate:yyyy-MM-dd} to {leaveNow.ToDate:yyyy-MM-dd}");
-            foreach (var block in manualBlocks.GetValueOrDefault(tech.MembershipId) ?? [])
-                if (block.StartUtc <= now && block.EndUtc > now)
-                    reasons.Add(block.Reason);
+            var reasons = tech.Unavailable
+                .Where(i => i.StartUtc <= now && i.EndUtc >= now)
+                .Select(i => "Unavailable during the current period (approved leave or recorded unavailability)")
+                .Distinct().ToList();
             var mine = activeAllocations.Where(a => a.TechnicianMembershipId == tech.MembershipId).ToList();
             var own = calendars.FirstOrDefault(c => c.ScopeKind == CalendarScopeKinds.Membership
                 && c.ScopeId == tech.MembershipId);
             technicianViews.Add(new PlanningTechnicianResourceView(
                 tech.MembershipId, tech.DisplayName, tech.BranchId, tech.IsActive,
-                member?.SkillNames ?? [], tech.HasVerifiedSkillEvidence,
+                tech.SkillIds.Select(id => skillNamesById.GetValueOrDefault(id))
+                    .Where(n => !string.IsNullOrWhiteSpace(n)).Select(n => n!)
+                    .Distinct().OrderBy(n => n, StringComparer.Ordinal).ToList(),
+                tech.HasVerifiedSkillEvidence,
                 reasons.Count > 0, reasons, mine.Sum(a => a.Minutes), mine.Count, own));
         }
 

@@ -106,6 +106,7 @@ public sealed class ProductionService(
     DentalLab.Application.Files.Ports.ICaseAssetLinkStore caseAssets,
     DentalLab.Application.Quality.Ports.IQualityTemplateStore qualityTemplates,
     DentalLab.Application.Quality.Ports.IQualityTemplateRevisionStore qualityTemplateRevisions,
+    IWorkforceAssignmentGate workforceGate,
     IAuditWriter audit,
     IUnitOfWork uow,
     IClock clock,
@@ -114,6 +115,32 @@ public sealed class ProductionService(
 {
     private static bool IsTerminal(ProductionTaskStatus s) =>
         s is ProductionTaskStatus.Completed or ProductionTaskStatus.Cancelled;
+
+    private async Task<Result> CheckWorkforceAssignmentAsync(
+        MembershipContext ctx, Guid membershipId, Guid taskId, Guid? requiredSkillId,
+        string? operationKey, string? operationName, Guid? workcellId, Guid? equipmentId, CancellationToken ct)
+    {
+        var gate = await workforceGate.CheckAsync(new WorkforceAssignmentCheckRequest(
+            ctx.OrgId, membershipId, taskId, requiredSkillId, operationKey, operationName,
+            workcellId, equipmentId), ct);
+        if (gate.Allowed) return Result.Ok();
+        var detail = string.Join(" ", new[] { gate.Summary }.Concat(gate.Reasons)
+            .Where(x => !string.IsNullOrWhiteSpace(x)).Distinct());
+        if (detail.Length > 1000) detail = detail[..1000];
+        return Result.Fail(Errors.Validation(detail));
+    }
+
+    private async Task RecordWorkforceAssignmentAsync(
+        MembershipContext ctx, Guid taskId, Guid caseId, Guid? technicianId, Guid? previousTechnicianId,
+        string action, string? reason, Guid? requiredSkillId, string? operationKey = null,
+        string? operationName = null, Guid? workcellId = null, Guid? equipmentId = null,
+        int? plannedMinutes = null, DateTimeOffset? startUtc = null, DateTimeOffset? endUtc = null)
+    {
+        await workforceGate.RecordAssignmentAsync(new WorkforceAssignmentHistoryRequest(
+            ctx.OrgId, taskId, caseId, ctx.MembershipId, technicianId, previousTechnicianId,
+            action, "Production", reason, requiredSkillId, operationKey, operationName,
+            workcellId, equipmentId, plannedMinutes, startUtc, endUtc));
+    }
 
     private async Task<Result> EnsureWritableAsync(Guid orgId, CancellationToken ct)
     {
@@ -223,6 +250,9 @@ public sealed class ProductionService(
         {
             var holds = await MemberHoldsSkillAsync(ctx, assignee.Value, requiredSkill, ct);
             if (holds.IsFailure) return Result<TaskDetails>.Fail(holds.Error);
+            var gate = await CheckWorkforceAssignmentAsync(ctx, assignee.Value, Guid.Empty, requiredSkill?.SkillId,
+                null, null, null, null, ct);
+            if (gate.IsFailure) return Result<TaskDetails>.Fail(gate.Error);
         }
 
         var task = new ProductionTask
@@ -251,6 +281,9 @@ public sealed class ProductionService(
         await uow.SaveChangesAsync(ct);
         await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "task.created",
             "case", caseId.ToString(), "success", detail: title, ct: ct);
+        if (assignee.HasValue)
+            await RecordWorkforceAssignmentAsync(ctx, task.TaskId, caseId, assignee, null, "Assigned",
+                "Task created with assignee", requiredSkill?.SkillId);
         return Result<TaskDetails>.Ok(ToDetails(task));
     }
 
@@ -429,6 +462,9 @@ public sealed class ProductionService(
         {
             var holds = await MemberHoldsSkillAsync(ctx, assignee.Value, requiredSkill, ct);
             if (holds.IsFailure) return Result<TaskDetails>.Fail(holds.Error);
+            var gate = await CheckWorkforceAssignmentAsync(ctx, assignee.Value, Guid.Empty, requiredSkill?.SkillId,
+                null, null, null, null, ct);
+            if (gate.IsFailure) return Result<TaskDetails>.Fail(gate.Error);
         }
 
         var task = new ProductionTask
@@ -458,6 +494,9 @@ public sealed class ProductionService(
         await uow.SaveChangesAsync(ct);
         await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "task.created",
             "task", task.TaskId.ToString(), "success", detail: title, ct: ct);
+        if (assignee.HasValue)
+            await RecordWorkforceAssignmentAsync(ctx, task.TaskId, parent.CaseId, assignee, null, "Assigned",
+                "Subtask created with assignee", requiredSkill?.SkillId);
         return Result<TaskDetails>.Ok(ToDetails(task));
     }
 
@@ -493,6 +532,9 @@ public sealed class ProductionService(
             var holds = await MemberHoldsSkillAsync(ctx, task.AssignedMembershipId.Value, required, ct);
             if (holds.IsFailure) return Result<TaskDetails>.Fail(holds.Error);
         }
+        var startGate = await CheckWorkforceAssignmentAsync(ctx, task.AssignedMembershipId.Value, task.TaskId,
+            task.RequiredSkillId, null, null, null, null, ct);
+        if (startGate.IsFailure) return Result<TaskDetails>.Fail(startGate.Error);
         var startBlocker = await FirstIncompleteDependencyAsync(ctx, task.TaskId, ct);
         if (startBlocker is not null)
             return Result<TaskDetails>.Fail(Errors.Conflict(
@@ -525,6 +567,9 @@ public sealed class ProductionService(
         {
             var holds = await MemberHoldsSkillAsync(ctx, task.AssignedMembershipId.Value, requiredSkill, ct);
             if (holds.IsFailure) return Result<TaskDetails>.Fail(holds.Error);
+            var gate = await CheckWorkforceAssignmentAsync(ctx, task.AssignedMembershipId.Value, task.TaskId,
+                requiredSkill?.SkillId, null, null, null, null, ct);
+            if (gate.IsFailure) return Result<TaskDetails>.Fail(gate.Error);
         }
 
         task.RequiredSkillId = requiredSkill?.SkillId;
@@ -681,10 +726,18 @@ public sealed class ProductionService(
             var holds = await MemberHoldsSkillAsync(ctx, member.MembershipId, required, ct);
             if (holds.IsFailure) return Result<TaskDetails>.Fail(holds.Error);
         }
+        var previousAssignee = task.AssignedMembershipId;
+        var reassignGate = await CheckWorkforceAssignmentAsync(ctx, member.MembershipId, task.TaskId,
+            task.RequiredSkillId, null, null, null, null, ct);
+        if (reassignGate.IsFailure) return Result<TaskDetails>.Fail(reassignGate.Error);
 
         task.AssignedMembershipId = member.MembershipId;
         await NotifyAssigneeAsync(ctx, task.CaseId, task.TaskId, member.MembershipId, ct);
-        return await SaveTaskAsync(ctx, task, "case.task-reassigned", membershipId.ToString(), ct);
+        var reassignOutcome = await SaveTaskAsync(ctx, task, "case.task-reassigned", membershipId.ToString(), ct);
+        if (reassignOutcome.IsSuccess)
+            await RecordWorkforceAssignmentAsync(ctx, task.TaskId, task.CaseId, member.MembershipId,
+                previousAssignee, "Reassigned", "Task reassigned via production workflow", task.RequiredSkillId);
+        return reassignOutcome;
     }
 
     // M38: safe bulk operations. Every record reuses the single-task transition

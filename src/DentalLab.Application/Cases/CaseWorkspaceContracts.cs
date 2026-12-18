@@ -196,7 +196,14 @@ public sealed record CaseWorkspaceProductionSummaryView(
     int OverdueOpen,
     IReadOnlyList<CaseWorkspaceTaskView> Tasks,
     IReadOnlyList<CaseWorkspaceOperationView> RecentOperations,
-    IReadOnlyList<CaseWorkspaceAllocationView> ScheduleAllocations);
+    IReadOnlyList<CaseWorkspaceAllocationView> ScheduleAllocations,
+    IReadOnlyList<CaseWorkspaceWorkforceAssignmentView>? WorkforceAssignments = null);
+
+public sealed record CaseWorkspaceWorkforceAssignmentView(
+    Guid TaskId, Guid? TechnicianMembershipId, string? TechnicianName, string? JobTitle,
+    IReadOnlyList<string> VerifiedSkills, string AssignmentStatus, string? OperationName,
+    DateTimeOffset? PlannedStartUtc, DateTimeOffset? PlannedEndUtc, string? WorkcellName,
+    string? QualificationSummary);
 
 public sealed record CaseWorkspaceInspectionObservationView(
     Guid ObservationId,

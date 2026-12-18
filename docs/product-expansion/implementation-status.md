@@ -21,9 +21,11 @@ evidence-backed verification.
   see `docs/features/feature-04-case-360-workspace.md`).
 - **Module 05 — Advanced Production Optimization:** `COMPLETE` (acceptance gate passed 2026-12-18;
   see `docs/features/feature-05-advanced-production-optimization.md`).
-- **Next module:** Feature 06 — Workforce & Skills Management (`NOT STARTED`;
+- **Module 06 — Workforce & Skills Management:** `COMPLETE` (acceptance gate passed 2026-12-18;
+  see `docs/features/feature-06-workforce-skills-management.md`).
+- **Next module:** Feature 07 — Advanced Quality Plans (`NOT STARTED`;
   not started by this increment).
-- **Rule in force:** Feature 06 begins only after Feature 05 acceptance (now
+- **Rule in force:** Feature 07 begins only after Feature 06 acceptance (now
   satisfied). Sequential gate remains for every following module.
 
 ## Master tracker
@@ -35,7 +37,7 @@ evidence-backed verification.
 | 03 | Smart Prescription Builder | COMPLETE | Declarative template/schema + closed condition AST + value validator + diff; template/version/lookup/draft/submission/amendment services; idempotent submit/amend using CaseService; org-configurable shade lookups | M141 `prescription` schema: 8 tables + filtered unique indexes (one Published/template, one Open amendment/submission, draft/submission idempotency, lookup kind/code) + fail-closed tenant filters | Staff `/api/v1/orgs/{orgId}/prescriptions/*` (templates/draft/validate/preview/publish/archive/duplicate/versions/compare/lookups/case panel/amendment request) + portal `/api/v1/portal/prescriptions/*` (templates/lookups/drafts/uploads/submissions/amendments) | Admin directory + lookup manager + builder (metadata, sections/fields, safe conditions/rules, preview, validate, publish, versions/compare) `/org/:orgId/prescriptions[/:templateId]`; clinic directory, guided fill/resume, detail, amendment `/portal/prescriptions/*`; staff Case 360 panel | Desktop builder with live desktop/mobile preview + validation report; mobile-first guided form step flow + review checklist + structured 422 jump-to-field + success snapshot; RTL logical layout | Validated 1440x900 + 390x844 in fa/ar/en/de/ru across 5 pages (50 audits): 0 axe, 0 overflow, 0 sub-44px controls, RTL/LTR correct | Creator/clinic/org-scoped drafts + blind 404; staged asset ownership/link validation; stale template 409; immutable published versions/snapshots; forged schema/keys rejected; structured 422; cross-tenant/cross-clinic/unauthorized/injection/double-submit/audit-redaction tests | New 5-locale satellite `prescriptionBuilderStrings` + notification/update labels; UI, validation, upload, tooth status and lookup copy in fa/ar/en/de/ru | Unit 875/875 (new engine 7); targeted integration 46/46 incl. `SmartPrescriptionTests` 5/5 + `AuthorizationMatrixTests` 10/10; frontend verify 472/472 (36 files); live Playwright+axe tag 6RQ86: 32 functional checks, 50 audits clean | Existing MembershipContext/permissions, CaseService, Catalog/Inventory, ToothNumbering, DigitalAssetService/IFileStore, NotificationService, audit outbox, UI/i18n/nav | Non-blocking boundaries: no outbound email/push; flat condition-group editor (nested AST readable in historical viewer); no auto-migration of old documents; lookup list page cap | PASS |
 | 04 | Case 360° Workspace | COMPLETE | Read-only composition over Cases/Prescriptions/Collaboration/Files/Production/Quality/Approvals/Delivery/Finance via existing services + bounded read-only EF projection; no new domain entity/table; per-section Available/Forbidden/Unavailable; server-derived explainable attention; allowed-only action descriptors; cursor timeline with server-side visibility filtering | No migration (read-only over existing tables) | Staff `/api/v1/cases/{id}/workspace`, `/timeline`, `/attention` (`cases.read`); portal `/api/v1/portal/cases/{caseId}/workspace`, `/timeline`, `/attention` (`portal.read` + clinic scope) | Staff `/org/:orgId/cases/:caseId/workspace` linked from CaseDetail header + Cases desktop/mobile list; portal `/portal/cases/:caseId/workspace` linked from portal case page; embedded CasePrescriptionsPanel + CaseCollaborationCenter, portal snapshot, files upload/download, timeline load-more | Responsive mobile-first workspace; distinct Forbidden/Unavailable/empty states; 44px targets; logical RTL/LTR; wrapped content | Live 1440x900 + 390x844 in fa/ar/en/de/ru on both surfaces (20 audits): 0 axe, 0 overflow, 0 sub-44px, 0 dir/lang issues | Blind 404 cross-clinic/cross-tenant; branch-scope 404; portal internal data/identities/counts/detail stripped; forbidden financial isolated; allowlisted DTOs | `case360Strings.ts` 299 keys x5 merged into strings.ts; dynamic labels + server-English fallback for unknown/missing attention params | Unit 891/891 (new policy 16); targeted integration 41/41 incl. CaseWorkspaceTests 5/5 (Scenarios A-E); frontend verify 492/492 (38 files, +20) + encoding/i18n/permissions/build clean; live Playwright+axe tag B9BRA 52 checks + 20 audits clean | Existing Modules 01-03 services/panels/endpoints, DigitalAsset/FileStore, Finance/CaseTracking/Collaboration/Production/Quality/Shipment services, UI/i18n/nav | Non-blocking: full ArchitectureTests retain 6 pre-existing failures outside Module 04; workspace file preview bounded to 5 recent; attention fallback English for future codes/missing params; no new outbound provider | PASS |
 | 05 | Advanced Production Optimization | COMPLETE | Deterministic resource-constrained heuristic engine (priority-dispatch list scheduling, 31-day/500-task bounds, 3 policies, configurable weights, hard constraints: dependencies/cycles, holds/blocked, calendars/breaks, workcell capacity slots, technician skill/availability/exclusive booking, equipment availability/link/exclusive booking, cumulative materials without reservation, horizon); planning snapshot builder + canonical SHA-256 input hash; versioned immutable routings + apply-to-case via ProductionService; calendars/profiles/manual unavailability; background run executor (idempotent/resumable/cancellable) + legacy plan/version/allocation mirror; proposal lifecycle with stale-input rejection, validation and concurrency-serialized activation/supersede; in-memory what-if simulations; planning overview/backlog/resources/capacity/insights and delegated hold | M142 `AdvancedProductionOptimization`: 12 tables in existing `scheduling` schema (routings/versions/case snapshots, task planning details, calendars/shifts/exceptions, unavailability, workcell profiles, optimization runs/simulations, schedule activation) + indexes/filtered unique idempotency + fail-closed tenant filters; applied test/dev DB | `/api/v1/orgs/{orgId}/production/*`: routings CRUD/draft/publish/archive/versions/apply-to-case; calendars CRUD; workcell profile; unavailability list/create/delete; optimization runs list/create/get/result/cancel/submit/approve/reject/publish; proposal schedule detail/move/reassign; planning hold; simulations create/list/get/result; planning overview/backlog/resources/capacity/insights (401 anonymous, permissions `scheduling.read/manage/approve/publish` + `tasks.update`, 422 validation, 409 stable conflict codes) | New route `/org/:orgId/production-planning` with 5 tabs: overview KPIs/insights/capacity/at-risk/recent; filtered backlog with material readiness + hold dialog; optimize form/run history/board+cards/manual move-reassign dialogs/proposal actions/metrics/unscheduled explanations/prior versions; what-if builder with downtime/absence/shortage/additional tasks/comparison/history; resources/setup (capacity profile, calendars, unavailability, routing create/publish/archive/apply). Nav entry + links from Scheduling and Production Control | Responsive desktop/mobile, 44px controls, logical RTL/LTR, explained conflict errors, AI-free deterministic messaging with explicit "not proven optimal" note | 1280×800 desktop + 390×844 mobile validated across 5 locales × 5 tabs = 50 checks: 0 axe violations, 0 overflow, 0 sub-44px targets, 0 raw keys, 0 page errors; functional flow 18/18 steps | Permission/branch/tenant isolation (blind 404s), rowversion + activation concurrency (one winner on concurrent publish), stale publish 409 keeps active schedule, validated manual overrides rejected/allowed with audit previous/new/user/timestamp/reason, no simulation/planning mutation or stock reservation, best-effort idempotent notifications | `productionOptimizationStrings.ts` 440 keys × fa/en/ar/de/ru merged into strings.ts; i18n/permissions gates 0 problems; encoding 2010 files clean | Unit 911/911 (new 20); targeted integration 44/44 (new 7 Scenario A–F + 2 API security/contract + 35 legacy Scheduling/Production/Control/Material tests); frontend verify 498/498 (39 files, +6 tests) + typecheck/build clean; live Playwright+axe 18 functional steps + 50 locale/responsive tab checks clean; benchmark endpoint avg 27–31ms/p95 34–35ms, engine 2–3ms, queue end-to-end 853–2213ms (12 tasks fixture) | Existing `scheduling` domain/store/endpoints, `ProductionService`/`MaterialRequirementService`, Equipment Center availability facts, Inventory ledger/reservations read seam, membership/skills/leave stores, NotificationService, audit outbox, IJobQueue/JobRunner, UI/i18n/nav | Non-blocking: heuristic not optimality-proven; no route pins in new optimizer (legacy pins unchanged); UI routing draft edit/material row editing omitted (API supports); calendar dialog edits one weekly window per selected day (API supports full exceptions/per-day); 6 pre-existing ArchitectureTests failures unchanged outside module | PASS |
-| 06 | Workforce & Skills Management | NOT STARTED | Existing workforce/skills code noted; not assessed | — | — | — | — | — | — | — | — | Feature 05 gate | — | — |
+| 06 | Workforce & Skills Management | COMPLETE | Existing identity.Skills/MemberSkills extended in place + workforce domain/services: authoritative profiles/org/work-center assignments/status history, skill taxonomy/categories/relations/applicability/versioning, proficiency frameworks/levels, evidence-based competency/assessment lifecycle with SoD guard, certification types/records/expiry/renewal/suspension, availability+shifts via calendars/leave/requests, capacity/workload planned vs actual, matrix/coverage/gaps with documented rules, development plans/milestones non-auto-verifying, private PDF/PNG/JPEG document store, deterministic explainable eligibility engine, schedule revalidation markers, idempotent maintenance scan/job, Module 05 qualification/availability providers + assignment gate, Module 04 safe staff workforce context | M143 `WorkforceSkillsManagement`: `workforce` schema 24 tables + indexes/fail-closed tenant filters; extends `identity.MemberSkills` + backfill (Verified/LegacyEvidence or LegacyUnverified/LegacyGrant); applied test/dev DB | `/api/v1/orgs/{orgId}/workforce/*`: settings, skills/categories/frameworks/requirements, certification-types/certifications lifecycle, technicians/profiles/status/workcenters/org-units/documents, competencies/assessments, availability/shifts, capacity/workload/assignments, matrix/gaps/coverage/overview, development plans/milestones, eligibility evaluate, schedule-revalidations/resolve, maintenance scan + scan-job (401 anonymous, permission-gated, 422 validation, blind cross-org isolation) | New `/org/:orgId/workforce` + Organization nav entry with 9 tabs (overview, people/documents dialog, skills/requirements, competencies/assessments/matrix, certifications/types, availability/shifts, insights capacity/coverage, development, settings/revalidation/scan); Case 360 staff workforce assignment section; 5-locale satellites 552 keys/locale + 9 permission labels + notification copy | Responsive 9-tab workspace, 44px controls, logical RTL/LTR, focusable scroll regions, explainable eligibility reasons, privacy-safe availability board, explicit planned-vs-actual and non-auto-verification notes | Validated 1440x900 desktop + 390x844 mobile × 5 locales × 9 tabs = 90 audits: 0 axe violations, 0 overflow, 0 sub-44px targets, 0 raw keys | Tenant/branch isolation + blind cross-org 404; private documents validated by type/magic/size, keys never exposed, authorized download audited; SoD/self-approval exception requires reason+permissions; pending assessment blocks direct verify; Module 04 portal omits workforce context; Module 05 strict/legacy gate rules; rowversion conflicts | `workforceStrings.ts` 294 keys + `workforceFeatureStrings.ts` 258 keys × fa/en/ar/de/ru; 9 `perm_workforce_*` labels; notification copy for all new event types; i18n/permissions gates clean | Unit 925/925 (new eligibility 14); new integration+API 9/9 (Scenarios A-G + API security/isolation) + legacy targeted 23/23; frontend verify 508/508 (41 files) + encoding/i18n/permissions/build clean; live Playwright+axe 10/10 functional + 90/90 audits; 6 pre-existing ArchitectureTests failures unchanged | Existing `identity.Skills/MemberSkills`, MembershipContext/permissions, org/branch stores, ProductionCalendar tables/`ProductionCalendarMath`, `ProductionService`/`TaskSkillGuard`, Module 05 optimizer/snapshot/publish validation, Module 04 CaseWorkspace port, IFileStore, NotificationService, audit outbox, IJobQueue/JobRunner, UI/i18n/nav | Non-blocking: payroll/HR/LMS/external cert-registry verification out of scope; `workforce.export` label-only (no endpoint); best-effort notifications; UI omits relation/applicability editing, per-skill requirement levels, assessment/availability edits (API supports); live browser did not populate Case 360 workforce card; 6 pre-existing ArchitectureTests failures unchanged | PASS |
 | 07 | Advanced Quality Plans | NOT STARTED | Existing quality/template code noted; not assessed | — | — | — | — | — | — | — | — | Feature 06 gate | — | — |
 | 08 | CAPA & Root Cause Analysis | NOT STARTED | Existing nonconformance code noted; not assessed | — | — | — | — | — | — | — | — | Feature 07 gate | — | — |
 | 09 | Job Costing & Profitability | NOT STARTED | — | — | — | — | — | — | — | — | — | Feature 08 gate | — | — |
@@ -486,20 +488,105 @@ Baseline: Module 03 complete at `38b3a27e`; Modules 01/02 complete at
   `ProductionOptimizationApiTests.cs` (new)
 - `docs/features/feature-05-advanced-production-optimization.md` (new), this tracker
 
+## Feature 06 completion log (2026-12-18)
+
+- **Scope delivered:** authoritative technician profiles/org/work-center
+  assignments/status history; skill taxonomy/categories/relations/applicability/
+  versioning reusing existing `identity.Skills`/`MemberSkills` as canonical
+  catalog; configurable proficiency frameworks/levels; evidence-based
+  declaration → assessment → verification/rejection/reassessment/suspension
+  with SoD and configurable self-approval exception; certification types and
+  lifecycle with time-aware expiry against org timezone date; availability
+  preserving calendar/shift facts plus approved leave and availability requests;
+  capacity/workload distinguishing planned from actual recorded minutes; skill
+  matrix, coverage and gap analysis with documented rules; development plans/
+  milestones that never auto-verify; private document store with authorized
+  download; deterministic explainable eligibility engine; schedule revalidation
+  markers and idempotent maintenance scan/job; Module 05 qualification/
+  availability providers + assignment gate; Module 04 safe staff workforce
+  context; responsive 5-locale workspace.
+- **Reused ownership boundaries:** `identity.Skills`/`MemberSkills` extended in
+  place; `ProductionCalendar`/`ProductionCalendarMath` reused for shifts;
+  `ProductionService`/task facts reused by assignment gate; Module 05 planning
+  snapshot/optimizer/publish validation consume workforce providers; Module 04
+  CaseWorkspace consumes a safe port and portal contexts omit workforce context;
+  `IFileStore`, `NotificationService`, audit outbox and `IJobQueue`/`JobRunner`
+  reused; no duplicate task/inventory/equipment/file domains.
+- **Verification executed:** Backend unit **925/925** (14 new eligibility unit
+  tests incl. operation key+name matching); new integration + API **9/9**
+  (Scenarios A-G + API auth/validation/isolation/document tests); targeted legacy
+  regressions **23/23** (`SkillTests`, `TaskSkillGuardTests`,
+  `WorkforceAcademyTests`, `ProductionOptimizationTests`, `CaseWorkspaceTests`);
+  frontend `npm run verify` exit 0 = encoding **2062 files clean**, i18n 5305
+  base keys + satellites 0 problems, permissions 157 scopes labelled, TypeScript
+  typecheck clean, Vitest **508/508 (41 files)**, Vite build succeeded; live
+  Playwright + axe on real dev API (`Morvariz_Platform_Dev`) + Vite = **10/10
+  functional steps** and **90/90 locale/responsive checks** (5 locales × 9 tabs ×
+  desktop 1440×900 + mobile 390×844): 0 axe violations any severity, 0 overflow,
+  0 sub-44px targets, 0 raw keys, 0 page/console/server errors. Two live
+  review findings fixed in code: operation requirement key+name matching and
+  RTL overflow in long definitions/warnings lists.
+- **Migration & DB:** `20261218045702_M143_WorkforceSkillsManagement` applied
+  to `Morvariz_Platform_Dev` (24 tables in new `workforce` schema + fail-closed
+  tenant filters + `identity.MemberSkills` extension/backfill); test DB
+  auto-migrates with Respawn reset including `workforce`.
+- **Known boundaries:** payroll/HR/LMS and external certification-registry
+  verification out of scope; `workforce.export` present as labeled permission
+  only; notifications best-effort/idempotent; UI bounded (skills relations/
+  applicabilities preserved on edit, per-skill requirement levels and assessment/
+  availability edits are API-only, assignment history/revalidation backend views
+  partially surfaced); Case 360 workforce assignment rendering compile/backend
+  verified but not populated in live browser fixture; 6 pre-existing
+  ArchitectureTests failures remain baseline debt outside Module 06.
+
+## Files added/changed in Module 06
+
+- `src/DentalLab.Domain/Workforce/WorkforceManagement.cs` (new),
+  `src/DentalLab.Domain/Identity/Membership.cs` (MemberSkill extension)
+- `src/DentalLab.Application/Workforce/*` (new contracts, engine, services,
+  ports, roster loader/providers, case context provider); `Cases/Ports/CaseWorkforceContext.cs`,
+  `Cases/Ports/WorkforceAssignmentGate.cs` (new); `Cases/CaseWorkspaceContracts.cs`,
+  `Cases/CaseWorkspaceService.cs`, `Cases/ProductionService.cs`,
+  `Identity/PermissionCatalog.cs`, `Identity/SkillService.cs`,
+  `Identity/AssessmentAuthService.cs`, `Notifications/NotificationService.cs`,
+  `Scheduling/ProductionOptimizationContracts.cs`,
+  `Scheduling/ProductionOptimizationEngine.cs`,
+  `Scheduling/ProductionPlanningQueryService.cs`,
+  `Scheduling/ProductionPlanningSnapshotBuilder.cs`
+- `src/DentalLab.Infrastructure/Persistence/Configurations/WorkforceManagementConfigurations.cs` (new),
+  `Persistence/Migrations/20261218045702_M143_WorkforceSkillsManagement*.cs` (new),
+  `Workforce/Stores/EfWorkforceManagementStore.cs` + `EfWorkforceSchedulePort.cs` (new),
+  `Workforce/WorkforceMaintenanceJobHandler.cs` (new),
+  `Persistence/OperationsDbContext.cs`, `IdentityConfigurations.cs`,
+  `OperationsDbContextModelSnapshot.cs`, `DependencyInjection.cs`
+- `src/DentalLab.Api/Endpoints/WorkforceManagementEndpoints.cs` (new), `Program.cs`
+- `frontend/src/components/workforce/*` (new types/UI helpers+tests/bits/9 tabs/detail dialog),
+  `frontend/src/pages/WorkforceManagement.tsx` (new),
+  `frontend/src/i18n/workforceStrings.ts` + `workforceFeatureStrings.ts` + tests (new),
+  `frontend/src/i18n/strings.ts`, `frontend/src/lib/permissionLabels.ts`,
+  `frontend/src/notifications.ts`, `frontend/src/App.tsx`,
+  `frontend/src/components/layout.tsx`, `frontend/src/components/navMeta.ts`,
+  `frontend/src/components/case360/model.ts` + `Case360Parts.tsx`
+- `tests/DentalLab.UnitTests/WorkforceEligibilityUnitTests.cs` (new),
+  `tests/DentalLab.IntegrationTests/WorkforceManagementTests.cs` +
+  `WorkforceManagementApiTests.cs` (new), `TestInfrastructure.cs`,
+  `tests/DentalLab.ArchitectureTests/ModuleBoundaryTests.cs`
+- `docs/features/feature-06-workforce-skills-management.md` (new), this tracker
+
 ## Continuation checklist (next session)
 
-1. Module 05 is `COMPLETE`; do not begin Feature 06 — Workforce & Skills
-   Management until its directive is supplied. Preserve Modules 01–05 surfaces
-   and real API/i18n/a11y guarantees; reuse existing authorization,
-   scheduling, production, equipment, inventory, quality and audit
-   infrastructure without duplicating domains.
+1. Module 06 is `COMPLETE`; do not begin Feature 07 — Advanced Quality Plans
+   until its directive is supplied. Preserve Modules 01–06 surfaces and real
+   API/i18n/a11y guarantees; reuse existing authorization, cases, quality,
+   production, workforce, inventory, equipment and audit infrastructure without
+   duplicating domains.
 2. Keep all commits local only (no push); re-run evidence-backed verification
    before updating tracker status for any future module.
 3. Treat the 6 pre-existing ArchitectureTests failures as separate baseline
    debt; add only deliberate curated matrix edges when a future module needs
    them.
-4. Any future workforce integration must consume the existing scheduling
-   contracts (planning snapshot technician/skill/leave facts, optimization
-   insights, readiness fields) without breaking Module 05's read-only planning
-   and simulation guarantees.
+4. Any future quality/planning integration must consume existing ownership
+   contracts (case workspace port, Module 05 planning snapshot/providers,
+   Module 06 workforce providers/eligibility engine) without breaking Module
+   04/05 read-only and Module 06 evidence/verification guarantees.
 

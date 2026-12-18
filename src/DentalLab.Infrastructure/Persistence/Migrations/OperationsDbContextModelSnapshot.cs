@@ -7300,6 +7300,28 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("SkillId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<DateTimeOffset?>("AssessedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("AssessorMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("ClaimedLevelOrdinal")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset?>("EffectiveFromUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("EvidenceDocumentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("EvidenceNote")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTimeOffset?>("ExpiresAtUtc")
+                        .HasColumnType("datetimeoffset");
+
                     b.Property<DateTimeOffset>("GrantedAtUtc")
                         .HasColumnType("datetimeoffset");
 
@@ -7307,13 +7329,44 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<DateTimeOffset?>("NextAssessmentDueAtUtc")
+                        .HasColumnType("datetimeoffset");
+
                     b.Property<Guid>("OrgId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Restrictions")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<DateTimeOffset?>("UpdatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("VerificationSource")
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<int?>("VerifiedLevelOrdinal")
+                        .HasColumnType("int");
 
                     b.HasKey("MembershipId", "SkillId");
 
                     b.HasIndex("SkillId")
                         .HasDatabaseName("IX_MemberSkill_Skill");
+
+                    b.HasIndex("OrgId", "Status")
+                        .HasDatabaseName("IX_MemberSkill_Org_Status");
 
                     b.ToTable("MemberSkills", "identity");
                 });
@@ -14907,6 +14960,281 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                     b.ToTable("Assessments", "identity");
                 });
 
+            modelBuilder.Entity("DentalLab.Domain.Workforce.CertificationStateHistory", b =>
+                {
+                    b.Property<Guid>("HistoryId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ActorMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("CertificationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("NewStatus")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTimeOffset>("OccurredAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("PreviousStatus")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.HasKey("HistoryId");
+
+                    b.HasIndex("OrgId", "CertificationId", "OccurredAtUtc")
+                        .HasDatabaseName("IX_CertStateHistory_Org_Cert");
+
+                    b.ToTable("CertificationStateHistories", "workforce");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.CertificationType", b =>
+                {
+                    b.Property<Guid>("CertificationTypeId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ApplicableOperationsJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ApplicableSkillIdsJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Category")
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("DefaultValidityMonths")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsMandatory")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("IssuingOrganization")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("RenewalRequirements")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("RequiredIssuingBody")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<DateTimeOffset>("UpdatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("CertificationTypeId");
+
+                    b.HasIndex("OrgId", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("UX_CertificationType_Org_Code");
+
+                    b.HasIndex("OrgId", "IsActive")
+                        .HasDatabaseName("IX_CertificationType_Org_Active");
+
+                    b.ToTable("CertificationTypes", "workforce");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.CompetencyAssessment", b =>
+                {
+                    b.Property<Guid>("AssessmentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("AssessedLevelOrdinal")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("AssessorMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("ClaimedLevelOrdinal")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset?>("CompletedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CriteriaNotes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<Guid?>("EvidenceDocumentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("EvidenceNote")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<Guid>("MembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Method")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<DateTimeOffset?>("NextAssessmentDueAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("PreviousLevelOrdinal")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PreviousStatus")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<string>("Result")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<string>("ReviewerComments")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<DateTimeOffset?>("ScheduledForUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("SkillId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("UpdatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("AssessmentId");
+
+                    b.HasIndex("OrgId", "AssessorMembershipId")
+                        .HasDatabaseName("IX_CompetencyAssessment_Org_Assessor");
+
+                    b.HasIndex("OrgId", "Result")
+                        .HasDatabaseName("IX_CompetencyAssessment_Org_Result");
+
+                    b.HasIndex("OrgId", "MembershipId", "SkillId")
+                        .HasDatabaseName("IX_CompetencyAssessment_Org_Member_Skill");
+
+                    b.ToTable("CompetencyAssessments", "workforce");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.CompetencyStateHistory", b =>
+                {
+                    b.Property<Guid>("HistoryId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ActorMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("AssessmentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("EvidenceReference")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid>("MembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("NewLevelOrdinal")
+                        .HasColumnType("int");
+
+                    b.Property<string>("NewStatus")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<DateTimeOffset>("OccurredAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("PreviousLevelOrdinal")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PreviousStatus")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid>("SkillId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("HistoryId");
+
+                    b.HasIndex("OrgId", "MembershipId", "SkillId", "OccurredAtUtc")
+                        .HasDatabaseName("IX_CompetencyStateHistory_Org_Member_Skill");
+
+                    b.ToTable("CompetencyStateHistories", "workforce");
+                });
+
             modelBuilder.Entity("DentalLab.Domain.Workforce.CourseEnrollment", b =>
                 {
                     b.Property<Guid>("EnrollmentId")
@@ -14957,6 +15285,64 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("IX_Enrollment_Org_Member");
 
                     b.ToTable("CourseEnrollments", "identity");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.DevelopmentMilestone", b =>
+                {
+                    b.Property<Guid>("MilestoneId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("CompletedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly?>("DueDate")
+                        .HasColumnType("date");
+
+                    b.Property<Guid?>("EvidenceDocumentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("EvidenceNote")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("PlanId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTimeOffset>("UpdatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("MilestoneId");
+
+                    b.HasIndex("OrgId", "PlanId")
+                        .HasDatabaseName("IX_DevMilestone_Org_Plan");
+
+                    b.ToTable("DevelopmentMilestones", "workforce");
                 });
 
             modelBuilder.Entity("DentalLab.Domain.Workforce.EquipmentAuthorization", b =>
@@ -15057,6 +15443,510 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                     b.ToTable("ProcedureAcknowledgments", "identity");
                 });
 
+            modelBuilder.Entity("DentalLab.Domain.Workforce.ProficiencyFramework", b =>
+                {
+                    b.Property<Guid>("FrameworkId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<DateTimeOffset>("UpdatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("FrameworkId");
+
+                    b.HasIndex("OrgId", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("UX_WorkforceProficiencyFramework_Org_Code");
+
+                    b.ToTable("ProficiencyFrameworks", "workforce");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.ProficiencyLevel", b =>
+                {
+                    b.Property<Guid>("LevelId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AssessmentCriteria")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid>("FrameworkId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("Ordinal")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("LevelId");
+
+                    b.HasIndex("OrgId", "FrameworkId", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("UX_WorkforceProficiencyLevel_Org_Framework_Code");
+
+                    b.HasIndex("OrgId", "FrameworkId", "Ordinal")
+                        .IsUnique()
+                        .HasDatabaseName("UX_WorkforceProficiencyLevel_Org_Framework_Ordinal");
+
+                    b.ToTable("ProficiencyLevels", "workforce");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.QualificationRequirement", b =>
+                {
+                    b.Property<Guid>("RequirementId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("EquipmentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("MinLevelOrdinal")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Mode")
+                        .IsRequired()
+                        .HasMaxLength(8)
+                        .HasColumnType("nvarchar(8)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("OperationKey")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("OperationName")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ProductCategory")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("RequireCurrentCertification")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("RequireEquipmentAuthorization")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("RequireVerified")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("RequireWorkcenterAssignment")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("RequiredCertificationTypeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<DateTimeOffset>("UpdatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("WorkcellId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("RequirementId");
+
+                    b.HasIndex("OrgId", "IsActive")
+                        .HasDatabaseName("IX_QualReq_Org_Active");
+
+                    b.HasIndex("OrgId", "OperationKey")
+                        .HasDatabaseName("IX_QualReq_Org_OperationKey");
+
+                    b.HasIndex("OrgId", "OperationName")
+                        .HasDatabaseName("IX_QualReq_Org_OperationName");
+
+                    b.ToTable("QualificationRequirements", "workforce");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.QualificationRequirementSkill", b =>
+                {
+                    b.Property<Guid>("RequirementId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("SkillId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("MinLevelOrdinal")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("RequireVerified")
+                        .HasColumnType("bit");
+
+                    b.HasKey("RequirementId", "SkillId");
+
+                    b.HasIndex("OrgId", "SkillId")
+                        .HasDatabaseName("IX_QualReqSkill_Org_Skill");
+
+                    b.ToTable("QualificationRequirementSkills", "workforce");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.SkillApplicability", b =>
+                {
+                    b.Property<Guid>("ApplicabilityId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("ScopeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ScopeKind")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<string>("ScopeValue")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<Guid>("SkillId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("ApplicabilityId");
+
+                    b.HasIndex("OrgId", "SkillId", "ScopeKind")
+                        .HasDatabaseName("IX_WorkforceSkillApplicability_Org_Skill");
+
+                    b.ToTable("SkillApplicabilities", "workforce");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.SkillCategory", b =>
+                {
+                    b.Property<Guid>("CategoryId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset>("UpdatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("CategoryId");
+
+                    b.HasIndex("OrgId", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("UX_WorkforceSkillCategory_Org_Code");
+
+                    b.HasIndex("OrgId", "IsActive")
+                        .HasDatabaseName("IX_WorkforceSkillCategory_Org_Active");
+
+                    b.ToTable("SkillCategories", "workforce");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.SkillDefinitionProfile", b =>
+                {
+                    b.Property<Guid>("SkillId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("CategoryId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<int>("CurrentVersionNumber")
+                        .HasColumnType("int");
+
+                    b.Property<string>("DefaultAssessmentMethod")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<int?>("DefaultValidityDays")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("ParentSkillId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("RequiredCertificationTypeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<DateTimeOffset>("UpdatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("SkillId");
+
+                    b.HasIndex("OrgId", "CategoryId")
+                        .HasDatabaseName("IX_WorkforceSkillProfile_Org_Category");
+
+                    b.HasIndex("OrgId", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("UX_WorkforceSkillProfile_Org_Code")
+                        .HasFilter("[Code] IS NOT NULL");
+
+                    b.HasIndex("OrgId", "IsActive")
+                        .HasDatabaseName("IX_WorkforceSkillProfile_Org_Active");
+
+                    b.HasIndex("OrgId", "ParentSkillId")
+                        .HasDatabaseName("IX_WorkforceSkillProfile_Org_Parent");
+
+                    b.ToTable("SkillDefinitionProfiles", "workforce");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.SkillDefinitionVersion", b =>
+                {
+                    b.Property<Guid>("VersionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ChangeNote")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("SkillId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("SnapshotJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("VersionNumber")
+                        .HasColumnType("int");
+
+                    b.HasKey("VersionId");
+
+                    b.HasIndex("OrgId", "SkillId", "VersionNumber")
+                        .IsUnique()
+                        .HasDatabaseName("UX_WorkforceSkillVersion_Org_Skill_Version");
+
+                    b.ToTable("SkillDefinitionVersions", "workforce");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.SkillDevelopmentPlan", b =>
+                {
+                    b.Property<Guid>("PlanId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("AssessmentRequired")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("CompletedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("CurrentLevelOrdinal")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("MembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("MentorMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Objective")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ReviewNotes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<Guid?>("SupervisorMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly?>("TargetCompletionDate")
+                        .HasColumnType("date");
+
+                    b.Property<int>("TargetLevelOrdinal")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("TargetSkillId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("UpdatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("PlanId");
+
+                    b.HasIndex("OrgId", "MembershipId")
+                        .HasDatabaseName("IX_DevPlan_Org_Member");
+
+                    b.HasIndex("OrgId", "Status")
+                        .HasDatabaseName("IX_DevPlan_Org_Status");
+
+                    b.ToTable("SkillDevelopmentPlans", "workforce");
+                });
+
             modelBuilder.Entity("DentalLab.Domain.Workforce.SkillEvidence", b =>
                 {
                     b.Property<Guid>("EvidenceId")
@@ -15093,6 +15983,468 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("IX_SkillEvidence_Org_Member");
 
                     b.ToTable("SkillEvidence", "identity");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.SkillRelation", b =>
+                {
+                    b.Property<Guid>("RelationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("MinLevelOrdinal")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("RelatedSkillId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("RelationKind")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<Guid>("SkillId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("RelationId");
+
+                    b.HasIndex("OrgId", "RelatedSkillId")
+                        .HasDatabaseName("IX_WorkforceSkillRelation_Target");
+
+                    b.HasIndex("OrgId", "SkillId", "RelatedSkillId", "RelationKind")
+                        .IsUnique()
+                        .HasDatabaseName("UX_WorkforceSkillRelation_Unique");
+
+                    b.ToTable("SkillRelations", "workforce");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.TechnicianAssignmentHistory", b =>
+                {
+                    b.Property<Guid>("HistoryId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<Guid>("ActorMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("CaseId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("EndUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset>("OccurredAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("OperationKey")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("OperationName")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("PlannedMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("PreviousTechnicianMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("QualificationSnapshotJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Reason")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<DateTimeOffset?>("StartUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("TaskId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("TechnicianMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("HistoryId");
+
+                    b.HasIndex("OrgId", "TaskId", "OccurredAtUtc")
+                        .HasDatabaseName("IX_TechAssignmentHistory_Org_Task");
+
+                    b.HasIndex("OrgId", "TechnicianMembershipId", "OccurredAtUtc")
+                        .HasDatabaseName("IX_TechAssignmentHistory_Org_Member");
+
+                    b.ToTable("TechnicianAssignmentHistories", "workforce");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.TechnicianAvailability", b =>
+                {
+                    b.Property<Guid>("AvailabilityId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset>("EndUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<Guid>("MembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Reason")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid>("RequestedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ReviewNote")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid?>("ReviewedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<DateTimeOffset>("StartUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<string>("TimeZoneId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTimeOffset>("UpdatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Visibility")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.HasKey("AvailabilityId");
+
+                    b.HasIndex("OrgId", "Status")
+                        .HasDatabaseName("IX_WorkforceAvailability_Org_Status");
+
+                    b.HasIndex("OrgId", "MembershipId", "StartUtc")
+                        .HasDatabaseName("IX_WorkforceAvailability_Org_Member_Start");
+
+                    b.ToTable("TechnicianAvailability", "workforce");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.TechnicianCertification", b =>
+                {
+                    b.Property<Guid>("CertificationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CertificateNumber")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<Guid>("CertificationTypeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly?>("ExpiryDate")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly?>("IssueDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("IssuingOrganization")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<Guid>("MembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("RenewalOfCertificationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("RenewalStatus")
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<string>("Restrictions")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid?>("ReviewerMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<DateTimeOffset?>("SubmittedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("SupersededByCertificationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("SupportingDocumentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("UpdatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("VerificationMethod")
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<DateTimeOffset?>("VerifiedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("CertificationId");
+
+                    b.HasIndex("OrgId", "CertificationTypeId")
+                        .HasDatabaseName("IX_TechnicianCert_Org_Type");
+
+                    b.HasIndex("OrgId", "MembershipId")
+                        .HasDatabaseName("IX_TechnicianCert_Org_Member");
+
+                    b.HasIndex("OrgId", "Status", "ExpiryDate")
+                        .HasDatabaseName("IX_TechnicianCert_Org_Status_Expiry");
+
+                    b.ToTable("TechnicianCertifications", "workforce");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.TechnicianProfile", b =>
+                {
+                    b.Property<Guid>("MembershipId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Biography")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("ContactEmail")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("ContactPhone")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("JobTitle")
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<DateTimeOffset?>("JoinedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("OperationalStatus")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("PrimaryDepartmentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("PrimaryWorkcellId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ProfessionalIdentifier")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("ProfessionalRole")
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<DateTimeOffset>("UpdatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("MembershipId");
+
+                    b.HasIndex("OrgId", "OperationalStatus")
+                        .HasDatabaseName("IX_TechnicianProfile_Org_Status");
+
+                    b.HasIndex("OrgId", "PrimaryDepartmentId")
+                        .HasDatabaseName("IX_TechnicianProfile_Org_Dept");
+
+                    b.HasIndex("OrgId", "PrimaryWorkcellId")
+                        .HasDatabaseName("IX_TechnicianProfile_Org_Workcell");
+
+                    b.HasIndex("OrgId", "ProfessionalIdentifier")
+                        .IsUnique()
+                        .HasDatabaseName("UX_TechnicianProfile_Org_Identifier")
+                        .HasFilter("[ProfessionalIdentifier] IS NOT NULL");
+
+                    b.ToTable("TechnicianProfiles", "workforce");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.TechnicianStatusHistory", b =>
+                {
+                    b.Property<Guid>("HistoryId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ActorMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("MembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("NewStatus")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<DateTimeOffset>("OccurredAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("PreviousStatus")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("HistoryId");
+
+                    b.HasIndex("OrgId", "MembershipId", "OccurredAtUtc")
+                        .HasDatabaseName("IX_TechnicianStatusHistory_Org_Member");
+
+                    b.ToTable("TechnicianStatusHistories", "workforce");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.TechnicianWorkcenterAssignment", b =>
+                {
+                    b.Property<Guid>("AssignmentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("EffectiveFromUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("EffectiveToUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("EndedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("EndedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsPrimary")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("MembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<Guid>("WorkcellId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("AssignmentId");
+
+                    b.HasIndex("OrgId", "MembershipId")
+                        .HasDatabaseName("IX_WorkforceWorkcenterAssign_Org_Member");
+
+                    b.HasIndex("OrgId", "WorkcellId")
+                        .HasDatabaseName("IX_WorkforceWorkcenterAssign_Org_Workcell");
+
+                    b.ToTable("TechnicianWorkcenterAssignments", "workforce");
                 });
 
             modelBuilder.Entity("DentalLab.Domain.Workforce.TrainingCourse", b =>
@@ -15247,6 +16599,175 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("IX_TrainingReq_Org_Active");
 
                     b.ToTable("TrainingRequirements", "identity");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.WorkforceDocument", b =>
+                {
+                    b.Property<Guid>("DocumentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<Guid?>("LinkedEntityId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("MembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Sha256")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<long>("SizeBytes")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("StorageKey")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<Guid>("UploadedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("DocumentId");
+
+                    b.HasIndex("OrgId", "Sha256")
+                        .HasDatabaseName("IX_WorkforceDocument_Org_Sha");
+
+                    b.HasIndex("OrgId", "MembershipId", "CreatedAtUtc")
+                        .HasDatabaseName("IX_WorkforceDocument_Org_Member");
+
+                    b.ToTable("WorkforceDocuments", "workforce");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.WorkforceScheduleRevalidation", b =>
+                {
+                    b.Property<Guid>("RevalidationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("DetectedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("MembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("ResolutionNote")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTimeOffset?>("ResolvedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("ResolvedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<Guid?>("RunId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<Guid?>("TaskId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("TriggerEvent")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.HasKey("RevalidationId");
+
+                    b.HasIndex("OrgId", "Status")
+                        .HasDatabaseName("IX_WorkforceRevalidation_Org_Status");
+
+                    b.HasIndex("OrgId", "MembershipId", "Status")
+                        .HasDatabaseName("IX_WorkforceRevalidation_Org_Member");
+
+                    b.ToTable("WorkforceScheduleRevalidations", "workforce");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Workforce.WorkforceSettings", b =>
+                {
+                    b.Property<Guid>("OrgId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("AllowSelfApprovalException")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EnforceStrictVerificationOnAssignment")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ExpiryWarningDaysCsv")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("HighWorkloadPercent")
+                        .HasColumnType("int");
+
+                    b.Property<int>("OverloadedPercent")
+                        .HasColumnType("int");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<bool>("SeparationOfDutiesEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("UnderutilizedPercent")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset>("UpdatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("UpdatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("OrgId");
+
+                    b.ToTable("WorkforceSettings", "workforce");
                 });
 
             modelBuilder.Entity("DentalLab.Infrastructure.Identity.LabRole", b =>

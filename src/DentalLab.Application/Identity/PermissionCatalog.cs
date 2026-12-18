@@ -48,7 +48,11 @@ public static class PermissionCatalog
         "portal.communicate", "portal.approve", "portal.profile.manage", "portal.users.manage",
         "portal.invoices.read", "portal.payments.read",
         "branding.read", "branding.manage",
-        "customer-success.read"
+        "customer-success.read",
+        // Module 06: workforce and skills management.
+        "workforce.read", "workforce.manage", "workforce.skills.manage",
+        "workforce.assess", "workforce.verify", "workforce.availability.manage",
+        "workforce.development.manage", "workforce.documents.read", "workforce.export"
     };
 
     public static bool IsKnown(string permission) => All.Contains(permission);

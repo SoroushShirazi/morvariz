@@ -81,6 +81,7 @@ const icons: Record<NavLabelKey, string> = {
   controlTower: 'M3 19.5h18M5 19.5V9l7-4.5L19 9v10.5M9 19.5v-5h6v5M8.5 11h1M14.5 11h1',
   scheduling: 'M4 5.5h16v13H4zM4 10h16M8 3.5v4M16 3.5v4M7 13h4M7 16h6',
   productionPlanning: 'M4 5.5h12v9H4zM4 9.5h12M7 4v3M13 4v3M6.8 12h2.4M10.8 12h2.4',
+  workforce: 'M7 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm7 1a2 2 0 1 0 0-4M3.5 16.5c.6-3 2.7-4.5 5-4.5s4.4 1.5 5 4.5M13 12.3c2 .3 3.2 1.6 3.6 4M10 2.8 3.5 6.2v3.6c0 4 2.8 6.6 6.5 7.4 3.7-.8 6.5-3.4 6.5-7.4V6.2L10 2.8Z',
   integrations: 'M4 7.5 10 3.5l6 4v9l-6 4-6-4v-9ZM4 7.5l6 4 6-4M10 11.5v5.5M7 8.5h6',
   partners: 'M10 3.5v3M10 13.5v3M3.5 10h3M13.5 10h3M10 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z',
   subscription: 'M5 3.5h10v13H5zM8 7h4M8 10h4M8 13h2.5',
@@ -154,7 +155,7 @@ const NAV_GROUPS: NavGroup[] = [
   { id: 'commercial', titleKey: 'navGroupCommercial', keys: ['commercial', 'priceLists', 'finance', 'subscription', 'reports'] },
   { id: 'digital', titleKey: 'navGroupDigital', keys: ['studioHome', 'studio', 'assets', 'documents', 'quality', 'qualityCenter', 'qualityIntelligence'] },
   { id: 'knowledge', titleKey: 'navGroupKnowledge', keys: ['knowledge', 'knowledgeAssistant', 'integrations', 'partners', 'analytics'] },
-  { id: 'organization', titleKey: 'navGroupOrganization', keys: ['members', 'roles', 'invitations', 'branches', 'orgStructure', 'branding', 'enterprise', 'academy'] },
+  { id: 'organization', titleKey: 'navGroupOrganization', keys: ['members', 'roles', 'invitations', 'branches', 'orgStructure', 'workforce', 'branding', 'enterprise', 'academy'] },
   { id: 'governance', titleKey: 'navGroupGovernance', keys: ['audit', 'records', 'ops', 'release', 'exceptions', 'imports', 'notifications', 'account'] },
 ];
 
@@ -197,6 +198,7 @@ const NAV_LABEL_KEYS: Record<NavLabelKey, string> = {
   controlTower: 'ctTitle',
   scheduling: 'schedTitle',
   productionPlanning: 'po_nav',
+  workforce: 'wf_nav',
   integrations: 'integrations',
   partners: 'partners',
   subscription: 'subscription',
@@ -416,6 +418,7 @@ export function AppShell() {
       { key: 'controlTower', to: `${base}/control-tower` },
       { key: 'scheduling', to: `${base}/scheduling` },
     { key: 'productionPlanning', to: `${base}/production-planning` },
+    { key: 'workforce', to: `${base}/workforce` },
       { key: 'integrations', to: `${base}/integrations` },
       { key: 'partners', to: `${base}/partners` },
       { key: 'subscription', to: `${base}/subscription` },
@@ -498,6 +501,7 @@ export function AppShell() {
         case 'controlTower': return hasPerm('tasks.read');
         case 'scheduling': return hasPerm('scheduling.read');
         case 'productionPlanning': return hasPerm('scheduling.read');
+        case 'workforce': return hasPerm('workforce.read');
         case 'copilot': return hasPerm('ai.read');
         case 'intake': return hasPerm('cases.read');
         case 'prescriptions': return hasPerm('catalog.manage');

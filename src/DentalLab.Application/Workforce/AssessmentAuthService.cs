@@ -168,7 +168,17 @@ public sealed class AssessmentService(
                     MembershipId = row.MembershipId,
                     OrgId = ctx.OrgId,
                     SkillId = row.SkillId.Value,
-                    GrantedAtUtc = clock.UtcNow
+                    GrantedAtUtc = clock.UtcNow,
+                    // Legacy academy assessment: human Pass with provenance, but
+                    // no configured proficiency level/expiry. Module 06 keeps the
+                    // source explicit so migration review can distinguish it.
+                    Status = CompetencyStatuses.Verified,
+                    VerificationSource = CompetencyVerificationSources.LegacyAssessment,
+                    VerifiedLevelOrdinal = 1,
+                    AssessorMembershipId = row.AssessorMembershipId,
+                    AssessedAtUtc = clock.UtcNow,
+                    EffectiveFromUtc = clock.UtcNow,
+                    UpdatedAtUtc = clock.UtcNow
                 }, ct);
         }
         var decidedMember = await memberships.GetAsync(row.MembershipId, ct);

@@ -75,7 +75,13 @@ public sealed class MemberSkillConfiguration : IEntityTypeConfiguration<MemberSk
         b.ToTable("MemberSkills", "identity");
         b.HasKey(x => new { x.MembershipId, x.SkillId });
         b.Property(x => x.Level).HasMaxLength(50);
+        b.Property(x => x.Status).HasMaxLength(32).IsRequired();
+        b.Property(x => x.VerificationSource).HasMaxLength(32);
+        b.Property(x => x.EvidenceNote).HasMaxLength(1000);
+        b.Property(x => x.Restrictions).HasMaxLength(500);
+        b.Property(x => x.RowVersion).IsRowVersion();
         b.HasIndex(x => x.SkillId).HasDatabaseName("IX_MemberSkill_Skill");
+        b.HasIndex(x => new { x.OrgId, x.Status }).HasDatabaseName("IX_MemberSkill_Org_Status");
     }
 }
 

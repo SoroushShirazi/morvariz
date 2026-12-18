@@ -194,6 +194,17 @@ export const PERMISSION_LABELS: Record<string, string> = {
   'branding.read': 'perm_branding_read',
   'branding.manage': 'perm_branding_manage',
   'customer-success.read': 'perm_customer_success_read',
+
+  // Module 06: workforce and skills management
+  'workforce.read': 'perm_workforce_read',
+  'workforce.manage': 'perm_workforce_manage',
+  'workforce.skills.manage': 'perm_workforce_skills_manage',
+  'workforce.assess': 'perm_workforce_assess',
+  'workforce.verify': 'perm_workforce_verify',
+  'workforce.availability.manage': 'perm_workforce_availability_manage',
+  'workforce.development.manage': 'perm_workforce_development_manage',
+  'workforce.documents.read': 'perm_workforce_documents_read',
+  'workforce.export': 'perm_workforce_export',
 };
 
 /** Localized label for a permission scope, or null when the scope is unknown

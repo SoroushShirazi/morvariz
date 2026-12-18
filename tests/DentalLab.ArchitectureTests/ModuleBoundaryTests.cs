@@ -61,12 +61,12 @@ public sealed class ModuleBoundaryTests
         ["QualityIntelligence"] = ["Quality"],
         ["Reviews"] = ["Cases", "Comparison", "Crm", "Files", "Mesh", "Notifications", "Portal", "Studio"],
         ["Saas"] = ["Notifications"],
-        ["Scheduling"] = ["Enterprise"],
+        ["Scheduling"] = ["Enterprise", "Workforce"],
         ["Search"] = ["Cases", "Crm"],
         ["Studio"] = ["Cases", "Files", "Mesh"],
         ["Workbench"] = ["Cases", "Notifications"],
         ["Workflows"] = ["AI", "Notifications"],
-        ["Workforce"] = ["Cases", "Equipment", "Knowledge", "Notifications"],
+        ["Workforce"] = ["Cases", "Equipment", "Files", "Knowledge", "Notifications"],
     };
 
     private static IReadOnlyList<string> DiscoverModules() =>

@@ -475,6 +475,19 @@ public static class ProductionOptimizationEngine
                     continue;
                 }
                 var (start, end) = slot.Value;
+                if (tech is not null)
+                {
+                    var qualificationIssues = ValidateTechnicianQualificationIssues(
+                        task, cell, equipment?.EquipmentId, tech, input, start, end);
+                    if (qualificationIssues.Count > 0)
+                    {
+                        lastFailureCode = "no-qualified-technician";
+                        lastFailureDetail = $"Technician '{tech.DisplayName}' is not eligible for task '{task.Title}': "
+                            + string.Join(" ", qualificationIssues.Take(3));
+                        failureRelated = task.RequiredSkillId ?? task.RequiredEquipmentId;
+                        continue;
+                    }
+                }
                 var lateness = task.DueAtUtc is { } due && end > due
                     ? (int)Math.Ceiling((end - due).TotalMinutes) : 0;
                 var orderedPredecessors = deps.GetValueOrDefault(task.TaskId, [])
@@ -482,7 +495,7 @@ public static class ProductionOptimizationEngine
                     .OrderBy(id => tasksById[id].Title, StringComparer.Ordinal)
                     .ToList();
                 var explanation = BuildExplanation(task, cell, tech, equipment, start, end,
-                    orderedPredecessors.Select(id => tasksById[id].Title).ToList(), setup, processing, cleanup);
+                    orderedPredecessors.Select(id => tasksById[id].Title).ToList(), setup, processing, cleanup, input);
                 var candidate = new OptimizationAllocationView(
                     task.TaskId, task.CaseId, task.CaseNumber, task.Title, task.Kind,
                     task.TaskPriority, task.OperationKey, task.OperationName,
@@ -588,7 +601,8 @@ public static class ProductionOptimizationEngine
     private static string BuildExplanation(
         PlanningTask task, PlanningWorkcell cell, PlanningTechnician? tech,
         PlanningEquipment? equipment, DateTimeOffset start, DateTimeOffset end,
-        IReadOnlyList<string> predecessorTitles, int setup, int processing, int cleanup)
+        IReadOnlyList<string> predecessorTitles, int setup, int processing, int cleanup,
+        ProductionOptimizationInput? input = null)
     {
         var parts = new List<string>
         {
@@ -598,12 +612,14 @@ public static class ProductionOptimizationEngine
             parts.Add("Finish-to-start prerequisites completed: " + string.Join(", ", predecessorTitles) + ".");
         if (tech is not null)
             parts.Add(task.RequiredSkillId.HasValue
-                ? $"Technician '{tech.DisplayName}' holds the required skill and is available."
+                ? $"Technician '{tech.DisplayName}' holds the currently verified required skill and is available."
                 : $"Technician '{tech.DisplayName}' is available.");
         else if (task.RequiresTechnician)
             parts.Add("No technician was required by the task metadata.");
         else
             parts.Add("Technician assignment not required.");
+        if (tech is not null && ((input?.QualificationRequirements?.Count ?? 0) > 0 || tech.Certifications is { Count: > 0 }))
+            parts.Add("Verified proficiency levels, certification validity, equipment authorizations and work-center assignment were checked against the planning snapshot.");
         if (equipment is not null)
             parts.Add($"Required equipment '{equipment.Name}' is available and linked to the workcell.");
         if (task.Materials.Count > 0)
@@ -764,7 +780,13 @@ public static class ProductionOptimizationEngine
             else
             {
                 if (task.RequiredSkillId.HasValue && !tech.SkillIds.Contains(task.RequiredSkillId.Value))
-                    issues.Add("Assigned technician does not hold the required skill.");
+                    issues.Add("Assigned technician does not hold the currently verified required skill.");
+                else
+                {
+                    var qualificationIssues = ValidateTechnicianQualificationIssues(
+                        task, cell, candidate.EquipmentId, tech, input, candidate.StartUtc, candidate.EndUtc);
+                    foreach (var q in qualificationIssues) issues.Add(q);
+                }
                 if (cell.BranchId is not null && tech.BranchId is not null && tech.BranchId != cell.BranchId)
                     issues.Add("Assigned technician belongs to a different branch.");
                 if (!Covers(availability.TechnicianSegments(tech.MembershipId, includeBreaks)))
@@ -894,6 +916,113 @@ public static class ProductionOptimizationEngine
 
     public static bool Overlaps(DateTimeOffset aStart, DateTimeOffset aEnd, DateTimeOffset bStart, DateTimeOffset bEnd) =>
         aStart < bEnd && bStart < aEnd;
+
+    private static bool RequirementMatchesTask(
+        PlanningQualificationRequirement req, PlanningTask task, PlanningWorkcell cell, Guid? equipmentId)
+    {
+        if (!string.IsNullOrWhiteSpace(req.OperationKey)
+            && !string.Equals(req.OperationKey, task.OperationKey, StringComparison.OrdinalIgnoreCase)) return false;
+        if (!string.IsNullOrWhiteSpace(req.OperationName)
+            && !string.Equals(req.OperationName, task.OperationName, StringComparison.OrdinalIgnoreCase)) return false;
+        if (req.WorkcellId.HasValue && req.WorkcellId.Value != cell.WorkcellId) return false;
+        if (req.EquipmentId.HasValue && req.EquipmentId != equipmentId) return false;
+        return true;
+    }
+
+    private static bool SkillSatisfies(
+        PlanningTechnician tech, Guid skillId, int minLevel, IReadOnlyList<Guid>? equivalents,
+        DateTimeOffset start, DateTimeOffset end)
+    {
+        minLevel = Math.Max(1, minLevel);
+        if (tech.VerifiedSkills is { } verified)
+        {
+            var accepted = new HashSet<Guid> { skillId };
+            if (equivalents is not null) foreach (var id in equivalents) accepted.Add(id);
+            return verified.Any(s => accepted.Contains(s.SkillId)
+                && (s.Status == "Verified" || s.Status == "ConditionallyQualified")
+                && s.LevelOrdinal >= minLevel
+                && (s.EffectiveFromUtc is null || s.EffectiveFromUtc <= start)
+                && (s.ExpiresAtUtc is null || s.ExpiresAtUtc > end));
+        }
+        // Legacy/unit-test snapshots without detailed verified records: only level 1
+        // holdings represented by SkillIds are accepted (strict Level>1 needs details).
+        return minLevel <= 1 && tech.SkillIds.Contains(skillId);
+    }
+
+    /// <summary>Validates one technician against task skill + Module 06 operation
+    /// requirements (verified proficiency, certification, equipment, workcenter)
+    /// for the full allocation interval. Used by scheduling, manual moves and
+    /// publication revalidation.</summary>
+    public static IReadOnlyList<string> ValidateTechnicianQualificationIssues(
+        PlanningTask task, PlanningWorkcell cell, Guid? equipmentId, PlanningTechnician tech,
+        ProductionOptimizationInput input, DateTimeOffset start, DateTimeOffset end)
+    {
+        var issues = new List<string>();
+        var endDate = DateOnly.FromDateTime(end.UtcDateTime);
+        if (task.RequiredSkillId is { } requiredSkillId)
+        {
+            var ok = tech.VerifiedSkills is not null
+                ? SkillSatisfies(tech, requiredSkillId, 1, null, start, end)
+                : tech.SkillIds.Contains(requiredSkillId);
+            if (!ok)
+                issues.Add("Assigned technician does not hold a currently valid verified required skill.");
+        }
+        var requirements = input.QualificationRequirements;
+        if (requirements is null || requirements.Count == 0) return issues;
+        var requiredOperation = task.OperationName ?? task.OperationKey;
+        foreach (var req in requirements.OrderBy(r => r.RequirementId))
+        {
+            if (!RequirementMatchesTask(req, task, cell, equipmentId)) continue;
+            if (req.Skills.Count > 0)
+            {
+                var results = req.Skills.Select(s =>
+                {
+                    var min = Math.Max(1, Math.Max(req.MinLevelOrdinal ?? 1, s.MinLevelOrdinal));
+                    return SkillSatisfies(tech, s.SkillId, min, s.EquivalentSkillIds, start, end);
+                }).ToList();
+                var passed = string.Equals(req.Mode, "Any", StringComparison.OrdinalIgnoreCase)
+                    ? results.Any(x => x) : results.All(x => x);
+                if (!passed)
+                    issues.Add($"Requirement '{req.Name}' is not met: verified proficiency/certification is missing, insufficient or expires before the allocation ends (mode {req.Mode}).");
+            }
+            if (req.RequireCurrentCertification)
+            {
+                if (req.RequiredCertificationTypeId is not { } certTypeId)
+                    issues.Add($"Requirement '{req.Name}' requires a certification type that is not configured.");
+                else
+                {
+                    var certs = tech.Certifications ?? [];
+                    var valid = certs.Any(c => c.CertificationTypeId == certTypeId
+                        && (c.Status == "Verified" || c.Status == "ExpiringSoon")
+                        && (c.ExpiryDate is null || c.ExpiryDate >= endDate));
+                    if (!valid)
+                        issues.Add($"Requirement '{req.Name}' needs a current valid certification (missing, expired, suspended or revoked).");
+                }
+            }
+            if (req.RequireEquipmentAuthorization)
+            {
+                if (equipmentId is not { } eid)
+                    issues.Add($"Requirement '{req.Name}' requires an equipment authorization but no equipment was selected.");
+                else
+                {
+                    var auths = tech.EquipmentAuthorizations ?? [];
+                    var valid = auths.Any(a => a.EquipmentId == eid
+                        && (a.ValidUntilUtc is null || a.ValidUntilUtc > end)
+                        && (string.IsNullOrWhiteSpace(requiredOperation)
+                            || string.Equals(a.Operation, requiredOperation, StringComparison.OrdinalIgnoreCase)
+                            || a.Operation is "*" or "Any"));
+                    if (!valid)
+                        issues.Add($"Requirement '{req.Name}' needs a valid equipment-specific authorization for the selected equipment.");
+                }
+            }
+            if (req.RequireWorkcenterAssignment)
+            {
+                if (tech.EligibleWorkcellIds is null || !tech.EligibleWorkcellIds.Contains(cell.WorkcellId))
+                    issues.Add($"Requirement '{req.Name}' requires the technician to be actively assigned to work center '{cell.Name}'.");
+            }
+        }
+        return issues.Distinct(StringComparer.Ordinal).ToList();
+    }
 }
 
 public sealed class ResourceAvailabilityIndex

@@ -70,6 +70,28 @@ const COPY: Record<string, { title: keyof Dict; hint: keyof Dict }> = {
   'prescription-submitted': { title: 'rxNotifTitleSubmitted', hint: 'rxNotifHintSubmitted' },
   'prescription-amendment-requested': { title: 'rxNotifTitleAmendmentRequested', hint: 'rxNotifHintAmendmentRequested' },
   'prescription-amendment-submitted': { title: 'rxNotifTitleAmendmentSubmitted', hint: 'rxNotifHintAmendmentSubmitted' },
+  'workforce-competency-submitted': { title: 'wf_ntf_competency', hint: 'wf_nh_competency' },
+  'workforce-evidence-requested': { title: 'wf_ntf_competency', hint: 'wf_nh_competency' },
+  'workforce-assessment-scheduled': { title: 'wf_ntf_assessment', hint: 'wf_nh_assessment' },
+  'workforce-assessment-completed': { title: 'wf_ntf_assessment', hint: 'wf_nh_assessment' },
+  'workforce-competency-verified': { title: 'wf_ntf_competency', hint: 'wf_nh_competency' },
+  'workforce-competency-rejected': { title: 'wf_ntf_competency', hint: 'wf_nh_competency' },
+  'workforce-competency-suspended': { title: 'wf_ntf_competency', hint: 'wf_nh_competency' },
+  'workforce-competency-expired': { title: 'wf_ntf_competency', hint: 'wf_nh_competency' },
+  'workforce-certification-submitted': { title: 'wf_ntf_certification', hint: 'wf_nh_certification' },
+  'workforce-certification-verified': { title: 'wf_ntf_certification', hint: 'wf_nh_certification' },
+  'workforce-certification-rejected': { title: 'wf_ntf_certification', hint: 'wf_nh_certification' },
+  'workforce-certification-suspended': { title: 'wf_ntf_certification', hint: 'wf_nh_certification' },
+  'workforce-certification-expiring': { title: 'wf_ntf_certification', hint: 'wf_nh_certification' },
+  'workforce-certification-expired': { title: 'wf_ntf_certification', hint: 'wf_nh_certification' },
+  'workforce-certification-renewal-submitted': { title: 'wf_ntf_certification', hint: 'wf_nh_certification' },
+  'workforce-certification-renewal-decided': { title: 'wf_ntf_certification', hint: 'wf_nh_certification' },
+  'workforce-availability-submitted': { title: 'wf_ntf_availability', hint: 'wf_nh_availability' },
+  'workforce-availability-decided': { title: 'wf_ntf_availability', hint: 'wf_nh_availability' },
+  'workforce-development-milestone-due': { title: 'wf_ntf_development', hint: 'wf_nh_development' },
+  'workforce-development-plan-overdue': { title: 'wf_ntf_development', hint: 'wf_nh_development' },
+  'workforce-coverage-risk': { title: 'wf_ntf_development', hint: 'wf_nh_development' },
+  'workforce-schedule-revalidation-required': { title: 'wf_ntf_development', hint: 'wf_nh_development' },
 };
 
 export function eventCopy(eventType: string, t: Dict): { title: string; hint: string } {
@@ -122,6 +144,12 @@ const ACTIONABLE = new Set([
   'assessment-assigned',
   'acknowledgment-required',
   'prescription-amendment-requested',
+  'workforce-evidence-requested',
+  'workforce-assessment-scheduled',
+  'workforce-certification-expiring',
+  'workforce-availability-submitted',
+  'workforce-development-milestone-due',
+  'workforce-schedule-revalidation-required',
 ]);
 
 export function isActionRequired(eventType: string): boolean {

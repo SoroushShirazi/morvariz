@@ -12,6 +12,7 @@ using DentalLab.Application.Equipment;
 using DentalLab.Application.Equipment.Ports;
 using DentalLab.Application.Inventory;
 using DentalLab.Application.Scheduling.Ports;
+using DentalLab.Application.Workforce;
 using DentalLab.Domain.Cases;
 using DentalLab.Domain.Common;
 using DentalLab.Domain.Equipment;
@@ -26,6 +27,8 @@ public sealed class ProductionPlanningSnapshotBuilder(
     IEquipmentStore equipmentStore,
     IEquipmentCenterStore equipmentCenter,
     InventoryService inventory,
+    ITechnicianQualificationProvider qualificationProvider,
+    ITechnicianAvailabilityProvider availabilityProvider,
     IClock clock)
 {
     public static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
@@ -94,28 +97,50 @@ public sealed class ProductionPlanningSnapshotBuilder(
         })
         .OrderBy(w => w.WorkcellId).ToList();
 
-        // Technicians (active non-portal staff, skills, approved leave, manual unavailability).
-        var leaveFrom = DateOnly.FromDateTime(horizonStart.UtcDateTime).AddDays(-1);
-        var leaveTo = DateOnly.FromDateTime(horizonEnd.UtcDateTime).AddDays(1);
-        var memberRows = await store.GetTechnicianSourcesAsync(orgId, branchId, leaveFrom, leaveTo, ct);
-        var technicians = memberRows.Select(m =>
+        // Technicians come exclusively from the Module 06 authoritative providers:
+        // verified/valid qualifications only, true approved unavailability (no private
+        // reasons), active work-center assignments and current certifications.
+        var qualificationRows = await qualificationProvider.GetTechniciansAsync(orgId, branchId, horizonStart, ct);
+        var availabilityRows = await availabilityProvider.GetAvailabilityAsync(orgId, branchId, horizonStart, horizonEnd, ct);
+        var availabilityByMember = availabilityRows.ToDictionary(a => a.MembershipId);
+        var technicians = qualificationRows.Select(q =>
         {
-            var intervals = new List<PlanningInterval>();
-            foreach (var l in m.ApprovedLeaves)
-            {
-                var s = new DateTimeOffset(l.FromDate.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero);
-                var e = new DateTimeOffset(l.ToDate.AddDays(1).ToDateTime(TimeOnly.MinValue), TimeSpan.Zero);
-                if (e > horizonStart && s < horizonEnd)
-                    intervals.Add(new PlanningInterval(s, e));
-            }
-            foreach (var b in blocksByKey.GetValueOrDefault((UnavailabilityResourceKinds.Membership, m.MembershipId)) ?? [])
-                intervals.Add(new PlanningInterval(b.StartUtc, b.EndUtc));
-            return new PlanningTechnician(m.MembershipId, m.DisplayName, m.BranchId,
-                m.Status == "Active", m.SkillIds.OrderBy(id => id).ToList(),
-                m.VerifiedEvidenceCount > 0,
-                intervals.OrderBy(i => i.StartUtc).ThenBy(i => i.EndUtc).ToList());
-        })
-        .OrderBy(t => t.MembershipId).ToList();
+            availabilityByMember.TryGetValue(q.MembershipId, out var avail);
+            var intervals = (avail?.Unavailable ?? [])
+                .Where(u => u.EndUtc > horizonStart && u.StartUtc < horizonEnd)
+                .Select(u => new PlanningInterval(
+                    u.StartUtc < horizonStart ? horizonStart : u.StartUtc,
+                    u.EndUtc > horizonEnd ? horizonEnd : u.EndUtc))
+                .OrderBy(i => i.StartUtc).ThenBy(i => i.EndUtc).ToList();
+            var skills = q.Skills
+                .OrderBy(s => s.SkillId).ThenBy(s => s.ExpiresAtUtc)
+                .Select(s => new PlanningTechnicianSkill(s.SkillId, s.LevelOrdinal, s.Status,
+                    s.EffectiveFromUtc, s.ExpiresAtUtc, s.Restrictions)).ToList();
+            var certs = q.Certifications
+                .OrderBy(c => c.CertificationTypeId).ThenBy(c => c.ExpiryDate)
+                .Select(c => new PlanningTechnicianCertification(c.CertificationTypeId, c.Status,
+                    c.ExpiryDate, c.Restrictions)).ToList();
+            var auths = q.EquipmentAuthorizations
+                .OrderBy(a => a.EquipmentId).ThenBy(a => a.Operation, StringComparer.Ordinal)
+                .Select(a => new PlanningTechnicianEquipmentAuthorization(a.EquipmentId, a.Operation, a.ValidUntilUtc)).ToList();
+            return new PlanningTechnician(
+                q.MembershipId, q.DisplayName, q.BranchId, q.IsActive,
+                skills.Select(s => s.SkillId).Distinct().OrderBy(id => id).ToList(),
+                skills.Count > 0, intervals, skills, certs,
+                q.WorkcellIds.OrderBy(id => id).ToList(), auths, q.OperationalStatus, q.ProfileVersionHash);
+        }).OrderBy(t => t.MembershipId).ToList();
+
+        var requirementRows = await qualificationProvider.GetRequirementsAsync(orgId, ct);
+        var qualificationRequirements = requirementRows
+            .OrderBy(r => r.RequirementId)
+            .Select(r => new PlanningQualificationRequirement(
+                r.RequirementId, r.Name, r.Mode, r.MinLevelOrdinal,
+                r.Skills.OrderBy(s => s.SkillId)
+                    .Select(s => new PlanningQualificationRequirementSkill(s.SkillId, Math.Max(1, s.MinLevelOrdinal),
+                        (s.EquivalentSkillIds ?? []).OrderBy(id => id).ToList())).ToList(),
+                r.RequiredCertificationTypeId, r.RequireCurrentCertification, r.RequireEquipmentAuthorization,
+                r.RequireWorkcenterAssignment, r.OperationKey, r.OperationName, r.WorkcellId, r.EquipmentId))
+            .ToList();
 
         // Calendars in scope (organization/branch default + scoped resource calendars).
         var calendarEntities = await store.ListCalendarsAsync(orgId, activeOnly: true, ct);
@@ -221,7 +246,7 @@ public sealed class ProductionPlanningSnapshotBuilder(
         return new ProductionOptimizationInput(
             orgId, branchId, horizonStart, horizonEnd, horizonDays, priorityPolicy,
             defaultDurationMinutes, weights, tasks, dependencies, workcells, equipment,
-            technicians, calendars, materials, buildWarnings);
+            technicians, calendars, materials, buildWarnings, qualificationRequirements);
     }
 
     public static string ComputeHash(ProductionOptimizationInput input)

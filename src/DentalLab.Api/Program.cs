@@ -576,6 +576,7 @@ app.MapEnterprise();
 app.MapCustomer();
 app.MapSupply();
 app.MapWorkforce();
+app.MapWorkforceManagement();
 app.MapGovernanceRecords();
 app.MapAnalytics();
 app.MapPartners();

@@ -14,7 +14,7 @@ export type NavLabelKey =
   | 'reports' | 'exceptions' | 'imports' | 'assets' | 'equipment' | 'knowledge'
   | 'knowledgeAssistant' | 'automations' | 'integrations' | 'partners' | 'subscription' | 'analytics' | 'enterprise'
   | 'academy' | 'account' | 'copilot' | 'intake' | 'workflow' | 'workflows' | 'tasks' | 'documents' | 'forecasting' | 'branding'
-  | 'orgStructure' | 'prescriptions';
+  | 'orgStructure' | 'prescriptions' | 'workforce';
 
 export interface LandingOption {
   key: NavLabelKey;
@@ -37,6 +37,7 @@ export const LANDING_OPTIONS: LandingOption[] = [
   { key: 'controlTower', path: '/control-tower', need: 'tasks.read' },
   { key: 'scheduling', path: '/scheduling', need: 'scheduling.read' },
 { key: 'productionPlanning', path: '/production-planning', need: 'scheduling.read' },
+  { key: 'workforce', path: '/workforce', need: 'workforce.read' },
   { key: 'cadcam', path: '/cadcam' },
   { key: 'workflow', path: '/workflow', need: 'tasks.read' },
   { key: 'workflows', path: '/workflows', need: 'workflow.read' },
@@ -109,7 +110,7 @@ export function destPath(key: string | null): string | null {
     'shipments', 'inventory', 'procurement', 'finance', 'reports', 'commercial', 'priceLists', 'branding',
     'exceptions', 'imports', 'assets', 'equipment', 'knowledge', 'automations',
     'integrations', 'partners', 'subscription', 'analytics', 'enterprise',
-    'academy', 'account', 'orgStructure', 'prescriptions',
+    'academy', 'account', 'orgStructure', 'prescriptions', 'workforce',
   ];
   return (known as string[]).includes(key ?? '') ? `/${key}` : null;
 }
@@ -164,7 +165,7 @@ const ALL_NAV_KEYS: NavLabelKey[] = [
   'reports', 'exceptions', 'imports', 'assets', 'equipment', 'knowledge',
   'knowledgeAssistant', 'automations', 'integrations', 'partners', 'subscription', 'analytics', 'enterprise',
   'academy', 'account', 'copilot', 'intake', 'workflow', 'workflows', 'tasks', 'documents', 'forecasting', 'branding',
-  'orgStructure',
+  'orgStructure', 'workforce',
 ];
 
 function knownKeys(): Set<string> {

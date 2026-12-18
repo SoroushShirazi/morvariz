@@ -35,6 +35,7 @@ public sealed class CaseWorkspaceService(
     PortalBillingService portalBillingService,
     ICaseWorkspaceStore store,
     IOrganizationStore orgs,
+    ICaseWorkforceContextProvider? workforceContext,
     IClock clock)
 {
     private const int PreviewTimelineSize = 10;
@@ -397,9 +398,25 @@ public sealed class CaseWorkspaceService(
             var allocations = data.Allocations.Select(a => new CaseWorkspaceAllocationView(
                 a.AllocationId, a.TaskId, a.TaskTitle, a.WorkcellId, a.WorkcellName,
                 a.StartUtc, a.EndUtc, a.Minutes, a.Locked, a.IsManual)).ToList();
+            IReadOnlyList<CaseWorkspaceWorkforceAssignmentView>? workforce = null;
+            if (!ctx.PortalClinicId.HasValue && workforceContext is not null && data.Tasks.Count > 0)
+            {
+                // Module 06: staff-only permitted professional context (never the internal
+                // workforce directory, private documents or workforce-wide analytics).
+                var taskIds = data.Tasks.Select(t => t.TaskId).ToList();
+                var loaded = await workforceContext.LoadForCaseAsync(ctx.OrgId, taskIds, ct);
+                workforce = data.Tasks.Where(t => loaded.ContainsKey(t.TaskId)).Select(t =>
+                {
+                    var w = loaded[t.TaskId];
+                    return new CaseWorkspaceWorkforceAssignmentView(
+                        w.TaskId, w.TechnicianMembershipId, w.TechnicianName, w.JobTitle,
+                        w.VerifiedSkills, w.AssignmentStatus, w.OperationName,
+                        w.PlannedStartUtc, w.PlannedEndUtc, w.WorkcellName, w.QualificationSummary);
+                }).ToList();
+            }
             var summary = new CaseWorkspaceProductionSummaryView(
                 data.TotalTasks, data.Open, data.InProgress, data.Blocked, data.Completed, data.Cancelled,
-                data.ReworkActive, tasks.Count(t => t.IsOverdue), tasks, ops, allocations);
+                data.ReworkActive, tasks.Count(t => t.IsOverdue), tasks, ops, allocations, workforce);
             return CaseWorkspaceSection<CaseWorkspaceProductionSummaryView>.Ok(summary);
         }, ct);
     }

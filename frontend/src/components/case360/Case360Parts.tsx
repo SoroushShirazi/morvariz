@@ -12,6 +12,7 @@ import { useLang } from '../../i18n/lang';
 import {
   formatCount, formatDateOnly, formatDateTime, formatMoney,
 } from '../../i18n/format';
+import { statusLabel } from '../workforce/workforceUi';
 import {
   actionLabel, actionStyleClass, actorSideLabel, attentionReason, attentionTone,
   categoryLabel, dueStateTone, dueStateLabel, eventCategoryLabel, eventTypeLabel,
@@ -283,8 +284,9 @@ export function OverviewStrip({
 
 export function ProductionBody({ data }: { data: CaseWorkspaceProductionSummary }) {
   const { t, lang } = useLang();
+  const wfAssignments = data.workforceAssignments ?? [];
   const empty = data.tasks.length === 0 && data.recentOperations.length === 0
-    && data.scheduleAllocations.length === 0;
+    && data.scheduleAllocations.length === 0 && wfAssignments.length === 0;
   if (empty) return <Empty>{t.wsProdEmpty}</Empty>;
   return (
     <div className="flex min-w-0 flex-col gap-4">
@@ -375,6 +377,51 @@ export function ProductionBody({ data }: { data: CaseWorkspaceProductionSummary 
                     .replace('{end}', formatDateTime(a.endUtc, lang))
                     .replace('{minutes}', formatCount(a.minutes, lang))}
                 </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {wfAssignments.length > 0 ? (
+        <div className="min-w-0">
+          <h3 className="mb-1.5 text-xs font-bold st-mute">{t.wf_ws_title}</h3>
+          <ul className="flex min-w-0 flex-col gap-2">
+            {wfAssignments.map((w) => (
+              <li key={w.taskId} className="min-w-0 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-3 text-sm">
+                <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                  <span className="break-words font-semibold" dir="auto">
+                    {w.technicianName || t.wf_ws_unassigned}
+                  </span>
+                  {w.jobTitle ? (
+                    <span className="break-words text-xs st-mute" dir="auto">{w.jobTitle}</span>
+                  ) : null}
+                  <Pill tone={statusTone(w.assignmentStatus)}>
+                    {statusLabel(t as unknown as Record<string, unknown>, w.assignmentStatus)}
+                  </Pill>
+                </div>
+                <div className="mt-1 flex min-w-0 flex-wrap gap-x-3 gap-y-1 text-xs st-mute">
+                  {w.operationName ? <span className="break-words" dir="auto">{w.operationName}</span> : null}
+                  {w.workcellName ? <span className="break-words" dir="auto">{w.workcellName}</span> : null}
+                  {w.plannedStartUtc && w.plannedEndUtc ? (
+                    <span className="tnum break-words">
+                      {t.wf_ws_window}: {formatDateTime(w.plannedStartUtc, lang)} – {formatDateTime(w.plannedEndUtc, lang)}
+                    </span>
+                  ) : null}
+                </div>
+                {w.qualificationSummary ? (
+                  <p className="mt-1 break-words text-xs st-mute" dir="auto">{w.qualificationSummary}</p>
+                ) : null}
+                {w.verifiedSkills && w.verifiedSkills.length > 0 ? (
+                  <div className="mt-1.5 flex min-w-0 flex-wrap items-center gap-1.5">
+                    <span className="text-[0.68rem] font-bold st-mute">{t.wf_ws_skills}:</span>
+                    {w.verifiedSkills.map((skill) => (
+                      <Pill key={skill} tone="ok">{skill}</Pill>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="mt-1 text-xs st-mute">{t.wf_ws_noSkills}</p>
+                )}
               </li>
             ))}
           </ul>

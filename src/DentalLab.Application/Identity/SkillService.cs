@@ -98,10 +98,14 @@ public sealed class SkillService(
         var existing = await skills.ListMemberSkillsAsync(ctx.OrgId, membershipId, ct);
         if (existing.Any(g => g.SkillId == skillId))
             return Result<MemberSkillDetails>.Fail(Errors.Conflict("This member already holds this skill."));
+        var now = clock.UtcNow;
         await skills.AddMemberSkillAsync(new MemberSkill
         {
             MembershipId = membershipId, OrgId = ctx.OrgId, SkillId = skillId,
-            Level = level, GrantedAtUtc = clock.UtcNow,
+            Level = level, GrantedAtUtc = now,
+            Status = Domain.Workforce.CompetencyStatuses.LegacyUnverified,
+            VerificationSource = Domain.Workforce.CompetencyVerificationSources.LegacyGrant,
+            UpdatedAtUtc = now,
         }, ct);
         await uow.SaveChangesAsync(ct);
         await audit.WriteAsync(ctx.OrgId, "membership", ctx.MembershipId.ToString(), "skill.granted",

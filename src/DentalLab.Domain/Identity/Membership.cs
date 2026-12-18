@@ -65,8 +65,27 @@ public sealed class MemberSkill
     public Guid MembershipId { get; set; }
     public Guid OrgId { get; set; }
     public Guid SkillId { get; set; }
+    /// <summary>Legacy free-text label retained for backward compatibility; the
+    /// Module 06 proposal/verification record is the authoritative state.</summary>
     public string? Level { get; set; }
     public DateTimeOffset GrantedAtUtc { get; set; }
+    /// <summary>Module 06 competence lifecycle (LegacyUnverified/SelfDeclared/
+    /// PendingAssessment/UnderReview/Verified/ConditionallyQualified/Expired/
+    /// Suspended/Revoked/Rejected).</summary>
+    public string Status { get; set; } = "LegacyUnverified";
+    public string? VerificationSource { get; set; }
+    public int? ClaimedLevelOrdinal { get; set; }
+    public int? VerifiedLevelOrdinal { get; set; }
+    public Guid? AssessorMembershipId { get; set; }
+    public DateTimeOffset? AssessedAtUtc { get; set; }
+    public DateTimeOffset? EffectiveFromUtc { get; set; }
+    public DateTimeOffset? ExpiresAtUtc { get; set; }
+    public DateTimeOffset? NextAssessmentDueAtUtc { get; set; }
+    public Guid? EvidenceDocumentId { get; set; }
+    public string? EvidenceNote { get; set; }
+    public string? Restrictions { get; set; }
+    public DateTimeOffset? UpdatedAtUtc { get; set; }
+    public byte[] RowVersion { get; set; } = [];
 }
 
 /// <summary>G12-S1: member credential with expiry (e.g. hygiene certificate).

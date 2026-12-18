@@ -201,6 +201,20 @@ export interface CaseWorkspaceAllocation {
   isManual: boolean;
 }
 
+export interface CaseWorkspaceWorkforceAssignment {
+  taskId: string;
+  technicianMembershipId?: string | null;
+  technicianName?: string | null;
+  jobTitle?: string | null;
+  verifiedSkills: string[];
+  assignmentStatus: string;
+  operationName?: string | null;
+  plannedStartUtc?: string | null;
+  plannedEndUtc?: string | null;
+  workcellName?: string | null;
+  qualificationSummary?: string | null;
+}
+
 export interface CaseWorkspaceProductionSummary {
   totalTasks: number;
   open: number;
@@ -213,6 +227,7 @@ export interface CaseWorkspaceProductionSummary {
   tasks: CaseWorkspaceTask[];
   recentOperations: CaseWorkspaceOperation[];
   scheduleAllocations: CaseWorkspaceAllocation[];
+  workforceAssignments?: CaseWorkspaceWorkforceAssignment[] | null;
 }
 
 export interface CaseWorkspaceInspectionObservation {

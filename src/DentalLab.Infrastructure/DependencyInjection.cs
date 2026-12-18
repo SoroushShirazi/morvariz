@@ -261,6 +261,34 @@ public static class InfrastructureServices
         services.AddScoped<DentalLab.Application.Workforce.Ports.IEquipmentAuthorizationStore, DentalLab.Infrastructure.Workforce.Stores.EquipmentAuthorizationStore>();
         services.AddScoped<DentalLab.Application.Workforce.Ports.IProcedureAcknowledgmentStore, DentalLab.Infrastructure.Workforce.Stores.ProcedureAcknowledgmentStore>();
         services.AddScoped<DentalLab.Application.Workforce.Ports.ITrainingRequirementStore, DentalLab.Infrastructure.Workforce.Stores.TrainingRequirementStore>();
+        // Module 06: workforce & skills management.
+        services.AddScoped<DentalLab.Application.Workforce.Ports.IWorkforceManagementStore,
+            DentalLab.Infrastructure.Workforce.Stores.EfWorkforceManagementStore>();
+        services.AddScoped<DentalLab.Application.Workforce.Ports.IWorkforceSchedulePort,
+            DentalLab.Infrastructure.Workforce.Stores.EfWorkforceSchedulePort>();
+        services.AddScoped<DentalLab.Application.Workforce.WorkforceRosterLoader>();
+        services.AddScoped<DentalLab.Application.Workforce.WorkforceRevalidationService>();
+        services.AddScoped<DentalLab.Application.Workforce.ITechnicianQualificationProvider,
+            DentalLab.Application.Workforce.WorkforceQualificationProvider>();
+        services.AddScoped<DentalLab.Application.Workforce.ITechnicianAvailabilityProvider,
+            DentalLab.Application.Workforce.WorkforceAvailabilityProvider>();
+        services.AddScoped<DentalLab.Application.Workforce.WorkforceCatalogService>();
+        services.AddScoped<DentalLab.Application.Workforce.TechnicianDirectoryService>();
+        services.AddScoped<DentalLab.Application.Workforce.WorkforceCompetencyService>();
+        services.AddScoped<DentalLab.Application.Workforce.WorkforceCertificationService>();
+        services.AddScoped<DentalLab.Application.Workforce.WorkforceAvailabilityService>();
+        services.AddScoped<DentalLab.Application.Workforce.WorkforceCapacityService>();
+        services.AddScoped<DentalLab.Application.Workforce.WorkforceIntelligenceService>();
+        services.AddScoped<DentalLab.Application.Workforce.SkillDevelopmentService>();
+        services.AddScoped<DentalLab.Application.Workforce.WorkforceDocumentService>();
+        services.AddScoped<DentalLab.Application.Workforce.WorkforceEligibilityService>();
+        services.AddScoped<DentalLab.Application.Workforce.WorkforceAssignmentGateService>();
+        services.AddScoped<DentalLab.Application.Cases.Ports.IWorkforceAssignmentGate>(sp =>
+            sp.GetRequiredService<DentalLab.Application.Workforce.WorkforceAssignmentGateService>());
+        services.AddScoped<DentalLab.Application.Cases.Ports.ICaseWorkforceContextProvider,
+            DentalLab.Application.Workforce.CaseWorkforceContextProvider>();
+        services.AddScoped<DentalLab.Application.Workforce.WorkforceMaintenanceService>();
+        services.AddTransient<IJobHandler, DentalLab.Infrastructure.Workforce.WorkforceMaintenanceJobHandler>();
         services.AddScoped<DentalLab.Application.Governance.Ports.IGovernanceScopeStore, DentalLab.Infrastructure.Governance.Stores.GovernanceScopeStore>();
         services.AddScoped<DentalLab.Application.Governance.Ports.IRegulatorySourceStore, DentalLab.Infrastructure.Governance.Stores.RegulatorySourceStore>();
         services.AddScoped<DentalLab.Application.Governance.Ports.IRiskStore, DentalLab.Infrastructure.Governance.Stores.RiskStore>();

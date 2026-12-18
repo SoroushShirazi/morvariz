@@ -75,6 +75,29 @@ public static class NotificationEvents
     // Delivery broker: a new member accepted an invitation (producer:
     // MembershipService.AcceptAsync via the in-app channel).
     public const string MemberJoined = "member-joined";
+    // Module 06: workforce & skills management events.
+    public const string WorkforceCompetencySubmitted = "workforce-competency-submitted";
+    public const string WorkforceEvidenceRequested = "workforce-evidence-requested";
+    public const string WorkforceAssessmentScheduled = "workforce-assessment-scheduled";
+    public const string WorkforceAssessmentCompleted = "workforce-assessment-completed";
+    public const string WorkforceCompetencyVerified = "workforce-competency-verified";
+    public const string WorkforceCompetencyRejected = "workforce-competency-rejected";
+    public const string WorkforceCompetencySuspended = "workforce-competency-suspended";
+    public const string WorkforceCompetencyExpired = "workforce-competency-expired";
+    public const string WorkforceCertificationSubmitted = "workforce-certification-submitted";
+    public const string WorkforceCertificationVerified = "workforce-certification-verified";
+    public const string WorkforceCertificationRejected = "workforce-certification-rejected";
+    public const string WorkforceCertificationSuspended = "workforce-certification-suspended";
+    public const string WorkforceCertificationExpiring = "workforce-certification-expiring";
+    public const string WorkforceCertificationExpired = "workforce-certification-expired";
+    public const string WorkforceCertificationRenewalSubmitted = "workforce-certification-renewal-submitted";
+    public const string WorkforceCertificationRenewalDecided = "workforce-certification-renewal-decided";
+    public const string WorkforceAvailabilitySubmitted = "workforce-availability-submitted";
+    public const string WorkforceAvailabilityDecided = "workforce-availability-decided";
+    public const string WorkforceDevelopmentMilestoneDue = "workforce-development-milestone-due";
+    public const string WorkforceDevelopmentPlanOverdue = "workforce-development-plan-overdue";
+    public const string WorkforceCoverageRisk = "workforce-coverage-risk";
+    public const string WorkforceScheduleRevalidationRequired = "workforce-schedule-revalidation-required";
 
     public static readonly IReadOnlySet<string> Tracking = new HashSet<string>(StringComparer.Ordinal)
     {
@@ -105,7 +128,15 @@ public static class NotificationEvents
         ReportReady, BillingUpdate,
         WorkflowTaskAssigned, MemberJoined,
         ProductionScheduleProposed, ProductionScheduleSubmitted, ProductionScheduleApproved,
-        ProductionScheduleRejected, ProductionSchedulePublished, ProductionScheduleSuperseded
+        ProductionScheduleRejected, ProductionSchedulePublished, ProductionScheduleSuperseded,
+        WorkforceCompetencySubmitted, WorkforceEvidenceRequested, WorkforceAssessmentScheduled,
+        WorkforceAssessmentCompleted, WorkforceCompetencyVerified, WorkforceCompetencyRejected,
+        WorkforceCompetencySuspended, WorkforceCompetencyExpired, WorkforceCertificationSubmitted, WorkforceCertificationVerified,
+        WorkforceCertificationRejected, WorkforceCertificationSuspended, WorkforceCertificationExpiring, WorkforceCertificationExpired,
+        WorkforceCertificationRenewalSubmitted, WorkforceCertificationRenewalDecided,
+        WorkforceAvailabilitySubmitted, WorkforceAvailabilityDecided,
+        WorkforceDevelopmentMilestoneDue, WorkforceDevelopmentPlanOverdue, WorkforceCoverageRisk,
+        WorkforceScheduleRevalidationRequired
     };
 
     public static readonly IReadOnlySet<string> Categories = new HashSet<string>(StringComparer.Ordinal)

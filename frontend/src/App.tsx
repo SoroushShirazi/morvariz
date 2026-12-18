@@ -82,6 +82,7 @@ const ProductionExecutionPage = page(
 const SchedulingPage = page(() => import('./pages/Scheduling'), 'SchedulingPage');
 const SchedulePlanPage = page(() => import('./pages/Scheduling'), 'SchedulePlanPage');
 const ProductionOptimizationPage = page(() => import('./pages/ProductionOptimization'), 'ProductionOptimizationPage');
+const WorkforceManagementPage = page(() => import('./pages/WorkforceManagement'), 'WorkforceManagementPage');
 
 const InventoryPage = page(() => import('./pages/Inventory'), 'InventoryPage');
 const InventoryCenterPage = page(() => import('./pages/InventoryCenter'), 'InventoryCenterPage');
@@ -302,6 +303,7 @@ export function App() {
                     <Route path="scheduling" element={<SchedulingPage />} />
                     <Route path="scheduling/:planId" element={<SchedulePlanPage />} />
                     <Route path="production-planning" element={<ProductionOptimizationPage />} />
+                    <Route path="workforce" element={<WorkforceManagementPage />} />
                     <Route path="cadcam" element={<CadCamPage />} />
                     <Route path="copilot" element={<CopilotPage />} />
                     <Route path="shipments" element={<ShipmentsPage />} />

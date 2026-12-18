@@ -262,6 +262,31 @@ public sealed class OperationsDbContext(
     public DbSet<EquipmentAuthorization> EquipmentAuthorizations => Set<EquipmentAuthorization>();
     public DbSet<ProcedureAcknowledgment> ProcedureAcknowledgments => Set<ProcedureAcknowledgment>();
     public DbSet<TrainingRequirement> TrainingRequirements => Set<TrainingRequirement>();
+    // Module 06: workforce management tables (workforce schema).
+    public DbSet<SkillCategory> SkillCategories => Set<SkillCategory>();
+    public DbSet<SkillDefinitionProfile> SkillDefinitionProfiles => Set<SkillDefinitionProfile>();
+    public DbSet<SkillDefinitionVersion> SkillDefinitionVersions => Set<SkillDefinitionVersion>();
+    public DbSet<SkillRelation> SkillRelations => Set<SkillRelation>();
+    public DbSet<SkillApplicability> SkillApplicabilities => Set<SkillApplicability>();
+    public DbSet<ProficiencyFramework> ProficiencyFrameworks => Set<ProficiencyFramework>();
+    public DbSet<ProficiencyLevel> ProficiencyLevels => Set<ProficiencyLevel>();
+    public DbSet<TechnicianProfile> TechnicianProfiles => Set<TechnicianProfile>();
+    public DbSet<TechnicianStatusHistory> TechnicianStatusHistories => Set<TechnicianStatusHistory>();
+    public DbSet<TechnicianWorkcenterAssignment> TechnicianWorkcenterAssignments => Set<TechnicianWorkcenterAssignment>();
+    public DbSet<CompetencyAssessment> CompetencyAssessments => Set<CompetencyAssessment>();
+    public DbSet<CompetencyStateHistory> CompetencyStateHistories => Set<CompetencyStateHistory>();
+    public DbSet<CertificationType> CertificationTypes => Set<CertificationType>();
+    public DbSet<TechnicianCertification> TechnicianCertifications => Set<TechnicianCertification>();
+    public DbSet<CertificationStateHistory> CertificationStateHistories => Set<CertificationStateHistory>();
+    public DbSet<QualificationRequirement> QualificationRequirements => Set<QualificationRequirement>();
+    public DbSet<QualificationRequirementSkill> QualificationRequirementSkills => Set<QualificationRequirementSkill>();
+    public DbSet<TechnicianAvailability> TechnicianAvailability => Set<TechnicianAvailability>();
+    public DbSet<SkillDevelopmentPlan> SkillDevelopmentPlans => Set<SkillDevelopmentPlan>();
+    public DbSet<DevelopmentMilestone> DevelopmentMilestones => Set<DevelopmentMilestone>();
+    public DbSet<WorkforceDocument> WorkforceDocuments => Set<WorkforceDocument>();
+    public DbSet<WorkforceScheduleRevalidation> WorkforceScheduleRevalidations => Set<WorkforceScheduleRevalidation>();
+    public DbSet<WorkforceSettings> WorkforceSettings => Set<WorkforceSettings>();
+    public DbSet<TechnicianAssignmentHistory> TechnicianAssignmentHistories => Set<TechnicianAssignmentHistory>();
     public DbSet<GovernanceScope> GovernanceScopes => Set<GovernanceScope>();
     public DbSet<RegulatorySource> RegulatorySources => Set<RegulatorySource>();
     public DbSet<RiskEntry> RiskEntries => Set<RiskEntry>();
@@ -578,6 +603,31 @@ public sealed class OperationsDbContext(
         modelBuilder.Entity<DentalLab.Domain.Organization.OrgUnitMember>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<DentalLab.Domain.Organization.JobPosition>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<DentalLab.Domain.Organization.MembershipPosition>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        // Module 06: fail-closed tenant filters on every workforce row.
+        modelBuilder.Entity<SkillCategory>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<SkillDefinitionProfile>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<SkillDefinitionVersion>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<SkillRelation>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<SkillApplicability>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<ProficiencyFramework>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<ProficiencyLevel>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<TechnicianProfile>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<TechnicianStatusHistory>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<TechnicianWorkcenterAssignment>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<CompetencyAssessment>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<CompetencyStateHistory>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<CertificationType>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<TechnicianCertification>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<CertificationStateHistory>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<QualificationRequirement>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<QualificationRequirementSkill>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<TechnicianAvailability>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<SkillDevelopmentPlan>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<DevelopmentMilestone>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<WorkforceDocument>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<WorkforceScheduleRevalidation>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<WorkforceSettings>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<TechnicianAssignmentHistory>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<DentalLab.Domain.Identity.DentistPortalScope>().HasQueryFilter(s => s.OrgId == _tenantScope.CurrentTenantId);
         // PriceListItems: always reached through org-checked service paths
         // (documented; service-level tests prove scoping), same rule as MembershipRoleGrants.

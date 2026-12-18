@@ -517,7 +517,33 @@ public sealed record PlanningEquipment(
 public sealed record PlanningTechnician(
     Guid MembershipId, string DisplayName, Guid? BranchId, bool IsActive,
     IReadOnlyList<Guid> SkillIds, bool HasVerifiedSkillEvidence,
-    IReadOnlyList<PlanningInterval> Unavailable);
+    IReadOnlyList<PlanningInterval> Unavailable,
+    IReadOnlyList<PlanningTechnicianSkill>? VerifiedSkills = null,
+    IReadOnlyList<PlanningTechnicianCertification>? Certifications = null,
+    IReadOnlyList<Guid>? EligibleWorkcellIds = null,
+    IReadOnlyList<PlanningTechnicianEquipmentAuthorization>? EquipmentAuthorizations = null,
+    string? OperationalStatus = null,
+    string? QualificationVersionHash = null);
+
+public sealed record PlanningTechnicianSkill(
+    Guid SkillId, int LevelOrdinal, string Status, DateTimeOffset? EffectiveFromUtc,
+    DateTimeOffset? ExpiresAtUtc, string? Restrictions);
+
+public sealed record PlanningTechnicianCertification(
+    Guid CertificationTypeId, string Status, DateOnly? ExpiryDate, string? Restrictions);
+
+public sealed record PlanningTechnicianEquipmentAuthorization(
+    Guid EquipmentId, string Operation, DateTimeOffset? ValidUntilUtc);
+
+public sealed record PlanningQualificationRequirementSkill(
+    Guid SkillId, int MinLevelOrdinal, IReadOnlyList<Guid> EquivalentSkillIds);
+
+public sealed record PlanningQualificationRequirement(
+    Guid RequirementId, string Name, string Mode, int? MinLevelOrdinal,
+    IReadOnlyList<PlanningQualificationRequirementSkill> Skills,
+    Guid? RequiredCertificationTypeId, bool RequireCurrentCertification,
+    bool RequireEquipmentAuthorization, bool RequireWorkcenterAssignment,
+    string? OperationKey, string? OperationName, Guid? WorkcellId, Guid? EquipmentId);
 
 public sealed record PlanningDependency(Guid TaskId, Guid DependsOnTaskId);
 
@@ -541,7 +567,8 @@ public sealed record ProductionOptimizationInput(
     IReadOnlyList<PlanningTechnician> Technicians,
     IReadOnlyList<PlanningCalendar> Calendars,
     IReadOnlyList<PlanningMaterialAvailability> Materials,
-    IReadOnlyList<string> BuildWarnings);
+    IReadOnlyList<string> BuildWarnings,
+    IReadOnlyList<PlanningQualificationRequirement>? QualificationRequirements = null);
 
 public static class PlanningHardConstraints
 {
@@ -553,6 +580,7 @@ public static class PlanningHardConstraints
         "workcell-active-and-branch-scoped",
         "workcell-capacity-parallel-slots",
         "technician-active-qualified-and-available",
+        "technician-verified-proficiency-certifications-and-equipment-qualification",
         "equipment-available-and-linked-to-workcell",
         "operating-calendar-shifts-breaks-and-exceptions",
         "task-fits-single-working-segment-respecting-breaks",
