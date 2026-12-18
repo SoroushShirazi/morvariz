@@ -19,8 +19,11 @@ evidence-backed verification.
   see `docs/features/feature-03-smart-prescription-builder.md`).
 - **Module 04 — Case 360° Workspace:** `COMPLETE` (acceptance gate passed 2026-12-18;
   see `docs/features/feature-04-case-360-workspace.md`).
-- **Next module:** Feature 05 — Advanced Production Optimization (`NOT STARTED`).
-- **Rule in force:** Feature 05 begins only after Feature 04 acceptance (now
+- **Module 05 — Advanced Production Optimization:** `COMPLETE` (acceptance gate passed 2026-12-18;
+  see `docs/features/feature-05-advanced-production-optimization.md`).
+- **Next module:** Feature 06 — Workforce & Skills Management (`NOT STARTED`;
+  not started by this increment).
+- **Rule in force:** Feature 06 begins only after Feature 05 acceptance (now
   satisfied). Sequential gate remains for every following module.
 
 ## Master tracker
@@ -31,7 +34,7 @@ evidence-backed verification.
 | 02 | Case Collaboration Center | COMPLETE | Case-scoped conversation/message domain: immutable Internal vs ClinicVisible, participants, threads/replies, mentions, read cursor, mute, edit revisions, soft withdrawal, idempotency, mutation/query stores | M140 `collab` schema: 6 tables + `MessageSequence`; fail-closed tenant filters; tested migration | `/api/v1/orgs/{orgId}/cases/{caseId}/collaboration/*` + `/api/v1/portal/cases/{caseId}/collaboration/*`: conversations, messages, replies, edit/withdraw, revisions, attachments download/remove, mention candidates, participants, read/mute, search, targeted SSE stream, eligible participants | `CaseCollaborationCenter` shared panel in lab Case 360 (`#case-collaboration`) + portal case page (`#portal-case-collaboration`); notifications and audit labels | Two-pane desktop / mobile list-thread flow; unmistakable audience banner + composer reminder; replies, mentions, attachments, history, withdraw, archive, draft preservation/retry, states | Validated 390x844 in fa/ar/en/de/ru list+thread on both surfaces; back nav, 44px targets, zero overflow | Actor/tenant/case/clinic/participant recheck; blind 404 internal for clinic; immutable visibility; mention audience; attachment revalidation; SSE targeted+revoked; notification prefs/mute; audit body redaction | 126 keys x5 `collaborationCenterStrings`; notification + audit labels x5; satellite parity clean | Unit 868; targeted integration 59 (CaseCollaboration 9) + AuthorizationMatrix 10; frontend verify 460 (35 files); live Playwright+axe 22 audits + functional clean | Existing auth/membership/portal scope, DigitalAsset/FileStore, CaseAssetLink, NotificationService/Preferences, CaseTrackingBroker, Audit outbox | Non-blocking: no email/push provider; single-instance SSE broker; plain-text content; upload busy-state (no byte progress) | PASS |
 | 03 | Smart Prescription Builder | COMPLETE | Declarative template/schema + closed condition AST + value validator + diff; template/version/lookup/draft/submission/amendment services; idempotent submit/amend using CaseService; org-configurable shade lookups | M141 `prescription` schema: 8 tables + filtered unique indexes (one Published/template, one Open amendment/submission, draft/submission idempotency, lookup kind/code) + fail-closed tenant filters | Staff `/api/v1/orgs/{orgId}/prescriptions/*` (templates/draft/validate/preview/publish/archive/duplicate/versions/compare/lookups/case panel/amendment request) + portal `/api/v1/portal/prescriptions/*` (templates/lookups/drafts/uploads/submissions/amendments) | Admin directory + lookup manager + builder (metadata, sections/fields, safe conditions/rules, preview, validate, publish, versions/compare) `/org/:orgId/prescriptions[/:templateId]`; clinic directory, guided fill/resume, detail, amendment `/portal/prescriptions/*`; staff Case 360 panel | Desktop builder with live desktop/mobile preview + validation report; mobile-first guided form step flow + review checklist + structured 422 jump-to-field + success snapshot; RTL logical layout | Validated 1440x900 + 390x844 in fa/ar/en/de/ru across 5 pages (50 audits): 0 axe, 0 overflow, 0 sub-44px controls, RTL/LTR correct | Creator/clinic/org-scoped drafts + blind 404; staged asset ownership/link validation; stale template 409; immutable published versions/snapshots; forged schema/keys rejected; structured 422; cross-tenant/cross-clinic/unauthorized/injection/double-submit/audit-redaction tests | New 5-locale satellite `prescriptionBuilderStrings` + notification/update labels; UI, validation, upload, tooth status and lookup copy in fa/ar/en/de/ru | Unit 875/875 (new engine 7); targeted integration 46/46 incl. `SmartPrescriptionTests` 5/5 + `AuthorizationMatrixTests` 10/10; frontend verify 472/472 (36 files); live Playwright+axe tag 6RQ86: 32 functional checks, 50 audits clean | Existing MembershipContext/permissions, CaseService, Catalog/Inventory, ToothNumbering, DigitalAssetService/IFileStore, NotificationService, audit outbox, UI/i18n/nav | Non-blocking boundaries: no outbound email/push; flat condition-group editor (nested AST readable in historical viewer); no auto-migration of old documents; lookup list page cap | PASS |
 | 04 | Case 360° Workspace | COMPLETE | Read-only composition over Cases/Prescriptions/Collaboration/Files/Production/Quality/Approvals/Delivery/Finance via existing services + bounded read-only EF projection; no new domain entity/table; per-section Available/Forbidden/Unavailable; server-derived explainable attention; allowed-only action descriptors; cursor timeline with server-side visibility filtering | No migration (read-only over existing tables) | Staff `/api/v1/cases/{id}/workspace`, `/timeline`, `/attention` (`cases.read`); portal `/api/v1/portal/cases/{caseId}/workspace`, `/timeline`, `/attention` (`portal.read` + clinic scope) | Staff `/org/:orgId/cases/:caseId/workspace` linked from CaseDetail header + Cases desktop/mobile list; portal `/portal/cases/:caseId/workspace` linked from portal case page; embedded CasePrescriptionsPanel + CaseCollaborationCenter, portal snapshot, files upload/download, timeline load-more | Responsive mobile-first workspace; distinct Forbidden/Unavailable/empty states; 44px targets; logical RTL/LTR; wrapped content | Live 1440x900 + 390x844 in fa/ar/en/de/ru on both surfaces (20 audits): 0 axe, 0 overflow, 0 sub-44px, 0 dir/lang issues | Blind 404 cross-clinic/cross-tenant; branch-scope 404; portal internal data/identities/counts/detail stripped; forbidden financial isolated; allowlisted DTOs | `case360Strings.ts` 299 keys x5 merged into strings.ts; dynamic labels + server-English fallback for unknown/missing attention params | Unit 891/891 (new policy 16); targeted integration 41/41 incl. CaseWorkspaceTests 5/5 (Scenarios A-E); frontend verify 492/492 (38 files, +20) + encoding/i18n/permissions/build clean; live Playwright+axe tag B9BRA 52 checks + 20 audits clean | Existing Modules 01-03 services/panels/endpoints, DigitalAsset/FileStore, Finance/CaseTracking/Collaboration/Production/Quality/Shipment services, UI/i18n/nav | Non-blocking: full ArchitectureTests retain 6 pre-existing failures outside Module 04; workspace file preview bounded to 5 recent; attention fallback English for future codes/missing params; no new outbound provider | PASS |
-| 05 | Advanced Production Optimization | NOT STARTED | Existing scheduling/forecasting code noted; not assessed | — | — | — | — | — | — | — | — | Feature 04 gate | — | — |
+| 05 | Advanced Production Optimization | COMPLETE | Deterministic resource-constrained heuristic engine (priority-dispatch list scheduling, 31-day/500-task bounds, 3 policies, configurable weights, hard constraints: dependencies/cycles, holds/blocked, calendars/breaks, workcell capacity slots, technician skill/availability/exclusive booking, equipment availability/link/exclusive booking, cumulative materials without reservation, horizon); planning snapshot builder + canonical SHA-256 input hash; versioned immutable routings + apply-to-case via ProductionService; calendars/profiles/manual unavailability; background run executor (idempotent/resumable/cancellable) + legacy plan/version/allocation mirror; proposal lifecycle with stale-input rejection, validation and concurrency-serialized activation/supersede; in-memory what-if simulations; planning overview/backlog/resources/capacity/insights and delegated hold | M142 `AdvancedProductionOptimization`: 12 tables in existing `scheduling` schema (routings/versions/case snapshots, task planning details, calendars/shifts/exceptions, unavailability, workcell profiles, optimization runs/simulations, schedule activation) + indexes/filtered unique idempotency + fail-closed tenant filters; applied test/dev DB | `/api/v1/orgs/{orgId}/production/*`: routings CRUD/draft/publish/archive/versions/apply-to-case; calendars CRUD; workcell profile; unavailability list/create/delete; optimization runs list/create/get/result/cancel/submit/approve/reject/publish; proposal schedule detail/move/reassign; planning hold; simulations create/list/get/result; planning overview/backlog/resources/capacity/insights (401 anonymous, permissions `scheduling.read/manage/approve/publish` + `tasks.update`, 422 validation, 409 stable conflict codes) | New route `/org/:orgId/production-planning` with 5 tabs: overview KPIs/insights/capacity/at-risk/recent; filtered backlog with material readiness + hold dialog; optimize form/run history/board+cards/manual move-reassign dialogs/proposal actions/metrics/unscheduled explanations/prior versions; what-if builder with downtime/absence/shortage/additional tasks/comparison/history; resources/setup (capacity profile, calendars, unavailability, routing create/publish/archive/apply). Nav entry + links from Scheduling and Production Control | Responsive desktop/mobile, 44px controls, logical RTL/LTR, explained conflict errors, AI-free deterministic messaging with explicit "not proven optimal" note | 1280×800 desktop + 390×844 mobile validated across 5 locales × 5 tabs = 50 checks: 0 axe violations, 0 overflow, 0 sub-44px targets, 0 raw keys, 0 page errors; functional flow 18/18 steps | Permission/branch/tenant isolation (blind 404s), rowversion + activation concurrency (one winner on concurrent publish), stale publish 409 keeps active schedule, validated manual overrides rejected/allowed with audit previous/new/user/timestamp/reason, no simulation/planning mutation or stock reservation, best-effort idempotent notifications | `productionOptimizationStrings.ts` 440 keys × fa/en/ar/de/ru merged into strings.ts; i18n/permissions gates 0 problems; encoding 2010 files clean | Unit 911/911 (new 20); targeted integration 44/44 (new 7 Scenario A–F + 2 API security/contract + 35 legacy Scheduling/Production/Control/Material tests); frontend verify 498/498 (39 files, +6 tests) + typecheck/build clean; live Playwright+axe 18 functional steps + 50 locale/responsive tab checks clean; benchmark endpoint avg 27–31ms/p95 34–35ms, engine 2–3ms, queue end-to-end 853–2213ms (12 tasks fixture) | Existing `scheduling` domain/store/endpoints, `ProductionService`/`MaterialRequirementService`, Equipment Center availability facts, Inventory ledger/reservations read seam, membership/skills/leave stores, NotificationService, audit outbox, IJobQueue/JobRunner, UI/i18n/nav | Non-blocking: heuristic not optimality-proven; no route pins in new optimizer (legacy pins unchanged); UI routing draft edit/material row editing omitted (API supports); calendar dialog edits one weekly window per selected day (API supports full exceptions/per-day); 6 pre-existing ArchitectureTests failures unchanged outside module | PASS |
 | 06 | Workforce & Skills Management | NOT STARTED | Existing workforce/skills code noted; not assessed | — | — | — | — | — | — | — | — | Feature 05 gate | — | — |
 | 07 | Advanced Quality Plans | NOT STARTED | Existing quality/template code noted; not assessed | — | — | — | — | — | — | — | — | Feature 06 gate | — | — |
 | 08 | CAPA & Root Cause Analysis | NOT STARTED | Existing nonconformance code noted; not assessed | — | — | — | — | — | — | — | — | Feature 07 gate | — | — |
@@ -395,16 +398,108 @@ Baseline: Module 03 complete at `38b3a27e`; Modules 01/02 complete at
 - `tests/DentalLab.ArchitectureTests/ModuleBoundaryTests.cs` (curated edges)
 - `docs/features/feature-04-case-360-workspace.md` (new), this tracker
 
+## Feature 05 completion log (2026-12-18)
+
+- **Scope delivered:** reusable versioned production routing templates with
+  immutable per-case snapshots (apply materializes real tasks through
+  `ProductionService`), timezone-aware operating calendars with breaks/
+  exceptions and an explicit fallback warning, workcell parallel-slot
+  capacity profiles and manual resource unavailability, deterministic
+  calendar/resource-capacity/technician-skill-availability-equipment-material-
+  aware optimization engine with explanations and explicit non-optimality
+  notice, durable background runs with idempotency/cancellation and legacy
+  plan/version/allocation mirroring, what-if simulations computed on in-memory
+  copies (downtime/absence/shortage/additional demand/custom), proposal
+  lifecycle (Proposed/UnderReview/Approved/Rejected/Published/Superseded/
+  Cancelled/Failed) with human approval, stale-input hash check, cross-plan
+  and dependency/resource/material/capacity validation, rowversion +
+  activation-based single active schedule per org/branch and atomic supersede,
+  validated/audited manual move/reassign with prior/new/user/timestamp/reason,
+  delegated planning hold through `ProductionService.BlockTaskAsync`, planning
+  overview/backlog/resources/capacity/insights read models, best-effort
+  in-app notifications, and a full responsive 5-locale planning workspace.
+- **Reused ownership boundaries:** all execution state remains in Cases/
+  ProductionService, inventory ledger/reservations in InventoryService (new
+  read-only planning availability seam without reservation), equipment
+  availability in Equipment Center calculator, technician facts from existing
+  memberships/skills/evidence/leave records, notifications/audit via existing
+  infrastructure; no parallel domain tables for tasks, stock or equipment.
+- **Verification executed:** Unit 911/911 (20 new engine/calendar/manual
+  validation/recalculation tests); targeted integration 44/44 = 7 new
+  Scenario A–F tests + 2 new API security/contract tests + 35 existing
+  Scheduling/Production/ProductionControl/MaterialReadiness regression tests;
+  frontend `npm run verify` exit 0 = encoding 2010 files clean, i18n base 5296
+  + satellites 0 problems, typecheck clean, Vitest 498/498 (39 files, 6 new),
+  Vite build clean; live Playwright + axe on real dev API (5199) + Vite (5173)
+  against a seeded rich dev fixture = 18/18 functional steps (create/poll run,
+  move/lock, rejected unqualified reassign with explained conflict, valid
+  reassign, submit/approve/publish, second run supersede, 3 simulations,
+  backlog search/hold, capacity/calendar/routing admin, overview) and 50/50
+  locale/responsive tab checks across fa/en/ar/de/ru × desktop 1280×800 +
+  mobile 390×844 × 5 tabs with 0 axe violations of any severity, 0 overflow,
+  0 sub-44px controls, 0 raw i18n keys and correct RTL/LTR headings.
+  Performance benchmark on the 12-scheduled/4-unscheduled-task fixture:
+  planning endpoints avg 27–31 ms (p95 34–35 ms), run-create 36/29 ms,
+  engine compute 2/3 ms, queue end-to-end 853/2213 ms including dev job poll.
+- **Migration & DB:** `20261218023359_M142_AdvancedProductionOptimization`
+  applied to `Morvariz_Platform_Dev` and auto-applied in tests; 12 tables +
+  indexes + filtered unique idempotency index + fail-closed org query filters.
+- **Known boundaries:** heuristic is feasible w.r.t. enforced constraints but
+  not proven mathematically optimal; locked allocations from active legacy
+  schedules are not auto-preserved in new optimizer runs; UI routing admin
+  supports create/publish/archive/apply (draft edit and routing material rows
+  via API); calendar dialog edits one weekly window per selected day while API
+  supports per-day windows and exceptions; 6 pre-existing ArchitectureTests
+  failures remain baseline debt outside Module 05; Module 06 was not started.
+
+## Files added/changed in Module 05
+
+- `src/DentalLab.Domain/Scheduling/ProductionOptimization.cs` (new)
+- `src/DentalLab.Application/Scheduling/ProductionOptimizationContracts.cs` (new)
+- `src/DentalLab.Application/Scheduling/ProductionCalendarMath.cs` (new)
+- `src/DentalLab.Application/Scheduling/ProductionOptimizationEngine.cs` (new)
+- `src/DentalLab.Application/Scheduling/ProductionOptimizationService.cs` (new)
+- `src/DentalLab.Application/Scheduling/ProductionOptimizationExecutor.cs` (new)
+- `src/DentalLab.Application/Scheduling/ProductionSimulationService.cs` (new)
+- `src/DentalLab.Application/Scheduling/ProductionPlanningQueryService.cs` (new)
+- `src/DentalLab.Application/Scheduling/ProductionPlanningSetupService.cs` (new)
+- `src/DentalLab.Application/Scheduling/ProductionRoutingService.cs` (new)
+- `src/DentalLab.Application/Scheduling/ProductionPlanningSnapshotBuilder.cs` (new)
+- `src/DentalLab.Application/Scheduling/Ports/IProductionOptimizationStore.cs` (new)
+- `src/DentalLab.Application/Inventory/InventoryService.cs`,
+  `InventoryDetails.cs`, `Notifications/NotificationService.cs` (additive seams/events)
+- `src/DentalLab.Infrastructure/Scheduling/EfProductionOptimizationStore.cs` (new),
+  `ProductionOptimizationJobHandler.cs` (new),
+  `Persistence/Configurations/ProductionOptimizationConfigurations.cs` (new),
+  `Persistence/OperationsDbContext.cs`, `DependencyInjection.cs`,
+  `Persistence/Migrations/20261218023359_M142_AdvancedProductionOptimization*.cs`,
+  `OperationsDbContextModelSnapshot.cs`
+- `src/DentalLab.Api/Endpoints/ProductionOptimizationEndpoints.cs` (new),
+  `Program.cs`, `Errors/ProblemFactory.cs`, `Localization/ErrorTitles.cs`
+- `frontend/src/components/optimization/{optimizationTypes.ts,optimizationUi.ts,optimizationBits.tsx,OverviewTab.tsx,BacklogTab.tsx,OptimizeTab.tsx,SimulationsTab.tsx,ResourcesTab.tsx,optimization.test.ts}` (new)
+- `frontend/src/pages/ProductionOptimization.tsx` (new),
+  `frontend/src/i18n/productionOptimizationStrings.ts` (new),
+  `frontend/src/i18n/strings.ts`, `App.tsx`, `components/layout.tsx`,
+  `components/navMeta.ts`, `pages/Scheduling.tsx`, `pages/ProductionControl.tsx`
+- `tests/DentalLab.UnitTests/AdvancedProductionOptimizationUnitTests.cs` (new)
+- `tests/DentalLab.IntegrationTests/ProductionOptimizationTests.cs` (new),
+  `ProductionOptimizationApiTests.cs` (new)
+- `docs/features/feature-05-advanced-production-optimization.md` (new), this tracker
+
 ## Continuation checklist (next session)
 
-1. Begin **Feature 05 — Advanced Production Optimization** only after reading
-   its full directive and inspecting existing scheduling/forecasting/production
-   code; Module 04 is complete and Feature 05 remains `NOT STARTED`.
-2. Preserve Modules 01–04 surfaces and real API/i18n/a11y guarantees; reuse
-   existing authorization, scheduling, equipment, quality and audit
+1. Module 05 is `COMPLETE`; do not begin Feature 06 — Workforce & Skills
+   Management until its directive is supplied. Preserve Modules 01–05 surfaces
+   and real API/i18n/a11y guarantees; reuse existing authorization,
+   scheduling, production, equipment, inventory, quality and audit
    infrastructure without duplicating domains.
-3. Keep all commits local only (no push); re-run evidence-backed verification
-   before updating tracker status.
-4. Treat the 6 pre-existing ArchitectureTests failures as separate baseline
-   debt; add Module 05 edges to the curated matrix only when deliberate.
+2. Keep all commits local only (no push); re-run evidence-backed verification
+   before updating tracker status for any future module.
+3. Treat the 6 pre-existing ArchitectureTests failures as separate baseline
+   debt; add only deliberate curated matrix edges when a future module needs
+   them.
+4. Any future workforce integration must consume the existing scheduling
+   contracts (planning snapshot technician/skill/leave facts, optimization
+   insights, readiness fields) without breaking Module 05's read-only planning
+   and simulation guarantees.
 

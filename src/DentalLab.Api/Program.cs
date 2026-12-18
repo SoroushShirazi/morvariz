@@ -569,6 +569,7 @@ app.MapKnowledgeAssistant();
 app.MapAutomation();
 app.MapProductionControl();
 app.MapScheduling();
+app.MapProductionOptimization();
 app.MapIntegration();
 app.MapQuality();
 app.MapEnterprise();

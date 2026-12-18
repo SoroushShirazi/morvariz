@@ -271,6 +271,10 @@ export function ProductionControlPage() {
           <span className="tnum min-w-0 break-words st-mute" dir="ltr">{data.dataSource} · {data.definitionVersion}</span>
           {stale ? <Pill tone="warn">{t.ctStale}</Pill> : null}
           <span className="tnum st-mute">{t.ctUpdated}: {formatDateTime(data.generatedAtUtc, lang)}</span>
+          <Link to={`/org/${orgId}/production-planning`}
+            className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[var(--border)] px-3 py-2 text-xs font-semibold hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]">
+            {t.po_openWorkspace}
+          </Link>
           <Button type="button" variant="secondary" size="sm" onClick={() => overview.refresh()} className="min-h-[44px]">
             {t.ctRefresh}
           </Button>

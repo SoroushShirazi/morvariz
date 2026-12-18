@@ -80,6 +80,7 @@ const icons: Record<NavLabelKey, string> = {
   automations: 'M4 5.5h6v4H4zM14 5.5h2v9h-2zM4 12h6v3H4zM7 9.5v2.5M10 14h4',
   controlTower: 'M3 19.5h18M5 19.5V9l7-4.5L19 9v10.5M9 19.5v-5h6v5M8.5 11h1M14.5 11h1',
   scheduling: 'M4 5.5h16v13H4zM4 10h16M8 3.5v4M16 3.5v4M7 13h4M7 16h6',
+  productionPlanning: 'M4 5.5h12v9H4zM4 9.5h12M7 4v3M13 4v3M6.8 12h2.4M10.8 12h2.4',
   integrations: 'M4 7.5 10 3.5l6 4v9l-6 4-6-4v-9ZM4 7.5l6 4 6-4M10 11.5v5.5M7 8.5h6',
   partners: 'M10 3.5v3M10 13.5v3M3.5 10h3M13.5 10h3M10 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z',
   subscription: 'M5 3.5h10v13H5zM8 7h4M8 10h4M8 13h2.5',
@@ -149,7 +150,7 @@ interface NavGroup {
 const NAV_GROUPS: NavGroup[] = [
   { id: 'workspace', titleKey: 'navGroupWorkspace', keys: ['home', 'work', 'overview', 'copilot', 'automations'] },
   { id: 'cases', titleKey: 'navGroupCases', keys: ['cases', 'intake', 'prescriptions', 'clinics', 'customers', 'queue', 'desk', 'catalog'] },
-  { id: 'production', titleKey: 'navGroupProduction', keys: ['production', 'execution', 'controlTower', 'scheduling', 'workflows', 'tasks', 'workflow', 'forecasting', 'cadcam', 'equipment', 'shipments', 'inventory', 'procurement'] },
+  { id: 'production', titleKey: 'navGroupProduction', keys: ['production', 'execution', 'controlTower', 'scheduling', 'productionPlanning', 'workflows', 'tasks', 'workflow', 'forecasting', 'cadcam', 'equipment', 'shipments', 'inventory', 'procurement'] },
   { id: 'commercial', titleKey: 'navGroupCommercial', keys: ['commercial', 'priceLists', 'finance', 'subscription', 'reports'] },
   { id: 'digital', titleKey: 'navGroupDigital', keys: ['studioHome', 'studio', 'assets', 'documents', 'quality', 'qualityCenter', 'qualityIntelligence'] },
   { id: 'knowledge', titleKey: 'navGroupKnowledge', keys: ['knowledge', 'knowledgeAssistant', 'integrations', 'partners', 'analytics'] },
@@ -195,6 +196,7 @@ const NAV_LABEL_KEYS: Record<NavLabelKey, string> = {
   automations: 'autoTitle',
   controlTower: 'ctTitle',
   scheduling: 'schedTitle',
+  productionPlanning: 'po_nav',
   integrations: 'integrations',
   partners: 'partners',
   subscription: 'subscription',
@@ -413,6 +415,7 @@ export function AppShell() {
       { key: 'automations', to: `${base}/automations` },
       { key: 'controlTower', to: `${base}/control-tower` },
       { key: 'scheduling', to: `${base}/scheduling` },
+    { key: 'productionPlanning', to: `${base}/production-planning` },
       { key: 'integrations', to: `${base}/integrations` },
       { key: 'partners', to: `${base}/partners` },
       { key: 'subscription', to: `${base}/subscription` },
@@ -494,6 +497,7 @@ export function AppShell() {
         case 'execution': return hasPerm('tasks.read');
         case 'controlTower': return hasPerm('tasks.read');
         case 'scheduling': return hasPerm('scheduling.read');
+        case 'productionPlanning': return hasPerm('scheduling.read');
         case 'copilot': return hasPerm('ai.read');
         case 'intake': return hasPerm('cases.read');
         case 'prescriptions': return hasPerm('catalog.manage');

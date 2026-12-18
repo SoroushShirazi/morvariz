@@ -13,6 +13,11 @@ public sealed record StockLocationDetails(Guid LocationId, string Name, bool IsA
     string? Code = null, Guid? BranchId = null, Guid? ParentLocationId = null,
     string LocationType = "General", bool IsQuarantine = false);
 
+// Module 05: read-only production planning availability snapshot (no reservation).
+public sealed record PlanningItemAvailability(
+    Guid ItemId, string Sku, string Name, string Unit, bool IsActive,
+    decimal OnHand, decimal Reserved, decimal Available);
+
 public sealed record StockBalanceDetails(
     Guid ItemId, string Sku, string ItemName, string Unit, Guid LocationId, string LocationName,
     decimal OnHand, decimal Reserved, decimal Available, bool BelowReorder);

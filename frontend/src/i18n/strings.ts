@@ -22,6 +22,7 @@ import { portalCollaborationStrings } from './portalCollaborationStrings';
 
 import { portalPrescriptionStrings } from './portalPrescriptionStrings';
 import { case360Strings } from './case360Strings';
+import { productionOptimizationStrings } from './productionOptimizationStrings';
 
 import { prescriptionBuilderStrings } from './prescriptionBuilderStrings';
 
@@ -2582,7 +2583,7 @@ const aiUxStrings = {
 
 
 
-const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...aiUxStrings.fa, ...autoStrings.fa, ...controlTowerStrings.fa, ...schedulingStrings.fa, ...equipmentCenterStrings.fa, ...inventoryCenterStrings.fa, ...executionCenterStrings.fa, ...qualityCenterStrings.fa, ...customerAccountStrings.fa, ...portalAccountStrings.fa, ...portalBrandingStrings.fa, ...portalCollaborationStrings.fa, ...portalPrescriptionStrings.fa, ...case360Strings.fa, ...prescriptionBuilderStrings.fa, ...portalTrackingStrings.fa, ...collaborationCenterStrings.fa, ...customerSuccessStrings.fa, ...commercialStrings.fa, ...branchStrings.fa, ...analyticsBiStrings.fa, ...saasBillingStrings.fa, ...serverCopyStrings.fa, ...studioStrings.fa,
+const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...aiUxStrings.fa, ...autoStrings.fa, ...controlTowerStrings.fa, ...schedulingStrings.fa, ...equipmentCenterStrings.fa, ...inventoryCenterStrings.fa, ...executionCenterStrings.fa, ...qualityCenterStrings.fa, ...customerAccountStrings.fa, ...portalAccountStrings.fa, ...portalBrandingStrings.fa, ...portalCollaborationStrings.fa, ...portalPrescriptionStrings.fa, ...case360Strings.fa, ...productionOptimizationStrings.fa, ...prescriptionBuilderStrings.fa, ...portalTrackingStrings.fa, ...collaborationCenterStrings.fa, ...customerSuccessStrings.fa, ...commercialStrings.fa, ...branchStrings.fa, ...analyticsBiStrings.fa, ...saasBillingStrings.fa, ...serverCopyStrings.fa, ...studioStrings.fa,
 
   appName: 'Morvariz',
 
@@ -13037,7 +13038,7 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
 
 
 
-const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraStrings.en, ...kaStrings.en, ...aiUxStrings.en, ...autoStrings.en, ...controlTowerStrings.en, ...schedulingStrings.en, ...equipmentCenterStrings.en, ...inventoryCenterStrings.en, ...executionCenterStrings.en, ...qualityCenterStrings.en, ...customerAccountStrings.en, ...portalAccountStrings.en, ...portalBrandingStrings.en, ...portalCollaborationStrings.en, ...portalPrescriptionStrings.en, ...case360Strings.en, ...prescriptionBuilderStrings.en, ...portalTrackingStrings.en, ...collaborationCenterStrings.en, ...customerSuccessStrings.en, ...commercialStrings.en, ...branchStrings.en, ...analyticsBiStrings.en, ...saasBillingStrings.en, ...serverCopyStrings.en, ...studioStrings.en,  appName: 'Morvariz',
+const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraStrings.en, ...kaStrings.en, ...aiUxStrings.en, ...autoStrings.en, ...controlTowerStrings.en, ...schedulingStrings.en, ...equipmentCenterStrings.en, ...inventoryCenterStrings.en, ...executionCenterStrings.en, ...qualityCenterStrings.en, ...customerAccountStrings.en, ...portalAccountStrings.en, ...portalBrandingStrings.en, ...portalCollaborationStrings.en, ...portalPrescriptionStrings.en, ...case360Strings.en, ...productionOptimizationStrings.en, ...prescriptionBuilderStrings.en, ...portalTrackingStrings.en, ...collaborationCenterStrings.en, ...customerSuccessStrings.en, ...commercialStrings.en, ...branchStrings.en, ...analyticsBiStrings.en, ...saasBillingStrings.en, ...serverCopyStrings.en, ...studioStrings.en,  appName: 'Morvariz',
 
   licExpiringTitle: 'License expiring soon',
 
@@ -23489,7 +23490,7 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
 
 export type Dict = Record<keyof typeof fa, string>;
 
-const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar, ...aiUxStrings.ar, ...autoStrings.ar, ...controlTowerStrings.ar, ...schedulingStrings.ar, ...equipmentCenterStrings.ar, ...inventoryCenterStrings.ar, ...executionCenterStrings.ar, ...qualityCenterStrings.ar, ...customerAccountStrings.ar, ...portalAccountStrings.ar, ...portalBrandingStrings.ar, ...portalCollaborationStrings.ar, ...portalPrescriptionStrings.ar, ...case360Strings.ar, ...prescriptionBuilderStrings.ar, ...portalTrackingStrings.ar, ...collaborationCenterStrings.ar, ...customerSuccessStrings.ar, ...commercialStrings.ar, ...branchStrings.ar, ...analyticsBiStrings.ar, ...saasBillingStrings.ar, ...serverCopyStrings.ar, ...studioStrings.ar,
+const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar, ...aiUxStrings.ar, ...autoStrings.ar, ...controlTowerStrings.ar, ...schedulingStrings.ar, ...equipmentCenterStrings.ar, ...inventoryCenterStrings.ar, ...executionCenterStrings.ar, ...qualityCenterStrings.ar, ...customerAccountStrings.ar, ...portalAccountStrings.ar, ...portalBrandingStrings.ar, ...portalCollaborationStrings.ar, ...portalPrescriptionStrings.ar, ...case360Strings.ar, ...productionOptimizationStrings.ar, ...prescriptionBuilderStrings.ar, ...portalTrackingStrings.ar, ...collaborationCenterStrings.ar, ...customerSuccessStrings.ar, ...commercialStrings.ar, ...branchStrings.ar, ...analyticsBiStrings.ar, ...saasBillingStrings.ar, ...serverCopyStrings.ar, ...studioStrings.ar,
 
   appName: 'Morvariz',
 
@@ -33939,7 +33940,7 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
 
 
 
-const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de, ...aiUxStrings.de, ...autoStrings.de, ...controlTowerStrings.de, ...schedulingStrings.de, ...equipmentCenterStrings.de, ...inventoryCenterStrings.de, ...executionCenterStrings.de, ...qualityCenterStrings.de, ...customerAccountStrings.de, ...portalAccountStrings.de, ...portalBrandingStrings.de, ...portalCollaborationStrings.de, ...portalPrescriptionStrings.de, ...case360Strings.de, ...prescriptionBuilderStrings.de, ...portalTrackingStrings.de, ...collaborationCenterStrings.de, ...customerSuccessStrings.de, ...commercialStrings.de, ...branchStrings.de, ...analyticsBiStrings.de, ...saasBillingStrings.de, ...serverCopyStrings.de, ...studioStrings.de,  appName: 'Morvariz',
+const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de, ...aiUxStrings.de, ...autoStrings.de, ...controlTowerStrings.de, ...schedulingStrings.de, ...equipmentCenterStrings.de, ...inventoryCenterStrings.de, ...executionCenterStrings.de, ...qualityCenterStrings.de, ...customerAccountStrings.de, ...portalAccountStrings.de, ...portalBrandingStrings.de, ...portalCollaborationStrings.de, ...portalPrescriptionStrings.de, ...case360Strings.de, ...productionOptimizationStrings.de, ...prescriptionBuilderStrings.de, ...portalTrackingStrings.de, ...collaborationCenterStrings.de, ...customerSuccessStrings.de, ...commercialStrings.de, ...branchStrings.de, ...analyticsBiStrings.de, ...saasBillingStrings.de, ...serverCopyStrings.de, ...studioStrings.de,  appName: 'Morvariz',
 
   licExpiringTitle: 'Lizenz läuft bald ab',
 
@@ -44385,7 +44386,7 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
 
 };
 
-const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru, ...aiUxStrings.ru, ...autoStrings.ru, ...controlTowerStrings.ru, ...schedulingStrings.ru, ...equipmentCenterStrings.ru, ...inventoryCenterStrings.ru, ...executionCenterStrings.ru, ...qualityCenterStrings.ru, ...customerAccountStrings.ru, ...portalAccountStrings.ru, ...portalBrandingStrings.ru, ...portalCollaborationStrings.ru, ...portalPrescriptionStrings.ru, ...case360Strings.ru, ...prescriptionBuilderStrings.ru, ...portalTrackingStrings.ru, ...collaborationCenterStrings.ru, ...customerSuccessStrings.ru, ...commercialStrings.ru, ...branchStrings.ru, ...analyticsBiStrings.ru, ...saasBillingStrings.ru, ...serverCopyStrings.ru, ...studioStrings.ru,  appName: 'Морвариз',
+const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru, ...aiUxStrings.ru, ...autoStrings.ru, ...controlTowerStrings.ru, ...schedulingStrings.ru, ...equipmentCenterStrings.ru, ...inventoryCenterStrings.ru, ...executionCenterStrings.ru, ...qualityCenterStrings.ru, ...customerAccountStrings.ru, ...portalAccountStrings.ru, ...portalBrandingStrings.ru, ...portalCollaborationStrings.ru, ...portalPrescriptionStrings.ru, ...case360Strings.ru, ...productionOptimizationStrings.ru, ...prescriptionBuilderStrings.ru, ...portalTrackingStrings.ru, ...collaborationCenterStrings.ru, ...customerSuccessStrings.ru, ...commercialStrings.ru, ...branchStrings.ru, ...analyticsBiStrings.ru, ...saasBillingStrings.ru, ...serverCopyStrings.ru, ...studioStrings.ru,  appName: 'Морвариз',
 
   licExpiringTitle: 'Срок действия лицензии скоро истекает',
 

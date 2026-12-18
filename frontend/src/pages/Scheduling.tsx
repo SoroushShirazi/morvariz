@@ -152,7 +152,13 @@ export function SchedulingPage() {
   // A workday list can only be emptied by interacting, so that case is always shown.
   const showValidation = (touched || days.length === 0) && !formValid;
   return (
-    <Page title={t.schedTitle} eyebrow={t.schedEyebrow} description={t.schedHint}>
+    <Page title={t.schedTitle} eyebrow={t.schedEyebrow} description={t.schedHint}
+      actions={(
+        <Link to={`/org/${orgId}/production-planning`}
+          className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--on-accent)] shadow-[var(--shadow-1)] transition-colors hover:bg-[var(--accent-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2">
+          {t.po_openWorkspace}
+        </Link>
+      )}>
       {error ? <div className="mb-3"><ErrorBox error={error} /></div> : null}
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
         <Section title={t.schedPlans} hint={t.schedPlansHint}>

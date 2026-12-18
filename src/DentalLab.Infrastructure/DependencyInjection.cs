@@ -453,6 +453,18 @@ public static class InfrastructureServices
         services.AddScoped<DentalLab.Application.Scheduling.Ports.ISchedulingStore,
             DentalLab.Infrastructure.Scheduling.EfSchedulingStore>();
         services.AddScoped<DentalLab.Application.Scheduling.SchedulingService>();
+        // Module 05: advanced production optimization.
+        services.AddScoped<DentalLab.Application.Scheduling.Ports.IProductionOptimizationStore,
+            DentalLab.Infrastructure.Scheduling.EfProductionOptimizationStore>();
+        services.AddScoped<DentalLab.Application.Scheduling.ProductionPlanningSnapshotBuilder>();
+        services.AddScoped<DentalLab.Application.Scheduling.ProductionRoutingService>();
+        services.AddScoped<DentalLab.Application.Scheduling.ProductionPlanningSetupService>();
+        services.AddScoped<DentalLab.Application.Scheduling.ProductionOptimizationNotifier>();
+        services.AddScoped<DentalLab.Application.Scheduling.ProductionOptimizationService>();
+        services.AddScoped<DentalLab.Application.Scheduling.ProductionOptimizationExecutor>();
+        services.AddScoped<DentalLab.Application.Scheduling.ProductionSimulationService>();
+        services.AddScoped<DentalLab.Application.Scheduling.ProductionPlanningQueryService>();
+        services.AddTransient<IJobHandler, DentalLab.Infrastructure.Scheduling.ProductionOptimizationJobHandler>();
         services.AddScoped<DentalLab.Application.Events.IIntegrationEventHandler<DentalLab.Application.Audit.AuditRecorded>,
             DentalLab.Infrastructure.Automation.AutomationAuditTriggerHandler>();
         services.AddHostedService<DentalLab.Infrastructure.Automation.AutomationSchedulerService>();

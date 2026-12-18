@@ -9,7 +9,7 @@ import { readPref, writePref } from '../theme/prefs';
 export type NavLabelKey =
   | 'home' | 'work' | 'overview' | 'members' | 'roles' | 'invitations' | 'branches'
   | 'audit' | 'records' | 'ops' | 'release' | 'studio' | 'studioHome' | 'clinics' | 'customers' | 'catalog'
-  | 'priceLists' | 'commercial' | 'cases' | 'queue' | 'production' | 'execution' | 'controlTower' | 'scheduling' | 'cadcam' | 'quality' | 'qualityCenter' | 'qualityIntelligence'
+  | 'priceLists' | 'commercial' | 'cases' | 'queue' | 'production' | 'execution' | 'controlTower' | 'scheduling' | 'productionPlanning' | 'cadcam' | 'quality' | 'qualityCenter' | 'qualityIntelligence'
   | 'desk' | 'notifications' | 'shipments' | 'inventory' | 'procurement' | 'finance'
   | 'reports' | 'exceptions' | 'imports' | 'assets' | 'equipment' | 'knowledge'
   | 'knowledgeAssistant' | 'automations' | 'integrations' | 'partners' | 'subscription' | 'analytics' | 'enterprise'
@@ -36,6 +36,7 @@ export const LANDING_OPTIONS: LandingOption[] = [
   { key: 'execution', path: '/execution-center', need: 'tasks.read' },
   { key: 'controlTower', path: '/control-tower', need: 'tasks.read' },
   { key: 'scheduling', path: '/scheduling', need: 'scheduling.read' },
+{ key: 'productionPlanning', path: '/production-planning', need: 'scheduling.read' },
   { key: 'cadcam', path: '/cadcam' },
   { key: 'workflow', path: '/workflow', need: 'tasks.read' },
   { key: 'workflows', path: '/workflows', need: 'workflow.read' },

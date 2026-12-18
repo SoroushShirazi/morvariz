@@ -246,6 +246,12 @@ public static class ErrorTitles
 
     public static string For(string code, string locale)
     {
+        if (code is "proposal.stale" or "proposal.invalid" or "proposal.manual-conflict"
+            or "production.publish-conflict" or "routing.confirm-required")
+        {
+            return Titles["conflict"].TryGetValue(locale, out var conflictTitle)
+                ? conflictTitle : Titles["conflict"]["en"];
+        }
         if (Titles.TryGetValue(code, out var perLocale) && perLocale.TryGetValue(locale, out var title))
             return title;
         // Unknown codes share the unexpected title in the requested locale (never English leak).

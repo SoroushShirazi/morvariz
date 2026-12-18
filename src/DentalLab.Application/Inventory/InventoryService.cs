@@ -388,6 +388,34 @@ public sealed class InventoryService(
 
     // ----- balances -----
 
+    /// <summary>Module 05 read-only planning seam: availability snapshot for
+    /// production optimization without reserving or moving stock. It uses the
+    /// same ledger + active reservation + ineligible-stock rules as BalancesAsync.</summary>
+    public async Task<IReadOnlyDictionary<Guid, PlanningItemAvailability>> GetPlanningAvailabilityAsync(
+        Guid orgId, IReadOnlyCollection<Guid> itemIds, CancellationToken ct = default)
+    {
+        var ids = itemIds.Distinct().Take(200).ToList();
+        var result = new Dictionary<Guid, PlanningItemAvailability>();
+        if (ids.Count == 0) return result;
+        var activeLocations = await locations.ListAsync(orgId, true, ct);
+        foreach (var id in ids)
+        {
+            var item = await items.GetAsync(id, ct);
+            if (item is null || item.OrgId != orgId) continue;
+            decimal onHand = 0m, reserved = 0m, available = 0m;
+            foreach (var location in activeLocations)
+            {
+                onHand += await movements.OnHandAsync(orgId, item.ItemId, location.LocationId, ct);
+                reserved += await reservations.ReservedTotalAsync(orgId, item.ItemId, location.LocationId, ct);
+                available += await AvailableAsync(orgId, item, location, ct);
+            }
+            result[item.ItemId] = new PlanningItemAvailability(item.ItemId, item.Sku, item.Name,
+                item.Unit, item.ItemStatus == InventoryItemStatus.Active,
+                onHand, reserved, Math.Max(0m, available));
+        }
+        return result;
+    }
+
     public async Task<Result<IReadOnlyList<StockBalanceDetails>>> BalancesAsync(
         MembershipContext ctx, Guid? itemId, Guid? locationId, CancellationToken ct = default)
     {

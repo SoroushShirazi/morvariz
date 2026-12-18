@@ -65,6 +65,13 @@ public static class NotificationEvents
     public const string BillingUpdate = "billing-update";
     // 2026-11-12: configurable workflow engine events.
     public const string WorkflowTaskAssigned = "workflow-task-assigned";
+    // Module 05: advanced production optimization proposal lifecycle events.
+    public const string ProductionScheduleProposed = "production-schedule-proposed";
+    public const string ProductionScheduleSubmitted = "production-schedule-submitted";
+    public const string ProductionScheduleApproved = "production-schedule-approved";
+    public const string ProductionScheduleRejected = "production-schedule-rejected";
+    public const string ProductionSchedulePublished = "production-schedule-published";
+    public const string ProductionScheduleSuperseded = "production-schedule-superseded";
     // Delivery broker: a new member accepted an invitation (producer:
     // MembershipService.AcceptAsync via the in-app channel).
     public const string MemberJoined = "member-joined";
@@ -96,7 +103,9 @@ public static class NotificationEvents
         CollabMessage, CollabReply, CollabMention, PrescriptionSubmitted,
         PrescriptionAmendmentRequested, PrescriptionAmendmentSubmitted,
         ReportReady, BillingUpdate,
-        WorkflowTaskAssigned, MemberJoined
+        WorkflowTaskAssigned, MemberJoined,
+        ProductionScheduleProposed, ProductionScheduleSubmitted, ProductionScheduleApproved,
+        ProductionScheduleRejected, ProductionSchedulePublished, ProductionScheduleSuperseded
     };
 
     public static readonly IReadOnlySet<string> Categories = new HashSet<string>(StringComparer.Ordinal)

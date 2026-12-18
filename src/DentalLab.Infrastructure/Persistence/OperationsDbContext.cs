@@ -6,6 +6,7 @@
 // Fail-closed tenant filters (INV-001) on tenant roots; system workers bypass at allowlisted sites.
 
 using DentalLab.Application.Tenancy;
+using DentalLab.Domain.Scheduling;
 using DentalLab.Domain.Cases;
 using DentalLab.Domain.Analytics;
 using DentalLab.Domain.Crm;
@@ -221,6 +222,19 @@ public sealed class OperationsDbContext(
     public DbSet<DentalLab.Domain.Scheduling.SchedulePlan> SchedulePlans => Set<DentalLab.Domain.Scheduling.SchedulePlan>();
     public DbSet<DentalLab.Domain.Scheduling.ScheduleVersion> ScheduleVersions => Set<DentalLab.Domain.Scheduling.ScheduleVersion>();
     public DbSet<DentalLab.Domain.Scheduling.ScheduleAllocation> ScheduleAllocations => Set<DentalLab.Domain.Scheduling.ScheduleAllocation>();
+    // Module 05: advanced production optimization (same scheduling schema).
+    public DbSet<ProductionRouting> ProductionRoutings => Set<ProductionRouting>();
+    public DbSet<ProductionRoutingVersion> ProductionRoutingVersions => Set<ProductionRoutingVersion>();
+    public DbSet<CaseRoutingSnapshot> CaseRoutingSnapshots => Set<CaseRoutingSnapshot>();
+    public DbSet<TaskPlanningDetail> TaskPlanningDetails => Set<TaskPlanningDetail>();
+    public DbSet<ProductionCalendar> ProductionCalendars => Set<ProductionCalendar>();
+    public DbSet<CalendarShift> CalendarShifts => Set<CalendarShift>();
+    public DbSet<CalendarException> CalendarExceptions => Set<CalendarException>();
+    public DbSet<ResourceUnavailability> ResourceUnavailabilities => Set<ResourceUnavailability>();
+    public DbSet<WorkcellProfile> WorkcellProfiles => Set<WorkcellProfile>();
+    public DbSet<OptimizationRun> OptimizationRuns => Set<OptimizationRun>();
+    public DbSet<OptimizationSimulation> OptimizationSimulations => Set<OptimizationSimulation>();
+    public DbSet<ProductionScheduleActivation> ProductionScheduleActivations => Set<ProductionScheduleActivation>();
     public DbSet<KnowledgeAnswerFeedback> KnowledgeAnswerFeedbacks => Set<KnowledgeAnswerFeedback>();
     public DbSet<TechDocRevision> TechDocRevisions => Set<TechDocRevision>();
     public DbSet<TechDocStep> TechDocSteps => Set<TechDocStep>();
@@ -469,6 +483,18 @@ public sealed class OperationsDbContext(
         modelBuilder.Entity<DentalLab.Domain.Scheduling.SchedulePlan>().HasQueryFilter(s => s.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<DentalLab.Domain.Scheduling.ScheduleVersion>().HasQueryFilter(s => s.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<DentalLab.Domain.Scheduling.ScheduleAllocation>().HasQueryFilter(s => s.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<ProductionRouting>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<ProductionRoutingVersion>().HasQueryFilter(v => v.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<CaseRoutingSnapshot>().HasQueryFilter(s => s.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<TaskPlanningDetail>().HasQueryFilter(d => d.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<ProductionCalendar>().HasQueryFilter(c => c.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<CalendarShift>().HasQueryFilter(s => s.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<CalendarException>().HasQueryFilter(e => e.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<ResourceUnavailability>().HasQueryFilter(u => u.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<WorkcellProfile>().HasQueryFilter(p => p.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<OptimizationRun>().HasQueryFilter(r => r.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<OptimizationSimulation>().HasQueryFilter(s => s.OrgId == _tenantScope.CurrentTenantId);
+        modelBuilder.Entity<ProductionScheduleActivation>().HasQueryFilter(a => a.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<ExternalSystem>().HasQueryFilter(s => s.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<ExchangePackage>().HasQueryFilter(p => p.OrgId == _tenantScope.CurrentTenantId);
         modelBuilder.Entity<IntegrationJob>().HasQueryFilter(j => j.OrgId == _tenantScope.CurrentTenantId);
