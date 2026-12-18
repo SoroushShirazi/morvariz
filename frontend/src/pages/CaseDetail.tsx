@@ -1071,6 +1071,12 @@ export function CaseDetailBody() {
                     </ModernButton>
                   ) : null}
                   <span aria-hidden className="mx-1 hidden h-7 w-px bg-[var(--border)] sm:block" />
+                  <ModernButton asChild variant="secondary" size="sm">
+                    <Link to={`/org/${orgId}/cases/${detail.data.caseId}/workspace`}>
+                      <Layers className="h-4 w-4" aria-hidden />
+                      {t.wsOpen360}
+                    </Link>
+                  </ModernButton>
                   <ModernButton asChild variant="ghost" size="sm">
                     <Link to={`/org/${orgId}/cases/${detail.data.caseId}/presentation`}>
                       <Presentation className="h-4 w-4" aria-hidden />

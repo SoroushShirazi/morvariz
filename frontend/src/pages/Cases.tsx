@@ -8,7 +8,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, CalendarDays, Check, Plus, Trash2 } from 'lucide-react';
 // List-surface icons (kept on their own line so the intake/wizard imports above
 // stay untouched).
-import { Bookmark, ChevronDown, Columns3, Download, Inbox, Search, SlidersHorizontal, X } from 'lucide-react';
+import { Bookmark, ChevronDown, Columns3, Download, Inbox, Layers, Search, SlidersHorizontal, X } from 'lucide-react';
 import { ApiError, api } from '../api/client';
 import { useAuth } from '../auth/session';
 import { useLang, tx } from '../i18n/lang';
@@ -2101,6 +2101,14 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                           <td className="px-2 py-2.5 align-middle">
                             <div className="flex items-center justify-end gap-1">
                               <Link
+                                to={`/org/${orgId}/cases/${c.caseId}/workspace`}
+                                aria-label={`${t.wsOpen360}: ${c.caseNumber}`}
+                                title={t.wsOpen360}
+                                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--r-sm)] st-mute transition-colors hover:bg-[var(--surface-tint)] hover:text-[var(--accent-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                              >
+                                <Layers aria-hidden className="h-4 w-4" />
+                              </Link>
+                              <Link
                                 to={`/org/${orgId}/cases/${c.caseId}`}
                                 aria-label={`${t.openCase}: ${c.caseNumber}`}
                                 title={t.openCase}
@@ -2169,6 +2177,13 @@ function duplicateLineNumbers(lines: DraftLine[]): number[] {
                           {showScheduleColumn ? dueCell(c) : null}
                           {c.priority === 'Rush' ? <Pill tone="warn">{t.rush}</Pill> : null}
                         </span>
+                      </Link>
+                      <Link
+                        to={`/org/${orgId}/cases/${c.caseId}/workspace`}
+                        className="relative z-10 mt-1 inline-flex min-h-[44px] max-w-full items-center gap-1.5 rounded-[var(--r-sm)] pe-14 text-xs font-semibold text-[var(--accent-ink)] underline decoration-dotted underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                      >
+                        <Layers aria-hidden className="h-3.5 w-3.5 shrink-0" />
+                        <span className="break-words">{t.wsOpen360}</span>
                       </Link>
                       <label className="absolute end-1 top-1 flex min-h-[44px] min-w-[44px] items-center justify-center">
                         <input

@@ -29,7 +29,8 @@ public sealed class ModuleBoundaryTests
         ["Analytics"] = ["Cases", "Crm", "Dispatch", "Enterprise", "Feedback", "Finance", "Inventory", "Notifications", "Procurement", "Quality"],
         ["Automation"] = ["Cases", "Notifications"],
         ["Branding"] = ["Files"],
-        ["Cases"] = ["Catalog", "Crm", "Dispatch", "Enterprise", "Equipment", "Files", "Finance", "Integration", "Inventory", "Notifications", "Portal", "Quality", "Studio"],
+        // Module 04: Case 360 read-only composition composes the owning modules.
+        ["Cases"] = ["Catalog", "Collaboration", "Crm", "Dispatch", "Enterprise", "Equipment", "Files", "Finance", "Integration", "Inventory", "Notifications", "Portal", "Prescriptions", "Quality", "Studio"],
         ["Catalog"] = ["Crm"],
         ["Commercial"] = ["Cases", "Catalog", "Crm"],
         ["Comparison"] = ["Cases", "Files", "Mesh", "Reviews", "Studio"],

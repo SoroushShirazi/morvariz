@@ -47,6 +47,7 @@ const AccountPage = page(() => import('./pages/Account'), 'AccountPage');
 
 const CasesPage = page(() => import('./pages/Cases'), 'CasesPage');
 const CaseDetailPage = page(() => import('./pages/Cases'), 'CaseDetailPage');
+const Case360WorkspacePage = page(() => import('./pages/Case360Workspace'), 'Case360WorkspacePage');
 const CaseChartPage = page(() => import('./pages/Cases'), 'CaseChartPage');
 const JobPackPage = page(() => import('./pages/JobPack'), 'JobPackPage');
 
@@ -162,6 +163,10 @@ const RecordsPage = page(() => import('./pages/Records'), 'RecordsPage');
 const PortalShell = page(() => import('./pages/Portal'), 'PortalShell');
 const PortalCasesPage = page(() => import('./pages/Portal'), 'PortalCasesPage');
 const PortalCasePage = page(() => import('./pages/Portal'), 'PortalCasePage');
+const PortalCaseWorkspacePage = page(
+  () => import('./pages/Case360Workspace'),
+  'PortalCaseWorkspacePage',
+);
 const PortalOrderPage = page(() => import('./pages/PortalOrder'), 'PortalOrderPage');
 const PortalTeamPage = page(() => import('./pages/PortalTeam'), 'PortalTeamPage');
 const PortalProfilePage = page(() => import('./pages/PortalProfile'), 'PortalProfilePage');
@@ -249,6 +254,7 @@ export function App() {
                     <Route path="prescriptions/submissions/:submissionId" element={<PortalPrescriptionDetailPage />} />
                     <Route path="prescriptions/submissions/:submissionId/amend" element={<PortalPrescriptionAmendPage />} />
                     <Route path="cases/:caseId" element={<PortalCasePage />} />
+                    <Route path="cases/:caseId/workspace" element={<PortalCaseWorkspacePage />} />
                     <Route
                       path="cases/:caseId/presentation"
                       element={<CasePresentationPage audience="clinic" />}
@@ -277,6 +283,7 @@ export function App() {
                     <Route path="catalog/:itemId" element={<CatalogItemPage />} />
                     <Route path="cases" element={<CasesPage />} />
                     <Route path="cases/:caseId" element={<CaseDetailPage />} />
+                    <Route path="cases/:caseId/workspace" element={<Case360WorkspacePage />} />
                     <Route path="intake" element={<IntakePage />} />
                     <Route path="intake/:caseId" element={<IntakePage />} />
                     <Route path="prescriptions" element={<PrescriptionTemplatesPage />} />

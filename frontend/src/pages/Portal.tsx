@@ -5,7 +5,7 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, Outlet, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
-import { Building2, CalendarDays, Check, ChevronRight, Download, Eye, FileText, ListChecks, Plus, Receipt, Search, Upload, Users } from 'lucide-react';
+import { Building2, CalendarDays, Check, ChevronRight, Download, Eye, FileText, Layers, ListChecks, Plus, Receipt, Search, Upload, Users } from 'lucide-react';
 import { ApiError, api, apiDownload, apiUpload } from '../api/client';
 import { useAuth } from '../auth/session';
 import { usePermissions } from '../auth/usePermissions';
@@ -318,7 +318,7 @@ export function PortalShell() {
                 <li key={`${c.label}-${i}`} className="inline-flex items-center gap-1">
                   {i > 0 ? <ChevronRight aria-hidden className="h-3 w-3 rtl:rotate-180" /> : null}
                   {c.to ? (
-                    <Link to={c.to} className="inline-flex min-h-[32px] items-center underline-offset-4 hover:underline">
+                    <Link to={c.to} className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1 underline-offset-4 hover:underline">
                       {c.label}
                     </Link>
                   ) : (
@@ -952,6 +952,14 @@ export function PortalCasePage() {
       }
       actions={
         <span className="flex flex-wrap items-center gap-2">
+          {detail.data ? (
+            <PrimaryButton asChild variant="secondary">
+              <Link to={`/portal/cases/${detail.data.caseId}/workspace`}>
+                <Layers aria-hidden className="h-4 w-4" />
+                {t.wsOpen360}
+              </Link>
+            </PrimaryButton>
+          ) : null}
           {detail.data ? (
             <PrimaryButton asChild variant="secondary">
               <Link to={`/portal/cases/${detail.data.caseId}/presentation`}>{t.cpTitle}</Link>

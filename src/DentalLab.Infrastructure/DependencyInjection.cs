@@ -510,6 +510,9 @@ public static class InfrastructureServices
     services.AddScoped<DentalLab.Application.Collaboration.Ports.ICollaborationStore,
         DentalLab.Infrastructure.Collaboration.CollaborationStore>();
     services.AddScoped<DentalLab.Application.Collaboration.CollaborationService>();
+    services.AddScoped<DentalLab.Application.Cases.Ports.ICaseWorkspaceStore,
+        DentalLab.Infrastructure.Cases.CaseWorkspaceStore>();
+    services.AddScoped<DentalLab.Application.Cases.CaseWorkspaceService>();
     services.AddScoped<DentalLab.Application.Prescriptions.Ports.IPrescriptionStore,
         DentalLab.Infrastructure.Prescriptions.PrescriptionStore>();
     services.AddScoped<DentalLab.Application.Prescriptions.PrescriptionLookupService>();

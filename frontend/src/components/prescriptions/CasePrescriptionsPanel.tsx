@@ -25,7 +25,15 @@ function amendmentLabel(t: Record<string, string>, status: string): string {
   return status;
 }
 
-export function CasePrescriptionsPanel({ caseId, orgId }: { caseId: string; orgId: string }) {
+export function CasePrescriptionsPanel({
+  caseId, orgId, anchor = 'case-prescriptions', onChanged,
+}: {
+  caseId: string;
+  orgId: string;
+  /** Module 04: workspace pages can deep-link their own section id. */
+  anchor?: string;
+  onChanged?: () => void;
+}) {
   const { t, lang } = useLang();
   const view = useApi<PrescriptionCaseView>(
     orgId && caseId ? `/orgs/${orgId}/prescriptions/cases/${caseId}/prescriptions?lang=${lang}` : null,
@@ -64,6 +72,7 @@ export function CasePrescriptionsPanel({ caseId, orgId }: { caseId: string; orgI
       setRequestingId(null);
       setSuccessId(submission.submissionId);
       view.refresh();
+      onChanged?.();
     } catch (err) {
       setError(err);
     } finally {
@@ -76,7 +85,7 @@ export function CasePrescriptionsPanel({ caseId, orgId }: { caseId: string; orgI
   return (
     <div className="scroll-mt-20">
       <Section
-        anchor="case-prescriptions"
+        anchor={anchor}
         title={t.rxNavTitle}
         hint={t.rxSnapshotSchemaNote.replace('{version}', String(submissions[0]?.templateVersionNumber ?? 1))}
         action={
