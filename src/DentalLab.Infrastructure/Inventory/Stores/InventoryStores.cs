@@ -200,7 +200,7 @@ public sealed class StockMovementStore(OperationsDbContext db) : IStockMovementS
         var lotIds = lotTotals.Select(r => r.LotId!.Value).ToList();
         var lots = await db.InventoryLots.IgnoreQueryFilters().AsNoTracking()
             .Where(l => l.OrgId == orgId && lotIds.Contains(l.LotId))
-            .Select(l => new { l.LotId, l.Status, l.ExpiryDate })
+            .Select(l => new { l.LotId, l.Status, l.ExpiryDate, l.UsableUntilDate })
             .ToDictionaryAsync(l => l.LotId, ct);
         var held = await db.QualityHolds.IgnoreQueryFilters().AsNoTracking()
             .Where(h => h.OrgId == orgId && h.ScopeKind == HoldScopeKind.InventoryLot
@@ -209,18 +209,27 @@ public sealed class StockMovementStore(OperationsDbContext db) : IStockMovementS
             .Distinct()
             .ToListAsync(ct);
         var heldSet = held.ToHashSet();
+        var quarantines = await db.StockQuarantines.IgnoreQueryFilters().AsNoTracking()
+            .Where(q => q.OrgId == orgId && q.ItemId == itemId && q.LocationId == locationId
+                && q.Status == QuarantineStatus.Open)
+            .Select(q => new { q.LotId, q.BaseQuantity })
+            .ToListAsync(ct);
 
         decimal blocked = 0m;
         foreach (var row in lotTotals)
         {
             var lotId = row.LotId!.Value;
             if (!lots.TryGetValue(lotId, out var lot)) continue;
+            var effectiveExpiry = lot.UsableUntilDate ?? lot.ExpiryDate;
             var ineligible = lot.Status != InventoryLotStatus.Accepted
-                || (lot.ExpiryDate.HasValue && lot.ExpiryDate.Value < today)
-                || (requiresExpiry && !lot.ExpiryDate.HasValue)
+                || (effectiveExpiry.HasValue && effectiveExpiry.Value < today)
+                || (requiresExpiry && !effectiveExpiry.HasValue)
                 || heldSet.Contains(lotId);
             if (ineligible) blocked += row.Quantity;
+            else blocked += quarantines.Where(q => q.LotId == lotId).Sum(q => q.BaseQuantity);
         }
+        // Item-level quarantines (no lot) block that quantity from the location pool.
+        blocked += quarantines.Where(q => q.LotId == null).Sum(q => q.BaseQuantity);
         return blocked;
     }
 
@@ -252,7 +261,7 @@ public sealed class StockMovementStore(OperationsDbContext db) : IStockMovementS
         var lotIds = rows.Select(r => r.LotId).Distinct().ToList();
         var lots = await db.InventoryLots.IgnoreQueryFilters().AsNoTracking()
             .Where(l => l.OrgId == orgId && lotIds.Contains(l.LotId))
-            .Select(l => new { l.LotId, l.Status, l.ExpiryDate })
+            .Select(l => new { l.LotId, l.Status, l.ExpiryDate, l.UsableUntilDate })
             .ToDictionaryAsync(l => l.LotId, ct);
         var heldSet = (await db.QualityHolds.IgnoreQueryFilters().AsNoTracking()
                 .Where(h => h.OrgId == orgId && h.ScopeKind == HoldScopeKind.InventoryLot
@@ -261,21 +270,49 @@ public sealed class StockMovementStore(OperationsDbContext db) : IStockMovementS
                 .Distinct()
                 .ToListAsync(ct))
             .ToHashSet();
+        var quarantines = await db.StockQuarantines.IgnoreQueryFilters().AsNoTracking()
+            .Where(q => q.OrgId == orgId && ids.Contains(q.ItemId) && locs.Contains(q.LocationId)
+                && q.Status == QuarantineStatus.Open)
+            .Select(q => new { q.ItemId, q.LocationId, q.LotId, q.BaseQuantity })
+            .ToListAsync(ct);
+        var lotQuarantine = quarantines.Where(q => q.LotId.HasValue)
+            .GroupBy(q => (q.ItemId, q.LocationId, LotId: q.LotId!.Value))
+            .ToDictionary(g => g.Key, g => g.Sum(x => x.BaseQuantity));
+        var itemQuarantine = quarantines.Where(q => !q.LotId.HasValue)
+            .GroupBy(q => (q.ItemId, q.LocationId))
+            .ToDictionary(g => g.Key, g => g.Sum(x => x.BaseQuantity));
 
         foreach (var row in rows)
         {
             if (!lots.TryGetValue(row.LotId, out var lot)) continue;
             var requiresExpiry = requiresExpiryByItem.TryGetValue(row.ItemId, out var re) && re;
+            var effectiveExpiry = lot.UsableUntilDate ?? lot.ExpiryDate;
             var ineligible = lot.Status != InventoryLotStatus.Accepted
-                || (lot.ExpiryDate.HasValue && lot.ExpiryDate.Value < today)
-                || (requiresExpiry && !lot.ExpiryDate.HasValue)
+                || (effectiveExpiry.HasValue && effectiveExpiry.Value < today)
+                || (requiresExpiry && !effectiveExpiry.HasValue)
                 || heldSet.Contains(row.LotId);
-            if (!ineligible) continue;
             var key = (row.ItemId, row.LocationId);
-            result[key] = result.GetValueOrDefault(key) + row.Quantity;
+            if (ineligible)
+            {
+                result[key] = result.GetValueOrDefault(key) + row.Quantity;
+            }
+            else if (lotQuarantine.TryGetValue((row.ItemId, row.LocationId, row.LotId), out var blocked))
+            {
+                result[key] = result.GetValueOrDefault(key) + blocked;
+            }
         }
+        // Item-level quarantines (no lot) block that quantity from the location pool.
+        foreach (var pair in itemQuarantine)
+            result[pair.Key] = result.GetValueOrDefault(pair.Key) + pair.Value;
         return result;
     }
+
+    public Task<decimal> QuarantinedQuantityAsync(Guid orgId, Guid itemId, Guid locationId, Guid? lotId,
+        CancellationToken ct = default) =>
+        db.StockQuarantines.IgnoreQueryFilters().AsNoTracking()
+            .Where(q => q.OrgId == orgId && q.ItemId == itemId && q.LocationId == locationId
+                && q.Status == QuarantineStatus.Open && (lotId.HasValue ? q.LotId == lotId.Value : q.LotId == null))
+            .SumAsync(q => (decimal?)q.BaseQuantity, ct).ContinueWith(t => t.Result ?? 0m, ct);
 
     public async Task<List<LotLocationQuantity>> LotQuantitiesAsync(Guid orgId, Guid? itemId,
         Guid? lotId, CancellationToken ct = default)

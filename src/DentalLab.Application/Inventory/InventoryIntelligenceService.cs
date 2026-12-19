@@ -129,9 +129,10 @@ public sealed class InventoryIntelligenceService(
         if (lot.Status != InventoryLotStatus.Accepted)
             return Result.Fail(Errors.Conflict($"Lot {lot.LotNumber} is {lot.Status}; only Accepted lots can be used."));
         var today = Today(clock);
-        if (lot.ExpiryDate.HasValue && lot.ExpiryDate.Value < today)
-            return Result.Fail(Errors.Conflict($"Lot {lot.LotNumber} expired on {lot.ExpiryDate:yyyy-MM-dd}."));
-        if (item.RequiresExpiry && !lot.ExpiryDate.HasValue)
+        var effectiveExpiry = lot.UsableUntilDate ?? lot.ExpiryDate;
+        if (effectiveExpiry.HasValue && effectiveExpiry.Value < today)
+            return Result.Fail(Errors.Conflict($"Lot {lot.LotNumber} expired on {effectiveExpiry:yyyy-MM-dd}."));
+        if (item.RequiresExpiry && !effectiveExpiry.HasValue)
             return Result.Fail(Errors.Conflict("An expiry date is required for this item but the lot has none."));
         var activeHolds = await holds.ListActiveForScopeAsync(lot.OrgId, HoldScopeKind.InventoryLot, lot.LotId, ct);
         if (activeHolds.Count > 0)
@@ -656,6 +657,13 @@ public sealed class InventoryIntelligenceService(
         if (eligible.IsFailure) return Result<MaterialIssueDetails>.Fail(eligible.Error);
         if (item.TrackingMode == InventoryTrackingMode.Lot && lot is null)
             return Result<MaterialIssueDetails>.Fail(Errors.Validation("A lot is required for this item."));
+        if (lot is not null)
+        {
+            var lotOnHand = await movements.OnHandByLotAsync(ctx.OrgId, lot.LotId, locationId, ct);
+            var quarantined = await movements.QuarantinedQuantityAsync(ctx.OrgId, itemId, locationId, lot.LotId, ct);
+            if (baseQty > Math.Max(0m, lotOnHand - quarantined))
+                return Result<MaterialIssueDetails>.Fail(Errors.Conflict("Quarantined quantity cannot be issued or reserved."));
+        }
         if (reservation is not null)
         {
             if (reservation.ItemId != itemId || reservation.LocationId != locationId
@@ -1160,7 +1168,7 @@ public sealed class InventoryIntelligenceService(
         var activeReservations = await reservations.ListActiveForLotAsync(ctx.OrgId, lot.LotId, 500, ct);
         var reserved = activeReservations.Sum(r => r.RemainingQty);
         var activeHolds = await holds.ListActiveForScopeAsync(ctx.OrgId, HoldScopeKind.InventoryLot, lot.LotId, ct);
-        var isExpired = lot.ExpiryDate.HasValue && lot.ExpiryDate.Value < today;
+        var isExpired = (lot.UsableUntilDate ?? lot.ExpiryDate) is { } effectiveExpiry && effectiveExpiry < today;
         var expiryUnknown = item?.RequiresExpiry == true && !lot.ExpiryDate.HasValue;
         var lotEligible = lot.Status == InventoryLotStatus.Accepted && !isExpired && !expiryUnknown && activeHolds.Count == 0;
         var locationQuantities = (await movements.LotQuantitiesAsync(ctx.OrgId, lot.ItemId, lot.LotId, ct))
@@ -1171,9 +1179,11 @@ public sealed class InventoryIntelligenceService(
             var location = await locations.GetAsync(q.LocationId, ct);
             if (location is null || location.OrgId != ctx.OrgId) continue;
             var locReserved = activeReservations.Where(r => r.LocationId == q.LocationId).Sum(r => r.RemainingQty);
-            var available = lotEligible && !location.IsQuarantine ? q.Quantity - locReserved : 0m;
+            var locQuarantined = await movements.QuarantinedQuantityAsync(ctx.OrgId, lot.ItemId, q.LocationId, lot.LotId, ct);
+            var available = lotEligible && !location.IsQuarantine
+                ? Math.Max(0m, q.Quantity - locReserved - locQuarantined) : 0m;
             locationRows.Add(new LotStockPosition(location.LocationId, location.Name, q.Quantity,
-                locReserved, Math.Max(0m, available), location.IsQuarantine));
+                locReserved, available, location.IsQuarantine));
         }
         var availableTotal = locationRows.Sum(l => l.Available);
         return new InventoryLotDetails(lot.LotId, lot.ItemId, item?.Sku ?? "?", item?.Name ?? "?",

@@ -26,7 +26,11 @@ public enum StockMovementType
     /// <summary>Phase 33: unused issued material is physically returned.</summary>
     Return = 10,
     LotSplitOut = 11,
-    LotSplitIn = 12
+    LotSplitIn = 12,
+    /// <summary>Module 10: trace-only quarantine/release markers (zero on-hand effect;
+    /// quarantined quantity is blocked separately from physical stock).</summary>
+    Quarantine = 13,
+    QuarantineRelease = 14
 }
 
 public enum ReservationStatus
@@ -169,6 +173,9 @@ public sealed class StockLocation
     public string Name { get; set; } = string.Empty;
     /// <summary>Batch88: short location code (optional, org-unique when set).</summary>
     public string? Code { get; set; }
+    /// <summary>Module 10: optional owning warehouse; null legacy locations are
+    /// treated as the organization's implicit default warehouse.</summary>
+    public Guid? WarehouseId { get; set; }
     /// <summary>Batch88: owning branch (warehouse attribution). Null =
     /// organization-level legacy scope, never auto-assigned.</summary>
     public Guid? BranchId { get; set; }
@@ -205,6 +212,8 @@ public sealed class StockMovement
     public decimal? EnteredQuantity { get; set; }
     public string? EnteredUnit { get; set; }
     public Guid? ConversionId { get; set; }
+    /// <summary>Module 10: links a receipt ledger row to its goods-receipt line.</summary>
+    public Guid? GoodsReceiptLineId { get; set; }
     /// <summary>Batch84: supplier/manufacturer-declared expiry, stored verbatim.
     /// Never inferred from the received date; absence means unknown.</summary>
     public DateOnly? ExpiryDate { get; set; }

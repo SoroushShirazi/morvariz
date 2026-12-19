@@ -561,6 +561,7 @@ app.MapFinance();
 app.MapCommercial();
 app.MapInventory();
 app.MapInventoryCenter();
+app.MapAdvancedInventory();
 app.MapProductionExecution();
 app.MapEquipment();
 app.MapEquipmentCenter();

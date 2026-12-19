@@ -250,6 +250,7 @@ public static class InfrastructureServices
         services.AddScoped<IInventoryCountStore, InventoryCountStore>();
         services.AddScoped<IInventoryDisposalStore, InventoryDisposalStore>();
         services.AddScoped<IReservationStore, ReservationStore>();
+        services.AddScoped<IAdvancedInventoryStore, EfAdvancedInventoryStore>();
         services.AddScoped<DentalLab.Application.Dispatch.Ports.IShipmentStore, Dispatch.Stores.ShipmentStore>();
         services.AddScoped<DentalLab.Application.Procurement.Ports.ISupplierStore, Procurement.Stores.SupplierStore>();
         services.AddScoped<DentalLab.Application.Procurement.Ports.IPurchaseRequestStore, Procurement.Stores.PurchaseRequestStore>();
@@ -666,6 +667,15 @@ public static class InfrastructureServices
         services.AddScoped<InventoryIntelligenceService>();
         services.AddScoped<InventoryCountService>();
         services.AddScoped<InventoryDisposalService>();
+        services.AddScoped<AdvancedInventoryCatalogService>();
+        services.AddScoped<GoodsReceiptService>();
+        services.AddScoped<BatchQuarantineService>();
+        services.AddScoped<MaterialReservationService>();
+        services.AddScoped<IInventoryAvailabilityProvider>(sp => sp.GetRequiredService<MaterialReservationService>());
+        services.AddScoped<StockOperationsService>();
+        services.AddScoped<TraceabilityRecallService>();
+        services.AddScoped<InventoryInsightsService>();
+        services.AddTransient<IJobHandler, DentalLab.Infrastructure.Inventory.InventoryMaintenanceJobHandler>();
         services.AddScoped<DentalLab.Application.ProductionExecution.ProductionExecutionService>();
         services.AddScoped<DemandOutlookService>();
         services.AddScoped<DentalLab.Application.Dispatch.ShipmentService>();

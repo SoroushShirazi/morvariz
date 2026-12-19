@@ -27,6 +27,14 @@ import {
 import { DateInput } from '../components/DateInput';
 import { Button } from '../components/ui/button';
 import { useApi } from '../components/useApi';
+import { WarehousesPanel } from '../components/inventoryAdvanced/WarehousesPanel';
+import { ReceiptsPanel } from '../components/inventoryAdvanced/ReceiptsPanel';
+import { BatchesPanel } from '../components/inventoryAdvanced/BatchesPanel';
+import { ReservationsPanel } from '../components/inventoryAdvanced/ReservationsPanel';
+import { OperationsPanel } from '../components/inventoryAdvanced/OperationsPanel';
+import { TraceRecallPanel } from '../components/inventoryAdvanced/TraceRecallPanel';
+import { StoragePanel } from '../components/inventoryAdvanced/StoragePanel';
+import { InsightsPanel } from '../components/inventoryAdvanced/InsightsPanel';
 
 /** A 403 from an inventory endpoint is a permission denial, never a generic
  *  fetch failure. Callers render the denied copy inside an Empty instead of
@@ -42,9 +50,13 @@ import { useLang, tx } from '../i18n/lang';
 import { serverTextList } from '../i18n/serverText';
 import type { Dict } from '../i18n/strings';
 
-type Tab = 'overview' | 'catalog' | 'receiving' | 'lots' | 'issues' | 'counts';
+type Tab = 'overview' | 'catalog' | 'receiving' | 'lots' | 'issues' | 'counts'
+  | 'warehouses' | 'receipts' | 'batches' | 'reservations' | 'operations' | 'trace' | 'storage' | 'insights';
 
-const TAB_KEYS: Tab[] = ['overview', 'catalog', 'receiving', 'lots', 'issues', 'counts'];
+const TAB_KEYS: Tab[] = [
+  'overview', 'catalog', 'receiving', 'lots', 'issues', 'counts',
+  'warehouses', 'receipts', 'batches', 'reservations', 'operations', 'trace', 'storage', 'insights',
+];
 
 // ---- Shared chrome for this workspace (local, not global styles) ----------
 const panelCls = 'rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface-tint)] p-3';
@@ -172,6 +184,9 @@ function tabLabel(t: Dict, tab: Tab): string {
   const map: Record<Tab, keyof Dict> = {
     overview: 'icTabOverview', catalog: 'icTabCatalog', receiving: 'icTabReceiving',
     lots: 'icTabLots', issues: 'icTabIssues', counts: 'icTabCounts',
+    warehouses: 'ai_tab_warehouses', receipts: 'ai_tab_receipts', batches: 'ai_tab_batches',
+    reservations: 'ai_tab_reservations', operations: 'ai_tab_operations', trace: 'ai_tab_trace',
+    storage: 'ai_tab_storage', insights: 'ai_tab_insights',
   };
   return t[map[tab]];
 }
@@ -259,8 +274,10 @@ export function InventoryCenterPage() {
             <button
               key={key}
               type="button"
+              id={`inventory-center-tab-${key}`}
               role="tab"
               aria-selected={tab === key}
+              aria-controls={`inventory-center-panel-${key}`}
               onClick={() => setTab(key)}
               className={`inline-flex min-h-[44px] min-w-0 items-center justify-center break-words rounded-[var(--r-pill)] px-3 py-1.5 text-center text-sm font-semibold leading-tight transition-colors duration-[var(--dur-std)] ${tab === key ? 'bg-[var(--surface)] text-[var(--accent-ink)] shadow-[var(--shadow-1)]' : 'st-mute hover:bg-[var(--surface)] hover:text-[var(--ink)]'}`}
             >
@@ -269,6 +286,7 @@ export function InventoryCenterPage() {
           ))}
         </div>
 
+        <div id={`inventory-center-panel-${tab}`} role="tabpanel" aria-labelledby={`inventory-center-tab-${tab}`} className="min-w-0">
         {tab === 'overview' ? (
           <OverviewTab orgId={id} overview={overview} items={items} onOpen={setTab} />
         ) : tab === 'catalog' ? (
@@ -282,9 +300,26 @@ export function InventoryCenterPage() {
         ) : tab === 'counts' ? (
           <CountsTab orgId={id} itemsState={items} locations={locations}
             canPerform={can('inventory.count.perform')} canApprove={can('inventory.count.approve')} />
-        ) : (
+        ) : tab === 'issues' ? (
           <IssuesTab orgId={id} itemsState={items} locations={locations} canIssue={can('inventory.consume')} canInspect={can('quality.inspect')} />
+        ) : tab === 'warehouses' ? (
+          <WarehousesPanel orgId={id} can={can} />
+        ) : tab === 'receipts' ? (
+          <ReceiptsPanel orgId={id} can={can} />
+        ) : tab === 'batches' ? (
+          <BatchesPanel orgId={id} can={can} />
+        ) : tab === 'reservations' ? (
+          <ReservationsPanel orgId={id} can={can} />
+        ) : tab === 'operations' ? (
+          <OperationsPanel orgId={id} can={can} />
+        ) : tab === 'trace' ? (
+          <TraceRecallPanel orgId={id} can={can} />
+        ) : tab === 'storage' ? (
+          <StoragePanel orgId={id} can={can} />
+        ) : (
+          <InsightsPanel orgId={id} can={can} />
         )}
+        </div>
       </div>
     </Page>
   );

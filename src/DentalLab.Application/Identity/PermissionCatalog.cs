@@ -31,6 +31,12 @@ public static class PermissionCatalog
         "quality.plans.manage", "quality.plans.approve", "quality.review", "quality.release",
         "inventory.read", "inventory.item.manage", "inventory.receive", "inventory.adjust", "inventory.reserve", "inventory.consume", "inventory.export",
         "inventory.count.perform", "inventory.count.approve",
+        // Module 10: advanced inventory, traceability, quality hold & recall governance.
+        "inventory.valuation.read", "inventory.warehouse.manage", "inventory.receipt.approve",
+        "inventory.batch.manage", "inventory.quarantine.manage", "inventory.quarantine.release",
+        "inventory.recall.manage", "inventory.recall.close", "inventory.traceability.read",
+        "inventory.replenishment.manage", "inventory.storage.record", "inventory.storage.manage",
+        "inventory.adjust.approve",
         "procurement.request", "procurement.approve", "procurement.order",
         "equipment.read", "equipment.manage", "equipment.retire", "maintenance.execute", "downtime.record",
         "equipment.calibrate.approve", "equipment.return-to-service",

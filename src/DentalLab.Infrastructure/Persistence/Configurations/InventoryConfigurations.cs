@@ -42,7 +42,9 @@ public sealed class StockLocationConfiguration : IEntityTypeConfiguration<StockL
         b.HasKey(x => x.LocationId);
         b.Property(x => x.Name).HasMaxLength(100).IsRequired();
         b.Property(x => x.Code).HasMaxLength(32);
+        b.Property(x => x.WarehouseId);
         b.Property(x => x.LocationType).HasConversion<string>().HasMaxLength(16);
+        b.HasIndex(x => new { x.OrgId, x.WarehouseId }).HasDatabaseName("IX_StockLocation_Org_Warehouse");
         b.HasIndex(x => new { x.OrgId, x.Name }).IsUnique().HasDatabaseName("UX_StockLocation_Org_Name");
         b.HasIndex(x => new { x.OrgId, x.Code }).IsUnique().HasDatabaseName("UX_StockLocation_Org_Code").HasFilter("[Code] IS NOT NULL");
         b.HasIndex(x => new { x.OrgId, x.BranchId }).HasDatabaseName("IX_StockLocation_Org_Branch");
@@ -57,7 +59,8 @@ public sealed class StockMovementConfiguration : IEntityTypeConfiguration<StockM
     {
         b.ToTable("StockMovements", "inventory");
         b.HasKey(x => x.MovementId);
-        b.Property(x => x.Type).HasConversion<string>().HasMaxLength(16);
+        b.Property(x => x.Type).HasConversion<string>().HasMaxLength(24);
+        b.Property(x => x.GoodsReceiptLineId);
         b.Property(x => x.Quantity).HasColumnType("decimal(19,4)");
         b.Property(x => x.Unit).HasMaxLength(16).IsRequired();
         b.Property(x => x.Lot).HasMaxLength(50);
@@ -119,6 +122,7 @@ public sealed class InventoryUnitConversionConfiguration : IEntityTypeConfigurat
         b.Property(x => x.FromUnit).HasMaxLength(16).IsRequired();
         b.Property(x => x.ToUnit).HasMaxLength(16).IsRequired();
         b.Property(x => x.Factor).HasColumnType("decimal(19,6)");
+        b.Property(x => x.Version).HasDefaultValue(1);
         b.Property(x => x.Note).HasMaxLength(500);
         b.Property(x => x.RowVersion).IsRowVersion();
         b.HasIndex(x => new { x.OrgId, x.ItemId, x.FromUnit, x.ToUnit, x.EffectiveFrom })
@@ -138,6 +142,14 @@ public sealed class InventoryLotConfiguration : IEntityTypeConfiguration<Invento
         b.Property(x => x.SupplierLot).HasMaxLength(50);
         b.Property(x => x.ManufacturerLot).HasMaxLength(50);
         b.Property(x => x.Status).HasConversion<string>().HasMaxLength(24);
+        b.Property(x => x.VariantId);
+        b.Property(x => x.ParentLotId);
+        b.Property(x => x.SourceReceiptLineId);
+        b.Property(x => x.OpenedAtUtc);
+        b.Property(x => x.OpenedByMembershipId);
+        b.Property(x => x.PostOpeningExpiryDays);
+        b.Property(x => x.UsableUntilDate);
+        b.Property(x => x.OpenedPolicyNote).HasMaxLength(500);
         b.Property(x => x.Notes).HasMaxLength(1000);
         b.Property(x => x.RowVersion).IsRowVersion();
         b.HasIndex(x => new { x.OrgId, x.ItemId, x.LotNumber }).IsUnique()
@@ -146,6 +158,7 @@ public sealed class InventoryLotConfiguration : IEntityTypeConfiguration<Invento
             .HasDatabaseName("IX_InventoryLot_Org_Item_Status_Expiry");
         b.HasIndex(x => new { x.OrgId, x.SupplierId }).HasDatabaseName("IX_InventoryLot_Org_Supplier");
         b.HasIndex(x => new { x.OrgId, x.PurchaseOrderId }).HasDatabaseName("IX_InventoryLot_Org_PurchaseOrder");
+        b.HasIndex(x => new { x.OrgId, x.ParentLotId }).HasDatabaseName("IX_InventoryLot_Org_ParentLot");
     }
 }
 

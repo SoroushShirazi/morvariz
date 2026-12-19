@@ -926,6 +926,10 @@ public sealed class InventoryService(
             {
                 var eligibility = await LotEligibilityAsync(reservation.ItemId, lotRow, ct);
                 if (eligibility.IsFailure) return Result<ReservationDetails>.Fail(eligibility.Error);
+                var lotOnHand = await movements.OnHandByLotAsync(ctx.OrgId, lotRow.LotId, reservation.LocationId, ct);
+                var quarantined = await movements.QuarantinedQuantityAsync(ctx.OrgId, reservation.ItemId, reservation.LocationId, lotRow.LotId, ct);
+                if (quantity > Math.Max(0m, lotOnHand - quarantined))
+                    return Result<ReservationDetails>.Fail(Errors.Conflict("Quarantined quantity cannot be consumed."));
             }
 
             reservation.RemainingQty -= quantity;
@@ -1008,9 +1012,10 @@ public sealed class InventoryService(
             var blocked = lotRow is null
                 ? await movements.IneligibleOnHandAsync(ctx.OrgId, itemId, locationId,
                     DateOnly.FromDateTime(clock.UtcNow.UtcDateTime), item.RequiresExpiry, ct)
-                : 0m;
+                : await movements.QuarantinedQuantityAsync(ctx.OrgId, itemId, locationId, lotRow.LotId, ct);
             if (onHand - reserved - blocked < quantity)
-                return Result<StockMovementDetails>.Fail(Errors.Validation("Insufficient available stock."));
+                return Result<StockMovementDetails>.Fail(Errors.Validation(
+                    blocked > 0 ? "Insufficient available stock (quarantined quantity is excluded)." : "Insufficient available stock."));
             reason = BlankToNull(reason);
             if (isWaste && (reason is null || reason.Length < 3))
                 return Result<StockMovementDetails>.Fail(Errors.Validation("Waste requires a reason (min 3 characters)."));
@@ -1188,9 +1193,10 @@ public sealed class InventoryService(
         if (lot.Status != InventoryLotStatus.Accepted)
             return Result.Fail(Errors.Conflict($"Lot {lot.LotNumber} is {lot.Status} and is not eligible."));
         var today = DateOnly.FromDateTime(clock.UtcNow.UtcDateTime);
-        if (lot.ExpiryDate.HasValue && lot.ExpiryDate.Value < today)
-            return Result.Fail(Errors.Conflict($"Lot {lot.LotNumber} expired on {lot.ExpiryDate:yyyy-MM-dd}."));
-        if (item.RequiresExpiry && !lot.ExpiryDate.HasValue)
+        var effectiveExpiry = lot.UsableUntilDate ?? lot.ExpiryDate;
+        if (effectiveExpiry.HasValue && effectiveExpiry.Value < today)
+            return Result.Fail(Errors.Conflict($"Lot {lot.LotNumber} expired/usable-until {effectiveExpiry:yyyy-MM-dd}."));
+        if (item.RequiresExpiry && !effectiveExpiry.HasValue)
             return Result.Fail(Errors.Conflict("The item requires expiry, but the lot has no expiry date."));
         var activeHolds = await holds.ListActiveForScopeAsync(lot.OrgId, HoldScopeKind.InventoryLot, lot.LotId, ct);
         return activeHolds.Count > 0

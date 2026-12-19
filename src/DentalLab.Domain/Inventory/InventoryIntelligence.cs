@@ -15,6 +15,8 @@ public sealed class InventoryUnitConversion
     public string ToUnit { get; set; } = string.Empty;
     /// <summary>1 FromUnit = Factor ToUnit.</summary>
     public decimal Factor { get; set; }
+    /// <summary>Module 10: monotonically increasing conversion rule version.</summary>
+    public int Version { get; set; } = 1;
     public bool Approved { get; set; }
     public DateOnly EffectiveFrom { get; set; }
     public DateOnly? EffectiveTo { get; set; }
@@ -37,6 +39,19 @@ public sealed class InventoryLot
     public string? ManufacturerLot { get; set; }
     public Guid? SupplierId { get; set; }
     public Guid? PurchaseOrderId { get; set; }
+    /// <summary>Module 10: optional material variant selected for this batch.</summary>
+    public Guid? VariantId { get; set; }
+    /// <summary>Module 10: parent lot for split/repackaged/merged batches (genealogy).</summary>
+    public Guid? ParentLotId { get; set; }
+    /// <summary>Module 10: goods-receipt line that first introduced this lot.</summary>
+    public Guid? SourceReceiptLineId { get; set; }
+    public DateTimeOffset? OpenedAtUtc { get; set; }
+    public Guid? OpenedByMembershipId { get; set; }
+    public int? PostOpeningExpiryDays { get; set; }
+    /// <summary>Module 10: effective usable-until date after package opening. Never
+    /// later than the original ExpiryDate; both dates are preserved.</summary>
+    public DateOnly? UsableUntilDate { get; set; }
+    public string? OpenedPolicyNote { get; set; }
     /// <summary>First authoritative receipt movement that created this lot.</summary>
     public Guid? ReceiptMovementId { get; set; }
     public Guid? InitialLocationId { get; set; }

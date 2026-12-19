@@ -51,7 +51,7 @@ public sealed class ModuleBoundaryTests
         ["Import"] = ["Catalog"],
         ["Intake"] = ["AI", "Cases", "Crm", "Files"],
         ["Integration"] = ["Cases", "Catalog", "Crm", "Dispatch", "Equipment", "Files", "Finance", "Quality", "Saas"],
-        ["Inventory"] = ["Cases", "Enterprise", "Procurement", "Quality"],
+        ["Inventory"] = ["Cases", "Enterprise", "Notifications", "Procurement", "Quality"],
         ["Knowledge"] = ["Catalog", "Equipment", "Files", "Inventory"],
         ["KnowledgeAssistant"] = ["Documents", "Files", "Knowledge"],
         ["Licensing"] = ["Saas"],

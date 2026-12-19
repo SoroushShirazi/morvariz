@@ -164,6 +164,36 @@ public static class NotificationEvents
     public const string CostingMissingData = "costing-missing-data";
     public const string CostingPolicyApproved = "costing-policy-approved";
     public const string CostingRateApproved = "costing-rate-approved";
+    // Module 10: advanced inventory & traceability events (generic copy; no amounts or supplier secrets).
+    public const string InventoryReceiptCreated = "inventory-receipt-created";
+    public const string InventoryReceiptAwaitingInspection = "inventory-receipt-awaiting-inspection";
+    public const string InventoryReceiptAccepted = "inventory-receipt-accepted";
+    public const string InventoryReceiptRejected = "inventory-receipt-rejected";
+    public const string InventoryBatchCreated = "inventory-batch-created";
+    public const string InventoryBatchOpened = "inventory-batch-opened";
+    public const string InventoryBatchExpiring = "inventory-batch-expiring";
+    public const string InventoryBatchExpired = "inventory-batch-expired";
+    public const string InventoryBatchQuarantined = "inventory-batch-quarantined";
+    public const string InventoryBatchReleased = "inventory-batch-released";
+    public const string InventoryBatchRecalled = "inventory-batch-recalled";
+    public const string InventoryReservationCreated = "inventory-reservation-created";
+    public const string InventoryReservationAllocated = "inventory-reservation-allocated";
+    public const string InventoryReservationReleased = "inventory-reservation-released";
+    public const string InventoryShortageDetected = "inventory-shortage-detected";
+    public const string InventoryMaterialIssued = "inventory-material-issued";
+    public const string InventoryMaterialConsumed = "inventory-material-consumed";
+    public const string InventoryMaterialReturned = "inventory-material-returned";
+    public const string InventoryWasteRecorded = "inventory-waste-recorded";
+    public const string InventoryTransferDispatched = "inventory-transfer-dispatched";
+    public const string InventoryTransferReceived = "inventory-transfer-received";
+    public const string InventoryTransferDiscrepancy = "inventory-transfer-discrepancy";
+    public const string InventoryAdjustmentRequested = "inventory-adjustment-requested";
+    public const string InventoryAdjustmentApproved = "inventory-adjustment-approved";
+    public const string InventoryCountCompleted = "inventory-count-completed";
+    public const string InventoryReconciliationFailed = "inventory-reconciliation-failed";
+    public const string InventoryReplenishmentAlert = "inventory-replenishment-alert";
+    public const string InventoryStorageDeviation = "inventory-storage-deviation";
+    public const string InventoryRecallImpactUpdated = "inventory-recall-impact-updated";
 
     public static readonly IReadOnlySet<string> Tracking = new HashSet<string>(StringComparer.Ordinal)
     {
@@ -220,7 +250,15 @@ public static class NotificationEvents
         CostingEntryReversed, CostingMaterialUpdated, CostingLaborRecorded, CostingEquipmentRecorded,
         CostingOverheadAllocated, CostingFinalizationReady, CostingFinalized, CostingReopened,
         CostingReconciliationFailed, CostingLowMargin, CostingNegativeMargin, CostingMissingData,
-        CostingPolicyApproved, CostingRateApproved
+        CostingPolicyApproved, CostingRateApproved,
+        InventoryReceiptCreated, InventoryReceiptAwaitingInspection, InventoryReceiptAccepted, InventoryReceiptRejected,
+        InventoryBatchCreated, InventoryBatchOpened, InventoryBatchExpiring, InventoryBatchExpired,
+        InventoryBatchQuarantined, InventoryBatchReleased, InventoryBatchRecalled,
+        InventoryReservationCreated, InventoryReservationAllocated, InventoryReservationReleased, InventoryShortageDetected,
+        InventoryMaterialIssued, InventoryMaterialConsumed, InventoryMaterialReturned, InventoryWasteRecorded,
+        InventoryTransferDispatched, InventoryTransferReceived, InventoryTransferDiscrepancy,
+        InventoryAdjustmentRequested, InventoryAdjustmentApproved, InventoryCountCompleted,
+        InventoryReconciliationFailed, InventoryReplenishmentAlert, InventoryStorageDeviation, InventoryRecallImpactUpdated
     };
 
     public static readonly IReadOnlySet<string> Categories = new HashSet<string>(StringComparer.Ordinal)

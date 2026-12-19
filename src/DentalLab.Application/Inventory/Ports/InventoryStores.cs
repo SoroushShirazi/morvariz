@@ -56,8 +56,8 @@ public interface IStockMovementStore
     Task<decimal> OnHandByLotAsync(Guid orgId, Guid lotId, Guid? locationId = null,
         CancellationToken ct = default);
     /// <summary>On-hand quantity parked in lots that cannot be issued: not Accepted,
-    /// expired, expiry-required-but-unknown, or under an active quality hold.
-    /// Availability projections subtract this so quarantined stock is never offered.</summary>
+    /// expired (including post-opening usable-until), expiry-required-but-unknown,
+    /// under an active quality hold, or blocked by active quarantine records.</summary>
     Task<decimal> IneligibleOnHandAsync(Guid orgId, Guid itemId, Guid locationId, DateOnly today,
         bool requiresExpiry, CancellationToken ct = default);
     /// <summary>Batched ineligible on-hand per (item, location) with the same lot and
@@ -65,6 +65,8 @@ public interface IStockMovementStore
     Task<Dictionary<(Guid ItemId, Guid LocationId), decimal>> IneligibleOnHandByCellAsync(
         Guid orgId, IReadOnlyCollection<Guid> itemIds, IReadOnlyCollection<Guid> locationIds,
         IReadOnlyDictionary<Guid, bool> requiresExpiryByItem, DateOnly today,
+        CancellationToken ct = default);
+    Task<decimal> QuarantinedQuantityAsync(Guid orgId, Guid itemId, Guid locationId, Guid? lotId,
         CancellationToken ct = default);
     Task<List<LotLocationQuantity>> LotQuantitiesAsync(Guid orgId, Guid? itemId, Guid? lotId,
         CancellationToken ct = default);

@@ -13095,6 +13095,381 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                     b.ToTable("WebhookSubscriptions", "integration");
                 });
 
+            modelBuilder.Entity("DentalLab.Domain.Inventory.BatchRecall", b =>
+                {
+                    b.Property<Guid>("RecallId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ActionType")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<DateTimeOffset?>("ClosedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("ClosedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ClosureNote")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTimeOffset?>("ImpactGeneratedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("ImpactJson")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset>("InitiatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("InitiatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ItemId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("LinkedCapaActionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("LinkedNonconformanceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("LotId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ManufacturerLotLabel")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("Reference")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<string>("RequiredContainment")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTimeOffset?>("ReviewedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("ReviewedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ReviewedNote")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("Severity")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<string>("SourceReference")
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<string>("SourceType")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.HasKey("RecallId");
+
+                    b.HasIndex("OrgId", "LotId")
+                        .HasDatabaseName("IX_BatchRecall_Org_Lot");
+
+                    b.HasIndex("OrgId", "Reference")
+                        .IsUnique()
+                        .HasDatabaseName("UX_BatchRecall_Org_Reference");
+
+                    b.HasIndex("OrgId", "Status", "InitiatedAtUtc")
+                        .HasDatabaseName("IX_BatchRecall_Org_Status_Time");
+
+                    b.ToTable("BatchRecalls", "inventory");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Inventory.BatchRecallAction", b =>
+                {
+                    b.Property<Guid>("ActionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ActionType")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<string>("DetailsJson")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("PerformedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("PerformedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("RecallId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<string>("TargetReference")
+                        .HasMaxLength(160)
+                        .HasColumnType("nvarchar(160)");
+
+                    b.HasKey("ActionId");
+
+                    b.HasIndex("OrgId", "RecallId", "PerformedAtUtc")
+                        .HasDatabaseName("IX_BatchRecallAction_Org_Recall_Time");
+
+                    b.ToTable("BatchRecallActions", "inventory");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Inventory.GoodsReceipt", b =>
+                {
+                    b.Property<Guid>("ReceiptId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("ApprovedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("ApprovedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("BranchId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("DeliveryReference")
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<Guid>("LocationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("OpKey")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly>("ReceiptDate")
+                        .HasColumnType("date");
+
+                    b.Property<DateTimeOffset?>("ReceivedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("ReceivedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Reference")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("SourceReference")
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<string>("SourceType")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<DateTimeOffset?>("SubmittedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("SubmittedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("SupplierId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("SupplierReference")
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<Guid?>("WarehouseId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("ReceiptId");
+
+                    b.HasIndex("OrgId", "OpKey")
+                        .IsUnique()
+                        .HasDatabaseName("UX_GoodsReceipt_Org_OpKey")
+                        .HasFilter("[OpKey] IS NOT NULL");
+
+                    b.HasIndex("OrgId", "Reference")
+                        .IsUnique()
+                        .HasDatabaseName("UX_GoodsReceipt_Org_Reference");
+
+                    b.HasIndex("OrgId", "Status", "ReceiptDate")
+                        .HasDatabaseName("IX_GoodsReceipt_Org_Status_Date");
+
+                    b.ToTable("GoodsReceipts", "inventory");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Inventory.GoodsReceiptLine", b =>
+                {
+                    b.Property<Guid>("LineId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("AcceptedQuantity")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<decimal>("BaseQuantity")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<Guid?>("ConversionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Currency")
+                        .HasMaxLength(3)
+                        .HasColumnType("nvarchar(3)");
+
+                    b.Property<Guid?>("DestinationLocationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly?>("ExpiryDate")
+                        .HasColumnType("date");
+
+                    b.Property<bool>("IncomingInspectionRequired")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("InspectionReference")
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<string>("InspectionState")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<Guid>("ItemId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("LineNumber")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("LotId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("LotNumber")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateOnly?>("ManufactureDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("ManufacturerLot")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Quantity")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<Guid>("ReceiptId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("ReceivedQuantity")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<decimal>("RejectedQuantity")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("SupplierLot")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Unit")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<decimal?>("UnitCost")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<Guid?>("VariantId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("LineId");
+
+                    b.HasIndex("OrgId", "LotId")
+                        .HasDatabaseName("IX_GoodsReceiptLine_Org_Lot");
+
+                    b.HasIndex("OrgId", "ReceiptId", "LineNumber")
+                        .IsUnique()
+                        .HasDatabaseName("UX_GoodsReceiptLine_Org_Receipt_Number");
+
+                    b.ToTable("GoodsReceiptLines", "inventory");
+                });
+
             modelBuilder.Entity("DentalLab.Domain.Inventory.InventoryCountLine", b =>
                 {
                     b.Property<Guid>("LineId")
@@ -13410,6 +13785,73 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                     b.ToTable("InventoryItems", "inventory");
                 });
 
+            modelBuilder.Entity("DentalLab.Domain.Inventory.InventoryItemVariant", b =>
+                {
+                    b.Property<Guid>("VariantId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AttributesJson")
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Diameter")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("ItemId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Manufacturer")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Model")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(160)
+                        .HasColumnType("nvarchar(160)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("Shade")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("Thickness")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.HasKey("VariantId");
+
+                    b.HasIndex("OrgId", "ItemId", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("UX_InventoryItemVariant_Org_Item_Code");
+
+                    b.ToTable("InventoryItemVariants", "inventory");
+                });
+
             modelBuilder.Entity("DentalLab.Domain.Inventory.InventoryLot", b =>
                 {
                     b.Property<Guid>("LotId")
@@ -13450,8 +13892,24 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
+                    b.Property<DateTimeOffset?>("OpenedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("OpenedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("OpenedPolicyNote")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
                     b.Property<Guid>("OrgId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("ParentLotId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("PostOpeningExpiryDays")
+                        .HasColumnType("int");
 
                     b.Property<Guid?>("PurchaseOrderId")
                         .HasColumnType("uniqueidentifier");
@@ -13468,6 +13926,9 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid?>("SourceReceiptLineId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasMaxLength(24)
@@ -13480,7 +13941,16 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<DateOnly?>("UsableUntilDate")
+                        .HasColumnType("date");
+
+                    b.Property<Guid?>("VariantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("LotId");
+
+                    b.HasIndex("OrgId", "ParentLotId")
+                        .HasDatabaseName("IX_InventoryLot_Org_ParentLot");
 
                     b.HasIndex("OrgId", "PurchaseOrderId")
                         .HasDatabaseName("IX_InventoryLot_Org_PurchaseOrder");
@@ -13496,6 +13966,77 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("IX_InventoryLot_Org_Item_Status_Expiry");
 
                     b.ToTable("InventoryLots", "inventory");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Inventory.InventorySettings", b =>
+                {
+                    b.Property<Guid>("OrgId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("AdvancedInventoryEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("AllowPartialReservations")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("AutoQuarantineOnStorageDeviation")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("DefaultSelectionPolicy")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<int>("ExpirySafetyBufferDays")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ExpiryWarningDays")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("RecallEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ReplenishmentEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("RequireAdjustmentApproval")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("RequireBatchTracking")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("RequireExpiryTracking")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("RequireIncomingInspection")
+                        .HasColumnType("bit");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<DateTimeOffset>("UpdatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("UpdatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ValuationCurrency")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("nvarchar(3)");
+
+                    b.Property<string>("ValuationPolicy")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.HasKey("OrgId");
+
+                    b.ToTable("InventorySettings", "inventory");
                 });
 
             modelBuilder.Entity("DentalLab.Domain.Inventory.InventoryUnitConversion", b =>
@@ -13548,6 +14089,11 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                         .HasMaxLength(16)
                         .HasColumnType("nvarchar(16)");
 
+                    b.Property<int>("Version")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
+
                     b.HasKey("ConversionId");
 
                     b.HasIndex("OrgId", "ItemId", "Approved", "EffectiveFrom")
@@ -13558,6 +14104,346 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("UX_InventoryConversion_Org_Item_From_To_FromDate");
 
                     b.ToTable("InventoryUnitConversions", "inventory");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Inventory.InventoryUnitDefinition", b =>
+                {
+                    b.Property<Guid>("UnitId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Dimension")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsSystemDefault")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Precision")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Symbol")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.HasKey("UnitId");
+
+                    b.HasIndex("OrgId", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("UX_InventoryUnitDefinition_Org_Code");
+
+                    b.ToTable("InventoryUnitDefinitions", "inventory");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Inventory.InventoryWarehouse", b =>
+                {
+                    b.Property<Guid>("WarehouseId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("BranchId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("DefaultStoragePolicy")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("LocationReference")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<Guid?>("ManagerMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<string>("TimeZone")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<DateTimeOffset>("UpdatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("WarehouseId");
+
+                    b.HasIndex("OrgId", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("UX_InventoryWarehouse_Org_Code");
+
+                    b.HasIndex("OrgId", "Status")
+                        .HasDatabaseName("IX_InventoryWarehouse_Org_Status");
+
+                    b.ToTable("InventoryWarehouses", "inventory");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Inventory.InventoryWarehouseMembership", b =>
+                {
+                    b.Property<Guid>("WarehouseMembershipId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("AssignedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("AssignedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("MembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("WarehouseId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("WarehouseMembershipId");
+
+                    b.HasIndex("OrgId", "MembershipId")
+                        .HasDatabaseName("IX_InventoryWarehouseMembership_Org_Member");
+
+                    b.HasIndex("OrgId", "WarehouseId", "MembershipId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_InventoryWarehouseMembership_Org_Wh_Member");
+
+                    b.ToTable("InventoryWarehouseMemberships", "inventory");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Inventory.LotGenealogy", b =>
+                {
+                    b.Property<Guid>("GenealogyId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ChildLotId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("ChildMovementId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ParentLotId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Quantity")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("RelationType")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<Guid?>("SourceMovementId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Unit")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.HasKey("GenealogyId");
+
+                    b.HasIndex("OrgId", "ChildLotId")
+                        .HasDatabaseName("IX_LotGenealogy_Org_Child");
+
+                    b.HasIndex("OrgId", "ParentLotId")
+                        .HasDatabaseName("IX_LotGenealogy_Org_Parent");
+
+                    b.ToTable("LotGenealogy", "inventory");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Inventory.MaterialInventoryProfile", b =>
+                {
+                    b.Property<Guid>("ProfileId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Classification")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<string>("ContainerRequirement")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<decimal?>("HumidityMaxPct")
+                        .HasColumnType("decimal(9,3)");
+
+                    b.Property<decimal?>("HumidityMinPct")
+                        .HasColumnType("decimal(9,3)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("IssueUnit")
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<Guid>("ItemId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("LeadTimeDays")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("LightSensitive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ManufacturerStorageInstructions")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<decimal?>("MaxStock")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<decimal?>("MinStock")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<bool>("MoistureProtected")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<int?>("OpenedShelfLifeDays")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("PolicyVersion")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("PreferredLocationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("PreferredWarehouseId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("PurchaseUnit")
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<decimal?>("ReorderPoint")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<bool>("RequiresOpenedExpiry")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ReservationPolicy")
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<string>("ReturnPolicy")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<decimal?>("SafetyStock")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("SpecialHandling")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("StorageSourceDocument")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<decimal?>("TempMaxC")
+                        .HasColumnType("decimal(9,3)");
+
+                    b.Property<decimal?>("TempMinC")
+                        .HasColumnType("decimal(9,3)");
+
+                    b.Property<DateTimeOffset>("UpdatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("UpdatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("ProfileId");
+
+                    b.HasIndex("OrgId", "Classification")
+                        .HasDatabaseName("IX_MaterialInventoryProfile_Org_Class");
+
+                    b.HasIndex("OrgId", "ItemId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_MaterialInventoryProfile_Org_Item");
+
+                    b.ToTable("MaterialInventoryProfiles", "inventory");
                 });
 
             modelBuilder.Entity("DentalLab.Domain.Inventory.MaterialIssue", b =>
@@ -13723,6 +14609,159 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                     b.ToTable("MaterialIssueTransactions", "inventory");
                 });
 
+            modelBuilder.Entity("DentalLab.Domain.Inventory.MaterialReservationAllocation", b =>
+                {
+                    b.Property<Guid>("AllocationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AppliedPolicy")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("LocationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("LotId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("LotNumber")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Quantity")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<Guid>("ReservationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ReservationRequestId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("SelectionReason")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Unit")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.HasKey("AllocationId");
+
+                    b.HasIndex("OrgId", "ReservationId")
+                        .HasDatabaseName("IX_MaterialReservationAlloc_Org_Reservation");
+
+                    b.HasIndex("OrgId", "ReservationRequestId")
+                        .HasDatabaseName("IX_MaterialReservationAlloc_Org_Request");
+
+                    b.ToTable("MaterialReservationAllocations", "inventory");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Inventory.MaterialReservationRequest", b =>
+                {
+                    b.Property<Guid>("ReservationRequestId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("AllocatedQuantity")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<decimal>("BaseQuantity")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<Guid?>("CaseId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("ClosedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("ItemId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("OpKey")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Reference")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<Guid>("RequestedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("RequiredAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<decimal>("RequiredQuantity")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("SelectionPolicy")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<decimal>("ShortageQuantity")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<Guid?>("TaskId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Unit")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<Guid?>("WarehouseId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("ReservationRequestId");
+
+                    b.HasIndex("OrgId", "OpKey")
+                        .IsUnique()
+                        .HasDatabaseName("UX_MaterialReservation_Org_OpKey")
+                        .HasFilter("[OpKey] IS NOT NULL");
+
+                    b.HasIndex("OrgId", "Reference")
+                        .IsUnique()
+                        .HasDatabaseName("UX_MaterialReservation_Org_Reference");
+
+                    b.HasIndex("OrgId", "ItemId", "Status")
+                        .HasDatabaseName("IX_MaterialReservation_Org_Item_Status");
+
+                    b.ToTable("MaterialReservationRequests", "inventory");
+                });
+
             modelBuilder.Entity("DentalLab.Domain.Inventory.Reservation", b =>
                 {
                     b.Property<Guid>("ReservationId")
@@ -13814,6 +14853,109 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                     b.ToTable("Reservations", "inventory");
                 });
 
+            modelBuilder.Entity("DentalLab.Domain.Inventory.StockAdjustmentRecord", b =>
+                {
+                    b.Property<Guid>("AdjustmentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("ApprovedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("ApprovedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("DecisionNote")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("EvidenceReference")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<Guid>("ItemId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("LocationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("LotId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("MovementId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("NewQuantity")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("OpKey")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("PostedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("PostedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("PreviousQuantity")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<decimal>("QuantityDifference")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("ReasonCategory")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("Reference")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<DateTimeOffset>("RequestedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("RequestedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<string>("Unit")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.HasKey("AdjustmentId");
+
+                    b.HasIndex("OrgId", "Reference")
+                        .IsUnique()
+                        .HasDatabaseName("UX_StockAdjustment_Org_Reference");
+
+                    b.HasIndex("OrgId", "Status", "RequestedAtUtc")
+                        .HasDatabaseName("IX_StockAdjustment_Org_Status_Time");
+
+                    b.ToTable("StockAdjustments", "inventory");
+                });
+
             modelBuilder.Entity("DentalLab.Domain.Inventory.StockLocation", b =>
                 {
                     b.Property<Guid>("LocationId")
@@ -13852,6 +14994,9 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                     b.Property<Guid?>("ParentLocationId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("WarehouseId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("LocationId");
 
                     b.HasIndex("OrgId", "BranchId")
@@ -13871,6 +15016,9 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("OrgId", "ParentLocationId")
                         .HasDatabaseName("IX_StockLocation_Org_Parent");
+
+                    b.HasIndex("OrgId", "WarehouseId")
+                        .HasDatabaseName("IX_StockLocation_Org_Warehouse");
 
                     b.ToTable("StockLocations", "inventory");
                 });
@@ -13906,6 +15054,9 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
 
                     b.Property<DateOnly?>("ExpiryDate")
                         .HasColumnType("date");
+
+                    b.Property<Guid?>("GoodsReceiptLineId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("ItemId")
                         .HasColumnType("uniqueidentifier");
@@ -13949,8 +15100,8 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
 
                     b.Property<string>("Type")
                         .IsRequired()
-                        .HasMaxLength(16)
-                        .HasColumnType("nvarchar(16)");
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
 
                     b.Property<string>("Unit")
                         .IsRequired()
@@ -13980,6 +15131,395 @@ namespace DentalLab.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("IX_StockMovement_Org_Item_Loc_Time");
 
                     b.ToTable("StockMovements", "inventory");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Inventory.StockQuarantine", b =>
+                {
+                    b.Property<Guid>("QuarantineId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("BaseQuantity")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("DecisionNote")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<Guid>("ItemId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("LocationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("LotId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("QualityHoldId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Quantity")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("ReasonCategory")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<DateTimeOffset?>("ReviewedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("ReviewedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("SourceEventType")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("SourceReference")
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<string>("Unit")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.HasKey("QuarantineId");
+
+                    b.HasIndex("OrgId", "LotId", "Status")
+                        .HasDatabaseName("IX_StockQuarantine_Org_Lot_Status");
+
+                    b.HasIndex("OrgId", "ItemId", "Status", "LocationId")
+                        .HasDatabaseName("IX_StockQuarantine_Org_Item_Status_Loc");
+
+                    b.ToTable("StockQuarantines", "inventory");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Inventory.StockTransferRecord", b =>
+                {
+                    b.Property<Guid>("TransferId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("ApprovedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("ApprovedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("DestinationLocationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("DestinationWarehouseId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("DiscrepancyNote")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<Guid?>("DispatchMovementId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("DispatchedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("DispatchedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ItemId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("LotId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("OpKey")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Quantity")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<DateTimeOffset?>("ReceivedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("ReceivedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("ReceivedQuantity")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("Reference")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<DateTimeOffset>("RequestedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("RequestedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<Guid>("SourceLocationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("SourceWarehouseId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<string>("Unit")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.HasKey("TransferId");
+
+                    b.HasIndex("OrgId", "OpKey")
+                        .IsUnique()
+                        .HasDatabaseName("UX_StockTransfer_Org_OpKey")
+                        .HasFilter("[OpKey] IS NOT NULL");
+
+                    b.HasIndex("OrgId", "Reference")
+                        .IsUnique()
+                        .HasDatabaseName("UX_StockTransfer_Org_Reference");
+
+                    b.HasIndex("OrgId", "Status", "RequestedAtUtc")
+                        .HasDatabaseName("IX_StockTransfer_Org_Status_Time");
+
+                    b.ToTable("StockTransfers", "inventory");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Inventory.StorageDeviationRecord", b =>
+                {
+                    b.Property<Guid>("DeviationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AffectedLotsJson")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal?>("AllowedMax")
+                        .HasColumnType("decimal(12,3)");
+
+                    b.Property<decimal?>("AllowedMin")
+                        .HasColumnType("decimal(12,3)");
+
+                    b.Property<DateTimeOffset>("DetectedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("EvaluatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("EvaluatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("LocationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("MeasurementType")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<decimal>("ObservedValue")
+                        .HasColumnType("decimal(12,3)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("ReadingId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ResolutionNote")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<string>("Unit")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.HasKey("DeviationId");
+
+                    b.HasIndex("OrgId", "LocationId", "Status")
+                        .HasDatabaseName("IX_StorageDeviation_Org_Loc_Status");
+
+                    b.ToTable("StorageDeviations", "inventory");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Inventory.StorageLocationProfile", b =>
+                {
+                    b.Property<Guid>("LocationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AllowedCategoriesJson")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<decimal?>("CapacityQuantity")
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("CapacityUnit")
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<decimal?>("HumidityMaxPct")
+                        .HasColumnType("decimal(9,3)");
+
+                    b.Property<decimal?>("HumidityMinPct")
+                        .HasColumnType("decimal(9,3)");
+
+                    b.Property<bool>("LightRestricted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("MoistureProtected")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<decimal?>("TempMaxC")
+                        .HasColumnType("decimal(9,3)");
+
+                    b.Property<decimal?>("TempMinC")
+                        .HasColumnType("decimal(9,3)");
+
+                    b.Property<DateTimeOffset>("UpdatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("UpdatedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("LocationId");
+
+                    b.HasIndex("OrgId", "LocationId")
+                        .HasDatabaseName("IX_StorageLocationProfile_Org_Loc");
+
+                    b.ToTable("StorageLocationProfiles", "inventory");
+                });
+
+            modelBuilder.Entity("DentalLab.Domain.Inventory.StorageReading", b =>
+                {
+                    b.Property<Guid>("ReadingId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AlertState")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("DeviationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("LocationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("MeasurementType")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<Guid>("OrgId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("RecordedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("RecordedByMembershipId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.Property<string>("Unit")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<decimal>("Value")
+                        .HasColumnType("decimal(12,3)");
+
+                    b.HasKey("ReadingId");
+
+                    b.HasIndex("OrgId", "LocationId", "RecordedAtUtc")
+                        .HasDatabaseName("IX_StorageReading_Org_Loc_Time");
+
+                    b.ToTable("StorageReadings", "inventory");
                 });
 
             modelBuilder.Entity("DentalLab.Domain.Knowledge.KnowledgeAnswerFeedback", b =>

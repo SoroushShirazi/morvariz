@@ -7,6 +7,7 @@ import { schedulingStrings } from './schedulingStrings';
 import { equipmentCenterStrings } from './equipmentCenterStrings';
 
 import { inventoryCenterStrings } from './inventoryCenterStrings';
+import { advancedInventoryStrings } from './advancedInventoryStrings';
 
 import { executionCenterStrings } from './executionCenterStrings';
 
@@ -2588,7 +2589,7 @@ const aiUxStrings = {
 
 
 
-const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...aiUxStrings.fa, ...autoStrings.fa, ...controlTowerStrings.fa, ...schedulingStrings.fa, ...equipmentCenterStrings.fa, ...inventoryCenterStrings.fa, ...executionCenterStrings.fa, ...qualityCenterStrings.fa, ...qualityPlanStrings.fa, ...capaStrings.fa, ...costingStrings.fa, ...customerAccountStrings.fa, ...portalAccountStrings.fa, ...portalBrandingStrings.fa, ...portalCollaborationStrings.fa, ...portalPrescriptionStrings.fa, ...case360Strings.fa, ...productionOptimizationStrings.fa, ...workforceStrings.fa, ...workforceFeatureStrings.fa, perm_workforce_read: 'مشاهده سوابق نیروی انسانی', perm_workforce_manage: 'مدیریت پروفایل‌های نیروی انسانی', perm_workforce_skills_manage: 'مدیریت مهارت‌ها و الزامات', perm_workforce_assess: 'زمان‌بندی و ثبت ارزیابی‌ها', perm_workforce_verify: 'تأیید شایستگی و گواهی‌نامه‌ها', perm_workforce_availability_manage: 'مدیریت دسترس‌پذیری و شیفت‌ها', perm_workforce_development_manage: 'مدیریت برنامه‌های رشد', perm_workforce_documents_read: 'دریافت اسناد خصوصی نیروی انسانی', perm_workforce_export: 'خروجی داده‌های نیروی انسانی',
+const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...aiUxStrings.fa, ...autoStrings.fa, ...controlTowerStrings.fa, ...schedulingStrings.fa, ...equipmentCenterStrings.fa, ...inventoryCenterStrings.fa, ...advancedInventoryStrings.fa, ...executionCenterStrings.fa, ...qualityCenterStrings.fa, ...qualityPlanStrings.fa, ...capaStrings.fa, ...costingStrings.fa, ...customerAccountStrings.fa, ...portalAccountStrings.fa, ...portalBrandingStrings.fa, ...portalCollaborationStrings.fa, ...portalPrescriptionStrings.fa, ...case360Strings.fa, ...productionOptimizationStrings.fa, ...workforceStrings.fa, ...workforceFeatureStrings.fa, perm_workforce_read: 'مشاهده سوابق نیروی انسانی', perm_workforce_manage: 'مدیریت پروفایل‌های نیروی انسانی', perm_workforce_skills_manage: 'مدیریت مهارت‌ها و الزامات', perm_workforce_assess: 'زمان‌بندی و ثبت ارزیابی‌ها', perm_workforce_verify: 'تأیید شایستگی و گواهی‌نامه‌ها', perm_workforce_availability_manage: 'مدیریت دسترس‌پذیری و شیفت‌ها', perm_workforce_development_manage: 'مدیریت برنامه‌های رشد', perm_workforce_documents_read: 'دریافت اسناد خصوصی نیروی انسانی', perm_workforce_export: 'خروجی داده‌های نیروی انسانی',
   perm_costing_read: 'مشاهده سوابق بهای تمام‌شده', perm_costing_settings_manage: 'مدیریت تنظیمات و دسته‌های هزینه', perm_costing_policies_manage: 'مدیریت سیاست‌های بهای تمام‌شده', perm_costing_policies_approve: 'تأیید سیاست‌های بهای تمام‌شده', perm_costing_rates_manage: 'مدیریت نرخ‌های هزینه و ارز', perm_costing_rates_approve: 'تأیید نرخ‌های هزینه', perm_costing_estimates_manage: 'ایجاد و اصلاح برآورد هزینه', perm_costing_estimates_approve: 'تأیید برآورد هزینه', perm_costing_entries_manual: 'ثبت دستی/همگام‌سازی ثبت هزینه', perm_costing_entries_approve: 'تأیید ثبت هزینه و تبدیل ارز', perm_costing_entries_adjust: 'برگشت ثبت و درخواست تعدیل', perm_costing_labor_record: 'ثبت و تعدیل زمان کار', perm_costing_labor_approve: 'تأیید زمان کار', perm_costing_equipment_record: 'ثبت استفاده تجهیزات و دسته‌های مشترک', perm_costing_equipment_approve: 'تأیید استفاده تجهیزات', perm_costing_overhead_manage: 'مدیریت سیاست‌های سربار', perm_costing_overhead_approve: 'تأیید سیاست‌های سربار', perm_costing_overhead_run: 'اجرا و برگشت تخصیص سربار', perm_costing_adjustments_approve: 'تأیید تعدیلات هزینه', perm_costing_finalize: 'نهایی‌سازی و تطبیق هزینه کار', perm_costing_reopen: 'بازگشایی هزینه نهایی‌شده', perm_costing_profitability_read: 'مشاهده سودآوری و هوشمندی قیمت', perm_costing_analytics: 'مشاهده تحلیل انحراف و سودآوری', perm_costing_export: 'خروجی گزارش‌های بهای تمام‌شده', ...prescriptionBuilderStrings.fa, ...portalTrackingStrings.fa, ...collaborationCenterStrings.fa, ...customerSuccessStrings.fa, ...commercialStrings.fa, ...branchStrings.fa, ...analyticsBiStrings.fa, ...saasBillingStrings.fa, ...serverCopyStrings.fa, ...studioStrings.fa,
 
   appName: 'Morvariz',
@@ -12758,6 +12759,32 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
 
   perm_inventory_count_approve: 'تأیید شمارش موجودی',
 
+  perm_inventory_valuation_read: 'مشاهدهٔ ارزش‌گذاری موجودی',
+
+  perm_inventory_warehouse_manage: 'مدیریت انبارها و پروفایل‌ها',
+
+  perm_inventory_receipt_approve: 'تأیید بازرسی رسید کالا',
+
+  perm_inventory_batch_manage: 'مدیریت دسته‌ها و بازگشایی بسته',
+
+  perm_inventory_quarantine_manage: 'مدیریت قرنطینه',
+
+  perm_inventory_quarantine_release: 'آزادسازی از قرنطینه',
+
+  perm_inventory_recall_manage: 'مدیریت فراخوانی دسته',
+
+  perm_inventory_recall_close: 'بستن فراخوانی',
+
+  perm_inventory_traceability_read: 'مشاهدهٔ ردیابی موجودی',
+
+  perm_inventory_replenishment_manage: 'مدیریت تأمین مجدد',
+
+  perm_inventory_storage_record: 'ثبت شرایط نگهداری',
+
+  perm_inventory_storage_manage: 'مدیریت انحراف‌های نگهداری',
+
+  perm_inventory_adjust_approve: 'تأیید تعدیل و انتقال موجودی',
+
   perm_procurement_request: 'درخواست خرید',
 
   perm_procurement_approve: 'تأیید خریدها',
@@ -13060,7 +13087,7 @@ const fa = { ...fixStrings.fa, ...landingExtraStrings.fa, ...kaStrings.fa, ...ai
 
 
 
-const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraStrings.en, ...kaStrings.en, ...aiUxStrings.en, ...autoStrings.en, ...controlTowerStrings.en, ...schedulingStrings.en, ...equipmentCenterStrings.en, ...inventoryCenterStrings.en, ...executionCenterStrings.en, ...qualityCenterStrings.en, ...qualityPlanStrings.en, ...capaStrings.en, ...costingStrings.en, ...customerAccountStrings.en, ...portalAccountStrings.en, ...portalBrandingStrings.en, ...portalCollaborationStrings.en, ...portalPrescriptionStrings.en, ...case360Strings.en, ...productionOptimizationStrings.en, ...workforceStrings.en, ...workforceFeatureStrings.en, perm_workforce_read: 'View workforce records', perm_workforce_manage: 'Manage workforce profiles', perm_workforce_skills_manage: 'Manage skills and requirements', perm_workforce_assess: 'Schedule and complete assessments', perm_workforce_verify: 'Verify competencies and certifications', perm_workforce_availability_manage: 'Manage availability and shifts', perm_workforce_development_manage: 'Manage development plans', perm_workforce_documents_read: 'Download private workforce documents', perm_workforce_export: 'Export workforce data',
+const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraStrings.en, ...kaStrings.en, ...aiUxStrings.en, ...autoStrings.en, ...controlTowerStrings.en, ...schedulingStrings.en, ...equipmentCenterStrings.en, ...inventoryCenterStrings.en, ...advancedInventoryStrings.en, ...executionCenterStrings.en, ...qualityCenterStrings.en, ...qualityPlanStrings.en, ...capaStrings.en, ...costingStrings.en, ...customerAccountStrings.en, ...portalAccountStrings.en, ...portalBrandingStrings.en, ...portalCollaborationStrings.en, ...portalPrescriptionStrings.en, ...case360Strings.en, ...productionOptimizationStrings.en, ...workforceStrings.en, ...workforceFeatureStrings.en, perm_workforce_read: 'View workforce records', perm_workforce_manage: 'Manage workforce profiles', perm_workforce_skills_manage: 'Manage skills and requirements', perm_workforce_assess: 'Schedule and complete assessments', perm_workforce_verify: 'Verify competencies and certifications', perm_workforce_availability_manage: 'Manage availability and shifts', perm_workforce_development_manage: 'Manage development plans', perm_workforce_documents_read: 'Download private workforce documents', perm_workforce_export: 'Export workforce data',
   perm_costing_read: 'View job costing records',
   perm_costing_settings_manage: 'Manage costing settings and categories',
   perm_costing_policies_manage: 'Manage costing policies',
@@ -23248,6 +23275,32 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
 
   perm_inventory_count_approve: 'Approve stock counts',
 
+  perm_inventory_valuation_read: 'View inventory valuation',
+
+  perm_inventory_warehouse_manage: 'Manage warehouses and profiles',
+
+  perm_inventory_receipt_approve: 'Approve goods receipt inspection',
+
+  perm_inventory_batch_manage: 'Manage batches and package opening',
+
+  perm_inventory_quarantine_manage: 'Manage stock quarantines',
+
+  perm_inventory_quarantine_release: 'Release stock from quarantine',
+
+  perm_inventory_recall_manage: 'Manage batch recalls',
+
+  perm_inventory_recall_close: 'Close batch recalls',
+
+  perm_inventory_traceability_read: 'View inventory traceability',
+
+  perm_inventory_replenishment_manage: 'Manage inventory replenishment',
+
+  perm_inventory_storage_record: 'Record storage conditions',
+
+  perm_inventory_storage_manage: 'Manage storage deviations',
+
+  perm_inventory_adjust_approve: 'Approve stock adjustments and transfers',
+
   perm_procurement_request: 'Request purchases',
 
   perm_procurement_approve: 'Approve purchases',
@@ -23552,7 +23605,7 @@ const en: Record<keyof typeof fa, string> = { ...fixStrings.en, ...landingExtraS
 
 export type Dict = Record<keyof typeof fa, string>;
 
-const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar, ...aiUxStrings.ar, ...autoStrings.ar, ...controlTowerStrings.ar, ...schedulingStrings.ar, ...equipmentCenterStrings.ar, ...inventoryCenterStrings.ar, ...executionCenterStrings.ar, ...qualityCenterStrings.ar, ...qualityPlanStrings.ar, ...capaStrings.ar, ...costingStrings.ar, ...customerAccountStrings.ar, ...portalAccountStrings.ar, ...portalBrandingStrings.ar, ...portalCollaborationStrings.ar, ...portalPrescriptionStrings.ar, ...case360Strings.ar, ...productionOptimizationStrings.ar, ...workforceStrings.ar, ...workforceFeatureStrings.ar, perm_workforce_read: 'عرض سجلات القوى العاملة', perm_workforce_manage: 'إدارة ملفات القوى العاملة', perm_workforce_skills_manage: 'إدارة المهارات والمتطلبات', perm_workforce_assess: 'جدولة التقييمات وإكمالها', perm_workforce_verify: 'التحقق من الكفاءات والشهادات', perm_workforce_availability_manage: 'إدارة التوافر والمناوبات', perm_workforce_development_manage: 'إدارة خطط التطوير', perm_workforce_documents_read: 'تنزيل مستندات القوى العاملة الخاصة', perm_workforce_export: 'تصدير بيانات القوى العاملة',
+const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar, ...aiUxStrings.ar, ...autoStrings.ar, ...controlTowerStrings.ar, ...schedulingStrings.ar, ...equipmentCenterStrings.ar, ...inventoryCenterStrings.ar, ...advancedInventoryStrings.ar, ...executionCenterStrings.ar, ...qualityCenterStrings.ar, ...qualityPlanStrings.ar, ...capaStrings.ar, ...costingStrings.ar, ...customerAccountStrings.ar, ...portalAccountStrings.ar, ...portalBrandingStrings.ar, ...portalCollaborationStrings.ar, ...portalPrescriptionStrings.ar, ...case360Strings.ar, ...productionOptimizationStrings.ar, ...workforceStrings.ar, ...workforceFeatureStrings.ar, perm_workforce_read: 'عرض سجلات القوى العاملة', perm_workforce_manage: 'إدارة ملفات القوى العاملة', perm_workforce_skills_manage: 'إدارة المهارات والمتطلبات', perm_workforce_assess: 'جدولة التقييمات وإكمالها', perm_workforce_verify: 'التحقق من الكفاءات والشهادات', perm_workforce_availability_manage: 'إدارة التوافر والمناوبات', perm_workforce_development_manage: 'إدارة خطط التطوير', perm_workforce_documents_read: 'تنزيل مستندات القوى العاملة الخاصة', perm_workforce_export: 'تصدير بيانات القوى العاملة',
   perm_costing_read: 'عرض سجلات تكلفة الوظائف', perm_costing_settings_manage: 'إدارة إعدادات وفئات التكلفة', perm_costing_policies_manage: 'إدارة سياسات التكلفة', perm_costing_policies_approve: 'اعتماد سياسات التكلفة', perm_costing_rates_manage: 'إدارة معدلات التكلفة وأسعار الصرف', perm_costing_rates_approve: 'اعتماد معدلات التكلفة', perm_costing_estimates_manage: 'إنشاء وتنقيح تقديرات التكلفة', perm_costing_estimates_approve: 'اعتماد تقديرات التكلفة', perm_costing_entries_manual: 'تسجيل قيود تكلفة يدوية/متزامنة', perm_costing_entries_approve: 'التحقق من القيود والتحويلات', perm_costing_entries_adjust: 'عكس القيود وطلب التسويات', perm_costing_labor_record: 'تسجيل وتعديل وقت العمالة', perm_costing_labor_approve: 'اعتماد قيود وقت العمالة', perm_costing_equipment_record: 'تسجيل استخدام المعدات والدفعات المشتركة', perm_costing_equipment_approve: 'اعتماد استخدام المعدات والدفعات', perm_costing_overhead_manage: 'إدارة سياسات التكاليف غير المباشرة', perm_costing_overhead_approve: 'اعتماد سياسات التكاليف غير المباشرة', perm_costing_overhead_run: 'تشغيل وعكس توزيعات التكاليف غير المباشرة', perm_costing_adjustments_approve: 'اعتماد تسويات التكلفة', perm_costing_finalize: 'الاعتماد النهائي والتسوية لتكاليف الوظائف', perm_costing_reopen: 'إعادة فتح التكاليف المعتمدة نهائياً', perm_costing_profitability_read: 'عرض ربحية الوظائف وذكاء التسعير', perm_costing_analytics: 'عرض تحليلات الانحراف والربحية', perm_costing_export: 'تصدير تقارير التكلفة', ...prescriptionBuilderStrings.ar, ...portalTrackingStrings.ar, ...collaborationCenterStrings.ar, ...customerSuccessStrings.ar, ...commercialStrings.ar, ...branchStrings.ar, ...analyticsBiStrings.ar, ...saasBillingStrings.ar, ...serverCopyStrings.ar, ...studioStrings.ar,
 
   appName: 'Morvariz',
@@ -33717,6 +33770,32 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
 
   perm_inventory_count_approve: 'اعتماد جرد المخزون',
 
+  perm_inventory_valuation_read: 'عرض تقييم المخزون',
+
+  perm_inventory_warehouse_manage: 'إدارة المستودعات والملفات',
+
+  perm_inventory_receipt_approve: 'اعتماد فحص سندات الاستلام',
+
+  perm_inventory_batch_manage: 'إدارة الدُفعات وفتح العبوات',
+
+  perm_inventory_quarantine_manage: 'إدارة حجوز الحجر',
+
+  perm_inventory_quarantine_release: 'الإفراج من الحجر',
+
+  perm_inventory_recall_manage: 'إدارة استدعاء الدُفعات',
+
+  perm_inventory_recall_close: 'إغلاق استدعاء الدُفعات',
+
+  perm_inventory_traceability_read: 'عرض تتبع المخزون',
+
+  perm_inventory_replenishment_manage: 'إدارة إعادة تزويد المخزون',
+
+  perm_inventory_storage_record: 'تسجيل ظروف التخزين',
+
+  perm_inventory_storage_manage: 'إدارة انحرافات التخزين',
+
+  perm_inventory_adjust_approve: 'اعتماد تسويات وتحويلات المخزون',
+
   perm_procurement_request: 'طلب المشتريات',
 
   perm_procurement_approve: 'اعتماد المشتريات',
@@ -34019,7 +34098,7 @@ const ar: Dict = { ...fixStrings.ar, ...landingExtraStrings.ar, ...kaStrings.ar,
 
 
 
-const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de, ...aiUxStrings.de, ...autoStrings.de, ...controlTowerStrings.de, ...schedulingStrings.de, ...equipmentCenterStrings.de, ...inventoryCenterStrings.de, ...executionCenterStrings.de, ...qualityCenterStrings.de, ...qualityPlanStrings.de, ...capaStrings.de, ...costingStrings.de, ...customerAccountStrings.de, ...portalAccountStrings.de, ...portalBrandingStrings.de, ...portalCollaborationStrings.de, ...portalPrescriptionStrings.de, ...case360Strings.de, ...productionOptimizationStrings.de, ...workforceStrings.de, ...workforceFeatureStrings.de, perm_workforce_read: 'Personaldaten anzeigen', perm_workforce_manage: 'Personalprofile verwalten', perm_workforce_skills_manage: 'Qualifikationen und Anforderungen verwalten', perm_workforce_assess: 'Beurteilungen planen und abschließen', perm_workforce_verify: 'Kompetenzen und Zertifikate bestätigen', perm_workforce_availability_manage: 'Verfügbarkeit und Schichten verwalten', perm_workforce_development_manage: 'Entwicklungspläne verwalten', perm_workforce_documents_read: 'Private Personaldokumente herunterladen', perm_workforce_export: 'Personaldaten exportieren',
+const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de, ...aiUxStrings.de, ...autoStrings.de, ...controlTowerStrings.de, ...schedulingStrings.de, ...equipmentCenterStrings.de, ...inventoryCenterStrings.de, ...advancedInventoryStrings.de, ...executionCenterStrings.de, ...qualityCenterStrings.de, ...qualityPlanStrings.de, ...capaStrings.de, ...costingStrings.de, ...customerAccountStrings.de, ...portalAccountStrings.de, ...portalBrandingStrings.de, ...portalCollaborationStrings.de, ...portalPrescriptionStrings.de, ...case360Strings.de, ...productionOptimizationStrings.de, ...workforceStrings.de, ...workforceFeatureStrings.de, perm_workforce_read: 'Personaldaten anzeigen', perm_workforce_manage: 'Personalprofile verwalten', perm_workforce_skills_manage: 'Qualifikationen und Anforderungen verwalten', perm_workforce_assess: 'Beurteilungen planen und abschließen', perm_workforce_verify: 'Kompetenzen und Zertifikate bestätigen', perm_workforce_availability_manage: 'Verfügbarkeit und Schichten verwalten', perm_workforce_development_manage: 'Entwicklungspläne verwalten', perm_workforce_documents_read: 'Private Personaldokumente herunterladen', perm_workforce_export: 'Personaldaten exportieren',
   perm_costing_read: 'Kalkulationsdaten anzeigen', perm_costing_settings_manage: 'Kosteneinstellungen und Kategorien verwalten', perm_costing_policies_manage: 'Kostenrichtlinien verwalten', perm_costing_policies_approve: 'Kostenrichtlinien genehmigen', perm_costing_rates_manage: 'Kostensätze und Wechselkurse verwalten', perm_costing_rates_approve: 'Kostensätze genehmigen', perm_costing_estimates_manage: 'Kostenschätzungen erstellen und überarbeiten', perm_costing_estimates_approve: 'Kostenschätzungen genehmigen', perm_costing_entries_manual: 'Manuelle/quellensynchronisierte Kostenbuchungen erfassen', perm_costing_entries_approve: 'Kostenbuchungen und Umrechnungen prüfen', perm_costing_entries_adjust: 'Kostenbuchungen stornieren und Anpassungen beantragen', perm_costing_labor_record: 'Arbeitszeit erfassen und anpassen', perm_costing_labor_approve: 'Arbeitszeiten genehmigen', perm_costing_equipment_record: 'Gerätenutzung und Chargen erfassen', perm_costing_equipment_approve: 'Gerätenutzung und Chargen genehmigen', perm_costing_overhead_manage: 'Gemeinkostenrichtlinien verwalten', perm_costing_overhead_approve: 'Gemeinkostenrichtlinien genehmigen', perm_costing_overhead_run: 'Gemeinkostenzuordnungen ausführen und stornieren', perm_costing_adjustments_approve: 'Kostenanpassungen genehmigen', perm_costing_finalize: 'Auftragskosten finalisieren und abstimmen', perm_costing_reopen: 'Finalisierte Auftragskosten wiedereröffnen', perm_costing_profitability_read: 'Auftragsrentabilität und Preisintelligenz anzeigen', perm_costing_analytics: 'Abweichungs- und Rentabilitätsanalysen anzeigen', perm_costing_export: 'Kostenberichte exportieren', ...prescriptionBuilderStrings.de, ...portalTrackingStrings.de, ...collaborationCenterStrings.de, ...customerSuccessStrings.de, ...commercialStrings.de, ...branchStrings.de, ...analyticsBiStrings.de, ...saasBillingStrings.de, ...serverCopyStrings.de, ...studioStrings.de,  appName: 'Morvariz',
 
   licExpiringTitle: 'Lizenz läuft bald ab',
@@ -44182,6 +44261,32 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
 
   perm_inventory_count_approve: 'Bestandszählungen genehmigen',
 
+  perm_inventory_valuation_read: 'Bestandsbewertung anzeigen',
+
+  perm_inventory_warehouse_manage: 'Lager und Profile verwalten',
+
+  perm_inventory_receipt_approve: 'Wareneingangsprüfung genehmigen',
+
+  perm_inventory_batch_manage: 'Chargen und Packungsöffnung verwalten',
+
+  perm_inventory_quarantine_manage: 'Bestandsquarantänen verwalten',
+
+  perm_inventory_quarantine_release: 'Bestand aus Quarantäne freigeben',
+
+  perm_inventory_recall_manage: 'Chargenrückrufe verwalten',
+
+  perm_inventory_recall_close: 'Chargenrückrufe schließen',
+
+  perm_inventory_traceability_read: 'Rückverfolgbarkeit anzeigen',
+
+  perm_inventory_replenishment_manage: 'Nachschub verwalten',
+
+  perm_inventory_storage_record: 'Lagerbedingungen erfassen',
+
+  perm_inventory_storage_manage: 'Lagerabweichungen verwalten',
+
+  perm_inventory_adjust_approve: 'Bestandskorrekturen und Umlagerungen genehmigen',
+
   perm_procurement_request: 'Einkäufe anfordern',
 
   perm_procurement_approve: 'Einkäufe genehmigen',
@@ -44482,7 +44587,7 @@ const de: Dict = { ...fixStrings.de, ...landingExtraStrings.de, ...kaStrings.de,
 
 };
 
-const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru, ...aiUxStrings.ru, ...autoStrings.ru, ...controlTowerStrings.ru, ...schedulingStrings.ru, ...equipmentCenterStrings.ru, ...inventoryCenterStrings.ru, ...executionCenterStrings.ru, ...qualityCenterStrings.ru, ...qualityPlanStrings.ru, ...capaStrings.ru, ...costingStrings.ru, ...customerAccountStrings.ru, ...portalAccountStrings.ru, ...portalBrandingStrings.ru, ...portalCollaborationStrings.ru, ...portalPrescriptionStrings.ru, ...case360Strings.ru, ...productionOptimizationStrings.ru, ...workforceStrings.ru, ...workforceFeatureStrings.ru, perm_workforce_read: 'Просмотр кадровых данных', perm_workforce_manage: 'Управление кадровыми профилями', perm_workforce_skills_manage: 'Управление навыками и требованиями', perm_workforce_assess: 'Назначать и проводить оценки', perm_workforce_verify: 'Подтверждать компетенции и сертификаты', perm_workforce_availability_manage: 'Управление доступностью и сменами', perm_workforce_development_manage: 'Управление планами развития', perm_workforce_documents_read: 'Скачивание личных кадровых документов', perm_workforce_export: 'Экспорт кадровых данных',
+const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru, ...aiUxStrings.ru, ...autoStrings.ru, ...controlTowerStrings.ru, ...schedulingStrings.ru, ...equipmentCenterStrings.ru, ...inventoryCenterStrings.ru, ...advancedInventoryStrings.ru, ...executionCenterStrings.ru, ...qualityCenterStrings.ru, ...qualityPlanStrings.ru, ...capaStrings.ru, ...costingStrings.ru, ...customerAccountStrings.ru, ...portalAccountStrings.ru, ...portalBrandingStrings.ru, ...portalCollaborationStrings.ru, ...portalPrescriptionStrings.ru, ...case360Strings.ru, ...productionOptimizationStrings.ru, ...workforceStrings.ru, ...workforceFeatureStrings.ru, perm_workforce_read: 'Просмотр кадровых данных', perm_workforce_manage: 'Управление кадровыми профилями', perm_workforce_skills_manage: 'Управление навыками и требованиями', perm_workforce_assess: 'Назначать и проводить оценки', perm_workforce_verify: 'Подтверждать компетенции и сертификаты', perm_workforce_availability_manage: 'Управление доступностью и сменами', perm_workforce_development_manage: 'Управление планами развития', perm_workforce_documents_read: 'Скачивание личных кадровых документов', perm_workforce_export: 'Экспорт кадровых данных',
   perm_costing_read: 'Просмотр данных калькуляции', perm_costing_settings_manage: 'Управление настройками и категориями затрат', perm_costing_policies_manage: 'Управление политиками калькуляции', perm_costing_policies_approve: 'Утверждение политик калькуляции', perm_costing_rates_manage: 'Управление ставками и курсами валют', perm_costing_rates_approve: 'Утверждение ставок затрат', perm_costing_estimates_manage: 'Создание и пересмотр смет', perm_costing_estimates_approve: 'Утверждение смет', perm_costing_entries_manual: 'Ручной ввод и синхронизация проводок', perm_costing_entries_approve: 'Проверка проводок и конвертаций', perm_costing_entries_adjust: 'Сторнирование проводок и запрос корректировок', perm_costing_labor_record: 'Учет и корректировка рабочего времени', perm_costing_labor_approve: 'Утверждение записей труда', perm_costing_equipment_record: 'Учет использования оборудования и партий', perm_costing_equipment_approve: 'Утверждение использования оборудования', perm_costing_overhead_manage: 'Управление политиками накладных', perm_costing_overhead_approve: 'Утверждение политик накладных', perm_costing_overhead_run: 'Запуск и сторнирование распределений накладных', perm_costing_adjustments_approve: 'Утверждение корректировок затрат', perm_costing_finalize: 'Закрытие затрат и сверка', perm_costing_reopen: 'Переоткрытие закрытых затрат', perm_costing_profitability_read: 'Просмотр рентабельности и ценовой аналитики', perm_costing_analytics: 'Просмотр аналитики отклонений и рентабельности', perm_costing_export: 'Экспорт отчетов калькуляции', ...prescriptionBuilderStrings.ru, ...portalTrackingStrings.ru, ...collaborationCenterStrings.ru, ...customerSuccessStrings.ru, ...commercialStrings.ru, ...branchStrings.ru, ...analyticsBiStrings.ru, ...saasBillingStrings.ru, ...serverCopyStrings.ru, ...studioStrings.ru,  appName: 'Морвариз',
 
   licExpiringTitle: 'Срок действия лицензии скоро истекает',
@@ -54787,6 +54892,32 @@ const ru: Dict = { ...fixStrings.ru, ...landingExtraStrings.ru, ...kaStrings.ru,
   perm_inventory_count_perform: 'Проводить инвентаризацию',
 
   perm_inventory_count_approve: 'Утверждать инвентаризацию',
+
+  perm_inventory_valuation_read: 'Просмотр оценки запасов',
+
+  perm_inventory_warehouse_manage: 'Управление складами и профилями',
+
+  perm_inventory_receipt_approve: 'Утверждение входного контроля',
+
+  perm_inventory_batch_manage: 'Управление партиями и вскрытием упаковки',
+
+  perm_inventory_quarantine_manage: 'Управление карантином запасов',
+
+  perm_inventory_quarantine_release: 'Выпуск из карантина',
+
+  perm_inventory_recall_manage: 'Управление отзывами партий',
+
+  perm_inventory_recall_close: 'Закрытие отзывов партий',
+
+  perm_inventory_traceability_read: 'Просмотр прослеживаемости запасов',
+
+  perm_inventory_replenishment_manage: 'Управление пополнением запасов',
+
+  perm_inventory_storage_record: 'Фиксация условий хранения',
+
+  perm_inventory_storage_manage: 'Управление отклонениями хранения',
+
+  perm_inventory_adjust_approve: 'Утверждение корректировок и перемещений',
 
   perm_procurement_request: 'Запросить покупку',
 
