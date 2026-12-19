@@ -7,6 +7,7 @@ using DentalLab.Application.Audit;
 using DentalLab.Application.Common;
 using DentalLab.Application.Capa.Ports;
 using DentalLab.Application.Files;
+using DentalLab.Application.Files.Ports;
 using DentalLab.Application.Identity;
 using DentalLab.Application.Identity.Ports;
 using DentalLab.Application.Notifications;
