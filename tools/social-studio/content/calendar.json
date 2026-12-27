@@ -1,7 +1,7 @@
 {
   "version": 1,
   "noteFa": "تقویم تنها جای پست‌هاست. هر پست از حالت idea شروع می‌شود و فقط با تأیید مالک جلو می‌رود. briefFa یک ایدهٔ خام است، نه متن آماده؛ عدد، قیمت، گواهی و آمار در آن نیست.",
-  "updatedAt": "2026-12-27T17:48:04.531Z",
+  "updatedAt": "2026-12-27T18:23:42.059Z",
   "posts": [
     {
       "id": "2026-12-01-case-story",
@@ -6088,7 +6088,7 @@
     },
     {
       "id": "2026-12-30-case-room-019-access",
-      "briefFa": "اتاق پرونده CR-019: کلید کار دست کیست؟ — کاروسل ده‌اسلایدی دربارهٔ حساب‌های مشترک و نقش‌ها؛ پروندهٔ نمایشی با ده شاهد تصویری و قاعدهٔ میز کار.",
+      "briefFa": "اتاق پرونده CR-019: رمز پذیرش دست کی بود؟ — کاروسل ده‌اسلایدی دربارهٔ حساب‌های مشترک و نقش‌ها؛ پروندهٔ نمایشی با ده شاهد تصویری و قاعدهٔ میز کار.",
       "contentType": "product-highlight",
       "targets": [
         "instagram"
@@ -6107,190 +6107,190 @@
         {
           "id": "asset-2026-12-30-case-room-019-access-01",
           "type": "image",
-          "filePath": "content/assets/2026-12/case-room/cr-019-access/fd9e9be1f49b-cr-019-access-01.jpg",
+          "filePath": "content/assets/2026-12/case-room/cr-019-access/f88a128fedf5-cr-019-access-01.jpg",
           "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-019-access/01.jpg",
           "aspect": "4:5",
           "width": 1080,
           "height": 1350,
           "contentType": "image/jpeg",
           "durationSeconds": null,
-          "sha256": "fd9e9be1f49be87bcbbdd7db20fe6da73198ccdb952c01297dc7bec994134e07",
-          "altText": "جلد پروندهٔ ۰۱۹ با تیتر «کلید کار دست کیست؟» و قلاب «یک رمز بین سه نفر می‌چرخید. ترخیصی که روی آن حساب ثبت شد، اسم آدمش را نداشت.» کنار طرح خطی قفل و کلید.",
+          "sha256": "f88a128fedf55ff3b243554c3c81bd93ffc4b67ce1f6afb3a45dae75e69c2cd2",
+          "altText": "جلد پروندهٔ ۰۱۹، دفتر چهارم، بخش دسترسی‌ها و نقش‌ها با تیتر «رمز پذیرش دست کی بود؟» و قلاب «ترخیص روی حساب پذیرش ثبت شد؛ پذیرش می‌گوید آن روز سر کار نبود.» تصویر: قفل خطی باز با سوراخ کلید سرمه‌ای و کلید کنارش. اسلاید ۱ از ۱۰؛ سناریوی نمایشی با داده‌های ساختگی.",
           "notesFa": "اتاق پرونده CR-019 — اسلاید 1 از ۱۰؛ دادهٔ نمایشی و ساختگی."
         },
         {
           "id": "asset-2026-12-30-case-room-019-access-02",
           "type": "image",
-          "filePath": "content/assets/2026-12/case-room/cr-019-access/724dd3c4ba32-cr-019-access-02.jpg",
+          "filePath": "content/assets/2026-12/case-room/cr-019-access/5552600ab72e-cr-019-access-02.jpg",
           "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-019-access/02.jpg",
           "aspect": "4:5",
           "width": 1080,
           "height": 1350,
           "contentType": "image/jpeg",
           "durationSeconds": null,
-          "sha256": "724dd3c4ba3231c012fa07a40122fc64d04307d70fbffec62e48aa953ec14e59",
-          "altText": "صحنهٔ آغازین در اتاق تولید، ساعت ۰۸:۴۰: تکنسین تازه‌کار برای باز کردن فایل طراحی رمز حساب پذیرش را گرفته و روز بعد ترخیص روی همان حساب ثبت شده است.",
+          "sha256": "5552600ab72e366a7d13d6ba85ea56e8d8afd419530a5edff275d4ed01a98f9c",
+          "altText": "صحنهٔ آغازین ساعت ۰۸:۴۰، شروع پرونده · صبح، اتاق تولید: فایل طراحی باید باز می‌شد؛ تکنسین تازه‌کار رمز حساب پذیرش را گرفت. فردا روی همان حساب، ترخیص ثبت شد. گفت‌وگو: تکنسین «گفتند با حساب پذیرش وارد شوم.»؛ مدیر «ترخیص را چه کسی ثبت کرد؟»؛ پذیرش «آن روز من سر کار نبودم.»",
           "notesFa": "اتاق پرونده CR-019 — اسلاید 2 از ۱۰؛ دادهٔ نمایشی و ساختگی."
         },
         {
           "id": "asset-2026-12-30-case-room-019-access-03",
           "type": "image",
-          "filePath": "content/assets/2026-12/case-room/cr-019-access/ddb53222c78a-cr-019-access-03.jpg",
+          "filePath": "content/assets/2026-12/case-room/cr-019-access/ecb6f4f16d66-cr-019-access-03.jpg",
           "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-019-access/03.jpg",
           "aspect": "4:5",
           "width": 1080,
           "height": 1350,
           "contentType": "image/jpeg",
           "durationSeconds": null,
-          "sha256": "ddb53222c78a1a5ea10fe895649e0506960171302a0cc44c58e9f2897e96e8ab",
-          "altText": "سند نمایشی «هر کار با یک حساب، به نام هیچ‌کس» با چهار ردیف: رمز پذیرش بین سه نفر دست‌به‌دست می‌شد، تکنسین جدید با حساب پذیرش وارد شد، ترخیص روی همان حساب ثبت شد و لیست قیمت برای همه باز بود.",
+          "sha256": "ecb6f4f16d66b71326f53f08b3585a13851b260ada5d0e4de724b3ed6687cd42",
+          "altText": "سند ۱ / حساب‌های مشترک، برچسب «بدون امضا»: «هر کار با یک حساب، بدون امضا» (گزارش نمایشی — بدون داده واقعی). ردیف‌ها: حساب پذیرش یعنی رمز بین سه نفر رد و بدل می‌شد؛ تکنسین جدید یعنی با همان حساب وارد شد؛ ثبت ترخیص یعنی روی حساب پذیرش ثبت شد، بدون نام آدم کار؛ لیست قیمت یعنی برای هر کس که وارد می‌شد باز بود. یادداشت‌ها: «سابقهٔ کار نام صاحب تصمیم را گم می‌کند»؛ «هر نقش باید حساب خودش را داشته باشد.»",
           "notesFa": "اتاق پرونده CR-019 — اسلاید 3 از ۱۰؛ دادهٔ نمایشی و ساختگی."
         },
         {
           "id": "asset-2026-12-30-case-room-019-access-04",
           "type": "image",
-          "filePath": "content/assets/2026-12/case-room/cr-019-access/ebdfc72daef2-cr-019-access-04.jpg",
+          "filePath": "content/assets/2026-12/case-room/cr-019-access/4fd874244fd6-cr-019-access-04.jpg",
           "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-019-access/04.jpg",
           "aspect": "4:5",
           "width": 1080,
           "height": 1350,
           "contentType": "image/jpeg",
           "durationSeconds": null,
-          "sha256": "ebdfc72daef26ee35ccbb997809c5bf0fbb6064be5a06494f5b061743034608e",
-          "altText": "مقایسهٔ «حساب مشترک» با «نقش و دسترسی»: ورود با رمز همکار، دیدن قیمت برای همه و ثبت ترخیص با هر حساب باز، در برابر حساب شخصی، نقش‌های مجاز، مجوز کیفیت و محدود شدن پرتال کلینیک.",
+          "sha256": "4fd874244fd6af1465b8ad3674eb4292d1a57237b0109c7503af9720e9a0c35e",
+          "altText": "سند ۲ / دو نوع دسترسی: مقایسهٔ «حساب مشترک» (مشترک) با «نقش و دسترسی» (شخصی)، خواندن از راست به چپ. ورود: رمز همکار در برابر حساب شخصی هر نفر؛ دیدن قیمت: برای همه در برابر فقط نقش‌های مجاز؛ ثبت ترخیص: هر کس که وارد شود در برابر مجوز کیفیت (درخواست quality.inspect، تأیید quality.override)؛ پرتال کلینیک: وارد بخش داخلی می‌شود در برابر فقط امکانات پرتال. هر چهار ردیف ستون حساب مشترک با زمینهٔ صورتی برجسته شده است. نتیجه: «دسترسی مشترک یعنی امضای بی‌نام». وقتی دو نفر یک حساب دارند، سوابق نمی‌گوید تصمیم مال کدام‌شان بود.",
           "notesFa": "اتاق پرونده CR-019 — اسلاید 4 از ۱۰؛ دادهٔ نمایشی و ساختگی."
         },
         {
           "id": "asset-2026-12-30-case-room-019-access-05",
           "type": "image",
-          "filePath": "content/assets/2026-12/case-room/cr-019-access/db1e27b43559-cr-019-access-05.jpg",
+          "filePath": "content/assets/2026-12/case-room/cr-019-access/7cb8fe8a7c09-cr-019-access-05.jpg",
           "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-019-access/05.jpg",
           "aspect": "4:5",
           "width": 1080,
           "height": 1350,
           "contentType": "image/jpeg",
           "durationSeconds": null,
-          "sha256": "db1e27b43559737e2c0feae340f512c0370beab15adbf828ab1e23fe2df685b0",
-          "altText": "زنجیرهٔ اتفاق در چهار گام: رمز مشترک، ورود تکنسین جدید با حساب همکار، ثبت ترخیص با نام نامعلوم و پیگیری این‌که چه کسی چه مجوزی داشته است.",
+          "sha256": "7cb8fe8a7c098169298fde92de11f1ae488239dad03a1244858135446af8da44",
+          "altText": "زنجیرهٔ اتفاق: رمز پذیرش بین سه نفر می‌چرخید؛ ترخیص روی همان حساب ثبت شد و معلوم نیست کدام نفر آن را زد. زنجیره از راست به چپ: ۰۱ رمز پذیرش (بین سه نفر)؛ ۰۲ ورود تکنسین (با حساب پذیرش، بی‌نقش شخصی) — گرهٔ قطع‌شده؛ ۰۳ ثبت ترخیص (روی حساب پذیرش)؛ ۰۴ پیگیری (چه کسی چه مجوزی داشت؟). نقطهٔ شکست: بین نقش تکنسین و حسابی که با آن وارد شد، مرزی نبود. جمع‌بندی: «دسترسی بی‌نام، سابقهٔ کار را بی‌اعتبار می‌کند.»",
           "notesFa": "اتاق پرونده CR-019 — اسلاید 5 از ۱۰؛ دادهٔ نمایشی و ساختگی."
         },
         {
           "id": "asset-2026-12-30-case-room-019-access-06",
           "type": "image",
-          "filePath": "content/assets/2026-12/case-room/cr-019-access/02079d7f4040-cr-019-access-06.jpg",
+          "filePath": "content/assets/2026-12/case-room/cr-019-access/376e1caf3ba2-cr-019-access-06.jpg",
           "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-019-access/06.jpg",
           "aspect": "4:5",
           "width": 1080,
           "height": 1350,
           "contentType": "image/jpeg",
           "durationSeconds": null,
-          "sha256": "02079d7f4040e2075a661cbce5ffb3857d4f280fd884bb6fe0e3c06f5d10725c",
-          "altText": "اسلاید هزینه با تیتر درشت «حساب مشترک»: ثبت تصمیم اشتباه به نام آدم اشتباه، صرف وقت برای پی‌بردن به تغییرها و خارج شدن دسترسی مالی و ترخیص از کنترل.",
+          "sha256": "376e1caf3ba2b0192762241fe3eaf24f4adda7a1841994fe736bb5e1faf4967d",
+          "altText": "پوستر هزینهٔ واقعی با واژهٔ بزرگ «بی‌نامی»: با یک حساب مشترک، ترخیص و قیمت برای هر کس که با آن حساب وارد شود باز است. سه اثر: تصمیم اشتباه به نام آدم اشتباه ثبت شد؛ تیم وقت گذاشت تا بفهمد چه چیزی عوض شده؛ ترخیص و قیمت دست هر کس با آن حساب. برچسب: «حساب مشترک، پاسخ‌گویی را بی‌نام می‌کند».",
           "notesFa": "اتاق پرونده CR-019 — اسلاید 6 از ۱۰؛ دادهٔ نمایشی و ساختگی."
         },
         {
           "id": "asset-2026-12-30-case-room-019-access-07",
           "type": "image",
-          "filePath": "content/assets/2026-12/case-room/cr-019-access/017a68e4bacf-cr-019-access-07.jpg",
+          "filePath": "content/assets/2026-12/case-room/cr-019-access/72fbeed463f7-cr-019-access-07.jpg",
           "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-019-access/07.jpg",
           "aspect": "4:5",
           "width": 1080,
           "height": 1350,
           "contentType": "image/jpeg",
           "durationSeconds": null,
-          "sha256": "017a68e4bacfe8fa5e4ca567df72946d56084394d2c33945bf4e60bf4f13e2b2",
-          "altText": "قاعدهٔ اتاق پرونده: هر نقش فقط کلید کار خودش را دارد — حساب شخصی، کمترین دسترسی، تفکیک مجوز ترخیص از مالی و محدود بودن حساب کلینیک به پرتال.",
+          "sha256": "72fbeed463f74538608f38b2d896a835f2f2e38791c7ce4ba2053d6182a94153",
+          "altText": "قاعدهٔ اتاق پرونده: «هر نفر حساب خودش را دارد؛ ترخیص امضای خودش را می‌خواهد.» چهار قدم: ۰۱ حساب شخصی — تکنسین تازه‌کار با حساب خودش وارد شود، نه با رمز پذیرش؛ ۰۲ لیست قیمت — دیدن لیست قیمت برای نقشی که با قیمت کار ندارد، بسته بماند؛ ۰۳ تفکیک ترخیص — ترخیص و تصمیم مالی، هر کدام مجوز جداگانه دارند؛ ۰۴ پرتال کلینیک — حساب کلینیک فقط امکانات پرتال خودش را ببیند، نه یادداشت‌های داخلی و لیست قیمت. این اسلاید را نگه دار.",
           "notesFa": "اتاق پرونده CR-019 — اسلاید 7 از ۱۰؛ دادهٔ نمایشی و ساختگی."
         },
         {
           "id": "asset-2026-12-30-case-room-019-access-08",
           "type": "image",
-          "filePath": "content/assets/2026-12/case-room/cr-019-access/9516c83911ac-cr-019-access-08.jpg",
+          "filePath": "content/assets/2026-12/case-room/cr-019-access/572c056f33c8-cr-019-access-08.jpg",
           "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-019-access/08.jpg",
           "aspect": "4:5",
           "width": 1080,
           "height": 1350,
           "contentType": "image/jpeg",
           "durationSeconds": null,
-          "sha256": "9516c83911ac04188476d420cb4a415d75ea0218a1604d1036a6d6eb8355a144",
-          "altText": "اسلاید «در Morvariz»: مدیر برای تکنسین جدید نقش می‌سازد، تکنسین با حساب خودش وارد می‌شود، ترخیص فقط برای نقش دارای مجوز کیفیت باز است و حساب پرتال به بخش‌های داخلی لابراتوار دسترسی ندارد.",
+          "sha256": "572c056f33c8ca4313a4ad12371b61857cbed1f38f00ab9032f9265784148f09",
+          "altText": "در Morvariz هر نقش دسترسی‌های مشخص خودش را دارد؛ ترخیص، مالی و پرتال کلینیک از هم جدا هستند. خط زمانی: ۰۹:۱۰ مدیر «برای تکنسین جدید نقش ساخت: دیدن پرونده (cases.read) و کارهای تولید (production.assign)» (نقش)؛ ۰۹:۱۸ تکنسین «با حساب خودش وارد شد و بخش‌های خارج از نقشش را ندید» (دسترسی)؛ ۰۹:۲۵ کیفیت «درخواست ترخیص با quality.inspect ثبت شد؛ تأیید با quality.override» (ترخیص)؛ ۰۹:۳۰ کلینیک «حساب کلینیک فقط به پرتال خودش دسترسی دارد، نه به بخش‌های داخلی لابراتوار» (پرتال). هر تصمیم به حساب ثبت‌کننده‌اش گره می‌خورد، نه به رمزی که دست‌به‌دست می‌چرخد.",
           "notesFa": "اتاق پرونده CR-019 — اسلاید 8 از ۱۰؛ دادهٔ نمایشی و ساختگی."
         },
         {
           "id": "asset-2026-12-30-case-room-019-access-09",
           "type": "image",
-          "filePath": "content/assets/2026-12/case-room/cr-019-access/8514573ba8b6-cr-019-access-09.jpg",
+          "filePath": "content/assets/2026-12/case-room/cr-019-access/33194ffd02ec-cr-019-access-09.jpg",
           "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-019-access/09.jpg",
           "aspect": "4:5",
           "width": 1080,
           "height": 1350,
           "contentType": "image/jpeg",
           "durationSeconds": null,
-          "sha256": "8514573ba8b6843b9eee08b9c26a0198a7d128c0cf742d0015884caf99fd1b5f",
-          "altText": "کارت میز: چهار خط برای بررسی پیش از دادن دسترسی — حساب شخصی، تطابق نقش با کار واقعی، جدایی دسترسی ترخیص و مالی از تولید و محدود بودن حساب کلینیک به پرتال.",
+          "sha256": "33194ffd02ece4611512792bb8b158294edafed946f9974d9bbf19c275e92ce0",
+          "altText": "کارت میز · ببر و بچسبان: «قبل از ساختن حساب جدید، این چهار خط را چک کن.» چهار مربع خالی: برای این نفر حساب جدا ساختم، نه رمز همکار؛ نقشش فقط بخش‌های لازم کارش را باز می‌کند؛ نه لیست قیمت، نه مالی؛ ترخیص فقط با مجوز کیفیت؛ مالی از تولید جداست؛ حساب کلینیک فقط به پرتال راه دارد، نه به بخش‌های داخلی. اگر خطی تیک نخورد، دسترسی را نده؛ اول نقش را درست کن.",
           "notesFa": "اتاق پرونده CR-019 — اسلاید 9 از ۱۰؛ دادهٔ نمایشی و ساختگی."
         },
         {
           "id": "asset-2026-12-30-case-room-019-access-10",
           "type": "image",
-          "filePath": "content/assets/2026-12/case-room/cr-019-access/9df469e36f9b-cr-019-access-10.jpg",
+          "filePath": "content/assets/2026-12/case-room/cr-019-access/fd44a9e5c3b7-cr-019-access-10.jpg",
           "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-019-access/10.jpg",
           "aspect": "4:5",
           "width": 1080,
           "height": 1350,
           "contentType": "image/jpeg",
           "durationSeconds": null,
-          "sha256": "9df469e36f9b7a32eb795b5028dac5102c4643e61a952c5b83e3142fac1f7622",
-          "altText": "اسلاید پایانی با جملهٔ «رمز مشترک کار را جلو نمی‌برد؛ فقط صاحبش را پنهان می‌کند» و دعوت به فرستادن این کارت برای مدیر لابراتوار.",
+          "sha256": "fd44a9e5c3b72f950504c160966f978ca9c8912a202640d75b91fc5903e4a32a",
+          "altText": "پایان پرونده: «وقتی ترخیص را حساب پذیرش می‌زند، هیچ‌کس امضا نکرده است.» دعوت: «اسلاید ۹ را به مدیر لابراتوار نشان بده.» قسمت بعد: «پرونده‌های تازه از دفتر چهارم».",
           "notesFa": "اتاق پرونده CR-019 — اسلاید 10 از ۱۰؛ دادهٔ نمایشی و ساختگی."
         }
       ],
       "texts": {
         "fa": {
-          "text": "تکنسین تازه‌کار برای باز کردن فایل طراحی، رمز حساب پذیرش را گرفت. همان حساب فردا برای ثبت ترخیص یک کار استفاده شد و اسم صاحب تصمیم معلوم نبود.\n\nمشکل فقط یک رمز مشترک نبود. وقتی نقش‌ها روشن نباشند، دیدن لیست قیمت، ثبت ترخیص و تغییر عددهای مالی برای هر کسی که با آن حساب وارد شود باز است. بعد هم تیم باید دنبال این بگردد که تغییر از کجا آمده.\n\nهر نفر باید حساب خودش را داشته باشد و نقشش فقط همان بخش‌هایی را ببیند که برای کارش لازم است. ترخیص و تصمیم‌های مالی مجوز جدا دارند و حساب کلینیک هم فقط به پرتال می‌رسد، نه به بخش‌های داخلی لابراتوار.\n\nاین پرونده نمایشی است و داده‌هایش ساختگی‌اند.\n\nاین را برای مدیر لابراتوار بفرست تا قبل از فصل شلوغی، یک بار نقش‌ها را مرور کند.",
+          "text": "ترخیص روی حساب پذیرش ثبت شد؛ پذیرش می‌گوید آن روز سر کار نبود.\n\nهر دسترسی که به آن حساب داده شده باشد، از دیدن لیست قیمت تا ثبت درخواست یا تأیید ترخیص و ویرایش عددهای مالی، برای هر کسی که با همان حساب وارد شود باز است. بعد هم تیم باید دنبال این بگردد که تغییر از کجا آمده.\n\nبرای شروع، یک کار تمام‌شده را باز کن و ببین ترخیص با کدام حساب ثبت شده. هر نفر باید حساب خودش را داشته باشد و نقشش فقط بخش‌هایی را باز کند که کارش لازم دارد. ترخیص و تصمیم‌های مالی مجوز جداگانه دارند و حساب کلینیک فقط به پرتال خودش دسترسی دارد، نه به بخش‌های داخلی لابراتوار.\n\nاین پرونده نمایشی است و داده‌هایش ساختگی‌اند.\n\nاسلاید ۹ را به مدیر لابراتوار نشان بده؛ چهار خطی که قبل از ساختن حساب تکنسین تازه‌کار یا کاربر کلینیک جدید باید تیک بخورد.",
           "hashtags": [
             "#Morvariz",
             "#اتاق_پرونده",
-            "#دسترسی_و_نقش"
+            "#مدیریت_لابراتوار"
           ],
-          "altText": "کاروسل ده‌اسلایدی «اتاق پرونده»، پروندهٔ ۰۱۹: کلید کار دست کیست؟ پروندهٔ نمایشی دربارهٔ خطر حساب‌های مشترک و نقش‌هایی که هر بخش را جدا می‌کنند."
+          "altText": "کاروسل ده‌اسلایدی «اتاق پرونده»، پروندهٔ ۰۱۹: «رمز پذیرش دست کی بود؟» ترخیص روی حساب پذیرش ثبت شد؛ پذیرش می‌گوید آن روز سر کار نبود. پروندهٔ نمایشی دربارهٔ حساب‌های مشترک و نقش‌هایی که هر بخش را جدا می‌کنند."
         },
         "en": {
-          "text": "A new technician needed the design file, so a colleague handed over the reception login. The next day that same account recorded a release decision for a job, and nobody could tell who had actually approved it.\n\nShared logins do more than blur names. If roles are not set up, pricing lists, release decisions and finance fields stay open to anyone who can sign in. When something looks wrong later, the team has to reconstruct who changed what.\n\nEach person needs their own login, with a role that opens only the sections their work requires. Release decisions and finance actions have their own permissions, and a clinic account stays inside the portal rather than the lab's internal workspace.\n\nThis is a demonstration case, and the details shown are fictional.\n\nSend this to the lab manager so the team can review its roles before the next busy stretch.",
+          "text": "The release was recorded on the reception login. Reception says: “I wasn’t at work that day.”\n\nEvery permission attached to that account (viewing the price list, requesting or approving a release, editing financial figures) passes with the password to anyone who signs in with it. Later, the team has to trace where a change came from.\n\nFor a start, open a finished job and check which login recorded its release. Each person needs their own account, with a role that opens only the sections their work requires. Release decisions and financial decisions each carry their own permission, and a clinic account can reach only its own clinic’s portal, not the lab’s internal sections.\n\nThis is a demonstration case, and the details shown are fictional.\n\nShow slide 9 to the lab manager: four lines to tick before creating an account for a new technician or a clinic user.",
           "hashtags": [
             "#Morvariz",
             "#CaseRoom",
             "#DentalLab"
           ],
-          "altText": "Ten-slide Case Room dossier (case CR-019) about shared logins and role-based access in a dental lab; a synthetic demo case with ten visual exhibits."
+          "altText": "Ten-slide Case Room carousel, case CR-019: “Whose hands was the reception password in?” A demo case about shared logins and the roles that keep each area separate."
         },
         "ar": {
-          "text": "احتاج فني جديد إلى فتح ملف التصميم، فأعطاه زميله بيانات دخول الاستقبال. في اليوم التالي سُجّل قرار إفراج على العمل من الحساب نفسه، ولم يعد واضحًا من صاحب القرار فعلًا.\n\nالمشكلة لا تتوقف عند كلمة مرور مشتركة. عندما تكون الأدوار غير محددة تبقى قائمة الأسعار وقرارات الإفراج والحقول المالية مفتوحة لكل من يدخل بذلك الحساب، وعند البحث عن سبب الخطأ يضطر الفريق إلى التخمين.\n\nلكل شخص حسابه الخاص، ودوره يفتح فقط الأقسام التي يحتاجها عمله. لقرار الإفراج والقرارات المالية صلاحيات مستقلة، وحساب العيادة يبقى داخل البوابة ولا يصل إلى مساحة العمل الداخلية للمختبر.\n\nهذا ملف حالة تجريبي، وبياناته افتراضية ولا تتضمن بيانات حقيقية لمريض أو عيادة.\n\nأرسل هذا المنشور إلى مدير المختبر ليراجع الأدوار مع فريقه قبل موسم الضغط.",
+          "text": "سُجّل قرار الإفراج على حساب الاستقبال؛ وتقول موظفة الاستقبال إنها لم تكن في العمل ذلك اليوم.\n\nكل صلاحية ممنوحة لذلك الحساب، من الاطلاع على قائمة الأسعار إلى طلب الإفراج أو اعتماده وتعديل الأرقام المالية، تنتقل مع كلمة المرور إلى كل من يدخل به. وبعد ذلك يضطر الفريق إلى تتبع مصدر التغيير.\n\nلتبدأ، افتح عملًا منتهيًا وانظر بأي حساب سُجّل إفراجه. يجب أن يكون لكل شخص حسابه الخاص، ودوره لا يفتح إلا الأقسام التي يحتاجها عمله. ولكل من قرار الإفراج والقرارات المالية صلاحياته المستقلة، وحساب العيادة لا يتجاوز بوابتها إلى الأقسام الداخلية للمختبر.\n\nهذا ملف حالة تجريبي، وبياناته افتراضية ولا تتضمن بيانات حقيقية لمريض أو عيادة.\n\nاعرض الشريحة ٩ على مدير المختبر؛ أربع نقاط تُراجع قبل إنشاء حساب لفني جديد أو مستخدم عيادة.",
           "hashtags": [
             "#Morvariz",
             "#DentalLab",
-            "#صلاحيات_الوصول"
+            "#إدارة_المختبر"
           ],
-          "altText": "عرض من عشر شرائح لـ«اتاق پرونده» (CR-019) عن الحسابات المشتركة وتحديد الأدوار في المختبر؛ حالة تجريبية بعشرة شواهد بصرية."
+          "altText": "عرض من عشر شرائح من «غرفة ملفات الحالة» (CR-019): «رمز حساب الاستقبال كان بيد من؟» ملف تجريبي عن خطر الحسابات المشتركة والأدوار التي تفصل كل قسم."
         },
         "de": {
-          "text": "Ein neuer Techniker brauchte die Designdatei und bekam kurzerhand die Zugangsdaten der Annahme. Am nächsten Tag wurde über dasselbe Konto eine Freigabe für einen Auftrag gebucht, und niemand konnte mehr sagen, wer sie tatsächlich erteilt hatte.\n\nGemeinsame Zugänge verwischen mehr als nur Namen. Solange Rollen fehlen, stehen Preislisten, Freigabeentscheidungen und Finanzfelder jedem offen, der sich mit diesem Konto anmeldet. Bei einer Rückfrage muss das Team erst rekonstruieren, wer was geändert hat.\n\nJede Person braucht ihr eigenes Konto und eine Rolle, die nur die Bereiche öffnet, die ihre Arbeit verlangt. Freigabe und Finanzentscheidungen haben eigene Berechtigungen; ein Klinikzugang bleibt im Portal und kommt nicht in den internen Laborbereich.\n\nDieser Fall ist eine Demonstration; Personen und Angaben sind frei erfunden.\n\nLeiten Sie den Beitrag an die Laborleitung weiter, damit sie die Rollen vor dem nächsten arbeitsreichen Zeitraum durchgeht.",
+          "text": "Die Freigabe wurde über das Annahmekonto erfasst. Die Annahme sagt: „An diesem Tag war ich nicht im Labor.“\n\nJede Berechtigung, die an diesem Konto hängt (Preisliste einsehen, eine Freigabe beantragen oder erteilen, Finanzzahlen ändern), wandert mit dem Passwort zu allen, die sich mit diesem Konto anmelden. Später muss das Team erst nachvollziehen, woher eine Änderung kam.\n\nÖffnen Sie zum Einstieg einen abgeschlossenen Auftrag und prüfen Sie, über welches Konto seine Freigabe erfasst wurde. Jede Person braucht ihr eigenes Konto und eine Rolle, die nur die Bereiche öffnet, die ihre Arbeit erfordert. Freigaben und Finanzentscheidungen haben jeweils eigene Berechtigungen; ein Klinikkonto erreicht nur das Portal seiner eigenen Klinik, nicht die internen Laborbereiche.\n\nDies ist ein Demo-Fall; Personen und Angaben sind frei erfunden.\n\nZeigen Sie Folie 9 der Laborleitung: vier Zeilen zum Abhaken, bevor ein Konto für eine neue Technikerin oder einen neuen Kliniknutzer entsteht.",
           "hashtags": [
             "#Morvariz",
             "#DentalLab",
-            "#Zugriffsrechte"
+            "#Laborleitung"
           ],
-          "altText": "Zehnteiliges Case-Room-Dossier (CR-019) über geteilte Zugänge und Rollenrechte im Dentallabor; ein synthetischer Demofall mit zehn visuellen Belegen."
+          "altText": "Zehnteiliges Case-Room-Dossier (CR-019): „Wer hatte das Passwort der Annahme?“ Ein Demo-Fall über gemeinsam genutzte Konten und Rollen, die jeden Bereich trennen."
         }
       },
       "disclaimers": {
         "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
-        "en": "This carousel uses synthetic demo data and contains no real patient information.",
-        "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
-        "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+        "en": "This carousel uses fictional demo data and contains no real patient information.",
+        "ar": "أُعدّت هذه الشرائح ببيانات تجريبية ولا تتضمن أي معلومات حقيقية عن المرضى.",
+        "de": "Dieses Karussell beruht auf Demodaten und enthält keine echten Patientendaten."
       },
-      "createdAt": "2026-12-27T17:47:52.615Z",
-      "updatedAt": "2026-12-27T17:48:04.531Z",
+      "createdAt": "2026-12-27T18:23:27.453Z",
+      "updatedAt": "2026-12-27T18:23:42.059Z",
       "history": [],
       "approval": null,
       "payload": {
@@ -6300,11 +6300,11 @@
           {
             "platformId": "instagram",
             "locale": "fa",
-            "text": "تکنسین تازه‌کار برای باز کردن فایل طراحی، رمز حساب پذیرش را گرفت. همان حساب فردا برای ثبت ترخیص یک کار استفاده شد و اسم صاحب تصمیم معلوم نبود.\n\nمشکل فقط یک رمز مشترک نبود. وقتی نقش‌ها روشن نباشند، دیدن لیست قیمت، ثبت ترخیص و تغییر عددهای مالی برای هر کسی که با آن حساب وارد شود باز است. بعد هم تیم باید دنبال این بگردد که تغییر از کجا آمده.\n\nهر نفر باید حساب خودش را داشته باشد و نقشش فقط همان بخش‌هایی را ببیند که برای کارش لازم است. ترخیص و تصمیم‌های مالی مجوز جدا دارند و حساب کلینیک هم فقط به پرتال می‌رسد، نه به بخش‌های داخلی لابراتوار.\n\nاین پرونده نمایشی است و داده‌هایش ساختگی‌اند.\n\nاین را برای مدیر لابراتوار بفرست تا قبل از فصل شلوغی، یک بار نقش‌ها را مرور کند.",
+            "text": "ترخیص روی حساب پذیرش ثبت شد؛ پذیرش می‌گوید آن روز سر کار نبود.\n\nهر دسترسی که به آن حساب داده شده باشد، از دیدن لیست قیمت تا ثبت درخواست یا تأیید ترخیص و ویرایش عددهای مالی، برای هر کسی که با همان حساب وارد شود باز است. بعد هم تیم باید دنبال این بگردد که تغییر از کجا آمده.\n\nبرای شروع، یک کار تمام‌شده را باز کن و ببین ترخیص با کدام حساب ثبت شده. هر نفر باید حساب خودش را داشته باشد و نقشش فقط بخش‌هایی را باز کند که کارش لازم دارد. ترخیص و تصمیم‌های مالی مجوز جداگانه دارند و حساب کلینیک فقط به پرتال خودش دسترسی دارد، نه به بخش‌های داخلی لابراتوار.\n\nاین پرونده نمایشی است و داده‌هایش ساختگی‌اند.\n\nاسلاید ۹ را به مدیر لابراتوار نشان بده؛ چهار خطی که قبل از ساختن حساب تکنسین تازه‌کار یا کاربر کلینیک جدید باید تیک بخورد.",
             "hashtags": [
               "#Morvariz",
               "#اتاق_پرونده",
-              "#دسترسی_و_نقش"
+              "#مدیریت_لابراتوار"
             ],
             "link": null,
             "firstComment": null,
@@ -6312,102 +6312,102 @@
               {
                 "index": 0,
                 "role": "image",
-                "sha256": "fd9e9be1f49be87bcbbdd7db20fe6da73198ccdb952c01297dc7bec994134e07",
+                "sha256": "f88a128fedf55ff3b243554c3c81bd93ffc4b67ce1f6afb3a45dae75e69c2cd2",
                 "mime": "image/jpeg",
                 "width": 1080,
                 "height": 1350,
                 "durationMs": null,
-                "alt": "جلد پروندهٔ ۰۱۹ با تیتر «کلید کار دست کیست؟» و قلاب «یک رمز بین سه نفر می‌چرخید. ترخیصی که روی آن حساب ثبت شد، اسم آدمش را نداشت.» کنار طرح خطی قفل و کلید."
+                "alt": "جلد پروندهٔ ۰۱۹، دفتر چهارم، بخش دسترسی‌ها و نقش‌ها با تیتر «رمز پذیرش دست کی بود؟» و قلاب «ترخیص روی حساب پذیرش ثبت شد؛ پذیرش می‌گوید آن روز سر کار نبود.» تصویر: قفل خطی باز با سوراخ کلید سرمه‌ای و کلید کنارش. اسلاید ۱ از ۱۰؛ سناریوی نمایشی با داده‌های ساختگی."
               },
               {
                 "index": 1,
                 "role": "image",
-                "sha256": "724dd3c4ba3231c012fa07a40122fc64d04307d70fbffec62e48aa953ec14e59",
+                "sha256": "5552600ab72e366a7d13d6ba85ea56e8d8afd419530a5edff275d4ed01a98f9c",
                 "mime": "image/jpeg",
                 "width": 1080,
                 "height": 1350,
                 "durationMs": null,
-                "alt": "صحنهٔ آغازین در اتاق تولید، ساعت ۰۸:۴۰: تکنسین تازه‌کار برای باز کردن فایل طراحی رمز حساب پذیرش را گرفته و روز بعد ترخیص روی همان حساب ثبت شده است."
+                "alt": "صحنهٔ آغازین ساعت ۰۸:۴۰، شروع پرونده · صبح، اتاق تولید: فایل طراحی باید باز می‌شد؛ تکنسین تازه‌کار رمز حساب پذیرش را گرفت. فردا روی همان حساب، ترخیص ثبت شد. گفت‌وگو: تکنسین «گفتند با حساب پذیرش وارد شوم.»؛ مدیر «ترخیص را چه کسی ثبت کرد؟»؛ پذیرش «آن روز من سر کار نبودم.»"
               },
               {
                 "index": 2,
                 "role": "image",
-                "sha256": "ddb53222c78a1a5ea10fe895649e0506960171302a0cc44c58e9f2897e96e8ab",
+                "sha256": "ecb6f4f16d66b71326f53f08b3585a13851b260ada5d0e4de724b3ed6687cd42",
                 "mime": "image/jpeg",
                 "width": 1080,
                 "height": 1350,
                 "durationMs": null,
-                "alt": "سند نمایشی «هر کار با یک حساب، به نام هیچ‌کس» با چهار ردیف: رمز پذیرش بین سه نفر دست‌به‌دست می‌شد، تکنسین جدید با حساب پذیرش وارد شد، ترخیص روی همان حساب ثبت شد و لیست قیمت برای همه باز بود."
+                "alt": "سند ۱ / حساب‌های مشترک، برچسب «بدون امضا»: «هر کار با یک حساب، بدون امضا» (گزارش نمایشی — بدون داده واقعی). ردیف‌ها: حساب پذیرش یعنی رمز بین سه نفر رد و بدل می‌شد؛ تکنسین جدید یعنی با همان حساب وارد شد؛ ثبت ترخیص یعنی روی حساب پذیرش ثبت شد، بدون نام آدم کار؛ لیست قیمت یعنی برای هر کس که وارد می‌شد باز بود. یادداشت‌ها: «سابقهٔ کار نام صاحب تصمیم را گم می‌کند»؛ «هر نقش باید حساب خودش را داشته باشد.»"
               },
               {
                 "index": 3,
                 "role": "image",
-                "sha256": "ebdfc72daef26ee35ccbb997809c5bf0fbb6064be5a06494f5b061743034608e",
+                "sha256": "4fd874244fd6af1465b8ad3674eb4292d1a57237b0109c7503af9720e9a0c35e",
                 "mime": "image/jpeg",
                 "width": 1080,
                 "height": 1350,
                 "durationMs": null,
-                "alt": "مقایسهٔ «حساب مشترک» با «نقش و دسترسی»: ورود با رمز همکار، دیدن قیمت برای همه و ثبت ترخیص با هر حساب باز، در برابر حساب شخصی، نقش‌های مجاز، مجوز کیفیت و محدود شدن پرتال کلینیک."
+                "alt": "سند ۲ / دو نوع دسترسی: مقایسهٔ «حساب مشترک» (مشترک) با «نقش و دسترسی» (شخصی)، خواندن از راست به چپ. ورود: رمز همکار در برابر حساب شخصی هر نفر؛ دیدن قیمت: برای همه در برابر فقط نقش‌های مجاز؛ ثبت ترخیص: هر کس که وارد شود در برابر مجوز کیفیت (درخواست quality.inspect، تأیید quality.override)؛ پرتال کلینیک: وارد بخش داخلی می‌شود در برابر فقط امکانات پرتال. هر چهار ردیف ستون حساب مشترک با زمینهٔ صورتی برجسته شده است. نتیجه: «دسترسی مشترک یعنی امضای بی‌نام». وقتی دو نفر یک حساب دارند، سوابق نمی‌گوید تصمیم مال کدام‌شان بود."
               },
               {
                 "index": 4,
                 "role": "image",
-                "sha256": "db1e27b43559737e2c0feae340f512c0370beab15adbf828ab1e23fe2df685b0",
+                "sha256": "7cb8fe8a7c098169298fde92de11f1ae488239dad03a1244858135446af8da44",
                 "mime": "image/jpeg",
                 "width": 1080,
                 "height": 1350,
                 "durationMs": null,
-                "alt": "زنجیرهٔ اتفاق در چهار گام: رمز مشترک، ورود تکنسین جدید با حساب همکار، ثبت ترخیص با نام نامعلوم و پیگیری این‌که چه کسی چه مجوزی داشته است."
+                "alt": "زنجیرهٔ اتفاق: رمز پذیرش بین سه نفر می‌چرخید؛ ترخیص روی همان حساب ثبت شد و معلوم نیست کدام نفر آن را زد. زنجیره از راست به چپ: ۰۱ رمز پذیرش (بین سه نفر)؛ ۰۲ ورود تکنسین (با حساب پذیرش، بی‌نقش شخصی) — گرهٔ قطع‌شده؛ ۰۳ ثبت ترخیص (روی حساب پذیرش)؛ ۰۴ پیگیری (چه کسی چه مجوزی داشت؟). نقطهٔ شکست: بین نقش تکنسین و حسابی که با آن وارد شد، مرزی نبود. جمع‌بندی: «دسترسی بی‌نام، سابقهٔ کار را بی‌اعتبار می‌کند.»"
               },
               {
                 "index": 5,
                 "role": "image",
-                "sha256": "02079d7f4040e2075a661cbce5ffb3857d4f280fd884bb6fe0e3c06f5d10725c",
+                "sha256": "376e1caf3ba2b0192762241fe3eaf24f4adda7a1841994fe736bb5e1faf4967d",
                 "mime": "image/jpeg",
                 "width": 1080,
                 "height": 1350,
                 "durationMs": null,
-                "alt": "اسلاید هزینه با تیتر درشت «حساب مشترک»: ثبت تصمیم اشتباه به نام آدم اشتباه، صرف وقت برای پی‌بردن به تغییرها و خارج شدن دسترسی مالی و ترخیص از کنترل."
+                "alt": "پوستر هزینهٔ واقعی با واژهٔ بزرگ «بی‌نامی»: با یک حساب مشترک، ترخیص و قیمت برای هر کس که با آن حساب وارد شود باز است. سه اثر: تصمیم اشتباه به نام آدم اشتباه ثبت شد؛ تیم وقت گذاشت تا بفهمد چه چیزی عوض شده؛ ترخیص و قیمت دست هر کس با آن حساب. برچسب: «حساب مشترک، پاسخ‌گویی را بی‌نام می‌کند»."
               },
               {
                 "index": 6,
                 "role": "image",
-                "sha256": "017a68e4bacfe8fa5e4ca567df72946d56084394d2c33945bf4e60bf4f13e2b2",
+                "sha256": "72fbeed463f74538608f38b2d896a835f2f2e38791c7ce4ba2053d6182a94153",
                 "mime": "image/jpeg",
                 "width": 1080,
                 "height": 1350,
                 "durationMs": null,
-                "alt": "قاعدهٔ اتاق پرونده: هر نقش فقط کلید کار خودش را دارد — حساب شخصی، کمترین دسترسی، تفکیک مجوز ترخیص از مالی و محدود بودن حساب کلینیک به پرتال."
+                "alt": "قاعدهٔ اتاق پرونده: «هر نفر حساب خودش را دارد؛ ترخیص امضای خودش را می‌خواهد.» چهار قدم: ۰۱ حساب شخصی — تکنسین تازه‌کار با حساب خودش وارد شود، نه با رمز پذیرش؛ ۰۲ لیست قیمت — دیدن لیست قیمت برای نقشی که با قیمت کار ندارد، بسته بماند؛ ۰۳ تفکیک ترخیص — ترخیص و تصمیم مالی، هر کدام مجوز جداگانه دارند؛ ۰۴ پرتال کلینیک — حساب کلینیک فقط امکانات پرتال خودش را ببیند، نه یادداشت‌های داخلی و لیست قیمت. این اسلاید را نگه دار."
               },
               {
                 "index": 7,
                 "role": "image",
-                "sha256": "9516c83911ac04188476d420cb4a415d75ea0218a1604d1036a6d6eb8355a144",
+                "sha256": "572c056f33c8ca4313a4ad12371b61857cbed1f38f00ab9032f9265784148f09",
                 "mime": "image/jpeg",
                 "width": 1080,
                 "height": 1350,
                 "durationMs": null,
-                "alt": "اسلاید «در Morvariz»: مدیر برای تکنسین جدید نقش می‌سازد، تکنسین با حساب خودش وارد می‌شود، ترخیص فقط برای نقش دارای مجوز کیفیت باز است و حساب پرتال به بخش‌های داخلی لابراتوار دسترسی ندارد."
+                "alt": "در Morvariz هر نقش دسترسی‌های مشخص خودش را دارد؛ ترخیص، مالی و پرتال کلینیک از هم جدا هستند. خط زمانی: ۰۹:۱۰ مدیر «برای تکنسین جدید نقش ساخت: دیدن پرونده (cases.read) و کارهای تولید (production.assign)» (نقش)؛ ۰۹:۱۸ تکنسین «با حساب خودش وارد شد و بخش‌های خارج از نقشش را ندید» (دسترسی)؛ ۰۹:۲۵ کیفیت «درخواست ترخیص با quality.inspect ثبت شد؛ تأیید با quality.override» (ترخیص)؛ ۰۹:۳۰ کلینیک «حساب کلینیک فقط به پرتال خودش دسترسی دارد، نه به بخش‌های داخلی لابراتوار» (پرتال). هر تصمیم به حساب ثبت‌کننده‌اش گره می‌خورد، نه به رمزی که دست‌به‌دست می‌چرخد."
               },
               {
                 "index": 8,
                 "role": "image",
-                "sha256": "8514573ba8b6843b9eee08b9c26a0198a7d128c0cf742d0015884caf99fd1b5f",
+                "sha256": "33194ffd02ece4611512792bb8b158294edafed946f9974d9bbf19c275e92ce0",
                 "mime": "image/jpeg",
                 "width": 1080,
                 "height": 1350,
                 "durationMs": null,
-                "alt": "کارت میز: چهار خط برای بررسی پیش از دادن دسترسی — حساب شخصی، تطابق نقش با کار واقعی، جدایی دسترسی ترخیص و مالی از تولید و محدود بودن حساب کلینیک به پرتال."
+                "alt": "کارت میز · ببر و بچسبان: «قبل از ساختن حساب جدید، این چهار خط را چک کن.» چهار مربع خالی: برای این نفر حساب جدا ساختم، نه رمز همکار؛ نقشش فقط بخش‌های لازم کارش را باز می‌کند؛ نه لیست قیمت، نه مالی؛ ترخیص فقط با مجوز کیفیت؛ مالی از تولید جداست؛ حساب کلینیک فقط به پرتال راه دارد، نه به بخش‌های داخلی. اگر خطی تیک نخورد، دسترسی را نده؛ اول نقش را درست کن."
               },
               {
                 "index": 9,
                 "role": "image",
-                "sha256": "9df469e36f9b7a32eb795b5028dac5102c4643e61a952c5b83e3142fac1f7622",
+                "sha256": "fd44a9e5c3b72f950504c160966f978ca9c8912a202640d75b91fc5903e4a32a",
                 "mime": "image/jpeg",
                 "width": 1080,
                 "height": 1350,
                 "durationMs": null,
-                "alt": "اسلاید پایانی با جملهٔ «رمز مشترک کار را جلو نمی‌برد؛ فقط صاحبش را پنهان می‌کند» و دعوت به فرستادن این کارت برای مدیر لابراتوار."
+                "alt": "پایان پرونده: «وقتی ترخیص را حساب پذیرش می‌زند، هیچ‌کس امضا نکرده است.» دعوت: «اسلاید ۹ را به مدیر لابراتوار نشان بده.» قسمت بعد: «پرونده‌های تازه از دفتر چهارم»."
               }
             ],
             "accountIdentity": "Morvariz"

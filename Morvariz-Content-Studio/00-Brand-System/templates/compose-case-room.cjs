@@ -558,17 +558,15 @@ const motif = {
     </g>`,
   access: () => `
     <g stroke-linecap="round" stroke-linejoin="round">
-      <path d="M196 292 V212 Q196 104 300 104 Q404 104 404 212 V292" fill="none" stroke="currentColor" stroke-width="7"/>
-      <rect x="152" y="280" width="296" height="232" rx="14" fill="var(--bg)" stroke="currentColor" stroke-width="7"/>
-      <circle cx="300" cy="372" r="30" fill="none" stroke="var(--acc)" stroke-width="7"/>
-      <path d="M300 402 V474" stroke="var(--acc)" stroke-width="8"/>
-      <path d="M92 242 H146 M92 296 H142 M92 350 H146" stroke="currentColor" stroke-width="4" opacity=".5"/>
-      <g transform="rotate(24 472 418)">
-        <circle cx="472" cy="378" r="32" fill="none" stroke="currentColor" stroke-width="6"/>
-        <path d="M472 410 V498 M472 468 H506 M472 488 H498" stroke="currentColor" stroke-width="6"/>
+      <path d="M196 292 V212 Q196 104 300 104 Q380 104 398 156" fill="none" stroke="currentColor" stroke-width="7"/>
+      <rect x="152" y="280" width="296" height="232" rx="14" fill="#FBF5EA" stroke="currentColor" stroke-width="7"/>
+      <circle cx="300" cy="366" r="24" fill="none" stroke="var(--acc)" stroke-width="7"/>
+      <path d="M300 392 L287 444 H313 Z" fill="var(--acc)"/>
+      <g transform="rotate(-12 505 360)">
+        <circle cx="505" cy="350" r="28" fill="none" stroke="var(--acc)" stroke-width="7"/>
+        <path d="M505 378 V508 M505 462 H541 M505 486 H529" fill="none" stroke="var(--acc)" stroke-width="7"/>
       </g>
-      <path d="M196 292 Q150 338 198 386" fill="none" stroke="var(--acc)" stroke-width="5" stroke-dasharray="3 10"/>
-      <g opacity=".55" fill="currentColor"><circle cx="498" cy="124" r="4"/><circle cx="522" cy="124" r="4"/><circle cx="498" cy="148" r="4"/><circle cx="522" cy="148" r="4"/></g>
+      <g opacity=".55" fill="currentColor"><circle cx="498" cy="112" r="4"/><circle cx="522" cy="112" r="4"/><circle cx="498" cy="136" r="4"/><circle cx="522" cy="136" r="4"/></g>
     </g>`,
   record: () => `
     <g stroke-linecap="round" stroke-linejoin="round">
@@ -696,10 +694,12 @@ function coverSlide(ep) {
         <div class="cover-facts">
           <div class="fact-sheet">
             <div class="fhead"><span>پروندهٔ ${ep.caseNo}</span><span class="mono">${ep.caseEn}</span></div>
-            <div class="row"><span>ژانر</span><b>${ep.genre.fa}</b></div>
-            <div class="row"><span>سندها</span><b>۱۰ اسلاید · ۱۰ شاهد</b></div>
-            <div class="row"><span>وضعیت</span><b>سناریوی نمایشی</b></div>
-            <div class="row"><span>سری</span><b>CASE ROOM / اتاق پرونده</b></div>
+            ${(ep.factRows ?? [
+              { k: 'ژانر', v: ep.genre.fa },
+              { k: 'سندها', v: '۱۰ اسلاید · ۱۰ شاهد' },
+              { k: 'وضعیت', v: 'سناریوی نمایشی' },
+              { k: 'سری', v: 'CASE ROOM / اتاق پرونده' },
+            ]).map((r) => `<div class="row"><span>${r.k}</span><b>${r.v}</b></div>`).join('')}
           </div>
           <div class="stamp cover-stamp">${ep.coverStamp}</div>
         </div>
@@ -798,7 +798,7 @@ function rootSlide(ep) {
 function costSlide(ep) {
   const c = ep.cost;
   const visible = [...String(c.word).replace(/\u200c/g, '')].length;
-  const wordSize = Math.min(232, Math.max(84, Math.floor(940 / (Math.max(4, visible) * 0.44))));
+  const wordSize = Math.min(232, Math.max(84, Math.floor(940 / (Math.max(4, visible) * 0.50))));
   return frame(ep, 6, 'ink', `
     <div class="cost">
       <div class="kicker">${c.kicker}</div>
@@ -893,6 +893,7 @@ const scenes = [coverSlide, sceneSlide, evidenceSlide, compareSlide, rootSlide, 
     { name: 'اول', color: '#E4491F', fg: '#FBF3E4', text: '#A62B0C', onDark: '#E4491F' },
     { name: 'دوم', color: '#0E6B63', fg: '#FBF3E4', text: '#0B4F48', onDark: '#2FA89B' },
     { name: 'سوم', color: '#C8891B', fg: '#1B1712', text: '#7A4D0B', onDark: '#C8891B' },
+    { name: 'چهارم', color: '#2C4A8A', fg: '#FBF3E4', text: '#1E3366', onDark: '#9BB4E8' },
   ];
   try {
     for (let epIndex = 0; epIndex < episodes.length; epIndex += 1) {
