@@ -1,0 +1,17 @@
+Eilauftrag auf dem Tisch, ein Zirkonblock wird dringend gesucht. Im Regal liegt genau einer – aber das Lager sagt: für einen anderen Auftrag reserviert. Für welchen Fall? Aus welchem Los? Bis wann? Dazu steht nirgends etwas. Jetzt warten entweder Auftrag eins, oder Auftrag zwei öffnet einen zweiten Block ohne Grund, und Los wie Kosten werden unklar.
+
+Sichtbarer Bestand ist nur die halbe Geschichte. Losnummer beim Eingang erfassen. Reservierung an den Fall binden, den sie bedient. Entnahme mit Person und Uhrzeit buchen. Dann unterscheidet sich „im Regal“ von „für diesen Fall verfügbar“.
+
+In Morvariz bleiben Bestand, Reservierung, Verbrauch und Los mit der jeweiligen Fallakte verbunden. Folie 9 hält die Werkbankkarte für den Blick ins Regal bereit.
+
+Geben Sie die Folge an Lager und Produktion weiter – beim nächsten Mal, wenn ein Block „da, aber nicht für Sie“ ist.
+
+*Fiktiver Demo-Fall, keine echten Lagerdaten.*
+
+#Morvariz #DentalLab #Materialverfolgung
+
+---
+
+Diese Kette ist keine verifizierte Grundursache; sie zeigt nur, wie sich der Fehler entwickelt hat.
+
+#Morvariz #DentalLab #DigitaleZahntechnik

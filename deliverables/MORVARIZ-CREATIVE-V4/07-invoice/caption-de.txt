@@ -1,0 +1,17 @@
+Auf den ersten Blick wirkt alles ordentlich: eine persönliche Tabelle mit Saldo, Rechnungen sauber im System. Aber die Zahlen laufen auseinander. Eine Teilzahlung steht nur an einem Ort, und eine Einnahmenprognose sitzt direkt neben dem endgültigen Saldo, als wäre sie dasselbe.
+
+Dann jagt der Zahlungseingang einer falschen Zahl hinterher, und Entscheidungen stützen sich auf eine Schätzung, die sich als Schätzung nicht zu erkennen gibt. Planung ist sinnvoll – solange sie klar als Schätzung markiert bleibt und vom bestätigten Saldo getrennt ist.
+
+Der Maßstab ist einfach: Beträge führen zu ausgestellten Rechnungen, Teilzahlungen stehen an genau diesen Rechnungen, der Bericht zeigt die Grenze zwischen Schätzung und Saldo. In Morvariz bleiben Rechnungen, Zahlungen und Salden an der Fallakte. Die Werkbankkarte auf Folie 9 nennt die Prüfungen vor dem nächsten Bericht.
+
+Leiten Sie die Folge an die Person weiter, die Finanzen vorbereitet – besonders wenn Schätzung und Saldo noch eine Spalte teilen.
+
+*Demo-Fall mit erfundenen Zahlen.*
+
+#Morvariz #DentalLab #Finanzverwaltung
+
+---
+
+Diese Kette ist keine verifizierte Grundursache; sie zeigt nur, wie sich der Fehler entwickelt hat.
+
+#Morvariz #DentalLab #DigitaleZahntechnik

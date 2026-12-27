@@ -1,0 +1,17 @@
+Sieben von acht Prüfungen sind dokumentiert. Eine Produktionswarnung ist noch offen. Jemand schlägt vor, sie auszublenden, damit der Bildschirm sauber wirkt. Die technische Leitung bleibt gelassen: Freigabe mit Warnung geht – aber mit Begründung und mit Namen der entscheidenden Person.
+
+Eine ausgeblendete Warnung verschwindet nicht; sie taucht in der nächsten Stufe wieder auf, teurer und schlechter nachvollziehbar. Der saubere Weg: Warnung bleibt an der Entscheidung, Grund an der Fallakte, Entscheidende benannt, eine nötige Korrekturmaßnahme mit Owner verknüpft.
+
+In Morvariz liest sich die Freigabebereitschaft aus den Fakten desselben Falls, und die offene Warnung bleibt neben der Entscheidung stehen. Später lässt sich prüfen, was damals bekannt war und wer entschieden hat. Die Werkbankkarte auf Folie 9 passt gut zu solchen Abenden.
+
+Geben Sie diese Folge an Qualitätsleitung oder technische Leitung weiter, die unter Übergabedruck freigibt.
+
+*Fiktiver Demo-Fall zur Illustration.*
+
+#Morvariz #DentalLab #Qualitätskontrolle
+
+---
+
+Diese Kette ist keine verifizierte Grundursache; sie zeigt nur, wie sich der Fehler entwickelt hat.
+
+#Morvariz #DentalLab #DigitaleZahntechnik

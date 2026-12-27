@@ -1,0 +1,15 @@
+The scan is in the queue. But look closely: one corner of the arch has no coverage. Reception already warned everyone — the dentist is in a hurry. Hurry, though, doesn’t fill in missing geometry.
+
+Start today and the gap only shows up mid-fabrication, when bench time is already spent and the corrected file still has to travel. Ask this morning, and the answer may be back before lunch. The habit that works is simple: write the question on the case record with a picture of the missing area, name who owns the follow-up, and leave the case in “waiting” until the reply lands. Then store the reply and the corrected scan right beside the question. Morvariz keeps it that way, so production never starts on a guess.
+
+The bench card on slide 9 lists the checks before you release a scan. Pass this to your scan tech or reception the next time an urgent file tempts everyone to just press start.
+
+*Fictional demo case — no real patient or clinic data.*
+
+#Morvariz #DentalLab #DigitalDentistry
+
+---
+
+This chain is not a verified root cause; it only shows how the error unfolded.
+
+#Morvariz #DentalLab #DigitalDentistry

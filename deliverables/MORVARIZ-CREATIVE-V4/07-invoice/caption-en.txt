@@ -1,0 +1,17 @@
+At first glance everything looks tidy: a personal spreadsheet with the balance, invoices neatly issued in the system. But the numbers don’t match. A partial payment lives in one place and not the other, and a receipts forecast has been parked right next to the confirmed balance as if they were the same thing.
+
+Then collection chases the wrong figure, and decisions rest on an estimate that never says it’s an estimate. A forecast is fine — useful, even — as long as it’s labelled and kept separate from what’s actually confirmed.
+
+The fix is boring and effective: amounts trace back to issued invoices, partial payments entered against those invoices, the report showing clearly where estimate ends and balance begins. Morvariz keeps invoices, payments and balances with the case record, so that boundary stays visible. Slide 9 has the pre-report checks.
+
+Pass this to whoever prepares the accounts — especially if forecasts and confirmed balances still share a column.
+
+*Demo case — invented figures for illustration.*
+
+#Morvariz #DentalLab #FinanceManagement
+
+---
+
+This chain is not a verified root cause; it only shows how the error unfolded.
+
+#Morvariz #DentalLab #DigitalDentistry

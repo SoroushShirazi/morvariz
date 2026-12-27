@@ -1,0 +1,17 @@
+Morning. The milling machine reports a calibration error and shuts down. Production immediately asks two questions: when was it last serviced, and which jobs are queued behind it? The service date is on a sticker in the room. The affected jobs? In reception’s memory, scattered across phone calls.
+
+When a machine stops, everything waiting on it stops too. And if equipment status, calibration date and dependent jobs can’t be seen together, re-planning the day becomes guesswork.
+
+Record the out-of-service status, enter service and calibration dates, flag the affected case records — then the team has something solid to re-plan from. Morvariz puts equipment status and dependent work side by side, with an owner for the return to service. Slide 9’s bench card covers the checks before you lean on a machine.
+
+Pass this to your production lead or senior tech — the person who owns machine availability.
+
+*Demonstration case — details fictional.*
+
+#Morvariz #DentalLab #EquipmentMaintenance
+
+---
+
+This chain is not a verified root cause; it only shows how the error unfolded.
+
+#Morvariz #DentalLab #DigitalDentistry

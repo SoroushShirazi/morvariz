@@ -1,0 +1,17 @@
+Morgens meldet die Fräsmaschine einen Kalibrierfehler und schaltet ab. In der Produktion fallen sofort zwei Fragen: Wann war die letzte Wartung, und welche Aufträge warten auf genau diese Maschine? Das Wartungsdatum klebt als Etikett im Raum. Die abhängigen Aufträge stehen im Kopf der Annahme und in Telefonaten.
+
+Fällt eine Maschine aus, steht die Warteschlange dahinter mit still. Fehlen Gerätestatus, Kalibrierdatum und abhängige Fälle an einem Ort, wird die Tagesplanung zur Telefonkrise.
+
+Tragen Sie den Ausfallstatus ein, pflegen Sie Wartungs- und Kalibrierdaten, markieren Sie betroffene Fallakten – dann lässt sich der Tag belastbar umplanen. In Morvariz stehen Gerätestatus und abhängige Arbeit nebeneinander, mit Owner für die Rückkehr in die Produktion. Folie 9 zeigt die Prüfungen, bevor man sich auf eine Maschine verlässt.
+
+Weiter an Produktionsleitung oder Senior-Technik – an alle mit Verantwortung für Maschinenverfügbarkeit.
+
+*Demo-Fall zur Veranschaulichung.*
+
+#Morvariz #DentalLab #Gerätewartung
+
+---
+
+Diese Kette ist keine verifizierte Grundursache; sie zeigt nur, wie sich der Fehler entwickelt hat.
+
+#Morvariz #DentalLab #DigitaleZahntechnik

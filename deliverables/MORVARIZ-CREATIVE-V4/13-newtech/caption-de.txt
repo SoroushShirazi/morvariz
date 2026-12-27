@@ -1,0 +1,17 @@
+Die bisherige Bearbeitung ist weg, ein halbfertiger Fall liegt auf der Werkbank. Die übernehmende Person kennt weder Historie noch getroffene Entscheidungen noch die Gespräche mit der Praxis. Also geht es zurück zu Annahme und Praxis, und einmal Erreichtes wird von vorn erkundet.
+
+Stehen Entscheidungen und Dateien nicht an der Fallakte, wandert Laborwissen mit den Personen ab. Bleiben muss es im Fall: Entscheidungen mit Autor und Zeit, Dateien am Fall, die sie stützen, nächster Schritt mit Status und Owner. Dann liest die übernehmende Person die Akte und arbeitet weiter, statt bei null zu beginnen.
+
+In Morvariz bleiben Zeitverlauf, Anhänge, Freigabehistorie und aktueller Stand an derselben Fallakte. Folie 9 listet, was vor einer Übergabe zu bestätigen ist.
+
+Geben Sie die Folge an Laborleitung oder Senior-Technik weiter, die Vertretungen organisiert.
+
+*Demo-Fall – alle Personen frei erfunden.*
+
+#Morvariz #DentalLab #Übergabe
+
+---
+
+Diese Kette ist keine verifizierte Grundursache; sie zeigt nur, wie sich der Fehler entwickelt hat.
+
+#Morvariz #DentalLab #DigitaleZahntechnik

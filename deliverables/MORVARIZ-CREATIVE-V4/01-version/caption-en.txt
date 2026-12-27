@@ -1,0 +1,15 @@
+Tuesday, 16:42. The dentist rings to check: “I changed it to A2, sharper edge — did that reach you?” The bench still has the first version: A1, rounder edge. Production is building from that same first version. Nobody hid anything; the new decision simply never landed on the case record — it sat in a voice note, while the old version sat on a slip by the bench.
+
+That is how rework starts. The appointment moves, the same crown gets finished twice, and trust between clinic and lab quietly thins. What fixes it is unglamorous: one active version everyone can see, the approver’s name next to the change, and the earlier version kept beside it instead of deleted. In Morvariz the change is written on the case record itself, so reception, bench and production all read the same decision — minutes after it was made.
+
+Slide 9 is a bench card for the four checks before work starts. Send this to whoever in your lab usually goes hunting for “the latest version” in chat threads.
+
+*Demonstration case — people and details are fictional.*
+
+#Morvariz #DentalLab #CaseRecords
+
+---
+
+This chain is not a verified root cause; it only shows how the error unfolded.
+
+#Morvariz #DentalLab #DigitalDentistry

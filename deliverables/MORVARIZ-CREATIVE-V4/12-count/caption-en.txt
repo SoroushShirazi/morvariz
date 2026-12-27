@@ -1,0 +1,17 @@
+Month-end. Physical count agrees with the system — management should be happy. Instead they ask why one lot ran out weeks before another, and nobody can answer from evidence. Daily issues were never linked to cases; usage lives in technicians’ memories. The count confirms how much is left. It says nothing about how it went.
+
+A stock difference doesn’t automatically mean something vanished. Often it’s material drawn from stores without ever being attached to a case. Record the lot at receipt, reserve material for a named case, enter consumption with owner and time — and suddenly the count has a history. Job costs reflect material actually used, and the next purchase can be judged against recorded demand instead of hunches.
+
+Morvariz treats receipt, reservation, consumption and lot as one traceable chain, with the count checking that chain. Slide 9 holds the closing bench card.
+
+Send this to stores and finance colleagues who investigate stock differences every month-end.
+
+*Fictional demo case — invented details throughout.*
+
+#Morvariz #DentalLab #InventoryTracking
+
+---
+
+This chain is not a verified root cause; it only shows how the error unfolded.
+
+#Morvariz #DentalLab #DigitalDentistry

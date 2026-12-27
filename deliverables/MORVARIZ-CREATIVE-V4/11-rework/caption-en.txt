@@ -1,0 +1,17 @@
+Three similar jobs get remade, one after another. Management asks why. Finance asks where the extra cost was booked. The slips shrug: one says “change,” another “incomplete file,” the third says nothing at all. The extra bench hours and material simply never entered the record.
+
+Unrecorded rework still burns time and stock — it just hides which mistake is actually expensive, so the same cause happily repeats on the next job.
+
+Each remake needs a defined cause, the extra time booked to its stage, material consumed, and who authorised the repeat. Repeat the same cause and you’ve found where a corrective action belongs. Morvariz logs rework on the case record exactly like that, which is how the true job cost shows up in reports. Slide 9’s bench card covers what to enter when work comes back.
+
+Send this to your production manager and whoever owns job costing.
+
+*Demonstration case — all people and numbers fictional.*
+
+#Morvariz #DentalLab #LabManagement
+
+---
+
+This chain is not a verified root cause; it only shows how the error unfolded.
+
+#Morvariz #DentalLab #DigitalDentistry

@@ -1,0 +1,17 @@
+The clinic calls to ask. Reception has no current status to read, so the technician and production get consulted before anyone can answer. The dentist’s reply is the painful part: “You told me the same yesterday.”
+
+It isn’t a politeness problem. It’s a location problem: status lives in several people’s heads, with no current entry on the case record.
+
+Put stage, next step, owner and estimated timing on the record — with the estimate’s update date, and stage changes staying visible in the history — and reception can answer without interrupting the bench. Morvariz keeps case status and its changes together on the record, so clinic queries get answered from shared information. Slide 9 has the bench card for checks before you reply to a clinic.
+
+Pass this to reception, or whoever fields status calls all day long.
+
+*Demonstration case — details shown are fictional.*
+
+#Morvariz #DentalLab #ClinicCommunication
+
+---
+
+This chain is not a verified root cause; it only shows how the error unfolded.
+
+#Morvariz #DentalLab #DigitalDentistry

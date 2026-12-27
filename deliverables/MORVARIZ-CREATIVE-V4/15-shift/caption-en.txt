@@ -1,0 +1,15 @@
+The day shift is leaving. Three cases sit half-finished on the bench; one is waiting for approval. The outgoing technician can only offer: “That one’ll probably stay till tomorrow.” The incoming shift starts with the basics — what’s urgent, what’s awaiting approval, who owns the next step, which deadline applies — and gets shrugs.
+
+A handover needs more than a tired verbal summary. Unfinished work belongs in the shared queue with precise status (waiting-for-approval included), and each case record should name the next step’s owner for the incoming shift. Morvariz holds the queue and case statuses in one shared view, so the picture of work in progress survives the personnel change. The bench card on slide 9 takes two minutes to complete before a shift ends.
+
+Share this with technicians and shift leads who hand work over mid-rush.
+
+*Fictional demo — invented shift, invented cases.*
+
+#Morvariz #DentalLab #ShiftHandover
+
+---
+
+This chain is not a verified root cause; it only shows how the error unfolded.
+
+#Morvariz #DentalLab #DigitalDentistry

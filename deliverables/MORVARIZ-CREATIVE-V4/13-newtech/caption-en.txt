@@ -1,0 +1,15 @@
+The previous technician has left. A half-finished case sits on the bench, and the person taking over knows none of it — not the decisions, not the clinic calls, not which ground was already covered. So the questions travel back to reception and the dentist, and settled points get re-explored from scratch.
+
+When key knowledge lives in personal messages and private folders, it leaves with the person who created it. Put it where it survives: decisions on the case record with author and time, files attached to the case they support, next step showing its status and its owner. Then whoever takes over reads the record and continues — no archaeology required.
+
+Morvariz keeps timeline, attachments, approval history and current status on the case record itself. The bench card on slide 9 lists what to confirm before a handover. Forward this to the manager or senior tech who arranges cover for absences and holidays.
+
+*Demo case — fictional people; no real patient data.*
+
+#Morvariz #DentalLab #Handover
+
+---
+
+This chain is not a verified root cause; it only shows how the error unfolded.
+
+#Morvariz #DentalLab #DigitalDentistry

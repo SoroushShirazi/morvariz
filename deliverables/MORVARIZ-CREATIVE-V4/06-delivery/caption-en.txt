@@ -1,0 +1,19 @@
+Both sides are telling the truth. The clinic says the parcel never arrived; the lab says it was dispatched. But the case record holds just one short note — “sent out.” No shipping method, no tracking reference, no recipient name, no arrival time. So reception has almost nothing to answer with.
+
+Delivery works better as a visible sequence: draft, ready, handed over to the courier, delivered — with returned or failed attempts logged on the same cycle. Every stage gets an owner and a timestamp, and suddenly you can see exactly where a route broke.
+
+Morvariz keeps dispatch and delivery on the same case record as the production work, so follow-up starts from evidence, not memory. Slide 9’s bench card runs through the entries to complete before a parcel leaves.
+
+Forward this to reception or stores — the people who field the “where is it?” calls.
+
+*Fictional demo case — no real clinics or patients.*
+
+#Morvariz #DentalLab #DeliveryTracking
+
+---
+
+The tracking reference is a manual reference entered by the operator, not live carrier tracking.
+
+This chain is not a verified root cause; it only shows how the error unfolded.
+
+#Morvariz #DentalLab #DispatchAndDelivery

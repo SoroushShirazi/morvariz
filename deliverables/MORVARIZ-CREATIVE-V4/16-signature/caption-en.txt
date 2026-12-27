@@ -1,0 +1,15 @@
+At the foot of the case sheet sits an old signature. No printed name. No date. Later a change appears on the work, and several colleagues recall thinking approval had been given. Maybe it had — but the signature can’t prove it, because it isn’t tied to any version or any time.
+
+Approval only means something when it records who approved which version, and when. A later alteration needs its own fresh approval, tied to its own version. Morvariz keeps that chain on the case record, so the history shows what was approved and by whom — and production can pause a new change until its approval is entered. Slide 9 has a bench card for checking an approval before you rely on it.
+
+Send this to a manager or quality lead who oversees sign-off.
+
+*Demonstration case — fictional details, no real records.*
+
+#Morvariz #DentalLab #Approvals
+
+---
+
+This chain is not a verified root cause; it only shows how the error unfolded.
+
+#Morvariz #DentalLab #DigitalDentistry

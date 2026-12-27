@@ -1,0 +1,17 @@
+Urgent case on the bench, technician needs a zirconia block. There’s exactly one on the shelf — but stores says it’s set aside for another job. Which job? From which lot? Reserved until when? The case record doesn’t say, so now two jobs compete for one block, or someone opens a second block for no good reason.
+
+Shelf stock is only half the story. Record the lot at receipt. Attach the reservation to the case it serves. Log the issue with a name and a time. Then “on the shelf” and “available to use” stop being the same guess.
+
+In Morvariz, stock, reservation, consumption and lot all stay connected to the relevant case record. The slide 9 bench card lists what to check before taking anything off the shelf.
+
+Give this one to stores and production, next time a block is “there but not available.”
+
+*Fictional demonstration — no real lab data.*
+
+#Morvariz #DentalLab #InventoryTracking
+
+---
+
+This chain is not a verified root cause; it only shows how the error unfolded.
+
+#Morvariz #DentalLab #DigitalDentistry
