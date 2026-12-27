@@ -23,7 +23,7 @@
 9. **Bench card — a physical card to save.** Topical checklist with punch holes, barcode and footer.
 10. **Closing — quote, share trigger, next episode teaser.** Series sign-off.
 
-Design: CASE ROOM system in `compose-case-room.cjs` — midnight/teal/ink/bone palette, per-episode accent, Estedad display + Vazirmatn body + Manrope labels, blueprint grids, paper exhibits, stamps, custom SVG motifs. Vary motif, evidence visual and palette accent between episodes; never ship screenshots or generic cards.
+Design: CASE ROOM zine system in `compose-case-room.cjs` + `case-room-zine-style.cjs` — warm newsprint, Lalezar + Shabnam, hand-inked rough SVG motifs, cut-paper strips, tape and halftone; three volume accents (vermilion/teal/ochre) group six episodes each. Vary motif, evidence visual, cover composition and collage placement; never ship screenshots or generic cards. Batch target: 18 posts / 180 slides in order starting from episode 001.
 
 ## Caption formula
 
@@ -36,10 +36,13 @@ Design: CASE ROOM system in `compose-case-room.cjs` — midnight/teal/ink/bone p
 
 ## Morvariz content pillars
 
-1. **Field notes / stories from the handoff** — plausible lab-clinic failure modes told as short stories, then reduced to a practical principle (lost versions, unclear shade, urgent orders, rework accounting, delivery proof, quality release warnings, financial reconciliation).
-2. **Bench checklists** — questions to ask a lab, things to close before an urgent order, what each case station should record, what to send with a scan/impression. High save potential.
-3. **Operating maps** — one-record flow, six stations, what each role sees, what stays on the case. Product POV without UI screenshots.
-4. **Contrarian/clear positions** — “release is a decision, not a checkbox”, “urgent means clear, not incomplete”, “the lab doesn’t lose cases in production, it loses them in handoffs”. Never attack competitors or make clinical outcome claims.
+## Main pillars / volumes (18-episode arc)
+
+- **دفتر اول — گم‌شده‌ها (001–006):** handoff/version loss, unclear scan, urgent order, shade reference, quality release warning, delivery record.
+- **دفتر دوم — پول، قفسه، دستگاه (007–012):** invoice without statement, empty shelf, sleeping machine, price after work, uncounted rework, month-end stock count.
+- **دفتر سوم — آدم‌ها و حافظه (013–018):** new technician old case, clinic asks where is my case, shift handoff, nameless approval, files only on phones, the case that survives tomorrow (finale).
+
+Keep the strongest human/curiosity hooks for covers; utility checklists for saves; one concrete operational truth per episode grounded in real Morvariz capabilities and labelled synthetic demo data.
 
 ## Scheduling and approval (Morvariz Social Studio)
 

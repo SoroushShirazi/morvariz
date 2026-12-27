@@ -1,0 +1,209 @@
+{
+  "id": "2026-12-29-case-room-016-signature",
+  "briefFa": "اتاق پرونده CR-016: امضای پایین فرم — کاروسل ده‌اسلایدی تأیید و ردپای تصمیم؛ پروندهٔ نمایشی با ده شاهد تصویری و قاعدهٔ میز کار.",
+  "contentType": "product-highlight",
+  "targets": [
+    "instagram"
+  ],
+  "locales": [
+    "fa"
+  ],
+  "localeByPlatform": {
+    "instagram": [
+      "fa"
+    ]
+  },
+  "scheduledAt": "2026-12-29T15:00:00+03:30",
+  "state": "drafted",
+  "assets": [
+    {
+      "id": "asset-2026-12-29-case-room-016-signature-01",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-016-signature/8ed6dd078e25-cr-016-signature-01.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-016-signature/01.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "8ed6dd078e250e57bc74b931168e65743f156c4f47b7d808ece035a8945b13c0",
+      "altText": "جلد پروندهٔ ۰۱۶: «امضای پایین فرم» — فرم امضا شده بود، اما هیچ‌کس یادش نبود چه کسی و چه زمانی تأییدش کرده.",
+      "notesFa": "اتاق پرونده CR-016 — اسلاید 1 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-016-signature-02",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-016-signature/d215bbe0bcce-cr-016-signature-02.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-016-signature/02.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "d215bbe0bcce304f9ab3089bd299b3405abfc1e2ea240adad00f055844939544",
+      "altText": "صحنهٔ آغازین ۱۲:۲۰ در اتاق مدیریت. روی برگهٔ پرونده یک امضای قدیمی هست، بدون نام و تاریخ. بعداً معلوم می‌شود تغییری بی‌اجازه روی کار آمده و همه می‌گویند «فکر کردم تأیید شده». تصمیم بی‌نام و بی‌تاریخ قابل دفاع نیست.",
+      "notesFa": "اتاق پرونده CR-016 — اسلاید 2 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-016-signature-03",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-016-signature/2aa811074770-cr-016-signature-03.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-016-signature/03.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "2aa8110747705373349e33f4d71dc2b38b11b2f51fca4cf389867e305a313acb",
+      "altText": "سند ۱ — امضا هست، تصمیم معلوم نیست: فرم نمایشی — بدون داده واقعی",
+      "notesFa": "اتاق پرونده CR-016 — اسلاید 3 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-016-signature-04",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-016-signature/f9fa7dd76e66-cr-016-signature-04.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-016-signature/04.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "f9fa7dd76e6633a52d9570109fb919acfd48274c64b0431cf9b2a2406e895ca1",
+      "altText": "مقایسهٔ سند ۲ / دو نوع تأیید: امضای کاغذی پراکنده در برابر تأیید ثبت‌شده روی نسخه. تأیید یعنی نام، زمان و نسخه",
+      "notesFa": "اتاق پرونده CR-016 — اسلاید 4 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-016-signature-05",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-016-signature/715b80f182a3-cr-016-signature-05.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-016-signature/05.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "715b80f182a35631e6399a746c4b9889f646ba1ffdf5e12e60f44b71799eb270",
+      "altText": "نقشهٔ علت: امضا از نسخه و زمان جدا بود، پس بعداً هیچ‌کس نمی‌دانست چه چیزی تأیید شده. بین امضای کاغذی و نسخهٔ در حال ساخت، هیچ پیوندی ثبت نشده بود.",
+      "notesFa": "اتاق پرونده CR-016 — اسلاید 5 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-016-signature-06",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-016-signature/7613f4d70e4f-cr-016-signature-06.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-016-signature/06.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "7613f4d70e4fd9843f4da5908ffab017c7b53063388b22c37c74e540b98b487b",
+      "altText": "پوستر هزینه: تصمیم بی‌نام. وقتی تأیید ردپا نداشته باشد، مسئولیت تصمیم بین همه پخش می‌شود و هیچ‌کس پاسخ‌گو نیست.",
+      "notesFa": "اتاق پرونده CR-016 — اسلاید 6 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-016-signature-07",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-016-signature/9981314ef5d1-cr-016-signature-07.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-016-signature/07.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "9981314ef5d1fb6e9f612527c0c095283a75e0de13859694323a51e3839cecb4",
+      "altText": "قاعدهٔ اتاق پرونده: تأیید یعنی نام، زمان و نسخه‌ای که تأیید شده.",
+      "notesFa": "اتاق پرونده CR-016 — اسلاید 7 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-016-signature-08",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-016-signature/8a20d679f200-cr-016-signature-08.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-016-signature/08.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "8a20d679f200c34ec1b651aec188ffd99b131daf7e7418504f5c007ea1f3ae74",
+      "altText": "ثبت روی پرونده در Morvariz: هر تأیید به همان نسخه و زمان وصل است و تغییر بعدی باید تأیید تازه بگیرد.",
+      "notesFa": "اتاق پرونده CR-016 — اسلاید 8 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-016-signature-09",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-016-signature/e041b68a4e44-cr-016-signature-09.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-016-signature/09.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "e041b68a4e445ed35289b73c4e782c3f58cbb8bd0f6d83fbb5298577fa5b7711",
+      "altText": "کارت میز: قبل از تکیه بر یک تأیید، این چهار خط را چک کن.",
+      "notesFa": "اتاق پرونده CR-016 — اسلاید 9 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-016-signature-10",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-016-signature/9c6f5c3b0e1a-cr-016-signature-10.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-016-signature/10.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "9c6f5c3b0e1aca07c2fb6539dcae4f93761cd6b749654b7361791867c3e7bf18",
+      "altText": "پایان پرونده: تأیید بدون نام و تاریخ، فقط یک امضای تنهاست. این را برای مدیر و مسئول کیفیت لابراتوار بفرست.",
+      "notesFa": "اتاق پرونده CR-016 — اسلاید 10 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    }
+  ],
+  "texts": {
+    "fa": {
+      "text": "روی برگهٔ پرونده یک امضای قدیمی هست، بدون نام و تاریخ. بعداً معلوم می‌شود تغییری روی کار آمده و همه می‌گویند «فکر کردم تأیید شده». هیچ‌کس دروغ نمی‌گوید؛ ولی امضایی که به نسخه و زمان وصل نیست، تأیید نیست.\n\nوقتی تأیید ردپا نداشته باشد، مسئولیت تصمیم بین تیم‌ها گم می‌شود و تغییر بی‌اجازه وارد تولید می‌شود. تأیید یعنی معلوم باشد چه کسی، چه زمانی و کدام نسخه را تأیید کرده است.\n\nدر Morvariz هر تأیید به همان نسخه و زمان وصل می‌ماند و هر تغییر بعدی باید تأیید تازه بگیرد.\n\nاسلایدها را ببین و کارت میز آخر را ذخیره کن.",
+      "hashtags": [
+        "#Morvariz",
+        "#اتاق_پرونده",
+        "#ردپای_تصمیم"
+      ],
+      "altText": "کاروسل ده‌اسلایدی «اتاق پرونده»، پروندهٔ ۰۱۶: امضای پایین فرم. فرم امضا شده بود، اما هیچ‌کس یادش نبود چه کسی و چه زمانی تأییدش کرده."
+    },
+    "en": {
+      "text": "There is an old signature at the bottom of the case sheet, with no name or date. Later a change appears on the job and everyone says “I thought it was approved.” Nobody is lying; but a signature not tied to a version and time is not approval.\n\nWhen approvals leave no trace, responsibility for the decision dissolves across the team and an unauthorised change reaches production. Approval means it is clear who approved which version, and when.\n\nIn Morvariz each approval stays tied to that version and time, and any later change needs a fresh approval.\n\nSwipe through and save the bench card at the end.",
+      "hashtags": [
+        "#Morvariz",
+        "#CaseRoom",
+        "#DentalLab"
+      ],
+      "altText": "Ten-slide Case Room dossier (case CR-016) about approvals and audit trail; a synthetic demo case told through ten visual exhibits."
+    },
+    "ar": {
+      "text": "على ورقة الملف توقيع قديم بلا اسم ولا تاريخ. لاحقًا يظهر تغيير على العمل ويقول الجميع «ظننته معتمدًا». لا أحد يكذب؛ لكن توقيعًا غير مرتبط بنسخة ووقت ليس موافقة.\n\nعندما لا تترك الموافقات أثرًا، تضيع مسؤولية القرار بين الفريق ويصل تغيير غير مصرح به إلى الإنتاج. الموافقة تعني أن يكون واضحًا من وافق على أي نسخة ومتى.\n\nفي Morvariz تبقى كل موافقة مرتبطة بالنسخة والوقت، وأي تغيير لاحق يحتاج موافقة جديدة.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#سجل_القرار"
+      ],
+      "altText": "عرض من عشر شرائح لـ«اتاق پرونده» (CR-016) حول الموافقة وسجل القرار؛ حالة تجريبية بعشرة شواهد بصرية."
+    },
+    "de": {
+      "text": "Auf dem Fallblatt steht eine alte Unterschrift ohne Namen und Datum. Später erscheint eine Änderung am Auftrag und alle sagen „ich dachte, das sei freigegeben“. Niemand lügt; doch eine Unterschrift ohne Version und Zeit ist keine Freigabe.\n\nHinterlassen Freigaben keine Spur, löst sich Verantwortung im Team auf und eine unerlaubte Änderung erreicht die Produktion. Freigabe heißt: klar ist, wer welche Version wann freigegeben hat.\n\nIn Morvariz bleibt jede Freigabe an Version und Zeit gebunden, und jede spätere Änderung braucht eine neue Freigabe.\n\nWisch durch und speichere die Werkbankkarte am Ende.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#Nachvollziehbarkeit"
+      ],
+      "altText": "Zehnteiliges Case-Room-Dossier (CR-016) über Freigaben und Nachvollziehbarkeit; ein synthetischer Demofall mit zehn visuellen Belegen."
+    }
+  },
+  "disclaimers": {
+    "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+    "en": "This carousel uses synthetic demo data and contains no real patient information.",
+    "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+    "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+  },
+  "createdAt": "2026-12-27T13:45:00.000Z",
+  "updatedAt": "2026-12-27T13:45:00.000Z",
+  "history": [],
+  "approval": null,
+  "payload": null
+}

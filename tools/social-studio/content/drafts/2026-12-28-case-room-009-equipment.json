@@ -1,0 +1,209 @@
+{
+  "id": "2026-12-28-case-room-009-equipment",
+  "briefFa": "اتاق پرونده CR-009: دستگاهی که خوابید — کاروسل ده‌اسلایدی تجهیزات و کالیبراسیون؛ پروندهٔ نمایشی با ده شاهد تصویری و قاعدهٔ میز کار.",
+  "contentType": "product-highlight",
+  "targets": [
+    "instagram"
+  ],
+  "locales": [
+    "fa"
+  ],
+  "localeByPlatform": {
+    "instagram": [
+      "fa"
+    ]
+  },
+  "scheduledAt": "2026-12-28T18:00:00+03:30",
+  "state": "drafted",
+  "assets": [
+    {
+      "id": "asset-2026-12-28-case-room-009-equipment-01",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-009-equipment/bd695f9fc16f-cr-009-equipment-01.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-009-equipment/01.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "bd695f9fc16f912ef6a5fd27596243edcc8ace264489406dff4eb45742f3b29a",
+      "altText": "جلد پروندهٔ ۰۰۹: «دستگاهی که خوابید» — دستگاه خاموش شد؛ نه کسی خبر داشت، نه معلوم بود کدام کارها روی آن منتظرند.",
+      "notesFa": "اتاق پرونده CR-009 — اسلاید 1 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-009-equipment-02",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-009-equipment/cc13612e6221-cr-009-equipment-02.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-009-equipment/02.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "cc13612e62211e3aac09a8b6e1eec6cf7f113dfc7dd0909d4be0020817e015d4",
+      "altText": "صحنهٔ آغازین ۰۸:۱۰ در اتاق تولید. میلینگ روشن می‌شود، خطای کالیبراسیون می‌دهد و خاموش می‌شود. مسئول تولید می‌پرسد آخرین سرویس کِی بوده و کدام سفارش‌ها منتظر همین دستگاه‌اند؛ جواب بین دو نفر پخش است.",
+      "notesFa": "اتاق پرونده CR-009 — اسلاید 2 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-009-equipment-03",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-009-equipment/ccaf9bb9390f-cr-009-equipment-03.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-009-equipment/03.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "ccaf9bb9390f451a010ab05e4c9545622bd8c6990165583b9b183b597e07700d",
+      "altText": "سند ۱ — دستگاه از خط خارج شد: کارت تجهیزات نمایشی",
+      "notesFa": "اتاق پرونده CR-009 — اسلاید 3 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-009-equipment-04",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-009-equipment/e71f45cbe9b7-cr-009-equipment-04.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-009-equipment/04.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "e71f45cbe9b744387dfaa6d24c30346bf21c2bf1719366cc2903523017ca855c",
+      "altText": "مقایسهٔ سند ۲ / دو جای نگه‌داشتن وضعیت: دفترچهٔ کاغذی دستگاه در برابر کارت زندهٔ تجهیزات. دستگاه خواب، کارهای پشتش را هم می‌خواباند",
+      "notesFa": "اتاق پرونده CR-009 — اسلاید 4 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-009-equipment-05",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-009-equipment/52c65e60326e-cr-009-equipment-05.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-009-equipment/05.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "52c65e60326edecc8fe05cc9cec0873b45f582d366e7f125e5dbbd7948eb018d",
+      "altText": "نقشهٔ علت: خاموشی دستگاه وقتی بحران شد که کارهای وابسته به آن جایی ثبت نشده بودند. بین سرویس عقب‌افتاده و خاموشی، هیچ هشداری روی پرونده نبود.",
+      "notesFa": "اتاق پرونده CR-009 — اسلاید 5 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-009-equipment-06",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-009-equipment/a2968befdd1f-cr-009-equipment-06.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-009-equipment/06.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "a2968befdd1f939b83c12cfbc532dc7501f28271410b9b9722b460fd83d017f3",
+      "altText": "پوستر هزینه: خط خوابید. یک دستگاه خاموش فقط یک ماشین نیست؛ صف کارهای پشت آن هم روی زمین می‌ماند.",
+      "notesFa": "اتاق پرونده CR-009 — اسلاید 6 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-009-equipment-07",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-009-equipment/cd61555c1931-cr-009-equipment-07.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-009-equipment/07.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "cd61555c19314d66897319679e98c483506c72613b39cd1b3c71ccd9fdcf7774",
+      "altText": "قاعدهٔ اتاق پرونده: دستگاهِ خارج از سرویس را با کارهای وابسته‌اش ثبت کن.",
+      "notesFa": "اتاق پرونده CR-009 — اسلاید 7 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-009-equipment-08",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-009-equipment/cfebc983a63c-cr-009-equipment-08.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-009-equipment/08.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "cfebc983a63cf8c443b2e765e4401914bae0eba5d99fe171c34e57068f97f10d",
+      "altText": "ثبت روی پرونده در Morvariz: وضعیت دستگاه، کالیبراسیون و کارگاه‌های وابسته کنار هم می‌مانند تا توقف قابل پیگیری باشد.",
+      "notesFa": "اتاق پرونده CR-009 — اسلاید 8 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-009-equipment-09",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-009-equipment/94d94b3a8a81-cr-009-equipment-09.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-009-equipment/09.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "94d94b3a8a81fa9744b79ee72b174ce1de30b23e5716accd1c86b67fa51191fc",
+      "altText": "کارت میز: قبل از اتکا به یک دستگاه، این چهار خط را چک کن.",
+      "notesFa": "اتاق پرونده CR-009 — اسلاید 9 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-009-equipment-10",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-009-equipment/5d66559672ce-cr-009-equipment-10.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-009-equipment/10.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "5d66559672ce404d91ff31af2fdfcfbc62455a47b81a1cc4c50c709f406f47c4",
+      "altText": "پایان پرونده: دستگاه خاموش، کارهای پشتش را هم خاموش می‌کند. این را برای مسئول تولید و تکنسین ارشد بفرست.",
+      "notesFa": "اتاق پرونده CR-009 — اسلاید 10 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    }
+  ],
+  "texts": {
+    "fa": {
+      "text": "میلینگ صبح روشن نمی‌شود. خطای کالیبراسیون می‌دهد و خاموش می‌شود. مسئول تولید می‌پرسد آخرین سرویس کِی بوده و کدام سفارش‌ها منتظر همین دستگاه‌اند؛ اما تاریخ سرویس روی برچسبی در اتاق است و کارهای وابسته در ذهن پذیرش.\n\nوقتی یک دستگاه می‌خوابد، فقط یک ماشین از کار نمی‌افتد؛ صف کارهای پشت آن هم روی زمین می‌ماند. اگر وضعیت دستگاه، تاریخ کالیبراسیون و کارهای وابسته روی یک تصویر ثبت نشده باشند، توقف به یک بحران تلفنی تبدیل می‌شود.\n\nدر Morvariz وضعیت دستگاه و کارگاه‌های وابسته کنار هم دیده می‌شوند تا معلوم باشد چه چیزی متوقف شده و مسئول بازگشت به خط کیست.\n\nاسلایدها را ورق بزن و کارت میز آخر را ذخیره کن.",
+      "hashtags": [
+        "#Morvariz",
+        "#اتاق_پرونده",
+        "#تجهیزات_لابراتوار"
+      ],
+      "altText": "کاروسل ده‌اسلایدی «اتاق پرونده»، پروندهٔ ۰۰۹: دستگاهی که خوابید. دستگاه خاموش شد؛ نه کسی خبر داشت، نه معلوم بود کدام کارها روی آن منتظرند."
+    },
+    "en": {
+      "text": "The mill will not start in the morning. It throws a calibration error and goes dark. Production asks when it was last serviced and which orders are waiting on this machine; the service date is on a label in the room and the dependent jobs live in reception’s head.\n\nWhen a machine goes down, more than one device stops: the queue behind it stops too. If equipment status, calibration date and dependent jobs are not visible together, the outage turns into a phone-call crisis.\n\nIn Morvariz equipment status and dependent workcells are visible together, so it is clear what stopped and who owns the return to production.\n\nSwipe through and save the bench card at the end.",
+      "hashtags": [
+        "#Morvariz",
+        "#CaseRoom",
+        "#DentalLab"
+      ],
+      "altText": "Ten-slide Case Room dossier (case CR-009) about equipment and calibration; a synthetic demo case told through ten visual exhibits."
+    },
+    "ar": {
+      "text": "لا تبدأ الماكنة في الصباح. تعطي خطأ معايرة وتتوقف. يسأل مسؤول الإنتاج متى كانت آخر صيانة وأي الطلبات تنتظر هذه الماكنة؛ لكن تاريخ الصيانة على ملصق في الغرفة والأعمال المرتبطة في ذاكرة الاستقبال.\n\nعندما تتوقف ماكنة، لا يتوقف جهاز واحد فقط؛ بل يتوقف الصف الذي ينتظرها أيضًا. وإذا لم تكن حالة الجهاز وتاريخ المعايرة والأعمال المرتبطة ظاهرة معًا، يتحول التوقف إلى أزمة اتصالات.\n\nفي Morvariz تظهر حالة الجهاز وخلايا العمل المرتبطة معًا، فيكون واضحًا ما الذي توقف ومن يعيده إلى الخط.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#صيانة_المعدات"
+      ],
+      "altText": "عرض من عشر شرائح لـ«اتاق پرونده» (CR-009) حول المعدات والمعايرة؛ حالة تجريبية بعشرة شواهد بصرية."
+    },
+    "de": {
+      "text": "Die Fräsmaschine startet morgens nicht. Sie meldet einen Kalibrierfehler und geht aus. Die Produktion fragt nach der letzten Wartung und nach den Aufträgen, die auf diese Maschine warten; das Datum klebt auf einem Etikett im Raum, die abhängigen Fälle liegen im Kopf der Annahme.\n\nFällt eine Maschine aus, steht nicht nur ein Gerät: Die Warteschlange dahinter steht mit. Sind Gerätestatus, Kalibrierdatum und abhängige Aufträge nicht gemeinsam sichtbar, wird der Ausfall zur Telefonkrise.\n\nIn Morvariz sind Gerätestatus und abhängige Arbeitszellen gemeinsam sichtbar, damit klar ist, was steht und wer die Rückkehr in die Produktion verantwortet.\n\nWisch durch und speichere die Werkbankkarte am Ende.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#Gerätewartung"
+      ],
+      "altText": "Zehnteiliges Case-Room-Dossier (CR-009) über Geräte und Kalibrierung; ein synthetischer Demofall mit zehn visuellen Belegen."
+    }
+  },
+  "disclaimers": {
+    "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+    "en": "This carousel uses synthetic demo data and contains no real patient information.",
+    "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+    "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+  },
+  "createdAt": "2026-12-27T13:45:00.000Z",
+  "updatedAt": "2026-12-27T13:45:00.000Z",
+  "history": [],
+  "approval": null,
+  "payload": null
+}

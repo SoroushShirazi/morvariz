@@ -1,0 +1,209 @@
+{
+  "id": "2026-12-29-case-room-015-shift",
+  "briefFa": "اتاق پرونده CR-015: تحویل شیفت — کاروسل ده‌اسلایدی تحویل کار بین شیفت‌ها؛ پروندهٔ نمایشی با ده شاهد تصویری و قاعدهٔ میز کار.",
+  "contentType": "product-highlight",
+  "targets": [
+    "instagram"
+  ],
+  "locales": [
+    "fa"
+  ],
+  "localeByPlatform": {
+    "instagram": [
+      "fa"
+    ]
+  },
+  "scheduledAt": "2026-12-29T12:00:00+03:30",
+  "state": "drafted",
+  "assets": [
+    {
+      "id": "asset-2026-12-29-case-room-015-shift-01",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-015-shift/fbfba22bca88-cr-015-shift-01.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-015-shift/01.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "fbfba22bca88c56b5ed67aaa56fb4182189227ddd6a49baa9e21042eb179f19c",
+      "altText": "جلد پروندهٔ ۰۱۵: «تحویل شیفت» — شیفت که عوض شد، سه کار نیمه‌تمام از یاد رفت؛ نه کسی تحویل گرفت، نه کسی یادداشت گذاشت.",
+      "notesFa": "اتاق پرونده CR-015 — اسلاید 1 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-015-shift-02",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-015-shift/5d0cf8c97cef-cr-015-shift-02.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-015-shift/02.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "5d0cf8c97cef2582e2d228a55b1f211d2fff0bc30b48882c2df6d969385d4e18",
+      "altText": "صحنهٔ آغازین ۱۴:۵۵ در خط تولید. تکنسین شیفت روز می‌رود. سه کار روی میز نیمه‌کاره است و یک کار منتظر تأیید. در شلوغی تحویل، فقط یکی شفاهی گفته می‌شود؛ شیفت بعد صبح با سه علامت سؤال شروع می‌کند.",
+      "notesFa": "اتاق پرونده CR-015 — اسلاید 2 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-015-shift-03",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-015-shift/d04f44a9273d-cr-015-shift-03.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-015-shift/03.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "d04f44a9273d904016b0b78d2ae3e7d811fcd80a1b17ece3b70e982fa6120d6d",
+      "altText": "سند ۱ — سه کار، یک جملهٔ مبهم: برگهٔ نمایشی — بدون داده واقعی",
+      "notesFa": "اتاق پرونده CR-015 — اسلاید 3 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-015-shift-04",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-015-shift/d8ef97ce31dd-cr-015-shift-04.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-015-shift/04.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "d8ef97ce31ddf98a6b85618183de9ecd739262c5df4424cb7b1f8ebadb5a1675",
+      "altText": "مقایسهٔ سند ۲ / دو نوع تحویل شیفت: تحویل شفاهی در برابر صف کار با وضعیت. شیفت عوض می‌شود، کار نباید گم شود",
+      "notesFa": "اتاق پرونده CR-015 — اسلاید 4 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-015-shift-05",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-015-shift/2796621ed7cb-cr-015-shift-05.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-015-shift/05.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "2796621ed7cbfdc432b006ef1961c91e5dbeec5ccdeac1263dba513df2935128",
+      "altText": "نقشهٔ علت: کارهای نیمه‌تمام در صف ثبت نشده بودند و با عوض شدن آدم‌ها ناپدید شدند. بین کار نیمه‌تمام و شیفت بعدی، هیچ وضعیتی ثبت نشد.",
+      "notesFa": "اتاق پرونده CR-015 — اسلاید 5 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-015-shift-06",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-015-shift/7b52ee0bd0d8-cr-015-shift-06.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-015-shift/06.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "7b52ee0bd0d88fb0db2f7c0bd54b3b5f372562487e50b0b14812605f85791f78",
+      "altText": "پوستر هزینه: صبح گم‌شده. شیفت بعدی صبح با کارهایی شروع می‌کند که نمی‌داند کدام‌شان فوری است و کدام‌شان منتظر کسی.",
+      "notesFa": "اتاق پرونده CR-015 — اسلاید 6 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-015-shift-07",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-015-shift/eeb7798794dc-cr-015-shift-07.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-015-shift/07.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "eeb7798794dc64402d67cc5ce13f2e83661535ed06511d5567c64d50a8b09a73",
+      "altText": "قاعدهٔ اتاق پرونده: هر شیفت، کارها را با وضعیت و مسئول بعدی تحویل می‌دهد.",
+      "notesFa": "اتاق پرونده CR-015 — اسلاید 7 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-015-shift-08",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-015-shift/85b7018e07c2-cr-015-shift-08.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-015-shift/08.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "85b7018e07c26161664c1d8ea01072d8cdfa1cd4b0364ea0ed4ee30cdfcc8fe1",
+      "altText": "ثبت روی پرونده در Morvariz: صف کار و وضعیت هر مرحله مشترک است؛ شیفت عوض می‌شود ولی تصویر کار این‌جا نمی‌ماند.",
+      "notesFa": "اتاق پرونده CR-015 — اسلاید 8 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-015-shift-09",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-015-shift/9ebba290be68-cr-015-shift-09.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-015-shift/09.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "9ebba290be684f8a11109428125a95694fbf55c6b544c61d44f771c0001706c0",
+      "altText": "کارت میز: قبل از ترک شیفت، این چهار خط را کامل کن.",
+      "notesFa": "اتاق پرونده CR-015 — اسلاید 9 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-015-shift-10",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-015-shift/5ebcdaa465ff-cr-015-shift-10.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-015-shift/10.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "5ebcdaa465ff16869d0ce5e12dd10cfddc8cfa991e505ca0e7191a0c7e550074",
+      "altText": "پایان پرونده: شیفت عوض می‌شود، کار نباید گم شود. این را برای تکنسین‌ها و سرشیفت بفرست.",
+      "notesFa": "اتاق پرونده CR-015 — اسلاید 10 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    }
+  ],
+  "texts": {
+    "fa": {
+      "text": "ساعت ۱۴:۵۵، شیفت روز می‌رود. سه کار نیمه‌کاره روی میز است و یکی هم منتظر تأیید. تکنسین روز خسته است و فقط می‌گوید «این یکی مانده برای فردا، فکر کنم». شیفت شب صبح با سه علامت سؤال شروع می‌کند و نمی‌داند کدام کار فوری است.\n\nتحویل شیفت یعنی تحویل کارهای ناتمام، نه خداحافظی. اگر هر کار روی صف واحد وضعیت، مسئول بعدی و قدم بعدی نداشته باشد، کارها با عوض شدن آدم‌ها گم می‌شوند و کار منتظر تأیید سرد می‌شود.\n\nدر Morvariz صف و وضعیت کارها مشترک است؛ شیفت عوض می‌شود اما تصویر کار سر جایش می‌ماند.\n\nاسلایدها را ببین و کارت میز آخر را ذخیره کن.",
+      "hashtags": [
+        "#Morvariz",
+        "#اتاق_پرونده",
+        "#مدیریت_تولید"
+      ],
+      "altText": "کاروسل ده‌اسلایدی «اتاق پرونده»، پروندهٔ ۰۱۵: تحویل شیفت. شیفت که عوض شد، سه کار نیمه‌تمام از یاد رفت؛ نه کسی تحویل گرفت، نه کسی یادداشت گذاشت."
+    },
+    "en": {
+      "text": "At 14:55 the day shift leaves. Three cases sit half-finished and one waits for approval. The day technician is tired and only says “this one stays for tomorrow, I think.” The night shift starts with three question marks and no idea which job is urgent.\n\nShift handoff means handing over unfinished work, not saying goodbye. If each case lacks a queue status, next owner and next step, jobs disappear when people change and an approval waits too long.\n\nIn Morvariz the queue and each case status are shared; shifts change, the picture of the work stays.\n\nSwipe through and save the bench card at the end.",
+      "hashtags": [
+        "#Morvariz",
+        "#CaseRoom",
+        "#LabManagement"
+      ],
+      "altText": "Ten-slide Case Room dossier (case CR-015) about shift handoff; a synthetic demo case told through ten visual exhibits."
+    },
+    "ar": {
+      "text": "في ١٤:٥٥ يغادر ورد النهار. ثلاثة أعمال نصف مكتملة على الطاولة وواحد ينتظر الموافقة. فني النهار متعب ويقول فقط «هذا يبقى للغد، على ما أظن». يبدأ ورد الليل بثلاث علامات استفهام ولا يعرف أي عمل مستعجل.\n\nتسليم الوردية يعني تسليم الأعمال غير المكتملة، لا الوداع. إذا لم يكن لكل عمل في الصف حالة ومسؤول تالٍ وخطوة تالية، تختفي الأعمال مع تغيّر الأشخاص وينتظر عمل الموافقة طويلًا.\n\nفي Morvariz الصف وحالة كل عمل مشتركان؛ تتغير الوردية وتبقى صورة العمل في مكانها.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#إدارة_الإنتاج"
+      ],
+      "altText": "عرض من عشر شرائح لـ«اتاق پرونده» (CR-015) حول تسليم الوردية؛ حالة تجريبية بعشرة شواهد بصرية."
+    },
+    "de": {
+      "text": "Um 14:55 geht die Tagesschicht. Drei Fälle liegen halbfertig, einer wartet auf Freigabe. Die Technikerin ist müde und sagt nur „der bleibt wohl für morgen“. Die Nachtschicht startet mit drei Fragezeichen und weiß nicht, welcher Auftrag eilig ist.\n\nSchichtübergabe heißt unfertige Arbeit übergeben, nicht Abschied nehmen. Fehlen Warteschlangenstatus, nächste Zuständigkeit und nächster Schritt je Fall, verschwinden Aufträge beim Personalwechsel und eine Freigabe wartet zu lange.\n\nIn Morvariz sind Warteschlange und Fallstatus gemeinsam sichtbar; die Schicht wechselt, das Bild der Arbeit bleibt.\n\nWisch durch und speichere die Werkbankkarte am Ende.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#Produktionsleitung"
+      ],
+      "altText": "Zehnteiliges Case-Room-Dossier (CR-015) über Schichtübergabe; ein synthetischer Demofall mit zehn visuellen Belegen."
+    }
+  },
+  "disclaimers": {
+    "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+    "en": "This carousel uses synthetic demo data and contains no real patient information.",
+    "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+    "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+  },
+  "createdAt": "2026-12-27T13:45:00.000Z",
+  "updatedAt": "2026-12-27T13:45:00.000Z",
+  "history": [],
+  "approval": null,
+  "payload": null
+}

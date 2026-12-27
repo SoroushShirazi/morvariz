@@ -1,0 +1,209 @@
+{
+  "id": "2026-12-29-case-room-011-rework",
+  "briefFa": "اتاق پرونده CR-011: دوباره‌کاری که شمرده نشد — کاروسل ده‌اسلایدی هزینهٔ واقعی کار؛ پروندهٔ نمایشی با ده شاهد تصویری و قاعدهٔ میز کار.",
+  "contentType": "product-highlight",
+  "targets": [
+    "instagram"
+  ],
+  "locales": [
+    "fa"
+  ],
+  "localeByPlatform": {
+    "instagram": [
+      "fa"
+    ]
+  },
+  "scheduledAt": "2026-12-29T00:00:00+03:30",
+  "state": "drafted",
+  "assets": [
+    {
+      "id": "asset-2026-12-29-case-room-011-rework-01",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-011-rework/a11fefd3b7d8-cr-011-rework-01.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-011-rework/01.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "a11fefd3b7d80d6964c0212b72fd056e040a22fdc901c20ae0239e3b94cff15d",
+      "altText": "جلد پروندهٔ ۰۱۱: «دوباره‌کاری که شمرده نشد» — سه بار دوباره ساخته شد؛ زمان و مواد رفت، ولی در هیچ گزارشی نیامد.",
+      "notesFa": "اتاق پرونده CR-011 — اسلاید 1 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-011-rework-02",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-011-rework/110ee8cd14e8-cr-011-rework-02.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-011-rework/02.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "110ee8cd14e84a97826c931dfe5a5bb61655de22812a791f6977ff794d11332f",
+      "altText": "صحنهٔ آغازین ۱۴:۰۰ در اتاق تولید. سه کار مشابه پشت سر هم دوباره ساخته شده‌اند. هیچ‌کس نمی‌داند این دوباره‌کاری چقدر زمان و متریال برده، چون فقط در حاشیهٔ برگه‌ها و حافظهٔ تکنسین‌ها ثبت شده.",
+      "notesFa": "اتاق پرونده CR-011 — اسلاید 2 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-011-rework-03",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-011-rework/d314c0c40e1b-cr-011-rework-03.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-011-rework/03.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "d314c0c40e1bd0e4c8e1418201cae47deebc4b81ce604924c87f6d37d2718da8",
+      "altText": "سند ۱ — دوباره‌کاری ثبت شد، هزینه نه: برگهٔ نمایشی — بدون داده واقعی",
+      "notesFa": "اتاق پرونده CR-011 — اسلاید 3 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-011-rework-04",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-011-rework/caca83619406-cr-011-rework-04.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-011-rework/04.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "caca83619406237532030a7d5a311a211570da41f7b22b01e064ae6263ac2613",
+      "altText": "مقایسهٔ سند ۲ / دو نوع ثبت دوباره‌کاری: فقط تعداد در برابر علت + زمان + مواد. دوباره‌کاری بی‌ثبت، سود واقعی را پنهان می‌کند",
+      "notesFa": "اتاق پرونده CR-011 — اسلاید 4 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-011-rework-05",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-011-rework/5ff9a4378013-cr-011-rework-05.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-011-rework/05.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "5ff9a437801357ea270155731ea0015c756eb519c8dabfe02a1b362a68cebe6d",
+      "altText": "نقشهٔ علت: بازسازی انجام شد اما هیچ ردی از هزینه‌اش روی پرونده نماند. بین بازسازی و گزارش، ثبت علت و هزینه جا افتاد.",
+      "notesFa": "اتاق پرونده CR-011 — اسلاید 5 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-011-rework-06",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-011-rework/186db7f8e4ea-cr-011-rework-06.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-011-rework/06.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "186db7f8e4ea0c6068debd73c8eed97f81bc1eaa5fa67cbdf50b57391e983840",
+      "altText": "پوستر هزینه: هزینهٔ پنهان. دوباره‌کاری اگر شمرده نشود، از صورت مالی حذف نمی‌شود؛ از سود حذف می‌شود.",
+      "notesFa": "اتاق پرونده CR-011 — اسلاید 6 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-011-rework-07",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-011-rework/8713b312aad0-cr-011-rework-07.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-011-rework/07.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "8713b312aad0eefd5b46c3eaed18eb447454d04dbe91a0e93527091f487d3fad",
+      "altText": "قاعدهٔ اتاق پرونده: هر دوباره‌کاری، یک ردیف هزینه دارد.",
+      "notesFa": "اتاق پرونده CR-011 — اسلاید 7 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-011-rework-08",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-011-rework/42814c1e99cd-cr-011-rework-08.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-011-rework/08.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "42814c1e99cd4db44db2f90a077a6a9ae094afe345a7c36847f7d8300bc9549d",
+      "altText": "ثبت روی پرونده در Morvariz: دوباره‌کاری روی همان پرونده با علت، زمان و مواد ثبت می‌شود تا هزینهٔ واقعی کار دیده شود.",
+      "notesFa": "اتاق پرونده CR-011 — اسلاید 8 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-011-rework-09",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-011-rework/7998a64f7c7a-cr-011-rework-09.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-011-rework/09.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "7998a64f7c7a2cff74846bf21d36f2e4bd8dd6a65f4b446e07b731b1532ffe6e",
+      "altText": "کارت میز: وقتی کاری دوباره ساخته می‌شود، این چهار چیز را ثبت کن.",
+      "notesFa": "اتاق پرونده CR-011 — اسلاید 9 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-011-rework-10",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-011-rework/dc1bfdcf5723-cr-011-rework-10.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-011-rework/10.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "dc1bfdcf5723988fcc0704c0d382c796662d17f4b7bbf4dde3e8263b5dab5599",
+      "altText": "پایان پرونده: دوباره‌کاری اگر شمرده نشود، از سود حذف می‌شود. این را برای مدیر تولید و مالی بفرست.",
+      "notesFa": "اتاق پرونده CR-011 — اسلاید 10 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    }
+  ],
+  "texts": {
+    "fa": {
+      "text": "سه کار مشابه پشت سر هم دوباره ساخته شده‌اند. مدیر می‌پرسد چرا و مالی می‌پرسد هزینه‌شان کجا ثبت شده؛ اما جوابی نیست. یکی در حاشیهٔ برگه نوشته «تغییر»، یکی «فایل ناقص» و سومی اصلاً علتی ندارد.\n\nدوباره‌کاری اگر با علت، زمان و مواد ثبت نشود، از گزارش حذف می‌شود اما از جیب لابراتوار و وقت تکنسین می‌رود. آن‌وقت نمی‌فهمی کدام اشتباه واقعاً گران است و همان اشتباه تکرار می‌شود.\n\nدر Morvariz هر دوباره‌کاری روی همان پرونده با علت، زمان اضافه و متریال مصرفی ثبت می‌شود تا هزینهٔ واقعی کار دیده شود.\n\nاسلایدها را ببین و کارت میز آخر را ذخیره کن.",
+      "hashtags": [
+        "#Morvariz",
+        "#اتاق_پرونده",
+        "#هزینه_تولید"
+      ],
+      "altText": "کاروسل ده‌اسلایدی «اتاق پرونده»، پروندهٔ ۰۱۱: دوباره‌کاری که شمرده نشد. سه بار دوباره ساخته شد؛ زمان و مواد رفت، ولی در هیچ گزارشی نیامد."
+    },
+    "en": {
+      "text": "Three similar jobs were remade back to back. The manager asks why, finance asks where the cost was recorded, and nobody has an answer. One slip says “change”, one says “bad file”, and the third has no reason at all.\n\nWhen rework is not recorded with cause, time and material, it leaves the report but still leaves the lab’s pocket and the technician’s hours. You cannot tell which mistake is actually expensive, so it repeats.\n\nIn Morvariz each rework is logged on the same case with cause, extra time and material used, so the true job cost is visible.\n\nSwipe through and save the bench card at the end.",
+      "hashtags": [
+        "#Morvariz",
+        "#CaseRoom",
+        "#LabManagement"
+      ],
+      "altText": "Ten-slide Case Room dossier (case CR-011) about job costing; a synthetic demo case told through ten visual exhibits."
+    },
+    "ar": {
+      "text": "أُعيد تصنيع ثلاثة أعمال متشابهة وراء بعضها. يسأل المدير عن السبب وتسأل المالية أين سُجّلت التكلفة، ولا جواب. ورقة تقول «تغيير»، وأخرى تقول «ملف ناقص»، والثالثة بلا سبب أصلًا.\n\nعندما لا تُسجَّل إعادة العمل بسبب ووقت ومادة، تختفي من التقرير لكنها تخرج من جيب المختبر ووقت الفني. لن تعرف أي خطأ هو الأغلى فعلًا، فيتكرر.\n\nفي Morvariz تُسجَّل كل إعادة عمل على الملف نفسه مع السبب والوقت الإضافي والمادة المستهلكة، لتظهر تكلفة العمل الحقيقية.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#تكلفة_الإنتاج"
+      ],
+      "altText": "عرض من عشر شرائح لـ«اتاق پرونده» (CR-011) حول تكلفة العمل؛ حالة تجريبية بعشرة شواهد بصرية."
+    },
+    "de": {
+      "text": "Drei ähnliche Aufträge wurden direkt nacheinander neu gefertigt. Die Leitung fragt warum, die Finanzabteilung fragt nach den Kosten, und niemand hat eine Antwort. Ein Zettel sagt „Änderung“, einer „schlechte Datei“, der dritte nennt gar keinen Grund.\n\nWird Nacharbeit nicht mit Ursache, Zeit und Material erfasst, verschwindet sie aus dem Bericht, aber nicht aus der Kasse des Labors und der Arbeitszeit der Technikerin. Man erkennt nicht, welcher Fehler wirklich teuer ist, also wiederholt er sich.\n\nIn Morvariz wird jede Nacharbeit an derselben Fallakte mit Ursache, Zusatzzeit und Materialverbrauch erfasst, damit die echten Auftragskosten sichtbar bleiben.\n\nWisch durch und speichere die Werkbankkarte am Ende.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#Auftragskosten"
+      ],
+      "altText": "Zehnteiliges Case-Room-Dossier (CR-011) über Auftragskosten; ein synthetischer Demofall mit zehn visuellen Belegen."
+    }
+  },
+  "disclaimers": {
+    "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+    "en": "This carousel uses synthetic demo data and contains no real patient information.",
+    "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+    "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+  },
+  "createdAt": "2026-12-27T13:45:00.000Z",
+  "updatedAt": "2026-12-27T13:45:00.000Z",
+  "history": [],
+  "approval": null,
+  "payload": null
+}

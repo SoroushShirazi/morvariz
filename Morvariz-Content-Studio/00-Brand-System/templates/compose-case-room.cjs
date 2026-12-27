@@ -13,6 +13,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require(path.resolve(__dirname, '../../../frontend/node_modules/playwright'));
 const episodes = require('./case-room-data.cjs');
+const { buildZineCss } = require('./case-room-zine-style.cjs');
 
 const ROOT = path.resolve(__dirname, '../../..');
 const OUT = path.resolve(__dirname, '../../03-Processed-Assets/posts/fa/case-room');
@@ -22,8 +23,20 @@ const ICON = pathToFileURL(path.resolve(ROOT, 'frontend/public/icons/icon-192.pn
 
 const fileUrl = (p) => pathToFileURL(p).href;
 const fa = (value) => String(value).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
-const ff = (family, weight, file) =>
+
+const fontFace = (family, weight, file) =>
   `@font-face{font-family:'${family}';font-weight:${weight};font-style:normal;src:url('${fileUrl(file)}') format('woff2');}`;
+const ff = fontFace;
+
+const zineCss = buildZineCss({
+  fileUrl,
+  lalezar: path.join(__dirname, '../../00-Brand-System/fonts/lalezar/Lalezar-Regular.ttf'),
+  shabnam: {
+    regular: path.join(__dirname, '../../00-Brand-System/fonts/shabnam/Shabnam.woff2'),
+    medium: path.join(__dirname, '../../00-Brand-System/fonts/shabnam/Shabnam-Medium.woff2'),
+    bold: path.join(__dirname, '../../00-Brand-System/fonts/shabnam/Shabnam-Bold.woff2'),
+  },
+});
 const NOISE =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.52'/%3E%3C/svg%3E";
 
@@ -416,24 +429,177 @@ const motif = {
       <path d="M244 508 L264 520 L242 536" fill="none" stroke="var(--acc)" stroke-width="5"/>
       <g transform="rotate(6 452 84)"><rect x="378" y="52" width="150" height="62" fill="var(--paper)" stroke="currentColor" stroke-width="4"/><g stroke="#10151a" stroke-width="3"><path d="M392 68 V98 M400 66 V100 M409 66 V98 M419 68 V100 M428 66 V100 M438 66 V98 M448 68 V100 M458 66 V100 M468 66 V98 M478 68 V100 M490 66 V100 M502 66 V98 M512 68 V100"/></g></g>
     </g>`,
+  machine: () => `
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M112 460 H488 M132 460 V222 Q132 172 188 166 H414 Q468 170 468 222 V460" fill="none" stroke="currentColor" stroke-width="6"/>
+      <rect x="170" y="212" width="202" height="138" fill="none" stroke="currentColor" stroke-width="5"/>
+      <path d="M196 248 H346 M196 286 H312" stroke="currentColor" stroke-width="4" opacity=".55"/>
+      <circle cx="412" cy="262" r="34" fill="none" stroke="var(--acc)" stroke-width="6"/>
+      <path d="M412 240 V262 L428 276" stroke="var(--acc)" stroke-width="5"/>
+      <path d="M170 390 H400" stroke="currentColor" stroke-width="4"/>
+      <path d="M248 438 L300 412 L352 438 M262 438 V470 M338 438 V470" fill="none" stroke="currentColor" stroke-width="5"/>
+      <path d="M394 404 L470 476" stroke="var(--acc)" stroke-width="11"/>
+      <path d="M452 448 L488 462 L478 494 L442 480 Z" fill="none" stroke="var(--acc)" stroke-width="5"/>
+      <path d="M86 470 Q150 536 240 508" fill="none" stroke="var(--acc)" stroke-width="5" stroke-dasharray="2 12"/>
+      <g opacity=".5" fill="currentColor"><circle cx="92" cy="92" r="4"/><circle cx="116" cy="92" r="4"/><circle cx="140" cy="92" r="4"/><circle cx="92" cy="116" r="4"/><circle cx="116" cy="116" r="4"/><circle cx="140" cy="116" r="4"/><circle cx="92" cy="140" r="4"/><circle cx="116" cy="140" r="4"/><circle cx="140" cy="140" r="4"/></g>
+    </g>`,
+  tag: () => `
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <g transform="rotate(-10 300 310)">
+        <path d="M172 168 H416 L486 246 V452 Q486 478 460 478 H172 Q144 478 144 450 V196 Q144 168 172 168 Z" fill="none" stroke="currentColor" stroke-width="6"/>
+        <circle cx="424" cy="220" r="16" fill="var(--acc)"/>
+        <path d="M424 204 Q472 136 526 132" fill="none" stroke="var(--acc)" stroke-width="5"/>
+        <path d="M196 258 H392 M196 306 H350 M196 354 H376" stroke="currentColor" stroke-width="4" opacity=".55"/>
+        <path d="M206 412 Q262 380 304 416 Q342 448 398 402" fill="none" stroke="var(--acc)" stroke-width="7"/>
+        <text x="332" y="468" text-anchor="middle" font-family="Estedad" font-weight="900" font-size="38" fill="var(--acc)">قیمت؟</text>
+      </g>
+      <path d="M86 492 Q170 548 268 512" fill="none" stroke="var(--acc)" stroke-width="5" stroke-dasharray="2 12"/>
+      <g opacity=".5" fill="currentColor"><circle cx="86" cy="100" r="4"/><circle cx="110" cy="100" r="4"/><circle cx="134" cy="100" r="4"/><circle cx="86" cy="124" r="4"/><circle cx="110" cy="124" r="4"/><circle cx="134" cy="124" r="4"/></g>
+    </g>`,
+  loop: () => `
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M462 226 A186 186 0 1 0 492 356" fill="none" stroke="currentColor" stroke-width="8"/>
+      <path d="M446 174 L464 232 L406 238" fill="none" stroke="currentColor" stroke-width="8"/>
+      <path d="M492 356 L442 344 L462 402" fill="none" stroke="var(--acc)" stroke-width="8"/>
+      <g transform="rotate(-6 300 300)">
+        <rect x="188" y="190" width="210" height="216" fill="none" stroke="currentColor" stroke-width="5"/>
+        <path d="M222 238 H364 M222 276 H364 M222 314 H306" stroke="currentColor" stroke-width="4" opacity=".55"/>
+        <path d="M222 356 Q262 332 296 360 Q326 384 366 350" fill="none" stroke="var(--acc)" stroke-width="6"/>
+      </g>
+      <path d="M424 446 Q350 506 262 486" fill="none" stroke="var(--acc)" stroke-width="5" stroke-dasharray="2 12"/>
+      <path d="M278 472 L258 486 L280 502" fill="none" stroke="var(--acc)" stroke-width="5"/>
+    </g>`,
+  tally: () => `
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <g transform="rotate(5 300 300)">
+        <rect x="164" y="98" width="280" height="400" fill="none" stroke="currentColor" stroke-width="6"/>
+        <rect x="238" y="72" width="132" height="48" fill="none" stroke="currentColor" stroke-width="5"/>
+        ${[0, 1, 2, 3].map((r) => `<path d="M202 ${190 + r * 68} H406" stroke="currentColor" stroke-width="3" opacity=".55"/><path d="M218 ${172 + r * 68} V${206 + r * 68} M246 ${170 + r * 68} V${208 + r * 68} M274 ${172 + r * 68} V${206 + r * 68} M302 ${170 + r * 68} V${208 + r * 68} M330 ${174 + r * 68} L362 ${206 + r * 68}" stroke="${r === 2 ? 'var(--acc)' : 'currentColor'}" stroke-width="5"/>`).join('')}
+      </g>
+      <g transform="rotate(-8 474 398)">
+        <path d="M424 358 L510 342 L540 452 L454 468 Z" fill="none" stroke="var(--acc)" stroke-width="5"/>
+        <path d="M448 396 L506 386 M456 426 L500 418" stroke="var(--acc)" stroke-width="4"/>
+      </g>
+      <path d="M74 462 Q148 522 238 490" fill="none" stroke="var(--acc)" stroke-width="5" stroke-dasharray="2 12"/>
+      <g opacity=".5" fill="currentColor"><circle cx="88" cy="96" r="4"/><circle cx="112" cy="96" r="4"/><circle cx="136" cy="96" r="4"/><circle cx="88" cy="120" r="4"/><circle cx="112" cy="120" r="4"/><circle cx="136" cy="120" r="4"/></g>
+    </g>`,
+  notes: () => `
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M128 170 Q128 130 170 130 H414 L478 194 V476 Q478 500 452 500 H170 Q128 500 128 458 Z" fill="none" stroke="currentColor" stroke-width="6"/>
+      <path d="M414 130 V194 H478" fill="none" stroke="currentColor" stroke-width="5"/>
+      <path d="M180 242 H404 M180 286 H366 M180 330 H398" stroke="currentColor" stroke-width="4" opacity=".55"/>
+      <g transform="rotate(-7 240 410)"><rect x="168" y="368" width="150" height="92" fill="none" stroke="var(--acc)" stroke-width="6"/><path d="M190 396 H298 M190 420 H272" stroke="var(--acc)" stroke-width="4"/></g>
+      <g transform="rotate(8 360 398)"><rect x="312" y="360" width="132" height="82" fill="none" stroke="currentColor" stroke-width="4"/><path d="M332 386 H420 M332 410 H400" stroke="currentColor" stroke-width="3.5" opacity=".65"/></g>
+      <path d="M76 420 Q128 492 222 466" fill="none" stroke="var(--acc)" stroke-width="5" stroke-dasharray="2 12"/>
+      <g opacity=".5" fill="currentColor"><circle cx="482" cy="288" r="4"/><circle cx="506" cy="288" r="4"/><circle cx="530" cy="288" r="4"/><circle cx="482" cy="312" r="4"/><circle cx="506" cy="312" r="4"/><circle cx="530" cy="312" r="4"/></g>
+    </g>`,
+  phone: () => `
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M170 132 Q230 104 292 132 L356 268 Q376 318 330 344 L286 368 Q260 382 236 356 Q196 308 180 258 Q164 206 170 132 Z" fill="none" stroke="currentColor" stroke-width="6"/>
+      <path d="M358 168 Q486 172 500 292 Q510 390 412 422" fill="none" stroke="var(--acc)" stroke-width="6" stroke-dasharray="8 12"/>
+      <path d="M380 406 L412 426 L438 392" fill="none" stroke="var(--acc)" stroke-width="6"/>
+      <circle cx="422" cy="284" r="70" fill="none" stroke="currentColor" stroke-width="5"/>
+      <text x="422" y="316" text-anchor="middle" font-family="Estedad" font-weight="900" font-size="92" fill="var(--acc)">؟</text>
+      <path d="M104 486 Q190 548 300 518" fill="none" stroke="var(--acc)" stroke-width="5" stroke-dasharray="2 12"/>
+      <g opacity=".5" fill="currentColor"><circle cx="112" cy="112" r="4"/><circle cx="136" cy="112" r="4"/><circle cx="160" cy="112" r="4"/><circle cx="112" cy="136" r="4"/><circle cx="136" cy="136" r="4"/><circle cx="160" cy="136" r="4"/></g>
+    </g>`,
+  shift: () => `
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="300" cy="300" r="176" fill="none" stroke="currentColor" stroke-width="6"/>
+      <circle cx="300" cy="300" r="140" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3 14" opacity=".6"/>
+      <path d="M300 300 L300 190" stroke="var(--acc)" stroke-width="9"/>
+      <path d="M300 300 L400 352" stroke="currentColor" stroke-width="7"/>
+      <circle cx="300" cy="300" r="13" fill="var(--acc)"/>
+      <path d="M116 172 Q76 254 116 342" fill="none" stroke="var(--acc)" stroke-width="6"/>
+      <path d="M98 324 L116 346 L136 322" fill="none" stroke="var(--acc)" stroke-width="6"/>
+      <path d="M484 448 Q530 366 488 282" fill="none" stroke="var(--acc)" stroke-width="6"/>
+      <path d="M506 300 L488 278 L468 302" fill="none" stroke="var(--acc)" stroke-width="6"/>
+      <g transform="rotate(-8 116 478)"><path d="M48 448 L188 438 L196 512 L56 522 Z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M74 472 H164 M74 494 H142" stroke="currentColor" stroke-width="4" opacity=".6"/></g>
+      <g transform="rotate(7 478 122)"><path d="M410 86 L544 96 L538 168 L404 158 Z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M432 112 H510 M432 134 H490" stroke="currentColor" stroke-width="4" opacity=".6"/></g>
+    </g>`,
+  sign: () => `
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <g transform="rotate(-4 300 290)">
+        <path d="M150 112 H450 V454 H150 Z" fill="none" stroke="currentColor" stroke-width="6"/>
+        <path d="M190 176 H410 M190 224 H366 M190 272 H398" stroke="currentColor" stroke-width="4" opacity=".55"/>
+        <path d="M196 392 Q238 332 278 374 Q316 414 352 350 Q376 310 410 358" fill="none" stroke="var(--acc)" stroke-width="8"/>
+        <path d="M194 420 H410" stroke="currentColor" stroke-width="3" stroke-dasharray="2 10"/>
+      </g>
+      <g transform="rotate(22 468 358)">
+        <path d="M448 300 L486 310 L472 446 L454 478 L440 444 Z" fill="none" stroke="currentColor" stroke-width="5"/>
+        <path d="M448 300 L464 260 L486 310" fill="var(--acc)" stroke="none"/>
+      </g>
+      <circle cx="444" cy="462" r="48" fill="none" stroke="var(--acc)" stroke-width="6"/>
+      <path d="M422 462 L440 480 L470 444" fill="none" stroke="var(--acc)" stroke-width="6"/>
+      <g opacity=".5" fill="currentColor"><circle cx="94" cy="104" r="4"/><circle cx="118" cy="104" r="4"/><circle cx="142" cy="104" r="4"/><circle cx="94" cy="128" r="4"/><circle cx="118" cy="128" r="4"/><circle cx="142" cy="128" r="4"/></g>
+    </g>`,
+  filephone: () => `
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <rect x="354" y="84" width="176" height="318" rx="26" fill="none" stroke="currentColor" stroke-width="6"/>
+      <path d="M398 118 H486 M398 348 H486" stroke="currentColor" stroke-width="4" opacity=".55"/>
+      <rect x="386" y="158" width="112" height="88" fill="none" stroke="var(--acc)" stroke-width="5"/>
+      <circle cx="420" cy="188" r="10" fill="var(--acc)"/>
+      <path d="M392 230 L428 202 L462 230 L488 208" fill="none" stroke="var(--acc)" stroke-width="4"/>
+      <path d="M398 282 H486 M398 310 H462" stroke="currentColor" stroke-width="4" opacity=".55"/>
+      <path d="M336 246 C268 244 234 278 204 342" fill="none" stroke="var(--acc)" stroke-width="5" stroke-dasharray="9 11"/>
+      <path d="M190 320 L202 346 L230 336" fill="none" stroke="var(--acc)" stroke-width="5"/>
+      <g transform="rotate(-7 196 368)">
+        <path d="M92 342 H226 L258 376 V482 H92 Z" fill="none" stroke="currentColor" stroke-width="6"/>
+        <path d="M226 342 V378 H258" fill="none" stroke="currentColor" stroke-width="5"/>
+        <path d="M124 410 H224 M124 440 H200" stroke="currentColor" stroke-width="4" opacity=".55"/>
+      </g>
+      <g opacity=".5" fill="currentColor"><circle cx="82" cy="100" r="4"/><circle cx="106" cy="100" r="4"/><circle cx="130" cy="100" r="4"/><circle cx="82" cy="124" r="4"/><circle cx="106" cy="124" r="4"/><circle cx="130" cy="124" r="4"/></g>
+    </g>`,
+  record: () => `
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M134 134 Q134 96 178 96 H422 L486 162 V470 Q486 502 456 502 H170 Q134 502 134 464 Z" fill="none" stroke="currentColor" stroke-width="6"/>
+      <path d="M422 96 V162 H486" fill="none" stroke="currentColor" stroke-width="5"/>
+      <path d="M188 214 H422 M188 260 H386" stroke="currentColor" stroke-width="4" opacity=".55"/>
+      <path d="M198 330 H430 M198 388 H430 M198 446 H386" stroke="currentColor" stroke-width="3" opacity=".25"/>
+      ${[0, 1, 2, 3].map((i) => `<circle cx="${216 + i * 62}" cy="${330 + (i % 2) * 58}" r="9" fill="${i === 2 ? 'var(--acc)' : 'currentColor'}"/>`).join('')}
+      <path d="M216 330 L278 330 L340 388 L402 388" fill="none" stroke="var(--acc)" stroke-width="5" stroke-dasharray="7 9"/>
+      <path d="M88 472 Q154 542 250 510" fill="none" stroke="var(--acc)" stroke-width="5" stroke-dasharray="2 12"/>
+      <g opacity=".5" fill="currentColor"><circle cx="474" cy="390" r="4"/><circle cx="498" cy="390" r="4"/><circle cx="522" cy="390" r="4"/><circle cx="474" cy="414" r="4"/><circle cx="498" cy="414" r="4"/><circle cx="522" cy="414" r="4"/></g>
+    </g>`,
 };
 
-const svgWrap = (inner) => `<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" fill="none">${inner}</svg>`;
+const svgWrap = (inner) => `<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" fill="none"><defs><filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#rough)">${inner}</g></svg>`;
 
 /* ------------------------------ frame + evidence helpers ------------------------------ */
 
-function frame(ep, page, theme, body, { grid = false } = {}) {
-  return `<div class="slide ${theme}${grid ? ' grid' : ''}" style="--acc:${ep.accent}">
+const Z_CLASS = ['z-paper', 'z-scene', 'z-paper', 'z-paper', 'z-paper', 'z-cost', 'z-paper', 'z-paper', 'z-bench', 'z-close'];
+const Z_PAGE = ['z-cover', 'z-scene', 'z-ev', 'z-cmp', 'z-root', 'z-cost', 'z-rule', 'z-mv', 'z-bench', 'z-close'];
+
+function frame(ep, page, _theme, body, _opts = {}) {
+  const vol = ep._vol ?? { name: 'اول', color: ep.accent ?? '#E4491F', fg: '#FBF3E4' };
+  return `<div class="slide ${Z_CLASS[page - 1]} ${Z_PAGE[page - 1]}" style="--acc:${vol.color};--acc-fg:${vol.fg}">
     <div class="rail-top">
-      <div class="mast"><img src="${ICON}" alt=""><span>MORVARIZ</span><span class="sep">/</span><span>CASE ROOM</span><span class="sep">·</span><span class="fa">اتاق پرونده</span></div>
-      <div class="case-tag">پروندهٔ ${ep.caseNo} <b>●</b> ${ep.caseEn}</div>
+      <div class="mast"><img src="${ICON}" alt=""><span>MORVARIZ</span><span class="sep">×</span><span>CASE ROOM</span><span class="fa">اتاق پرونده</span></div>
+      <div class="case-tag">دفتر ${vol.name} <b>●</b> پروندهٔ ${ep.caseNo}</div>
     </div>
     <div class="content">${body}</div>
     <div class="rail-bottom"><span class="pg">${fa(page)} <span>/</span> ${fa(10)}</span><span class="mid">دادهٔ نمایشی · سناریوی ساختگی</span><span class="end">${ep.caseEn} · CASE ROOM</span></div>
   </div>`;
 }
 
-function evidenceVisual(visual) {
+function evidenceVisual(e) {
+  const visual = e?.visual;
+  if (visual === 'none') return '';
+  if (visual === 'steps') {
+    const steps = Array.isArray(e.steps) ? e.steps : [];
+    return `<div class="mini-ship">${steps.map((label, i) => `<div class="ship-step ${i < 2 ? 'done' : i === 2 ? 'missing' : ''}">${label}</div>`).join('')}</div>`;
+  }
+  if (visual === 'chatrows') {
+    return e.rows.map((r) => `<div class="chatline"><span class="t">${r.k}</span><span class="b">${r.v}</span></div>`).join('');
+  }
+  if (visual === 'quote') {
+    return `<div class="mini-order">
+      <div class="order-cell"><span>قیمت پایه</span><b>قرارداد / کاتالوگ</b></div>
+      <div class="order-cell empty"><span>تغییر متریال</span><b>بدون تأیید</b></div>
+      <div class="order-cell empty"><span>تحویل فوری</span><b>شفاهی</b></div>
+      <div class="order-cell empty"><span>فاکتور نهایی</span><b>سؤال‌دار</b></div>
+    </div>`;
+  }
   if (visual === 'chat') {
     return `<div class="chatline"><span class="t">16:05</span><span class="b">نسخهٔ ۱ ثبت شد — A1 / لبهٔ گرد</span></div>
       <div class="chatline"><span class="t">16:38</span><span class="b">دکتر: «رنگ A2 شود؛ لبه کمی تیزتر»</span></div>
@@ -563,10 +729,10 @@ function evidenceSlide(ep) {
             <div><div class="etitle">${e.title}</div><div class="esub">${e.subtitle}</div></div>
             <div class="code">${ep.caseEn} · EX-01</div>
           </div>
-          <div class="ev-visual">${evidenceVisual(e.visual)}</div>
-          <div class="ev-rows">
+          <div class="ev-visual">${evidenceVisual(e)}</div>
+          ${e.visual === 'chatrows' ? '' : `<div class="ev-rows">
             ${e.rows.map((r) => `<div class="r"><b>${r.k}</b><span>${r.v}</span></div>`).join('')}
-          </div>
+          </div>`}
         </div>
         ${e.notes.map((n, i) => `<div class="ev-note n${i + 1}">${n.text}</div>`).join('')}
       </div>
@@ -617,11 +783,13 @@ function rootSlide(ep) {
 
 function costSlide(ep) {
   const c = ep.cost;
+  const visible = [...String(c.word).replace(/\u200c/g, '')].length;
+  const wordSize = Math.min(232, Math.max(84, Math.floor(940 / (Math.max(4, visible) * 0.44))));
   return frame(ep, 6, 'ink', `
     <div class="cost">
       <div class="kicker">${c.kicker}</div>
       <div class="cost-ghost">${c.word}</div>
-      <div class="cost-word">${c.word}</div>
+      <div class="cost-word" style="font-size:${wordSize}px !important">${c.word}</div>
       <div class="cost-rule"></div>
       <div class="cost-grid">
         <p class="cost-lead">${c.lead}</p>
@@ -707,15 +875,22 @@ const scenes = [coverSlide, sceneSlide, evidenceSlide, compareSlide, rootSlide, 
   const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--allow-file-access-from-files'] });
   const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
   const warnings = [];
+  const VOLUMES = [
+    { name: 'اول', color: '#E4491F', fg: '#FBF3E4' },
+    { name: 'دوم', color: '#0E6B63', fg: '#FBF3E4' },
+    { name: 'سوم', color: '#C8891B', fg: '#1B1712' },
+  ];
   try {
-    for (const ep of episodes) {
+    for (let epIndex = 0; epIndex < episodes.length; epIndex += 1) {
+      const ep = episodes[epIndex];
+      ep._vol = VOLUMES[Math.floor(epIndex / 6)] ?? VOLUMES[0];
       if (only && !only.includes(ep.slug)) continue;
       const dir = path.join(OUT, ep.slug);
       fs.rmSync(dir, { recursive: true, force: true });
       fs.mkdirSync(dir, { recursive: true });
       let sizeSum = 0;
       for (let i = 0; i < scenes.length; i += 1) {
-        const html = `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>${ep.slug}-${i + 1}</title><style>${css}</style></head><body>${scenes[i](ep)}</body></html>`;
+        const html = `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>${ep.slug}-${i + 1}</title><style>${css}${zineCss}</style></head><body>${scenes[i](ep)}</body></html>`;
         const htmlFile = path.join(tmpDir, `${ep.slug}-${i + 1}.html`);
         fs.writeFileSync(htmlFile, html, 'utf8');
         await page.goto(pathToFileURL(htmlFile).href, { waitUntil: 'load' });
@@ -727,10 +902,11 @@ const scenes = [coverSlide, sceneSlide, evidenceSlide, compareSlide, rootSlide, 
         const check = await page.evaluate(() => {
           const slide = document.querySelector('.slide');
           const content = document.querySelector('.content');
+          const decorativePage = Boolean(content && content.querySelector(':scope > .cover, :scope > .close'));
           return {
             slideOverflow: slide ? slide.scrollHeight - 1350 : 0,
             slideWide: slide ? slide.scrollWidth - 1080 : 0,
-            contentOverflow: content ? content.scrollHeight - content.clientHeight : 0,
+            contentOverflow: content && !decorativePage ? content.scrollHeight - content.clientHeight : 0,
           };
         });
         if (check.slideOverflow > 2 || check.slideWide > 2 || check.contentOverflow > 2) {

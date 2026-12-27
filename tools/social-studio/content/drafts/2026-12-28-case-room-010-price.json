@@ -1,0 +1,209 @@
+{
+  "id": "2026-12-28-case-room-010-price",
+  "briefFa": "اتاق پرونده CR-010: قیمت را بعد از کار گفتیم — کاروسل ده‌اسلایدی قیمت‌گذاری و قرارداد؛ پروندهٔ نمایشی با ده شاهد تصویری و قاعدهٔ میز کار.",
+  "contentType": "product-highlight",
+  "targets": [
+    "instagram"
+  ],
+  "locales": [
+    "fa"
+  ],
+  "localeByPlatform": {
+    "instagram": [
+      "fa"
+    ]
+  },
+  "scheduledAt": "2026-12-28T21:00:00+03:30",
+  "state": "drafted",
+  "assets": [
+    {
+      "id": "asset-2026-12-28-case-room-010-price-01",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-010-price/3acd8d2e5093-cr-010-price-01.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-010-price/01.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "3acd8d2e5093fda176af4381452db3541b38a2b56fc547c2d165e8419e545869",
+      "altText": "جلد پروندهٔ ۰۱۰: «قیمت را بعد از کار گفتیم» — «قیمت همان قبلی است» تا وقتی فاکتور آمد؛ بعد معلوم شد دو ردیف خارج از توافق بوده.",
+      "notesFa": "اتاق پرونده CR-010 — اسلاید 1 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-010-price-02",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-010-price/5c0a6427ced8-cr-010-price-02.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-010-price/02.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "5c0a6427ced8b8549fb28d6fefc8ae6bef2728fd4734174dd70767b6eabd5cb8",
+      "altText": "صحنهٔ آغازین ۱۱:۱۵ در مالی ← کلینیک. کار تحویل شده. فاکتور دو ردیف اضافه دارد: تغییر متریال و تحویل فوری. دکتر می‌گوید این‌ها را قبول نکرده و لابراتوار می‌گوید شفاهی هماهنگ شده. قیمت پایه از اول روی پرونده نبوده.",
+      "notesFa": "اتاق پرونده CR-010 — اسلاید 2 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-010-price-03",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-010-price/e409ac926264-cr-010-price-03.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-010-price/03.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "e409ac926264251b4b47a26b2c7b57b126021ce248fcb1e9a61c3784dcaf858d",
+      "altText": "سند ۱ — فاکتور دو ردیف بیشتر دارد: فاکتور نمایشی — مبالغ ساختگی",
+      "notesFa": "اتاق پرونده CR-010 — اسلاید 3 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-010-price-04",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-010-price/22628384f837-cr-010-price-04.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-010-price/04.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "22628384f8378edfca61b8459cbcb6b521ab1d25f088dd7862e5aae20623dcde",
+      "altText": "مقایسهٔ سند ۲ / دو نوع توافق قیمت: قیمت شفاهی در برابر قیمت روی پرونده. فاکتوری که سند ندارد، دعوا دارد",
+      "notesFa": "اتاق پرونده CR-010 — اسلاید 4 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-010-price-05",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-010-price/9a3d0dc55722-cr-010-price-05.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-010-price/05.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "9a3d0dc55722a6f30faf795e4f172da322c303b4d6f4061883aa161bf1cb1c37",
+      "altText": "نقشهٔ علت: توافق قیمت از پرونده جدا بود و فقط بعد از تحویل سر فاکتور پیدا شد. بین سفارش و فاکتور، توافق قیمت روی پرونده ثبت نشده بود.",
+      "notesFa": "اتاق پرونده CR-010 — اسلاید 5 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-010-price-06",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-010-price/9959cbc461a3-cr-010-price-06.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-010-price/06.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "9959cbc461a3adbcb1a554a44244f12ad40ad13863251c351d3087d060cc1b82",
+      "altText": "پوستر هزینه: صورتحساب سؤال‌دار. وقتی قیمت روی پرونده نیست، هر ردیف فاکتور به یک مذاکره تبدیل می‌شود.",
+      "notesFa": "اتاق پرونده CR-010 — اسلاید 6 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-010-price-07",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-010-price/2f599aa13e74-cr-010-price-07.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-010-price/07.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "2f599aa13e74b81cdebddaf4941ae60c604452b75e371556999b52daae9bf80e",
+      "altText": "قاعدهٔ اتاق پرونده: قیمت و دامنهٔ کار را قبل از شروع روی پرونده ببند.",
+      "notesFa": "اتاق پرونده CR-010 — اسلاید 7 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-010-price-08",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-010-price/387fbf8ff064-cr-010-price-08.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-010-price/08.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "387fbf8ff0642762fb52d05687974f9a81e498db564f63130b81ab04f9511bca",
+      "altText": "ثبت روی پرونده در Morvariz: قرارداد، قیمت پایه و تغییرهای تأییدشده کنار همان پرونده می‌مانند تا فاکتور قابل تطبیق باشد.",
+      "notesFa": "اتاق پرونده CR-010 — اسلاید 8 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-010-price-09",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-010-price/62430af342c6-cr-010-price-09.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-010-price/09.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "62430af342c6e97cc12e451d77d0524a5d8cf2cbde7620d055d6d42d681c2022",
+      "altText": "کارت میز: قبل از قبول سفارش، قیمت را با این چهار خط ببند.",
+      "notesFa": "اتاق پرونده CR-010 — اسلاید 9 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-010-price-10",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-010-price/c22420836ac0-cr-010-price-10.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-010-price/10.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "c22420836ac0196b2f67449ad1762b8987707d298c04080a84e929984844b947",
+      "altText": "پایان پرونده: فاکتوری که سند ندارد، فقط شروع یک مذاکره است. این را برای مدیر مالی و مسئول پذیرش لابراتوار بفرست.",
+      "notesFa": "اتاق پرونده CR-010 — اسلاید 10 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    }
+  ],
+  "texts": {
+    "fa": {
+      "text": "کار تحویل شده و فاکتور آمده؛ دو ردیف بیشتر از حد معمول: تغییر متریال و تحویل فوری. دکتر می‌گوید قبول نکرده، لابراتوار می‌گوید شفاهی هماهنگ شده و پذیرش هم نمی‌داند قیمت پایه کجا ثبت شده بود.\n\nوقتی قیمت و دامنهٔ کار روی پرونده نباشد، هر ردیف فاکتور به یک مذاکره تبدیل می‌شود. قیمت پایه باید از کاتالوگ یا قرارداد بیاید، تغییر متریال و فوریت قبل از شروع تأیید شود و فاکتور فقط همان ردیف‌ها را نشان دهد.\n\nدر Morvariz قرارداد، قیمت و تغییرهای تأییدشده کنار همان پرونده می‌مانند تا فاکتور قابل تطبیق باشد.\n\nاسلایدها را ببین و کارت میز آخر را ذخیره کن.",
+      "hashtags": [
+        "#Morvariz",
+        "#اتاق_پرونده",
+        "#مدیریت_مالی"
+      ],
+      "altText": "کاروسل ده‌اسلایدی «اتاق پرونده»، پروندهٔ ۰۱۰: قیمت را بعد از کار گفتیم. «قیمت همان قبلی است» تا وقتی فاکتور آمد؛ بعد معلوم شد دو ردیف خارج از توافق بوده."
+    },
+    "en": {
+      "text": "The job is delivered and the invoice arrives with two extra lines: a material change and a rush fee. The dentist says those were not approved, the lab says it was agreed by phone, and reception cannot say where the base price was recorded.\n\nWhen price and scope live outside the case, every invoice line turns into a negotiation. The base price belongs in the catalogue or contract, material and rush changes need approval before work starts, and the final invoice should only mirror those lines.\n\nIn Morvariz contract, price and approved changes stay on the same case so the invoice can be matched to them.\n\nSwipe through and save the bench card at the end.",
+      "hashtags": [
+        "#Morvariz",
+        "#CaseRoom",
+        "#DentalLab"
+      ],
+      "altText": "Ten-slide Case Room dossier (case CR-010) about pricing and contracts; a synthetic demo case told through ten visual exhibits."
+    },
+    "ar": {
+      "text": "سُلِّم العمل ووصلت الفاتورة بردي‌فين إضافيين: تغيير المادة واستعجال. يقول الطبيب إنه لم يوافق عليهما، ويقول المختبر إنهما اتُّفق عليهما هاتفيًا، ولا تعرف الاستقبال أين سُجّل السعر الأساسي.\n\nعندما يبقى السعر ونطاق العمل خارج الملف، يتحول كل ردي‌ف في الفاتورة إلى مفاوضة. السعر الأساسي يأتي من الكاتالوج أو العقد، وتغيير المادة والاستعجال يُعتمدان قبل البدء، والفاتورة النهائية تعكس هذه البنود فقط.\n\nفي Morvariz يبقى العقد والسعر والتغييرات المعتمدة على الملف نفسه ليكون من الممكن مطابقة الفاتورة بها.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#الإدارة_المالية"
+      ],
+      "altText": "عرض من عشر شرائح لـ«اتاق پرونده» (CR-010) حول التسعير والعقود؛ حالة تجريبية بعشرة شواهد بصرية."
+    },
+    "de": {
+      "text": "Die Arbeit ist geliefert, die Rechnung kommt mit zwei Zusatzposten: Materialwechsel und Eilzuschlag. Die Praxis sagt, beides sei nicht freigegeben; das Labor sagt, es sei telefonisch vereinbart; die Annahme weiß nicht, wo der Grundpreis erfasst war.\n\nLiegen Preis und Leistungsumfang außerhalb des Falls, wird jede Rechnungszeile zur Verhandlung. Der Grundpreis gehört in Katalog oder Vertrag, Material- und Eiländerungen brauchen vor Produktionsbeginn eine Freigabe, und die Rechnung spiegelt nur diese Zeilen.\n\nIn Morvariz bleiben Vertrag, Preis und freigegebene Änderungen an derselben Fallakte, sodass die Rechnung abgleichbar ist.\n\nWisch durch und speichere die Werkbankkarte am Ende.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#Finanzverwaltung"
+      ],
+      "altText": "Zehnteiliges Case-Room-Dossier (CR-010) über Preise und Verträge; ein synthetischer Demofall mit zehn visuellen Belegen."
+    }
+  },
+  "disclaimers": {
+    "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+    "en": "This carousel uses synthetic demo data and contains no real patient information.",
+    "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+    "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+  },
+  "createdAt": "2026-12-27T13:45:00.000Z",
+  "updatedAt": "2026-12-27T13:45:00.000Z",
+  "history": [],
+  "approval": null,
+  "payload": null
+}

@@ -1,0 +1,209 @@
+{
+  "id": "2026-12-29-case-room-013-newtech",
+  "briefFa": "اتاق پرونده CR-013: تکنسین جدید، پروندهٔ قدیمی — کاروسل ده‌اسلایدی دانش و تاریخچهٔ پرونده؛ پروندهٔ نمایشی با ده شاهد تصویری و قاعدهٔ میز کار.",
+  "contentType": "product-highlight",
+  "targets": [
+    "instagram"
+  ],
+  "locales": [
+    "fa"
+  ],
+  "localeByPlatform": {
+    "instagram": [
+      "fa"
+    ]
+  },
+  "scheduledAt": "2026-12-29T06:00:00+03:30",
+  "state": "drafted",
+  "assets": [
+    {
+      "id": "asset-2026-12-29-case-room-013-newtech-01",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-013-newtech/33182bf78375-cr-013-newtech-01.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-013-newtech/01.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "33182bf78375018f3b60674ca99cb7d2861426ae7693033d097d6272deabd841",
+      "altText": "جلد پروندهٔ ۰۱۳: «تکنسین جدید، پروندهٔ قدیمی» — تکنسین جدید پشت میز نشست؛ پروندهٔ نیمه‌کاره فقط در ذهن نفر قبلی زنده بود.",
+      "notesFa": "اتاق پرونده CR-013 — اسلاید 1 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-013-newtech-02",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-013-newtech/25446a87c77a-cr-013-newtech-02.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-013-newtech/02.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "25446a87c77aa40d2973dd72e4eb006c6e92de7bcd109cb2ab5c7ab01c3c1f43",
+      "altText": "صحنهٔ آغازین ۰۹:۰۰ در میز کار جدید. نفر قبلی رفته و پرونده‌ای نیمه‌کاره روی میز مانده. تکنسین جدید تاریخچه، تصمیم‌ها و تماس‌های قبلی را ندارد؛ مجبور است از پذیرش و دکتر سؤال بپرسد و همان اشتباه قبلی را دوباره کشف کند.",
+      "notesFa": "اتاق پرونده CR-013 — اسلاید 2 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-013-newtech-03",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-013-newtech/59e93741edff-cr-013-newtech-03.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-013-newtech/03.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "59e93741edffaa07190316db8f67a9583b1b78e484feeb539b91204874e24f62",
+      "altText": "سند ۱ — هر تکه از پرونده در یک گوشی: پروندهٔ نمایشی — بدون اطلاعات بیمار",
+      "notesFa": "اتاق پرونده CR-013 — اسلاید 3 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-013-newtech-04",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-013-newtech/39050d525897-cr-013-newtech-04.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-013-newtech/04.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "39050d52589736f0aa8e1a26e907c91bc94ec9f4bb2173205de37f9cc4a3a1b5",
+      "altText": "مقایسهٔ سند ۲ / دو نوع تحویل پرونده: حافظهٔ نفر قبلی در برابر تاریخچهٔ همان پرونده. پرونده باید بدون صاحب قبلی‌اش هم خوانده شود",
+      "notesFa": "اتاق پرونده CR-013 — اسلاید 4 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-013-newtech-05",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-013-newtech/c1f94abb459c-cr-013-newtech-05.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-013-newtech/05.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "c1f94abb459c2a72cf2b37e4f32f25343e5115a1d0873236d1f506adf1a3d9c0",
+      "altText": "نقشهٔ علت: تاریخچهٔ تصمیم‌ها روی پرونده نبود و با رفتن نفر قبلی از دست رفت. بین تصمیم‌ها و نفر بعدی، هیچ تاریخچه‌ای روی پرونده نماند.",
+      "notesFa": "اتاق پرونده CR-013 — اسلاید 5 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-013-newtech-06",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-013-newtech/45113c509083-cr-013-newtech-06.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-013-newtech/06.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "45113c5090832d1b00d6ccb81c203b8ed986291aa6eb18f7ed04f38cf667efbb",
+      "altText": "پوستر هزینه: شروع از صفر. وقتی تاریخچه روی پرونده نباشد، هر تکنسین جدید همان مسیر را دوباره کشف می‌کند.",
+      "notesFa": "اتاق پرونده CR-013 — اسلاید 6 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-013-newtech-07",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-013-newtech/39a38d91b1c9-cr-013-newtech-07.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-013-newtech/07.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "39a38d91b1c9ca8f4ada6a1db82dc0685e4b456e59ee5b5123273c24911c3bed",
+      "altText": "قاعدهٔ اتاق پرونده: پرونده باید بدون صاحب قبلی‌اش هم خوانده شود.",
+      "notesFa": "اتاق پرونده CR-013 — اسلاید 7 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-013-newtech-08",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-013-newtech/a3b207e86aa1-cr-013-newtech-08.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-013-newtech/08.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "a3b207e86aa1aa977aa84481091d3ae57ba780f5e4b5e43ae2e45c2519243568",
+      "altText": "ثبت روی پرونده در Morvariz: تاریخچه، فایل‌ها و تصمیم‌ها روی همان پرونده می‌مانند تا نفر بعدی از صفر شروع نکند.",
+      "notesFa": "اتاق پرونده CR-013 — اسلاید 8 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-013-newtech-09",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-013-newtech/0fed13080cfc-cr-013-newtech-09.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-013-newtech/09.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "0fed13080cfc509e97e6c234bcc34693a17b107c8f84d362eb8e6872c9d80eda",
+      "altText": "کارت میز: قبل از تحویل یک پرونده به نفر بعدی، این چهار خط را چک کن.",
+      "notesFa": "اتاق پرونده CR-013 — اسلاید 9 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-29-case-room-013-newtech-10",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-013-newtech/456c23c65b30-cr-013-newtech-10.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-013-newtech/10.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "456c23c65b30d0949351f31a8f110ca23a815df2808c6f2e3e78f7c156c4b876",
+      "altText": "پایان پرونده: پرونده‌ای که فقط در ذهن صاحبش زنده است، فردا مرده است. این را برای مدیر لابراتوار و تکنسین ارشد بفرست.",
+      "notesFa": "اتاق پرونده CR-013 — اسلاید 10 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    }
+  ],
+  "texts": {
+    "fa": {
+      "text": "تکنسین قبلی رفته و یک پروندهٔ نیمه‌کاره روی میز مانده. نفر جدید نه تاریخچه را می‌داند، نه تصمیم‌های قبلی را؛ پس دوباره از پذیرش و دکتر سؤال می‌پرسد و همان مسیر را از اول کشف می‌کند.\n\nوقتی تصمیم‌ها و فایل‌ها روی پرونده نباشند، دانش لابراتوار به حافظهٔ آدم‌ها گره می‌خورد؛ با رفتن یا جابه‌جا شدن یک نفر، کار می‌ایستد یا اشتباه قبلی تکرار می‌شود.\n\nدر Morvariz تاریخچه، فایل‌ها و تصمیم‌ها روی همان پرونده می‌مانند تا هر تکنسین جدیدی از خود پرونده ادامه دهد.\n\nاسلایدها را ورق بزن و کارت میز آخر را ذخیره کن.",
+      "hashtags": [
+        "#Morvariz",
+        "#اتاق_پرونده",
+        "#مدیریت_دانش"
+      ],
+      "altText": "کاروسل ده‌اسلایدی «اتاق پرونده»، پروندهٔ ۰۱۳: تکنسین جدید، پروندهٔ قدیمی. تکنسین جدید پشت میز نشست؛ پروندهٔ نیمه‌کاره فقط در ذهن نفر قبلی زنده بود."
+    },
+    "en": {
+      "text": "The previous technician left and a half-finished case sits on the bench. The new person knows neither the history nor the decisions, so they ask reception and the dentist again and rediscover the same path from scratch.\n\nWhen decisions and files do not live on the case, lab knowledge is tied to people’s memory. One person moves on and the work stalls or the same mistake repeats.\n\nIn Morvariz history, files and decisions stay on the same case so the next technician can continue from the record itself.\n\nSwipe through and save the bench card at the end.",
+      "hashtags": [
+        "#Morvariz",
+        "#CaseRoom",
+        "#DentalLab"
+      ],
+      "altText": "Ten-slide Case Room dossier (case CR-013) about case knowledge; a synthetic demo case told through ten visual exhibits."
+    },
+    "ar": {
+      "text": "ذهب الفني السابق وبقي ملف نصف مكتمل على الطاولة. لا يعرف الشخص الجديد التاريخ ولا القرارات، فيسأل الاستقبال والطبيب من جديد ويكتشف المسار نفسه من الصفر.\n\nعندما لا تكون القرارات والملفات على الملف نفسه، ترتبط معرفة المختبر بذاكرة الأشخاص. برحيل شخص واحد يتوقف العمل أو يتكرر الخطأ نفسه.\n\nفي Morvariz يبقى التاريخ والملفات والقرارات على الملف نفسه ليبدأ الفني التالي من السجل مباشرة.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#إدارة_المعرفة"
+      ],
+      "altText": "عرض من عشر شرائح لـ«اتاق پرونده» (CR-013) حول معرفة الملف؛ حالة تجريبية بعشرة شواهد بصرية."
+    },
+    "de": {
+      "text": "Die vorherige Technikerin ist weg, und ein halbfertiger Fall liegt auf der Werkbank. Die neue Person kennt weder Historie noch Entscheidungen, fragt Annahme und Praxis erneut und entdeckt denselben Weg von vorn.\n\nLiegen Entscheidungen und Dateien nicht am Fall, hängt das Wissen des Labors an Erinnerungen von Menschen. Geht eine Person, steht die Arbeit oder derselbe Fehler wiederholt sich.\n\nIn Morvariz bleiben Historie, Dateien und Entscheidungen an derselben Fallakte, sodass die nächste Technikerin direkt aus dem Fall weiterarbeitet.\n\nWisch durch und speichere die Werkbankkarte am Ende.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#Wissensmanagement"
+      ],
+      "altText": "Zehnteiliges Case-Room-Dossier (CR-013) über Fallwissen; ein synthetischer Demofall mit zehn visuellen Belegen."
+    }
+  },
+  "disclaimers": {
+    "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+    "en": "This carousel uses synthetic demo data and contains no real patient information.",
+    "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+    "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+  },
+  "createdAt": "2026-12-27T13:45:00.000Z",
+  "updatedAt": "2026-12-27T13:45:00.000Z",
+  "history": [],
+  "approval": null,
+  "payload": null
+}

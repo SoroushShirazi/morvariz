@@ -1,5 +1,5 @@
 /*
- * CASE ROOM / اتاق پرونده — episode data for 8 ten-slide Instagram carousels.
+ * CASE ROOM / اتاق پرونده — episode data for 18 ten-slide Instagram carousels (3 volumes).
  * Every episode is a synthetic demo case; no real patient or clinic data.
  */
 module.exports = [
@@ -998,4 +998,5 @@ module.exports = [
       de: ['#Morvariz', '#DentalLab', '#Materialverfolgung'],
     },
   },
+  ...require('./case-room-data-extra.cjs'),
 ];

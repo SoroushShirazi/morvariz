@@ -37,11 +37,11 @@ Read `references/anti-slop-playbook.md` for the full synthesis. Minimum bar:
 
 Read the visual and structural sections in `references/anti-slop-playbook.md`. For this repo, use the **CASE ROOM / اتاق پرونده** system in `Morvariz-Content-Studio/00-Brand-System/templates/compose-case-room.cjs` + `case-room-data.cjs`:
 
-- 1080×1350 (4:5), JPEG, grain, Estedad display + Vazirmatn body + Manrope for Latin labels.
-- Palette: midnight navy `#07121E`, deep teal `#0B3C42`, ink `#0F0E0D`, bone paper `#EFE5D4`, per-episode accent from `{coral #FF5B2E, mint #7FE0D4, amber #F2B35C}`.
-- Every post is a numbered 10-slide dossier episode: cover, cold-open scene, evidence sheet, comparison, root-cause map, cost poster, rule card, Morvariz case-record ledger, bench card, closing. Custom SVG motif per episode + document visuals + blueprint grids; no screenshots, no rounded SaaS cards, no gradients, no stock 3D.
-- Keep the series identity stable; vary motifs, evidence visuals and cover compositions between episodes.
-- Minimum readable sizes at 1080px: body ≥ 24px (main narrative ≥ 28–38px), titles 46–198px, micro labels ≥ 16px. Each slide carries one beat; slide text should be scannable on a phone.
+- 1080×1350 (4:5), JPEG, newsprint grain, **Lalezar** display + **Shabnam** body. Do not default back to Estedad/Vazirmatn or techy monospace meta labels.
+- Riso/zine palette: warm newsprint `#F3EBDD`, ink `#171512`, paper `#FBF5EA`; three volume accents: Vol 1 vermilion `#E4491F`, Vol 2 deep teal `#0E6B63`, Vol 3 ochre `#C8891B` (with cream or ink foreground chosen for contrast).
+- Every post is a numbered 10-slide zine episode grouped into three volumes ("دفتر اول/دوم/سوم", 6 episodes each): cover, cold-open scene, evidence clipping, comparison slips, hand-drawn cause map, typographic cost poster, rule page, Morvariz notebook ledger, bench card, closing. Rough inked SVG motifs, torn/tape paper collage, halftone dots, no screenshots, no rounded SaaS cards, no dark blueprint grids.
+- Keep the volume identity and series structure stable; vary motifs, evidence visuals, layouts and cover compositions between episodes. Avoid repeating the same skeleton feel — rotate cut-paper placement, image tone, and visual anchors.
+- Typography sizes at 1080px: body ≥ 22–30px, headings 45–130px, display hooks up to 236px only when auto-fit avoids clipping. Each slide carries one beat and must read on a phone.
 - Keep the current theme and 10-slide rhythm; do not regress to screenshot + headline cards.
 
 ### 4. Use Instagram format mechanics
@@ -69,7 +69,7 @@ The 3-hour automation drafts the next episode from actual product capabilities a
 - `references/instagram-reach-playbook.md` — carousel structure, hooks, captions, pillar ideas, measurement (with honest limits).
 - `references/sources.md` — the source repositories, what each contributed, and links.
 - `scripts/slop-audit.mjs` — deterministic warning scanner for captions/hashtags.
-- `Morvariz-Content-Studio/00-Brand-System/templates/compose-case-room.cjs` + `case-room-data.cjs` — current CASE ROOM 10-slide Instagram renderer and episode data.
+- `Morvariz-Content-Studio/00-Brand-System/templates/compose-case-room.cjs` + `case-room-zine-style.cjs` + `case-room-data.cjs` / `case-room-data-extra.cjs` — current 18-episode CASE ROOM zine renderer (3 volumes × 6 episodes × 10 slides).
 - `tools/social-studio/scripts/publish-due.mjs` — publishes approved posts whose `scheduledAt` is due (all publish gates still enforced).
 - `tools/social-studio/scripts/stage-instagram-draft.mjs` — stages drafts into `calendar.json` as validated.
 
