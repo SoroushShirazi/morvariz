@@ -220,7 +220,8 @@ public sealed class MembershipService(
         {
             invitation.State = InvitationState.Accepted;
             await invitations.UpdateAsync(invitation, ct);
-            await uow.SaveChangesAsync(ct);
+            try { await uow.SaveChangesAsync(ct); }
+            catch (ConcurrencyConflictException) { /* invitation already consumed concurrently */ }
             return Result<Guid>.Fail(Errors.Conflict("Already an active member."));
         }
 

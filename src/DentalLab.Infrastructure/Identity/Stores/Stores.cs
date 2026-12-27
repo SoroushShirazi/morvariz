@@ -95,7 +95,16 @@ public sealed class UserAccounts(UserManager<LabUser> users, OperationsDbContext
             UserName = userName, Email = email, DisplayName = userName,
             EmailConfirmed = emailConfirmed, CreatedAtUtc = DateTimeOffset.UtcNow
         };
-        var outcome = await users.CreateAsync(user, password);
+        Microsoft.AspNetCore.Identity.IdentityResult outcome;
+        try
+        {
+            outcome = await users.CreateAsync(user, password);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is Microsoft.Data.SqlClient.SqlException sql && (sql.Number == 2601 || sql.Number == 2627))
+        {
+            // Concurrent registration/accept race: Identity's unique email index won.
+            return Result<Guid>.Fail(Errors.Conflict("An account with this email address already exists."));
+        }
         if (!outcome.Succeeded)
             return Result<Guid>.Fail(Errors.Validation(string.Join("; ", outcome.Errors.Select(e => e.Description))));
         return Result<Guid>.Ok(user.Id);
