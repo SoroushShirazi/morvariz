@@ -187,8 +187,16 @@ async function main() {
       { ok: false, error: published?.error || 'PUBLISH_FAILED', publishExit: child.status, dryRun: Boolean(published?.dryRun) },
     );
   }
-  if (dryRun || published.dryRun) {
+  if (dryRun) {
     ok('انتشار آزمایشی موفق بود؛ پست واقعی منتشر نشد (dry-run).');
+  } else if (published.dryRun) {
+    bad('انتشار واقعی انجام نشد: کلید LIVE_ENABLED یا پیش‌نیازهای live فعال نیست.');
+    return finish(EXIT_CODES.stuck, {
+      ok: false,
+      error: 'LIVE_NOT_ENABLED',
+      dryRun: true,
+      postId,
+    });
   } else {
     ok(`پست واقعی منتشر شد. remoteId=${published.externalId ?? '-'}`);
   }
