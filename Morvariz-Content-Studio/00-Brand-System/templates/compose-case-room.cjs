@@ -556,6 +556,20 @@ const motif = {
       </g>
       <g opacity=".5" fill="currentColor"><circle cx="82" cy="100" r="4"/><circle cx="106" cy="100" r="4"/><circle cx="130" cy="100" r="4"/><circle cx="82" cy="124" r="4"/><circle cx="106" cy="124" r="4"/><circle cx="130" cy="124" r="4"/></g>
     </g>`,
+  access: () => `
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M196 292 V212 Q196 104 300 104 Q404 104 404 212 V292" fill="none" stroke="currentColor" stroke-width="7"/>
+      <rect x="152" y="280" width="296" height="232" rx="14" fill="var(--bg)" stroke="currentColor" stroke-width="7"/>
+      <circle cx="300" cy="372" r="30" fill="none" stroke="var(--acc)" stroke-width="7"/>
+      <path d="M300 402 V474" stroke="var(--acc)" stroke-width="8"/>
+      <path d="M92 242 H146 M92 296 H142 M92 350 H146" stroke="currentColor" stroke-width="4" opacity=".5"/>
+      <g transform="rotate(24 472 418)">
+        <circle cx="472" cy="378" r="32" fill="none" stroke="currentColor" stroke-width="6"/>
+        <path d="M472 410 V498 M472 468 H506 M472 488 H498" stroke="currentColor" stroke-width="6"/>
+      </g>
+      <path d="M196 292 Q150 338 198 386" fill="none" stroke="var(--acc)" stroke-width="5" stroke-dasharray="3 10"/>
+      <g opacity=".55" fill="currentColor"><circle cx="498" cy="124" r="4"/><circle cx="522" cy="124" r="4"/><circle cx="498" cy="148" r="4"/><circle cx="522" cy="148" r="4"/></g>
+    </g>`,
   record: () => `
     <g stroke-linecap="round" stroke-linejoin="round">
       <path d="M134 134 Q134 96 178 96 H422 L486 162 V470 Q486 502 456 502 H170 Q134 502 134 464 Z" fill="none" stroke="currentColor" stroke-width="6"/>
