@@ -1,7 +1,7 @@
 {
   "version": 1,
   "noteFa": "تقویم تنها جای پست‌هاست. هر پست از حالت idea شروع می‌شود و فقط با تأیید مالک جلو می‌رود. briefFa یک ایدهٔ خام است، نه متن آماده؛ عدد، قیمت، گواهی و آمار در آن نیست.",
-  "updatedAt": "2026-12-27T12:29:28.235Z",
+  "updatedAt": "2026-12-27T12:46:31.587Z",
   "posts": [
     {
       "id": "2026-12-01-case-story",
@@ -165,8 +165,8 @@
       "createdAt": "2026-11-25T09:00:00+03:30"
     },
     {
-      "id": "2026-12-29-tooth-truth-fa",
-      "briefFa": "نمودار دندان از خود پرونده ساخته می‌شود؛ نه از یک تصویر تزئینی. نمایش کاربرد واقعی اپلیکیشن در بخش بالینی.",
+      "id": "2026-12-29-lost-case-fa",
+      "briefFa": "روایت دست‌به‌دست شدن پرونده بین کلینیک و لابراتوار؛ کاروسل هشت‌اسلایدی دفترچهٔ لابراتوار ۰۱.",
       "contentType": "product-highlight",
       "targets": [
         "instagram"
@@ -183,84 +183,178 @@
       "state": "validated",
       "assets": [
         {
-          "id": "asset-2026-12-29-tooth-truth-fa",
+          "id": "asset-2026-12-29-lost-case-fa-01",
           "type": "image",
-          "filePath": "content/assets/2026-12/d2bcfe17-tooth-truth-fa.png",
-          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/post-02-tooth-truth.png",
+          "filePath": "content/assets/2026-12/field-notes/p01-lost-case/60fd8e07d038-p01-lost-case-slide-01.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p01-lost-case/slide-01.jpg",
           "aspect": "4:5",
           "width": 1080,
           "height": 1350,
-          "contentType": "image/png",
+          "contentType": "image/jpeg",
           "durationSeconds": null,
-          "sha256": "d2bcfe170fb5cc783362280f8f99caf88462e980be31529661c0086ca7a7ccfa",
-          "notesFa": "نمودار دندان همان پرونده در اپلیکیشن Morvariz (دادهٔ نمایشی؛ بدون اطلاعات بیمار واقعی)."
+          "sha256": "60fd8e07d03854b3a7d179d2108a7f03d7d0f49309c02afbbabe125e801d0dba",
+          "altText": "اسلاید روی جلد: تیتر «پرونده‌ای که گم می‌شود، تقصیر یک نفر نیست.» و مسیر نقطه‌چین از کلینیک به واتساپ، میز کار، تولید و تحویل با یک حلقهٔ قطع‌شده.",
+          "notesFa": "اسلاید 1 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2026-12-29-lost-case-fa-02",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p01-lost-case/3586aa0cf69a-p01-lost-case-slide-02.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p01-lost-case/slide-02.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "3586aa0cf69a83d317600c8cfb5ccb30855144f1abb6a22a20cbc280ba140a46",
+          "altText": "روایت سه‌شنبه عصر: پرسش دکتر «نسخهٔ جدید را ساختید؟» و پاسخ تکنسین «ما نسخهٔ دوشنبه را داشتیم.» و سه برگهٔ واتساپ، برگهٔ میز و صف تولید.",
+          "notesFa": "اسلاید 2 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2026-12-29-lost-case-fa-03",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p01-lost-case/c4effc588da0-p01-lost-case-slide-03.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p01-lost-case/slide-03.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "c4effc588da0cd3303f2259f68da7f1608613a81237a976953362830f3041ab0",
+          "altText": "سه پرسش بی‌جواب روی زمینهٔ سبز تیره: کدام نسخه معتبر است، تغییر را چه کسی تأیید کرد و کدام مسئول باید خبردار می‌شد.",
+          "notesFa": "اسلاید 3 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2026-12-29-lost-case-fa-04",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p01-lost-case/0e2d01511252-p01-lost-case-slide-04.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p01-lost-case/slide-04.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "0e2d01511252dd284e5828042a9ab2fe6d52798c566a04226063f6783e227d19",
+          "altText": "دو برگهٔ نسخهٔ ۱ و نسخهٔ ۲ با تغییر رنگ A2 که فقط تلفنی ثبت شده و علامت سؤال بزرگ.",
+          "notesFa": "اسلاید 4 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2026-12-29-lost-case-fa-05",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p01-lost-case/739ec0aa2041-p01-lost-case-slide-05.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p01-lost-case/slide-05.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "739ec0aa20410a27bbd8881c408ba4310f0606979482b16e6296d76062b91e39",
+          "altText": "کلمهٔ بزرگ «دوباره‌کاری» با زنجیر قطع‌شده و توضیح هزینهٔ واقعی: عقب افتادن نوبت بیمار، وقت دوبارهٔ تکنسین و ترک اعتماد.",
+          "notesFa": "اسلاید 5 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2026-12-29-lost-case-fa-06",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p01-lost-case/7d92a844cf65-p01-lost-case-slide-06.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p01-lost-case/slide-06.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "7d92a844cf653c4c2f5099c37adfd24f41bf678c4c3d92b053af8ba1a75bc758",
+          "altText": "چک‌لیست سه موردی قبل از شروع کار: نسخهٔ معتبر، تأییدکنندهٔ تغییر و وضعیت فعلی کار.",
+          "notesFa": "اسلاید 6 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2026-12-29-lost-case-fa-07",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p01-lost-case/9a9399925108-p01-lost-case-slide-07.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p01-lost-case/slide-07.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "9a939992510855d9da40cacbf4fab4823255cb01224a0a17cbb6f0d2954bed08",
+          "altText": "نمونهٔ دفتر ثبت تغییرات روی یک پروندهٔ نمایشی با سه ردیف: ثبت نسخهٔ ۱، تغییر رنگ به A2 و ثبت نسخهٔ ۲.",
+          "notesFa": "اسلاید 7 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2026-12-29-lost-case-fa-08",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p01-lost-case/3721a0297acf-p01-lost-case-slide-08.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p01-lost-case/slide-08.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "3721a0297acf8f3bbd3034e2377f6a8eb1cfd4adb9ac2c4922134761632e3f01",
+          "altText": "اسلاید پایانی با نقل‌قول «پرونده وقتی گم می‌شود که تصمیم‌ها جایی ثبت نشوند که کار انجام می‌شود» و دعوت به فرستادن برای همکار.",
+          "notesFa": "اسلاید 8 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
         }
       ],
       "texts": {
         "fa": {
-          "text": "هر پروندهٔ بالینی از دندان شروع می‌شود.\n\nدر Morvariz نمودار دندان از خودِ پرونده ساخته می‌شود؛ از همان اقلام ثبت‌شده، با همان دندان‌ها و همان تاریخچه. می‌توانی دندان‌های دائمی و شیری را ببینی، شماره‌گذاری FDI یا یونیورسال و پالمر را انتخاب کنی و وضعیت هر دندان را از روی اقلام همان پرونده بخوانی.\n\nنمودار همان چیزی را نشان می‌دهد که ثبت شده است؛ معاینه و تصمیم بالینی همچنان کار دندان‌پزشک است.\n\nبرای شروع، از لینک بایو یک حساب بسازید.",
+          "text": "سه‌شنبه عصر، دکتر زنگ می‌زند: «نسخهٔ جدید را ساختید؟»\nتکنسین می‌گوید: «ما نسخهٔ دوشنبه را داشتیم.»\n\nهیچ‌کس دروغ نمی‌گوید. نسخهٔ جدید در واتساپ است، نسخهٔ قبلی روی برگهٔ کنار میز، و صف تولید هنوز روی نسخهٔ اول مانده. بین این سه جا، یک تصمیم گم می‌شود و بعد اسمش می‌شود «دوباره‌کاری».\n\nدوباره‌کاری فقط یک پروتز جدید نیست. نوبت بیمار عقب می‌افتد، تکنسین روی کار قبلی دوباره وقت می‌گذارد و اعتماد بین کلینیک و لابراتوار ترک می‌خورد.\n\nاین مشکل با یک جملهٔ قشنگ حل نمی‌شود؛ سه چیز باید سر جایش باشد: یک نسخهٔ معتبر، معلوم بودن اینکه تغییر را چه کسی تأیید کرده، و وضعیتی که همه از یک جا بخوانند. اگر جواب این‌ها در دو جای مختلف است، کار هنوز آمادهٔ شروع نیست.\n\nدر Morvariz هر تغییر روی همان پرونده ثبت می‌شود؛ نسخهٔ قبلی هم پاک نمی‌شود تا بشود برگشت و دید.\n\nاسلایدها را ورق بزن. این را برای کسی بفرست که هنوز نسخه‌ها را در واتساپ نگه می‌دارد.",
           "hashtags": [
             "#Morvariz",
             "#لابراتوار_دندانسازی",
-            "#پرونده_بالینی",
-            "#DentalLab"
+            "#مدیریت_پرونده"
           ],
-          "altText": "نمودار دندان‌های دائمی در پروندهٔ نمایشی Morvariz با شماره‌گذاری FDI؛ یک دندان انتخاب شده و راهنمای وضعیت اقلام ثبت‌شده دیده می‌شود."
+          "altText": "کاروسل هشت‌اسلایدی «پرونده‌ای که گم می‌شود، تقصیر یک نفر نیست»؛ روایت دست‌به‌دست شدن نسخه‌های یک پرونده بین کلینیک و لابراتوار و سه نکته برای ثبت تغییرات روی یک پروندهٔ واحد."
         },
         "en": {
-          "text": "A clinical record starts with the tooth.\n\nIn Morvariz the dental chart is built from the case's own recorded lines: the same teeth and the same history. You can view permanent and primary dentition, choose FDI, Universal or Palmer numbering, and read each tooth's state from those recorded lines.\n\nThe chart shows what has been recorded; examination and clinical judgement stay with the dentist.\n\nCreate an account from the link in bio to get started.",
+          "text": "Tuesday afternoon. The clinic calls: “Did you make the new version?”\nThe lab says: “We had Monday’s version.”\n\nNobody is lying. The new version is in a chat thread, the old one is on a slip by the bench, and the production queue is still on version one. A decision goes missing between those three places, and later we call it \"rework\".\n\nRework is not just another prosthesis. The patient’s appointment moves, the technician spends time on the previous job again, and trust between the two teams takes a knock.\n\nNo clever sentence fixes this; three things need to be in place: one valid version, a record of who approved the change, and a status everyone reads from the same place. If those answers live in two different places, the job is not ready to start.\n\nIn Morvariz, every change stays on the same case record. The previous version is not erased either; it stays beside the new one so you can go back and look.\n\nSwipe through. Send this to someone who still keeps versions in WhatsApp.",
           "hashtags": [
             "#Morvariz",
             "#DentalLab",
-            "#ClinicalRecord",
-            "#DentalChart"
+            "#CaseRecord"
           ],
-          "altText": "Permanent dentition chart in a demo Morvariz case using FDI numbering, with one tooth selected and a legend for the recorded item states."
+          "altText": "Eight-slide carousel “A missing case is nobody’s fault”: how versions of a dental case get lost between clinic and lab, and three things to record on one case file."
         },
         "ar": {
-          "text": "الملف السريري يبدأ من السن.\n\nفي Morvariz تُبنى خريطة الأسنان من بنود الملف نفسه: الأسنان ذاتها والتاريخ ذاته. يمكنك عرض الأسنان الدائمة واللبنية، واختيار ترقيم FDI أو يونيفرسال أو بالمر، وقراءة حالة كل سن من البنود المسجلة.\n\nالخريطة تُظهر ما تم تسجيله فقط؛ أما الفحص والقرار السريري فمسؤوليتهما على طبيب الأسنان.\n\nأنشئ حسابًا من الرابط في البايو للبدء.",
+          "text": "بعد ظهر الثلاثاء. تتصل العيادة: «هل صنعتم النسخة الجديدة؟»\nيقول المختبر: «كانت لدينا نسخة الاثنين.»\n\nلا أحد يكذب. النسخة الجديدة في محادثة، والقديمة على ورقة بجانب الطاولة، وطابور الإنتاج ما زال على النسخة الأولى. يضيع القرار بين هذه الأماكن الثلاثة، ثم نسميه لاحقًا «إعادة عمل».\n\nإعادة العمل ليست مجرد تركيبة جديدة. موعد المريض يتأخر، والفني يعيد الوقت على العمل السابق، والثقة بين الفريقين تتزعزع.\n\nلا جملة أنيقة تحل هذا؛ ثلاثة أشياء يجب أن تكون واضحة: نسخة واحدة معتمدة، ومن وافق على التغيير، وحالة يقرأها الجميع من المكان نفسه. إذا كانت هذه الإجابات في مكانين مختلفين، فالعمل لم يجهز بعد للبدء.\n\nفي Morvariz يبقى كل تغيير على الملف نفسه، ولا تُمحى النسخة السابقة؛ تبقى إلى جانب الجديدة ليمكن الرجوع إليها.\n\nتنقّل بين الشرائح. أرسل هذا لمن ما زال يحتفظ بالنسخ في واتساب.",
           "hashtags": [
             "#Morvariz",
             "#DentalLab",
-            "#الملف_السريري",
-            "#خريطة_الأسنان"
+            "#إدارة_الملفات"
           ],
-          "altText": "خريطة الأسنان الدائمة في ملف تجريبي على Morvariz بترقيم FDI، مع تحديد سن واحد ودليل لحالات البنود المسجلة."
+          "altText": "عرض شرائح من ثماني شرائح بعنوان «الملف الضائع ليس خطأ شخص واحد»: كيف تضيع نسخ الملف بين العيادة والمختبر، وثلاثة أمور يجب تسجيلها في ملف واحد."
         },
         "de": {
-          "text": "Eine klinische Akte beginnt beim Zahn.\n\nIn Morvariz wird das Zahnschema aus den eigenen Einträgen des Falls aufgebaut: dieselben Zähne, dieselbe Historie. Sie können das bleibende Gebiss und das Milchgebiss ansehen, zwischen FDI-, Universal- und Palmer-Nummerierung wählen und den Zustand jedes Zahns aus den erfassten Einträgen ablesen.\n\nDas Schema zeigt, was erfasst wurde; Untersuchung und klinische Beurteilung bleiben Aufgabe des Zahnarztes.\n\nKonto erstellen über den Link in der Bio und loslegen.",
+          "text": "Dienstagnachmittag. Die Praxis ruft an: „Haben Sie die neue Version gemacht?“\nIm Labor heißt es: „Wir hatten die Version von Montag.“\n\nNiemand lügt. Die neue Version steht in einem Chat, die alte auf einem Zettel neben der Werkbank, und die Produktionsliste hängt noch an Version eins. Zwischen diesen drei Orten geht eine Entscheidung verloren, und später nennen wir es „Nacharbeit“.\n\nNacharbeit ist nicht nur eine neue Prothese. Der Patiententermin verschiebt sich, die Technikerin steckt noch einmal Zeit in den vorherigen Auftrag, und das Vertrauen zwischen den beiden Teams bekommt einen Riss.\n\nKein schlauer Satz löst das; drei Dinge müssen stimmen: eine gültige Version, die Angabe, wer die Änderung freigegeben hat, und ein Status, den alle an derselben Stelle lesen. Liegen diese Antworten an zwei verschiedenen Orten, ist der Auftrag noch nicht startklar.\n\nIn Morvariz bleibt jede Änderung an derselben Fallakte. Auch die vorherige Version wird nicht gelöscht; sie bleibt neben der neuen stehen, damit man zurückgehen und nachsehen kann.\n\nWisch durch. Schick das an jemanden, der Versionen noch in WhatsApp aufbewahrt.",
           "hashtags": [
             "#Morvariz",
             "#DentalLab",
-            "#Fallakte",
-            "#Zahnschema"
+            "#Fallakte"
           ],
-          "altText": "Zahnschema des bleibenden Gebisses in einem Demo-Fall in Morvariz mit FDI-Nummerierung, einem ausgewählten Zahn und einer Legende zu erfassten Einträgen."
+          "altText": "Achtteiliges Karussell „Ein verlorener Fall ist niemandes Schuld“: wie Versionen zwischen Praxis und Labor verloren gehen und drei Dinge, die an einer Fallakte stehen müssen."
         }
       },
       "disclaimers": {
-        "fa": "این تصویر از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
-        "en": "This image uses synthetic demo data and contains no real patient information.",
-        "ar": "أُعدّت هذه الصورة من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
-        "de": "Dieses Bild nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+        "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+        "en": "This carousel uses synthetic demo data and contains no real patient information.",
+        "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+        "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
       },
-      "createdAt": "2026-12-27T12:27:22.147Z",
-      "updatedAt": "2026-12-27T12:29:27.483Z",
+      "createdAt": "2026-12-27T13:05:00.000Z",
+      "updatedAt": "2026-12-27T12:46:31.199Z",
       "history": [],
       "approval": null,
       "payload": {
         "v": 1,
-        "postId": "2026-12-29-tooth-truth-fa",
+        "postId": "2026-12-29-lost-case-fa",
         "targets": [
           {
             "platformId": "instagram",
             "locale": "fa",
-            "text": "هر پروندهٔ بالینی از دندان شروع می‌شود.\n\nدر Morvariz نمودار دندان از خودِ پرونده ساخته می‌شود؛ از همان اقلام ثبت‌شده، با همان دندان‌ها و همان تاریخچه. می‌توانی دندان‌های دائمی و شیری را ببینی، شماره‌گذاری FDI یا یونیورسال و پالمر را انتخاب کنی و وضعیت هر دندان را از روی اقلام همان پرونده بخوانی.\n\nنمودار همان چیزی را نشان می‌دهد که ثبت شده است؛ معاینه و تصمیم بالینی همچنان کار دندان‌پزشک است.\n\nبرای شروع، از لینک بایو یک حساب بسازید.",
+            "text": "سه‌شنبه عصر، دکتر زنگ می‌زند: «نسخهٔ جدید را ساختید؟»\nتکنسین می‌گوید: «ما نسخهٔ دوشنبه را داشتیم.»\n\nهیچ‌کس دروغ نمی‌گوید. نسخهٔ جدید در واتساپ است، نسخهٔ قبلی روی برگهٔ کنار میز، و صف تولید هنوز روی نسخهٔ اول مانده. بین این سه جا، یک تصمیم گم می‌شود و بعد اسمش می‌شود «دوباره‌کاری».\n\nدوباره‌کاری فقط یک پروتز جدید نیست. نوبت بیمار عقب می‌افتد، تکنسین روی کار قبلی دوباره وقت می‌گذارد و اعتماد بین کلینیک و لابراتوار ترک می‌خورد.\n\nاین مشکل با یک جملهٔ قشنگ حل نمی‌شود؛ سه چیز باید سر جایش باشد: یک نسخهٔ معتبر، معلوم بودن اینکه تغییر را چه کسی تأیید کرده، و وضعیتی که همه از یک جا بخوانند. اگر جواب این‌ها در دو جای مختلف است، کار هنوز آمادهٔ شروع نیست.\n\nدر Morvariz هر تغییر روی همان پرونده ثبت می‌شود؛ نسخهٔ قبلی هم پاک نمی‌شود تا بشود برگشت و دید.\n\nاسلایدها را ورق بزن. این را برای کسی بفرست که هنوز نسخه‌ها را در واتساپ نگه می‌دارد.",
             "hashtags": [
               "#Morvariz",
               "#لابراتوار_دندانسازی",
-              "#پرونده_بالینی",
-              "#DentalLab"
+              "#مدیریت_پرونده"
             ],
             "link": null,
             "firstComment": null,
@@ -268,12 +362,82 @@
               {
                 "index": 0,
                 "role": "image",
-                "sha256": "d2bcfe170fb5cc783362280f8f99caf88462e980be31529661c0086ca7a7ccfa",
-                "mime": "image/png",
+                "sha256": "60fd8e07d03854b3a7d179d2108a7f03d7d0f49309c02afbbabe125e801d0dba",
+                "mime": "image/jpeg",
                 "width": 1080,
                 "height": 1350,
                 "durationMs": null,
-                "alt": "نمودار دندان‌های دائمی در پروندهٔ نمایشی Morvariz با شماره‌گذاری FDI؛ یک دندان انتخاب شده و راهنمای وضعیت اقلام ثبت‌شده دیده می‌شود."
+                "alt": "اسلاید روی جلد: تیتر «پرونده‌ای که گم می‌شود، تقصیر یک نفر نیست.» و مسیر نقطه‌چین از کلینیک به واتساپ، میز کار، تولید و تحویل با یک حلقهٔ قطع‌شده."
+              },
+              {
+                "index": 1,
+                "role": "image",
+                "sha256": "3586aa0cf69a83d317600c8cfb5ccb30855144f1abb6a22a20cbc280ba140a46",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "روایت سه‌شنبه عصر: پرسش دکتر «نسخهٔ جدید را ساختید؟» و پاسخ تکنسین «ما نسخهٔ دوشنبه را داشتیم.» و سه برگهٔ واتساپ، برگهٔ میز و صف تولید."
+              },
+              {
+                "index": 2,
+                "role": "image",
+                "sha256": "c4effc588da0cd3303f2259f68da7f1608613a81237a976953362830f3041ab0",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "سه پرسش بی‌جواب روی زمینهٔ سبز تیره: کدام نسخه معتبر است، تغییر را چه کسی تأیید کرد و کدام مسئول باید خبردار می‌شد."
+              },
+              {
+                "index": 3,
+                "role": "image",
+                "sha256": "0e2d01511252dd284e5828042a9ab2fe6d52798c566a04226063f6783e227d19",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "دو برگهٔ نسخهٔ ۱ و نسخهٔ ۲ با تغییر رنگ A2 که فقط تلفنی ثبت شده و علامت سؤال بزرگ."
+              },
+              {
+                "index": 4,
+                "role": "image",
+                "sha256": "739ec0aa20410a27bbd8881c408ba4310f0606979482b16e6296d76062b91e39",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "کلمهٔ بزرگ «دوباره‌کاری» با زنجیر قطع‌شده و توضیح هزینهٔ واقعی: عقب افتادن نوبت بیمار، وقت دوبارهٔ تکنسین و ترک اعتماد."
+              },
+              {
+                "index": 5,
+                "role": "image",
+                "sha256": "7d92a844cf653c4c2f5099c37adfd24f41bf678c4c3d92b053af8ba1a75bc758",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "چک‌لیست سه موردی قبل از شروع کار: نسخهٔ معتبر، تأییدکنندهٔ تغییر و وضعیت فعلی کار."
+              },
+              {
+                "index": 6,
+                "role": "image",
+                "sha256": "9a939992510855d9da40cacbf4fab4823255cb01224a0a17cbb6f0d2954bed08",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "نمونهٔ دفتر ثبت تغییرات روی یک پروندهٔ نمایشی با سه ردیف: ثبت نسخهٔ ۱، تغییر رنگ به A2 و ثبت نسخهٔ ۲."
+              },
+              {
+                "index": 7,
+                "role": "image",
+                "sha256": "3721a0297acf8f3bbd3034e2377f6a8eb1cfd4adb9ac2c4922134761632e3f01",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "اسلاید پایانی با نقل‌قول «پرونده وقتی گم می‌شود که تصمیم‌ها جایی ثبت نشوند که کار انجام می‌شود» و دعوت به فرستادن برای همکار."
               }
             ],
             "accountIdentity": "Morvariz"
@@ -282,8 +446,8 @@
       }
     },
     {
-      "id": "2026-12-31-release-decision-fa",
-      "briefFa": "ترخیص پرونده یک تصمیم مبتنی بر واقعیت‌های زنده است؛ هشدار باقی‌مانده پنهان نمی‌شود. نمایش بخش کنترل کیفیت.",
+      "id": "2026-12-31-five-questions-fa",
+      "briefFa": "پنج سؤال کاربردی برای دندان‌پزشک قبل از فرستادن قالب به لابراتوار؛ کاروسل هفت‌اسلایدی دفترچهٔ لابراتوار ۰۲.",
       "contentType": "product-highlight",
       "targets": [
         "instagram"
@@ -300,84 +464,164 @@
       "state": "validated",
       "assets": [
         {
-          "id": "asset-2026-12-31-release-decision-fa",
+          "id": "asset-2026-12-31-five-questions-fa-01",
           "type": "image",
-          "filePath": "content/assets/2026-12/9a423d77-release-decision-fa.png",
-          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/post-03-release-decision.png",
+          "filePath": "content/assets/2026-12/field-notes/p02-five-questions/d8895f576684-p02-five-questions-slide-01.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p02-five-questions/slide-01.jpg",
           "aspect": "4:5",
           "width": 1080,
           "height": 1350,
-          "contentType": "image/png",
+          "contentType": "image/jpeg",
           "durationSeconds": null,
-          "sha256": "9a423d7715e037bd98a4f3d73d466d998dc3cc5a073aa26914665b856dbb5cb2",
-          "notesFa": "کارت آمادگی ترخیص پروندهٔ نمایشی در اپلیکیشن Morvariz (دادهٔ ساختگی؛ بدون اطلاعات بیمار واقعی)."
+          "sha256": "d8895f576684fa77d0ec8e4b4fee67ff8ec55415ba7430788ac9d460cdb38c14",
+          "altText": "جلد: تیتر «قبل از فرستادن قالب، این ۵ سؤال را بپرس.» با عدد بزرگ ۵ و چک‌لیست سفارش روی زمینهٔ سبز تیره.",
+          "notesFa": "اسلاید 1 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2026-12-31-five-questions-fa-02",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p02-five-questions/1cbda8f35ff9-p02-five-questions-slide-02.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p02-five-questions/slide-02.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "1cbda8f35ff928d6e21d0fd5d7d46a43b29464fd8cfe1841bfb8d5cb3ef3b494",
+          "altText": "سؤال ۱: اگر نسخه‌ام فردا عوض شد، کدام نسخه معتبر است؟ با توضیح اینکه نسخهٔ رسمی روی پرونده می‌ماند.",
+          "notesFa": "اسلاید 2 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2026-12-31-five-questions-fa-03",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p02-five-questions/bcbbc7370bfd-p02-five-questions-slide-03.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p02-five-questions/slide-03.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "bcbbc7370bfdbc01686372b1b482ad1a4aca9082baf78f2bd404c45c7f2ae09e",
+          "altText": "سؤال ۲: کار من الان دقیقاً کجاست؟ با توضیح اینکه باید مسئول، آخرین تغییر و قدم بعدی معلوم باشد.",
+          "notesFa": "اسلاید 3 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2026-12-31-five-questions-fa-04",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p02-five-questions/f667661abbf7-p02-five-questions-slide-04.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p02-five-questions/slide-04.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "f667661abbf76ea738ced8fadf5b640710a3bb6daf27a7df65cd7714b15512dd",
+          "altText": "سؤال ۳: اگر قالب یا اسکن مشکل داشت، قبل از شروع تولید به من می‌گویید؟ با توضیح ثبت سؤال قبل از برش یا چاپ.",
+          "notesFa": "اسلاید 4 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2026-12-31-five-questions-fa-05",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p02-five-questions/3d40d66cd701-p02-five-questions-slide-05.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p02-five-questions/slide-05.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "3d40d66cd701ee2d7da06f15e39a2c878e820005438a03a50cb99b6872240033",
+          "altText": "سؤال ۴: اگر تغییر از سمت من بیاید، هزینه و مسئولیت دوباره‌کاری چطور حساب می‌شود؟ با توضیح روشن کردن پیش از شروع کار.",
+          "notesFa": "اسلاید 5 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2026-12-31-five-questions-fa-06",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p02-five-questions/8dfa1f586bf8-p02-five-questions-slide-06.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p02-five-questions/slide-06.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "8dfa1f586bf8d0bfddf7dcb2019093339d43f23f9b419f13183f286aa2b75ed9",
+          "altText": "سؤال ۵: تحویل چطور ثبت می‌شود؟ با توضیح ثبت روش ارسال، کد رهگیری و مسئول تحویل روی همان پرونده.",
+          "notesFa": "اسلاید 6 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2026-12-31-five-questions-fa-07",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p02-five-questions/871184c97e75-p02-five-questions-slide-07.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p02-five-questions/slide-07.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "871184c97e751bd4b51dbbdd218787801eda585ae817f2fe9a9f99cb63800e03",
+          "altText": "اسلاید پایانی: «این پنج سؤال را بپرس.» با پنج برچسب موضوعی و کادر «سؤال ششم تو چیست؟».",
+          "notesFa": "اسلاید 7 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
         }
       ],
       "texts": {
         "fa": {
-          "text": "ترخیص، یک تصمیم است؛ نه یک تیک.\n\nآمادگی ترخیص در Morvariz از واقعیت‌های زندهٔ همان پرونده ارزیابی می‌شود: تولید، بازرسی نهایی، بررسی مستقل، مغایرت‌ها، توقف‌ها و CAPA. نتیجه فقط «آماده» یا «مسدود» نیست؛ اگر هشدار باقی مانده باشد، همان‌جا روی تصمیم می‌ماند و برای زیباتر شدن صفحه پنهان نمی‌شود.\n\nتصمیم ترخیص و دلیلش روی پرونده ثبت می‌شود تا بعداً معلوم باشد چه چیزی دیده شد و چه کسی تصمیم گرفت.\n\nبرای دیدن جریان کار، از لینک بایو یک حساب بسازید.",
+          "text": "قبل از فرستادن قالب، معمولاً دربارهٔ قیمت و زمان تحویل می‌پرسیم. اما بیشتر دوباره‌کاری‌ها جایی شروع می‌شوند که این پنج سؤال پرسیده نشده‌اند.\n\n۱. اگر نسخه‌ام عوض شد، کدام نسخه معتبر است و چطور به همه اطلاع می‌رسد؟\n۲. کار من الان دست کیست و آخرین تغییرش چه بود؟\n۳. اگر قالب یا اسکن مشکل داشت، قبل از شروع تولید به من می‌گویید؟\n۴. اگر تغییر از سمت من بیاید، هزینه و مسئولیت دوباره‌کاری چطور حساب می‌شود؟\n۵. تحویل چطور ثبت می‌شود؛ روش ارسال، کد رهگیری و مسئول تحویل کجاست؟\n\nجواب‌ها را با هم مقایسه کن. شلوغی لابراتوار مهم نیست؛ باید بدانی کارت کجاست و تصمیم‌ها کجا ثبت می‌شوند.\n\nاسلایدها را ذخیره کن تا قبل از سفارش بعدی دم دستت باشد. و اگر سؤال ششمی داری، همین‌جا بنویس.",
           "hashtags": [
             "#Morvariz",
-            "#کنترل_کیفیت",
             "#لابراتوار_دندانسازی",
-            "#DentalLab"
+            "#دندانپزشکی"
           ],
-          "altText": "کارت آمادگی ترخیص یک پروندهٔ نمایشی در Morvariz با حلقهٔ ارزیابی و هشدار باقی‌ماندهٔ تولید."
+          "altText": "کاروسل هفت‌اسلایدی «قبل از فرستادن قالب، این ۵ سؤال را بپرس» با پنج پرسش دربارهٔ نسخهٔ معتبر، وضعیت کار، ابهام قالب یا اسکن، هزینهٔ دوباره‌کاری و ثبت تحویل."
         },
         "en": {
-          "text": "Release is a decision, not a checkbox.\n\nIn Morvariz, release readiness is evaluated from live facts in the same case: production, final inspection, independent review, nonconformances, holds and CAPA. The result is not just ready or blocked; if a warning remains, it stays on the decision and is not hidden to make the screen look finished.\n\nThe release decision and its reason are recorded on the case, so it is clear later what was seen and who decided.\n\nCreate an account from the link in bio to follow the workflow.",
+          "text": "Before sending an impression, most of us ask about price and turnaround. Yet plenty of rework starts where nobody asked these five questions.\n\n1. If my version changes, which version is valid, and how does everyone find out?\n2. Whose desk is my case on right now, and what was the last change?\n3. If the impression or scan has a problem, will you tell me before production starts?\n4. If the change comes from my side, how are rework cost and responsibility handled?\n5. How is delivery recorded: shipping method, tracking reference and who receives it?\n\nCompare the answers. How busy the lab is matters less than whether you know where your case is and where decisions are recorded.\n\nSave this carousel for your next order. If you have a sixth question, add it here.",
           "hashtags": [
             "#Morvariz",
             "#DentalLab",
-            "#QualityControl",
-            "#DentalLaboratory"
+            "#DentalPractice"
           ],
-          "altText": "Release readiness card for a demo case in Morvariz showing an evaluation ring and a remaining production warning."
+          "altText": "Seven-slide carousel “Before sending an impression, ask these five questions”: valid version, case status, unclear impressions or scans, rework cost and delivery records."
         },
         "ar": {
-          "text": "الإفراج قرار، لا علامة صح.\n\nفي Morvariz تُقيَّم جاهزية الإفراج من الوقائع الحية في الملف نفسه: الإنتاج، الفحص النهائي، المراجعة المستقلة، حالات عدم المطابقة، الإيقافات وCAPA. النتيجة ليست «جاهز» أو «متوقف» فقط؛ وإذا بقي تحذير فإنه يظل ظاهرًا على القرار ولا يُخفى لتبدو الشاشة مكتملة.\n\nيُسجَّل قرار الإفراج وسببه على الملف، ليكون واضحًا لاحقًا ما الذي رُئي ومن اتخذ القرار.\n\nأنشئ حسابًا من الرابط في البايو لمتابعة سير العمل.",
+          "text": "قبل إرسال الطبعة، نسأل عادةً عن السعر ومدة التسليم. لكن كثيرًا من إعادات العمل تبدأ حيث لم تُطرح هذه الأسئلة الخمسة.\n\n١. إذا تغيّرت نسختي غدًا، أي نسخة معتمدة وكيف يعرف الجميع؟\n٢. عند من ملفي الآن، وما آخر تغيير عليه؟\n٣. إذا كان في الطبعة أو الاسكان مشكلة، هل تخبرونني قبل بدء الإنتاج؟\n٤. إذا جاء التغيير من جهتي، كيف تُحسب تكلفة إعادة العمل ومسؤوليتها؟\n٥. كيف يُسجَّل التسليم: طريقة الشحن، رقم التتبع، ومن يستلم؟\n\nقارن الأجوبة. ازدحام المختبر أقل أهمية من أن تعرف أين ملفك وأين تُسجَّل القرارات.\n\nاحفظ هذه الشرائح لطلبك القادم. وإذا لديك سؤال سادس، اكتبه هنا.",
           "hashtags": [
             "#Morvariz",
             "#DentalLab",
-            "#مراقبة_الجودة",
-            "#مختبر_الأسنان"
+            "#طب_الأسنان"
           ],
-          "altText": "بطاقة جاهزية الإفراج لملف تجريبي في Morvariz تُظهر حلقة التقييم وتحذير إنتاج متبقيًا."
+          "altText": "عرض شرائح من سبع شرائح بعنوان «قبل إرسال الطبعة، اسأل هذه الأسئلة الخمسة»: النسخة المعتمدة، حالة الملف، غموض الطبعة أو الاسكان، تكلفة إعادة العمل وتسجيل التسليم."
         },
         "de": {
-          "text": "Freigabe ist eine Entscheidung, kein Häkchen.\n\nIn Morvariz wird die Freigabebereitschaft aus den lebenden Fakten desselben Falls bewertet: Produktion, Endkontrolle, unabhängige Prüfung, Abweichungen, Sperren und CAPA. Das Ergebnis ist nicht nur bereit oder gesperrt; bleibt eine Warnung bestehen, bleibt sie an der Entscheidung sichtbar und wird nicht verborgen, damit der Bildschirm fertig aussieht.\n\nDie Freigabeentscheidung und ihr Grund werden am Fall erfasst, damit später nachvollziehbar ist, was gesehen wurde und wer entschieden hat.\n\nKonto erstellen über den Link in der Bio, um den Ablauf zu sehen.",
+          "text": "Vor dem Einsenden einer Abformung fragen wir meist nach Preis und Lieferzeit. Viele Nacharbeiten beginnen aber dort, wo diese fünf Fragen nie gestellt wurden.\n\n1. Wenn sich meine Version morgen ändert, welche Version gilt, und wie erfahren es alle?\n2. Auf welchem Tisch liegt mein Fall gerade, und was war die letzte Änderung?\n3. Wenn Abformung oder Scan ein Problem haben, sagen Sie es mir vor Produktionsbeginn?\n4. Wenn die Änderung von meiner Seite kommt, wie werden Kosten und Verantwortung für Nacharbeit geregelt?\n5. Wie wird die Lieferung erfasst: Versandart, Sendungsreferenz und wer sie annimmt?\n\nVergleichen Sie die Antworten. Wie voll das Labor ist, zählt weniger, als zu wissen, wo Ihr Fall liegt und wo Entscheidungen erfasst werden.\n\nSpeichern Sie diese Slides für Ihre nächste Bestellung. Wenn Sie eine sechste Frage haben, schreiben Sie sie hier.",
           "hashtags": [
             "#Morvariz",
             "#DentalLab",
-            "#Qualitätskontrolle",
-            "#Dentaltechnik"
+            "#Zahnmedizin"
           ],
-          "altText": "Freigabebereitschaftskarte eines Demo-Falls in Morvariz mit Bewertungsring und einer verbliebenen Produktionswarnung."
+          "altText": "Siebenteiliges Karussell „Vor dem Einsenden der Abformung diese fünf Fragen stellen“: gültige Version, Fallstatus, unklare Abformung oder Scans, Nacharbeit und Lieferprotokoll."
         }
       },
       "disclaimers": {
-        "fa": "این تصویر از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
-        "en": "This image uses synthetic demo data and contains no real patient information.",
-        "ar": "أُعدّت هذه الصورة من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
-        "de": "Dieses Bild nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+        "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+        "en": "This carousel uses synthetic demo data and contains no real patient information.",
+        "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+        "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
       },
-      "createdAt": "2026-12-27T12:27:22.147Z",
-      "updatedAt": "2026-12-27T12:29:27.634Z",
+      "createdAt": "2026-12-27T13:05:00.000Z",
+      "updatedAt": "2026-12-27T12:46:31.330Z",
       "history": [],
       "approval": null,
       "payload": {
         "v": 1,
-        "postId": "2026-12-31-release-decision-fa",
+        "postId": "2026-12-31-five-questions-fa",
         "targets": [
           {
             "platformId": "instagram",
             "locale": "fa",
-            "text": "ترخیص، یک تصمیم است؛ نه یک تیک.\n\nآمادگی ترخیص در Morvariz از واقعیت‌های زندهٔ همان پرونده ارزیابی می‌شود: تولید، بازرسی نهایی، بررسی مستقل، مغایرت‌ها، توقف‌ها و CAPA. نتیجه فقط «آماده» یا «مسدود» نیست؛ اگر هشدار باقی مانده باشد، همان‌جا روی تصمیم می‌ماند و برای زیباتر شدن صفحه پنهان نمی‌شود.\n\nتصمیم ترخیص و دلیلش روی پرونده ثبت می‌شود تا بعداً معلوم باشد چه چیزی دیده شد و چه کسی تصمیم گرفت.\n\nبرای دیدن جریان کار، از لینک بایو یک حساب بسازید.",
+            "text": "قبل از فرستادن قالب، معمولاً دربارهٔ قیمت و زمان تحویل می‌پرسیم. اما بیشتر دوباره‌کاری‌ها جایی شروع می‌شوند که این پنج سؤال پرسیده نشده‌اند.\n\n۱. اگر نسخه‌ام عوض شد، کدام نسخه معتبر است و چطور به همه اطلاع می‌رسد؟\n۲. کار من الان دست کیست و آخرین تغییرش چه بود؟\n۳. اگر قالب یا اسکن مشکل داشت، قبل از شروع تولید به من می‌گویید؟\n۴. اگر تغییر از سمت من بیاید، هزینه و مسئولیت دوباره‌کاری چطور حساب می‌شود؟\n۵. تحویل چطور ثبت می‌شود؛ روش ارسال، کد رهگیری و مسئول تحویل کجاست؟\n\nجواب‌ها را با هم مقایسه کن. شلوغی لابراتوار مهم نیست؛ باید بدانی کارت کجاست و تصمیم‌ها کجا ثبت می‌شوند.\n\nاسلایدها را ذخیره کن تا قبل از سفارش بعدی دم دستت باشد. و اگر سؤال ششمی داری، همین‌جا بنویس.",
             "hashtags": [
               "#Morvariz",
-              "#کنترل_کیفیت",
               "#لابراتوار_دندانسازی",
-              "#DentalLab"
+              "#دندانپزشکی"
             ],
             "link": null,
             "firstComment": null,
@@ -385,12 +629,72 @@
               {
                 "index": 0,
                 "role": "image",
-                "sha256": "9a423d7715e037bd98a4f3d73d466d998dc3cc5a073aa26914665b856dbb5cb2",
-                "mime": "image/png",
+                "sha256": "d8895f576684fa77d0ec8e4b4fee67ff8ec55415ba7430788ac9d460cdb38c14",
+                "mime": "image/jpeg",
                 "width": 1080,
                 "height": 1350,
                 "durationMs": null,
-                "alt": "کارت آمادگی ترخیص یک پروندهٔ نمایشی در Morvariz با حلقهٔ ارزیابی و هشدار باقی‌ماندهٔ تولید."
+                "alt": "جلد: تیتر «قبل از فرستادن قالب، این ۵ سؤال را بپرس.» با عدد بزرگ ۵ و چک‌لیست سفارش روی زمینهٔ سبز تیره."
+              },
+              {
+                "index": 1,
+                "role": "image",
+                "sha256": "1cbda8f35ff928d6e21d0fd5d7d46a43b29464fd8cfe1841bfb8d5cb3ef3b494",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "سؤال ۱: اگر نسخه‌ام فردا عوض شد، کدام نسخه معتبر است؟ با توضیح اینکه نسخهٔ رسمی روی پرونده می‌ماند."
+              },
+              {
+                "index": 2,
+                "role": "image",
+                "sha256": "bcbbc7370bfdbc01686372b1b482ad1a4aca9082baf78f2bd404c45c7f2ae09e",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "سؤال ۲: کار من الان دقیقاً کجاست؟ با توضیح اینکه باید مسئول، آخرین تغییر و قدم بعدی معلوم باشد."
+              },
+              {
+                "index": 3,
+                "role": "image",
+                "sha256": "f667661abbf76ea738ced8fadf5b640710a3bb6daf27a7df65cd7714b15512dd",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "سؤال ۳: اگر قالب یا اسکن مشکل داشت، قبل از شروع تولید به من می‌گویید؟ با توضیح ثبت سؤال قبل از برش یا چاپ."
+              },
+              {
+                "index": 4,
+                "role": "image",
+                "sha256": "3d40d66cd701ee2d7da06f15e39a2c878e820005438a03a50cb99b6872240033",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "سؤال ۴: اگر تغییر از سمت من بیاید، هزینه و مسئولیت دوباره‌کاری چطور حساب می‌شود؟ با توضیح روشن کردن پیش از شروع کار."
+              },
+              {
+                "index": 5,
+                "role": "image",
+                "sha256": "8dfa1f586bf8d0bfddf7dcb2019093339d43f23f9b419f13183f286aa2b75ed9",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "سؤال ۵: تحویل چطور ثبت می‌شود؟ با توضیح ثبت روش ارسال، کد رهگیری و مسئول تحویل روی همان پرونده."
+              },
+              {
+                "index": 6,
+                "role": "image",
+                "sha256": "871184c97e751bd4b51dbbdd218787801eda585ae817f2fe9a9f99cb63800e03",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "اسلاید پایانی: «این پنج سؤال را بپرس.» با پنج برچسب موضوعی و کادر «سؤال ششم تو چیست؟»."
               }
             ],
             "accountIdentity": "Morvariz"
@@ -399,8 +703,8 @@
       }
     },
     {
-      "id": "2027-01-02-whole-lab-fa",
-      "briefFa": "برج کنترل تولید، تصویر عملیاتی لابراتوار را از جدول‌های مرجع می‌سازد؛ بدون عدد نمایشی. نمایش بخش عملیات.",
+      "id": "2027-01-02-six-stations-fa",
+      "briefFa": "نقشهٔ شش ایستگاه پرونده از پذیرش تا مالی؛ کاروسل هشت‌اسلایدی دفترچهٔ لابراتوار ۰۳.",
       "contentType": "product-highlight",
       "targets": [
         "instagram"
@@ -417,84 +721,178 @@
       "state": "validated",
       "assets": [
         {
-          "id": "asset-2027-01-02-whole-lab-fa",
+          "id": "asset-2027-01-02-six-stations-fa-01",
           "type": "image",
-          "filePath": "content/assets/2027-01/10b306ed-whole-lab-fa.png",
-          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/post-04-whole-lab.png",
+          "filePath": "content/assets/2026-12/field-notes/p03-six-stations/58bf4bafbdfa-p03-six-stations-slide-01.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p03-six-stations/slide-01.jpg",
           "aspect": "4:5",
           "width": 1080,
           "height": 1350,
-          "contentType": "image/png",
+          "contentType": "image/jpeg",
           "durationSeconds": null,
-          "sha256": "10b306edba637f04f60db5d7579a53062673fde3cf955089398eaf6d658d681e",
-          "notesFa": "برج کنترل تولید در اپلیکیشن Morvariz (دادهٔ نمایشی؛ بدون اطلاعات بیمار واقعی)."
+          "sha256": "58bf4bafbdfa9a189178ee2fc031b3eeecd2ae277fa58cd6186e8fd10ac6bc64",
+          "altText": "جلد: تیتر «شش ایستگاه» و نقشهٔ شش ایستگاه: پذیرش، طراحی و فایل، تولید، کنترل کیفیت، تحویل و مالی.",
+          "notesFa": "اسلاید 1 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2027-01-02-six-stations-fa-02",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p03-six-stations/d7e6b0c91eba-p03-six-stations-slide-02.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p03-six-stations/slide-02.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "d7e6b0c91eba69b251022e1177589073550c1b3215c3f37e6041200407826199",
+          "altText": "ایستگاه ۱، پذیرش: نسخهٔ معتبر و پرسش اینکه آخرین نسخه کدام است و چه کسی تأییدش کرده.",
+          "notesFa": "اسلاید 2 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2027-01-02-six-stations-fa-03",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p03-six-stations/3c29022cc802-p03-six-stations-slide-03.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p03-six-stations/slide-03.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "3c29022cc802ca62d18f9fb207ed367f35866ee70489b460bc0707fe02057742",
+          "altText": "ایستگاه ۲، طراحی و فایل: فایل و نسخه‌اش و پرسش اینکه کدام نسخه از فایل نهایی است.",
+          "notesFa": "اسلاید 3 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2027-01-02-six-stations-fa-04",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p03-six-stations/7774b94646c2-p03-six-stations-slide-04.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p03-six-stations/slide-04.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "7774b94646c269841f134e7b345d7368ce032c39f75e97a2d01b19daf9bfa360",
+          "altText": "ایستگاه ۳، تولید: کار دست کیست؟ با پرسش مسئول و قدم بعدی و تصویر سه کار و یک مسئول.",
+          "notesFa": "اسلاید 4 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2027-01-02-six-stations-fa-05",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p03-six-stations/dda11ff2616a-p03-six-stations-slide-05.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p03-six-stations/slide-05.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "dda11ff2616ae6b68da49020d852567f2162cf6cd34b705f92d54c390a4da4e8",
+          "altText": "ایستگاه ۴، کنترل کیفیت: تصمیم ترخیص روی زمینهٔ سبز تیره با اشاره به بازرسی‌ها، مغایرت‌ها و هشدار باقی‌مانده.",
+          "notesFa": "اسلاید 5 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2027-01-02-six-stations-fa-06",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p03-six-stations/17ebf378bba6-p03-six-stations-slide-06.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p03-six-stations/slide-06.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "17ebf378bba6bd54621c954d910e786f3f13740743b65be23779f7e5fcc06aa0",
+          "altText": "ایستگاه ۵، تحویل: خروج از لابراتوار با اشاره به روش ارسال، کد رهگیری، مسئول تحویل و تأیید دریافت.",
+          "notesFa": "اسلاید 6 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2027-01-02-six-stations-fa-07",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p03-six-stations/2bc8983a1755-p03-six-stations-slide-07.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p03-six-stations/slide-07.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "2bc8983a1755673980e229b3e8d36814fde8d677a4be12fdb1595c4c66ae99bb",
+          "altText": "ایستگاه ۶، مالی: صورت‌حساب و پرسش اینکه هزینه و مانده روی کدام صورت‌حساب است.",
+          "notesFa": "اسلاید 7 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2027-01-02-six-stations-fa-08",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p03-six-stations/b166e2289806-p03-six-stations-slide-08.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p03-six-stations/slide-08.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "b166e2289806788ed45734a46c35602c70dae5000da9ce5a50ccb20e94db56d8",
+          "altText": "اسلاید پایانی: «پروندهٔ خوب را می‌شود برگشت و دید.» با شش خانهٔ شماره‌دار ایستگاه‌ها و پیشنهاد کشیدن نقشه کنار میز.",
+          "notesFa": "اسلاید 8 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
         }
       ],
       "texts": {
         "fa": {
-          "text": "کل لابراتوار را ببین، نه چند تب باز.\n\nدر برج کنترل تولید Morvariz، تصویر عملیاتی از دل جدول‌های مرجع ساخته می‌شود: کارهای باز، در انتظار شروع، مسدود، نزدیک سررسید و تکمیل‌شده در بازهٔ انتخابی. منبع و تعریف هر عدد معلوم است؛ نه عدد نمایشی، نه شاخص خودساخته.\n\nشعبه و بازهٔ زمانی را عوض کن و ببین کار کجا متوقف مانده و مسئولیت هر بخش با کیست.\n\nبرای دیدن نمای عملیاتی لابراتوار خودت، از لینک بایو یک حساب بسازید.",
+          "text": "هر پرونده از شش ایستگاه رد می‌شود. اگر یکی از این ایستگاه‌ها خالی بماند، دوباره‌کاری از همان‌جا شروع می‌شود.\n\n۱. پذیرش: چه سفارشی، با چه نسخه‌ای و تأیید چه کسی؟\n۲. طراحی و فایل: کدام نسخه فایل نهایی است و چه زمانی تأیید شد؟\n۳. تولید: هر کار دست کیست و در چه وضعیتی است؟\n۴. کنترل کیفیت: چه بازرسی‌هایی انجام شد و هشداری مانده؟\n۵. تحویل: با چه روشی، با چه کد رهگیری و تحویل به چه کسی؟\n۶. مالی: هزینه، پرداخت و مانده روی کدام صورت‌حساب است؟\n\nاین شش ایستگاه را روی یک برگه بکش و کنار میزت بچسبان. بعد ببین در کار روزمره کدام‌شان بیشتر خالی می‌ماند؛ همان‌جا نقطهٔ شروع اصلاح است.\n\nدر Morvariz این ایستگاه‌ها روی یک پروندهٔ واحد می‌مانند تا هر تصمیم قابل ردیابی باشد.",
           "hashtags": [
             "#Morvariz",
-            "#کنترل_تولید",
             "#مدیریت_لابراتوار",
-            "#DentalLab"
+            "#لابراتوار_دندانسازی"
           ],
-          "altText": "داشبورد برج کنترل تولید در Morvariz با کارت‌های شمارش کارهای باز، در انتظار شروع، مسدود، نزدیک سررسید و تکمیل‌شده."
+          "altText": "کاروسل هشت‌اسلایدی «شش ایستگاه» که مسیر پرونده را از پذیرش و طراحی تا تولید، کنترل کیفیت، تحویل و مالی نشان می‌دهد."
         },
         "en": {
-          "text": "See the whole lab, not a stack of tabs.\n\nMorvariz's production control tower builds its operational picture from source tables: open work, waiting to start, blocked tasks, due-soon items and work completed in the selected window. The source and definition of each figure are known; no sample numbers, no invented metrics.\n\nSwitch branch and time window to see where work is stuck and who owns each part.\n\nCreate an account from the link in bio to see your lab's operating picture.",
+          "text": "Every case passes six stations. If one of them stays empty, rework starts right there.\n\n1. Intake: what was ordered, in which version, and who approved it?\n2. Design and files: which file version is final, and when was it approved?\n3. Production: who owns each task, and what state is it in?\n4. Quality control: which checks ran, and is any warning still open?\n5. Delivery: by which method, with what tracking reference, and to whom?\n6. Finance: which invoice carries the cost, payment and balance?\n\nDraw these six stations on one sheet and tape it beside your bench. Then watch which one stays empty in daily work; that is where improvement starts.\n\nIn Morvariz these stations stay on one case record, so every decision can be traced.",
           "hashtags": [
             "#Morvariz",
             "#DentalLab",
-            "#ProductionControl",
             "#LabManagement"
           ],
-          "altText": "Production control tower dashboard in Morvariz with cards for open work, waiting to start, blocked, due-soon and completed work."
+          "altText": "Eight-slide carousel “Six stations” mapping a dental case from intake and design through production, quality control, delivery and finance."
         },
         "ar": {
-          "text": "شاهد المختبر كله، لا كومة من التبويبات.\n\nفي برج التحكم بالإنتاج في Morvariz تُبنى الصورة التشغيلية من الجداول المصدرية: الأعمال المفتوحة، المنتظرة للبدء، المتوقفة، القريبة من الاستحقاق، والمكتملة خلال الفترة المختارة. مصدر كل رقم وتعريفه معلومان؛ لا أرقام تجريبية ولا مؤشرات مُختلقة.\n\nغيّر الفرع والفترة الزمنية لترى أين يتوقف العمل ومن المسؤول عن كل جزء.\n\nأنشئ حسابًا من الرابط في البايو لترى الصورة التشغيلية لمختبرك.",
+          "text": "يمر كل ملف عبر ست محطات. إذا بقيت واحدة منها فارغة، تبدأ إعادة العمل من هناك.\n\n١. الاستقبال: ما الطلب، وبأي نسخة، ومن وافق عليها؟\n٢. التصميم والملفات: أي نسخة من الملف هي النهائية، ومتى اعتُمدت؟\n٣. الإنتاج: من المسؤول عن كل مهمة، وما حالتها؟\n٤. مراقبة الجودة: ما الفحوص التي أُجريت، وهل بقي تحذير؟\n٥. التسليم: بأي طريقة، وبأي رقم تتبع، وإلى من؟\n٦. المالية: أي فاتورة تحمل التكلفة والدفع والرصيد؟\n\nارسم هذه المحطات الست على ورقة واحدة وألصقها بجانب طاولتك. ثم راقب أي محطة تبقى فارغة في العمل اليومي؛ من هناك يبدأ التحسين.\n\nفي Morvariz تبقى هذه المحطات على ملف واحد، ليكون كل قرار قابلًا للتتبع.",
           "hashtags": [
             "#Morvariz",
             "#DentalLab",
-            "#مراقبة_الإنتاج",
             "#إدارة_المختبر"
           ],
-          "altText": "لوحة برج التحكم بالإنتاج في Morvariz مع بطاقات للأعمال المفتوحة والمنتظرة للبدء والمتوقفة والقريبة من الاستحقاق والمكتملة."
+          "altText": "عرض شرائح من ثماني شرائح بعنوان «ست محطات» يرسم مسار الملف من الاستقبال والتصميم إلى الإنتاج ومراقبة الجودة والتسليم والمالية."
         },
         "de": {
-          "text": "Das ganze Labor sehen, nicht einen Stapel Tabs.\n\nDer Produktions-Leitstand von Morvariz baut sein operatives Bild aus den Quelltabellen auf: offene Arbeiten, wartend auf Start, blockierte Aufgaben, bald fällige und im gewählten Zeitraum abgeschlossene Arbeiten. Quelle und Definition jeder Zahl sind bekannt; keine Demo-Zahlen, keine erfundenen Kennzahlen.\n\nWechseln Sie Niederlassung und Zeitraum, um zu sehen, wo Arbeit hängt und wer welchen Teil verantwortet.\n\nKonto erstellen über den Link in der Bio, um das operative Bild Ihres Labors zu sehen.",
+          "text": "Jeder Fall läuft durch sechs Stationen. Bleibt eine davon leer, beginnt die Nacharbeit genau dort.\n\n1. Annahme: Was wurde bestellt, in welcher Version und von wem freigegeben?\n2. Design und Dateien: Welche Dateiversion ist final, und wann wurde sie freigegeben?\n3. Produktion: Wer verantwortet welche Aufgabe, und in welchem Zustand ist sie?\n4. Qualitätskontrolle: Welche Prüfungen liefen, und ist noch eine Warnung offen?\n5. Lieferung: Mit welcher Methode, welcher Sendungsreferenz und an wen?\n6. Finanzen: Welche Rechnung trägt Kosten, Zahlung und offenen Betrag?\n\nZeichnen Sie diese sechs Stationen auf ein Blatt und kleben Sie es neben Ihre Werkbank. Beobachten Sie dann, welche Station im Alltag leer bleibt; dort beginnt die Verbesserung.\n\nIn Morvariz bleiben diese Stationen an einer Fallakte, sodass jede Entscheidung nachvollziehbar bleibt.",
           "hashtags": [
             "#Morvariz",
             "#DentalLab",
-            "#Produktionssteuerung",
             "#Laborleitung"
           ],
-          "altText": "Produktions-Leitstand in Morvariz mit Karten für offene, wartende, blockierte, bald fällige und abgeschlossene Arbeiten."
+          "altText": "Achtteiliges Karussell „Sechs Stationen“: der Weg eines Falls von Annahme und Design über Produktion, Qualitätskontrolle, Lieferung und Finanzen."
         }
       },
       "disclaimers": {
-        "fa": "این تصویر از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
-        "en": "This image uses synthetic demo data and contains no real patient information.",
-        "ar": "أُعدّت هذه الصورة من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
-        "de": "Dieses Bild nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+        "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+        "en": "This carousel uses synthetic demo data and contains no real patient information.",
+        "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+        "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
       },
-      "createdAt": "2026-12-27T12:27:22.147Z",
-      "updatedAt": "2026-12-27T12:29:27.787Z",
+      "createdAt": "2026-12-27T13:05:00.000Z",
+      "updatedAt": "2026-12-27T12:46:31.460Z",
       "history": [],
       "approval": null,
       "payload": {
         "v": 1,
-        "postId": "2027-01-02-whole-lab-fa",
+        "postId": "2027-01-02-six-stations-fa",
         "targets": [
           {
             "platformId": "instagram",
             "locale": "fa",
-            "text": "کل لابراتوار را ببین، نه چند تب باز.\n\nدر برج کنترل تولید Morvariz، تصویر عملیاتی از دل جدول‌های مرجع ساخته می‌شود: کارهای باز، در انتظار شروع، مسدود، نزدیک سررسید و تکمیل‌شده در بازهٔ انتخابی. منبع و تعریف هر عدد معلوم است؛ نه عدد نمایشی، نه شاخص خودساخته.\n\nشعبه و بازهٔ زمانی را عوض کن و ببین کار کجا متوقف مانده و مسئولیت هر بخش با کیست.\n\nبرای دیدن نمای عملیاتی لابراتوار خودت، از لینک بایو یک حساب بسازید.",
+            "text": "هر پرونده از شش ایستگاه رد می‌شود. اگر یکی از این ایستگاه‌ها خالی بماند، دوباره‌کاری از همان‌جا شروع می‌شود.\n\n۱. پذیرش: چه سفارشی، با چه نسخه‌ای و تأیید چه کسی؟\n۲. طراحی و فایل: کدام نسخه فایل نهایی است و چه زمانی تأیید شد؟\n۳. تولید: هر کار دست کیست و در چه وضعیتی است؟\n۴. کنترل کیفیت: چه بازرسی‌هایی انجام شد و هشداری مانده؟\n۵. تحویل: با چه روشی، با چه کد رهگیری و تحویل به چه کسی؟\n۶. مالی: هزینه، پرداخت و مانده روی کدام صورت‌حساب است؟\n\nاین شش ایستگاه را روی یک برگه بکش و کنار میزت بچسبان. بعد ببین در کار روزمره کدام‌شان بیشتر خالی می‌ماند؛ همان‌جا نقطهٔ شروع اصلاح است.\n\nدر Morvariz این ایستگاه‌ها روی یک پروندهٔ واحد می‌مانند تا هر تصمیم قابل ردیابی باشد.",
             "hashtags": [
               "#Morvariz",
-              "#کنترل_تولید",
               "#مدیریت_لابراتوار",
-              "#DentalLab"
+              "#لابراتوار_دندانسازی"
             ],
             "link": null,
             "firstComment": null,
@@ -502,12 +900,82 @@
               {
                 "index": 0,
                 "role": "image",
-                "sha256": "10b306edba637f04f60db5d7579a53062673fde3cf955089398eaf6d658d681e",
-                "mime": "image/png",
+                "sha256": "58bf4bafbdfa9a189178ee2fc031b3eeecd2ae277fa58cd6186e8fd10ac6bc64",
+                "mime": "image/jpeg",
                 "width": 1080,
                 "height": 1350,
                 "durationMs": null,
-                "alt": "داشبورد برج کنترل تولید در Morvariz با کارت‌های شمارش کارهای باز، در انتظار شروع، مسدود، نزدیک سررسید و تکمیل‌شده."
+                "alt": "جلد: تیتر «شش ایستگاه» و نقشهٔ شش ایستگاه: پذیرش، طراحی و فایل، تولید، کنترل کیفیت، تحویل و مالی."
+              },
+              {
+                "index": 1,
+                "role": "image",
+                "sha256": "d7e6b0c91eba69b251022e1177589073550c1b3215c3f37e6041200407826199",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "ایستگاه ۱، پذیرش: نسخهٔ معتبر و پرسش اینکه آخرین نسخه کدام است و چه کسی تأییدش کرده."
+              },
+              {
+                "index": 2,
+                "role": "image",
+                "sha256": "3c29022cc802ca62d18f9fb207ed367f35866ee70489b460bc0707fe02057742",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "ایستگاه ۲، طراحی و فایل: فایل و نسخه‌اش و پرسش اینکه کدام نسخه از فایل نهایی است."
+              },
+              {
+                "index": 3,
+                "role": "image",
+                "sha256": "7774b94646c269841f134e7b345d7368ce032c39f75e97a2d01b19daf9bfa360",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "ایستگاه ۳، تولید: کار دست کیست؟ با پرسش مسئول و قدم بعدی و تصویر سه کار و یک مسئول."
+              },
+              {
+                "index": 4,
+                "role": "image",
+                "sha256": "dda11ff2616ae6b68da49020d852567f2162cf6cd34b705f92d54c390a4da4e8",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "ایستگاه ۴، کنترل کیفیت: تصمیم ترخیص روی زمینهٔ سبز تیره با اشاره به بازرسی‌ها، مغایرت‌ها و هشدار باقی‌مانده."
+              },
+              {
+                "index": 5,
+                "role": "image",
+                "sha256": "17ebf378bba6bd54621c954d910e786f3f13740743b65be23779f7e5fcc06aa0",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "ایستگاه ۵، تحویل: خروج از لابراتوار با اشاره به روش ارسال، کد رهگیری، مسئول تحویل و تأیید دریافت."
+              },
+              {
+                "index": 6,
+                "role": "image",
+                "sha256": "2bc8983a1755673980e229b3e8d36814fde8d677a4be12fdb1595c4c66ae99bb",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "ایستگاه ۶، مالی: صورت‌حساب و پرسش اینکه هزینه و مانده روی کدام صورت‌حساب است."
+              },
+              {
+                "index": 7,
+                "role": "image",
+                "sha256": "b166e2289806788ed45734a46c35602c70dae5000da9ce5a50ccb20e94db56d8",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "اسلاید پایانی: «پروندهٔ خوب را می‌شود برگشت و دید.» با شش خانهٔ شماره‌دار ایستگاه‌ها و پیشنهاد کشیدن نقشه کنار میز."
               }
             ],
             "accountIdentity": "Morvariz"
@@ -516,8 +984,8 @@
       }
     },
     {
-      "id": "2027-01-03-until-delivered-fa",
-      "briefFa": "پرونده تا تحویل نشود تمام نیست؛ چرخهٔ ارسال صریح و ثبت‌شده روی همان پرونده. نمایش بخش تحویل.",
+      "id": "2027-01-03-urgent-clear-fa",
+      "briefFa": "چهار چیز لازم برای سفارش فوری: نسخهٔ نهایی، رنگ و فرم مستند، رفع ابهام فایل و تحویل مشخص؛ کاروسل هفت‌اسلایدی دفترچهٔ لابراتوار ۰۴.",
       "contentType": "product-highlight",
       "targets": [
         "instagram"
@@ -534,318 +1002,164 @@
       "state": "validated",
       "assets": [
         {
-          "id": "asset-2027-01-03-until-delivered-fa",
+          "id": "asset-2027-01-03-urgent-clear-fa-01",
           "type": "image",
-          "filePath": "content/assets/2027-01/3afdc396-until-delivered-fa.png",
-          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/post-05-until-delivered.png",
+          "filePath": "content/assets/2026-12/field-notes/p04-urgent-clear/f2fe921593fa-p04-urgent-clear-slide-01.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p04-urgent-clear/slide-01.jpg",
           "aspect": "4:5",
           "width": 1080,
           "height": 1350,
-          "contentType": "image/png",
+          "contentType": "image/jpeg",
           "durationSeconds": null,
-          "sha256": "3afdc39601c6f07f46c43bdd22fd671fe4eb58afdfb722d72fd568083450d5d9",
-          "notesFa": "چرخهٔ ارسال و تحویل در اپلیکیشن Morvariz (دادهٔ نمایشی؛ بدون اطلاعات بیمار واقعی)."
-        }
-      ],
-      "texts": {
-        "fa": {
-          "text": "پرونده تا تحویل نشود، تمام نشده است.\n\nارسال در Morvariz یک چرخهٔ صریح و جداگانه دارد: پیش‌نویس، آماده، در مسیر و تحویل‌شده؛ به‌اضافهٔ ثبت برگشت یا ناموفق. روش ارسال، کد رهگیری و وضعیت هر مرحله روی همان پرونده ثبت می‌شود تا معلوم باشد کدام سفارش کجاست و چه زمانی جابه‌جا شده است.\n\nتحویل، آخرین خط پرونده است؛ نه یک تماس تلفنی که در حافظهٔ کسی بماند.\n\nبرای شروع، از لینک بایو یک حساب بسازید.",
-          "hashtags": [
-            "#Morvariz",
-            "#ارسال_و_تحویل",
-            "#لابراتوار_دندانسازی",
-            "#DentalLab"
-          ],
-          "altText": "صفحهٔ ارسال‌ها در Morvariz با کارت یک محمولهٔ نمایشی شامل روش ارسال، کد رهگیری و مراحل پیش‌نویس، آماده، در مسیر و تحویل‌شده."
+          "sha256": "f2fe921593fa0c80f603285b672aeb651f92f35326a3f9e764d39dd1e4aada47",
+          "altText": "جلد: تیتر «فوری یعنی واضح، نه ناقص.» با خط تأکید روی «واضح»، ساعت «امروز» و مهر «فوری ≠ ناقص».",
+          "notesFa": "اسلاید 1 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
         },
-        "en": {
-          "text": "A case is not done until it is delivered.\n\nDispatch in Morvariz has its own explicit lifecycle: draft, ready, in transit and delivered, plus returned or failed events. Shipping method, tracking reference and the status of each stage are recorded on the same case, so it is clear which order is where and when it moved.\n\nDelivery is the last line of the case, not a phone call that lives in someone's memory.\n\nCreate an account from the link in bio to get started.",
-          "hashtags": [
-            "#Morvariz",
-            "#DentalLab",
-            "#DeliveryTracking",
-            "#DentalLaboratory"
-          ],
-          "altText": "Shipments page in Morvariz with a demo shipment card showing shipping method, tracking reference and draft, ready, in-transit and delivered stages."
-        },
-        "ar": {
-          "text": "الملف لا ينتهي حتى يُسلَّم.\n\nللشحن في Morvariz دورة صريحة ومستقلة: مسودة، جاهز، في الطريق، ومُسلَّم؛ إضافةً إلى تسجيل الإرجاع أو الفشل. تُسجَّل طريقة الشحن ورقم التتبع وحالة كل مرحلة على الملف نفسه، ليكون واضحًا أين الطلب ومتى تحرك.\n\nالتسليم هو السطر الأخير في الملف، لا مكالمة هاتفية تبقى في ذاكرة أحد.\n\nأنشئ حسابًا من الرابط في البايو للبدء.",
-          "hashtags": [
-            "#Morvariz",
-            "#DentalLab",
-            "#تتبع_الشحن",
-            "#مختبر_الأسنان"
-          ],
-          "altText": "صفحة الشحنات في Morvariz مع بطاقة شحنة تجريبية تُظهر طريقة الشحن ورقم التتبع ومراحل المسودة والجاهز وفي الطريق والمُسلَّم."
-        },
-        "de": {
-          "text": "Ein Fall ist erst fertig, wenn er geliefert ist.\n\nDer Versand in Morvariz hat einen eigenen klaren Ablauf: Entwurf, bereit, unterwegs und geliefert, dazu Rücksendung oder Fehlschlag. Versandart, Sendungsreferenz und der Status jeder Stufe werden am selben Fall erfasst, damit klar ist, wo eine Bestellung ist und wann sie sich bewegt hat.\n\nLieferung ist die letzte Zeile des Falls, kein Telefonat, das im Gedächtnis einer Person bleibt.\n\nKonto erstellen über den Link in der Bio und loslegen.",
-          "hashtags": [
-            "#Morvariz",
-            "#DentalLab",
-            "#Versandverfolgung",
-            "#Dentaltechnik"
-          ],
-          "altText": "Versandseite in Morvariz mit einer Demo-Sendungskarte, die Versandart, Sendungsreferenz und die Stufen Entwurf, bereit, unterwegs und geliefert zeigt."
-        }
-      },
-      "disclaimers": {
-        "fa": "این تصویر از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
-        "en": "This image uses synthetic demo data and contains no real patient information.",
-        "ar": "أُعدّت هذه الصورة من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
-        "de": "Dieses Bild nutzt synthetische Demodaten und enthält keine echten Patientendaten."
-      },
-      "createdAt": "2026-12-27T12:27:22.147Z",
-      "updatedAt": "2026-12-27T12:29:27.950Z",
-      "history": [],
-      "approval": null,
-      "payload": {
-        "v": 1,
-        "postId": "2027-01-03-until-delivered-fa",
-        "targets": [
-          {
-            "platformId": "instagram",
-            "locale": "fa",
-            "text": "پرونده تا تحویل نشود، تمام نشده است.\n\nارسال در Morvariz یک چرخهٔ صریح و جداگانه دارد: پیش‌نویس، آماده، در مسیر و تحویل‌شده؛ به‌اضافهٔ ثبت برگشت یا ناموفق. روش ارسال، کد رهگیری و وضعیت هر مرحله روی همان پرونده ثبت می‌شود تا معلوم باشد کدام سفارش کجاست و چه زمانی جابه‌جا شده است.\n\nتحویل، آخرین خط پرونده است؛ نه یک تماس تلفنی که در حافظهٔ کسی بماند.\n\nبرای شروع، از لینک بایو یک حساب بسازید.",
-            "hashtags": [
-              "#Morvariz",
-              "#ارسال_و_تحویل",
-              "#لابراتوار_دندانسازی",
-              "#DentalLab"
-            ],
-            "link": null,
-            "firstComment": null,
-            "media": [
-              {
-                "index": 0,
-                "role": "image",
-                "sha256": "3afdc39601c6f07f46c43bdd22fd671fe4eb58afdfb722d72fd568083450d5d9",
-                "mime": "image/png",
-                "width": 1080,
-                "height": 1350,
-                "durationMs": null,
-                "alt": "صفحهٔ ارسال‌ها در Morvariz با کارت یک محمولهٔ نمایشی شامل روش ارسال، کد رهگیری و مراحل پیش‌نویس، آماده، در مسیر و تحویل‌شده."
-              }
-            ],
-            "accountIdentity": "Morvariz"
-          }
-        ]
-      }
-    },
-    {
-      "id": "2027-01-05-finance-truth-fa",
-      "briefFa": "مالی از روی صورت‌حساب‌های واقعی خوانده می‌شود و پیش‌بینی نقدینگی مرز خود را می‌گوید: برآورد، نه ماندهٔ قطعی. نمایش بخش مالی.",
-      "contentType": "product-highlight",
-      "targets": [
-        "instagram"
-      ],
-      "locales": [
-        "fa"
-      ],
-      "localeByPlatform": {
-        "instagram": [
-          "fa"
-        ]
-      },
-      "scheduledAt": "2027-01-05T19:30:00+03:30",
-      "state": "validated",
-      "assets": [
         {
-          "id": "asset-2027-01-05-finance-truth-fa",
+          "id": "asset-2027-01-03-urgent-clear-fa-02",
           "type": "image",
-          "filePath": "content/assets/2027-01/ced01c2e-finance-truth-fa.png",
-          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/post-06-finance-truth.png",
+          "filePath": "content/assets/2026-12/field-notes/p04-urgent-clear/ca6e4c380993-p04-urgent-clear-slide-02.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p04-urgent-clear/slide-02.jpg",
           "aspect": "4:5",
           "width": 1080,
           "height": 1350,
-          "contentType": "image/png",
+          "contentType": "image/jpeg",
           "durationSeconds": null,
-          "sha256": "ced01c2e18d160f7ff3cffdfbde1219d1f87dc25b0d20252a6cd06d1f12edf3f",
-          "notesFa": "نمای مالی اپلیکیشن Morvariz (دادهٔ نمایشی؛ بدون اطلاعات بیمار واقعی)."
-        }
-      ],
-      "texts": {
-        "fa": {
-          "text": "مالی از دل صورت‌حساب‌های واقعی، نه یک جدول دستی.\n\nدر نمای مالی Morvariz، وضعیت مطالبات از روی صورت‌حساب‌های صادرشده خوانده می‌شود: پیش‌نویس، صادرشده، نیمه‌پرداخت، پرداخت‌شده، لغوشده و مانده. پیش‌بینی نقدینگی هم از همین وقایع می‌آید و مرزش را می‌گوید: برآورد است، نه ماندهٔ قطعی.\n\nیعنی وقتی دربارهٔ وصول حرف می‌زنیم، می‌دانیم کدام عدد از کدام صورت‌حساب آمده است.\n\nبرای دیدن جریان مالی، از لینک بایو یک حساب بسازید.",
-          "hashtags": [
-            "#Morvariz",
-            "#مدیریت_مالی",
-            "#لابراتوار_دندانسازی",
-            "#DentalLab"
-          ],
-          "altText": "نمای مالی Morvariz با فیلتر تاریخ و کلینیک، کارت‌های وضعیت صورت‌حساب‌ها و پیش‌بینی نقدینگی بر پایهٔ صورت‌حساب‌های نمایشی."
+          "sha256": "ca6e4c3809936a5619e02021cdeb15b5e09575d281af0d384ada9db44ea46e0e",
+          "altText": "چهار جای خالی که سفارش فوری را نگه می‌دارد: نسخهٔ بدون تأیید نهایی، رنگ و فرم با «همان قبلی»، فایل یا اسکن ناقص، تحویل بدون مسئول مشخص.",
+          "notesFa": "اسلاید 2 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
         },
-        "en": {
-          "text": "Finance from actual invoices, not a hand-kept spreadsheet.\n\nIn Morvariz's finance view, receivables are read from issued invoices: draft, issued, partially paid, paid, void and outstanding balance. The cash forecast comes from the same events and states its boundary: it is an estimate, not a definitive balance.\n\nSo when we talk about collection, we know which figure came from which invoice.\n\nCreate an account from the link in bio to see the finance flow.",
-          "hashtags": [
-            "#Morvariz",
-            "#DentalLab",
-            "#FinanceManagement",
-            "#DentalLaboratory"
-          ],
-          "altText": "Finance view in Morvariz with date and clinic filters, invoice status cards and a cash forecast based on demo invoices."
-        },
-        "ar": {
-          "text": "المالية من الفواتير الفعلية، لا من جدول يدوي.\n\nفي عرض المالية في Morvariz تُقرأ الذمم من الفواتير الصادرة: مسودة، صادرة، مدفوعة جزئيًا، مدفوعة، ملغاة، والرصيد المتبقي. وتأتي توقعات النقد من الوقائع نفسها وتذكر حدودها: إنها تقدير، لا رصيد نهائي.\n\nوهكذا حين نتحدث عن التحصيل، نعرف أي رقم جاء من أي فاتورة.\n\nأنشئ حسابًا من الرابط في البايو لترى التدفق المالي.",
-          "hashtags": [
-            "#Morvariz",
-            "#DentalLab",
-            "#الإدارة_المالية",
-            "#مختبر_الأسنان"
-          ],
-          "altText": "عرض المالية في Morvariz مع مرشحات التاريخ والعيادة وبطاقات حالات الفواتير وتوقع نقدي مبني على فواتير تجريبية."
-        },
-        "de": {
-          "text": "Finanzen aus echten Rechnungen, nicht aus einer handgepflegten Tabelle.\n\nIn der Finanzansicht von Morvariz werden Forderungen aus ausgestellten Rechnungen gelesen: Entwurf, ausgestellt, teilweise bezahlt, bezahlt, storniert und offener Betrag. Die Liquiditätsprognose stammt aus denselben Ereignissen und nennt ihre Grenze: Sie ist eine Schätzung, kein endgültiger Saldo.\n\nSo wissen wir beim Thema Zahlungseingang, welche Zahl aus welcher Rechnung stammt.\n\nKonto erstellen über den Link in der Bio, um den Finanzfluss zu sehen.",
-          "hashtags": [
-            "#Morvariz",
-            "#DentalLab",
-            "#Finanzverwaltung",
-            "#Dentaltechnik"
-          ],
-          "altText": "Finanzansicht in Morvariz mit Datums- und Klinikfiltern, Karten zum Rechnungsstatus und einer Liquiditätsprognose auf Basis von Demo-Rechnungen."
-        }
-      },
-      "disclaimers": {
-        "fa": "این تصویر از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
-        "en": "This image uses synthetic demo data and contains no real patient information.",
-        "ar": "أُعدّت هذه الصورة من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
-        "de": "Dieses Bild nutzt synthetische Demodaten und enthält keine echten Patientendaten."
-      },
-      "createdAt": "2026-12-27T12:27:22.147Z",
-      "updatedAt": "2026-12-27T12:29:28.094Z",
-      "history": [],
-      "approval": null,
-      "payload": {
-        "v": 1,
-        "postId": "2027-01-05-finance-truth-fa",
-        "targets": [
-          {
-            "platformId": "instagram",
-            "locale": "fa",
-            "text": "مالی از دل صورت‌حساب‌های واقعی، نه یک جدول دستی.\n\nدر نمای مالی Morvariz، وضعیت مطالبات از روی صورت‌حساب‌های صادرشده خوانده می‌شود: پیش‌نویس، صادرشده، نیمه‌پرداخت، پرداخت‌شده، لغوشده و مانده. پیش‌بینی نقدینگی هم از همین وقایع می‌آید و مرزش را می‌گوید: برآورد است، نه ماندهٔ قطعی.\n\nیعنی وقتی دربارهٔ وصول حرف می‌زنیم، می‌دانیم کدام عدد از کدام صورت‌حساب آمده است.\n\nبرای دیدن جریان مالی، از لینک بایو یک حساب بسازید.",
-            "hashtags": [
-              "#Morvariz",
-              "#مدیریت_مالی",
-              "#لابراتوار_دندانسازی",
-              "#DentalLab"
-            ],
-            "link": null,
-            "firstComment": null,
-            "media": [
-              {
-                "index": 0,
-                "role": "image",
-                "sha256": "ced01c2e18d160f7ff3cffdfbde1219d1f87dc25b0d20252a6cd06d1f12edf3f",
-                "mime": "image/png",
-                "width": 1080,
-                "height": 1350,
-                "durationMs": null,
-                "alt": "نمای مالی Morvariz با فیلتر تاریخ و کلینیک، کارت‌های وضعیت صورت‌حساب‌ها و پیش‌بینی نقدینگی بر پایهٔ صورت‌حساب‌های نمایشی."
-              }
-            ],
-            "accountIdentity": "Morvariz"
-          }
-        ]
-      }
-    },
-    {
-      "id": "2027-01-07-action-first-fa",
-      "briefFa": "صفحهٔ خانه به‌جای نمودار تزئینی، کارهای نیازمند اقدام و مسیر شروع کار را نشان می‌دهد. نمایش نمای موبایل اپلیکیشن.",
-      "contentType": "product-highlight",
-      "targets": [
-        "instagram"
-      ],
-      "locales": [
-        "fa"
-      ],
-      "localeByPlatform": {
-        "instagram": [
-          "fa"
-        ]
-      },
-      "scheduledAt": "2027-01-07T19:30:00+03:30",
-      "state": "validated",
-      "assets": [
         {
-          "id": "asset-2027-01-07-action-first-fa",
+          "id": "asset-2027-01-03-urgent-clear-fa-03",
           "type": "image",
-          "filePath": "content/assets/2027-01/9173a6c3-action-first-fa.png",
-          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/post-07-action-first.png",
+          "filePath": "content/assets/2026-12/field-notes/p04-urgent-clear/99b470f04a12-p04-urgent-clear-slide-03.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p04-urgent-clear/slide-03.jpg",
           "aspect": "4:5",
           "width": 1080,
           "height": 1350,
-          "contentType": "image/png",
+          "contentType": "image/jpeg",
           "durationSeconds": null,
-          "sha256": "9173a6c3b262d2d991c789dedc672ef28288f9b459c75e530b6d53b747680af3",
-          "notesFa": "صفحهٔ خانهٔ Morvariz در نمای موبایل (دادهٔ نمایشی؛ بدون اطلاعات بیمار واقعی)."
+          "sha256": "99b470f04a127c2749bbbde8000374b0b32c9554f1956a49a24ec41ceeb03bb7",
+          "altText": "بند ۱، نسخه: نسخهٔ نهایی را ببند؛ آخرین نسخه و تأییدکننده پیش از شروع معلوم باشد.",
+          "notesFa": "اسلاید 3 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2027-01-03-urgent-clear-fa-04",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p04-urgent-clear/488f25eb9e79-p04-urgent-clear-slide-04.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p04-urgent-clear/slide-04.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "488f25eb9e790ba9fa78c5d62784b805c3da18d2d47ec618a9b4839788ce8728",
+          "altText": "بند ۲، رنگ و فرم: جزئیات را قابل استناد کن؛ کد رنگ، عکس مرجع و توضیح تغییر روی همان پرونده ثبت شود.",
+          "notesFa": "اسلاید 4 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2027-01-03-urgent-clear-fa-05",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p04-urgent-clear/483c6c4f7523-p04-urgent-clear-slide-05.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p04-urgent-clear/slide-05.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "483c6c4f75238fff85d7df7a58acf36e5b2b02c4410c5446720f7d733be69ce6",
+          "altText": "بند ۳، فایل: ابهام را قبل از ساخت بپرس؛ ابهام اسکن یا فایل قبل از شروع تولید روشن شود.",
+          "notesFa": "اسلاید 5 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2027-01-03-urgent-clear-fa-06",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p04-urgent-clear/36446a955de8-p04-urgent-clear-slide-06.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p04-urgent-clear/slide-06.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "36446a955de8d70225334f93f0e1f09d1c9caeff3d5c2cb3d33842692c341d2b",
+          "altText": "بند ۴، تحویل: تحویل را از قبل مشخص کن؛ مسئول تحویل، روش ارسال و زمان واقعی ثبت شود.",
+          "notesFa": "اسلاید 6 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+        },
+        {
+          "id": "asset-2027-01-03-urgent-clear-fa-07",
+          "type": "image",
+          "filePath": "content/assets/2026-12/field-notes/p04-urgent-clear/ce232a741fd7-p04-urgent-clear-slide-07.jpg",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p04-urgent-clear/slide-07.jpg",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/jpeg",
+          "durationSeconds": null,
+          "sha256": "ce232a741fd7b57583fcd522b80f3800a270334bc574255d4b26a6ded7219b95",
+          "altText": "اسلاید پایانی: «فوریت با عجله فرق دارد.» با یادآوری چهار مورد برای چک کردن قبل از سفارش بعدی.",
+          "notesFa": "اسلاید 7 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
         }
       ],
       "texts": {
         "fa": {
-          "text": "اول ببین امروز چه چیزی نیازمند اقدام است.\n\nصفحهٔ خانهٔ Morvariz به‌جای نمودارهای تزئینی، کارهای نیازمند اقدام را نشان می‌دهد و از همان‌جا مسیر شروع کار را باز می‌کند: پرونده‌ها، پذیرش، تولید و مالی. اگر کاری روی زمین مانده باشد، همان اول دیده می‌شود.\n\nمسیرهای یادگیری هم نقش‌محورند؛ برای کار واقعی با همین نرم‌افزار، نه نمرهٔ ساختگی.\n\nبرای شروع، از لینک بایو یک حساب بسازید.",
+          "text": "سفارش فوری را با «زودتر می‌خواهم» شروع نکن. با جواب دادن به چهار چیز شروع کن.\n\n۱. نسخهٔ نهایی کدام است و چه کسی تأییدش کرده؟\n۲. رنگ و فرم با چه کد یا عکس مرجعی مشخص شده؟\n۳. فایل یا اسکن جای سؤال دارد؟ اگر دارد، قبل از شروع تولید بپرس.\n۴. تحویل با چه کسی، با چه روشی و چه زمانی است؟\n\nعجله فقط تاریخ را جلو می‌اندازد؛ وضوح است که کار را سریع‌تر تحویل می‌دهد. اگر یکی از این چهار جواب خالی است، سفارش هنوز فوری نیست؛ ناقص است.\n\nاین چک‌لیست را ذخیره کن تا وقتی سفارش فوری آمد، دنبال چیزی نگردی.",
           "hashtags": [
             "#Morvariz",
-            "#مدیریت_لابراتوار",
             "#لابراتوار_دندانسازی",
-            "#DentalLab"
+            "#مدیریت_پرونده"
           ],
-          "altText": "صفحهٔ خانهٔ Morvariz روی موبایل با کارت نیازمند اقدام، گزینهٔ دعوت اعضا و مسیرهای یادگیری نقش‌محور."
+          "altText": "کاروسل هفت‌اسلایدی «فوری یعنی واضح، نه ناقص» با چهار نکتهٔ لازم برای سفارش فوری: نسخهٔ نهایی، رنگ و فرم، رفع ابهام فایل و مسئول تحویل."
         },
         "en": {
-          "text": "Start by seeing what needs attention today.\n\nMorvariz's home screen shows work that needs action instead of decorative charts, and opens the path to get started from there: cases, intake, production and finance. If something is waiting on the floor, it shows up first.\n\nThe learning paths are role-based too: for real work with this software, not made-up scores.\n\nCreate an account from the link in bio to get started.",
+          "text": "Don’t start an urgent order with “I need it sooner.” Start by answering four things.\n\n1. Which version is final, and who approved it?\n2. Which shade code or reference photo fixes the colour and form?\n3. Does the file or scan have an open question? If so, ask before production starts.\n4. Who receives the delivery, by which method, and at what time?\n\nHurry only moves the date forward; clarity is what gets the case delivered sooner. If one of these four answers is blank, the order is not urgent yet; it is incomplete.\n\nSave this checklist so you aren’t searching for it when the next urgent order lands.",
           "hashtags": [
             "#Morvariz",
             "#DentalLab",
-            "#LabManagement",
-            "#DentalLaboratory"
+            "#CaseRecord"
           ],
-          "altText": "Morvariz home screen on mobile with a needs-action card, an invite-members button and role-based learning paths."
+          "altText": "Seven-slide carousel “Urgent means clear, not incomplete” with four requirements for urgent orders: final version, shade and form, clearing file questions and delivery ownership."
         },
         "ar": {
-          "text": "ابدأ برؤية ما يحتاج إلى إجراء اليوم.\n\nتعرض شاشة البداية في Morvariz الأعمال التي تحتاج إلى إجراء بدلًا من الرسوم الزخرفية، وتفتح من هناك مسار البدء: الملفات، الاستقبال، الإنتاج والمالية. وإن كان هناك عمل متوقف، يظهر أولًا.\n\nمسارات التعلّم أيضًا قائمة على الدور: للعمل الحقيقي بهذا البرنامج، لا درجات مُختلقة.\n\nأنشئ حسابًا من الرابط في البايو للبدء.",
+          "text": "لا تبدأ الطلب المستعجل بـ«أريده أسرع». ابدأ بالإجابة عن أربعة أشياء.\n\n١. أي نسخة هي النهائية، ومن وافق عليها؟\n٢. بأي كود لون أو صورة مرجعية حُدِّد اللون والشكل؟\n٣. هل في الملف أو الاسكان سؤال مفتوح؟ إن وُجد، اسأل قبل بدء الإنتاج.\n٤. من يستلم التسليم، وبأي طريقة، وفي أي وقت؟\n\nالعجلة تقدّم التاريخ فقط؛ الوضوح هو ما يوصل العمل أسرع. إذا بقي أحد هذه الأجوبة فارغًا، فالطلب ليس مستعجلًا بعد؛ بل ناقص.\n\nاحفظ هذه القائمة حتى لا تبحث عنها عند وصول الطلب المستعجل التالي.",
           "hashtags": [
             "#Morvariz",
             "#DentalLab",
-            "#إدارة_المختبر",
-            "#مختبر_الأسنان"
+            "#إدارة_الملفات"
           ],
-          "altText": "شاشة البداية في Morvariz على الهاتف مع بطاقة تحتاج إلى إجراء وزر دعوة الأعضاء ومسارات تعلّم قائمة على الدور."
+          "altText": "عرض شرائح من سبع شرائح بعنوان «المستعجل يعني واضحًا لا ناقصًا» مع أربع نقاط لازمة للطلب المستعجل: النسخة النهائية، اللون والشكل، توضيح الملف ومسؤول التسليم."
         },
         "de": {
-          "text": "Zuerst sehen, was heute Aufmerksamkeit braucht.\n\nDer Startbildschirm von Morvariz zeigt Arbeiten, die eine Handlung brauchen, statt dekorativer Diagramme, und öffnet von dort den Einstieg: Fälle, Annahme, Produktion und Finanzen. Wenn etwas liegen bleibt, fällt es zuerst auf.\n\nAuch die Lernpfade sind rollenbasiert: für echte Arbeit mit dieser Software, keine erfundenen Noten.\n\nKonto erstellen über den Link in der Bio und loslegen.",
+          "text": "Beginnen Sie einen Eilauftrag nicht mit „Ich brauche es schneller“. Beginnen Sie mit vier Antworten.\n\n1. Welche Version ist final, und wer hat sie freigegeben?\n2. Welcher Farbcode oder welches Referenzfoto legt Farbe und Form fest?\n3. Gibt es bei Datei oder Scan eine offene Frage? Wenn ja, fragen Sie vor Produktionsbeginn.\n4. Wer nimmt die Lieferung an, mit welcher Methode und zu welcher Zeit?\n\nEile verschiebt nur das Datum; Klarheit sorgt dafür, dass der Fall schneller geliefert wird. Ist eine dieser vier Antworten leer, ist der Auftrag noch nicht eilig; er ist unvollständig.\n\nSpeichern Sie diese Checkliste, damit Sie beim nächsten Eilauftrag nicht danach suchen müssen.",
           "hashtags": [
             "#Morvariz",
             "#DentalLab",
-            "#Laborleitung",
-            "#Dentaltechnik"
+            "#Fallakte"
           ],
-          "altText": "Startbildschirm von Morvariz auf dem Handy mit einer Karte für benötigte Aktionen, einer Einladen-Schaltfläche und rollenbasierten Lernpfaden."
+          "altText": "Siebenteiliges Karussell „Eilig heißt klar, nicht unvollständig“ mit vier Voraussetzungen für Eilaufträge: finale Version, Farbe und Form, offene Dateifragen und Lieferverantwortung."
         }
       },
       "disclaimers": {
-        "fa": "این تصویر از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
-        "en": "This image uses synthetic demo data and contains no real patient information.",
-        "ar": "أُعدّت هذه الصورة من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
-        "de": "Dieses Bild nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+        "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+        "en": "This carousel uses synthetic demo data and contains no real patient information.",
+        "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+        "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
       },
-      "createdAt": "2026-12-27T12:27:22.147Z",
-      "updatedAt": "2026-12-27T12:29:28.235Z",
+      "createdAt": "2026-12-27T13:05:00.000Z",
+      "updatedAt": "2026-12-27T12:46:31.587Z",
       "history": [],
       "approval": null,
       "payload": {
         "v": 1,
-        "postId": "2027-01-07-action-first-fa",
+        "postId": "2027-01-03-urgent-clear-fa",
         "targets": [
           {
             "platformId": "instagram",
             "locale": "fa",
-            "text": "اول ببین امروز چه چیزی نیازمند اقدام است.\n\nصفحهٔ خانهٔ Morvariz به‌جای نمودارهای تزئینی، کارهای نیازمند اقدام را نشان می‌دهد و از همان‌جا مسیر شروع کار را باز می‌کند: پرونده‌ها، پذیرش، تولید و مالی. اگر کاری روی زمین مانده باشد، همان اول دیده می‌شود.\n\nمسیرهای یادگیری هم نقش‌محورند؛ برای کار واقعی با همین نرم‌افزار، نه نمرهٔ ساختگی.\n\nبرای شروع، از لینک بایو یک حساب بسازید.",
+            "text": "سفارش فوری را با «زودتر می‌خواهم» شروع نکن. با جواب دادن به چهار چیز شروع کن.\n\n۱. نسخهٔ نهایی کدام است و چه کسی تأییدش کرده؟\n۲. رنگ و فرم با چه کد یا عکس مرجعی مشخص شده؟\n۳. فایل یا اسکن جای سؤال دارد؟ اگر دارد، قبل از شروع تولید بپرس.\n۴. تحویل با چه کسی، با چه روشی و چه زمانی است؟\n\nعجله فقط تاریخ را جلو می‌اندازد؛ وضوح است که کار را سریع‌تر تحویل می‌دهد. اگر یکی از این چهار جواب خالی است، سفارش هنوز فوری نیست؛ ناقص است.\n\nاین چک‌لیست را ذخیره کن تا وقتی سفارش فوری آمد، دنبال چیزی نگردی.",
             "hashtags": [
               "#Morvariz",
-              "#مدیریت_لابراتوار",
               "#لابراتوار_دندانسازی",
-              "#DentalLab"
+              "#مدیریت_پرونده"
             ],
             "link": null,
             "firstComment": null,
@@ -853,12 +1167,72 @@
               {
                 "index": 0,
                 "role": "image",
-                "sha256": "9173a6c3b262d2d991c789dedc672ef28288f9b459c75e530b6d53b747680af3",
-                "mime": "image/png",
+                "sha256": "f2fe921593fa0c80f603285b672aeb651f92f35326a3f9e764d39dd1e4aada47",
+                "mime": "image/jpeg",
                 "width": 1080,
                 "height": 1350,
                 "durationMs": null,
-                "alt": "صفحهٔ خانهٔ Morvariz روی موبایل با کارت نیازمند اقدام، گزینهٔ دعوت اعضا و مسیرهای یادگیری نقش‌محور."
+                "alt": "جلد: تیتر «فوری یعنی واضح، نه ناقص.» با خط تأکید روی «واضح»، ساعت «امروز» و مهر «فوری ≠ ناقص»."
+              },
+              {
+                "index": 1,
+                "role": "image",
+                "sha256": "ca6e4c3809936a5619e02021cdeb15b5e09575d281af0d384ada9db44ea46e0e",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "چهار جای خالی که سفارش فوری را نگه می‌دارد: نسخهٔ بدون تأیید نهایی، رنگ و فرم با «همان قبلی»، فایل یا اسکن ناقص، تحویل بدون مسئول مشخص."
+              },
+              {
+                "index": 2,
+                "role": "image",
+                "sha256": "99b470f04a127c2749bbbde8000374b0b32c9554f1956a49a24ec41ceeb03bb7",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "بند ۱، نسخه: نسخهٔ نهایی را ببند؛ آخرین نسخه و تأییدکننده پیش از شروع معلوم باشد."
+              },
+              {
+                "index": 3,
+                "role": "image",
+                "sha256": "488f25eb9e790ba9fa78c5d62784b805c3da18d2d47ec618a9b4839788ce8728",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "بند ۲، رنگ و فرم: جزئیات را قابل استناد کن؛ کد رنگ، عکس مرجع و توضیح تغییر روی همان پرونده ثبت شود."
+              },
+              {
+                "index": 4,
+                "role": "image",
+                "sha256": "483c6c4f75238fff85d7df7a58acf36e5b2b02c4410c5446720f7d733be69ce6",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "بند ۳، فایل: ابهام را قبل از ساخت بپرس؛ ابهام اسکن یا فایل قبل از شروع تولید روشن شود."
+              },
+              {
+                "index": 5,
+                "role": "image",
+                "sha256": "36446a955de8d70225334f93f0e1f09d1c9caeff3d5c2cb3d33842692c341d2b",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "بند ۴، تحویل: تحویل را از قبل مشخص کن؛ مسئول تحویل، روش ارسال و زمان واقعی ثبت شود."
+              },
+              {
+                "index": 6,
+                "role": "image",
+                "sha256": "ce232a741fd7b57583fcd522b80f3800a270334bc574255d4b26a6ded7219b95",
+                "mime": "image/jpeg",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "اسلاید پایانی: «فوریت با عجله فرق دارد.» با یادآوری چهار مورد برای چک کردن قبل از سفارش بعدی."
               }
             ],
             "accountIdentity": "Morvariz"

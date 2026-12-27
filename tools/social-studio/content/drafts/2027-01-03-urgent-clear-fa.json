@@ -1,0 +1,167 @@
+{
+  "id": "2027-01-03-urgent-clear-fa",
+  "briefFa": "چهار چیز لازم برای سفارش فوری: نسخهٔ نهایی، رنگ و فرم مستند، رفع ابهام فایل و تحویل مشخص؛ کاروسل هفت‌اسلایدی دفترچهٔ لابراتوار ۰۴.",
+  "contentType": "product-highlight",
+  "targets": [
+    "instagram"
+  ],
+  "locales": [
+    "fa"
+  ],
+  "localeByPlatform": {
+    "instagram": [
+      "fa"
+    ]
+  },
+  "scheduledAt": "2027-01-03T11:30:00+03:30",
+  "state": "drafted",
+  "assets": [
+    {
+      "id": "asset-2027-01-03-urgent-clear-fa-01",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p04-urgent-clear/f2fe921593fa-p04-urgent-clear-slide-01.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p04-urgent-clear/slide-01.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "f2fe921593fa0c80f603285b672aeb651f92f35326a3f9e764d39dd1e4aada47",
+      "altText": "جلد: تیتر «فوری یعنی واضح، نه ناقص.» با خط تأکید روی «واضح»، ساعت «امروز» و مهر «فوری ≠ ناقص».",
+      "notesFa": "اسلاید 1 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2027-01-03-urgent-clear-fa-02",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p04-urgent-clear/ca6e4c380993-p04-urgent-clear-slide-02.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p04-urgent-clear/slide-02.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "ca6e4c3809936a5619e02021cdeb15b5e09575d281af0d384ada9db44ea46e0e",
+      "altText": "چهار جای خالی که سفارش فوری را نگه می‌دارد: نسخهٔ بدون تأیید نهایی، رنگ و فرم با «همان قبلی»، فایل یا اسکن ناقص، تحویل بدون مسئول مشخص.",
+      "notesFa": "اسلاید 2 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2027-01-03-urgent-clear-fa-03",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p04-urgent-clear/99b470f04a12-p04-urgent-clear-slide-03.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p04-urgent-clear/slide-03.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "99b470f04a127c2749bbbde8000374b0b32c9554f1956a49a24ec41ceeb03bb7",
+      "altText": "بند ۱، نسخه: نسخهٔ نهایی را ببند؛ آخرین نسخه و تأییدکننده پیش از شروع معلوم باشد.",
+      "notesFa": "اسلاید 3 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2027-01-03-urgent-clear-fa-04",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p04-urgent-clear/488f25eb9e79-p04-urgent-clear-slide-04.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p04-urgent-clear/slide-04.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "488f25eb9e790ba9fa78c5d62784b805c3da18d2d47ec618a9b4839788ce8728",
+      "altText": "بند ۲، رنگ و فرم: جزئیات را قابل استناد کن؛ کد رنگ، عکس مرجع و توضیح تغییر روی همان پرونده ثبت شود.",
+      "notesFa": "اسلاید 4 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2027-01-03-urgent-clear-fa-05",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p04-urgent-clear/483c6c4f7523-p04-urgent-clear-slide-05.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p04-urgent-clear/slide-05.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "483c6c4f75238fff85d7df7a58acf36e5b2b02c4410c5446720f7d733be69ce6",
+      "altText": "بند ۳، فایل: ابهام را قبل از ساخت بپرس؛ ابهام اسکن یا فایل قبل از شروع تولید روشن شود.",
+      "notesFa": "اسلاید 5 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2027-01-03-urgent-clear-fa-06",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p04-urgent-clear/36446a955de8-p04-urgent-clear-slide-06.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p04-urgent-clear/slide-06.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "36446a955de8d70225334f93f0e1f09d1c9caeff3d5c2cb3d33842692c341d2b",
+      "altText": "بند ۴، تحویل: تحویل را از قبل مشخص کن؛ مسئول تحویل، روش ارسال و زمان واقعی ثبت شود.",
+      "notesFa": "اسلاید 6 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2027-01-03-urgent-clear-fa-07",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p04-urgent-clear/ce232a741fd7-p04-urgent-clear-slide-07.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p04-urgent-clear/slide-07.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "ce232a741fd7b57583fcd522b80f3800a270334bc574255d4b26a6ded7219b95",
+      "altText": "اسلاید پایانی: «فوریت با عجله فرق دارد.» با یادآوری چهار مورد برای چک کردن قبل از سفارش بعدی.",
+      "notesFa": "اسلاید 7 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    }
+  ],
+  "texts": {
+    "fa": {
+      "text": "سفارش فوری را با «زودتر می‌خواهم» شروع نکن. با جواب دادن به چهار چیز شروع کن.\n\n۱. نسخهٔ نهایی کدام است و چه کسی تأییدش کرده؟\n۲. رنگ و فرم با چه کد یا عکس مرجعی مشخص شده؟\n۳. فایل یا اسکن جای سؤال دارد؟ اگر دارد، قبل از شروع تولید بپرس.\n۴. تحویل با چه کسی، با چه روشی و چه زمانی است؟\n\nعجله فقط تاریخ را جلو می‌اندازد؛ وضوح است که کار را سریع‌تر تحویل می‌دهد. اگر یکی از این چهار جواب خالی است، سفارش هنوز فوری نیست؛ ناقص است.\n\nاین چک‌لیست را ذخیره کن تا وقتی سفارش فوری آمد، دنبال چیزی نگردی.",
+      "hashtags": [
+        "#Morvariz",
+        "#لابراتوار_دندانسازی",
+        "#مدیریت_پرونده"
+      ],
+      "altText": "کاروسل هفت‌اسلایدی «فوری یعنی واضح، نه ناقص» با چهار نکتهٔ لازم برای سفارش فوری: نسخهٔ نهایی، رنگ و فرم، رفع ابهام فایل و مسئول تحویل."
+    },
+    "en": {
+      "text": "Don’t start an urgent order with “I need it sooner.” Start by answering four things.\n\n1. Which version is final, and who approved it?\n2. Which shade code or reference photo fixes the colour and form?\n3. Does the file or scan have an open question? If so, ask before production starts.\n4. Who receives the delivery, by which method, and at what time?\n\nHurry only moves the date forward; clarity is what gets the case delivered sooner. If one of these four answers is blank, the order is not urgent yet; it is incomplete.\n\nSave this checklist so you aren’t searching for it when the next urgent order lands.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#CaseRecord"
+      ],
+      "altText": "Seven-slide carousel “Urgent means clear, not incomplete” with four requirements for urgent orders: final version, shade and form, clearing file questions and delivery ownership."
+    },
+    "ar": {
+      "text": "لا تبدأ الطلب المستعجل بـ«أريده أسرع». ابدأ بالإجابة عن أربعة أشياء.\n\n١. أي نسخة هي النهائية، ومن وافق عليها؟\n٢. بأي كود لون أو صورة مرجعية حُدِّد اللون والشكل؟\n٣. هل في الملف أو الاسكان سؤال مفتوح؟ إن وُجد، اسأل قبل بدء الإنتاج.\n٤. من يستلم التسليم، وبأي طريقة، وفي أي وقت؟\n\nالعجلة تقدّم التاريخ فقط؛ الوضوح هو ما يوصل العمل أسرع. إذا بقي أحد هذه الأجوبة فارغًا، فالطلب ليس مستعجلًا بعد؛ بل ناقص.\n\nاحفظ هذه القائمة حتى لا تبحث عنها عند وصول الطلب المستعجل التالي.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#إدارة_الملفات"
+      ],
+      "altText": "عرض شرائح من سبع شرائح بعنوان «المستعجل يعني واضحًا لا ناقصًا» مع أربع نقاط لازمة للطلب المستعجل: النسخة النهائية، اللون والشكل، توضيح الملف ومسؤول التسليم."
+    },
+    "de": {
+      "text": "Beginnen Sie einen Eilauftrag nicht mit „Ich brauche es schneller“. Beginnen Sie mit vier Antworten.\n\n1. Welche Version ist final, und wer hat sie freigegeben?\n2. Welcher Farbcode oder welches Referenzfoto legt Farbe und Form fest?\n3. Gibt es bei Datei oder Scan eine offene Frage? Wenn ja, fragen Sie vor Produktionsbeginn.\n4. Wer nimmt die Lieferung an, mit welcher Methode und zu welcher Zeit?\n\nEile verschiebt nur das Datum; Klarheit sorgt dafür, dass der Fall schneller geliefert wird. Ist eine dieser vier Antworten leer, ist der Auftrag noch nicht eilig; er ist unvollständig.\n\nSpeichern Sie diese Checkliste, damit Sie beim nächsten Eilauftrag nicht danach suchen müssen.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#Fallakte"
+      ],
+      "altText": "Siebenteiliges Karussell „Eilig heißt klar, nicht unvollständig“ mit vier Voraussetzungen für Eilaufträge: finale Version, Farbe und Form, offene Dateifragen und Lieferverantwortung."
+    }
+  },
+  "disclaimers": {
+    "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+    "en": "This carousel uses synthetic demo data and contains no real patient information.",
+    "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+    "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+  },
+  "createdAt": "2026-12-27T13:05:00.000Z",
+  "updatedAt": "2026-12-27T13:05:00.000Z",
+  "history": [],
+  "approval": null,
+  "payload": null
+}

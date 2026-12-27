@@ -1,0 +1,181 @@
+{
+  "id": "2027-01-02-six-stations-fa",
+  "briefFa": "نقشهٔ شش ایستگاه پرونده از پذیرش تا مالی؛ کاروسل هشت‌اسلایدی دفترچهٔ لابراتوار ۰۳.",
+  "contentType": "product-highlight",
+  "targets": [
+    "instagram"
+  ],
+  "locales": [
+    "fa"
+  ],
+  "localeByPlatform": {
+    "instagram": [
+      "fa"
+    ]
+  },
+  "scheduledAt": "2027-01-02T11:30:00+03:30",
+  "state": "drafted",
+  "assets": [
+    {
+      "id": "asset-2027-01-02-six-stations-fa-01",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p03-six-stations/58bf4bafbdfa-p03-six-stations-slide-01.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p03-six-stations/slide-01.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "58bf4bafbdfa9a189178ee2fc031b3eeecd2ae277fa58cd6186e8fd10ac6bc64",
+      "altText": "جلد: تیتر «شش ایستگاه» و نقشهٔ شش ایستگاه: پذیرش، طراحی و فایل، تولید، کنترل کیفیت، تحویل و مالی.",
+      "notesFa": "اسلاید 1 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2027-01-02-six-stations-fa-02",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p03-six-stations/d7e6b0c91eba-p03-six-stations-slide-02.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p03-six-stations/slide-02.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "d7e6b0c91eba69b251022e1177589073550c1b3215c3f37e6041200407826199",
+      "altText": "ایستگاه ۱، پذیرش: نسخهٔ معتبر و پرسش اینکه آخرین نسخه کدام است و چه کسی تأییدش کرده.",
+      "notesFa": "اسلاید 2 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2027-01-02-six-stations-fa-03",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p03-six-stations/3c29022cc802-p03-six-stations-slide-03.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p03-six-stations/slide-03.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "3c29022cc802ca62d18f9fb207ed367f35866ee70489b460bc0707fe02057742",
+      "altText": "ایستگاه ۲، طراحی و فایل: فایل و نسخه‌اش و پرسش اینکه کدام نسخه از فایل نهایی است.",
+      "notesFa": "اسلاید 3 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2027-01-02-six-stations-fa-04",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p03-six-stations/7774b94646c2-p03-six-stations-slide-04.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p03-six-stations/slide-04.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "7774b94646c269841f134e7b345d7368ce032c39f75e97a2d01b19daf9bfa360",
+      "altText": "ایستگاه ۳، تولید: کار دست کیست؟ با پرسش مسئول و قدم بعدی و تصویر سه کار و یک مسئول.",
+      "notesFa": "اسلاید 4 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2027-01-02-six-stations-fa-05",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p03-six-stations/dda11ff2616a-p03-six-stations-slide-05.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p03-six-stations/slide-05.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "dda11ff2616ae6b68da49020d852567f2162cf6cd34b705f92d54c390a4da4e8",
+      "altText": "ایستگاه ۴، کنترل کیفیت: تصمیم ترخیص روی زمینهٔ سبز تیره با اشاره به بازرسی‌ها، مغایرت‌ها و هشدار باقی‌مانده.",
+      "notesFa": "اسلاید 5 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2027-01-02-six-stations-fa-06",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p03-six-stations/17ebf378bba6-p03-six-stations-slide-06.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p03-six-stations/slide-06.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "17ebf378bba6bd54621c954d910e786f3f13740743b65be23779f7e5fcc06aa0",
+      "altText": "ایستگاه ۵، تحویل: خروج از لابراتوار با اشاره به روش ارسال، کد رهگیری، مسئول تحویل و تأیید دریافت.",
+      "notesFa": "اسلاید 6 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2027-01-02-six-stations-fa-07",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p03-six-stations/2bc8983a1755-p03-six-stations-slide-07.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p03-six-stations/slide-07.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "2bc8983a1755673980e229b3e8d36814fde8d677a4be12fdb1595c4c66ae99bb",
+      "altText": "ایستگاه ۶، مالی: صورت‌حساب و پرسش اینکه هزینه و مانده روی کدام صورت‌حساب است.",
+      "notesFa": "اسلاید 7 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2027-01-02-six-stations-fa-08",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p03-six-stations/b166e2289806-p03-six-stations-slide-08.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p03-six-stations/slide-08.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "b166e2289806788ed45734a46c35602c70dae5000da9ce5a50ccb20e94db56d8",
+      "altText": "اسلاید پایانی: «پروندهٔ خوب را می‌شود برگشت و دید.» با شش خانهٔ شماره‌دار ایستگاه‌ها و پیشنهاد کشیدن نقشه کنار میز.",
+      "notesFa": "اسلاید 8 از 8 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    }
+  ],
+  "texts": {
+    "fa": {
+      "text": "هر پرونده از شش ایستگاه رد می‌شود. اگر یکی از این ایستگاه‌ها خالی بماند، دوباره‌کاری از همان‌جا شروع می‌شود.\n\n۱. پذیرش: چه سفارشی، با چه نسخه‌ای و تأیید چه کسی؟\n۲. طراحی و فایل: کدام نسخه فایل نهایی است و چه زمانی تأیید شد؟\n۳. تولید: هر کار دست کیست و در چه وضعیتی است؟\n۴. کنترل کیفیت: چه بازرسی‌هایی انجام شد و هشداری مانده؟\n۵. تحویل: با چه روشی، با چه کد رهگیری و تحویل به چه کسی؟\n۶. مالی: هزینه، پرداخت و مانده روی کدام صورت‌حساب است؟\n\nاین شش ایستگاه را روی یک برگه بکش و کنار میزت بچسبان. بعد ببین در کار روزمره کدام‌شان بیشتر خالی می‌ماند؛ همان‌جا نقطهٔ شروع اصلاح است.\n\nدر Morvariz این ایستگاه‌ها روی یک پروندهٔ واحد می‌مانند تا هر تصمیم قابل ردیابی باشد.",
+      "hashtags": [
+        "#Morvariz",
+        "#مدیریت_لابراتوار",
+        "#لابراتوار_دندانسازی"
+      ],
+      "altText": "کاروسل هشت‌اسلایدی «شش ایستگاه» که مسیر پرونده را از پذیرش و طراحی تا تولید، کنترل کیفیت، تحویل و مالی نشان می‌دهد."
+    },
+    "en": {
+      "text": "Every case passes six stations. If one of them stays empty, rework starts right there.\n\n1. Intake: what was ordered, in which version, and who approved it?\n2. Design and files: which file version is final, and when was it approved?\n3. Production: who owns each task, and what state is it in?\n4. Quality control: which checks ran, and is any warning still open?\n5. Delivery: by which method, with what tracking reference, and to whom?\n6. Finance: which invoice carries the cost, payment and balance?\n\nDraw these six stations on one sheet and tape it beside your bench. Then watch which one stays empty in daily work; that is where improvement starts.\n\nIn Morvariz these stations stay on one case record, so every decision can be traced.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#LabManagement"
+      ],
+      "altText": "Eight-slide carousel “Six stations” mapping a dental case from intake and design through production, quality control, delivery and finance."
+    },
+    "ar": {
+      "text": "يمر كل ملف عبر ست محطات. إذا بقيت واحدة منها فارغة، تبدأ إعادة العمل من هناك.\n\n١. الاستقبال: ما الطلب، وبأي نسخة، ومن وافق عليها؟\n٢. التصميم والملفات: أي نسخة من الملف هي النهائية، ومتى اعتُمدت؟\n٣. الإنتاج: من المسؤول عن كل مهمة، وما حالتها؟\n٤. مراقبة الجودة: ما الفحوص التي أُجريت، وهل بقي تحذير؟\n٥. التسليم: بأي طريقة، وبأي رقم تتبع، وإلى من؟\n٦. المالية: أي فاتورة تحمل التكلفة والدفع والرصيد؟\n\nارسم هذه المحطات الست على ورقة واحدة وألصقها بجانب طاولتك. ثم راقب أي محطة تبقى فارغة في العمل اليومي؛ من هناك يبدأ التحسين.\n\nفي Morvariz تبقى هذه المحطات على ملف واحد، ليكون كل قرار قابلًا للتتبع.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#إدارة_المختبر"
+      ],
+      "altText": "عرض شرائح من ثماني شرائح بعنوان «ست محطات» يرسم مسار الملف من الاستقبال والتصميم إلى الإنتاج ومراقبة الجودة والتسليم والمالية."
+    },
+    "de": {
+      "text": "Jeder Fall läuft durch sechs Stationen. Bleibt eine davon leer, beginnt die Nacharbeit genau dort.\n\n1. Annahme: Was wurde bestellt, in welcher Version und von wem freigegeben?\n2. Design und Dateien: Welche Dateiversion ist final, und wann wurde sie freigegeben?\n3. Produktion: Wer verantwortet welche Aufgabe, und in welchem Zustand ist sie?\n4. Qualitätskontrolle: Welche Prüfungen liefen, und ist noch eine Warnung offen?\n5. Lieferung: Mit welcher Methode, welcher Sendungsreferenz und an wen?\n6. Finanzen: Welche Rechnung trägt Kosten, Zahlung und offenen Betrag?\n\nZeichnen Sie diese sechs Stationen auf ein Blatt und kleben Sie es neben Ihre Werkbank. Beobachten Sie dann, welche Station im Alltag leer bleibt; dort beginnt die Verbesserung.\n\nIn Morvariz bleiben diese Stationen an einer Fallakte, sodass jede Entscheidung nachvollziehbar bleibt.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#Laborleitung"
+      ],
+      "altText": "Achtteiliges Karussell „Sechs Stationen“: der Weg eines Falls von Annahme und Design über Produktion, Qualitätskontrolle, Lieferung und Finanzen."
+    }
+  },
+  "disclaimers": {
+    "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+    "en": "This carousel uses synthetic demo data and contains no real patient information.",
+    "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+    "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+  },
+  "createdAt": "2026-12-27T13:05:00.000Z",
+  "updatedAt": "2026-12-27T13:05:00.000Z",
+  "history": [],
+  "approval": null,
+  "payload": null
+}

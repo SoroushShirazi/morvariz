@@ -1,0 +1,22 @@
+# Sources
+
+Reviewed and distilled for this repo on 2026-12-27. Each repository was shallow-cloned and read for its rules; the distilled playbooks in this folder are original summaries, not full copies. See each upstream repository for its own license before copying its text or code.
+
+| Repository | What it is | What we took |
+|---|---|---|
+| https://github.com/AgriciDaniel/anti-slop | `anti-slop-brain` + plugin: substance defects in AI-assisted prose/code/agent output, evidence tiers, deterministic scanners, five structural tests (Deletion, Inversion, Stranger, Attribution, Load-bearing) | Evidence discipline, structural tests, don't trust model self-grading as the only gate, distinguish findings from authorship claims |
+| https://github.com/adenaufal/anti-slop-writing | Lifecycle guide for editing AI-assisted writing: vocabulary banlist, structural patterns, English-specific checks, post-generation checklist (v4.3) | Vocabulary review, sentence-length and sentence-type variety, avoiding formulaic contrasts, generic conclusions, participial tack-ons and filler |
+| https://github.com/prathameshagrawal/design-anti-slop | Design slop taxonomy across conceptual (C1–C7), visual (V1–V9), structural (S1–S9) layers, with pre-gen brief and post-gen audit workflows | Specificity-before-design, layer ranking (concept → structure → visual), concrete anti-patterns like purple gradients, 3-box grids, fake specificity, no POV |
+| https://github.com/peakoss/anti-slop | GitHub Action with 33 deterministic rules for closing low-quality/AI-slop PRs | Language-agnostic, deterministic checks with sensible thresholds; fail patterns from real review experience; false-positive discipline (the anti-slop principle, not PR automation itself) |
+| https://github.com/miqdadbadjuber/anti-slop | Large plugin/guide suite: crafting standard, UI/copywriting/human/layout/pixel/code skills, copywriting slop taxonomy and checklist | Craftsmanship standard (intentionality, completeness, content-driven composition, resilience, evidence over claims); copywriting categories: empty claims, weasel attributions, fake-candid openers, staccato drama, summary echo, emoji bullets, line-per-sentence posts |
+| https://github.com/jalaalrd/anti-ai-slop-writing | Compact anti-AI-slop writing directive with banned-words reference | Hard social-media formatting rules: no markdown headers in captions, no bold random phrases, no emoji bullets, no hashtag stacks, one em dash max per 500 words, no fabricated anecdotes |
+| https://github.com/Vanszs/AntiSlopUI | Deterministic UI/UX skill + tell catalogues (132 tells), positive pattern library, hard gates and delivery audit | Visual hard gates: no gradient text, no purple/indigo accents without brand source, no emoji icons, no identical 3-col grids, no glass navbar, contrast and type roles |
+| https://github.com/Laith0003/ux-skill | Design-intelligence engine (v4): 7-axis synthesizer, 171 anti-pattern catalogue, linter, palettes/typography/landing data | Anti-pattern-driven design linter mindset; brand/domain-specific synthesis instead of default templates; verify with real tokens and brief |
+| https://github.com/gustavo-henriq/antislop-ui-ux-skill | De-slop workflow for UI: asking before deciding, gray wireframes, taste/profile/recipes, redundancy test, outside look | Every element must have a perceived reason; "if the logo could be swapped without notice it is slop"; re-audit your own result with outside eyes; record taste choices |
+| https://github.com/dannynguyen0120051974-sketch/vibe-design-harness | AGS design/visual studio harness: prompt tooling, 30-gate UI linter, design tokens, image workflow | Linter/gate framing for deterministic checks, design tokens + product truth before generation, multi-platform output discipline |
+
+## Notes
+
+- `Laith0003/ux-skill` is a large engine (100+ MB); we read its README, tree and architecture docs via the GitHub API rather than cloning the whole repository. Other repositories were cloned into a temp folder for review and are not vendored here.
+- Some repositories mix writing, design and UX; the distilled playbooks split the rules by layer and adapt examples to Persian Instagram content and the `tools/social-studio` guardrails.
+- `peakoss/anti-slop` is a PR-moderation action rather than a writing skill; its useful contribution here is the deterministic-checks mindset and its careful defaults/thresholds, not its GitHub workflow configuration.

@@ -1,0 +1,167 @@
+{
+  "id": "2026-12-31-five-questions-fa",
+  "briefFa": "پنج سؤال کاربردی برای دندان‌پزشک قبل از فرستادن قالب به لابراتوار؛ کاروسل هفت‌اسلایدی دفترچهٔ لابراتوار ۰۲.",
+  "contentType": "product-highlight",
+  "targets": [
+    "instagram"
+  ],
+  "locales": [
+    "fa"
+  ],
+  "localeByPlatform": {
+    "instagram": [
+      "fa"
+    ]
+  },
+  "scheduledAt": "2026-12-31T19:30:00+03:30",
+  "state": "drafted",
+  "assets": [
+    {
+      "id": "asset-2026-12-31-five-questions-fa-01",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p02-five-questions/d8895f576684-p02-five-questions-slide-01.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p02-five-questions/slide-01.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "d8895f576684fa77d0ec8e4b4fee67ff8ec55415ba7430788ac9d460cdb38c14",
+      "altText": "جلد: تیتر «قبل از فرستادن قالب، این ۵ سؤال را بپرس.» با عدد بزرگ ۵ و چک‌لیست سفارش روی زمینهٔ سبز تیره.",
+      "notesFa": "اسلاید 1 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-31-five-questions-fa-02",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p02-five-questions/1cbda8f35ff9-p02-five-questions-slide-02.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p02-five-questions/slide-02.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "1cbda8f35ff928d6e21d0fd5d7d46a43b29464fd8cfe1841bfb8d5cb3ef3b494",
+      "altText": "سؤال ۱: اگر نسخه‌ام فردا عوض شد، کدام نسخه معتبر است؟ با توضیح اینکه نسخهٔ رسمی روی پرونده می‌ماند.",
+      "notesFa": "اسلاید 2 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-31-five-questions-fa-03",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p02-five-questions/bcbbc7370bfd-p02-five-questions-slide-03.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p02-five-questions/slide-03.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "bcbbc7370bfdbc01686372b1b482ad1a4aca9082baf78f2bd404c45c7f2ae09e",
+      "altText": "سؤال ۲: کار من الان دقیقاً کجاست؟ با توضیح اینکه باید مسئول، آخرین تغییر و قدم بعدی معلوم باشد.",
+      "notesFa": "اسلاید 3 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-31-five-questions-fa-04",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p02-five-questions/f667661abbf7-p02-five-questions-slide-04.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p02-five-questions/slide-04.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "f667661abbf76ea738ced8fadf5b640710a3bb6daf27a7df65cd7714b15512dd",
+      "altText": "سؤال ۳: اگر قالب یا اسکن مشکل داشت، قبل از شروع تولید به من می‌گویید؟ با توضیح ثبت سؤال قبل از برش یا چاپ.",
+      "notesFa": "اسلاید 4 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-31-five-questions-fa-05",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p02-five-questions/3d40d66cd701-p02-five-questions-slide-05.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p02-five-questions/slide-05.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "3d40d66cd701ee2d7da06f15e39a2c878e820005438a03a50cb99b6872240033",
+      "altText": "سؤال ۴: اگر تغییر از سمت من بیاید، هزینه و مسئولیت دوباره‌کاری چطور حساب می‌شود؟ با توضیح روشن کردن پیش از شروع کار.",
+      "notesFa": "اسلاید 5 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-31-five-questions-fa-06",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p02-five-questions/8dfa1f586bf8-p02-five-questions-slide-06.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p02-five-questions/slide-06.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "8dfa1f586bf8d0bfddf7dcb2019093339d43f23f9b419f13183f286aa2b75ed9",
+      "altText": "سؤال ۵: تحویل چطور ثبت می‌شود؟ با توضیح ثبت روش ارسال، کد رهگیری و مسئول تحویل روی همان پرونده.",
+      "notesFa": "اسلاید 6 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-31-five-questions-fa-07",
+      "type": "image",
+      "filePath": "content/assets/2026-12/field-notes/p02-five-questions/871184c97e75-p02-five-questions-slide-07.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/field-notes/p02-five-questions/slide-07.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "871184c97e751bd4b51dbbdd218787801eda585ae817f2fe9a9f99cb63800e03",
+      "altText": "اسلاید پایانی: «این پنج سؤال را بپرس.» با پنج برچسب موضوعی و کادر «سؤال ششم تو چیست؟».",
+      "notesFa": "اسلاید 7 از 7 — دفترچهٔ لابراتوار؛ دادهٔ نمایشی و ساختگی."
+    }
+  ],
+  "texts": {
+    "fa": {
+      "text": "قبل از فرستادن قالب، معمولاً دربارهٔ قیمت و زمان تحویل می‌پرسیم. اما بیشتر دوباره‌کاری‌ها جایی شروع می‌شوند که این پنج سؤال پرسیده نشده‌اند.\n\n۱. اگر نسخه‌ام عوض شد، کدام نسخه معتبر است و چطور به همه اطلاع می‌رسد؟\n۲. کار من الان دست کیست و آخرین تغییرش چه بود؟\n۳. اگر قالب یا اسکن مشکل داشت، قبل از شروع تولید به من می‌گویید؟\n۴. اگر تغییر از سمت من بیاید، هزینه و مسئولیت دوباره‌کاری چطور حساب می‌شود؟\n۵. تحویل چطور ثبت می‌شود؛ روش ارسال، کد رهگیری و مسئول تحویل کجاست؟\n\nجواب‌ها را با هم مقایسه کن. شلوغی لابراتوار مهم نیست؛ باید بدانی کارت کجاست و تصمیم‌ها کجا ثبت می‌شوند.\n\nاسلایدها را ذخیره کن تا قبل از سفارش بعدی دم دستت باشد. و اگر سؤال ششمی داری، همین‌جا بنویس.",
+      "hashtags": [
+        "#Morvariz",
+        "#لابراتوار_دندانسازی",
+        "#دندانپزشکی"
+      ],
+      "altText": "کاروسل هفت‌اسلایدی «قبل از فرستادن قالب، این ۵ سؤال را بپرس» با پنج پرسش دربارهٔ نسخهٔ معتبر، وضعیت کار، ابهام قالب یا اسکن، هزینهٔ دوباره‌کاری و ثبت تحویل."
+    },
+    "en": {
+      "text": "Before sending an impression, most of us ask about price and turnaround. Yet plenty of rework starts where nobody asked these five questions.\n\n1. If my version changes, which version is valid, and how does everyone find out?\n2. Whose desk is my case on right now, and what was the last change?\n3. If the impression or scan has a problem, will you tell me before production starts?\n4. If the change comes from my side, how are rework cost and responsibility handled?\n5. How is delivery recorded: shipping method, tracking reference and who receives it?\n\nCompare the answers. How busy the lab is matters less than whether you know where your case is and where decisions are recorded.\n\nSave this carousel for your next order. If you have a sixth question, add it here.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#DentalPractice"
+      ],
+      "altText": "Seven-slide carousel “Before sending an impression, ask these five questions”: valid version, case status, unclear impressions or scans, rework cost and delivery records."
+    },
+    "ar": {
+      "text": "قبل إرسال الطبعة، نسأل عادةً عن السعر ومدة التسليم. لكن كثيرًا من إعادات العمل تبدأ حيث لم تُطرح هذه الأسئلة الخمسة.\n\n١. إذا تغيّرت نسختي غدًا، أي نسخة معتمدة وكيف يعرف الجميع؟\n٢. عند من ملفي الآن، وما آخر تغيير عليه؟\n٣. إذا كان في الطبعة أو الاسكان مشكلة، هل تخبرونني قبل بدء الإنتاج؟\n٤. إذا جاء التغيير من جهتي، كيف تُحسب تكلفة إعادة العمل ومسؤوليتها؟\n٥. كيف يُسجَّل التسليم: طريقة الشحن، رقم التتبع، ومن يستلم؟\n\nقارن الأجوبة. ازدحام المختبر أقل أهمية من أن تعرف أين ملفك وأين تُسجَّل القرارات.\n\nاحفظ هذه الشرائح لطلبك القادم. وإذا لديك سؤال سادس، اكتبه هنا.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#طب_الأسنان"
+      ],
+      "altText": "عرض شرائح من سبع شرائح بعنوان «قبل إرسال الطبعة، اسأل هذه الأسئلة الخمسة»: النسخة المعتمدة، حالة الملف، غموض الطبعة أو الاسكان، تكلفة إعادة العمل وتسجيل التسليم."
+    },
+    "de": {
+      "text": "Vor dem Einsenden einer Abformung fragen wir meist nach Preis und Lieferzeit. Viele Nacharbeiten beginnen aber dort, wo diese fünf Fragen nie gestellt wurden.\n\n1. Wenn sich meine Version morgen ändert, welche Version gilt, und wie erfahren es alle?\n2. Auf welchem Tisch liegt mein Fall gerade, und was war die letzte Änderung?\n3. Wenn Abformung oder Scan ein Problem haben, sagen Sie es mir vor Produktionsbeginn?\n4. Wenn die Änderung von meiner Seite kommt, wie werden Kosten und Verantwortung für Nacharbeit geregelt?\n5. Wie wird die Lieferung erfasst: Versandart, Sendungsreferenz und wer sie annimmt?\n\nVergleichen Sie die Antworten. Wie voll das Labor ist, zählt weniger, als zu wissen, wo Ihr Fall liegt und wo Entscheidungen erfasst werden.\n\nSpeichern Sie diese Slides für Ihre nächste Bestellung. Wenn Sie eine sechste Frage haben, schreiben Sie sie hier.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#Zahnmedizin"
+      ],
+      "altText": "Siebenteiliges Karussell „Vor dem Einsenden der Abformung diese fünf Fragen stellen“: gültige Version, Fallstatus, unklare Abformung oder Scans, Nacharbeit und Lieferprotokoll."
+    }
+  },
+  "disclaimers": {
+    "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+    "en": "This carousel uses synthetic demo data and contains no real patient information.",
+    "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+    "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+  },
+  "createdAt": "2026-12-27T13:05:00.000Z",
+  "updatedAt": "2026-12-27T13:05:00.000Z",
+  "history": [],
+  "approval": null,
+  "payload": null
+}

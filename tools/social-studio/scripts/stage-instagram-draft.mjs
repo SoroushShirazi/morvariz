@@ -180,7 +180,7 @@ async function main() {
             ? (Number.isFinite(Number(asset.durationSeconds)) ? Math.round(Number(asset.durationSeconds) * 1000) : null)
             : Number(asset.durationMs))
           : null,
-        alt: String(entry.altText ?? asset.altText ?? ''),
+        alt: String(asset.altText ?? entry.altText ?? asset.altText ?? ''),
       };
     });
 
