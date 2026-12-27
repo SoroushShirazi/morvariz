@@ -46,7 +46,7 @@
 
 import { mkdir, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import type { APIRequestContext, Page } from '@playwright/test';
+import type { APIRequestContext, Locator, Page } from '@playwright/test';
 import { assertIsolatedE2eDatabase, expectedE2eDatabaseName } from '../scripts/e2e-db-guard.mjs';
 
 const API = (process.env.E2E_API_URL ?? 'http://127.0.0.1:5199/api/v1');
@@ -380,9 +380,34 @@ export async function reloadWithSession(page: Page, login: () => Promise<void>):
  *  release request -> approve). Physical shipment creation/dispatch requires
  *  this chain on the server, so journey specs that complete a case and ship it
  *  must record the same evidence a real user does. */
+export async function pickDate(page: Page, trigger: Locator, iso: string): Promise<void> {
+  await trigger.click();
+  const panel = page
+    .locator('[role="dialog"]')
+    .filter({ has: page.locator('button[data-date]') })
+    .last();
+  await panel.waitFor({ state: 'visible', timeout: 15000 });
+  const target = panel.locator(`button[data-date="${iso}"]`);
+  for (let i = 0; i < 240 && (await target.count()) === 0; i += 1) {
+    const dates = await panel.locator('button[data-date]').evaluateAll((els) =>
+      els.map((el) => el.getAttribute('data-date') ?? '').filter(Boolean),
+    );
+    if (dates.length === 0) throw new Error('Date picker has no day cells.');
+    const sorted = [...dates].sort();
+    const first = sorted[0];
+    const last = sorted[sorted.length - 1];
+    const nav = panel.locator(':scope > div').first().getByRole('button');
+    if (iso < first) await nav.first().click();
+    else if (iso > last) await nav.last().click();
+    else break;
+  }
+  await target.first().click();
+}
+
 export async function approveQualityRelease(
   request: APIRequestContext,
   auth: Record<string, string>,
+  orgId: string,
   caseId: string,
 ): Promise<void> {
   const post = async (url: string, data: unknown): Promise<Record<string, unknown>> => {
@@ -394,6 +419,21 @@ export async function approveQualityRelease(
     const text = await res.text();
     return text ? (JSON.parse(text) as Record<string, unknown>) : {};
   };
+  const designPng = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+    'base64',
+  );
+  const uploaded = await request.post(`${API}/orgs/${orgId}/files?caseId=${caseId}`, {
+    headers: auth,
+    multipart: { file: { name: 'design.png', mimeType: 'image/png', buffer: designPng } },
+  });
+  if (uploaded.status() !== 201) {
+    throw new Error(`Design upload -> ${uploaded.status()}: ${(await uploaded.text()).slice(0, 300)}`);
+  }
+  const assetId = String(((await uploaded.json()) as { assetId: string }).assetId);
+  await post(`/cases/${caseId}/approvals`, {
+    assetId, decision: 'Approved', reason: 'E2E design approved before release',
+  });
   const inspection = await post(`/cases/${caseId}/inspections`, {
     taskId: null, verdict: 'Pass', reason: 'E2E final conformity check',
     templateId: null, templateRevisionNumber: null,

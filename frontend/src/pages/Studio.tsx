@@ -3399,7 +3399,7 @@ export function StudioPage() {
                   icon={annotationsVisible ? EyeOff : Eye}
                   title={annotationsVisible ? t.hideAnnotations : t.showAnnotations}
                   label={annotationsVisible ? t.hideAnnotations : t.showAnnotations}
-                  active={!annotationsVisible}
+                  active={annotationsVisible}
                   onClick={() => setAnnotationsVisible((v) => !v)}
                 />
               </ViewerToolStripGroup>

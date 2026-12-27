@@ -153,7 +153,7 @@ test('full authenticated flow in German, switch to Arabic, choice survives reloa
   await setLanguage('ar', 'Sprache', 'Mehr');
   await expect(page.locator('html[lang="ar"][dir="rtl"]')).toBeAttached();
   await expect(await navLink('الملفات', 'المزيد')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'نظرة على العمليات' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'نظرة على العمليات' })).toBeVisible();
   expect(page.url()).toContain(`/org/${seed.orgId}`);
   await closeDrawer();
   await page.screenshot({ path: 'screenshots/locale-ar-workspace.png' });

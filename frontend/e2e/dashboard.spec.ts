@@ -71,7 +71,7 @@ test('dashboard shows real attention, KPIs, activity, and blocked work', async (
   // Attention band carries the real invitation with a working drill-down.
   await expect(page.getByText(inviteEmail)).toBeVisible();
   // KPI figures land on exact values (count-up completes): 1 member, 1 invite.
-  const overview = page.getByLabel(/نمای عملیات|Operations overview/);
+  const overview = page.getByRole('region', { name: 'Key figures' });
   await expect(overview.getByText('1', { exact: true }).first()).toBeVisible({ timeout: 15000 });
   // Activity + commercial sections render from live data.
   await expect(page.getByRole('heading', { name: /Activity|فعالیت/ })).toBeVisible();
@@ -162,7 +162,7 @@ test('dashboard respects reduced motion and still lands exact values', async ({
   await loginUI(page, seed.email, seed.password);
   await page.goto(`/org/${seed.orgId}`);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  const overview = page.getByLabel(/نمای عملیات|Operations overview/);
+  const overview = page.getByRole('region', { name: 'Key figures' });
   await expect(overview.getByText('1', { exact: true }).first()).toBeVisible({ timeout: 15000 });
 });
 
@@ -217,7 +217,7 @@ test('fresh workspace setup checklist tracks per-step progress, then hides when 
   const topSection = page.locator('section', {
     has: page.getByRole('heading', { name: /Top actions|پرکاربردترین/ }),
   });
-  await expect(topSection.getByText('organization.created')).toBeVisible({ timeout: 15000 });
+  await expect(topSection.getByText('Organization created').first()).toBeVisible({ timeout: 15000 });
 
   // Progress is per-step and persisted: a real clinic flips only its own step.
   await request.post(`${apiBase}/orgs/${seed.orgId}/clinics`, {

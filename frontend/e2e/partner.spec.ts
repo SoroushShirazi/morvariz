@@ -66,7 +66,7 @@ test.describe('batch93 partner platform (isolated E2E)', () => {
     expect(forbidden.status).toBe(403);
 
     await api(request, auth, 'POST', `/cases/${created.caseId}/accept`, {});
-    await approveQualityRelease(request, auth, created.caseId);
+    await approveQualityRelease(request, auth, org.orgId, created.caseId);
     await api(request, auth, 'POST', `/cases/${created.caseId}/complete`, {});
 
     const draft = await api<{ shipmentId: string; shipmentNumber: string }>(request, auth, 'POST', `/orgs/${org.orgId}/shipments`, {

@@ -3,7 +3,7 @@
 // reasons; non-completed cases cannot ship; cross-org shipments are blind.
 
 import { expect, test } from './error-telemetry';
-import { loginUI, loginWithRetry, seedOrg } from './helpers';
+import { approveQualityRelease, loginUI, loginWithRetry, seedOrg } from './helpers';
 
 const API = (process.env.E2E_API_URL ?? 'http://127.0.0.1:5199/api/v1');
 
@@ -50,38 +50,9 @@ async function completedCase(
     expect(await (await request.post(`${API}/cases/${created.caseId}/${step}`, { headers: auth })).status()).toBe(200);
   }
 
-  // Physical dispatch requires an approved quality release (Phase 35). Seed
-  // the real inspection -> review -> release chain; a zero-evidence Pass is
-  // not valid, so record one observation first.
-  const inspection = await request.post(`${API}/cases/${created.caseId}/inspections`, {
-    headers: auth,
-    data: {
-      taskId: null, verdict: 'Pass', reason: 'E2E final conformity check',
-      templateId: null, templateRevisionNumber: null,
-    },
-  });
-  expect(inspection.status()).toBe(201);
-  const inspectionId = ((await inspection.json()) as { inspectionId: string }).inspectionId;
-  expect((await request.post(`${API}/cases/${created.caseId}/inspections/${inspectionId}/observations`, {
-    headers: auth,
-    data: {
-      item: 'final-conformity', observedValue: 'Visual and dimensional check complete', unit: null,
-      reference: 'E2E synthetic fixture — not a laboratory requirement', result: 'Pass', evidenceAssetId: null,
-    },
-  })).status()).toBe(201);
-  expect((await request.post(`${API}/quality/inspections/${inspectionId}/review`, {
-    headers: auth,
-    data: { decision: 'Approve', note: 'Independent review: result and evidence verified.' },
-  })).status()).toBe(200);
-  const release = await request.post(`${API}/cases/${created.caseId}/quality-releases`, {
-    headers: auth, data: { note: 'E2E release request' },
-  });
-  expect(release.status()).toBe(201);
-  const releaseId = ((await release.json()) as { releaseId: string }).releaseId;
-  expect((await request.post(`${API}/quality/releases/${releaseId}/decision`, {
-    headers: auth,
-    data: { decision: 'Approve', note: 'E2E release approved' },
-  })).status()).toBe(200);
+  // Physical dispatch requires an approved design + quality release (Phase 35):
+  // seed the real inspection -> observation -> review -> release chain.
+  await approveQualityRelease(request, auth, orgId, created.caseId);
 
   expect((await request.post(`${API}/cases/${created.caseId}/complete`, { headers: auth })).status()).toBe(200);
   const fetched = (await (

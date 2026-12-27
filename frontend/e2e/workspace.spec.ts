@@ -3,7 +3,7 @@
 // Screenshots are captured for human review (see QA report).
 
 import { expect, test } from './error-telemetry';
-import { loginUI, loginWithRetry, seedOrg } from './helpers';
+import { loginUI, loginWithRetry, pickDate, seedOrg } from './helpers';
 
 
 test('device prefs are scoped per account and never leak across logins', async ({ page, request }) => {
@@ -156,7 +156,7 @@ test('skills and credentials shape the roster with expiry facts', async ({ page,
 
   // Credential with a past expiry date flags Expired; revoke + remove round-trip.
   await panel.getByLabel(/Credential name/).fill('Hygiene cert');
-  await panel.getByLabel(/Expires/).fill('2020-01-01');
+  await pickDate(page, panel.getByRole('button', { name: /^Expires:/ }), '2020-01-01');
   await panel.getByRole('button', { name: /^Record credential/ }).click();
   await expect(panel.getByText('Expired', { exact: true })).toBeVisible({ timeout: 15000 });
   // Revoke is a two-step confirm (row × button opens a dialog): drive the

@@ -109,7 +109,7 @@ test('members get roles and branches from the UI', async ({ page, request }) => 
 
   // Assign the Administrator role through the dialog.
   await memberRow().getByRole('button', { name: 'Member roles' }).click();
-  await page.getByRole('dialog').getByRole('checkbox', { name: 'Administrator' }).check();
+  await page.getByRole('dialog').getByRole('checkbox', { name: 'Administrator', exact: true }).check();
   await page.getByRole('dialog').getByRole('button', { name: 'Save', exact: true }).click();
   await expect(memberRow().getByText('Administrator').first()).toBeVisible({ timeout: 15000 });
 

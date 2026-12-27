@@ -4,7 +4,7 @@
 // cross-org blind. No mocks.
 
 import { expect, test } from './error-telemetry';
-import { loginUI, loginWithRetry, seedOrg, waitForInboxFileMatching } from './helpers';
+import { loginUI, loginWithRetry, pickDate, seedOrg, waitForInboxFileMatching } from './helpers';
 
 const API = (process.env.E2E_API_URL ?? 'http://127.0.0.1:5199/api/v1');
 
@@ -68,8 +68,10 @@ test('Journey S: request, submit, approve with a note; no self-approval', async 
   await expect(section).toBeVisible({ timeout: 15000 });
 
   // Owner requests their own leave through the real form → Draft, no Approve button (SoD).
-  await section.getByLabel(/^From$/).fill('2026-11-02');
-  await section.getByLabel(/^To$/).fill('2026-11-04');
+  const leaveForm = section.locator('form').first();
+  const dateTriggers = leaveForm.locator('button[aria-haspopup="dialog"]');
+  await pickDate(page, dateTriggers.nth(0), '2026-11-02');
+  await pickDate(page, dateTriggers.nth(1), '2026-11-04');
   await section.getByLabel(/^Reason$/).fill('Family trip');
   await section.getByRole('button', { name: /^Create/ }).click();
   const ownRow = section.locator('li', { hasText: 'Family trip' });

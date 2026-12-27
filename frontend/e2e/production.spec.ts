@@ -127,7 +127,7 @@ test('task checklist gates completion until all steps are done', async ({ page, 
   await taskRow.getByRole('button', { name: 'Complete' }).click();
   await page.getByLabel('Block reason or completion note…').fill('Almost done.');
   await taskRow.getByRole('button', { name: 'Complete', exact: true }).last().click();
-  await expect(taskSection.getByText('This action conflicts with the current state.')).toBeVisible({ timeout: 15000 });
+  await expect(taskSection.getByText(/This action is not possible in the record/)).toBeVisible({ timeout: 15000 });
   await expect(taskRow.getByText('In progress')).toBeVisible({ timeout: 15000 });
 
   // Checking both steps unblocks completion; state survives reload.
@@ -199,8 +199,8 @@ test('QC fail without reason is rejected; rework loop preserves history', async 
   await expect(prodSection.getByText('Open margin on distal.', { exact: true })).toBeVisible();
 
   // The case history records the whole loop (localized action labels).
-  await expect(page.getByText(/Failed inspection recorded/i).first()).toBeVisible();
-  await expect(page.getByText(/Rework task created/i).first()).toBeVisible();
+  await expect(page.getByText(/Case QC failed/i).first()).toBeVisible();
+  await expect(page.getByText(/Case rework created/i).first()).toBeVisible();
 
   await page.reload();
   const prodSectionAfter = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Production' }) });

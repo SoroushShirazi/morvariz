@@ -100,6 +100,9 @@ test('desk ticket runs the full lifecycle from real records', async ({ page, req
   await resolveDialog.getByRole('button', { name: /^Resolve$|^حل$/ }).click();
   await expect(card.getByText('Resolved').first()).toBeVisible({ timeout: 15000 });
   await card.getByRole('button', { name: /Close|بستن/ }).click();
+  const closeDialog = page.getByRole('dialog');
+  await expect(closeDialog).toBeVisible({ timeout: 15000 });
+  await closeDialog.getByRole('button', { name: /^Close$/ }).click();
   await expect(card.getByText('Closed').first()).toBeVisible({ timeout: 15000 });
 
   // The desk page finds it via the instant-apply status pills; reload persists everything via the URL.

@@ -4,7 +4,7 @@
 // in the queue with priority filter and priority/due sorting. No mocks.
 
 import { expect, test } from './error-telemetry';
-import { loginUI, loginWithRetry, seedOrg } from './helpers';
+import { loginUI, loginWithRetry, pickDate, seedOrg } from './helpers';
 
 const API = (process.env.E2E_API_URL ?? 'http://127.0.0.1:5199/api/v1');
 
@@ -72,13 +72,13 @@ test('task priority, due date, and edit flow end to end', async ({ page, request
 
   // Create with priority + due date through the real form.
   await production.getByLabel('Create task').fill('Urgent mill job');
-  await production.getByLabel('Due date').fill('2026-12-20');
+  await pickDate(page, production.getByRole('button', { name: /^Due date:/ }), '2026-12-20');
   await production.getByLabel('Priority').selectOption('Urgent');
   await production.getByRole('button', { name: 'Create task' }).click();
   const row = production.locator('li', { hasText: 'Urgent mill job' });
   await expect(row).toBeVisible({ timeout: 15000 });
   await expect(row.getByText('Urgent', { exact: true })).toBeVisible();
-  const dueLabel = new Intl.DateTimeFormat('en-US', { dateStyle: 'full', timeZone: 'UTC' })
+  const dueLabel = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
     .format(new Date('2026-12-20T00:00:00Z'));
   await expect(row).toContainText(dueLabel);
 

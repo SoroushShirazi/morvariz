@@ -38,6 +38,7 @@ test('register shows pending state; confirm then unlocks sign-in', async ({
   await page.getByLabel(/^(نام کاربری|Username)$/i).fill(user);
   await page.getByLabel(/^(ایمیل|Email)$/i).fill(email);
   await page.getByLabel(/^(گذرواژه|Password)$/i).fill(password);
+  await page.locator('input[name="confirm-password"]').fill(password);
   await page.getByRole('button', { name: /^(ثبت‌نام|Register)/ }).click();
   // 2. Explicit pending state — not a silent hop to login.
   await expect(page.getByText(/تأیید کنید|confirm your email/i)).toBeVisible();

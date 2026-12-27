@@ -193,7 +193,7 @@ test('mp37 evidence: production journey, timeline, comments, attachment, live up
     headers: auth, data: { taskId, verdict: 'Pass', reason: null },
   })).json() as { inspectionId: string };
   expect(inspection.inspectionId).toBeTruthy();
-  await approveQualityRelease(request, auth, caseId);
+  await approveQualityRelease(request, auth, seed.orgId, caseId);
   expect((await request.post(`${API}/cases/${caseId}/complete`, { headers: auth })).ok()).toBeTruthy();
   const draft = await (await request.post(`${API}/orgs/${seed.orgId}/shipments`, {
     headers: auth, data: { caseId },

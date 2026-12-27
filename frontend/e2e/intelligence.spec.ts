@@ -59,10 +59,10 @@ test('clinic intelligence aggregates cases, deliveries, feedback, and balance', 
   };
   const openId = await mkCase(`o${Date.now() % 100000}`);
   const doneId = await mkCase(`d${Date.now() % 100000}`);
-  await approveQualityRelease(request, auth, doneId);
+  await approveQualityRelease(request, auth, seed.orgId, doneId);
   expect(await (await request.post(`${API}/cases/${doneId}/complete`, { headers: auth })).status()).toBe(200);
   const failId = await mkCase(`f${Date.now() % 100000}`);
-  await approveQualityRelease(request, auth, failId);
+  await approveQualityRelease(request, auth, seed.orgId, failId);
   expect(await (await request.post(`${API}/cases/${failId}/complete`, { headers: auth })).status()).toBe(200);
 
   // On-time delivery + 5-star feedback on the completed case.
@@ -113,8 +113,8 @@ test('clinic intelligence aggregates cases, deliveries, feedback, and balance', 
   await expect(intel.getByText(/Open cases: 1/)).toBeVisible({ timeout: 15000 });
   await expect(intel.getByText(/Completed cases: 2/)).toBeVisible({ timeout: 15000 });
   await expect(intel.getByText('3.5')).toBeVisible({ timeout: 15000 });
-  await expect(intel.getByText(/Total outstanding: 200 USD/)).toBeVisible({ timeout: 15000 });
-  await expect(intel.getByText(/Overdue: 100/)).toBeVisible({ timeout: 15000 });
+  await expect(intel.getByText(/Total outstanding: \$200\.00/)).toBeVisible({ timeout: 15000 });
+  await expect(intel.getByText(/Overdue: \$100\.00/)).toBeVisible({ timeout: 15000 });
   await expect(intel.getByText(/Failed deliveries|تحویل‌های ناموفق/)).toBeVisible({ timeout: 15000 });
   await expect(intel.getByText(/Unhappy customers|مشتریان ناراضی/)).toBeVisible({ timeout: 15000 });
 

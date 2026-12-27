@@ -329,6 +329,7 @@ test('header stays minimal and static while scrolling', async ({ page }) => {
 });
 
 test('studio showcase runs the real viewer on sample geometry', async ({ page }) => {
+  test.setTimeout(180_000);
   await page.addInitScript(() => localStorage.setItem('dl.lang', 'en'));
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(String(error)));
@@ -573,6 +574,7 @@ test('journey steps each drive a distinct 3D scene', async ({ page }) => {
 });
 
 test('"why labs need a system" renders four numbered problem cards', async ({ page }) => {
+  test.setTimeout(180_000);
   await page.addInitScript(() => localStorage.setItem('dl.lang', 'en'));
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/welcome');

@@ -4,6 +4,7 @@
 
 import { expect, test } from './error-telemetry';
 import { loginUI, loginWithRetry, seedOrg, waitForInboxFile } from './helpers';
+import { auditActionLabel } from '../src/i18n/eventLabels';
 
 const API = (process.env.E2E_API_URL ?? 'http://127.0.0.1:5199/api/v1');
 
@@ -196,6 +197,7 @@ test('audit filter applies explicitly; pager navigates both directions', async (
     else await new Promise((r) => setTimeout(r, 2000));
   }
   expect(firstAction, 'audit relay delivered at least one entry').toBeTruthy();
+  const firstLabel = auditActionLabel(firstAction, 'en');
 
   await loginUI(page, seed.email, seed.password);
   await page.goto(`/org/${seed.orgId}/audit`);
@@ -215,8 +217,8 @@ test('audit filter applies explicitly; pager navigates both directions', async (
   // Desktop renders a table, mobile renders cards (the other tree stays hidden).
   const isMobile = (page.viewportSize()?.width ?? 1280) < 768;
   const entry = isMobile
-    ? page.locator('li', { hasText: firstAction })
-    : page.locator('tr', { hasText: firstAction });
+    ? page.locator('li', { hasText: firstLabel })
+    : page.locator('tr', { hasText: firstLabel });
   await expect(entry.first()).toBeVisible({ timeout: 15000 });
 
   // Actor shows a short id but carries the full id for inspection.
@@ -229,25 +231,25 @@ test('audit filter applies explicitly; pager navigates both directions', async (
   await page.getByRole('button', { name: 'Apply' }).click();
   await expect(page.getByText('No audit entries match this filter.')).toBeVisible({ timeout: 15000 });
 
-  // Small dataset: next is honestly disabled; prev navigates back from page 2.
+  // Small dataset: both controls are honestly disabled at the only page.
   await expect(page.getByRole('button', { name: 'Next page' })).toBeDisabled();
   await expect(page.getByRole('button', { name: 'Previous page' })).toBeDisabled();
+  // QA-06: an out-of-range deep link clamps to the last real page (1 here),
+  // drops the bogus page param, and keeps the real row visible.
   await page.goto(`/org/${seed.orgId}/audit?page=2`);
-  await expect(page.getByRole('button', { name: 'Previous page' })).toBeEnabled({
-    timeout: 15000,
-  });
-  await page.getByRole('button', { name: 'Previous page' }).click();
   await expect(page).not.toHaveURL(/page=2/, { timeout: 15000 });
+  await expect(page.getByText('1 / 1')).toBeVisible({ timeout: 15000 });
+  await expect(page.getByRole('button', { name: 'Previous page' })).toBeDisabled();
   await expect(entry.first()).toBeVisible({ timeout: 15000 });
 
   // Timeline view: the same filtered page as a scannable cross-entity timeline,
   // persisted in the URL across reload; switching back clears it.
   await page.getByRole('button', { name: 'Timeline' }).click();
   await expect(page).toHaveURL(/view=timeline/, { timeout: 15000 });
-  await expect(page.locator('ol').getByText(firstAction).first()).toBeVisible({ timeout: 15000 });
+  await expect(page.locator('ol').getByText(firstLabel).first()).toBeVisible({ timeout: 15000 });
   await page.reload();
   await expect(page).toHaveURL(/view=timeline/);
-  await expect(page.locator('ol').getByText(firstAction).first()).toBeVisible({ timeout: 15000 });
+  await expect(page.locator('ol').getByText(firstLabel).first()).toBeVisible({ timeout: 15000 });
   await page.getByRole('button', { name: 'Table' }).click();
   await expect(page).not.toHaveURL(/view=timeline/, { timeout: 15000 });
   expect(errors, 'console pageerrors').toEqual([]);

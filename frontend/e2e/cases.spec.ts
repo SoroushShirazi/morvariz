@@ -349,7 +349,7 @@ test('case journey: intake, warn, submit, accept, revise, complete, history', as
   await expect(page.getByText('Submitted', { exact: true }).first()).toBeVisible();
   await page.getByTestId('case-summary').getByRole('button', { name: /تأیید پرونده|Accept case/ }).click();
   await expect(page.getByText('Accepted', { exact: true }).first()).toBeVisible();
-  await expect(page.getByText(/120 USD/)).toBeVisible();
+  await expect(page.getByText(/\$120\.00/)).toBeVisible();
 
   // Revision with reason → back to Submitted with history; re-accept; complete.
   // (Scoped to the status section: the page now also has a production-notes field.)
@@ -375,6 +375,7 @@ test('case journey: intake, warn, submit, accept, revise, complete, history', as
 });
 
 test('case intake validation surfaces problem errors', async ({ page, request }) => {
+  await page.addInitScript(() => localStorage.setItem('dl.lang', 'en'));
   const seed = await seedOrg(request, `caseval-${Date.now()}`);
   await loginUI(page, seed.email, seed.password);
 
@@ -423,7 +424,7 @@ test('case intake validation surfaces problem errors', async ({ page, request })
   // Two alerts share the role: the Continue-blocked banner (div) and the
   // per-line problem list (ul). Pin both explicitly instead of taking .first().
   await expect(intakeVal.locator('div[role="alert"]')).toBeVisible({ timeout: 15000 });
-  await expect(intakeVal.locator('ul[role="alert"]')).toBeVisible();
+  await expect(intakeVal.locator('div[role="alert"] ul')).toBeVisible();
   // Correct the tooth and the draft completes through submit.
   await intakeVal.getByLabel(/دندان|Tooth/).fill('11');
   await intakeVal.getByRole('button', { name: /ادامه|Continue/ }).click();

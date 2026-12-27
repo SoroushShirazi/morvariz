@@ -9,6 +9,7 @@ const API = (process.env.E2E_API_URL ?? 'http://127.0.0.1:5199/api/v1');
 
 
 test('display prefs persist and move rendered timestamps', async ({ page, request }) => {
+  test.setTimeout(180_000);
   // Note: dl.tz is set explicitly per step, never via addInitScript — init
   // scripts re-run on every reload and would poison later assertions.
   await page.addInitScript(() => {

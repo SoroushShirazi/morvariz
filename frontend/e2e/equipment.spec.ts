@@ -3,7 +3,7 @@
 // with terminal closes, and the overdue section from the server date.
 
 import { expect, test } from './error-telemetry';
-import { loginUI, loginWithRetry, seedOrg } from './helpers';
+import { loginUI, loginWithRetry, pickDate, seedOrg } from './helpers';
 
 const API = (process.env.E2E_API_URL ?? 'http://127.0.0.1:5199/api/v1');
 
@@ -83,7 +83,7 @@ test('equipment registry, transitions, maintenance and overdue', async ({ page, 
   const furnaceRow = machineRow('Furnace 1');
   await furnaceRow.getByRole('button', { name: /Furnace 1/ }).click();
   await furnaceRow.getByLabel('Maintenance title').fill('Replace heating element');
-  await furnaceRow.getByLabel('Due date').fill(yesterday);
+  await pickDate(page, furnaceRow.getByRole('button', { name: 'Due date', exact: true }), yesterday);
   await furnaceRow.getByRole('button', { name: 'Schedule maintenance' }).click();
   const overdue = page.locator('section', {
     has: page.getByRole('heading', { name: 'Overdue maintenance' }),

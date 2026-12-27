@@ -18,6 +18,7 @@ test('registration, local confirmation, login, session, logout', async ({ page, 
   await page.getByLabel(/^(نام کاربری|Username)$/i).fill(user);
   await page.getByLabel(/^(ایمیل|Email)$/i).fill(email);
   await page.getByLabel(/^(گذرواژه|Password)$/i).fill(password);
+  await page.locator('input[name="confirm-password"]').fill(password);
   await page.getByRole('button', { name: /^(ثبت‌نام|Register)/ }).click();
 
   // 4-5. Truthful pending state + local-inbox explanation (no fake "email sent").

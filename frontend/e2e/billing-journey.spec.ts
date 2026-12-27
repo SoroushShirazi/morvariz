@@ -59,7 +59,7 @@ test('billing journey: case to cash to proof of delivery with printable PDF', as
     expect(await (await request.post(`${API}/cases/${created.caseId}/${step}`, { headers: auth })).status(), step,
     ).toBe(200);
   }
-  await approveQualityRelease(request, auth, created.caseId);
+  await approveQualityRelease(request, auth, seed.orgId, created.caseId);
   expect(await (await request.post(`${API}/cases/${created.caseId}/complete`, { headers: auth })).status()).toBe(200);
 
   // 3. Invoice: 2 x 150 = 300, issued with a due date inside the forecast window.
