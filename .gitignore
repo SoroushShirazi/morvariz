@@ -47,6 +47,10 @@ appsettings.*.Local.json
 *.pfx
 *.key
 .env
+# Social Studio automation secrets (never commit real tokens/passwords)
+.env.social
+.env.social.*
+!.env.social.example
 
 ## OS / tools
 Thumbs.db

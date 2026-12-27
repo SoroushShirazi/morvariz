@@ -1,0 +1,83 @@
+{
+  "id": "2026-12-29-one-record-fa",
+  "briefFa": "معرفی یکپارچهٔ Morvariz: یک پرونده برای تمام مسیر کار لابراتوار؛ از پذیرش تا تحویل.",
+  "contentType": "product-highlight",
+  "targets": [
+    "instagram"
+  ],
+  "locales": [
+    "fa"
+  ],
+  "localeByPlatform": {
+    "instagram": [
+      "fa"
+    ]
+  },
+  "scheduledAt": "2026-12-29T19:30:00+03:30",
+  "state": "drafted",
+  "assets": [
+    {
+      "id": "asset-2026-12-29-one-record-fa",
+      "type": "image",
+      "filePath": "content/assets/2026-12/d7a7a7622189-one-record-fa.png",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/post-01-one-record.png",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/png",
+      "durationSeconds": null,
+      "sha256": "d7a7a7622189e3f0251f7023f2a103ebd289edd40f235a34001680ae35210baa",
+      "notesFa": "تصویر آمادهٔ Content Studio (دادهٔ نمایشی ساختگی؛ بدون اطلاعات بیمار)."
+    }
+  ],
+  "texts": {
+    "fa": {
+      "text": "یک پرونده. تمام مسیر.\n\nاز پذیرش بیمار در کلینیک تا تحویل نهایی، هر مرحله روی یک پروندهٔ واحد ثبت می‌شود: نسخه، فایل‌ها، مسئول هر کار، کنترل کیفیت و مالی.\n\nدر Morvariz تاریخچهٔ کار همان‌جایی است که کار انجام شده؛ نه در پیام‌های پراکنده و نه در حافظهٔ آدم‌ها.\n\nبرای شروع، از لینک بایو یک حساب بسازید.",
+      "hashtags": [
+        "#Morvariz",
+        "#لابراتوار_دندانسازی",
+        "#مدیریت_پرونده",
+        "#DentalLab"
+      ],
+      "altText": "صفحهٔ اصلی Morvariz با عنوان «یک پرونده. تمام مسیر.» و نمایش مدل سه‌بعدی دندان روی پس‌زمینهٔ تیره."
+    },
+    "en": {
+      "text": "One record. The whole journey.\n\nFrom patient intake at the clinic to final delivery, every stage is recorded on one case file: prescriptions, files, who owns each task, quality control and finance.\n\nIn Morvariz, the history sits where the work happens — not in scattered messages or someone's memory.\n\nCreate an account from the link in bio to get started.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#CaseManagement",
+        "#DentalLaboratory"
+      ],
+      "altText": "Morvariz home page with the headline “One record. The whole journey.” and a 3D tooth model on a dark background."
+    },
+    "ar": {
+      "text": "ملف واحد. المسار كامل.\n\nمن استقبال المريض في العيادة حتى التسليم النهائي، كل مرحلة تُسجَّل في ملف واحد: الوصفات، الملفات، المسؤول عن كل مهمة، مراقبة الجودة والمالية.\n\nفي Morvariz، سجل العمل موجود حيث يُنجز العمل — لا في الرسائل المتناثرة ولا في ذاكرة الأشخاص.\n\nابدأ بإنشاء حساب من الرابط في البايو.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#إدارة_الملفات",
+        "#مختبر_الأسنان"
+      ],
+      "altText": "الصفحة الرئيسية لـ Morvariz بعنوان «ملف واحد. المسار كامل.» مع نموذج سن ثلاثي الأبعاد على خلفية داكنة."
+    },
+    "de": {
+      "text": "Eine Akte. Der ganze Weg.\n\nVon der Aufnahme in der Praxis bis zur finalen Lieferung wird jede Station in einer einzigen Fallakte erfasst: Rezepte, Dateien, die Zuständigkeit für jede Aufgabe, Qualitätskontrolle und Finanzen.\n\nBei Morvariz liegt die Historie dort, wo die Arbeit entsteht — nicht in verstreuten Nachrichten oder im Gedächtnis einzelner Personen.\n\nKonto erstellen über den Link in der Bio und loslegen.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#Fallakte",
+        "#Dentaltechnik"
+      ],
+      "altText": "Morvariz-Startseite mit der Überschrift „Eine Akte. Der ganze Weg.“ und einem 3D-Zahnmodell auf dunklem Hintergrund."
+    }
+  },
+  "disclaimers": {
+    "fa": "این تصویر از نسخهٔ نمایشی با دادهٔ ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست."
+  },
+  "createdAt": "2026-12-27T12:20:00.000Z",
+  "updatedAt": "2026-12-27T12:20:00.000Z",
+  "history": [],
+  "approval": null,
+  "payload": null
+}
