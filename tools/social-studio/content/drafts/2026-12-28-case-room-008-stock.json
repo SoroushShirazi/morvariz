@@ -1,0 +1,209 @@
+{
+  "id": "2026-12-28-case-room-008-stock",
+  "briefFa": "اتاق پرونده CR-008: قفسهٔ خالی — کاروسل ده‌اسلایدی انبار و ردیابی مواد؛ پروندهٔ نمایشی با ده شاهد تصویری و قاعدهٔ میز کار.",
+  "contentType": "product-highlight",
+  "targets": [
+    "instagram"
+  ],
+  "locales": [
+    "fa"
+  ],
+  "localeByPlatform": {
+    "instagram": [
+      "fa"
+    ]
+  },
+  "scheduledAt": "2026-12-28T15:00:00+03:30",
+  "state": "drafted",
+  "assets": [
+    {
+      "id": "asset-2026-12-28-case-room-008-stock-01",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-008-stock/8088f720a132-cr-008-stock-01.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-008-stock/01.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "8088f720a13209c5c0b529a94861565d9f61ccaad56ec6ec595abb781e1283b3",
+      "altText": "جلد پروندهٔ ۰۰۸: «قفسهٔ خالی» — بلوک زیرکونیا روی قفسه بود، اما معلوم نبود از کدام لات است و برای کدام پرونده رزرو شده.",
+      "notesFa": "اتاق پرونده CR-008 — اسلاید 1 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-008-stock-02",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-008-stock/e3f8bbeb9c96-cr-008-stock-02.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-008-stock/02.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "e3f8bbeb9c968da96f03d1c55bfadf9108d2fd044ea387832941e507bdf56a50",
+      "altText": "صحنهٔ آغازین ۱۵:۴۰ در انبار ← میز ساخت. تکنسین برای کار فوری دنبال بلوک مناسب است. قفسه یکی دارد، ولی همان بلوک برای پروندهٔ دیگری کنار گذاشته شده و این رزرو جایی ثبت نشده. نتیجه: یا سفارش فوری می‌خوابد یا بلوک دیگری بی‌دلیل باز می‌شود.",
+      "notesFa": "اتاق پرونده CR-008 — اسلاید 2 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-008-stock-03",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-008-stock/48590dd10a3e-cr-008-stock-03.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-008-stock/03.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "48590dd10a3e91167941f393c9d7ca8a4d4e332fb30131b100c003deda6c76a3",
+      "altText": "سند ۱ — قلم روی قفسه هست، خانه‌اش معلوم نیست: کارت نمایشی — کدها ساختگی",
+      "notesFa": "اتاق پرونده CR-008 — اسلاید 3 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-008-stock-04",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-008-stock/00e07d2f15da-cr-008-stock-04.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-008-stock/04.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "00e07d2f15da5eeaffbeba609b1b3d6c93aa7be35a82a13ff70e32a2ef4db455",
+      "altText": "مقایسهٔ سند ۲ / دو نوع موجودی: قفسهٔ بدون رزرو در برابر موجودی قابل ردیابی. موجودی بدون رزرو، موجودی نیست",
+      "notesFa": "اتاق پرونده CR-008 — اسلاید 4 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-008-stock-05",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-008-stock/af6bc5b8c0b4-cr-008-stock-05.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-008-stock/05.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "af6bc5b8c0b4e0a7865b91c2d3c5529acbf8c8fadaf7babe2b9bc0f0707c9002",
+      "altText": "نقشهٔ علت: رزرو در ذهن انباردار ماند و قفسه فقط شکل فیزیکی موجودی را نشان داد. بین قفسه و سفارش، رزرو و مصرف به پرونده وصل نشد.",
+      "notesFa": "اتاق پرونده CR-008 — اسلاید 5 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-008-stock-06",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-008-stock/54e6a064b73a-cr-008-stock-06.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-008-stock/06.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "54e6a064b73a03f385bb748d87646079a476f0a5b8e4eb5a80a3999358384976",
+      "altText": "پوستر هزینه: توقف خط. موجودیِ دیده‌نشده، یا کار فوری را می‌خواباند یا مواد را بی‌دلیل هدر می‌دهد.",
+      "notesFa": "اتاق پرونده CR-008 — اسلاید 6 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-008-stock-07",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-008-stock/9f42418ca28d-cr-008-stock-07.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-008-stock/07.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "9f42418ca28df7379f555f32c082bc94b323c8a6764f57a460472538ce077d0b",
+      "altText": "قاعدهٔ اتاق پرونده: هر قلم روی قفسه باید خانه‌ای روی پرونده داشته باشد.",
+      "notesFa": "اتاق پرونده CR-008 — اسلاید 7 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-008-stock-08",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-008-stock/6f7a6c056868-cr-008-stock-08.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-008-stock/08.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "6f7a6c0568682b679e0571c3f5bc1698b2266a98cf1b2666a6e37d5af5b696c6",
+      "altText": "ثبت روی پرونده در Morvariz: موجودی، رزرو و مصرف به پرونده و لات وصل می‌مانند تا قفسه با سیستم یکی بماند.",
+      "notesFa": "اتاق پرونده CR-008 — اسلاید 8 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-008-stock-09",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-008-stock/3c4bdbc391ff-cr-008-stock-09.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-008-stock/09.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "3c4bdbc391ff2abbfe114ed86c6f03e277933970def9f15e8e9dfc3ee42a7f7f",
+      "altText": "کارت میز: قبل از برداشتن قلم از قفسه، این چهار خط را چک کن.",
+      "notesFa": "اتاق پرونده CR-008 — اسلاید 9 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-008-stock-10",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-008-stock/d6903b6d3a66-cr-008-stock-10.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-008-stock/10.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "d6903b6d3a66babd594dab4bb788f0cfd332e0b66dbec4d12a01195f83f01ea8",
+      "altText": "پایان پرونده: موجودی روی قفسه، موجودی قابل اتکا نیست؛ موجودیِ ردیابی‌شده است. این را برای انباردار و مدیر تولید لابراتوار بفرست.",
+      "notesFa": "اتاق پرونده CR-008 — اسلاید 10 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    }
+  ],
+  "texts": {
+    "fa": {
+      "text": "سفارش فوری روی میز است و تکنسین دنبال بلوک زیرکونیا می‌گردد. قفسه یکی دارد، اما انبار می‌گوید آن را برای کار دیگری کنار گذاشته‌اند. هیچ‌جا نوشته نشده برای کدام پرونده، از کدام لات و تا چه زمانی.\n\nوقتی موجودی فقط روی قفسه دیده شود، دو سفارش سر یک قلم دعوا می‌کنند؛ یا کار فوری می‌خوابد یا بلوک دیگری بی‌دلیل باز می‌شود و ردیابی لات و هزینه سخت می‌شود.\n\nهر قلم باید خانه‌ای روی پرونده داشته باشد: شمارهٔ لات از لحظهٔ دریافت ثبت شود، رزرو برای پرونده روی همان پرونده بنشیند و خروج مواد با مسئول و زمان ثبت شود. در Morvariz موجودی، رزرو و مصرف به پرونده و لات وصل می‌مانند.\n\nاسلایدها را ببین و کارت میز آخر را ذخیره کن؛ این هشت پرونده یک روز کامل اتاق پرونده بود.",
+      "hashtags": [
+        "#Morvariz",
+        "#اتاق_پرونده",
+        "#انبار_و_مواد"
+      ],
+      "altText": "کاروسل ده‌اسلایدی «اتاق پرونده»، پروندهٔ ۰۰۸: قفسهٔ خالی. بلوک زیرکونیا روی قفسه بود، اما معلوم نبود از کدام لات است و برای کدام پرونده رزرو شده."
+    },
+    "en": {
+      "text": "An urgent order is on the bench and the technician is looking for a zirconia block. The shelf has one, but stores says it was set aside for another job. Nowhere does it say which case, which lot, or until when.\n\nWhen inventory exists only as what the eye sees on a shelf, two orders fight over one item; either the urgent job waits or a second block is opened for no good reason, and lot traceability and costing get harder.\n\nEvery item needs a home on a case: record the lot from receipt, log the reservation against the case, and record issue with owner and time. In Morvariz stock, reservations and consumption stay linked to the case and lot.\n\nSwipe through and save the bench card at the end; these eight dossiers were one full day of the Case Room.",
+      "hashtags": [
+        "#Morvariz",
+        "#CaseRoom",
+        "#InventoryTracking"
+      ],
+      "altText": "Ten-slide Case Room dossier (case CR-008) about inventory and material traceability; a synthetic demo case told through ten visual exhibits."
+    },
+    "ar": {
+      "text": "طلب مستعجل على الطاولة، والفني يبحث عن بلوك زركونيا. القفسة فيه واحد، لكن المخزن يقول إنه محجوز لعمل آخر. لا مكان مكتوب فيه لأي ملف، ولا أي لوت، ولا إلى متى.\n\nعندما يوجد المخزون فقط كشيء مرئي على القفسة، يتخاصم طلبان على قلم واحد؛ إما يتوقف الطلب المستعجل أو يُفتح بلوك آخر بلا سبب، ويصبح تتبع اللوت والتكلفة أصعب.\n\nكل قلم يحتاج بيتًا على الملف: يُسجَّل رقم اللوت من الاستلام، ويُسجَّل الحجز للملف على الملف نفسه، ويُسجَّل الخروج بالمسؤول والوقت. في Morvariz يبقى المخزون والحجز والاستهلاك مرتبطين بالملف واللوت.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية؛ هذه الملفات الثمانية كانت يومًا كاملًا في غرفة الملفات.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#إدارة_المخزون"
+      ],
+      "altText": "عرض من عشر شرائح لـ«اتاق پرونده» (CR-008) حول المخزون وتتبع المواد؛ حالة تجريبية بعشرة شواهد بصرية."
+    },
+    "de": {
+      "text": "Ein Eilauftrag liegt auf dem Tisch und die Technikerin sucht einen Zirkonblock. Im Regal liegt einer, aber das Lager sagt, er sei für einen anderen Auftrag zurückgelegt. Nirgends steht, für welchen Fall, welches Lot oder bis wann.\n\nWenn Bestand nur das ist, was das Auge im Regal sieht, streiten zwei Aufträge um einen Artikel; entweder wartet der Eilauftrag oder ein zweiter Block wird grundlos geöffnet, und Losverfolgung wie Kosten werden schwieriger.\n\nJeder Artikel braucht ein Zuhause an einem Fall: Losnummer beim Eingang erfassen, Reservierung am Fall vermerken und Ausgabe mit Verantwortung und Zeit buchen. In Morvariz bleiben Bestand, Reservierung und Verbrauch mit Fall und Los verbunden.\n\nWisch durch und speichere die Werkbankkarte am Ende; diese acht Dossiers waren ein voller Tag im Case Room.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#Materialverfolgung"
+      ],
+      "altText": "Zehnteiliges Case-Room-Dossier (CR-008) über Lager und Materialrückverfolgung; ein synthetischer Demofall mit zehn visuellen Belegen."
+    }
+  },
+  "disclaimers": {
+    "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+    "en": "This carousel uses synthetic demo data and contains no real patient information.",
+    "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+    "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+  },
+  "createdAt": "2026-12-27T13:45:00.000Z",
+  "updatedAt": "2026-12-27T13:45:00.000Z",
+  "history": [],
+  "approval": null,
+  "payload": null
+}

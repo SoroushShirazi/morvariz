@@ -1,0 +1,209 @@
+{
+  "id": "2026-12-27-case-room-002-impression",
+  "briefFa": "اتاق پرونده CR-002: قالب برگشتی — کاروسل ده‌اسلایدی ورودی و اسکن؛ پروندهٔ نمایشی با ده شاهد تصویری و قاعدهٔ میز کار.",
+  "contentType": "product-highlight",
+  "targets": [
+    "instagram"
+  ],
+  "locales": [
+    "fa"
+  ],
+  "localeByPlatform": {
+    "instagram": [
+      "fa"
+    ]
+  },
+  "scheduledAt": "2026-12-27T21:00:00+03:30",
+  "state": "drafted",
+  "assets": [
+    {
+      "id": "asset-2026-12-27-case-room-002-impression-01",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-002-impression/994870950465-cr-002-impression-01.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-002-impression/01.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "994870950465855c0eb0dbde12fce700ba283a6713ea02fe3afbdcc0b2daa6c2",
+      "altText": "جلد پروندهٔ ۰۰۲: «قالب برگشتی» — اسکن در صف بود، اما یک گوشهٔ قوس پوشش نداشت. کسی سؤال را نپرسید.",
+      "notesFa": "اتاق پرونده CR-002 — اسلاید 1 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-27-case-room-002-impression-02",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-002-impression/d16dab5c970c-cr-002-impression-02.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-002-impression/02.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "d16dab5c970c38f797131bb4213b0fd245034798d79d65d6ab457a3ca2190de8",
+      "altText": "صحنهٔ آغازین ۰۹:۱۰ در اتاق اسکن ← پذیرش. فایل اسکن رسیده و در صف تولید است. مسئول اسکن می‌بیند یک سمت قوس ناقص است. اگر امروز کار شروع شود، فردا دیر است؛ اگر امروز بپرسد، شاید امروز حل شود.",
+      "notesFa": "اتاق پرونده CR-002 — اسلاید 2 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-27-case-room-002-impression-03",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-002-impression/afaa1baef203-cr-002-impression-03.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-002-impression/03.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "afaa1baef203ede85c9db52b393abd43c6274eaef01d64f3524d0f9b6048a7ff",
+      "altText": "سند ۱ — پوشش قوس کامل نیست: نمونهٔ نمایشی — بدون اطلاعات بیمار",
+      "notesFa": "اتاق پرونده CR-002 — اسلاید 3 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-27-case-room-002-impression-04",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-002-impression/7d8ee03f3472-cr-002-impression-04.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-002-impression/04.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "7d8ee03f34721e16a4182ab4edae58ef95ae1d46065593967426e6227a81fec0",
+      "altText": "مقایسهٔ سند ۲ / دو مسیر برای یک فایل: شروع با حدس در برابر توقف تا پاسخ. توقف کوتاه، جلوی ساخت دوباره را می‌گیرد",
+      "notesFa": "اتاق پرونده CR-002 — اسلاید 4 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-27-case-room-002-impression-05",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-002-impression/b13ee2f36621-cr-002-impression-05.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-002-impression/05.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "b13ee2f366211af80120b345dc775834da6c42e37ce5dd6449434f151d0969a0",
+      "altText": "نقشهٔ علت: ابهام بی‌جواب وارد خط تولید شد و آن‌جا تبدیل به حدس شد. بین مشاهدهٔ نقص و تولید، یک سؤال ثبت‌نشده فاصله انداخت.",
+      "notesFa": "اتاق پرونده CR-002 — اسلاید 5 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-27-case-room-002-impression-06",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-002-impression/f177dcdbfa28-cr-002-impression-06.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-002-impression/06.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "f177dcdbfa28729b81d4bad0fc7ea245cfbeeba4e57e14c1b69289a81d651cab",
+      "altText": "پوستر هزینه: توقف. توقف کوتاه برای پرسیدن، از ساخت دوباره ارزان‌تر است؛ حتی وقتی دکتر عجله دارد.",
+      "notesFa": "اتاق پرونده CR-002 — اسلاید 6 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-27-case-room-002-impression-07",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-002-impression/a8d44a9f69ce-cr-002-impression-07.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-002-impression/07.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "a8d44a9f69cebb5ae5609965be46ccd254028f839e087e4250b65ad1aa5480f8",
+      "altText": "قاعدهٔ اتاق پرونده: ابهام را قبل از تولید بنویس، نه بعد از آن.",
+      "notesFa": "اتاق پرونده CR-002 — اسلاید 7 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-27-case-room-002-impression-08",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-002-impression/604ad82bdd29-cr-002-impression-08.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-002-impression/08.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "604ad82bdd2907de09d18873df039fb91cf401c3c512892e981a38044f1cc8bd",
+      "altText": "ثبت روی پرونده در Morvariz: سؤال و پاسخ کنار همان پرونده می‌مانند و آزادسازی تولید به پاسخ گره می‌خورد.",
+      "notesFa": "اتاق پرونده CR-002 — اسلاید 8 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-27-case-room-002-impression-09",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-002-impression/3d24b025fb27-cr-002-impression-09.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-002-impression/09.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "3d24b025fb27d791a77ade22b49d03add15183d016258be3910a55a28e45e565",
+      "altText": "کارت میز: قبل از شروع با اسکن یا قالب، این چهار خط را چک کن.",
+      "notesFa": "اتاق پرونده CR-002 — اسلاید 9 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-27-case-room-002-impression-10",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-002-impression/d701ffc9e5a4-cr-002-impression-10.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-002-impression/10.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "d701ffc9e5a42b3591ea7b653d208fe0817d328294ec6185d6e14fc524854c1e",
+      "altText": "پایان پرونده: توقف یک روز، ارزان‌تر از ساخت دوباره است. این را برای مسئول پذیرش یا اسکن لابراتوار بفرست.",
+      "notesFa": "اتاق پرونده CR-002 — اسلاید 10 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    }
+  ],
+  "texts": {
+    "fa": {
+      "text": "فایل اسکن رسیده و در صف تولید است. مسئول اسکن متوجه می‌شود یک گوشهٔ قوس پوشش ندارد. پذیرش می‌گوید دکتر عجله دارد؛ اما عجله با حدس حل نمی‌شود.\n\nاگر کار همین امروز شروع شود، نقص بعد از ساخت کشف می‌شود: زمان تکنسین رفته، فایل اصلاح‌شده دیرتر می‌رسد و کار دوباره از اول شروع می‌شود. اگر سؤال قبل از شروع ثبت شود، شاید همان روز جواب برسد و کار درست جلو برود.\n\nمسیر دوم به یک عادت ساده نیاز دارد: سؤال را روی پرونده بنویس، مسئول پیگیری را مشخص کن و تا رسیدن پاسخ، وضعیت کار را «در انتظار» نگه دار. پاسخ و فایل اصلاحی هم کنار همان سؤال می‌ماند.\n\nدر Morvariz سؤال و پاسخ روی همان پرونده ثبت می‌شوند تا تولید بی‌دلیل شروع نشود. اسلایدها را ببین و کارت میز آخر را ذخیره کن.",
+      "hashtags": [
+        "#Morvariz",
+        "#اتاق_پرونده",
+        "#لابراتوار_دندانسازی"
+      ],
+      "altText": "کاروسل ده‌اسلایدی «اتاق پرونده»، پروندهٔ ۰۰۲: قالب برگشتی. اسکن در صف بود، اما یک گوشهٔ قوس پوشش نداشت. کسی سؤال را نپرسید."
+    },
+    "en": {
+      "text": "A scan has arrived and sits in the production queue. The scan technician notices one corner of the arch has no coverage. Reception says the dentist is in a hurry; hurry does not replace an answer.\n\nIf work starts today, the gap surfaces after fabrication: the technician’s time is spent, the corrected file arrives later, and the job starts over. If the question is logged before work starts, the answer may arrive the same day.\n\nThat path needs one habit: write the question on the case, name who follows up, and keep the status as waiting until the answer arrives. The reply and the corrected file stay beside the original question.\n\nIn Morvariz questions and answers stay on the same case record, so production does not start on a guess. Swipe through and save the bench card at the end.",
+      "hashtags": [
+        "#Morvariz",
+        "#CaseRoom",
+        "#DentalLab"
+      ],
+      "altText": "Ten-slide Case Room dossier (case CR-002) about intake and scans; a synthetic demo case told through ten visual exhibits."
+    },
+    "ar": {
+      "text": "وصل الاسكان وهو في طابور الإنتاج. يلاحظ مسؤول الاسكان أن إحدى زوايا القوس بلا تغطية. تقول الاستقبال إن الطبيب مستعجل؛ لكن العجلة لا تعوض جوابًا ناقصًا.\n\nإذا بدأ العمل اليوم، يظهر النقص بعد التصنيع: وقت الفني يضيع، والملف المصحح يصل متأخرًا، والعمل يبدأ من جديد. وإذا سُجّل السؤال قبل البدء، قد يصل الجواب في اليوم نفسه.\n\nالمسار الثاني يحتاج عادة واحدة: اكتب السؤال على الملف، وحدّد من يتابع، وأبقِ الحالة «بانتظار الرد» حتى يصل الجواب. ويبقى الرد والملف المصحح بجانب السؤال الأصلي.\n\nفي Morvariz يبقى السؤال والجواب على الملف نفسه، فلا يبدأ الإنتاج على تخمين. تنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#إدارة_الملفات"
+      ],
+      "altText": "عرض من عشر شرائح لـ«اتاق پرونده» (CR-002) حول الاستقبال والاسكان؛ حالة تجريبية بعشرة شواهد بصرية."
+    },
+    "de": {
+      "text": "Der Scan ist da und liegt in der Produktionsliste. Die Scan-Fachkraft sieht, dass eine Ecke des Bogens nicht abgedeckt ist. Die Annahme sagt, die Praxis habe es eilig; Eile ersetzt keine Antwort.\n\nStartet die Arbeit heute, fällt die Lücke nach der Fertigung auf: Zeit ist verbraucht, die korrigierte Datei kommt später, der Auftrag beginnt von vorn. Wird die Frage vor dem Start erfasst, kann die Antwort noch am selben Tag kommen.\n\nDer zweite Weg braucht eine Gewohnheit: Frage an die Fallakte schreiben, Zuständigkeit für die Nachfrage nennen und den Status bis zur Antwort auf „wartend“ halten. Antwort und korrigierte Datei bleiben neben der ursprünglichen Frage.\n\nIn Morvariz bleiben Fragen und Antworten an derselben Fallakte, damit die Produktion nicht auf Vermutungen startet. Wisch durch und speichere die Werkbankkarte am Ende.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#Fallakte"
+      ],
+      "altText": "Zehnteiliges Case-Room-Dossier (CR-002) über Annahme und Scans; ein synthetischer Demofall mit zehn visuellen Belegen."
+    }
+  },
+  "disclaimers": {
+    "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+    "en": "This carousel uses synthetic demo data and contains no real patient information.",
+    "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+    "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+  },
+  "createdAt": "2026-12-27T13:45:00.000Z",
+  "updatedAt": "2026-12-27T13:45:00.000Z",
+  "history": [],
+  "approval": null,
+  "payload": null
+}

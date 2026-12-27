@@ -8,16 +8,22 @@
 - **Retention (slides 3 → last):** one idea per slide, immediate payoff on slide 2, no filler intro slides, no repeated summary. Visual rhythm changes every slide or two.
 - **Saves and shares:** useful artifacts — questions to ask, checklists, diagnostic maps, exact scripts, checklists to keep on the bench. End with a specific person/place to send it to; “save for your next order” works when the content is actually a reference.
 - **Comments:** one honest debatable position or an open question that a professional can answer from their own experience; never bait.
-- **Profile clicks:** show a consistent series identity (Field Notes number, palette, format) so a saved post leads somewhere recognisable.
+- **Profile clicks:** show a consistent series identity (CASE ROOM case number, palette, 10-slide format) so a saved post leads somewhere recognisable.
 
-## Carousel structure (1080×1350, 4:5)
+## Carousel structure (CASE ROOM: 1080×1350, 4:5, 10 slides)
 
-1. **Cover — one hook + visual promise.** A tension the audience recognises, a clear topic, and a reason to swipe (“ببین این سه جای خالی کجاست”). Keep it to ~8–15 words.
-2. **Slide 2 — pay the promise immediately.** The concrete scene or the key claim, not “in this post we will explain…”.
-3. **Middle — one beat per slide.** Story → diagnosis → practical checklist, or question → answer → edge case. 6–10 slides total; 7–8 common.
-4. **Last slide — takeaway + share trigger.** A line worth screenshotting and one natural action tied to the topic (send to a colleague, save for the next order, compare with your lab).
+1. **Cover — case number + hook + visual promise.** Genre, title, one-line tension, unique motif art and a dossier fact strip. Readable at thumbnail size.
+2. **Cold open — time/place scene.** A specific moment, three lines of dialogue, clock/time typography.
+3. **Evidence A — a paper exhibit on a dark desk.** Document visual + rows + two margin annotations; everything is a synthetic demo file.
+4. **Comparison — two versions/disciplines side by side.** Mismatched rows highlighted, verdict bar, boundary note.
+5. **Root cause — blueprint map.** Four numbered nodes with one broken link, a break band and the verdict.
+6. **Cost — typographic poster.** One giant word, concrete consequences, no invented metrics.
+7. **Rule — bone-paper principle card.** Big takeaway + 3–4 numbered rules; screenshot-worthy.
+8. **In Morvariz — one case-record ledger.** Timestamped events showing how the product holds the truth.
+9. **Bench card — a physical card to save.** Topical checklist with punch holes, barcode and footer.
+10. **Closing — quote, share trigger, next episode teaser.** Series sign-off.
 
-Design: see the Field Notes system in `compose-field-notes.cjs` — paper/ink/teal/midnight, Estedad display, Vazirmatn body, stamps, slips, ledgers, custom line diagrams. Vary slide anatomy; never ship the same card skeleton on every slide.
+Design: CASE ROOM system in `compose-case-room.cjs` — midnight/teal/ink/bone palette, per-episode accent, Estedad display + Vazirmatn body + Manrope labels, blueprint grids, paper exhibits, stamps, custom SVG motifs. Vary motif, evidence visual and palette accent between episodes; never ship screenshots or generic cards.
 
 ## Caption formula
 
@@ -38,8 +44,10 @@ Design: see the Field Notes system in `compose-field-notes.cjs` — paper/ink/te
 ## Scheduling and approval (Morvariz Social Studio)
 
 - Policy source of truth: `tools/social-studio/config/calendar-policy.json` and `platforms.json`.
-- Instagram: 1 post/day, max 4/week; allowed Tehran windows Sat/Sun 11:00–13:00 and Tue/Thu/Sat 19:00–21:00; approval expires after 72h.
-- Stage drafts as `validated`; approve near the scheduled time; live publishing also requires Meta credentials, `config/accounts.json`, `runtime/LIVE_ENABLED`, target confirmation and no `runtime/PAUSED` / `DRY_RUN`.
+- Campaign cadence request: every 3 hours = 8 posts/day, 180-minute minimum gap, all-day windows; policy values live in `tools/social-studio/config/platforms.json` and `calendar-policy.json`. Approval still expires after 72h.
+- Staged drafts stay `validated` until the user explicitly approves in chat; `approve-and-publish.mjs` or `approve.mjs` records approval, then `publish-due.mjs` publishes due approved posts when live gates pass.
+- Live publishing requires Meta credentials in `.env.social`, `config/accounts.json`, valid `runtime/LIVE_ENABLED`, target confirmation, no `runtime/PAUSED` and no `runtime/DRY_RUN`. Never bypass these gates; if Meta is not configured, remain in dry-run and say so.
+- Instagram's own spam/rate heuristics are outside this repo. 8 carousels/day is an aggressive cadence; monitor saves/reach and be ready to lower it if the account is throttled.
 
 ## Measure and iterate
 

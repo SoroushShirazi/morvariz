@@ -120,8 +120,8 @@
         "charsCounting": "grapheme"
       },
       "caps": {
-        "perDay": 1,
-        "perWeek": 4
+        "perDay": 8,
+        "perWeek": 56
       },
       "requiresApproval": true,
       "adapter": "lib/adapters/meta.mjs",

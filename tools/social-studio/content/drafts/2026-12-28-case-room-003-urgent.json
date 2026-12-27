@@ -1,0 +1,209 @@
+{
+  "id": "2026-12-28-case-room-003-urgent",
+  "briefFa": "اتاق پرونده CR-003: سفارش ۱۷:۵۰ — کاروسل ده‌اسلایدی سفارش فوری؛ پروندهٔ نمایشی با ده شاهد تصویری و قاعدهٔ میز کار.",
+  "contentType": "product-highlight",
+  "targets": [
+    "instagram"
+  ],
+  "locales": [
+    "fa"
+  ],
+  "localeByPlatform": {
+    "instagram": [
+      "fa"
+    ]
+  },
+  "scheduledAt": "2026-12-28T00:00:00+03:30",
+  "state": "drafted",
+  "assets": [
+    {
+      "id": "asset-2026-12-28-case-room-003-urgent-01",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-003-urgent/84f2912213ff-cr-003-urgent-01.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-003-urgent/01.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "84f2912213ff18d21f652c58d17f2743e76af3e0dff5f7927e5c2337c80e997f",
+      "altText": "جلد پروندهٔ ۰۰۳: «سفارش ۱۷:۵۰» — «تا شب لازم دارم» با خودش چهار جای خالی دارد؛ عجله آن‌ها را پر نمی‌کند.",
+      "notesFa": "اتاق پرونده CR-003 — اسلاید 1 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-003-urgent-02",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-003-urgent/513fdd54a97d-cr-003-urgent-02.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-003-urgent/02.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "513fdd54a97d8cc45425e6dabd9bf5d0d894ff119cfeeabbafce47f0d8ea3814",
+      "altText": "صحنهٔ آغازین ۱۷:۵۰ در کلینیک ← پذیرش. تماس می‌آید: «دکتر گفت تا امشب لازم داریم.» سفارش ثبت می‌شود، اما نه نسخهٔ نهایی معلوم است، نه کسی مسئول تحویل را می‌شناسد. عجله شروع می‌کند و خطا را جلو می‌اندازد.",
+      "notesFa": "اتاق پرونده CR-003 — اسلاید 2 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-003-urgent-03",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-003-urgent/67182c8e83b7-cr-003-urgent-03.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-003-urgent/03.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "67182c8e83b79a0575d6a80ba4602ca65aa7805935e589c1909662a3dd183b3b",
+      "altText": "سند ۱ — سفارش فوری، اطلاعات نصفه: فرم نمایشی — بدون اطلاعات بیمار",
+      "notesFa": "اتاق پرونده CR-003 — اسلاید 3 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-003-urgent-04",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-003-urgent/17b6d5f73d76-cr-003-urgent-04.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-003-urgent/04.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "17b6d5f73d7688125cedc5f526ba6840627dc584bfbd69b5c055d32a12ada4e9",
+      "altText": "مقایسهٔ سند ۲ / دو نوع ورودی: ورودی فوریِ ناقص در برابر ورودی آمادهٔ شروع. فوریت با اطلاعات کامل شروع می‌شود",
+      "notesFa": "اتاق پرونده CR-003 — اسلاید 4 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-003-urgent-05",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-003-urgent/f73fc8c77373-cr-003-urgent-05.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-003-urgent/05.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "f73fc8c77373366295803219426d1878ec12c08c2e6bfb73ebc4151cf821470b",
+      "altText": "نقشهٔ علت: عجله باعث شد چهار جای خالی با حدس پر شود و همان حدس‌ها وسط کار برگردند. بین درخواست و شروع، اطلاعات کامل ثبت نشد.",
+      "notesFa": "اتاق پرونده CR-003 — اسلاید 5 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-003-urgent-06",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-003-urgent/89bc75614d07-cr-003-urgent-06.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-003-urgent/06.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "89bc75614d0795535d4078f7659eca9a9566e6eb7699a8ebab84efb8a00e2c37",
+      "altText": "پوستر هزینه: عجله. عجله فقط تاریخ را جلو می‌اندازد؛ چیزی که کار را سریع‌تر تحویل می‌دهد وضوح است.",
+      "notesFa": "اتاق پرونده CR-003 — اسلاید 6 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-003-urgent-07",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-003-urgent/b4cc59801c42-cr-003-urgent-07.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-003-urgent/07.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "b4cc59801c4260af5b1347419b7f903ef3375f7019e342956a98cf6899a15f95",
+      "altText": "قاعدهٔ اتاق پرونده: فوری یعنی واضح، نه ناقص.",
+      "notesFa": "اتاق پرونده CR-003 — اسلاید 7 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-003-urgent-08",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-003-urgent/47393c18f8e4-cr-003-urgent-08.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-003-urgent/08.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "47393c18f8e4acadb20699505ca8dd3407b17edc7a2f26214b1ba87deea422d5",
+      "altText": "ثبت روی پرونده در Morvariz: سفارش فوری فقط وقتی وارد اولویت می‌شود که اطلاعات لازمش روی پرونده کامل باشد.",
+      "notesFa": "اتاق پرونده CR-003 — اسلاید 8 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-003-urgent-09",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-003-urgent/a7cd6e0c1e9f-cr-003-urgent-09.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-003-urgent/09.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "a7cd6e0c1e9f10b2cbd03155eefe0efcb19987825c42cd1065ecc7d2b270260e",
+      "altText": "کارت میز: قبل از قبول سفارش فوری، این چهار جواب را بگیر.",
+      "notesFa": "اتاق پرونده CR-003 — اسلاید 9 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-003-urgent-10",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-003-urgent/5fcbae38e946-cr-003-urgent-10.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-003-urgent/10.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "5fcbae38e946b6b0fc8b95d816e08f186390734234b16081073d61b3da7df916",
+      "altText": "پایان پرونده: کار فوری با وضوح شروع می‌شود، نه با حدس. این را برای پذیرش یا مدیری بفرست که سفارش‌های فوری می‌گیرد.",
+      "notesFa": "اتاق پرونده CR-003 — اسلاید 10 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    }
+  ],
+  "texts": {
+    "fa": {
+      "text": "ساعت ۱۷:۵۰، کلینیک تماس می‌گیرد: «تا امشب لازم داریم.» سفارش ثبت می‌شود، ولی چهار چیز خالی است: نسخهٔ نهایی تأیید نشده، رنگ و فرم با «همان قبلی» توضیح داده شده، سؤال‌های فایل بی‌جواب‌اند و تحویل‌گیرنده فقط «یک نفر» است.\n\nوقتی کار با حدس شروع شود، همان حدس‌ها وسط تولید برمی‌گردند: تغییر رنگ می‌رسد، مسئول تحویل عوض می‌شود و دوباره‌کاری از راه می‌رسد. عجله فقط تاریخ را جلو انداخت؛ وضوح بود که کار را جلو برد.\n\nقبل از قبول سفارش فوری چهار جواب را بگیر: نسخهٔ نهایی و تأییدکننده، کد رنگ و عکس مرجع، جواب ابهام‌های فایل، و مسئول و روش و زمان تحویل. این‌ها را روی همان پرونده بنویس.\n\nدر Morvariz اولویت فوری فقط وقتی آزاد می‌شود که ورودی کامل باشد. کارت میز اسلاید آخر را ذخیره کن تا وقت سفارش فوری دنبالش نگردی.",
+      "hashtags": [
+        "#Morvariz",
+        "#اتاق_پرونده",
+        "#مدیریت_لابراتوار"
+      ],
+      "altText": "کاروسل ده‌اسلایدی «اتاق پرونده»، پروندهٔ ۰۰۳: سفارش ۱۷:۵۰. «تا شب لازم دارم» با خودش چهار جای خالی دارد؛ عجله آن‌ها را پر نمی‌کند."
+    },
+    "en": {
+      "text": "At 17:50 the clinic calls: “We need it tonight.” The order gets logged, but four things are blank: no final version is approved, shade and form are described as “the same as before”, file questions are unanswered, and the recipient is just “someone”.\n\nWhen work starts on guesses, those guesses come back mid-production: the shade changes, the delivery contact changes, and rework arrives. Hurry only moved the deadline; clarity is what moved the job.\n\nBefore accepting an urgent order, get four answers: final version and approver, shade code and reference photo, answers to the file questions, and who receives the delivery, how and when. Record them on the same case.\n\nIn Morvariz urgent priority only opens when the intake is complete. Save the bench card on the last slide so you are not searching for it when the next urgent order lands.",
+      "hashtags": [
+        "#Morvariz",
+        "#CaseRoom",
+        "#LabManagement"
+      ],
+      "altText": "Ten-slide Case Room dossier (case CR-003) about urgent orders; a synthetic demo case told through ten visual exhibits."
+    },
+    "ar": {
+      "text": "في الساعة ١٧:٥٠ تتصل العيادة: «نحتاجه الليلة». يُسجَّل الطلب، لكن أربعة أمور فارغة: لا نسخة نهائية معتمدة، واللون والشكل موصوفان بـ«نفس السابق»، وأسئلة الملف بلا جواب، والمستلم مجرد «شخص».\n\nعندما يبدأ العمل على التخمين، تعود التخمينات في منتصف الإنتاج: يتغير اللون، ويتغير مسؤول التسليم، وتأتي إعادة العمل. العجلة حرّكت التاريخ فقط؛ الوضوح هو ما حرّك العمل.\n\nقبل قبول طلب مستعجل خذ أربعة أجوبة: النسخة النهائية ومن وافق، كود اللون والصورة المرجعية، أجوبة أسئلة الملف، ومن يستلم وبأي طريقة ومتى. وسجّلها على الملف نفسه.\n\nفي Morvariz لا تُفتح الأولوية المستعجلة إلا باكتمال المدخلات. احفظ بطاقة الطاولة في الشريحة الأخيرة حتى لا تبحث عنها عند الطلب المستعجل القادم.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#إدارة_المختبر"
+      ],
+      "altText": "عرض من عشر شرائح لـ«اتاق پرونده» (CR-003) حول الطلبات المستعجلة؛ حالة تجريبية بعشرة شواهد بصرية."
+    },
+    "de": {
+      "text": "Um 17:50 ruft die Praxis an: „Wir brauchen es heute Abend.“ Der Auftrag wird erfasst, aber vier Dinge sind leer: keine finale Version freigegeben, Farbe und Form als „wie vorher“ beschrieben, Dateifragen offen, und die Übergabe geht an „jemanden“.\n\nStartet die Arbeit auf Vermutungen, kommen sie mitten in der Produktion zurück: Der Farbton ändert sich, die Übergabeperson ändert sich, Nacharbeit entsteht. Eile hat nur das Datum verschoben; Klarheit hat den Auftrag bewegt.\n\nBevor Sie einen Eilauftrag annehmen, holen Sie vier Antworten: finale Version und Freigabe, Farbcode und Referenzfoto, Antworten zu den Dateifragen sowie Person, Methode und Zeit der Lieferung. Alles an dieselbe Fallakte.\n\nIn Morvariz öffnet sich Eilpriorität erst bei vollständiger Annahme. Speichern Sie die Werkbankkarte der letzten Slide, damit Sie sie beim nächsten Eilauftrag nicht suchen müssen.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#Laborleitung"
+      ],
+      "altText": "Zehnteiliges Case-Room-Dossier (CR-003) über Eilaufträge; ein synthetischer Demofall mit zehn visuellen Belegen."
+    }
+  },
+  "disclaimers": {
+    "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+    "en": "This carousel uses synthetic demo data and contains no real patient information.",
+    "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+    "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+  },
+  "createdAt": "2026-12-27T13:45:00.000Z",
+  "updatedAt": "2026-12-27T13:45:00.000Z",
+  "history": [],
+  "approval": null,
+  "payload": null
+}

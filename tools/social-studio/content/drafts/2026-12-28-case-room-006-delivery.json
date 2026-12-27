@@ -1,0 +1,209 @@
+{
+  "id": "2026-12-28-case-room-006-delivery",
+  "briefFa": "اتاق پرونده CR-006: تحویل بی‌امضا — کاروسل ده‌اسلایدی ارسال و تحویل؛ پروندهٔ نمایشی با ده شاهد تصویری و قاعدهٔ میز کار.",
+  "contentType": "product-highlight",
+  "targets": [
+    "instagram"
+  ],
+  "locales": [
+    "fa"
+  ],
+  "localeByPlatform": {
+    "instagram": [
+      "fa"
+    ]
+  },
+  "scheduledAt": "2026-12-28T09:00:00+03:30",
+  "state": "drafted",
+  "assets": [
+    {
+      "id": "asset-2026-12-28-case-room-006-delivery-01",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-006-delivery/91d1bb1f451c-cr-006-delivery-01.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-006-delivery/01.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "91d1bb1f451ca6d2e8cba78e05c77f432ad92d79994ae25c56dc52b1e9be7fab",
+      "altText": "جلد پروندهٔ ۰۰۶: «تحویل بی‌امضا» — تنها چیزی که در پرونده نوشته شده بود: «فرستادیم». نه روشی، نه کدی، نه نامی.",
+      "notesFa": "اتاق پرونده CR-006 — اسلاید 1 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-006-delivery-02",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-006-delivery/f9da52c805f2-cr-006-delivery-02.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-006-delivery/02.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "f9da52c805f20e26a6d94517cff7c91ad6ffbac3455c848ca92d62a8522409da",
+      "altText": "صحنهٔ آغازین ۱۳:۳۰ در پذیرش ← کلینیک. کلینیک می‌گوید بسته نرسیده. لابراتوار می‌گوید تحویل داده. هیچ‌کدام دروغ نمی‌گویند؛ فقط هیچ‌جا نوشته نشده کدام سفارش، با کدام روش، به دست چه کسی رسید و چه زمانی.",
+      "notesFa": "اتاق پرونده CR-006 — اسلاید 2 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-006-delivery-03",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-006-delivery/7a88cf17f5f3-cr-006-delivery-03.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-006-delivery/03.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "7a88cf17f5f355f63efb6172ca227e85a77bbeb6a7e89cb0b3c6998db994ccdb",
+      "altText": "سند ۱ — محموله رفته، ولی نشانش نمانده: برچسب نمایشی — بدون اطلاعات بیمار",
+      "notesFa": "اتاق پرونده CR-006 — اسلاید 3 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-006-delivery-04",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-006-delivery/fa9606010527-cr-006-delivery-04.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-006-delivery/04.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "fa960601052761fe1aaa695f202a6447f75460c8452b7b44125d715200b94507",
+      "altText": "مقایسهٔ سند ۲ / دو نوع تحویل: «فرستادیم» در برابر چرخهٔ ثبت‌شدهٔ ارسال. تحویل ثبت‌نشده، پرونده را باز نگه می‌دارد",
+      "notesFa": "اتاق پرونده CR-006 — اسلاید 4 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-006-delivery-05",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-006-delivery/ae03505bb253-cr-006-delivery-05.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-006-delivery/05.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "ae03505bb2536cdf9fea4c1b8958e987885b54e5e6622e329906d54847454553",
+      "altText": "نقشهٔ علت: خروج بسته از لابراتوار بدون ثبت روی پرونده، آن را از تاریخچه حذف کرد. بین خروج از لابراتوار و تحویل، هیچ ردی روی پرونده ثبت نشد.",
+      "notesFa": "اتاق پرونده CR-006 — اسلاید 5 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-006-delivery-06",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-006-delivery/7cb7c7df33af-cr-006-delivery-06.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-006-delivery/06.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "7cb7c7df33af4f50a47675122dd312fe8413fc23009679a09213018a60775592",
+      "altText": "پوستر هزینه: بی‌نشان. وقتی بسته‌ای نشان ندارد، هر دو تیم در تاریکی دنبال مسئول می‌گردند.",
+      "notesFa": "اتاق پرونده CR-006 — اسلاید 6 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-006-delivery-07",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-006-delivery/5d152aab6e70-cr-006-delivery-07.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-006-delivery/07.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "5d152aab6e70412ea35aa227dcb6b270dd9166b7ad553fe0b694e210acf96d87",
+      "altText": "قاعدهٔ اتاق پرونده: تحویل تا ثبت نشود، تمام نشده است.",
+      "notesFa": "اتاق پرونده CR-006 — اسلاید 7 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-006-delivery-08",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-006-delivery/c9db54255344-cr-006-delivery-08.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-006-delivery/08.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "c9db542553442267302de08f29b6ea5fd3aa9eac69166d510f2c1f3b080df4f2",
+      "altText": "ثبت روی پرونده در Morvariz: ارسال یک چرخهٔ صریح دارد و هر مرحله‌اش با مسئول و زمان روی همان پرونده می‌ماند.",
+      "notesFa": "اتاق پرونده CR-006 — اسلاید 8 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-006-delivery-09",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-006-delivery/0b691ed1a8db-cr-006-delivery-09.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-006-delivery/09.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "0b691ed1a8dbf5c7bc31e1990dc30774658eddc9658a67c4edbc5f86926663f7",
+      "altText": "کارت میز: قبل از تحویل بسته به پیک، این چهار خط را کامل کن.",
+      "notesFa": "اتاق پرونده CR-006 — اسلاید 9 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-006-delivery-10",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-006-delivery/54dd5d8788f3-cr-006-delivery-10.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-006-delivery/10.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "54dd5d8788f3b265e4a19b9d346bcc57bc53c596306f78572db4bf3b1f17c19a",
+      "altText": "پایان پرونده: پرونده تا تحویل ثبت‌شده باز است. این را برای پذیرش و انبار لابراتوار بفرست.",
+      "notesFa": "اتاق پرونده CR-006 — اسلاید 10 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    }
+  ],
+  "texts": {
+    "fa": {
+      "text": "کلینیک می‌گوید بسته نرسیده؛ لابراتوار می‌گوید تحویل داده. هیچ‌کدام دروغ نمی‌گویند. مشکل این است که از آن بسته فقط یک جمله مانده: «فرستادیم.» روش ارسال، کد رهگیری، نام تحویل‌گیرنده و زمان دریافت هیچ‌کدام روی پرونده نیست.\n\nتحویل یک چرخه است: پیش‌نویس، آماده، در مسیر، تحویل‌شده؛ به‌اضافهٔ ثبت برگشت یا تحویل ناموفق. هر مرحله باید مسئول و زمان داشته باشد تا وقتی اختلافی پیش آمد، از روی پرونده بفهمی کجای مسیر خراب شده.\n\nدر Morvariz ارسال و تحویل روی همان پرونده‌ای می‌مانند که کار در آن ساخته شده؛ پس پیگیری به حافظهٔ پذیرش وابسته نیست.\n\nاسلایدها را ورق بزن و کارت میز آخر را ذخیره کن.",
+      "hashtags": [
+        "#Morvariz",
+        "#اتاق_پرونده",
+        "#ارسال_و_تحویل"
+      ],
+      "altText": "کاروسل ده‌اسلایدی «اتاق پرونده»، پروندهٔ ۰۰۶: تحویل بی‌امضا. تنها چیزی که در پرونده نوشته شده بود: «فرستادیم». نه روشی، نه کدی، نه نامی."
+    },
+    "en": {
+      "text": "The clinic says the parcel did not arrive; the lab says it was delivered. Neither is lying. The problem is that only one sentence remains on the case: “we sent it.” Shipping method, tracking reference, recipient name and arrival time are all missing.\n\nDelivery is a lifecycle: draft, ready, in transit, delivered, plus returned or failed events. Every stage needs an owner and a time, so a dispute can be traced to the exact point in the route.\n\nIn Morvariz dispatch and delivery stay on the same case record that produced the work, so follow-up does not depend on reception’s memory.\n\nSwipe through and save the bench card at the end.",
+      "hashtags": [
+        "#Morvariz",
+        "#CaseRoom",
+        "#DeliveryTracking"
+      ],
+      "altText": "Ten-slide Case Room dossier (case CR-006) about dispatch and delivery; a synthetic demo case told through ten visual exhibits."
+    },
+    "ar": {
+      "text": "تقول العيادة إن الشحنة لم تصل؛ ويقول المختبر إنها سُلّمت. لا أحد يكذب. المشكلة أن شيئًا واحدًا بقي على الملف: «أرسلناها». طريقة الشحن ورقم التتبع واسم المستلم ووقت الوصول كلها غائبة.\n\nالتسليم دورة: مسودة، جاهز، في الطريق، مُسلَّم، مع تسجيل الإرجاع أو الفشل. كل مرحلة تحتاج مسؤولًا ووقتًا، حتى يمكن عند الخلاف معرفة أين تعطل المسار.\n\nفي Morvariz يبقى الشحن والتسليم على الملف نفسه الذي أُنتج فيه العمل، فلا تعتمد المتابعة على ذاكرة الاستقبال.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#تتبع_الشحن"
+      ],
+      "altText": "عرض من عشر شرائح لـ«اتاق پرونده» (CR-006) حول الشحن والتسليم؛ حالة تجريبية بعشرة شواهد بصرية."
+    },
+    "de": {
+      "text": "Die Praxis sagt, das Paket sei nie angekommen; das Labor sagt, es sei geliefert worden. Niemand lügt. Das Problem: Auf der Fallakte steht nur ein Satz: „Wir haben es geschickt.“ Versandart, Sendungsreferenz, Empfängername und Ankunftszeit fehlen.\n\nLieferung ist ein Ablauf: Entwurf, bereit, unterwegs, geliefert, dazu Rücksendung oder Fehlschlag. Jede Stufe braucht Verantwortung und Zeit, damit ein Streit bis zum genauen Punkt der Route zurückverfolgt werden kann.\n\nIn Morvariz bleiben Versand und Lieferung an derselben Fallakte, in der die Arbeit entstanden ist; die Nachverfolgung hängt nicht am Gedächtnis der Annahme.\n\nWisch durch und speichere die Werkbankkarte am Ende.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#Versandverfolgung"
+      ],
+      "altText": "Zehnteiliges Case-Room-Dossier (CR-006) über Versand und Lieferung; ein synthetischer Demofall mit zehn visuellen Belegen."
+    }
+  },
+  "disclaimers": {
+    "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+    "en": "This carousel uses synthetic demo data and contains no real patient information.",
+    "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+    "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+  },
+  "createdAt": "2026-12-27T13:45:00.000Z",
+  "updatedAt": "2026-12-27T13:45:00.000Z",
+  "history": [],
+  "approval": null,
+  "payload": null
+}

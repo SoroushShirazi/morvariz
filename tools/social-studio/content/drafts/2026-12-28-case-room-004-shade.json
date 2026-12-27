@@ -1,0 +1,209 @@
+{
+  "id": "2026-12-28-case-room-004-shade",
+  "briefFa": "اتاق پرونده CR-004: رنگ A2 که A1 شد — کاروسل ده‌اسلایدی رنگ و مرجع تصویری؛ پروندهٔ نمایشی با ده شاهد تصویری و قاعدهٔ میز کار.",
+  "contentType": "product-highlight",
+  "targets": [
+    "instagram"
+  ],
+  "locales": [
+    "fa"
+  ],
+  "localeByPlatform": {
+    "instagram": [
+      "fa"
+    ]
+  },
+  "scheduledAt": "2026-12-28T03:00:00+03:30",
+  "state": "drafted",
+  "assets": [
+    {
+      "id": "asset-2026-12-28-case-room-004-shade-01",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-004-shade/6c73c32ee447-cr-004-shade-01.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-004-shade/01.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "6c73c32ee4470ac3d70ee50e048a92ae05a194b62a6a59992c0141ba10a3d1c0",
+      "altText": "جلد پروندهٔ ۰۰۴: «رنگ A2 که A1 شد» — کد رنگ در یک پیام بود؛ عکس مرجع در گالری گوشی دیگری. هیچ‌کدام روی پرونده نبود.",
+      "notesFa": "اتاق پرونده CR-004 — اسلاید 1 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-004-shade-02",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-004-shade/e018bf27e2ae-cr-004-shade-02.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-004-shade/02.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "e018bf27e2ae07cd8bdc30689c79d4805156ee3e3b6ee003683dfe364b334e77",
+      "altText": "صحنهٔ آغازین ۱۱:۲۰ در میز ساخت. کار ساخته شده و رنگش با آنچه دکتر در ذهن داشته یکی نیست. کد A2 روی برگه هست، اما کدام عکس مرجع؟ «همان عکس دیروز» در گوشی دکتر است و کسی که لبهٔ کار را ساخته، آن عکس را ندیده.",
+      "notesFa": "اتاق پرونده CR-004 — اسلاید 2 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-004-shade-03",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-004-shade/be623183abfc-cr-004-shade-03.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-004-shade/03.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "be623183abfcd9ad6dc8ba6df585250e990a3a8df683a432a34ed43578afd719",
+      "altText": "سند ۱ — A2 ثبت شده؛ عکس مرجع گم است: کارت نمایشی — بدون اطلاعات بیمار",
+      "notesFa": "اتاق پرونده CR-004 — اسلاید 3 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-004-shade-04",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-004-shade/8b8bf7db8980-cr-004-shade-04.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-004-shade/04.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "8b8bf7db8980a7c5ce1655c1673341ba1841512ce1188beff9bb2b896d9968ea",
+      "altText": "مقایسهٔ سند ۲ / دو نوع ثبت رنگ: کد تنها در برابر کد + تصویر مرجع. رنگ بدون مرجع، سلیقه‌ای می‌شود",
+      "notesFa": "اتاق پرونده CR-004 — اسلاید 4 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-004-shade-05",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-004-shade/5f72e42e0d2a-cr-004-shade-05.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-004-shade/05.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "5f72e42e0d2ac32930608b79bbc9a6527742a037b2dafdbef919f44785314d6e",
+      "altText": "نقشهٔ علت: مرجع رنگ از پرونده جدا بود و در گالری شخصی یک نفر ماند. بین انتخاب رنگ و میز ساخت، تصویر مرجع پیوست نشد.",
+      "notesFa": "اتاق پرونده CR-004 — اسلاید 5 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-004-shade-06",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-004-shade/249653309fba-cr-004-shade-06.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-004-shade/06.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "249653309fbaaaad433e43ab0be85f6dd1a55add6d97bd938efd525897b9983e",
+      "altText": "پوستر هزینه: اختلاف رنگ. وقتی مرجع تصویری روی پرونده نباشد، هر دو طرف حق دارند و کار دوباره ساخته می‌شود.",
+      "notesFa": "اتاق پرونده CR-004 — اسلاید 6 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-004-shade-07",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-004-shade/f2ff5072613d-cr-004-shade-07.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-004-shade/07.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "f2ff5072613df98c8c291d06acba1adbd9dfeb09cd0c98b1cbbb5455a67b1e1e",
+      "altText": "قاعدهٔ اتاق پرونده: رنگ را با کد و تصویر مرجع ببند.",
+      "notesFa": "اتاق پرونده CR-004 — اسلاید 7 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-004-shade-08",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-004-shade/ecab2e0ab45f-cr-004-shade-08.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-004-shade/08.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "ecab2e0ab45f08903b657c3bfaff731c93ca225d532d807777a6e7102488e0a6",
+      "altText": "ثبت روی پرونده در Morvariz: کد رنگ، عکس مرجع و تأیید نهایی کنار هم روی همان پرونده می‌مانند.",
+      "notesFa": "اتاق پرونده CR-004 — اسلاید 8 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-004-shade-09",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-004-shade/8e5da721552b-cr-004-shade-09.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-004-shade/09.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "8e5da721552b29b7e5f4d9fbf129609bc314334534e8113ff10a4d6449f13951",
+      "altText": "کارت میز: قبل از ساخت، مرجع رنگ را این‌طور ببند.",
+      "notesFa": "اتاق پرونده CR-004 — اسلاید 9 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-004-shade-10",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-004-shade/43d89a2c7076-cr-004-shade-10.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-004-shade/10.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "43d89a2c7076938b243f7fb3366bb2f4450508d998435db90a589f7dd8bcdf44",
+      "altText": "پایان پرونده: «همان قبلی» مرجع نیست؛ کد و تصویر مرجع‌اند. این را برای تیمی بفرست که رنگ را فقط تلفنی تأیید می‌کند.",
+      "notesFa": "اتاق پرونده CR-004 — اسلاید 10 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    }
+  ],
+  "texts": {
+    "fa": {
+      "text": "کار ساخته شده، اما رنگش با آنچه دکتر در ذهن داشته یکی نیست. کد A2 روی برگه هست؛ عکس مرجعی که دکتر می‌گوید در گالری گوشی خودش است و تکنسین آن را ندیده است.\n\nوقتی کد رنگ بدون تصویر مرجع و شرایط نورش ثبت شود، هر نفر یک تصویر متفاوت در ذهن دارد. نتیجه می‌شود اختلاف رنگ، پرداخت دوباره و بحث «من گفتم، تو گفتی».\n\nمرجع رنگ را کامل ببند: کد را روی نسخهٔ معتبر پرونده بنویس، عکس مرجع را به همان پرونده پیوست کن، اگر نور یا شرایط عکس مهم است توضیح بده و تأیید نهایی را ثبت کن. در Morvariz این سه کنار هم روی یک پرونده می‌مانند.\n\nاسلایدها را ببین و کارت میز آخر را ذخیره کن تا قبل از سفارش بعدی دم دستت باشد.",
+      "hashtags": [
+        "#Morvariz",
+        "#اتاق_پرونده",
+        "#کیفیت_ساخت"
+      ],
+      "altText": "کاروسل ده‌اسلایدی «اتاق پرونده»، پروندهٔ ۰۰۴: رنگ A2 که A1 شد. کد رنگ در یک پیام بود؛ عکس مرجع در گالری گوشی دیگری. هیچ‌کدام روی پرونده نبود."
+    },
+    "en": {
+      "text": "The restoration is finished, but the shade does not match what the dentist had in mind. The code A2 is on the slip; the reference photo the dentist mentions is in a personal phone gallery the technician has not seen.\n\nWhen a shade code is recorded without its reference image and lighting context, each person carries a different picture in their head. The result is a shade dispute, a second finish and a “you said, I said” argument.\n\nClose the reference properly: put the code on the valid case version, attach the reference photo to the same case, describe lighting conditions when they matter, and record final approval. In Morvariz those stay together on one case record.\n\nSwipe through and save the bench card at the end so it is on hand before the next order.",
+      "hashtags": [
+        "#Morvariz",
+        "#CaseRoom",
+        "#DentalLab"
+      ],
+      "altText": "Ten-slide Case Room dossier (case CR-004) about shade and visual reference; a synthetic demo case told through ten visual exhibits."
+    },
+    "ar": {
+      "text": "انتهى العمل، لكن اللون لا يطابق ما كان في ذهن الطبيب. الكود A2 على الورقة؛ أما الصورة المرجعية التي يتحدث عنها الطبيب فهي في معرض هاتفه الشخصي ولم يرها الفني قط.\n\nعندما يُسجَّل كود اللون بلا صورة مرجعية ولا وصف للإضاءة، يحمل كل شخص صورة مختلفة في ذهنه. والنتيجة خلاف في اللون، وإعادة تشطيب، وجدال «أنت قلت وأنا قلت».\n\nأغلق المرجع كاملًا: ضع الكود على النسخة المعتمدة من الملف، وأرفق الصورة المرجعية بالملف نفسه، واشرح الإضاءة إن كانت مؤثرة، وسجّل الموافقة النهائية. في Morvariz تبقى هذه العناصر معًا على ملف واحد.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية لتكون جاهزة قبل الطلب القادم.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#جودة_التصنيع"
+      ],
+      "altText": "عرض من عشر شرائح لـ«اتاق پرونده» (CR-004) حول اللون والمرجع البصري؛ حالة تجريبية بعشرة شواهد بصرية."
+    },
+    "de": {
+      "text": "Die Arbeit ist fertig, aber der Farbton trifft nicht, was die Praxis im Kopf hatte. Der Code A2 steht auf dem Zettel; das Referenzfoto, das die Praxis nennt, liegt in einer privaten Handygalerie, die die Technikerin nie gesehen hat.\n\nWird ein Farbcode ohne Referenzbild und Lichtkontext erfasst, trägt jede Person ein anderes Bild im Kopf. Das Ergebnis: Farbstreit, zweite Nachbearbeitung und „Sie haben gesagt, ich habe gesagt“.\n\nSchließen Sie die Referenz sauber: Code an die gültige Fallversion, Referenzfoto an dieselbe Fallakte, Lichtverhältnisse beschreiben, wenn sie zählen, und die Endfreigabe erfassen. In Morvariz bleiben diese Dinge an einer Fallakte.\n\nWisch durch und speichere die Werkbankkarte am Ende, damit sie vor dem nächsten Auftrag griffbereit ist.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#Qualität"
+      ],
+      "altText": "Zehnteiliges Case-Room-Dossier (CR-004) über Farbe und Bildreferenz; ein synthetischer Demofall mit zehn visuellen Belegen."
+    }
+  },
+  "disclaimers": {
+    "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+    "en": "This carousel uses synthetic demo data and contains no real patient information.",
+    "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+    "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+  },
+  "createdAt": "2026-12-27T13:45:00.000Z",
+  "updatedAt": "2026-12-27T13:45:00.000Z",
+  "history": [],
+  "approval": null,
+  "payload": null
+}

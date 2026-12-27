@@ -1,4 +1,4 @@
-# Anti-slop playbook (synthesis of 10 repositories)
+# Anti-slop playbook (synthesis of the source repositories)
 
 This playbook distils the rules we actually use for Morvariz Instagram content. Sources and links are in `sources.md`; when rules disagree, specificity and honesty win.
 
@@ -63,6 +63,17 @@ From `adenaufal/anti-slop-writing` (v4.3), `jalaalrd/anti-ai-slop-writing`, `miq
 - **Natural texture:** contractions where the language/register allows; uneven paragraph lengths; paragraphs may end on a plain fact instead of a transition; one or two lines can be fragments. Keep it clean enough for a professional dental audience.
 - **Self-check:** banned words? three same-length sentences in a row? three short declaratives in a row? default triplet? hedge instead of claim? >1 em dash? passive padding? fake specificity? every paragraph ending with a transition? could any AI have written this for any brand?
 
+## 5b. Social-feed signals (from OscarC178/anti-slop)
+
+The extension codifies 22 signals that make a feed post read as AI slop, with a threshold so one weak tell never decides alone. Apply them to captions and slide copy:
+
+- **Staging:** “Not X, but Y” / “نه فقط X، بلکه Y”; dramatic one-liners (“Let that sink in”, “Read that again”); staged run-ups (“Here’s the thing”, “Hot take”, “Let’s dive in”, “Let’s be honest”); sayings that sound deep (“The real question is”, “At its core”, “X is the new Y”); arguing with no one (“I’m not saying…”, “Most people think…”); question-then-answer reveals (“The result? …”).
+- **Inflation:** AI vocabulary (delve, tapestry, testament, pivotal, leverage, seamless, unlock, showcase…); inflated significance (“a testament to”, “in today’s fast-paced world”, “evolving landscape”); trailing `-ing` phrases (”, ensuring…”, “, highlighting…”); borrowed authority (“Experts argue”, “Studies show” without a source).
+- **Rhythm/formatting:** em dashes / spaced dashes joining clauses; emoji bullets and arrows; fake bold Unicode letters; “Label: explanation” rows / leaked markdown; rule-of-three triads; one-line-paragraph “broetry”; hashtag stacks (5+); engagement bait (“Agree?”, “Repost if…”, “Comment X and I’ll send…”); chatbot residue (“I hope this helps”, “Certainly!”); knowledge-limit hedges; summary markers (“In conclusion”, “TL;DR”, “Key takeaways”).
+- Platform AI labels and self-disclosures (`#aiart`, “Made with AI”, etc.) are a separate level: never use AI-generated media without disclosure, and prefer our own designed artifacts over generic AI imagery.
+
+Our `scripts/slop-audit.mjs` implements the strongest of these as deterministic errors/warnings. Treat the list as editorial review prompts, not authorship detection; in Persian content the same shapes appear translated (e.g. «حقیقت این است», «بیایید صادق باشیم», «نکتهٔ اصلی اینجاست»).
+
 ## 6. Iran / Persian-specific notes
 
 - Use natural, spoken-but-professional Persian; no translated-English stiffness (“ما این را قادر می‌سازیم”, “تجربه‌ای را ارائه می‌دهیم”).
@@ -77,7 +88,7 @@ From `adenaufal/anti-slop-writing` (v4.3), `jalaalrd/anti-ai-slop-writing`, `miq
 - [ ] Slides 2–N each carry one beat; none could be deleted without loss.
 - [ ] Every claim is true for the product or visibly labelled demo; no invented numbers/quotes/results.
 - [ ] Copy passes vocabulary/structure checks (`slop-audit.mjs` + human read).
-- [ ] Visuals use the Field Notes/editorial system, not a generic template; layouts vary; type sizes readable on a phone.
+- [ ] Visuals use the CASE ROOM / editorial dossier system, not a generic template; layouts vary; type sizes readable on a phone; all 10 slides rendered and checked for overflow.
 - [ ] Caption expands the idea, ends with one natural action, has 0–3 hashtags.
 - [ ] Renders inspected full-size (no overflow, clipping, bidi breakage); alt texts present per slide and summary.
 - [ ] `validate.mjs`, `slop-audit.mjs`, staging and review page updated.

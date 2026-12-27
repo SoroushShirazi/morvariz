@@ -35,20 +35,20 @@ Read `references/anti-slop-playbook.md` for the full synthesis. Minimum bar:
 
 ### 3. Design the visual system, not a template
 
-Read the visual and structural sections in `references/anti-slop-playbook.md`. For this repo, start from the **Field Notes** system in `Morvariz-Content-Studio/00-Brand-System/templates/compose-field-notes.cjs`:
+Read the visual and structural sections in `references/anti-slop-playbook.md`. For this repo, use the **CASE ROOM / اتاق پرونده** system in `Morvariz-Content-Studio/00-Brand-System/templates/compose-case-room.cjs` + `case-room-data.cjs`:
 
-- 1080×1350 (4:5), JPEG, grain, Estedad display + Vazirmatn body + Manrope for Latin micro-labels.
-- Palette: warm paper `#F2EDE3`, ink `#141413`, deep teal `#0E4F52`, midnight `#0B1B2B`, vermilion accent `#E2582B` (per-slide theme tokens).
-- Editorial elements: top/bottom rails, page number, stamp, paper slips, tape, ruled ledger, custom line diagrams. No rounded SaaS cards, no shadows except flat offset print shadow, no gradients, no glass, no emoji icons, no stock 3D clay.
-- Vary slide anatomy: cover, dialogue/paper slips, dark statement, checklist, diagram, ledger, closing. Do not put the same card layout on every slide.
-- Minimum readable sizes at 1080px: body ≥ 36px, titles 74–150px, micro labels ≥ 22px. Keep the cover understandable as a thumbnail.
-- Each slide carries one beat. If text needs more than ~60 Persian words, split the slide or cut words.
+- 1080×1350 (4:5), JPEG, grain, Estedad display + Vazirmatn body + Manrope for Latin labels.
+- Palette: midnight navy `#07121E`, deep teal `#0B3C42`, ink `#0F0E0D`, bone paper `#EFE5D4`, per-episode accent from `{coral #FF5B2E, mint #7FE0D4, amber #F2B35C}`.
+- Every post is a numbered 10-slide dossier episode: cover, cold-open scene, evidence sheet, comparison, root-cause map, cost poster, rule card, Morvariz case-record ledger, bench card, closing. Custom SVG motif per episode + document visuals + blueprint grids; no screenshots, no rounded SaaS cards, no gradients, no stock 3D.
+- Keep the series identity stable; vary motifs, evidence visuals and cover compositions between episodes.
+- Minimum readable sizes at 1080px: body ≥ 24px (main narrative ≥ 28–38px), titles 46–198px, micro labels ≥ 16px. Each slide carries one beat; slide text should be scannable on a phone.
+- Keep the current theme and 10-slide rhythm; do not regress to screenshot + headline cards.
 
 ### 4. Use Instagram format mechanics
 
-- Carousel 6–10 slides; 7–8 is the sweet spot for a useful idea. Slide 1 is the hook + visual promise; slide 2 delivers context immediately; middle slides deliver the value in 1 beat each; final slide lands the takeaway + specific share/save reason.
+- **Carousel 10 slides, 1080×1350, 4:5.** CASE ROOM episodes use ten fixed beats: cover → cold open → evidence A → comparison → root-cause map → cost poster → rule → Morvariz record → bench card → closing. Every slide must carry one beat; if a beat has nothing specific, cut words or the beat, do not add filler.
 - Write the caption as the expanded article, not a repeat of the slides; the slides are the visual summary.
-- Keep approval expiry in mind: approvals expire after 72h; schedule according to `config/calendar-policy.json` (Instagram 1/day, 4/week, allowed Tehran windows).
+- Keep approval expiry in mind: approvals expire after 72h. The current campaign runs every 3 hours (8/day, 180-minute minimum gap, all-day windows) configured in `config/platforms.json` and `config/calendar-policy.json`; `publish-due.mjs` releases approved due posts and every safety gate still applies.
 - Add per-slide `altText` on assets and a summary `altText` per locale; all four locales (fa/en/ar/de) are required by guardrails even when Instagram publishes only fa.
 
 ### 5. Verify before staging
@@ -61,15 +61,17 @@ Read the visual and structural sections in `references/anti-slop-playbook.md`. F
 
 ### 6. Keep the series alive
 
-The weekly automation drafts the next post from actual product capabilities and the content pillars in `references/instagram-reach-playbook.md`. Before creating a new post, list existing drafts in `tools/social-studio/content/drafts/` and avoid repeating a hook, visual metaphor or checklist. Reuse the Field Notes visual system, not the same slide skeleton.
+The 3-hour automation drafts the next episode from actual product capabilities and the content pillars in `references/instagram-reach-playbook.md`, following the CASE ROOM data model. Before creating a new post, list existing drafts in `tools/social-studio/content/drafts/` and episodes in `case-room-data.cjs`; avoid repeating a hook, motif, failure mode or rule. Reuse the CASE ROOM visual system and 10-slide rhythm, not a screenshot template.
 
 ## Files in this skill
 
-- `references/anti-slop-playbook.md` — synthesized rules from the 10 source repositories.
+- `references/anti-slop-playbook.md` — synthesized rules from the source repositories.
 - `references/instagram-reach-playbook.md` — carousel structure, hooks, captions, pillar ideas, measurement (with honest limits).
-- `references/sources.md` — the 10 repositories, what each contributed, and links.
+- `references/sources.md` — the source repositories, what each contributed, and links.
 - `scripts/slop-audit.mjs` — deterministic warning scanner for captions/hashtags.
-- `Morvariz-Content-Studio/00-Brand-System/templates/compose-field-notes.cjs` — the current Instagram carousel renderer.
+- `Morvariz-Content-Studio/00-Brand-System/templates/compose-case-room.cjs` + `case-room-data.cjs` — current CASE ROOM 10-slide Instagram renderer and episode data.
+- `tools/social-studio/scripts/publish-due.mjs` — publishes approved posts whose `scheduledAt` is due (all publish gates still enforced).
+- `tools/social-studio/scripts/stage-instagram-draft.mjs` — stages drafts into `calendar.json` as validated.
 
 ## Hard no
 

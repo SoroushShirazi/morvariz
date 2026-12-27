@@ -46,18 +46,33 @@ const WORD_PATTERNS = [
   { locale: 'fa', re: /(?:در\s+نهایت|به\s+طور\s+خلاصه|به\s+طور\s+کلی|در\s+یک\s+کلام)[،:]/gu, code: 'SLOP_FA_WRAPPER' },
   { locale: 'fa', re: /(?:متحول|انقلابی|بی[‌\s-]?نظیر|منحصربه[‌\s-]?فرد|گامی\s+مؤثر|نقش\s+مؤثری|چشمگیر(?:ی|ی)?\s+در|بهینه[‌\s-]?سازی\s+کامل)/gu, code: 'SLOP_FA_HYPE' },
   { locale: 'fa', re: /(?:کاملاً?\s+طبیعی\s+است|به\s+راحتی\s+می\s+توانید|بدون\s+هیچ\s+دغدغه)/gu, code: 'SLOP_FA_REASSURANCE' },
+  { locale: 'fa', re: /(?:بیایید\s+صادق\s+باشیم|راستش\s+را\s+بخواهی|نظر\s+داغ|بگذارید\s+برویم\s+سراغ|برویم\s+سراغ\s+اصل\s+مطلب)/gu, code: 'SLOP_FA_RUNUP' },
+  { locale: 'fa', re: /(?:نکتهٔ\s+اصلی\s+اینجاست|مسئلهٔ\s+اصلی\s+این\s+است|در\s+اصل\s+موضوع|قلب\s+ماجرا|چیزی\s+که\s+واقعاً\s+مهم\s+است)/gu, code: 'SLOP_FA_PROFOUND' },
+  { locale: 'fa', re: /(?:من\s+نمی‌گویم|شاید\s+فکر\s+کنید|خیلی‌ها\s+فکر\s+می‌کنند|بعضی‌ها\s+می‌گویند)(?=[^.!؟\n]{0,55}(?:اما|ولی|در\s+واقع))/gu, code: 'SLOP_FA_STRAWMAN' },
+  { locale: 'fa', re: /(?:نتیجه\s*[؟?]\s*(?:این\s+است|چیست|این‌که)|چرا\s*[؟?]\s*(?:چون|برای\s+اینکه|به\s+دلیل))/gu, code: 'SLOP_FA_QA' },
+  { locale: 'fa', re: /(?:در\s+خلاصه[،:]|جمع‌بندی[،:]|حرف\s+آخر[،:]|نکتهٔ\s+آخر[،:]|درس\s+مهم[،:])/gu, code: 'SLOP_FA_SUMMARY' },
+  { locale: 'fa', re: /(?:کارشناسان\s+می‌گویند|پژوهش‌ها\s+نشان\s+می‌دهند|تحقیقات\s+نشان\s+می‌دهد|بررسی‌ها\s+نشان\s+می‌دهد|بر\s+اساس\s+مطالعات)/gu, code: 'SLOP_FA_VAGUE_AUTHORITY' },
+  { locale: 'fa', re: /(?:موافقید\s*[؟?]|نظرت\s+چیست\s*[؟?]|اگر\s+موافقی\s+(?:بازنشر|ذخیره)|کامنت\s+بگذار\s+تا|برای\s+دیدن\s+بیشتر\s+فالو)/gu, code: 'SLOP_FA_ENGAGEMENT_BAIT' },
   // English AI / marketing filler
   { locale: 'en', re: /\b(?:delv(?:e|ing)|leverag(?:e|ing)|seamless(?:ly)?|robust|comprehensive|revolutionar(?:y|ize|izing)|unlock(?:ing)?|empower(?:ing|ed)?|elevat(?:e|ing)|streamlin(?:e|ing)|game[- ]changer|world[- ]class|best[- ]in[- ]class|cutting[- ]edge|state[- ]of[- ]the[- ]art)\b/giu, code: 'SLOP_EN_HYPE' },
   { locale: 'en', re: /\b(?:in today'?s (?:fast-paced|digital|ever-evolving)|it'?s worth noting|in conclusion|in summary|at the end of the day|here'?s the truth|let'?s dive in|buckle up)\b/giu, code: 'SLOP_EN_CLICHE' },
   { locale: 'en', re: /\b(?:not just|not only)\b[^.!?\n]{0,50}\b(?:but|it'?s)\b/giu, code: 'SLOP_EN_NOT_ONLY' },
   { locale: 'en', re: /\b(?:imagine|picture this)\b[^.!?\n]{0,30}/giu, code: 'SLOP_EN_IMAGINE' },
+  { locale: 'en', re: /\b(?:let that sink in|read that again|let'?s be honest|real talk|hot take|unpopular opinion|let'?s dive in|let'?s break (?:this|it) down|here'?s the thing|here'?s what you need to know)\b/giu, code: 'SLOP_EN_RUNUP' },
+  { locale: 'en', re: /\b(?:the real question is|at its core|what really matters|the deeper (?:issue|problem|question)|the heart of the matter|is the new [a-z]+)\b/giu, code: 'SLOP_EN_PROFOUND' },
+  { locale: 'en', re: /\b(?:i'?m not saying|to be clear|don'?t get me wrong|some (?:might|will|would) (?:say|argue)|you might think)\b/giu, code: 'SLOP_EN_STRAWMAN' },
+  { locale: 'en', re: /(?:^|[.!?]\s)(?:the (?:result|catch|problem|lesson|takeaway|truth|answer|reason))\?\s/giu, code: 'SLOP_EN_QA' },
+  { locale: 'en', re: /\b(?:in summary|in conclusion|tl;?dr|key takeaways?|the bottom line|bottom line:|final thoughts?|to sum (?:it )?up)\b/giu, code: 'SLOP_EN_SUMMARY' },
+  { locale: 'en', re: /\b(?:experts? (?:argue|agree|say|suggest|warn)|studies (?:show|suggest|have shown)|research (?:shows|suggests|indicates)|industry (?:reports|leaders|experts) (?:say|suggest)|observers have)\b/giu, code: 'SLOP_EN_VAGUE_AUTHORITY' },
+  { locale: 'en', re: /\b(?:agree\?|thoughts\?|what'?s your take\?|repost (?:this )?if|share (?:this )?if|comment [a-z0-9]+ (?:and|&) i'?ll|follow (?:me )?for more|drop a [a-z]+)\b/giu, code: 'SLOP_EN_ENGAGEMENT_BAIT' },
+  { locale: 'en', re: /\b(?:i hope this helps|certainly!|of course!|great question|as an ai\b|as a language model|you'?re absolutely right|would you like me to|let me know if you(?:'?d like| need| want))\b/giu, code: 'SLOP_EN_CHATBOT_RESIDUE' },
   // German
   { locale: 'de', re: /\b(?:nahtlos(?:e|er|es)?|revolution(?:är|äre|ieren)|bahnbrechend\w*|ganzheitlich\w*|zukunftssicher\w*)\b/giu, code: 'SLOP_DE_HYPE' },
-  { locale: 'de', re: /\b(?:in der heutigen (?:schnelllebigen|digitalen) Welt|nicht nur\b[^.!?\n]{0,40}\bsondern auch|es ist wichtig zu betonen)\b/giu, code: 'SLOP_DE_CLICHE' },
+  { locale: 'de', re: /\b(?:in der heutigen (?:schnelllebigen|digitalen) Welt|nicht nur\b[^.!?\n]{0,40}\bsondern auch|es ist wichtig zu betonen|hand aufs herz|ehrlich gesagt|das ergebnis\?|zusammengefasst|fazit:)\b/giu, code: 'SLOP_DE_CLICHE' },
   // Arabic
   { locale: 'ar', re: /(?:حلول\s+شاملة|منصة\s+شاملة|تجربة\s+(?:فريدة|متكاملة|سلسة|استثنائية)|في عالم اليوم|في عصر\s+(?:التكنولوجيا|الرقمنة))/gu, code: 'SLOP_AR_HYPE' },
   { locale: 'ar', re: /(?:ليس\s+فقط|ليس\s+مجرد)[^.!؟\n]{0,45}(?:بل|وإنما)/gu, code: 'SLOP_AR_NOT_ONLY' },
-  { locale: 'ar', re: /(?:في الختام|خلاصة القول|والجدير بالذكر|تجدر الإشارة إلى)/gu, code: 'SLOP_AR_WRAPPER' },
+  { locale: 'ar', re: /(?:في الختام|خلاصة القول|والجدير بالذكر|تجدر الإشارة إلى|في عالم اليوم|فلنكن صادقين|لنكن صريحين|النتيجة؟)/gu, code: 'SLOP_AR_WRAPPER' },
 ];
 
 const ABSOLUTE_FA_EN = /\b(?:always|never)\b|(?:همیشه|هرگز|تمامی|قطعاً)/giu;
@@ -114,6 +129,11 @@ function auditText(text, locale, field, findings) {
     if (a && a === b) sameStart += 1;
   }
   if (sameStart >= 3) push('warn', 'REPEATED_OPENER', 'چند جمله با یک واژه شروع می‌شوند', `${sameStart} تکرار`);
+
+  if (lines.length >= 6) {
+    const shortLines = lines.filter((l) => countWords(l) <= 12).length;
+    if (shortLines / lines.length >= 0.72) push('warn', 'BROETRY_LINES', 'اکثر خط‌ها کوتاه و تک‌جمله‌ای‌اند (الگوی broetry)؛ چند خط را به بند متصل تبدیل کن', `${shortLines}/${lines.length}`);
+  }
 
   let shortRun = 0;
   let maxShortRun = 0;

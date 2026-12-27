@@ -1,0 +1,209 @@
+{
+  "id": "2026-12-28-case-room-005-release",
+  "briefFa": "اتاق پرونده CR-005: ترخیص با یک هشدار — کاروسل ده‌اسلایدی کنترل کیفیت و ترخیص؛ پروندهٔ نمایشی با ده شاهد تصویری و قاعدهٔ میز کار.",
+  "contentType": "product-highlight",
+  "targets": [
+    "instagram"
+  ],
+  "locales": [
+    "fa"
+  ],
+  "localeByPlatform": {
+    "instagram": [
+      "fa"
+    ]
+  },
+  "scheduledAt": "2026-12-28T06:00:00+03:30",
+  "state": "drafted",
+  "assets": [
+    {
+      "id": "asset-2026-12-28-case-room-005-release-01",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-005-release/145ad91c77b7-cr-005-release-01.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-005-release/01.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "145ad91c77b7e6f35247c3993994c792fae1b72cbd3d91b34627fde9560cbc0f",
+      "altText": "جلد پروندهٔ ۰۰۵: «ترخیص با یک هشدار» — هفت بررسی از هشت آماده بود؛ یک هشدار تولید هنوز باز بود. کسی نمی‌خواست دیده‌اش.",
+      "notesFa": "اتاق پرونده CR-005 — اسلاید 1 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-005-release-02",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-005-release/aff50731278d-cr-005-release-02.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-005-release/02.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "aff50731278d652af2470e2203ad0c9533f7d05b91a4c0f48de7bb4fb4dd4fcd",
+      "altText": "صحنهٔ آغازین ۲۰:۰۵ در اتاق کنترل کیفیت. کار به مرحلهٔ ترخیص رسیده. مغایرت بزرگی نیست، اما یک هشدار تولید باز است. تصمیم درست پاک‌کردن هشدار نیست؛ هشدار باید روی خود تصمیم بماند و بعد تصمیم با نام تصمیم‌گیرنده ثبت شود.",
+      "notesFa": "اتاق پرونده CR-005 — اسلاید 2 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-005-release-03",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-005-release/204d6025f2c1-cr-005-release-03.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-005-release/03.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "204d6025f2c19498c85febc606eb42ecd7dbeec0b10c03413c1212c75986a3f7",
+      "altText": "سند ۱ — بررسی‌ها کامل، یک هشدار باز: کارت نمایشی — بدون اطلاعات بیمار",
+      "notesFa": "اتاق پرونده CR-005 — اسلاید 3 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-005-release-04",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-005-release/038107ead518-cr-005-release-04.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-005-release/04.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "038107ead518eea279e22ae0c4f51766f1b20b80e3790e65a63bc4bf5b841747",
+      "altText": "مقایسهٔ سند ۲ / دو نوع ترخیص: ترخیص با هشدار پنهان در برابر ترخیص با هشدار ثبت‌شده. هشدار پنهان، ریسک را به مرحلهٔ بعد منتقل می‌کند",
+      "notesFa": "اتاق پرونده CR-005 — اسلاید 4 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-005-release-05",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-005-release/9eb86e551bf5-cr-005-release-05.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-005-release/05.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "9eb86e551bf50f5e49d5df2cbd7157e7a5e99f170d94c3999891be6d89ba80c5",
+      "altText": "نقشهٔ علت: فشار تحویل باعث شد هشدار به‌جای ثبت‌شدن، از صفحه حذف شود. بین هشدار و تصمیم، ثبت دلیل و مسئولیت جا افتاد.",
+      "notesFa": "اتاق پرونده CR-005 — اسلاید 5 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-005-release-06",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-005-release/82ff75890dd2-cr-005-release-06.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-005-release/06.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "82ff75890dd231071e991b78438b51efbba127b641584483d5185c228a2453c7",
+      "altText": "پوستر هزینه: ریسک پنهان. هشداری که از صفحه پاک شود، از واقعیت پاک نمی‌شود؛ فقط دیرتر پیدا می‌شود.",
+      "notesFa": "اتاق پرونده CR-005 — اسلاید 6 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-005-release-07",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-005-release/880e2cb0da3a-cr-005-release-07.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-005-release/07.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "880e2cb0da3a4e3c884dba2b5e6f68e0d00d92bc151443d17620e3f380de978d",
+      "altText": "قاعدهٔ اتاق پرونده: هشدار را پاک نکن؛ تصمیم را ثبت کن.",
+      "notesFa": "اتاق پرونده CR-005 — اسلاید 7 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-005-release-08",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-005-release/1865fdeec1ed-cr-005-release-08.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-005-release/08.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "1865fdeec1ed95424cc31b77d440cd609da31b58b1183366bb0561cca3b741d4",
+      "altText": "ثبت روی پرونده در Morvariz: ترخیص از بررسی‌های همان پرونده خوانده می‌شود و هشدار باز، جای خودش را روی تصمیم نگه می‌دارد.",
+      "notesFa": "اتاق پرونده CR-005 — اسلاید 8 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-005-release-09",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-005-release/4c222bfd3548-cr-005-release-09.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-005-release/09.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "4c222bfd3548b9e96053128060517f9f62656701994e5e3214692902e7ac1524",
+      "altText": "کارت میز: قبل از زدن مهر ترخیص، این چهار خط را چک کن.",
+      "notesFa": "اتاق پرونده CR-005 — اسلاید 9 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-005-release-10",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-005-release/2f35afccaf7e-cr-005-release-10.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-005-release/10.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "2f35afccaf7e38fcaaa62ce9f3eeb15c5a821f7c77cc9f48c0e345b9aebafb6f",
+      "altText": "پایان پرونده: ترخیص یک تصمیم است، نه یک تیک. این را برای مسئول کیفیت یا مدیر فنی لابراتوار بفرست.",
+      "notesFa": "اتاق پرونده CR-005 — اسلاید 10 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    }
+  ],
+  "texts": {
+    "fa": {
+      "text": "کار به مرحلهٔ ترخیص رسیده است. بررسی‌ها تقریباً کامل‌اند، اما یک هشدار تولید هنوز باز است. کسی پیشنهاد می‌دهد هشدار را برداریم تا صفحه تمیز شود؛ مدیر فنی مخالفت می‌کند: اول بنویس چرا باقی است و چه کسی تصمیم می‌گیرد.\n\nهشدار پنهان از واقعیت پاک نمی‌شود؛ فقط به مرحلهٔ بعد منتقل می‌شود. تصمیم درست این است که ترخیص با هشدار ثبت شود، دلیلش روی پرونده بماند و نام تصمیم‌گیرنده معلوم باشد.\n\nدر Morvariz آمادگی ترخیص از واقعیت‌های همان پرونده ارزیابی می‌شود و هشدار باز روی تصمیم می‌ماند تا بعداً هر کس بتواند ببیند چه چیزی دیده شد و چه تصمیمی گرفته شد.\n\nاسلایدها را ورق بزن و کارت میز آخر را ذخیره کن؛ مخصوص شب‌هایی که همه عجلهٔ تحویل دارند.",
+      "hashtags": [
+        "#Morvariz",
+        "#اتاق_پرونده",
+        "#کنترل_کیفیت"
+      ],
+      "altText": "کاروسل ده‌اسلایدی «اتاق پرونده»، پروندهٔ ۰۰۵: ترخیص با یک هشدار. هفت بررسی از هشت آماده بود؛ یک هشدار تولید هنوز باز بود. کسی نمی‌خواست دیده‌اش."
+    },
+    "en": {
+      "text": "The case has reached release. Most checks are done, but one production warning is still open. Someone suggests hiding the warning to make the screen look clean; the technical lead says no: first write why it is open and who is deciding.\n\nA hidden warning is not gone from reality; it only moves to the next stage. The right move is to record a release with warnings, keep the reason on the case, and name the person who decided.\n\nIn Morvariz release readiness is evaluated from live facts on the same case, and an open warning stays on the decision so anyone can see later what was known and who decided.\n\nSwipe through and save the bench card at the end for nights when everyone is rushing delivery.",
+      "hashtags": [
+        "#Morvariz",
+        "#CaseRoom",
+        "#QualityControl"
+      ],
+      "altText": "Ten-slide Case Room dossier (case CR-005) about quality control and release; a synthetic demo case told through ten visual exhibits."
+    },
+    "ar": {
+      "text": "وصل الملف إلى مرحلة الإفراج. معظم الفحوص جاهزة، لكن تحذير إنتاج واحد ما زال مفتوحًا. يقترح أحدهم إخفاء التحذير لتبدو الشاشة نظيفة؛ يرفض المدير الفني: اكتب أولًا لماذا بقي ومن يتخذ القرار.\n\nالتحذير المخفي لا يختفي من الواقع؛ ينتقل فقط إلى المرحلة التالية. القرار الصحيح هو تسجيل الإفراج مع التحذير، وإبقاء السبب على الملف، وتحديد من اتخذ القرار.\n\nفي Morvariz تُقيَّم جاهزية الإفراج من وقائع الملف نفسه، ويبقى التحذير المفتوح على القرار ليرى الجميع لاحقًا ما الذي كان معلومًا ومن قرر.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية لليالي التي يستعجل فيها الجميع التسليم.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#مراقبة_الجودة"
+      ],
+      "altText": "عرض من عشر شرائح لـ«اتاق پرونده» (CR-005) حول مراقبة الجودة والإفراج؛ حالة تجريبية بعشرة شواهد بصرية."
+    },
+    "de": {
+      "text": "Der Fall ist bei der Freigabe angekommen. Die meisten Prüfungen sind fertig, aber eine Produktionswarnung ist noch offen. Jemand schlägt vor, die Warnung auszublenden, damit der Bildschirm sauber aussieht; die technische Leitung sagt nein: erst notieren, warum sie offen ist und wer entscheidet.\n\nEine versteckte Warnung ist nicht aus der Realität verschwunden; sie wandert nur in die nächste Stufe. Richtig ist eine Freigabe mit Warnung, mit Begründung an der Fallakte und genanntem Entscheider.\n\nIn Morvariz wird die Freigabebereitschaft aus den lebenden Fakten desselben Falls bewertet, und eine offene Warnung bleibt an der Entscheidung sichtbar – damit später klar ist, was bekannt war und wer entschieden hat.\n\nWisch durch und speichere die Werkbankkarte am Ende für Nächte, in denen alle die Lieferung beeilen.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#Qualitätskontrolle"
+      ],
+      "altText": "Zehnteiliges Case-Room-Dossier (CR-005) über Qualitätskontrolle und Freigabe; ein synthetischer Demofall mit zehn visuellen Belegen."
+    }
+  },
+  "disclaimers": {
+    "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+    "en": "This carousel uses synthetic demo data and contains no real patient information.",
+    "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+    "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+  },
+  "createdAt": "2026-12-27T13:45:00.000Z",
+  "updatedAt": "2026-12-27T13:45:00.000Z",
+  "history": [],
+  "approval": null,
+  "payload": null
+}

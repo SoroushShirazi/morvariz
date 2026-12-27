@@ -1,0 +1,209 @@
+{
+  "id": "2026-12-28-case-room-007-invoice",
+  "briefFa": "اتاق پرونده CR-007: فاکتور بی‌شاهد — کاروسل ده‌اسلایدی مالی و صورت‌حساب؛ پروندهٔ نمایشی با ده شاهد تصویری و قاعدهٔ میز کار.",
+  "contentType": "product-highlight",
+  "targets": [
+    "instagram"
+  ],
+  "locales": [
+    "fa"
+  ],
+  "localeByPlatform": {
+    "instagram": [
+      "fa"
+    ]
+  },
+  "scheduledAt": "2026-12-28T12:00:00+03:30",
+  "state": "drafted",
+  "assets": [
+    {
+      "id": "asset-2026-12-28-case-room-007-invoice-01",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-007-invoice/76d790e929e4-cr-007-invoice-01.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-007-invoice/01.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "76d790e929e47bac6f30ff0a47308c4fb34b780232ecac98add7ab52d57f302f",
+      "altText": "جلد پروندهٔ ۰۰۷: «فاکتور بی‌شاهد» — مانده روی یک جدول دستی بود؛ صورت‌حساب در سامانه تاریخ دیگری داشت.",
+      "notesFa": "اتاق پرونده CR-007 — اسلاید 1 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-007-invoice-02",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-007-invoice/d7558c1b822b-cr-007-invoice-02.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-007-invoice/02.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "d7558c1b822b8ac65208d43aaf5e0f89d1e711b36fe436f5356dbcaddb4129c1",
+      "altText": "صحنهٔ آغازین ۱۰:۰۵ در اتاق مالی. در نگاه اول همه‌چیز درست است. اما مبلغی که به‌عنوان مانده در جدول شخصی نوشته شده، با صورت‌حساب‌های صادرشده نمی‌خواند. پیش‌بینی نقد هم برآورد است؛ وقتی این مرز پنهان بماند، تصمیم روی عدد لرزان گرفته می‌شود.",
+      "notesFa": "اتاق پرونده CR-007 — اسلاید 2 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-007-invoice-03",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-007-invoice/46887947ae9a-cr-007-invoice-03.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-007-invoice/03.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "46887947ae9a5866ef27f521a4407581b3035b46f8676ee085abd1d5e7d724cf",
+      "altText": "سند ۱ — جدول دستی با صورت‌حساب نمی‌خواند: صورت‌حساب نمایشی — مبالغ ساختگی",
+      "notesFa": "اتاق پرونده CR-007 — اسلاید 3 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-007-invoice-04",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-007-invoice/33b78bfdd6b6-cr-007-invoice-04.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-007-invoice/04.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "33b78bfdd6b668d3d865a6273e65c5e3257fba5eccbc9eec18b8c4215264c0f7",
+      "altText": "مقایسهٔ سند ۲ / دو منبع برای یک عدد: جدول دستی در برابر صورت‌حساب‌های سامانه. عدد بی‌سند، تصمیم را لرزان می‌کند",
+      "notesFa": "اتاق پرونده CR-007 — اسلاید 4 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-007-invoice-05",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-007-invoice/08324ae353b8-cr-007-invoice-05.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-007-invoice/05.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "08324ae353b83e498957c5e4590fb303c2aa551c8d50988e02be92f4780ce24b",
+      "altText": "نقشهٔ علت: وقایع مالی از پرونده و صورت‌حساب جدا شدند و در جدول شخصی زندگی کردند. بین صورت‌حساب و تصمیم مالی، یک منبع موازی و بی‌سند ساخته شد.",
+      "notesFa": "اتاق پرونده CR-007 — اسلاید 5 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-007-invoice-06",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-007-invoice/0e7eab955999-cr-007-invoice-06.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-007-invoice/06.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "0e7eab9559993c0b579b95311453821d0f497d0943ac7c74f2f75cf81adaba2e",
+      "altText": "پوستر هزینه: عدد معلق. وقتی مانده و برآورد قاطی شوند، نه وصول قابل پیگیری است و نه برنامه‌ریزی قابل دفاع.",
+      "notesFa": "اتاق پرونده CR-007 — اسلاید 6 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-007-invoice-07",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-007-invoice/4c823b96e649-cr-007-invoice-07.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-007-invoice/07.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "4c823b96e649de3e89a318d92ce9a07bc2028c4c41ed054399fe1bb6d43dd78b",
+      "altText": "قاعدهٔ اتاق پرونده: مالی را از صورت‌حساب بخوان، نه از حافظه.",
+      "notesFa": "اتاق پرونده CR-007 — اسلاید 7 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-007-invoice-08",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-007-invoice/55457ee43688-cr-007-invoice-08.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-007-invoice/08.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "55457ee436886a9c20738e3739c6b27e49128d62245d5a9333318d7d529b332e",
+      "altText": "ثبت روی پرونده در Morvariz: صورت‌حساب‌ها، پرداخت‌ها و مانده کنار همان پرونده می‌مانند و پیش‌بینی نقد مرز خودش را می‌گوید.",
+      "notesFa": "اتاق پرونده CR-007 — اسلاید 8 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-007-invoice-09",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-007-invoice/3ac8b3ac9863-cr-007-invoice-09.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-007-invoice/09.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "3ac8b3ac986326297c83a2891145b541b3c49287e0087f0938c4e915550627ac",
+      "altText": "کارت میز: قبل از گزارش مالی، این چهار خط را چک کن.",
+      "notesFa": "اتاق پرونده CR-007 — اسلاید 9 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    },
+    {
+      "id": "asset-2026-12-28-case-room-007-invoice-10",
+      "type": "image",
+      "filePath": "content/assets/2026-12/case-room/cr-007-invoice/23de4b5a3db4-cr-007-invoice-10.jpg",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-007-invoice/10.jpg",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/jpeg",
+      "durationSeconds": null,
+      "sha256": "23de4b5a3db4020749d80dd09cd8cf02346b6aa8432e87aed95eea12c89aa428",
+      "altText": "پایان پرونده: برآورد، برآورد است؛ مانده باید سند داشته باشد. این را برای تیم مالی یا مدیر لابراتوار بفرست.",
+      "notesFa": "اتاق پرونده CR-007 — اسلاید 10 از ۱۰؛ دادهٔ نمایشی و ساختگی."
+    }
+  ],
+  "texts": {
+    "fa": {
+      "text": "در نگاه اول همه‌چیز درست است: جدولی شخصی که مانده را نشان می‌دهد و صورت‌حساب‌هایی که در سامانه هستند. اما عدد جدول با صورت‌حساب صادرشده نمی‌خواند، چون پرداخت نیمه روی جدول ثبت نشده و پیش‌بینی نقد هم با ماندهٔ قطعی قاطی شده است.\n\nوقتی وقایع مالی از پرونده جدا شوند، پیگیری پرداخت روی عدد اشتباه می‌رود و تصمیم‌ها روی برآوردی گرفته می‌شود که مرزش معلوم نیست. پیش‌بینی نقد می‌تواند مفید باشد، به شرطی که صریح بگوید برآورد است و از ماندهٔ قطعی جدا بماند.\n\nدر Morvariz صورت‌حساب، پرداخت و مانده کنار همان پرونده می‌مانند و مرز برآورد و ماندهٔ قطعی روی گزارش معلوم است.\n\nاسلایدها را ورق بزن و کارت میز آخر را ذخیره کن.",
+      "hashtags": [
+        "#Morvariz",
+        "#اتاق_پرونده",
+        "#مدیریت_مالی"
+      ],
+      "altText": "کاروسل ده‌اسلایدی «اتاق پرونده»، پروندهٔ ۰۰۷: فاکتور بی‌شاهد. مانده روی یک جدول دستی بود؛ صورت‌حساب در سامانه تاریخ دیگری داشت."
+    },
+    "en": {
+      "text": "At first glance everything looks right: a personal sheet showing a balance and invoices sitting in the system. But the sheet does not match the issued invoice because a partial payment was not recorded there, and the cash forecast has been mixed with the definite balance.\n\nWhen financial events live away from the case, collection follows the wrong number and decisions rest on an estimate with no visible boundary. A cash forecast can help, as long as it says clearly that it is an estimate and stays separate from the definite balance.\n\nIn Morvariz invoices, payments and balances stay with the same case, and the report shows where the estimate ends and the definite balance begins.\n\nSwipe through and save the bench card at the end.",
+      "hashtags": [
+        "#Morvariz",
+        "#CaseRoom",
+        "#FinanceManagement"
+      ],
+      "altText": "Ten-slide Case Room dossier (case CR-007) about finance and invoices; a synthetic demo case told through ten visual exhibits."
+    },
+    "ar": {
+      "text": "للوهلة الأولى يبدو كل شيء صحيحًا: جدول شخصي يعرض الرصيد وفواتير في النظام. لكن رقم الجدول لا يطابق الفاتورة الصادرة، لأن دفعة جزئية لم تُسجَّل عليه، وتوقعات النقد اختلطت بالرصيد النهائي.\n\nعندما تنفصل الوقائع المالية عن الملف، تتبع التحصيل الرقم الخطأ، وتُبنى القرارات على تقدير بلا حدود واضحة. توقعات النقد مفيدة بشرط أن تعلن بوضوح أنها تقدير وأن تبقى منفصلة عن الرصيد النهائي.\n\nفي Morvariz تبقى الفواتير والمدفوعات والأرصدة مع الملف نفسه، ويوضح التقرير أين ينتهي التقدير ويبدأ الرصيد النهائي.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#الإدارة_المالية"
+      ],
+      "altText": "عرض من عشر شرائح لـ«اتاق پرونده» (CR-007) حول المالية والفواتير؛ حالة تجريبية بعشرة شواهد بصرية."
+    },
+    "de": {
+      "text": "Auf den ersten Blick stimmt alles: eine persönliche Tabelle mit einem Saldo und Rechnungen im System. Doch die Tabelle passt nicht zur ausgestellten Rechnung, weil eine Teilzahlung dort nie erfasst wurde und die Liquiditätsprognose mit dem endgültigen Saldo vermischt ist.\n\nWenn Finanzereignisse getrennt von der Fallakte leben, folgt der Zahlungseingang der falschen Zahl und Entscheidungen stehen auf einer Schätzung ohne sichtbare Grenze. Eine Liquiditätsprognose darf helfen, solange sie klar als Schätzung benannt und vom endgültigen Saldo getrennt bleibt.\n\nIn Morvariz bleiben Rechnungen, Zahlungen und Salden an derselben Fallakte, und der Bericht zeigt, wo die Schätzung endet und der endgültige Saldo beginnt.\n\nWisch durch und speichere die Werkbankkarte am Ende.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#Finanzverwaltung"
+      ],
+      "altText": "Zehnteiliges Case-Room-Dossier (CR-007) über Finanzen und Rechnungen; ein synthetischer Demofall mit zehn visuellen Belegen."
+    }
+  },
+  "disclaimers": {
+    "fa": "این کاروسل از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+    "en": "This carousel uses synthetic demo data and contains no real patient information.",
+    "ar": "أُعدّت هذه الشرائح من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+    "de": "Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+  },
+  "createdAt": "2026-12-27T13:45:00.000Z",
+  "updatedAt": "2026-12-27T13:45:00.000Z",
+  "history": [],
+  "approval": null,
+  "payload": null
+}
