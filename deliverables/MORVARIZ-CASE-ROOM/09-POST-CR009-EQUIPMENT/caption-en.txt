@@ -1,0 +1,7 @@
+— 2026-12-28-case-room-009-equipment
+
+The milling machine will not start in the morning. It reports a calibration error and shuts down, leaving production to ask when the machine was last serviced and which orders are waiting for it. The service date is on a label in the room. The affected jobs are listed nowhere on the case records in the queue, so reception has to reconstruct the impact by phone.
+
+When a machine stops, work queued behind it also stops. The stoppage is harder to manage if equipment status, calibration date, dependent jobs, and affected case records cannot be viewed together. Recording the out-of-service status, entering service and calibration dates, and flagging affected case records gives the team a firmer basis to re-plan the day. Morvariz places equipment status and dependent work side by side, with an owner for the return to production. Slide 9 has a bench card for checks before relying on a machine. Pass this to a production lead or senior technician responsible for equipment availability. This is a demonstration case, and the details shown are fictional.
+
+#Morvariz #CaseRoom #DentalLab

@@ -1,0 +1,7 @@
+— 2026-12-29-case-room-015-shift
+
+At 14:55 the day shift leaves. Three cases remain half-finished on the bench, and one of them is waiting for approval. The outgoing technician can only say that a particular job will probably stay until tomorrow. The incoming technician starts with basic questions: which work is urgent, which item awaits approval, who owns the next step for each case, and which deadline applies.
+
+A shift handover needs more than a brief verbal summary. Unfinished work should appear in the shared queue with a precise status, including waiting-for-approval cases, and each case record should name the owner for the next shift along with the next step. Morvariz holds the queue and case statuses in a shared view, so the picture of work in progress remains available after personnel change. The bench card on slide 9 can be completed before a shift ends. Share this case with technicians and shift leads who hand work over during a busy changeover. This is a demonstration case, and the details shown are fictional.
+
+#Morvariz #CaseRoom #LabManagement

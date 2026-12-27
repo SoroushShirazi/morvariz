@@ -1,0 +1,7 @@
+— 2026-12-29-case-room-014-status
+
+The clinic calls to ask where its case has reached. Reception has no current status to read from, so the technician and production must be consulted before an answer can be given. The dentist says the same reply was received the previous day. The difficulty lies in where status is kept. At present it sits in the memory of several people, with no current entry on the case record.
+
+When stage, next step, its owner, and estimated timing are recorded on the case record, reception can answer without interrupting production. The estimate should carry its update date, and changes of stage should remain visible in the history. Morvariz keeps case status and those changes together on the case record, so clinic queries can be answered from shared information. Slide 9 has a bench card for the checks to make before responding to a clinic. Pass this episode to reception staff, or to whoever fields status calls from clinics during the day. This is a demonstration case, and the details shown are fictional.
+
+#Morvariz #CaseRoom #DentalLab

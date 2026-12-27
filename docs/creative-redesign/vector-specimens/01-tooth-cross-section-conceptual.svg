@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="fig1-title fig1-desc">
+  <title id="fig1-title">FIG. 01 — Tooth cross-section, conceptual diagram</title>
+  <desc id="fig1-desc">Conceptual longitudinal section of a molar-like tooth showing three labelled layers: 1 enamel, 2 dentin, 3 pulp chamber and canals, plus 4 gum shown for context only. Educational schematic shape, not to scale and not a clinical claim.</desc>
+  <defs>
+    <pattern id="hatch-dentin-01" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#C7A06B" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+
+  <!-- plate -->
+  <rect x="0" y="0" width="800" height="600" fill="#EFE6D7"/>
+  <rect x="24" y="24" width="752" height="552" fill="#FBF5EA" stroke="#1A1713" stroke-width="4"/>
+
+  <!-- header -->
+  <rect x="48" y="44" width="92" height="30" fill="#1A1713"/>
+  <text x="94" y="65" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" letter-spacing="1" fill="#FBF5EA">FIG. 01</text>
+  <text x="156" y="66" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="21" font-weight="800" letter-spacing="0.5" fill="#1A1713">TOOTH CROSS-SECTION</text>
+  <rect x="600" y="44" width="152" height="30" fill="none" stroke="#E4491F" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="676" y="64" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="12" font-weight="800" letter-spacing="1" fill="#E4491F">CONCEPTUAL</text>
+
+  <!-- centreline axis (behind fills) -->
+  <line x1="340" y1="98" x2="340" y2="506" stroke="#6B6254" stroke-width="1.5" stroke-dasharray="16 5 4 5"/>
+  <text x="350" y="524" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="11" font-style="italic" fill="#6B6254">axis</text>
+
+  <!-- gum context band (behind tooth, truncated ends = cropped context) -->
+  <path d="M92 292 L150 292 C210 285, 275 298, 340 294 C405 290, 470 298, 512 292 L540 292 L540 338 L512 338 C470 344, 405 334, 340 338 C275 342, 210 332, 150 338 L92 338 Z" fill="#D3A28E" stroke="#1A1713" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M104 292 L116 338 M516 292 L528 338" stroke="#1A1713" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- tooth silhouette: dentin fill -->
+  <path d="M240 180 C240 145, 265 128, 300 132 C315 134, 325 124, 340 124 C355 124, 365 134, 380 132 C415 128, 440 145, 440 180 C440 230, 432 260, 418 285 C410 300, 408 315, 412 340 C416 380, 420 420, 414 455 C412 475, 400 482, 390 470 C378 455, 372 420, 368 385 C366 365, 360 352, 340 352 C320 352, 314 365, 312 385 C308 420, 302 455, 290 470 C280 482, 268 475, 266 455 C260 420, 264 380, 268 340 C272 315, 270 300, 262 285 C248 260, 240 230, 240 180 Z" fill="#E7C796" stroke="#1A1713" stroke-width="4" stroke-linejoin="round"/>
+  <!-- dentin hatch overlay (same silhouette, no stroke) -->
+  <path d="M240 180 C240 145, 265 128, 300 132 C315 134, 325 124, 340 124 C355 124, 365 134, 380 132 C415 128, 440 145, 440 180 C440 230, 432 260, 418 285 C410 300, 408 315, 412 340 C416 380, 420 420, 414 455 C412 475, 400 482, 390 470 C378 455, 372 420, 368 385 C366 365, 360 352, 340 352 C320 352, 314 365, 312 385 C308 420, 302 455, 290 470 C280 482, 268 475, 266 455 C260 420, 264 380, 268 340 C272 315, 270 300, 262 285 C248 260, 240 230, 240 180 Z" fill="url(#hatch-dentin-01)" stroke="none"/>
+
+  <!-- enamel band (fill only; outer edge reuses silhouette, inner edge drawn as DEJ line below) -->
+  <path d="M240 182 C240 146, 264 128, 300 132 C316 134, 326 124, 340 124 C354 124, 364 134, 380 132 C416 128, 440 146, 440 182 C440 228, 433 258, 420 282 C412 296, 407 308, 406 322 L274 322 C273 308, 268 296, 260 282 C247 258, 240 228, 240 182 Z" fill="#F7F0E4" stroke="none"/>
+  <!-- dentinoenamel junction (DEJ): the one internal boundary that carries meaning -->
+  <path d="M283 322 C284 302, 282 289, 276 275 C264 252, 258 226, 258 184 C258 158, 275 144, 301 148 C317 150, 327 141, 340 141 C353 141, 363 150, 379 148 C405 144, 422 158, 422 184 C422 226, 416 252, 404 275 C398 289, 396 302, 397 322" fill="none" stroke="#1A1713" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- occlusal fissure hint -->
+  <path d="M329 127 C336 135, 344 135, 351 127" fill="none" stroke="#1A1713" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- pulp: chamber -->
+  <path d="M305 212 C305 196, 319 188, 340 188 C361 188, 375 196, 375 212 C375 236, 368 256, 357 268 L323 268 C312 256, 305 236, 305 212 Z" fill="#DE8B6B" stroke="#1A1713" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- pulp: canals (tapered ribbons, symmetric about x=340) -->
+  <path d="M324 262 C318 305, 308 360, 298 418 C294 440, 290 456, 284 462 C280 454, 281 432, 285 402 C291 352, 300 306, 310 268 C314 260, 320 258, 324 262 Z" fill="#DE8B6B" stroke="#1A1713" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M356 262 C362 305, 372 360, 382 418 C386 440, 390 456, 396 462 C400 454, 399 432, 395 402 C389 352, 380 306, 370 268 C366 260, 360 258, 356 262 Z" fill="#DE8B6B" stroke="#1A1713" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- annotation leaders: dot on target, elbow in clear space, numbered badge -->
+  <g stroke="#1A1713" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M435 205 H511"/>
+    <path d="M399 365 H465 V285 H511"/>
+    <path d="M384 410 H495 V380 H511"/>
+    <path d="M166 314 H150 V259"/>
+  </g>
+  <g fill="#1A1713">
+    <circle cx="431" cy="205" r="3.5"/>
+    <circle cx="395" cy="365" r="3.5"/>
+    <circle cx="380" cy="410" r="3.5"/>
+    <circle cx="170" cy="314" r="3.5"/>
+  </g>
+  <g>
+    <circle cx="525" cy="205" r="14" fill="#1A1713"/>
+    <circle cx="525" cy="285" r="14" fill="#1A1713"/>
+    <circle cx="525" cy="380" r="14" fill="#1A1713"/>
+    <circle cx="150" cy="245" r="14" fill="#1A1713"/>
+    <text x="525" y="211" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#FBF5EA">1</text>
+    <text x="525" y="291" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#FBF5EA">2</text>
+    <text x="525" y="386" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#FBF5EA">3</text>
+    <text x="150" y="251" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#FBF5EA">4</text>
+  </g>
+
+  <!-- legend rule + labels -->
+  <line x1="552" y1="150" x2="552" y2="410" stroke="#B7A98F" stroke-width="2"/>
+  <g font-family="Manrope, Arial, Helvetica, sans-serif">
+    <text x="568" y="200" font-size="17" font-weight="800" letter-spacing="0.5" fill="#1A1713">ENAMEL</text>
+    <text x="568" y="220" font-size="12" fill="#6B6254">outer layer — schematic band</text>
+    <text x="568" y="280" font-size="17" font-weight="800" letter-spacing="0.5" fill="#1A1713">DENTIN</text>
+    <text x="568" y="300" font-size="12" fill="#6B6254">layer beneath enamel (hatched)</text>
+    <text x="568" y="375" font-size="17" font-weight="800" letter-spacing="0.5" fill="#1A1713">PULP</text>
+    <text x="568" y="395" font-size="12" fill="#6B6254">chamber + canals</text>
+    <text x="232" y="200" text-anchor="end" font-size="13" font-weight="800" letter-spacing="0.5" fill="#1A1713">GUM — CONTEXT ONLY</text>
+    <text x="232" y="218" text-anchor="end" font-size="12" fill="#6B6254">cropped band, not anatomy</text>
+  </g>
+
+  <!-- footer -->
+  <text x="48" y="560" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="12" fill="#6B6254">Conceptual educational shape — not to scale, not a clinical claim.</text>
+  <text x="752" y="560" text-anchor="end" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="0.5" fill="#6B6254">MORVARIZ VECTOR PLATE · FIG. 01</text>
+</svg>

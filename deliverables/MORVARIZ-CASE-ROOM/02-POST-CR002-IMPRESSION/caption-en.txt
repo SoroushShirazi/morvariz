@@ -1,0 +1,7 @@
+— 2026-12-28-case-room-002-impression
+
+A scan reaches the laboratory and joins the production queue, but the scan technician can see that one corner of the arch has no coverage. Reception says the dentist is in a hurry. Urgency explains the pressure, without supplying the missing coverage. Starting on a guess may only delay discovery of the gap until fabrication is under way, when bench time has already been spent and the corrected file still has to arrive.
+
+Logging the question early gives the clinic a chance to respond that day. The question belongs on the case record, with a named person responsible for following it up. The case then stays in a waiting status until the reply arrives, and the answer is stored beside the question with the corrected file. Morvariz holds production release until that response is recorded on the case record. Slide 9 has a bench card with those checks. Forward this to scan or reception colleagues where urgent work often starts before questions are raised. This is a demonstration case, and the details shown are fictional.
+
+#Morvariz #CaseRoom #DentalLab

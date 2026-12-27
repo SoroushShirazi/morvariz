@@ -1,0 +1,15 @@
+(`2026-12-27-case-room-002-impression`)
+
+Ein Scan ist eingetroffen und steht in der Produktionsliste. Im Scanraum fällt auf: Eine Ecke des Bogens ist nicht erfasst. Die Annahme meldet, die Praxis habe es eilig. Eile ersetzt eine fehlende Antwort nicht.
+
+Beginnt die Arbeit heute, wird die Lücke erst nach der Fertigung sichtbar: Zeit ist verbraucht, die korrigierte Datei trifft später ein, der Auftrag beginnt von vorn. Wird die Frage vor Arbeitsbeginn in der Fallakte erfasst, kann eine Antwort noch am selben Tag vorliegen.
+
+Der zweite Weg braucht eine feste Gewohnheit: die Frage mit Details an der Fallakte notieren, die Zuständigkeit für die Nachfrage benennen und den Status bis zur Antwort auf „wartend" setzen. Antwort und korrigierte Datei bleiben neben der ursprünglichen Frage.
+
+In Morvariz bleiben Frage und Antwort an derselben Fallakte, damit die Produktion nicht auf Vermutungen startet.
+
+Sehen Sie sich Folie 9 an und bewahren Sie die Werkbankkarte für den nächsten Scan mit Lücke auf.
+
+*Demo-Fall: Personen und Angaben sind frei erfunden. Gezeigt werden keine echten Patienten- oder Klinikdaten.*
+
+#Morvariz #DentalLab #Fallakte

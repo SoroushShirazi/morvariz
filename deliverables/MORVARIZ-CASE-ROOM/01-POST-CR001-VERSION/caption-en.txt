@@ -1,0 +1,7 @@
+— 2026-12-27-case-room-001-version
+
+On Tuesday at 16:42, the clinic calls to check a shade change. The dentist had switched to A2 with a sharper edge, but that decision arrived only as a voice note. The bench technician still has version 1, A1 with a rounder edge, and production is working from version 1 as well. The slip beside the bench shows where the new decision went: it was not entered on the case record.
+
+Rework can follow from that gap. An appointment moves, bench time is spent twice, and confidence between clinic and laboratory weakens. A change needs a place on the case record, with the approver named and the earlier version retained for reference. Morvariz records changes on the case record itself, so reception, the bench, and production see the same decision. Slide 9 has a bench card for the checks to make before work starts. If your team keeps versions in chat threads, pass this case to the person who usually tracks them down. This is a demonstration case, and the details shown are fictional.
+
+#Morvariz #CaseRoom #DentalLab

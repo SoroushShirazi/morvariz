@@ -1,0 +1,13 @@
+(`2026-12-29-case-room-015-shift`)
+
+Um 14:55 endet die Tagesschicht. Drei Fälle liegen halbfertig, einer wartet auf eine Freigabe. Von der Werkbank heißt es nur: „Der bleibt wohl für morgen." Die Nachtschicht startet mit drei Fragezeichen und weiß nicht, welcher Auftrag eilig ist.
+
+Schichtübergabe bedeutet, unfertige Arbeit zu übergeben – nicht, sich zu verabschieden. Fehlen Warteschlangenstatus, nächste Zuständigkeit und nächster Schritt je Fall, verschwinden Aufträge beim Personalwechsel, und eine Freigabe wartet zu lange.
+
+In Morvariz sind Warteschlange und Fallstatus gemeinsam sichtbar. Die Schicht wechselt, das Bild der Arbeit bleibt.
+
+Gehen Sie die Punkte auf Folie 9 vor dem nächsten Schichtwechsel durch und lassen Sie die Karte am Arbeitsplatz ausliegen.
+
+*Demo-Fall: Personen und Angaben sind frei erfunden. Gezeigt werden keine echten Patienten- oder Klinikdaten.*
+
+#Morvariz #DentalLab #Produktionsleitung

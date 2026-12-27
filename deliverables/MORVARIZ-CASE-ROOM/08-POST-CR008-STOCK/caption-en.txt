@@ -1,0 +1,7 @@
+— 2026-12-28-case-room-008-stock
+
+An urgent case is on the bench, and the technician needs a zirconia block. One block is on the shelf, although stores explains that it was set aside for another job. The case record does not show which job holds that reservation, which lot the block belongs to, or how long the reservation will stand. Two jobs can end up competing for one item, or a second block may be opened without a good reason.
+
+Shelf stock tells only part of the story. The lot should be recorded at receipt, the reservation should be attached to the case it serves, and the eventual issue should carry the responsible person and time. Those links distinguish material present on the shelf from material available for release. Morvariz keeps stock, reservation, consumption, and lot connected to the relevant case record. The bench card on slide 9 lists the checks to make before taking an item from the shelf. Give this case to stores and production colleagues handling requests. This is a demonstration case, and the details shown are fictional.
+
+#Morvariz #CaseRoom #InventoryTracking

@@ -1,0 +1,13 @@
+(`2026-12-29-case-room-012-count`)
+
+Zum Monatsende wird Bestand gezählt, und die Zahlen passen zum System. Dann fragt die Leitung, warum ein Los früher leer war – eine Antwort gibt es nicht. Der tägliche Materialverbrauch war nicht an einen Fall gekoppelt und blieb im Gedächtnis der Technikerinnen und Techniker.
+
+Eine Bestandsabweichung bedeutet nicht gleich einen Verlust; häufig steckt nicht erfasster Verbrauch dahinter. Ohne Rückverfolgung vom Los zur Fallakte sehen Sie weder die tatsächlichen Auftragskosten noch, ob ein zusätzlicher Einkauf nötig war.
+
+In Morvariz bilden Eingang, Reservierung, Verbrauch und Los eine nachvollziehbare Kette. Die Inventur prüft diese Kette, statt nur Endzahlen zu vergleichen.
+
+Bewahren Sie die Werkbankkarte auf Folie 9 bis zur nächsten Inventur auf – und prüfen Sie vorher die noch offenen Verbrauchsbuchungen.
+
+*Demo-Fall: Personen und Angaben sind frei erfunden. Gezeigt werden keine echten Patienten- oder Klinikdaten.*
+
+#Morvariz #DentalLab #Materialverfolgung

@@ -1,0 +1,7 @@
+— 2026-12-28-case-room-007-invoice
+
+A personal spreadsheet shows a balance, and issued invoices are held in the system, so the accounts look orderly. The figures do not agree, however. A partial payment appears in one place and not in the other, while a cash forecast has been placed alongside the confirmed balance. Collection activity may then follow the wrong figure, and decisions can rest on an estimate whose boundary is unclear.
+
+A forecast can still be useful when its status is clear. The report should label it as an estimate and keep it separate from the definite balance. Amounts should trace back to issued invoices, with partial payments entered against those invoices. Morvariz keeps invoices, payments, and balances with the case record, and its report shows where the estimate ends. Slide 9 provides a bench card for the checks to make before a financial report is shared. Forward this to whoever prepares accounts or follows up outstanding payments, particularly where forecasts and confirmed balances share a column. This is a demonstration case, and the details shown are fictional.
+
+#Morvariz #CaseRoom #FinanceManagement

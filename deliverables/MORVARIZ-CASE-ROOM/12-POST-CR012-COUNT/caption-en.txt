@@ -1,0 +1,7 @@
+— 2026-12-29-case-room-012-count
+
+At month end, the physical stock count agrees with the system. Management then asks why one lot ran out earlier than another, and staff cannot give a grounded answer. Daily issues were not linked to cases, so usage stays in technicians’ memory. The count confirms quantities, while leaving the pattern of consumption unexplained.
+
+A stock difference does not necessarily mean material has been lost. Often it reflects use that was drawn from stores without being attached to a case record. Recording each lot at receipt, reserving material for a named case, and entering consumption with its owner and time would give the count a history. Job costs can then reflect material actually used, and further purchases can be judged against recorded demand. Morvariz treats receipt, reservation, consumption, and lot as a single traceable sequence, with the count checking that sequence. Slide 9 holds a bench card for closing the count. Send this episode to stores and finance colleagues who investigate stock differences. This is a demonstration case, and the details shown are fictional.
+
+#Morvariz #CaseRoom #InventoryTracking

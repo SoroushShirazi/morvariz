@@ -1,0 +1,7 @@
+— 2026-12-29-case-room-016-signature
+
+An old signature sits at the foot of a case sheet, without a printed name or date. A change later appears on the work, and several colleagues recall thinking that approval had been given. The signature cannot resolve the question because it is not linked to a version or a time. Responsibility for the decision is therefore hard to establish.
+
+Approval should record the approver beside the specific version approved, with the date and time entered at that point. A later alteration should receive a fresh approval tied to its own version. Morvariz keeps that chain on the case record, so the history can show what was approved and by whom. Production can then pause a new change until its approval is entered. Slide 9 provides a bench card for checking an approval before relying on it. Send this episode to a manager or quality lead who oversees sign-off. This is a demonstration case, and the details shown are fictional.
+
+#Morvariz #CaseRoom #DentalLab

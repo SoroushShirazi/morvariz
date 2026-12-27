@@ -1,0 +1,7 @@
+— 2026-12-28-case-room-011-rework
+
+Three similar jobs are remade in succession. Management asks why the work was repeated, and finance asks where the extra cost was recorded. The slips offer little: one mentions a change, another refers to an incomplete file, and the third gives no reason. Extra bench time and material used during the remakes sit outside the formal record.
+
+Rework that lacks a record still consumes hours and stock. It also hides which mistake carries the greater cost, so the same cause may recur. Each remake needs a defined cause, the additional time assigned to its stage, the material consumed, and the person who authorised the repeat. A repeated cause can then support a corrective action directed at the source. Morvariz logs rework on the case record in that form, making the true job cost visible in reports. The bench card on slide 9 covers what to enter when work is remade. Pass this case to a production manager and the colleague responsible for job costing. This is a demonstration case, and the details shown are fictional.
+
+#Morvariz #CaseRoom #LabManagement

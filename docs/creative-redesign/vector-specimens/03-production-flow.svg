@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="fig3-title fig3-desc">
+  <title id="fig3-title">FIG. 03 — Laboratory production flow diagram</title>
+  <desc id="fig3-desc">Schematic five-stage production flow: 1 intake, 2 scan, 3 design, 4 fabrication, 5 finish and QC, then dispatch. Letter annotations A to D flag an input gate, a scan-coverage check, a design version lock, and a QC loop that re-enters at design. Sequence only, no timings implied.</desc>
+
+  <!-- plate -->
+  <rect x="0" y="0" width="800" height="600" fill="#EFE6D7"/>
+  <rect x="24" y="24" width="752" height="552" fill="#FBF5EA" stroke="#1A1713" stroke-width="4"/>
+
+  <!-- header -->
+  <rect x="48" y="44" width="92" height="30" fill="#1A1713"/>
+  <text x="94" y="65" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" letter-spacing="1" fill="#FBF5EA">FIG. 03</text>
+  <text x="156" y="66" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="21" font-weight="800" letter-spacing="0.5" fill="#1A1713">PRODUCTION FLOW</text>
+  <rect x="600" y="44" width="152" height="30" fill="none" stroke="#E4491F" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="676" y="64" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="12" font-weight="800" letter-spacing="1" fill="#E4491F">SCHEMATIC</text>
+
+  <!-- stage boxes (5 x 108 wide, centres 124 / 246 / 368 / 490 / 612) -->
+  <g fill="#F7F0E4" stroke="#1A1713" stroke-width="4">
+    <rect x="70" y="168" width="108" height="134"/>
+    <rect x="192" y="168" width="108" height="134"/>
+    <rect x="314" y="168" width="108" height="134"/>
+    <rect x="436" y="168" width="108" height="134"/>
+    <rect x="558" y="168" width="108" height="134"/>
+  </g>
+
+  <!-- stage icons, stroke 2.5 -->
+  <!-- 1 intake: clipboard -->
+  <g fill="none" stroke="#1A1713" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="108" y="198" width="32" height="44"/>
+    <rect x="116" y="192" width="16" height="10" fill="#F7F0E4"/>
+    <path d="M115 216 L133 216 M115 228 L127 228" stroke="#6B6254" stroke-width="1.5"/>
+  </g>
+  <!-- 2 scan: arch + corner brackets -->
+  <g fill="none" stroke="#1A1713" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M224 242 C224 208, 232 198, 246 198 C260 198, 268 208, 268 242"/>
+    <path d="M217 204 L217 192 L229 192 M275 204 L275 192 L263 192" stroke-width="2.5"/>
+    <path d="M234 242 C234 218, 238 210, 246 210 C254 210, 258 218, 258 242" stroke="#6B6254" stroke-width="1.5"/>
+  </g>
+  <!-- 3 design: crown outline + pencil diagonal -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M354 232 L354 214 L360 202 C362 196, 370 194, 372 200 C374 194, 382 196, 384 202 L390 214 L390 232 Z" stroke="#1A1713" stroke-width="2.5"/>
+    <path d="M392 230 L402 210" stroke="#E4491F" stroke-width="2.5"/>
+    <path d="M392 230 L388 237 L396 234" stroke="#E4491F" stroke-width="2.5"/>
+  </g>
+  <!-- 4 fabrication: machine housing with dome inside -->
+  <g fill="none" stroke="#1A1713" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="466" y="204" width="48" height="34"/>
+    <path d="M480 238 L480 222 C480 214, 488 210, 490 210 C492 210, 500 214, 500 222 L500 238"/>
+    <path d="M462 244 L518 244"/>
+    <circle cx="506" cy="212" r="4" stroke-width="2"/>
+  </g>
+  <!-- 5 finish / QC: circled check, ember = the one focal accent -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="612" cy="220" r="22" stroke="#1A1713" stroke-width="2.5"/>
+    <path d="M601 220 L609 228 L624 210" stroke="#E4491F" stroke-width="2.5"/>
+  </g>
+
+  <!-- stage titles + subs -->
+  <g text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif">
+    <text x="124" y="270" font-size="15" font-weight="800" letter-spacing="0.5" fill="#1A1713">INTAKE</text>
+    <text x="124" y="288" font-size="11" fill="#6B6254">case file opened</text>
+    <text x="246" y="270" font-size="15" font-weight="800" letter-spacing="0.5" fill="#1A1713">SCAN</text>
+    <text x="246" y="288" font-size="11" fill="#6B6254">geometry captured</text>
+    <text x="368" y="270" font-size="15" font-weight="800" letter-spacing="0.5" fill="#1A1713">DESIGN</text>
+    <text x="368" y="288" font-size="11" fill="#6B6254">design prepared</text>
+    <text x="490" y="270" font-size="13" font-weight="800" letter-spacing="0.5" fill="#1A1713">FABRICATION</text>
+    <text x="490" y="288" font-size="11" fill="#6B6254">make to design</text>
+    <text x="612" y="270" font-size="15" font-weight="800" letter-spacing="0.5" fill="#1A1713">FINISH + QC</text>
+    <text x="612" y="288" font-size="11" fill="#6B6254">hold or release</text>
+  </g>
+
+  <!-- flow arrows between boxes + into dispatch -->
+  <g stroke="#1A1713" stroke-width="2.5" stroke-linecap="round">
+    <path d="M178 235 L190 235 M300 235 L312 235 M422 235 L434 235 M544 235 L556 235 M666 235 L678 235" fill="none"/>
+  </g>
+  <g fill="#1A1713">
+    <polygon points="192,235 183,230 183,240"/>
+    <polygon points="314,235 305,230 305,240"/>
+    <polygon points="436,235 427,230 427,240"/>
+    <polygon points="558,235 549,230 549,240"/>
+    <polygon points="682,235 673,230 673,240"/>
+  </g>
+  <rect x="684" y="214" width="68" height="42" rx="21" fill="#1A1713"/>
+  <text x="718" y="240" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="11" font-weight="800" letter-spacing="0.5" fill="#FBF5EA">DISPATCH</text>
+
+  <!-- stage number badges (solid ink, top-centre on border) -->
+  <g>
+    <circle cx="124" cy="168" r="15" fill="#1A1713"/>
+    <circle cx="246" cy="168" r="15" fill="#1A1713"/>
+    <circle cx="368" cy="168" r="15" fill="#1A1713"/>
+    <circle cx="490" cy="168" r="15" fill="#1A1713"/>
+    <circle cx="612" cy="168" r="15" fill="#1A1713"/>
+    <text x="124" y="174" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#FBF5EA">1</text>
+    <text x="246" y="174" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#FBF5EA">2</text>
+    <text x="368" y="174" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#FBF5EA">3</text>
+    <text x="490" y="174" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#FBF5EA">4</text>
+    <text x="612" y="174" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#FBF5EA">5</text>
+  </g>
+
+  <!-- letter annotation badges on box corners (ember outline = notes, ink solid = sequence) -->
+  <g>
+    <circle cx="70" cy="168" r="12" fill="#FBF5EA" stroke="#E4491F" stroke-width="2.5"/>
+    <circle cx="192" cy="168" r="12" fill="#FBF5EA" stroke="#E4491F" stroke-width="2.5"/>
+    <circle cx="314" cy="168" r="12" fill="#FBF5EA" stroke="#E4491F" stroke-width="2.5"/>
+    <text x="70" y="173" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="13" font-weight="800" fill="#E4491F">A</text>
+    <text x="192" y="173" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="13" font-weight="800" fill="#E4491F">B</text>
+    <text x="314" y="173" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="13" font-weight="800" fill="#E4491F">C</text>
+  </g>
+
+  <!-- QC loop-back: box 5 bottom down, back under fabrication, up into Design. Badge D interrupts the line. -->
+  <path d="M612 302 L612 395 L502 395 M478 395 L368 395 L368 318" fill="none" stroke="#E4491F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="368,307 360,318 376,318" fill="#E4491F"/>
+  <circle cx="612" cy="302" r="3.5" fill="#E4491F"/>
+  <circle cx="490" cy="395" r="12" fill="#FBF5EA" stroke="#E4491F" stroke-width="2.5"/>
+  <text x="490" y="400" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="13" font-weight="800" fill="#E4491F">D</text>
+  <text x="490" y="380" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="13" font-weight="800" letter-spacing="0.5" fill="#E4491F">QC FAIL — LOOP TO DESIGN</text>
+
+  <!-- sequence axis: order only, explicitly not time -->
+  <g stroke="#6B6254" stroke-width="2" stroke-linecap="round">
+    <path d="M70 430 L742 430" fill="none"/>
+    <path d="M124 430 L124 438 M246 430 L246 438 M368 430 L368 438 M490 430 L490 438 M612 430 L612 438 M718 430 L718 438" stroke-width="2"/>
+  </g>
+  <polygon points="752,430 742,425 742,435" fill="#6B6254"/>
+  <text x="70" y="456" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="12" font-weight="800" letter-spacing="0.5" fill="#6B6254">SEQUENCE AXIS — ORDER ONLY · NOT TIME · NOT TO SCALE</text>
+
+  <!-- annotation notes, keyed by letter badges on the diagram -->
+  <g font-family="Manrope, Arial, Helvetica, sans-serif" font-size="12" fill="#1A1713">
+    <circle cx="60" cy="486" r="11" fill="#FBF5EA" stroke="#E4491F" stroke-width="2.5"/>
+    <text x="60" y="490" text-anchor="middle" font-size="12" font-weight="800" fill="#E4491F">A</text>
+    <text x="80" y="490"><tspan font-weight="800">Input gate:</tspan> query missing fields — never guess.</text>
+    <circle cx="432" cy="486" r="11" fill="#FBF5EA" stroke="#E4491F" stroke-width="2.5"/>
+    <text x="432" y="490" text-anchor="middle" font-size="12" font-weight="800" fill="#E4491F">B</text>
+    <text x="452" y="490"><tspan font-weight="800">Coverage:</tspan> rescan incomplete geometry first.</text>
+    <circle cx="60" cy="520" r="11" fill="#FBF5EA" stroke="#E4491F" stroke-width="2.5"/>
+    <text x="60" y="524" text-anchor="middle" font-size="12" font-weight="800" fill="#E4491F">C</text>
+    <text x="80" y="524"><tspan font-weight="800">Version lock:</tspan> fabricate only the locked version.</text>
+    <circle cx="432" cy="520" r="11" fill="#FBF5EA" stroke="#E4491F" stroke-width="2.5"/>
+    <text x="432" y="524" text-anchor="middle" font-size="12" font-weight="800" fill="#E4491F">D</text>
+    <text x="452" y="524"><tspan font-weight="800">QC fail:</tspan> re-enter at Design, then re-release.</text>
+  </g>
+
+  <!-- footer -->
+  <text x="48" y="560" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="12" fill="#6B6254">Schematic sequence with generic stage names — adapt verbs to the case type.</text>
+  <text x="752" y="560" text-anchor="end" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="0.5" fill="#6B6254">MORVARIZ VECTOR PLATE · FIG. 03</text>
+</svg>

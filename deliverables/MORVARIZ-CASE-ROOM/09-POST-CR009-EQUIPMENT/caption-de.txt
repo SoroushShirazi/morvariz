@@ -1,0 +1,13 @@
+(`2026-12-28-case-room-009-equipment`)
+
+Die Fräsmaschine startet morgens nicht. Sie meldet einen Kalibrierfehler und schaltet ab. In der Produktion wird nach der letzten Wartung gefragt und danach, welche Aufträge auf diese Maschine warten. Das Wartungsdatum klebt auf einem Etikett im Raum, die abhängigen Aufträge stehen nur im Kopf der Annahme.
+
+Fällt eine Maschine aus, steht eine ganze Warteschlange still. Sind Gerätestatus, Kalibrierdatum und abhängige Aufträge nicht gemeinsam sichtbar, wird aus dem Ausfall eine Telefonkrise.
+
+In Morvariz sind Gerätestatus und abhängige Arbeitsplätze gemeinsam sichtbar. So ist erkennbar, was stillsteht und wer die Rückkehr in die Produktion verantwortet.
+
+Werfen Sie einen Blick auf die Werkbankkarte auf Folie 9, bevor Sie sich auf eine Maschine verlassen, zu der der Wartungsstand unklar ist.
+
+*Demo-Fall: Personen und Angaben sind frei erfunden. Gezeigt werden keine echten Patienten- oder Klinikdaten.*
+
+#Morvariz #DentalLab #Gerätewartung

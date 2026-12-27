@@ -1,0 +1,7 @@
+— 2026-12-28-case-room-006-delivery
+
+The clinic says a parcel has not arrived. The laboratory says the parcel was sent out. Both accounts may be accurate, because the case record holds only the short note that the work was dispatched. Shipping method, tracking reference, recipient name, and arrival time were left unrecorded, so reception has little evidence to offer when the clinic queries the delivery.
+
+Dispatch works better as a visible sequence. A shipment progresses from draft to ready, then to in transit and delivered, with returned or failed attempts entered on the same cycle. Each stage carries an owner and a time, making it easier to locate where a route broke down. Morvariz keeps dispatch and delivery on the same case record as the production work, so follow-up can start from recorded stages. Before a parcel is handed to a courier, the entries on the slide 9 bench card can be completed. Send this to reception or stores staff who answer clinic questions about missing parcels. This is a demonstration case, and the details shown are fictional.
+
+#Morvariz #CaseRoom #DeliveryTracking

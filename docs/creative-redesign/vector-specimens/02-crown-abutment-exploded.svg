@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="fig2-title fig2-desc">
+  <title id="fig2-title">FIG. 02 — Crown and abutment exploded technical diagram</title>
+  <desc id="fig2-desc">Exploded vertical assembly along a centreline: 1 crown, 2 abutment with screw-access channel, 3 abutment screw, 4 implant fixture with simplified thread form. Dashed inset shows the assembled stack schematically. Geometry is conceptual, gaps exaggerated, not manufacturing dimensions.</desc>
+
+  <!-- plate -->
+  <rect x="0" y="0" width="800" height="600" fill="#EFE6D7"/>
+  <rect x="24" y="24" width="752" height="552" fill="#FBF5EA" stroke="#1A1713" stroke-width="4"/>
+
+  <!-- header -->
+  <rect x="48" y="44" width="92" height="30" fill="#1A1713"/>
+  <text x="94" y="65" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" letter-spacing="1" fill="#FBF5EA">FIG. 02</text>
+  <text x="156" y="66" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="21" font-weight="800" letter-spacing="0.5" fill="#1A1713">CROWN / ABUTMENT — EXPLODED</text>
+  <rect x="600" y="44" width="152" height="30" fill="none" stroke="#E4491F" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="676" y="64" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="12" font-weight="800" letter-spacing="1" fill="#E4491F">CONCEPTUAL</text>
+
+  <!-- centreline -->
+  <line x1="400" y1="86" x2="400" y2="542" stroke="#6B6254" stroke-width="1.5" stroke-dasharray="16 5 4 5"/>
+
+  <!-- alignment guides: only inside a gap tall enough to read (>=24u), at abutment-top width -->
+  <g stroke="#6B6254" stroke-width="1.5" stroke-dasharray="6 4">
+    <line x1="348" y1="206" x2="348" y2="230"/>
+    <line x1="452" y1="206" x2="452" y2="230"/>
+  </g>
+
+  <!-- 1 crown: ceramic shell, concave underside -->
+  <path d="M318 198 L318 148 C318 114, 352 98, 400 98 C448 98, 482 114, 482 148 L482 198 C460 184, 430 178, 400 178 C370 178, 340 184, 318 198 Z" fill="#F2EDE3" stroke="#1A1713" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M340 192 C365 178, 435 178, 460 192" fill="none" stroke="#1A1713" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- 2 abutment: stepped frustum with top screw-access channel -->
+  <path d="M348 238 L452 238 L468 312 L452 312 L452 328 L348 328 L348 312 L332 312 Z" fill="#B9C4C2" stroke="#1A1713" stroke-width="4" stroke-linejoin="bevel"/>
+  <path d="M386 238 L414 238 L408 282 L392 282 Z" fill="#5F716E" stroke="#1A1713" stroke-width="2.5" stroke-linejoin="bevel"/>
+  <path d="M352 272 L448 272 M356 296 L444 296" stroke="#1A1713" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- 3 abutment screw: head + tapered shaft, thread ticks simplified -->
+  <path d="M378 352 L422 352 L418 372 L382 372 Z" fill="#778A87" stroke="#1A1713" stroke-width="4" stroke-linejoin="bevel"/>
+  <ellipse cx="400" cy="352" rx="8" ry="3" fill="#1A1713"/>
+  <path d="M386 372 L414 372 L410 412 C408 420, 392 420, 390 412 Z" fill="#B9C4C2" stroke="#1A1713" stroke-width="2.5" stroke-linejoin="bevel"/>
+  <path d="M389 384 L411 389 M390 396 L410 401 M391 408 L409 413" stroke="#1A1713" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- 4 implant fixture: platform collar + tapered body, chevron thread hints -->
+  <rect x="358" y="442" width="84" height="16" fill="#B9C4C2" stroke="#1A1713" stroke-width="4"/>
+  <path d="M366 458 L434 458 L428 505 C424 522, 376 522, 372 505 Z" fill="#B9C4C2" stroke="#1A1713" stroke-width="4" stroke-linejoin="bevel"/>
+  <path d="M372 470 L400 478 L428 470 M376 485 L400 492 L424 485 M380 501 L400 508 L420 501" fill="none" stroke="#1A1713" stroke-width="2.5" stroke-linejoin="bevel"/>
+
+  <!-- annotation leaders -->
+  <g stroke="#1A1713" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M486 150 H544"/>
+    <path d="M328 275 H256"/>
+    <path d="M424 362 H500 V375 H534"/>
+    <path d="M434 505 H500 V490 H544"/>
+    <path d="M344 234 H280 V170 H206"/>
+    <path d="M418 262 H500 V225 H572"/>
+  </g>
+  <g fill="#1A1713">
+    <circle cx="482" cy="150" r="3.5"/>
+    <circle cx="332" cy="275" r="3.5"/>
+    <circle cx="422" cy="362" r="3.5"/>
+    <circle cx="430" cy="505" r="3.5"/>
+    <circle cx="348" cy="238" r="3.5"/>
+    <circle cx="414" cy="262" r="3.5"/>
+  </g>
+
+  <!-- numbered badges -->
+  <g>
+    <circle cx="558" cy="150" r="14" fill="#1A1713"/>
+    <circle cx="242" cy="275" r="14" fill="#1A1713"/>
+    <circle cx="548" cy="375" r="14" fill="#1A1713"/>
+    <circle cx="558" cy="490" r="14" fill="#1A1713"/>
+    <text x="558" y="156" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#FBF5EA">1</text>
+    <text x="242" y="281" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#FBF5EA">2</text>
+    <text x="548" y="381" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#FBF5EA">3</text>
+    <text x="558" y="496" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#FBF5EA">4</text>
+  </g>
+
+  <!-- component labels -->
+  <g font-family="Manrope, Arial, Helvetica, sans-serif">
+    <text x="582" y="146" font-size="17" font-weight="800" letter-spacing="0.5" fill="#1A1713">CROWN</text>
+    <text x="582" y="164" font-size="12" fill="#6B6254">ceramic shell</text>
+    <text x="218" y="271" text-anchor="end" font-size="17" font-weight="800" letter-spacing="0.5" fill="#1A1713">ABUTMENT</text>
+    <text x="218" y="289" text-anchor="end" font-size="12" fill="#6B6254">with top channel</text>
+    <text x="572" y="368" font-size="17" font-weight="800" letter-spacing="0.5" fill="#1A1713">ABUTMENT</text>
+    <text x="572" y="386" font-size="17" font-weight="800" letter-spacing="0.5" fill="#1A1713">SCREW</text>
+    <text x="572" y="404" font-size="12" fill="#6B6254">separate piece — exploded</text>
+    <text x="582" y="486" font-size="17" font-weight="800" letter-spacing="0.5" fill="#1A1713">IMPLANT</text>
+    <text x="582" y="504" font-size="17" font-weight="800" letter-spacing="0.5" fill="#1A1713">FIXTURE</text>
+    <text x="582" y="522" font-size="12" fill="#6B6254">thread form simplified</text>
+  </g>
+
+  <!-- letter annotations A / B -->
+  <g font-family="Manrope, Arial, Helvetica, sans-serif">
+    <circle cx="90" cy="170" r="12" fill="#FBF5EA" stroke="#E4491F" stroke-width="2.5"/>
+    <text x="90" y="175" text-anchor="middle" font-size="13" font-weight="800" fill="#E4491F">A</text>
+    <text x="110" y="166" font-size="13" font-weight="800" letter-spacing="0.5" fill="#1A1713">SEATING INTERFACE</text>
+    <text x="110" y="184" font-size="12" fill="#6B6254">components meet on the axis</text>
+    <circle cx="588" cy="225" r="12" fill="#FBF5EA" stroke="#E4491F" stroke-width="2.5"/>
+    <text x="588" y="230" text-anchor="middle" font-size="13" font-weight="800" fill="#E4491F">B</text>
+    <text x="608" y="216" font-size="13" font-weight="800" letter-spacing="0.5" fill="#1A1713">SCREW-ACCESS</text>
+    <text x="608" y="234" font-size="13" font-weight="800" letter-spacing="0.5" fill="#1A1713">CHANNEL</text>
+    <text x="608" y="252" font-size="12" fill="#6B6254">at abutment top</text>
+  </g>
+
+  <!-- dimension: overall exploded extent on the far right (45-degree ticks, no arrowheads) -->
+  <g stroke="#1A1713" stroke-width="2">
+    <line x1="490" y1="98" x2="745" y2="98" stroke="#6B6254" stroke-width="1.5"/>
+    <line x1="490" y1="532" x2="745" y2="532" stroke="#6B6254" stroke-width="1.5"/>
+    <line x1="745" y1="98" x2="745" y2="532"/>
+    <path d="M739 104 L751 92 M739 538 L751 526" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <text x="764" y="315" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="12" font-weight="800" letter-spacing="1" fill="#1A1713" transform="rotate(-90 764 315)">EXPLODED EXTENT</text>
+
+  <!-- inset: assembled stack, dashed reference only (no labels, no numbers) -->
+  <g>
+    <rect x="48" y="382" width="176" height="148" fill="#EFE6D7" stroke="#1A1713" stroke-width="2.5"/>
+    <text x="136" y="404" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="10" font-weight="800" fill="#1A1713">ASSEMBLED — SCHEMATIC</text>
+    <g fill="none" stroke="#6B6254" stroke-width="2.5" stroke-dasharray="5 4" stroke-linejoin="round">
+      <path d="M104 452 L104 432 C104 418, 118 412, 136 412 C154 412, 168 418, 168 432 L168 452 C158 445, 147 442, 136 442 C125 442, 114 445, 104 452 Z"/>
+      <path d="M118 452 L154 452 L160 478 L112 478 Z"/>
+      <path d="M120 486 L152 486 L148 512 C146 520, 126 520, 124 512 Z"/>
+    </g>
+    <line x1="136" y1="478" x2="152" y2="478" stroke="#6B6254" stroke-width="2.5"/>
+  </g>
+
+  <!-- footer -->
+  <text x="48" y="560" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="12" fill="#6B6254">Exploded along centreline · gaps exaggerated · not manufacturing dims.</text>
+  <text x="752" y="560" text-anchor="end" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="0.5" fill="#6B6254">MORVARIZ VECTOR PLATE · FIG. 02</text>
+</svg>

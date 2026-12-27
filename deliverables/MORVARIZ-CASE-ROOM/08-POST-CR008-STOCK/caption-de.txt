@@ -1,0 +1,13 @@
+(`2026-12-28-case-room-008-stock`)
+
+Ein Eilauftrag liegt auf dem Tisch, und am Arbeitsplatz wird ein Zirkonblock gesucht. Im Regal liegt einer, aber das Lager meldet: Er ist für einen anderen Auftrag reserviert. Weder Fall noch Los noch Frist stehen dazu irgendwo.
+
+Ist Bestand nur das, was das Auge im Regal sieht, streiten zwei Aufträge um einen Artikel. Entweder wartet der Eilauftrag, oder ein zweiter Block wird ohne Grund geöffnet – und Losverfolgung wie Kosten werden schwieriger.
+
+Ein Artikel braucht einen Bezug zum Fall: Losnummer beim Eingang erfassen, Reservierung an der Fallakte vermerken und die Entnahme mit verantwortlicher Person und Uhrzeit buchen. In Morvariz bleiben Bestand, Reservierung und Verbrauch mit Fall und Los verbunden.
+
+Damit endet der erste Band des Case Room. Merken Sie sich die Werkbankkarte auf Folie 9 für den nächsten Engpass im Materialregal.
+
+*Demo-Fall: Personen und Angaben sind frei erfunden. Gezeigt werden keine echten Patienten- oder Klinikdaten.*
+
+#Morvariz #DentalLab #Materialverfolgung

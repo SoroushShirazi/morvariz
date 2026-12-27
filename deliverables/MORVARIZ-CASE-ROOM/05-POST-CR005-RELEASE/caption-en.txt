@@ -1,0 +1,7 @@
+— 2026-12-28-case-room-005-release
+
+The case reaches release with seven of eight checks recorded. One production nonconformance is still open, and someone suggests clearing the warning so the screen looks complete. The technical lead asks for the reason to be written down, plus the name of the person making the decision. Hiding the warning would tidy the display, while the underlying issue would move into the next stage with less traceability.
+
+Release with a warning can be recorded openly. The warning stays attached to the decision, the reason is entered on the case record, and the decision maker is named. If a corrective action is required, its owner should be recorded, so the open point remains visible after dispatch. Morvariz bases release readiness on the facts held on the case record and keeps the warning beside the decision for later review. The slide 9 bench card suits evenings when delivery pressure is high. Pass this to a quality lead or technical manager releasing work under time pressure. This is a demonstration case, and the details shown are fictional.
+
+#Morvariz #CaseRoom #QualityControl

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Morvariz Specimen 07-B — Crown &amp; Abutment Still Life (Illustrative)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1350px;overflow:hidden;background:#EFE5D4;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  body[data-bg="dark"]{background:#07121E}
+  html[data-bg="alpha"],body[data-bg="alpha"]{background:transparent}
+  #scene{position:absolute;inset:0;width:1080px;height:1350px;display:block}
+  .plate{position:absolute;inset:0;pointer-events:none;color:#10151A}
+  body[data-bg="dark"] .plate{color:#EFE5D4}
+  .plate .row{position:absolute;left:52px;right:52px;display:flex;justify-content:space-between;align-items:baseline}
+  .plate .top{top:40px}
+  .plate .bottom{bottom:40px}
+  .plate .code{font-size:17px;font-weight:700;letter-spacing:.16em}
+  .plate .flag{font-size:17px;font-weight:700;letter-spacing:.16em;border:2px solid currentColor;padding:6px 12px 4px}
+  .plate .note{font-size:16px;letter-spacing:.08em;opacity:.72}
+  .plate .concept{font-size:17px;font-weight:700;letter-spacing:.16em}
+  /* Paper specimen-tag chips keep labels readable over plinth/backgrounds. */
+  .plate .code,.plate .note,.plate .concept{background:rgba(239,229,212,.88);padding:6px 10px 4px;color:#10151A}
+  .plate .note{opacity:1}
+  body[data-bg="alpha"] .plate .flag{background:rgba(239,229,212,.88);padding:6px 10px 4px;color:#10151A}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"../../../frontend/node_modules/three/build/three.module.js",
+  "three/addons/":"../../../frontend/node_modules/three/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div class="plate">
+  <div class="row top"><span class="code">MORVARIZ · SPECIMEN 07-B</span><span class="flag">ILLUSTRATIVE</span></div>
+  <div class="row bottom"><span class="note">Procedural Three.js study — not to scale</span><span class="concept">CONCEPTUAL</span></div>
+</div>
+<script type="module" src="./crown-still-life-scene.mjs"></script>
+</body>
+</html>

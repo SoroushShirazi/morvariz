@@ -1,0 +1,13 @@
+(`2026-12-28-case-room-007-invoice`)
+
+Auf den ersten Blick passt alles: eine persönliche Tabelle mit einem Saldo und Rechnungen im System. Doch die Tabelle weicht von der ausgestellten Rechnung ab, weil eine Teilzahlung dort nicht erfasst war und die Liquiditätsplanung mit dem endgültigen Saldo vermischt wird.
+
+Leben Finanzvorgänge getrennt von der Fallakte, folgt der Zahlungseingang einer falschen Zahl, und Entscheidungen beruhen auf einer Schätzung ohne erkennbare Grenze. Eine Liquiditätsplanung darf unterstützen, solange sie klar als Schätzung gekennzeichnet bleibt und vom endgültigen Saldo getrennt ist.
+
+In Morvariz bleiben Rechnungen, Zahlungen und Salden an derselben Fallakte. Der Bericht zeigt, wo die Schätzung endet und der endgültige Saldo beginnt.
+
+Sehen Sie sich die Werkbankkarte auf Folie 9 an, bevor Sie das nächste Mal mit zwei Zahlen arbeiten.
+
+*Demo-Fall: Personen und Angaben sind frei erfunden. Gezeigt werden keine echten Patienten- oder Klinikdaten.*
+
+#Morvariz #DentalLab #Finanzverwaltung

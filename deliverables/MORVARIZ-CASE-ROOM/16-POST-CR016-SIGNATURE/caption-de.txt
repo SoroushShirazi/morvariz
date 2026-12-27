@@ -1,0 +1,13 @@
+(`2026-12-29-case-room-016-signature`)
+
+In der Fallakte steht eine alte Unterschrift ohne Namen und Datum. Später taucht eine Änderung am Auftrag auf, und es heißt schnell: „Ich dachte, das war freigegeben." Eine Unterschrift ohne Version und Zeitpunkt ist keine Freigabe.
+
+Hinterlassen Freigaben keine Spur, löst sich Verantwortung im Team auf, und eine nicht erlaubte Änderung erreicht die Produktion. Freigabe heißt: erkennbar ist, wer welche Version wann freigegeben hat.
+
+In Morvariz bleibt eine Freigabe an Version und Zeitpunkt gebunden. Eine spätere Änderung braucht eine neue Freigabe.
+
+Speichern Sie die Werkbankkarte von Folie 9 für den Moment, in dem eine Unterschrift ohne Namen auftaucht.
+
+*Demo-Fall: Personen und Angaben sind frei erfunden. Gezeigt werden keine echten Patienten- oder Klinikdaten.*
+
+#Morvariz #DentalLab #Nachvollziehbarkeit

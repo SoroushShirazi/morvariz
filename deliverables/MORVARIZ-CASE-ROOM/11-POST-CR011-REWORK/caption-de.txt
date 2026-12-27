@@ -1,0 +1,13 @@
+(`2026-12-29-case-room-011-rework`)
+
+Drei ähnliche Aufträge wurden nacheinander neu gefertigt. Die Leitung fragt nach dem Grund, die Finanzabteilung nach den Kosten – eine Antwort bleibt aus. Ein Zettel sagt „Änderung", einer „schlechte Datei", der dritte nennt gar keinen Grund.
+
+Wird Nacharbeit ohne Ursache, Zeit und Material erfasst, verschwindet sie aus dem Bericht, aber weder aus der Kasse des Labors noch aus der Arbeitszeit der Technikerinnen und Techniker. Dann bleibt unklar, welcher Fehler wirklich teuer war – und er kann sich beim nächsten ähnlichen Auftrag wiederholen.
+
+In Morvariz wird Nacharbeit an derselben Fallakte mit Ursache, Zusatzzeit und Materialverbrauch erfasst, damit die tatsächlichen Auftragskosten sichtbar bleiben.
+
+Speichern Sie die Werkbankkarte auf Folie 9 und nutzen Sie sie, sobald ein Auftrag zum zweiten Mal auf dem Tisch landet.
+
+*Demo-Fall: Personen und Angaben sind frei erfunden. Gezeigt werden keine echten Patienten- oder Klinikdaten.*
+
+#Morvariz #DentalLab #Auftragskosten

@@ -1,0 +1,13 @@
+(`2026-12-29-case-room-013-newtech`)
+
+Die Person, die den Fall bearbeitet hat, ist nicht mehr im Labor, ein halbfertiger Fall liegt auf der Werkbank. Die übernehmende Person kennt weder Historie noch Entscheidungen, fragt Annahme und Praxis erneut nach dem Stand und geht denselben Weg von vorn.
+
+Liegt die Geschichte von Entscheidungen und Dateien nicht an der Fallakte, hängt das Wissen des Labors an Erinnerungen einzelner Personen. Geht eine Person, steht die Arbeit still oder ein früherer Fehler wiederholt sich.
+
+In Morvariz bleiben Historie, Dateien und Entscheidungen an derselben Fallakte. Die übernehmende Person arbeitet direkt aus dem Fall weiter, statt bei null zu beginnen.
+
+Schauen Sie sich Folie 9 an, bevor Sie den nächsten halbfertigen Fall an die nächste Person im Labor übergeben.
+
+*Demo-Fall: Personen und Angaben sind frei erfunden. Gezeigt werden keine echten Patienten- oder Klinikdaten.*
+
+#Morvariz #DentalLab #Wissensmanagement

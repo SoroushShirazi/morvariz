@@ -1,0 +1,13 @@
+(`2026-12-28-case-room-005-release`)
+
+Der Fall ist bei der Freigabe angekommen. Die meisten Prüfungen sind abgeschlossen, eine Produktionswarnung ist noch offen. Aus dem Team kommt der Vorschlag, die Warnung auszublenden, damit der Bildschirm sauber aussieht. Die technische Leitung lehnt ab: Erst wird notiert, warum die Warnung offen ist, wer entscheidet und ob eine Korrekturmaßnahme folgt.
+
+Eine ausgeblendete Warnung verschwindet nicht aus der Realität; sie taucht nur in der nächsten Stufe wieder auf. Als Freigabe mit Warnung bleibt sie an der Fallakte nachvollziehbar – mit Begründung und mit der entscheidenden Person.
+
+In Morvariz wird die Freigabebereitschaft aus den Fakten desselben Falls gelesen, und eine offene Warnung bleibt an der Entscheidung sichtbar. Später ist nachvollziehbar, was bekannt war und wer entschieden hat.
+
+Speichern Sie die Werkbankkarte von Folie 9 für die nächste Freigabe, bei der es mit der Übergabe eilig wird.
+
+*Demo-Fall: Personen und Angaben sind frei erfunden. Gezeigt werden keine echten Patienten- oder Klinikdaten.*
+
+#Morvariz #DentalLab #Qualitätskontrolle
