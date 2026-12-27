@@ -1,14 +1,24 @@
 {
   "version": 1,
   "noteFa": "تقویم تنها جای پست‌هاست. هر پست از حالت idea شروع می‌شود و فقط با تأیید مالک جلو می‌رود. briefFa یک ایدهٔ خام است، نه متن آماده؛ عدد، قیمت، گواهی و آمار در آن نیست.",
-  "updatedAt": "2026-11-25T09:00:00+03:30",
+  "updatedAt": "2026-12-27T12:29:28.235Z",
   "posts": [
     {
       "id": "2026-12-01-case-story",
       "briefFa": "پرونده‌ای که سه هفته بعد برگشت، و نقطهٔ شروعش یک تصمیم ثبت‌نشده بود. روایت کوتاه مسیر پرونده از پذیرش تا تحویل، با تمرکز روی دلیل هر تغییر. محدودیت صادقانه: تاریخچه فقط چیزی را نشان می‌دهد که در سیستم ثبت شده است.",
       "contentType": "case-story",
-      "targets": ["linkedin-personal", "linkedin-company", "instagram", "telegram-channel"],
-      "locales": ["fa", "en", "ar", "de"],
+      "targets": [
+        "linkedin-personal",
+        "linkedin-company",
+        "instagram",
+        "telegram-channel"
+      ],
+      "locales": [
+        "fa",
+        "en",
+        "ar",
+        "de"
+      ],
       "scheduledAt": "2026-12-01T10:00:00+03:30",
       "state": "idea",
       "assets": [],
@@ -18,8 +28,17 @@
       "id": "2026-12-02-technician-spotlight",
       "briefFa": "یک روز از کار تکنسین سرامیک: از تحویل نسخه تا بازرسی. تمرکز روی مهارت‌هایی که در فهرست اعضا ثبت می‌شوند، و اینکه ثبت مهارت جای قضاوت دربارهٔ کیفیت کار را نمی‌گیرد.",
       "contentType": "technician-spotlight",
-      "targets": ["linkedin-personal", "instagram", "telegram-channel"],
-      "locales": ["fa", "en", "ar", "de"],
+      "targets": [
+        "linkedin-personal",
+        "instagram",
+        "telegram-channel"
+      ],
+      "locales": [
+        "fa",
+        "en",
+        "ar",
+        "de"
+      ],
       "scheduledAt": "2026-12-02T11:00:00+03:30",
       "state": "idea",
       "assets": [],
@@ -29,8 +48,17 @@
       "id": "2026-12-03-clinic-education",
       "briefFa": "چرا نسخهٔ ناقص به تولید نمی‌رسد: سه فیلدی که فرم پذیرش بدون آن‌ها جلو نمی‌رود. آموزش کوتاه برای کلینیک‌ها، بدون وعدهٔ نتیجهٔ درمانی و بدون قیمت.",
       "contentType": "clinic-education",
-      "targets": ["linkedin-company", "x", "telegram-channel"],
-      "locales": ["fa", "en", "ar", "de"],
+      "targets": [
+        "linkedin-company",
+        "x",
+        "telegram-channel"
+      ],
+      "locales": [
+        "fa",
+        "en",
+        "ar",
+        "de"
+      ],
       "scheduledAt": "2026-12-03T09:30:00+03:30",
       "state": "idea",
       "assets": [],
@@ -40,8 +68,17 @@
       "id": "2026-12-05-hiring",
       "briefFa": "ایدهٔ پست همکاری: نقش تکنسین با تجربهٔ دیجیتال. شرح کار روزانه، مهارت‌های لازم و مسیر شروع. بدون عدد، بدون وعده و بدون شرایط تجاری.",
       "contentType": "hiring",
-      "targets": ["linkedin-personal", "linkedin-company", "telegram-channel"],
-      "locales": ["fa", "en", "ar", "de"],
+      "targets": [
+        "linkedin-personal",
+        "linkedin-company",
+        "telegram-channel"
+      ],
+      "locales": [
+        "fa",
+        "en",
+        "ar",
+        "de"
+      ],
       "scheduledAt": "2026-12-05T10:00:00+03:30",
       "state": "idea",
       "assets": [],
@@ -51,8 +88,17 @@
       "id": "2026-12-06-behind-the-scenes",
       "briefFa": "صبح یک لابراتوار: صف کار، بلاکرها و اولین تصمیم روز. یک برش واقعی از عملیات، بدون صحنه‌سازی و بدون دادهٔ بیمار.",
       "contentType": "behind-the-scenes",
-      "targets": ["instagram", "threads", "telegram-channel"],
-      "locales": ["fa", "en", "ar", "de"],
+      "targets": [
+        "instagram",
+        "threads",
+        "telegram-channel"
+      ],
+      "locales": [
+        "fa",
+        "en",
+        "ar",
+        "de"
+      ],
       "scheduledAt": "2026-12-06T19:00:00+03:30",
       "state": "idea",
       "assets": [],
@@ -62,8 +108,17 @@
       "id": "2026-12-07-product-highlight",
       "briefFa": "استودیو پرونده: مدل سه‌بعدی از فایل همان پرونده باز می‌شود، نه از یک نمونهٔ تبلیغاتی. نمایش اندازه‌گیری با برچسب «واحد مدل» تا وقتی کسی مقیاس را تأیید کند.",
       "contentType": "product-highlight",
-      "targets": ["linkedin-company", "facebook-page", "pinterest"],
-      "locales": ["fa", "en", "ar", "de"],
+      "targets": [
+        "linkedin-company",
+        "facebook-page",
+        "pinterest"
+      ],
+      "locales": [
+        "fa",
+        "en",
+        "ar",
+        "de"
+      ],
       "scheduledAt": "2026-12-07T09:00:00+03:30",
       "state": "idea",
       "assets": [],
@@ -73,8 +128,17 @@
       "id": "2026-12-08-event",
       "briefFa": "ایدهٔ رویداد: کارگاه کوتاه داخلی دربارهٔ کنترل کیفیت، با تمرکز روی بازرسی‌های ثبت‌شده و گزارش‌های عدم‌انطباق. این ایده است و تا تأیید مالک تاریخ قطعی ندارد؛ بدون ثبت‌نام بیرونی و بدون قیمت.",
       "contentType": "event",
-      "targets": ["linkedin-company", "x", "telegram-channel"],
-      "locales": ["fa", "en", "ar", "de"],
+      "targets": [
+        "linkedin-company",
+        "x",
+        "telegram-channel"
+      ],
+      "locales": [
+        "fa",
+        "en",
+        "ar",
+        "de"
+      ],
       "scheduledAt": "2026-12-08T12:00:00+03:30",
       "state": "idea",
       "assets": [],
@@ -84,12 +148,723 @@
       "id": "2026-12-09-faq",
       "briefFa": "پرسش پرتکرار: «چارت دندانی یعنی پروندهٔ بالینی بیمار؟» جواب کوتاه: نه. چارت فهرست کارهای همین پرونده است و دندان خالی یعنی هیچ چیزی برای آن دندان ثبت نشده، نه اینکه سالم است.",
       "contentType": "faq",
-      "targets": ["instagram", "threads", "linkedin-personal"],
-      "locales": ["fa", "en", "ar", "de"],
+      "targets": [
+        "instagram",
+        "threads",
+        "linkedin-personal"
+      ],
+      "locales": [
+        "fa",
+        "en",
+        "ar",
+        "de"
+      ],
       "scheduledAt": "2026-12-09T10:00:00+03:30",
       "state": "idea",
       "assets": [],
       "createdAt": "2026-11-25T09:00:00+03:30"
+    },
+    {
+      "id": "2026-12-29-tooth-truth-fa",
+      "briefFa": "نمودار دندان از خود پرونده ساخته می‌شود؛ نه از یک تصویر تزئینی. نمایش کاربرد واقعی اپلیکیشن در بخش بالینی.",
+      "contentType": "product-highlight",
+      "targets": [
+        "instagram"
+      ],
+      "locales": [
+        "fa"
+      ],
+      "localeByPlatform": {
+        "instagram": [
+          "fa"
+        ]
+      },
+      "scheduledAt": "2026-12-29T19:30:00+03:30",
+      "state": "validated",
+      "assets": [
+        {
+          "id": "asset-2026-12-29-tooth-truth-fa",
+          "type": "image",
+          "filePath": "content/assets/2026-12/d2bcfe17-tooth-truth-fa.png",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/post-02-tooth-truth.png",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/png",
+          "durationSeconds": null,
+          "sha256": "d2bcfe170fb5cc783362280f8f99caf88462e980be31529661c0086ca7a7ccfa",
+          "notesFa": "نمودار دندان همان پرونده در اپلیکیشن Morvariz (دادهٔ نمایشی؛ بدون اطلاعات بیمار واقعی)."
+        }
+      ],
+      "texts": {
+        "fa": {
+          "text": "هر پروندهٔ بالینی از دندان شروع می‌شود.\n\nدر Morvariz نمودار دندان از خودِ پرونده ساخته می‌شود؛ از همان اقلام ثبت‌شده، با همان دندان‌ها و همان تاریخچه. می‌توانی دندان‌های دائمی و شیری را ببینی، شماره‌گذاری FDI یا یونیورسال و پالمر را انتخاب کنی و وضعیت هر دندان را از روی اقلام همان پرونده بخوانی.\n\nنمودار همان چیزی را نشان می‌دهد که ثبت شده است؛ معاینه و تصمیم بالینی همچنان کار دندان‌پزشک است.\n\nبرای شروع، از لینک بایو یک حساب بسازید.",
+          "hashtags": [
+            "#Morvariz",
+            "#لابراتوار_دندانسازی",
+            "#پرونده_بالینی",
+            "#DentalLab"
+          ],
+          "altText": "نمودار دندان‌های دائمی در پروندهٔ نمایشی Morvariz با شماره‌گذاری FDI؛ یک دندان انتخاب شده و راهنمای وضعیت اقلام ثبت‌شده دیده می‌شود."
+        },
+        "en": {
+          "text": "A clinical record starts with the tooth.\n\nIn Morvariz the dental chart is built from the case's own recorded lines: the same teeth and the same history. You can view permanent and primary dentition, choose FDI, Universal or Palmer numbering, and read each tooth's state from those recorded lines.\n\nThe chart shows what has been recorded; examination and clinical judgement stay with the dentist.\n\nCreate an account from the link in bio to get started.",
+          "hashtags": [
+            "#Morvariz",
+            "#DentalLab",
+            "#ClinicalRecord",
+            "#DentalChart"
+          ],
+          "altText": "Permanent dentition chart in a demo Morvariz case using FDI numbering, with one tooth selected and a legend for the recorded item states."
+        },
+        "ar": {
+          "text": "الملف السريري يبدأ من السن.\n\nفي Morvariz تُبنى خريطة الأسنان من بنود الملف نفسه: الأسنان ذاتها والتاريخ ذاته. يمكنك عرض الأسنان الدائمة واللبنية، واختيار ترقيم FDI أو يونيفرسال أو بالمر، وقراءة حالة كل سن من البنود المسجلة.\n\nالخريطة تُظهر ما تم تسجيله فقط؛ أما الفحص والقرار السريري فمسؤوليتهما على طبيب الأسنان.\n\nأنشئ حسابًا من الرابط في البايو للبدء.",
+          "hashtags": [
+            "#Morvariz",
+            "#DentalLab",
+            "#الملف_السريري",
+            "#خريطة_الأسنان"
+          ],
+          "altText": "خريطة الأسنان الدائمة في ملف تجريبي على Morvariz بترقيم FDI، مع تحديد سن واحد ودليل لحالات البنود المسجلة."
+        },
+        "de": {
+          "text": "Eine klinische Akte beginnt beim Zahn.\n\nIn Morvariz wird das Zahnschema aus den eigenen Einträgen des Falls aufgebaut: dieselben Zähne, dieselbe Historie. Sie können das bleibende Gebiss und das Milchgebiss ansehen, zwischen FDI-, Universal- und Palmer-Nummerierung wählen und den Zustand jedes Zahns aus den erfassten Einträgen ablesen.\n\nDas Schema zeigt, was erfasst wurde; Untersuchung und klinische Beurteilung bleiben Aufgabe des Zahnarztes.\n\nKonto erstellen über den Link in der Bio und loslegen.",
+          "hashtags": [
+            "#Morvariz",
+            "#DentalLab",
+            "#Fallakte",
+            "#Zahnschema"
+          ],
+          "altText": "Zahnschema des bleibenden Gebisses in einem Demo-Fall in Morvariz mit FDI-Nummerierung, einem ausgewählten Zahn und einer Legende zu erfassten Einträgen."
+        }
+      },
+      "disclaimers": {
+        "fa": "این تصویر از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+        "en": "This image uses synthetic demo data and contains no real patient information.",
+        "ar": "أُعدّت هذه الصورة من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+        "de": "Dieses Bild nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+      },
+      "createdAt": "2026-12-27T12:27:22.147Z",
+      "updatedAt": "2026-12-27T12:29:27.483Z",
+      "history": [],
+      "approval": null,
+      "payload": {
+        "v": 1,
+        "postId": "2026-12-29-tooth-truth-fa",
+        "targets": [
+          {
+            "platformId": "instagram",
+            "locale": "fa",
+            "text": "هر پروندهٔ بالینی از دندان شروع می‌شود.\n\nدر Morvariz نمودار دندان از خودِ پرونده ساخته می‌شود؛ از همان اقلام ثبت‌شده، با همان دندان‌ها و همان تاریخچه. می‌توانی دندان‌های دائمی و شیری را ببینی، شماره‌گذاری FDI یا یونیورسال و پالمر را انتخاب کنی و وضعیت هر دندان را از روی اقلام همان پرونده بخوانی.\n\nنمودار همان چیزی را نشان می‌دهد که ثبت شده است؛ معاینه و تصمیم بالینی همچنان کار دندان‌پزشک است.\n\nبرای شروع، از لینک بایو یک حساب بسازید.",
+            "hashtags": [
+              "#Morvariz",
+              "#لابراتوار_دندانسازی",
+              "#پرونده_بالینی",
+              "#DentalLab"
+            ],
+            "link": null,
+            "firstComment": null,
+            "media": [
+              {
+                "index": 0,
+                "role": "image",
+                "sha256": "d2bcfe170fb5cc783362280f8f99caf88462e980be31529661c0086ca7a7ccfa",
+                "mime": "image/png",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "نمودار دندان‌های دائمی در پروندهٔ نمایشی Morvariz با شماره‌گذاری FDI؛ یک دندان انتخاب شده و راهنمای وضعیت اقلام ثبت‌شده دیده می‌شود."
+              }
+            ],
+            "accountIdentity": "Morvariz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-31-release-decision-fa",
+      "briefFa": "ترخیص پرونده یک تصمیم مبتنی بر واقعیت‌های زنده است؛ هشدار باقی‌مانده پنهان نمی‌شود. نمایش بخش کنترل کیفیت.",
+      "contentType": "product-highlight",
+      "targets": [
+        "instagram"
+      ],
+      "locales": [
+        "fa"
+      ],
+      "localeByPlatform": {
+        "instagram": [
+          "fa"
+        ]
+      },
+      "scheduledAt": "2026-12-31T19:30:00+03:30",
+      "state": "validated",
+      "assets": [
+        {
+          "id": "asset-2026-12-31-release-decision-fa",
+          "type": "image",
+          "filePath": "content/assets/2026-12/9a423d77-release-decision-fa.png",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/post-03-release-decision.png",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/png",
+          "durationSeconds": null,
+          "sha256": "9a423d7715e037bd98a4f3d73d466d998dc3cc5a073aa26914665b856dbb5cb2",
+          "notesFa": "کارت آمادگی ترخیص پروندهٔ نمایشی در اپلیکیشن Morvariz (دادهٔ ساختگی؛ بدون اطلاعات بیمار واقعی)."
+        }
+      ],
+      "texts": {
+        "fa": {
+          "text": "ترخیص، یک تصمیم است؛ نه یک تیک.\n\nآمادگی ترخیص در Morvariz از واقعیت‌های زندهٔ همان پرونده ارزیابی می‌شود: تولید، بازرسی نهایی، بررسی مستقل، مغایرت‌ها، توقف‌ها و CAPA. نتیجه فقط «آماده» یا «مسدود» نیست؛ اگر هشدار باقی مانده باشد، همان‌جا روی تصمیم می‌ماند و برای زیباتر شدن صفحه پنهان نمی‌شود.\n\nتصمیم ترخیص و دلیلش روی پرونده ثبت می‌شود تا بعداً معلوم باشد چه چیزی دیده شد و چه کسی تصمیم گرفت.\n\nبرای دیدن جریان کار، از لینک بایو یک حساب بسازید.",
+          "hashtags": [
+            "#Morvariz",
+            "#کنترل_کیفیت",
+            "#لابراتوار_دندانسازی",
+            "#DentalLab"
+          ],
+          "altText": "کارت آمادگی ترخیص یک پروندهٔ نمایشی در Morvariz با حلقهٔ ارزیابی و هشدار باقی‌ماندهٔ تولید."
+        },
+        "en": {
+          "text": "Release is a decision, not a checkbox.\n\nIn Morvariz, release readiness is evaluated from live facts in the same case: production, final inspection, independent review, nonconformances, holds and CAPA. The result is not just ready or blocked; if a warning remains, it stays on the decision and is not hidden to make the screen look finished.\n\nThe release decision and its reason are recorded on the case, so it is clear later what was seen and who decided.\n\nCreate an account from the link in bio to follow the workflow.",
+          "hashtags": [
+            "#Morvariz",
+            "#DentalLab",
+            "#QualityControl",
+            "#DentalLaboratory"
+          ],
+          "altText": "Release readiness card for a demo case in Morvariz showing an evaluation ring and a remaining production warning."
+        },
+        "ar": {
+          "text": "الإفراج قرار، لا علامة صح.\n\nفي Morvariz تُقيَّم جاهزية الإفراج من الوقائع الحية في الملف نفسه: الإنتاج، الفحص النهائي، المراجعة المستقلة، حالات عدم المطابقة، الإيقافات وCAPA. النتيجة ليست «جاهز» أو «متوقف» فقط؛ وإذا بقي تحذير فإنه يظل ظاهرًا على القرار ولا يُخفى لتبدو الشاشة مكتملة.\n\nيُسجَّل قرار الإفراج وسببه على الملف، ليكون واضحًا لاحقًا ما الذي رُئي ومن اتخذ القرار.\n\nأنشئ حسابًا من الرابط في البايو لمتابعة سير العمل.",
+          "hashtags": [
+            "#Morvariz",
+            "#DentalLab",
+            "#مراقبة_الجودة",
+            "#مختبر_الأسنان"
+          ],
+          "altText": "بطاقة جاهزية الإفراج لملف تجريبي في Morvariz تُظهر حلقة التقييم وتحذير إنتاج متبقيًا."
+        },
+        "de": {
+          "text": "Freigabe ist eine Entscheidung, kein Häkchen.\n\nIn Morvariz wird die Freigabebereitschaft aus den lebenden Fakten desselben Falls bewertet: Produktion, Endkontrolle, unabhängige Prüfung, Abweichungen, Sperren und CAPA. Das Ergebnis ist nicht nur bereit oder gesperrt; bleibt eine Warnung bestehen, bleibt sie an der Entscheidung sichtbar und wird nicht verborgen, damit der Bildschirm fertig aussieht.\n\nDie Freigabeentscheidung und ihr Grund werden am Fall erfasst, damit später nachvollziehbar ist, was gesehen wurde und wer entschieden hat.\n\nKonto erstellen über den Link in der Bio, um den Ablauf zu sehen.",
+          "hashtags": [
+            "#Morvariz",
+            "#DentalLab",
+            "#Qualitätskontrolle",
+            "#Dentaltechnik"
+          ],
+          "altText": "Freigabebereitschaftskarte eines Demo-Falls in Morvariz mit Bewertungsring und einer verbliebenen Produktionswarnung."
+        }
+      },
+      "disclaimers": {
+        "fa": "این تصویر از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+        "en": "This image uses synthetic demo data and contains no real patient information.",
+        "ar": "أُعدّت هذه الصورة من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+        "de": "Dieses Bild nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+      },
+      "createdAt": "2026-12-27T12:27:22.147Z",
+      "updatedAt": "2026-12-27T12:29:27.634Z",
+      "history": [],
+      "approval": null,
+      "payload": {
+        "v": 1,
+        "postId": "2026-12-31-release-decision-fa",
+        "targets": [
+          {
+            "platformId": "instagram",
+            "locale": "fa",
+            "text": "ترخیص، یک تصمیم است؛ نه یک تیک.\n\nآمادگی ترخیص در Morvariz از واقعیت‌های زندهٔ همان پرونده ارزیابی می‌شود: تولید، بازرسی نهایی، بررسی مستقل، مغایرت‌ها، توقف‌ها و CAPA. نتیجه فقط «آماده» یا «مسدود» نیست؛ اگر هشدار باقی مانده باشد، همان‌جا روی تصمیم می‌ماند و برای زیباتر شدن صفحه پنهان نمی‌شود.\n\nتصمیم ترخیص و دلیلش روی پرونده ثبت می‌شود تا بعداً معلوم باشد چه چیزی دیده شد و چه کسی تصمیم گرفت.\n\nبرای دیدن جریان کار، از لینک بایو یک حساب بسازید.",
+            "hashtags": [
+              "#Morvariz",
+              "#کنترل_کیفیت",
+              "#لابراتوار_دندانسازی",
+              "#DentalLab"
+            ],
+            "link": null,
+            "firstComment": null,
+            "media": [
+              {
+                "index": 0,
+                "role": "image",
+                "sha256": "9a423d7715e037bd98a4f3d73d466d998dc3cc5a073aa26914665b856dbb5cb2",
+                "mime": "image/png",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "کارت آمادگی ترخیص یک پروندهٔ نمایشی در Morvariz با حلقهٔ ارزیابی و هشدار باقی‌ماندهٔ تولید."
+              }
+            ],
+            "accountIdentity": "Morvariz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2027-01-02-whole-lab-fa",
+      "briefFa": "برج کنترل تولید، تصویر عملیاتی لابراتوار را از جدول‌های مرجع می‌سازد؛ بدون عدد نمایشی. نمایش بخش عملیات.",
+      "contentType": "product-highlight",
+      "targets": [
+        "instagram"
+      ],
+      "locales": [
+        "fa"
+      ],
+      "localeByPlatform": {
+        "instagram": [
+          "fa"
+        ]
+      },
+      "scheduledAt": "2027-01-02T11:30:00+03:30",
+      "state": "validated",
+      "assets": [
+        {
+          "id": "asset-2027-01-02-whole-lab-fa",
+          "type": "image",
+          "filePath": "content/assets/2027-01/10b306ed-whole-lab-fa.png",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/post-04-whole-lab.png",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/png",
+          "durationSeconds": null,
+          "sha256": "10b306edba637f04f60db5d7579a53062673fde3cf955089398eaf6d658d681e",
+          "notesFa": "برج کنترل تولید در اپلیکیشن Morvariz (دادهٔ نمایشی؛ بدون اطلاعات بیمار واقعی)."
+        }
+      ],
+      "texts": {
+        "fa": {
+          "text": "کل لابراتوار را ببین، نه چند تب باز.\n\nدر برج کنترل تولید Morvariz، تصویر عملیاتی از دل جدول‌های مرجع ساخته می‌شود: کارهای باز، در انتظار شروع، مسدود، نزدیک سررسید و تکمیل‌شده در بازهٔ انتخابی. منبع و تعریف هر عدد معلوم است؛ نه عدد نمایشی، نه شاخص خودساخته.\n\nشعبه و بازهٔ زمانی را عوض کن و ببین کار کجا متوقف مانده و مسئولیت هر بخش با کیست.\n\nبرای دیدن نمای عملیاتی لابراتوار خودت، از لینک بایو یک حساب بسازید.",
+          "hashtags": [
+            "#Morvariz",
+            "#کنترل_تولید",
+            "#مدیریت_لابراتوار",
+            "#DentalLab"
+          ],
+          "altText": "داشبورد برج کنترل تولید در Morvariz با کارت‌های شمارش کارهای باز، در انتظار شروع، مسدود، نزدیک سررسید و تکمیل‌شده."
+        },
+        "en": {
+          "text": "See the whole lab, not a stack of tabs.\n\nMorvariz's production control tower builds its operational picture from source tables: open work, waiting to start, blocked tasks, due-soon items and work completed in the selected window. The source and definition of each figure are known; no sample numbers, no invented metrics.\n\nSwitch branch and time window to see where work is stuck and who owns each part.\n\nCreate an account from the link in bio to see your lab's operating picture.",
+          "hashtags": [
+            "#Morvariz",
+            "#DentalLab",
+            "#ProductionControl",
+            "#LabManagement"
+          ],
+          "altText": "Production control tower dashboard in Morvariz with cards for open work, waiting to start, blocked, due-soon and completed work."
+        },
+        "ar": {
+          "text": "شاهد المختبر كله، لا كومة من التبويبات.\n\nفي برج التحكم بالإنتاج في Morvariz تُبنى الصورة التشغيلية من الجداول المصدرية: الأعمال المفتوحة، المنتظرة للبدء، المتوقفة، القريبة من الاستحقاق، والمكتملة خلال الفترة المختارة. مصدر كل رقم وتعريفه معلومان؛ لا أرقام تجريبية ولا مؤشرات مُختلقة.\n\nغيّر الفرع والفترة الزمنية لترى أين يتوقف العمل ومن المسؤول عن كل جزء.\n\nأنشئ حسابًا من الرابط في البايو لترى الصورة التشغيلية لمختبرك.",
+          "hashtags": [
+            "#Morvariz",
+            "#DentalLab",
+            "#مراقبة_الإنتاج",
+            "#إدارة_المختبر"
+          ],
+          "altText": "لوحة برج التحكم بالإنتاج في Morvariz مع بطاقات للأعمال المفتوحة والمنتظرة للبدء والمتوقفة والقريبة من الاستحقاق والمكتملة."
+        },
+        "de": {
+          "text": "Das ganze Labor sehen, nicht einen Stapel Tabs.\n\nDer Produktions-Leitstand von Morvariz baut sein operatives Bild aus den Quelltabellen auf: offene Arbeiten, wartend auf Start, blockierte Aufgaben, bald fällige und im gewählten Zeitraum abgeschlossene Arbeiten. Quelle und Definition jeder Zahl sind bekannt; keine Demo-Zahlen, keine erfundenen Kennzahlen.\n\nWechseln Sie Niederlassung und Zeitraum, um zu sehen, wo Arbeit hängt und wer welchen Teil verantwortet.\n\nKonto erstellen über den Link in der Bio, um das operative Bild Ihres Labors zu sehen.",
+          "hashtags": [
+            "#Morvariz",
+            "#DentalLab",
+            "#Produktionssteuerung",
+            "#Laborleitung"
+          ],
+          "altText": "Produktions-Leitstand in Morvariz mit Karten für offene, wartende, blockierte, bald fällige und abgeschlossene Arbeiten."
+        }
+      },
+      "disclaimers": {
+        "fa": "این تصویر از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+        "en": "This image uses synthetic demo data and contains no real patient information.",
+        "ar": "أُعدّت هذه الصورة من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+        "de": "Dieses Bild nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+      },
+      "createdAt": "2026-12-27T12:27:22.147Z",
+      "updatedAt": "2026-12-27T12:29:27.787Z",
+      "history": [],
+      "approval": null,
+      "payload": {
+        "v": 1,
+        "postId": "2027-01-02-whole-lab-fa",
+        "targets": [
+          {
+            "platformId": "instagram",
+            "locale": "fa",
+            "text": "کل لابراتوار را ببین، نه چند تب باز.\n\nدر برج کنترل تولید Morvariz، تصویر عملیاتی از دل جدول‌های مرجع ساخته می‌شود: کارهای باز، در انتظار شروع، مسدود، نزدیک سررسید و تکمیل‌شده در بازهٔ انتخابی. منبع و تعریف هر عدد معلوم است؛ نه عدد نمایشی، نه شاخص خودساخته.\n\nشعبه و بازهٔ زمانی را عوض کن و ببین کار کجا متوقف مانده و مسئولیت هر بخش با کیست.\n\nبرای دیدن نمای عملیاتی لابراتوار خودت، از لینک بایو یک حساب بسازید.",
+            "hashtags": [
+              "#Morvariz",
+              "#کنترل_تولید",
+              "#مدیریت_لابراتوار",
+              "#DentalLab"
+            ],
+            "link": null,
+            "firstComment": null,
+            "media": [
+              {
+                "index": 0,
+                "role": "image",
+                "sha256": "10b306edba637f04f60db5d7579a53062673fde3cf955089398eaf6d658d681e",
+                "mime": "image/png",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "داشبورد برج کنترل تولید در Morvariz با کارت‌های شمارش کارهای باز، در انتظار شروع، مسدود، نزدیک سررسید و تکمیل‌شده."
+              }
+            ],
+            "accountIdentity": "Morvariz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2027-01-03-until-delivered-fa",
+      "briefFa": "پرونده تا تحویل نشود تمام نیست؛ چرخهٔ ارسال صریح و ثبت‌شده روی همان پرونده. نمایش بخش تحویل.",
+      "contentType": "product-highlight",
+      "targets": [
+        "instagram"
+      ],
+      "locales": [
+        "fa"
+      ],
+      "localeByPlatform": {
+        "instagram": [
+          "fa"
+        ]
+      },
+      "scheduledAt": "2027-01-03T11:30:00+03:30",
+      "state": "validated",
+      "assets": [
+        {
+          "id": "asset-2027-01-03-until-delivered-fa",
+          "type": "image",
+          "filePath": "content/assets/2027-01/3afdc396-until-delivered-fa.png",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/post-05-until-delivered.png",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/png",
+          "durationSeconds": null,
+          "sha256": "3afdc39601c6f07f46c43bdd22fd671fe4eb58afdfb722d72fd568083450d5d9",
+          "notesFa": "چرخهٔ ارسال و تحویل در اپلیکیشن Morvariz (دادهٔ نمایشی؛ بدون اطلاعات بیمار واقعی)."
+        }
+      ],
+      "texts": {
+        "fa": {
+          "text": "پرونده تا تحویل نشود، تمام نشده است.\n\nارسال در Morvariz یک چرخهٔ صریح و جداگانه دارد: پیش‌نویس، آماده، در مسیر و تحویل‌شده؛ به‌اضافهٔ ثبت برگشت یا ناموفق. روش ارسال، کد رهگیری و وضعیت هر مرحله روی همان پرونده ثبت می‌شود تا معلوم باشد کدام سفارش کجاست و چه زمانی جابه‌جا شده است.\n\nتحویل، آخرین خط پرونده است؛ نه یک تماس تلفنی که در حافظهٔ کسی بماند.\n\nبرای شروع، از لینک بایو یک حساب بسازید.",
+          "hashtags": [
+            "#Morvariz",
+            "#ارسال_و_تحویل",
+            "#لابراتوار_دندانسازی",
+            "#DentalLab"
+          ],
+          "altText": "صفحهٔ ارسال‌ها در Morvariz با کارت یک محمولهٔ نمایشی شامل روش ارسال، کد رهگیری و مراحل پیش‌نویس، آماده، در مسیر و تحویل‌شده."
+        },
+        "en": {
+          "text": "A case is not done until it is delivered.\n\nDispatch in Morvariz has its own explicit lifecycle: draft, ready, in transit and delivered, plus returned or failed events. Shipping method, tracking reference and the status of each stage are recorded on the same case, so it is clear which order is where and when it moved.\n\nDelivery is the last line of the case, not a phone call that lives in someone's memory.\n\nCreate an account from the link in bio to get started.",
+          "hashtags": [
+            "#Morvariz",
+            "#DentalLab",
+            "#DeliveryTracking",
+            "#DentalLaboratory"
+          ],
+          "altText": "Shipments page in Morvariz with a demo shipment card showing shipping method, tracking reference and draft, ready, in-transit and delivered stages."
+        },
+        "ar": {
+          "text": "الملف لا ينتهي حتى يُسلَّم.\n\nللشحن في Morvariz دورة صريحة ومستقلة: مسودة، جاهز، في الطريق، ومُسلَّم؛ إضافةً إلى تسجيل الإرجاع أو الفشل. تُسجَّل طريقة الشحن ورقم التتبع وحالة كل مرحلة على الملف نفسه، ليكون واضحًا أين الطلب ومتى تحرك.\n\nالتسليم هو السطر الأخير في الملف، لا مكالمة هاتفية تبقى في ذاكرة أحد.\n\nأنشئ حسابًا من الرابط في البايو للبدء.",
+          "hashtags": [
+            "#Morvariz",
+            "#DentalLab",
+            "#تتبع_الشحن",
+            "#مختبر_الأسنان"
+          ],
+          "altText": "صفحة الشحنات في Morvariz مع بطاقة شحنة تجريبية تُظهر طريقة الشحن ورقم التتبع ومراحل المسودة والجاهز وفي الطريق والمُسلَّم."
+        },
+        "de": {
+          "text": "Ein Fall ist erst fertig, wenn er geliefert ist.\n\nDer Versand in Morvariz hat einen eigenen klaren Ablauf: Entwurf, bereit, unterwegs und geliefert, dazu Rücksendung oder Fehlschlag. Versandart, Sendungsreferenz und der Status jeder Stufe werden am selben Fall erfasst, damit klar ist, wo eine Bestellung ist und wann sie sich bewegt hat.\n\nLieferung ist die letzte Zeile des Falls, kein Telefonat, das im Gedächtnis einer Person bleibt.\n\nKonto erstellen über den Link in der Bio und loslegen.",
+          "hashtags": [
+            "#Morvariz",
+            "#DentalLab",
+            "#Versandverfolgung",
+            "#Dentaltechnik"
+          ],
+          "altText": "Versandseite in Morvariz mit einer Demo-Sendungskarte, die Versandart, Sendungsreferenz und die Stufen Entwurf, bereit, unterwegs und geliefert zeigt."
+        }
+      },
+      "disclaimers": {
+        "fa": "این تصویر از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+        "en": "This image uses synthetic demo data and contains no real patient information.",
+        "ar": "أُعدّت هذه الصورة من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+        "de": "Dieses Bild nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+      },
+      "createdAt": "2026-12-27T12:27:22.147Z",
+      "updatedAt": "2026-12-27T12:29:27.950Z",
+      "history": [],
+      "approval": null,
+      "payload": {
+        "v": 1,
+        "postId": "2027-01-03-until-delivered-fa",
+        "targets": [
+          {
+            "platformId": "instagram",
+            "locale": "fa",
+            "text": "پرونده تا تحویل نشود، تمام نشده است.\n\nارسال در Morvariz یک چرخهٔ صریح و جداگانه دارد: پیش‌نویس، آماده، در مسیر و تحویل‌شده؛ به‌اضافهٔ ثبت برگشت یا ناموفق. روش ارسال، کد رهگیری و وضعیت هر مرحله روی همان پرونده ثبت می‌شود تا معلوم باشد کدام سفارش کجاست و چه زمانی جابه‌جا شده است.\n\nتحویل، آخرین خط پرونده است؛ نه یک تماس تلفنی که در حافظهٔ کسی بماند.\n\nبرای شروع، از لینک بایو یک حساب بسازید.",
+            "hashtags": [
+              "#Morvariz",
+              "#ارسال_و_تحویل",
+              "#لابراتوار_دندانسازی",
+              "#DentalLab"
+            ],
+            "link": null,
+            "firstComment": null,
+            "media": [
+              {
+                "index": 0,
+                "role": "image",
+                "sha256": "3afdc39601c6f07f46c43bdd22fd671fe4eb58afdfb722d72fd568083450d5d9",
+                "mime": "image/png",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "صفحهٔ ارسال‌ها در Morvariz با کارت یک محمولهٔ نمایشی شامل روش ارسال، کد رهگیری و مراحل پیش‌نویس، آماده، در مسیر و تحویل‌شده."
+              }
+            ],
+            "accountIdentity": "Morvariz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2027-01-05-finance-truth-fa",
+      "briefFa": "مالی از روی صورت‌حساب‌های واقعی خوانده می‌شود و پیش‌بینی نقدینگی مرز خود را می‌گوید: برآورد، نه ماندهٔ قطعی. نمایش بخش مالی.",
+      "contentType": "product-highlight",
+      "targets": [
+        "instagram"
+      ],
+      "locales": [
+        "fa"
+      ],
+      "localeByPlatform": {
+        "instagram": [
+          "fa"
+        ]
+      },
+      "scheduledAt": "2027-01-05T19:30:00+03:30",
+      "state": "validated",
+      "assets": [
+        {
+          "id": "asset-2027-01-05-finance-truth-fa",
+          "type": "image",
+          "filePath": "content/assets/2027-01/ced01c2e-finance-truth-fa.png",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/post-06-finance-truth.png",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/png",
+          "durationSeconds": null,
+          "sha256": "ced01c2e18d160f7ff3cffdfbde1219d1f87dc25b0d20252a6cd06d1f12edf3f",
+          "notesFa": "نمای مالی اپلیکیشن Morvariz (دادهٔ نمایشی؛ بدون اطلاعات بیمار واقعی)."
+        }
+      ],
+      "texts": {
+        "fa": {
+          "text": "مالی از دل صورت‌حساب‌های واقعی، نه یک جدول دستی.\n\nدر نمای مالی Morvariz، وضعیت مطالبات از روی صورت‌حساب‌های صادرشده خوانده می‌شود: پیش‌نویس، صادرشده، نیمه‌پرداخت، پرداخت‌شده، لغوشده و مانده. پیش‌بینی نقدینگی هم از همین وقایع می‌آید و مرزش را می‌گوید: برآورد است، نه ماندهٔ قطعی.\n\nیعنی وقتی دربارهٔ وصول حرف می‌زنیم، می‌دانیم کدام عدد از کدام صورت‌حساب آمده است.\n\nبرای دیدن جریان مالی، از لینک بایو یک حساب بسازید.",
+          "hashtags": [
+            "#Morvariz",
+            "#مدیریت_مالی",
+            "#لابراتوار_دندانسازی",
+            "#DentalLab"
+          ],
+          "altText": "نمای مالی Morvariz با فیلتر تاریخ و کلینیک، کارت‌های وضعیت صورت‌حساب‌ها و پیش‌بینی نقدینگی بر پایهٔ صورت‌حساب‌های نمایشی."
+        },
+        "en": {
+          "text": "Finance from actual invoices, not a hand-kept spreadsheet.\n\nIn Morvariz's finance view, receivables are read from issued invoices: draft, issued, partially paid, paid, void and outstanding balance. The cash forecast comes from the same events and states its boundary: it is an estimate, not a definitive balance.\n\nSo when we talk about collection, we know which figure came from which invoice.\n\nCreate an account from the link in bio to see the finance flow.",
+          "hashtags": [
+            "#Morvariz",
+            "#DentalLab",
+            "#FinanceManagement",
+            "#DentalLaboratory"
+          ],
+          "altText": "Finance view in Morvariz with date and clinic filters, invoice status cards and a cash forecast based on demo invoices."
+        },
+        "ar": {
+          "text": "المالية من الفواتير الفعلية، لا من جدول يدوي.\n\nفي عرض المالية في Morvariz تُقرأ الذمم من الفواتير الصادرة: مسودة، صادرة، مدفوعة جزئيًا، مدفوعة، ملغاة، والرصيد المتبقي. وتأتي توقعات النقد من الوقائع نفسها وتذكر حدودها: إنها تقدير، لا رصيد نهائي.\n\nوهكذا حين نتحدث عن التحصيل، نعرف أي رقم جاء من أي فاتورة.\n\nأنشئ حسابًا من الرابط في البايو لترى التدفق المالي.",
+          "hashtags": [
+            "#Morvariz",
+            "#DentalLab",
+            "#الإدارة_المالية",
+            "#مختبر_الأسنان"
+          ],
+          "altText": "عرض المالية في Morvariz مع مرشحات التاريخ والعيادة وبطاقات حالات الفواتير وتوقع نقدي مبني على فواتير تجريبية."
+        },
+        "de": {
+          "text": "Finanzen aus echten Rechnungen, nicht aus einer handgepflegten Tabelle.\n\nIn der Finanzansicht von Morvariz werden Forderungen aus ausgestellten Rechnungen gelesen: Entwurf, ausgestellt, teilweise bezahlt, bezahlt, storniert und offener Betrag. Die Liquiditätsprognose stammt aus denselben Ereignissen und nennt ihre Grenze: Sie ist eine Schätzung, kein endgültiger Saldo.\n\nSo wissen wir beim Thema Zahlungseingang, welche Zahl aus welcher Rechnung stammt.\n\nKonto erstellen über den Link in der Bio, um den Finanzfluss zu sehen.",
+          "hashtags": [
+            "#Morvariz",
+            "#DentalLab",
+            "#Finanzverwaltung",
+            "#Dentaltechnik"
+          ],
+          "altText": "Finanzansicht in Morvariz mit Datums- und Klinikfiltern, Karten zum Rechnungsstatus und einer Liquiditätsprognose auf Basis von Demo-Rechnungen."
+        }
+      },
+      "disclaimers": {
+        "fa": "این تصویر از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+        "en": "This image uses synthetic demo data and contains no real patient information.",
+        "ar": "أُعدّت هذه الصورة من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+        "de": "Dieses Bild nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+      },
+      "createdAt": "2026-12-27T12:27:22.147Z",
+      "updatedAt": "2026-12-27T12:29:28.094Z",
+      "history": [],
+      "approval": null,
+      "payload": {
+        "v": 1,
+        "postId": "2027-01-05-finance-truth-fa",
+        "targets": [
+          {
+            "platformId": "instagram",
+            "locale": "fa",
+            "text": "مالی از دل صورت‌حساب‌های واقعی، نه یک جدول دستی.\n\nدر نمای مالی Morvariz، وضعیت مطالبات از روی صورت‌حساب‌های صادرشده خوانده می‌شود: پیش‌نویس، صادرشده، نیمه‌پرداخت، پرداخت‌شده، لغوشده و مانده. پیش‌بینی نقدینگی هم از همین وقایع می‌آید و مرزش را می‌گوید: برآورد است، نه ماندهٔ قطعی.\n\nیعنی وقتی دربارهٔ وصول حرف می‌زنیم، می‌دانیم کدام عدد از کدام صورت‌حساب آمده است.\n\nبرای دیدن جریان مالی، از لینک بایو یک حساب بسازید.",
+            "hashtags": [
+              "#Morvariz",
+              "#مدیریت_مالی",
+              "#لابراتوار_دندانسازی",
+              "#DentalLab"
+            ],
+            "link": null,
+            "firstComment": null,
+            "media": [
+              {
+                "index": 0,
+                "role": "image",
+                "sha256": "ced01c2e18d160f7ff3cffdfbde1219d1f87dc25b0d20252a6cd06d1f12edf3f",
+                "mime": "image/png",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "نمای مالی Morvariz با فیلتر تاریخ و کلینیک، کارت‌های وضعیت صورت‌حساب‌ها و پیش‌بینی نقدینگی بر پایهٔ صورت‌حساب‌های نمایشی."
+              }
+            ],
+            "accountIdentity": "Morvariz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2027-01-07-action-first-fa",
+      "briefFa": "صفحهٔ خانه به‌جای نمودار تزئینی، کارهای نیازمند اقدام و مسیر شروع کار را نشان می‌دهد. نمایش نمای موبایل اپلیکیشن.",
+      "contentType": "product-highlight",
+      "targets": [
+        "instagram"
+      ],
+      "locales": [
+        "fa"
+      ],
+      "localeByPlatform": {
+        "instagram": [
+          "fa"
+        ]
+      },
+      "scheduledAt": "2027-01-07T19:30:00+03:30",
+      "state": "validated",
+      "assets": [
+        {
+          "id": "asset-2027-01-07-action-first-fa",
+          "type": "image",
+          "filePath": "content/assets/2027-01/9173a6c3-action-first-fa.png",
+          "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/post-07-action-first.png",
+          "aspect": "4:5",
+          "width": 1080,
+          "height": 1350,
+          "contentType": "image/png",
+          "durationSeconds": null,
+          "sha256": "9173a6c3b262d2d991c789dedc672ef28288f9b459c75e530b6d53b747680af3",
+          "notesFa": "صفحهٔ خانهٔ Morvariz در نمای موبایل (دادهٔ نمایشی؛ بدون اطلاعات بیمار واقعی)."
+        }
+      ],
+      "texts": {
+        "fa": {
+          "text": "اول ببین امروز چه چیزی نیازمند اقدام است.\n\nصفحهٔ خانهٔ Morvariz به‌جای نمودارهای تزئینی، کارهای نیازمند اقدام را نشان می‌دهد و از همان‌جا مسیر شروع کار را باز می‌کند: پرونده‌ها، پذیرش، تولید و مالی. اگر کاری روی زمین مانده باشد، همان اول دیده می‌شود.\n\nمسیرهای یادگیری هم نقش‌محورند؛ برای کار واقعی با همین نرم‌افزار، نه نمرهٔ ساختگی.\n\nبرای شروع، از لینک بایو یک حساب بسازید.",
+          "hashtags": [
+            "#Morvariz",
+            "#مدیریت_لابراتوار",
+            "#لابراتوار_دندانسازی",
+            "#DentalLab"
+          ],
+          "altText": "صفحهٔ خانهٔ Morvariz روی موبایل با کارت نیازمند اقدام، گزینهٔ دعوت اعضا و مسیرهای یادگیری نقش‌محور."
+        },
+        "en": {
+          "text": "Start by seeing what needs attention today.\n\nMorvariz's home screen shows work that needs action instead of decorative charts, and opens the path to get started from there: cases, intake, production and finance. If something is waiting on the floor, it shows up first.\n\nThe learning paths are role-based too: for real work with this software, not made-up scores.\n\nCreate an account from the link in bio to get started.",
+          "hashtags": [
+            "#Morvariz",
+            "#DentalLab",
+            "#LabManagement",
+            "#DentalLaboratory"
+          ],
+          "altText": "Morvariz home screen on mobile with a needs-action card, an invite-members button and role-based learning paths."
+        },
+        "ar": {
+          "text": "ابدأ برؤية ما يحتاج إلى إجراء اليوم.\n\nتعرض شاشة البداية في Morvariz الأعمال التي تحتاج إلى إجراء بدلًا من الرسوم الزخرفية، وتفتح من هناك مسار البدء: الملفات، الاستقبال، الإنتاج والمالية. وإن كان هناك عمل متوقف، يظهر أولًا.\n\nمسارات التعلّم أيضًا قائمة على الدور: للعمل الحقيقي بهذا البرنامج، لا درجات مُختلقة.\n\nأنشئ حسابًا من الرابط في البايو للبدء.",
+          "hashtags": [
+            "#Morvariz",
+            "#DentalLab",
+            "#إدارة_المختبر",
+            "#مختبر_الأسنان"
+          ],
+          "altText": "شاشة البداية في Morvariz على الهاتف مع بطاقة تحتاج إلى إجراء وزر دعوة الأعضاء ومسارات تعلّم قائمة على الدور."
+        },
+        "de": {
+          "text": "Zuerst sehen, was heute Aufmerksamkeit braucht.\n\nDer Startbildschirm von Morvariz zeigt Arbeiten, die eine Handlung brauchen, statt dekorativer Diagramme, und öffnet von dort den Einstieg: Fälle, Annahme, Produktion und Finanzen. Wenn etwas liegen bleibt, fällt es zuerst auf.\n\nAuch die Lernpfade sind rollenbasiert: für echte Arbeit mit dieser Software, keine erfundenen Noten.\n\nKonto erstellen über den Link in der Bio und loslegen.",
+          "hashtags": [
+            "#Morvariz",
+            "#DentalLab",
+            "#Laborleitung",
+            "#Dentaltechnik"
+          ],
+          "altText": "Startbildschirm von Morvariz auf dem Handy mit einer Karte für benötigte Aktionen, einer Einladen-Schaltfläche und rollenbasierten Lernpfaden."
+        }
+      },
+      "disclaimers": {
+        "fa": "این تصویر از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+        "en": "This image uses synthetic demo data and contains no real patient information.",
+        "ar": "أُعدّت هذه الصورة من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+        "de": "Dieses Bild nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+      },
+      "createdAt": "2026-12-27T12:27:22.147Z",
+      "updatedAt": "2026-12-27T12:29:28.235Z",
+      "history": [],
+      "approval": null,
+      "payload": {
+        "v": 1,
+        "postId": "2027-01-07-action-first-fa",
+        "targets": [
+          {
+            "platformId": "instagram",
+            "locale": "fa",
+            "text": "اول ببین امروز چه چیزی نیازمند اقدام است.\n\nصفحهٔ خانهٔ Morvariz به‌جای نمودارهای تزئینی، کارهای نیازمند اقدام را نشان می‌دهد و از همان‌جا مسیر شروع کار را باز می‌کند: پرونده‌ها، پذیرش، تولید و مالی. اگر کاری روی زمین مانده باشد، همان اول دیده می‌شود.\n\nمسیرهای یادگیری هم نقش‌محورند؛ برای کار واقعی با همین نرم‌افزار، نه نمرهٔ ساختگی.\n\nبرای شروع، از لینک بایو یک حساب بسازید.",
+            "hashtags": [
+              "#Morvariz",
+              "#مدیریت_لابراتوار",
+              "#لابراتوار_دندانسازی",
+              "#DentalLab"
+            ],
+            "link": null,
+            "firstComment": null,
+            "media": [
+              {
+                "index": 0,
+                "role": "image",
+                "sha256": "9173a6c3b262d2d991c789dedc672ef28288f9b459c75e530b6d53b747680af3",
+                "mime": "image/png",
+                "width": 1080,
+                "height": 1350,
+                "durationMs": null,
+                "alt": "صفحهٔ خانهٔ Morvariz روی موبایل با کارت نیازمند اقدام، گزینهٔ دعوت اعضا و مسیرهای یادگیری نقش‌محور."
+              }
+            ],
+            "accountIdentity": "Morvariz"
+          }
+        ]
+      }
     }
   ]
 }

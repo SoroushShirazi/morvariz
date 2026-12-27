@@ -6,10 +6,14 @@
  * identity), validates the content against the real guardrails/limits, and
  * inserts/replaces the post so it can be reviewed or approved.
  *
- * Requires `.env.social` + `config/accounts.json` (run configure-instagram).
+ * Requires `.env.social` + `config/accounts.json` (run configure-instagram) for
+ * the canonical account identity. Before Meta credentials exist, `--identity`
+ * can supply an explicit review identity (for example the Instagram handle) so
+ * content can enter the local review queue. Re-stage after configuring IDs if
+ * the account identity changes, and before live approval.
  *
  * Usage:
- *   node tools/social-studio/scripts/stage-instagram-draft.mjs --file content/drafts/2026-12-29-one-record-fa.json
+ *   node tools/social-studio/scripts/stage-instagram-draft.mjs --file content/drafts/<file>.json [--identity Morvariz]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -38,16 +42,17 @@ import { loadPlatforms } from './_script.mjs';
 const HELP = `ورود پیش‌نویس اینستاگرام به تقویم — Morvariz Social Studio
 
 استفاده:
-  node scripts/stage-instagram-draft.mjs --file <مسیر پیش‌نویس.json> [--json]
+  node scripts/stage-instagram-draft.mjs --file <مسیر پیش‌نویس.json> [--identity <شناسه>] [--json]
 
 گزینه‌ها:
-  --file <path>  فایل پیش‌نویس در content/drafts یا مسیر دلخواه
-  --json         خروجی یک‌خطی JSON
-  --help, -h     راهنما
+  --file <path>       فایل پیش‌نویس در content/drafts یا مسیر دلخواه
+  --identity <value>  شناسهٔ جایگزین حساب فقط وقتی config/accounts.json نیست یا شناسه ندارد (مثلاً Morvariz)
+  --json              خروجی یک‌خطی JSON
+  --help, -h          راهنما
 
 پیش‌نیاز:
-  - .env.social (توکن/شناسه‌ها)
-  - config/accounts.json (با configure-instagram.mjs ساخته می‌شود)
+  - .env.social (توکن/شناسه‌ها) — برای ورود به صف مرور الزامی نیست
+  - config/accounts.json (با configure-instagram.mjs ساخته می‌شود) — یا --identity صریح
   - اعتبارسنجی guardrails و limits باید پاس شود
 
 خروجی: 0 موفق | 1 خطای استفاده | 2 پیکربندی | 4 نقض قاعده | 5 خطای payload
@@ -56,7 +61,7 @@ const HELP = `ورود پیش‌نویس اینستاگرام به تقویم �
 const POST_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
 
 async function main() {
-  const args = parseArgv(process.argv.slice(2), { values: ['file'], flags: ['json'] });
+  const args = parseArgv(process.argv.slice(2), { values: ['file', 'identity'], flags: ['json'] });
   applyJsonMode(args);
   if (args.flags.has('help')) return showHelp(HELP);
   if (args.unknown.length > 0) {
@@ -100,10 +105,14 @@ async function main() {
   const env = loadLocalEnv();
   info(env.loaded ? '.env.social خوانده شد.' : '.env.social وجود ندارد؛ فقط env فعلی استفاده می‌شود.');
   const accounts = loadAccounts();
-  if (!accounts.ok) {
+  const identityFallback = String(args.values.identity ?? '').trim();
+  if (!accounts.ok && !identityFallback) {
     bad(accounts.error || 'config/accounts.json خوانده نشد.');
-    info('ابتدا .env.social را پر کن و configure-instagram.mjs را اجرا کن.');
+    info('ابتدا .env.social را پر کن و configure-instagram.mjs را اجرا کن، یا --identity <شناسه> بده.');
     return finish(EXIT_CODES.config, { ok: false, error: 'ACCOUNTS_MISSING' });
+  }
+  if (!accounts.ok) {
+    info('config/accounts.json آماده نیست؛ شناسهٔ صریح --identity برای صف مرور استفاده می‌شود (نه انتشار زنده).');
   }
 
   const platforms = loadPlatforms();
@@ -133,21 +142,22 @@ async function main() {
   ok('اعتبارسنجی محتوا پاس شد.');
 
   const identityFor = (platformId) => {
-    const account = accounts.accounts?.[platformId];
-    if (!account || typeof account !== 'object') return '';
-    const candidates = [
-      account.expectedIdentity?.value,
-      account.accountId,
-      account.pageId,
-      account.boardId,
-      account.actorUrn,
-    ];
-    for (const value of candidates) {
-      if (typeof value === 'string' && value.trim() !== '' && !/^REPLACE/i.test(value.trim())) {
-        return value.trim();
+    const account = accounts.ok ? accounts.accounts?.[platformId] : null;
+    if (account && typeof account === 'object') {
+      const candidates = [
+        account.expectedIdentity?.value,
+        account.accountId,
+        account.pageId,
+        account.boardId,
+        account.actorUrn,
+      ];
+      for (const value of candidates) {
+        if (typeof value === 'string' && value.trim() !== '' && !/^REPLACE/i.test(value.trim())) {
+          return value.trim();
+        }
       }
     }
-    return '';
+    return identityFallback;
   };
 
   const locales = Array.isArray(post.locales) ? post.locales.map(String) : [];
@@ -263,6 +273,7 @@ async function main() {
     state: 'validated',
     replaced,
     targets,
+    accountIdentity: built.payload.targets[0]?.accountIdentity ?? '',
     payloadHash: `sha256:${hashPayload(built.payload)}`,
   });
 }

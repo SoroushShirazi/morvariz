@@ -1,0 +1,86 @@
+{
+  "id": "2026-12-31-release-decision-fa",
+  "briefFa": "ترخیص پرونده یک تصمیم مبتنی بر واقعیت‌های زنده است؛ هشدار باقی‌مانده پنهان نمی‌شود. نمایش بخش کنترل کیفیت.",
+  "contentType": "product-highlight",
+  "targets": [
+    "instagram"
+  ],
+  "locales": [
+    "fa"
+  ],
+  "localeByPlatform": {
+    "instagram": [
+      "fa"
+    ]
+  },
+  "scheduledAt": "2026-12-31T19:30:00+03:30",
+  "state": "drafted",
+  "assets": [
+    {
+      "id": "asset-2026-12-31-release-decision-fa",
+      "type": "image",
+      "filePath": "content/assets/2026-12/9a423d77-release-decision-fa.png",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/post-03-release-decision.png",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/png",
+      "durationSeconds": null,
+      "sha256": "9a423d7715e037bd98a4f3d73d466d998dc3cc5a073aa26914665b856dbb5cb2",
+      "notesFa": "کارت آمادگی ترخیص پروندهٔ نمایشی در اپلیکیشن Morvariz (دادهٔ ساختگی؛ بدون اطلاعات بیمار واقعی)."
+    }
+  ],
+  "texts": {
+    "fa": {
+      "text": "ترخیص، یک تصمیم است؛ نه یک تیک.\n\nآمادگی ترخیص در Morvariz از واقعیت‌های زندهٔ همان پرونده ارزیابی می‌شود: تولید، بازرسی نهایی، بررسی مستقل، مغایرت‌ها، توقف‌ها و CAPA. نتیجه فقط «آماده» یا «مسدود» نیست؛ اگر هشدار باقی مانده باشد، همان‌جا روی تصمیم می‌ماند و برای زیباتر شدن صفحه پنهان نمی‌شود.\n\nتصمیم ترخیص و دلیلش روی پرونده ثبت می‌شود تا بعداً معلوم باشد چه چیزی دیده شد و چه کسی تصمیم گرفت.\n\nبرای دیدن جریان کار، از لینک بایو یک حساب بسازید.",
+      "hashtags": [
+        "#Morvariz",
+        "#کنترل_کیفیت",
+        "#لابراتوار_دندانسازی",
+        "#DentalLab"
+      ],
+      "altText": "کارت آمادگی ترخیص یک پروندهٔ نمایشی در Morvariz با حلقهٔ ارزیابی و هشدار باقی‌ماندهٔ تولید."
+    },
+    "en": {
+      "text": "Release is a decision, not a checkbox.\n\nIn Morvariz, release readiness is evaluated from live facts in the same case: production, final inspection, independent review, nonconformances, holds and CAPA. The result is not just ready or blocked; if a warning remains, it stays on the decision and is not hidden to make the screen look finished.\n\nThe release decision and its reason are recorded on the case, so it is clear later what was seen and who decided.\n\nCreate an account from the link in bio to follow the workflow.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#QualityControl",
+        "#DentalLaboratory"
+      ],
+      "altText": "Release readiness card for a demo case in Morvariz showing an evaluation ring and a remaining production warning."
+    },
+    "ar": {
+      "text": "الإفراج قرار، لا علامة صح.\n\nفي Morvariz تُقيَّم جاهزية الإفراج من الوقائع الحية في الملف نفسه: الإنتاج، الفحص النهائي، المراجعة المستقلة، حالات عدم المطابقة، الإيقافات وCAPA. النتيجة ليست «جاهز» أو «متوقف» فقط؛ وإذا بقي تحذير فإنه يظل ظاهرًا على القرار ولا يُخفى لتبدو الشاشة مكتملة.\n\nيُسجَّل قرار الإفراج وسببه على الملف، ليكون واضحًا لاحقًا ما الذي رُئي ومن اتخذ القرار.\n\nأنشئ حسابًا من الرابط في البايو لمتابعة سير العمل.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#مراقبة_الجودة",
+        "#مختبر_الأسنان"
+      ],
+      "altText": "بطاقة جاهزية الإفراج لملف تجريبي في Morvariz تُظهر حلقة التقييم وتحذير إنتاج متبقيًا."
+    },
+    "de": {
+      "text": "Freigabe ist eine Entscheidung, kein Häkchen.\n\nIn Morvariz wird die Freigabebereitschaft aus den lebenden Fakten desselben Falls bewertet: Produktion, Endkontrolle, unabhängige Prüfung, Abweichungen, Sperren und CAPA. Das Ergebnis ist nicht nur bereit oder gesperrt; bleibt eine Warnung bestehen, bleibt sie an der Entscheidung sichtbar und wird nicht verborgen, damit der Bildschirm fertig aussieht.\n\nDie Freigabeentscheidung und ihr Grund werden am Fall erfasst, damit später nachvollziehbar ist, was gesehen wurde und wer entschieden hat.\n\nKonto erstellen über den Link in der Bio, um den Ablauf zu sehen.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#Qualitätskontrolle",
+        "#Dentaltechnik"
+      ],
+      "altText": "Freigabebereitschaftskarte eines Demo-Falls in Morvariz mit Bewertungsring und einer verbliebenen Produktionswarnung."
+    }
+  },
+  "disclaimers": {
+    "fa": "این تصویر از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+    "en": "This image uses synthetic demo data and contains no real patient information.",
+    "ar": "أُعدّت هذه الصورة من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+    "de": "Dieses Bild nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+  },
+  "createdAt": "2026-12-27T12:27:22.147Z",
+  "updatedAt": "2026-12-27T12:27:22.147Z",
+  "history": [],
+  "approval": null,
+  "payload": null
+}

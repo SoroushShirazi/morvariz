@@ -114,7 +114,7 @@ a{color:var(--blue)}
       <h1>Social Studio — مرور و تأیید</h1>
       <span class="sub">صفحهٔ آفلاین؛ هیچ چیزی بدون دکمهٔ تو تأیید نمی‌شود.</span>
     </div>
-    <div class="badges"><span class="badge teal">حالت تمرین (DRY_RUN) — چیزی منتشر نمی‌شود</span><span class="badge">توقف کلی فعال نیست</span><span class="badge blue">0 پست در صف تأیید</span><span class="badge">ساخته‌شده: ۴ آذر ۱۴۰۵، ۱۴:۵۳</span></div>
+    <div class="badges"><span class="badge warn">حالت واقعی — تأیید یعنی انتشار</span><span class="badge">توقف کلی فعال نیست</span><span class="badge blue">6 پست در صف تأیید</span><span class="badge">ساخته‌شده: ۶ دی ۱۴۰۵، ۱۵:۵۹</span></div>
   </div>
 </header>
 
@@ -132,16 +132,281 @@ a{color:var(--blue)}
   </div>
 
   
-      <div class="empty">
-        <h2>هیچ پستی در صف تأیید نیست</h2>
-        <p>صفحه سالم است؛ فقط پستی در حالت <code>validated</code> وجود ندارد.
-        </p>
-        <p>اگر تازه شروع کرده‌ای، طبیعی است. اگر انتظار پست داشتی:</p>
-        <ol>
-          <li><code>node scripts\preflight.mjs</code> را بزن و ایرادها را ببین.</li>
-          <li>مطمئن شو گردش‌کار generator و validator اجرا شده‌اند.</li>
-        </ol>
+      <div class="tabs" role="tablist" aria-label="زبان پست‌ها"><button class="tab" type="button" role="tab" data-locale="all"
+        aria-selected="true" tabindex="0">همه <span class="sub">(6)</span></button><button class="tab" type="button" role="tab" data-locale="fa"
+        aria-selected="false" tabindex="-1">FA <span class="sub">(6)</span></button></div>
+      <p class="sub" id="tab-help">با کلیدهای چپ و راست بین زبان‌ها جابه‌جا شو.</p>
+      
+    <article class="card" data-post="2026-12-29-tooth-truth-fa" data-locales="fa"
+      data-hash="yes"
+      aria-labelledby="h-2026-12-29-tooth-truth-fa">
+      <div class="card-head">
+        <div>
+          <h2 id="h-2026-12-29-tooth-truth-fa">2026-12-29-tooth-truth-fa</h2>
+          <div class="meta">
+            <span>زمان انتشار: ۸ دی ۱۴۰۵، ۱۹:۳۰</span>
+            <span>نوع: product-highlight</span>
+            <span>وضعیت: <strong>validated</strong></span>
+            <span>هش: <code>sha256:c2c99a16243bc13…</code> <span class="sub">(محاسبه‌شده از payload)</span></span>
+          </div>
+        </div>
+        <div class="targets"><span class="chip">اینستاگرام</span></div>
       </div>
+      
+      <div class="block">
+        <div class="block-head">
+          <span>اینستاگرام — <code>instagram</code></span>
+          <span>زبان: <strong>fa</strong> (راست‌به‌چپ)</span>
+        </div>
+        <div class="text rtl" dir="rtl" lang="fa">هر پروندهٔ بالینی از دندان شروع می‌شود.
+
+در Morvariz نمودار دندان از خودِ پرونده ساخته می‌شود؛ از همان اقلام ثبت‌شده، با همان دندان‌ها و همان تاریخچه. می‌توانی دندان‌های دائمی و شیری را ببینی، شماره‌گذاری FDI یا یونیورسال و پالمر را انتخاب کنی و وضعیت هر دندان را از روی اقلام همان پرونده بخوانی.
+
+نمودار همان چیزی را نشان می‌دهد که ثبت شده است؛ معاینه و تصمیم بالینی همچنان کار دندان‌پزشک است.
+
+برای شروع، از لینک بایو یک حساب بسازید.</div>
+        <div class="media"><figure class="thumb" style="margin:0"><div class="ph">فایل تصویر پیدا نشد</div><figcaption class="path">پیدا نشد (d2bcfe170fb5cc7833…)</figcaption></figure></div>
+        <div class="tags"><span>#Morvariz</span><span>#لابراتوار_دندانسازی</span><span>#پرونده_بالینی</span><span>#DentalLab</span></div>
+      </div>
+      <ul class="warnlist"><li>برای مقصد instagram فایل تصویر پیدا نشد؛ متن تأیید می‌شود، تصویر نه.</li></ul>
+      
+      <div class="note">
+        <label for="note-2026-12-29-tooth-truth-fa">یادداشت (اختیاری)</label>
+        <input id="note-2026-12-29-tooth-truth-fa" type="text" maxlength="500" autocomplete="off"
+          placeholder="مثلاً: قبل از انتشار، عدد قیمت را چک کن">
+      </div>
+      <div class="actions">
+        <button class="btn approve" type="button" data-action="approved">تأیید</button>
+        <button class="btn reject" type="button" data-action="rejected">رد</button>
+        <button class="btn snooze" type="button" data-action="snoozed">تعویق ۱ ساعت</button>
+        <span class="status" data-status role="status" aria-live="polite"></span>
+      </div>
+    </article>
+    <article class="card" data-post="2026-12-31-release-decision-fa" data-locales="fa"
+      data-hash="yes"
+      aria-labelledby="h-2026-12-31-release-decision-fa">
+      <div class="card-head">
+        <div>
+          <h2 id="h-2026-12-31-release-decision-fa">2026-12-31-release-decision-fa</h2>
+          <div class="meta">
+            <span>زمان انتشار: ۱۰ دی ۱۴۰۵، ۱۹:۳۰</span>
+            <span>نوع: product-highlight</span>
+            <span>وضعیت: <strong>validated</strong></span>
+            <span>هش: <code>sha256:3eab6a2ab0516df…</code> <span class="sub">(محاسبه‌شده از payload)</span></span>
+          </div>
+        </div>
+        <div class="targets"><span class="chip">اینستاگرام</span></div>
+      </div>
+      
+      <div class="block">
+        <div class="block-head">
+          <span>اینستاگرام — <code>instagram</code></span>
+          <span>زبان: <strong>fa</strong> (راست‌به‌چپ)</span>
+        </div>
+        <div class="text rtl" dir="rtl" lang="fa">ترخیص، یک تصمیم است؛ نه یک تیک.
+
+آمادگی ترخیص در Morvariz از واقعیت‌های زندهٔ همان پرونده ارزیابی می‌شود: تولید، بازرسی نهایی، بررسی مستقل، مغایرت‌ها، توقف‌ها و CAPA. نتیجه فقط «آماده» یا «مسدود» نیست؛ اگر هشدار باقی مانده باشد، همان‌جا روی تصمیم می‌ماند و برای زیباتر شدن صفحه پنهان نمی‌شود.
+
+تصمیم ترخیص و دلیلش روی پرونده ثبت می‌شود تا بعداً معلوم باشد چه چیزی دیده شد و چه کسی تصمیم گرفت.
+
+برای دیدن جریان کار، از لینک بایو یک حساب بسازید.</div>
+        <div class="media"><figure class="thumb" style="margin:0"><div class="ph">فایل تصویر پیدا نشد</div><figcaption class="path">پیدا نشد (9a423d7715e037bd98…)</figcaption></figure></div>
+        <div class="tags"><span>#Morvariz</span><span>#کنترل_کیفیت</span><span>#لابراتوار_دندانسازی</span><span>#DentalLab</span></div>
+      </div>
+      <ul class="warnlist"><li>برای مقصد instagram فایل تصویر پیدا نشد؛ متن تأیید می‌شود، تصویر نه.</li></ul>
+      
+      <div class="note">
+        <label for="note-2026-12-31-release-decision-fa">یادداشت (اختیاری)</label>
+        <input id="note-2026-12-31-release-decision-fa" type="text" maxlength="500" autocomplete="off"
+          placeholder="مثلاً: قبل از انتشار، عدد قیمت را چک کن">
+      </div>
+      <div class="actions">
+        <button class="btn approve" type="button" data-action="approved">تأیید</button>
+        <button class="btn reject" type="button" data-action="rejected">رد</button>
+        <button class="btn snooze" type="button" data-action="snoozed">تعویق ۱ ساعت</button>
+        <span class="status" data-status role="status" aria-live="polite"></span>
+      </div>
+    </article>
+    <article class="card" data-post="2027-01-02-whole-lab-fa" data-locales="fa"
+      data-hash="yes"
+      aria-labelledby="h-2027-01-02-whole-lab-fa">
+      <div class="card-head">
+        <div>
+          <h2 id="h-2027-01-02-whole-lab-fa">2027-01-02-whole-lab-fa</h2>
+          <div class="meta">
+            <span>زمان انتشار: ۱۲ دی ۱۴۰۵، ۱۱:۳۰</span>
+            <span>نوع: product-highlight</span>
+            <span>وضعیت: <strong>validated</strong></span>
+            <span>هش: <code>sha256:8a9a9c11cc240a8…</code> <span class="sub">(محاسبه‌شده از payload)</span></span>
+          </div>
+        </div>
+        <div class="targets"><span class="chip">اینستاگرام</span></div>
+      </div>
+      
+      <div class="block">
+        <div class="block-head">
+          <span>اینستاگرام — <code>instagram</code></span>
+          <span>زبان: <strong>fa</strong> (راست‌به‌چپ)</span>
+        </div>
+        <div class="text rtl" dir="rtl" lang="fa">کل لابراتوار را ببین، نه چند تب باز.
+
+در برج کنترل تولید Morvariz، تصویر عملیاتی از دل جدول‌های مرجع ساخته می‌شود: کارهای باز، در انتظار شروع، مسدود، نزدیک سررسید و تکمیل‌شده در بازهٔ انتخابی. منبع و تعریف هر عدد معلوم است؛ نه عدد نمایشی، نه شاخص خودساخته.
+
+شعبه و بازهٔ زمانی را عوض کن و ببین کار کجا متوقف مانده و مسئولیت هر بخش با کیست.
+
+برای دیدن نمای عملیاتی لابراتوار خودت، از لینک بایو یک حساب بسازید.</div>
+        <div class="media"><figure class="thumb" style="margin:0"><div class="ph">فایل تصویر پیدا نشد</div><figcaption class="path">پیدا نشد (10b306edba637f04f6…)</figcaption></figure></div>
+        <div class="tags"><span>#Morvariz</span><span>#کنترل_تولید</span><span>#مدیریت_لابراتوار</span><span>#DentalLab</span></div>
+      </div>
+      <ul class="warnlist"><li>برای مقصد instagram فایل تصویر پیدا نشد؛ متن تأیید می‌شود، تصویر نه.</li></ul>
+      
+      <div class="note">
+        <label for="note-2027-01-02-whole-lab-fa">یادداشت (اختیاری)</label>
+        <input id="note-2027-01-02-whole-lab-fa" type="text" maxlength="500" autocomplete="off"
+          placeholder="مثلاً: قبل از انتشار، عدد قیمت را چک کن">
+      </div>
+      <div class="actions">
+        <button class="btn approve" type="button" data-action="approved">تأیید</button>
+        <button class="btn reject" type="button" data-action="rejected">رد</button>
+        <button class="btn snooze" type="button" data-action="snoozed">تعویق ۱ ساعت</button>
+        <span class="status" data-status role="status" aria-live="polite"></span>
+      </div>
+    </article>
+    <article class="card" data-post="2027-01-03-until-delivered-fa" data-locales="fa"
+      data-hash="yes"
+      aria-labelledby="h-2027-01-03-until-delivered-fa">
+      <div class="card-head">
+        <div>
+          <h2 id="h-2027-01-03-until-delivered-fa">2027-01-03-until-delivered-fa</h2>
+          <div class="meta">
+            <span>زمان انتشار: ۱۳ دی ۱۴۰۵، ۱۱:۳۰</span>
+            <span>نوع: product-highlight</span>
+            <span>وضعیت: <strong>validated</strong></span>
+            <span>هش: <code>sha256:e1cdfef6a4f1555…</code> <span class="sub">(محاسبه‌شده از payload)</span></span>
+          </div>
+        </div>
+        <div class="targets"><span class="chip">اینستاگرام</span></div>
+      </div>
+      
+      <div class="block">
+        <div class="block-head">
+          <span>اینستاگرام — <code>instagram</code></span>
+          <span>زبان: <strong>fa</strong> (راست‌به‌چپ)</span>
+        </div>
+        <div class="text rtl" dir="rtl" lang="fa">پرونده تا تحویل نشود، تمام نشده است.
+
+ارسال در Morvariz یک چرخهٔ صریح و جداگانه دارد: پیش‌نویس، آماده، در مسیر و تحویل‌شده؛ به‌اضافهٔ ثبت برگشت یا ناموفق. روش ارسال، کد رهگیری و وضعیت هر مرحله روی همان پرونده ثبت می‌شود تا معلوم باشد کدام سفارش کجاست و چه زمانی جابه‌جا شده است.
+
+تحویل، آخرین خط پرونده است؛ نه یک تماس تلفنی که در حافظهٔ کسی بماند.
+
+برای شروع، از لینک بایو یک حساب بسازید.</div>
+        <div class="media"><figure class="thumb" style="margin:0"><div class="ph">فایل تصویر پیدا نشد</div><figcaption class="path">پیدا نشد (3afdc39601c6f07f46…)</figcaption></figure></div>
+        <div class="tags"><span>#Morvariz</span><span>#ارسال_و_تحویل</span><span>#لابراتوار_دندانسازی</span><span>#DentalLab</span></div>
+      </div>
+      <ul class="warnlist"><li>برای مقصد instagram فایل تصویر پیدا نشد؛ متن تأیید می‌شود، تصویر نه.</li></ul>
+      
+      <div class="note">
+        <label for="note-2027-01-03-until-delivered-fa">یادداشت (اختیاری)</label>
+        <input id="note-2027-01-03-until-delivered-fa" type="text" maxlength="500" autocomplete="off"
+          placeholder="مثلاً: قبل از انتشار، عدد قیمت را چک کن">
+      </div>
+      <div class="actions">
+        <button class="btn approve" type="button" data-action="approved">تأیید</button>
+        <button class="btn reject" type="button" data-action="rejected">رد</button>
+        <button class="btn snooze" type="button" data-action="snoozed">تعویق ۱ ساعت</button>
+        <span class="status" data-status role="status" aria-live="polite"></span>
+      </div>
+    </article>
+    <article class="card" data-post="2027-01-05-finance-truth-fa" data-locales="fa"
+      data-hash="yes"
+      aria-labelledby="h-2027-01-05-finance-truth-fa">
+      <div class="card-head">
+        <div>
+          <h2 id="h-2027-01-05-finance-truth-fa">2027-01-05-finance-truth-fa</h2>
+          <div class="meta">
+            <span>زمان انتشار: ۱۵ دی ۱۴۰۵، ۱۹:۳۰</span>
+            <span>نوع: product-highlight</span>
+            <span>وضعیت: <strong>validated</strong></span>
+            <span>هش: <code>sha256:3bdcde7a51a055c…</code> <span class="sub">(محاسبه‌شده از payload)</span></span>
+          </div>
+        </div>
+        <div class="targets"><span class="chip">اینستاگرام</span></div>
+      </div>
+      
+      <div class="block">
+        <div class="block-head">
+          <span>اینستاگرام — <code>instagram</code></span>
+          <span>زبان: <strong>fa</strong> (راست‌به‌چپ)</span>
+        </div>
+        <div class="text rtl" dir="rtl" lang="fa">مالی از دل صورت‌حساب‌های واقعی، نه یک جدول دستی.
+
+در نمای مالی Morvariz، وضعیت مطالبات از روی صورت‌حساب‌های صادرشده خوانده می‌شود: پیش‌نویس، صادرشده، نیمه‌پرداخت، پرداخت‌شده، لغوشده و مانده. پیش‌بینی نقدینگی هم از همین وقایع می‌آید و مرزش را می‌گوید: برآورد است، نه ماندهٔ قطعی.
+
+یعنی وقتی دربارهٔ وصول حرف می‌زنیم، می‌دانیم کدام عدد از کدام صورت‌حساب آمده است.
+
+برای دیدن جریان مالی، از لینک بایو یک حساب بسازید.</div>
+        <div class="media"><figure class="thumb" style="margin:0"><div class="ph">فایل تصویر پیدا نشد</div><figcaption class="path">پیدا نشد (ced01c2e18d160f7ff…)</figcaption></figure></div>
+        <div class="tags"><span>#Morvariz</span><span>#مدیریت_مالی</span><span>#لابراتوار_دندانسازی</span><span>#DentalLab</span></div>
+      </div>
+      <ul class="warnlist"><li>برای مقصد instagram فایل تصویر پیدا نشد؛ متن تأیید می‌شود، تصویر نه.</li></ul>
+      
+      <div class="note">
+        <label for="note-2027-01-05-finance-truth-fa">یادداشت (اختیاری)</label>
+        <input id="note-2027-01-05-finance-truth-fa" type="text" maxlength="500" autocomplete="off"
+          placeholder="مثلاً: قبل از انتشار، عدد قیمت را چک کن">
+      </div>
+      <div class="actions">
+        <button class="btn approve" type="button" data-action="approved">تأیید</button>
+        <button class="btn reject" type="button" data-action="rejected">رد</button>
+        <button class="btn snooze" type="button" data-action="snoozed">تعویق ۱ ساعت</button>
+        <span class="status" data-status role="status" aria-live="polite"></span>
+      </div>
+    </article>
+    <article class="card" data-post="2027-01-07-action-first-fa" data-locales="fa"
+      data-hash="yes"
+      aria-labelledby="h-2027-01-07-action-first-fa">
+      <div class="card-head">
+        <div>
+          <h2 id="h-2027-01-07-action-first-fa">2027-01-07-action-first-fa</h2>
+          <div class="meta">
+            <span>زمان انتشار: ۱۷ دی ۱۴۰۵، ۱۹:۳۰</span>
+            <span>نوع: product-highlight</span>
+            <span>وضعیت: <strong>validated</strong></span>
+            <span>هش: <code>sha256:3febbbd72819b94…</code> <span class="sub">(محاسبه‌شده از payload)</span></span>
+          </div>
+        </div>
+        <div class="targets"><span class="chip">اینستاگرام</span></div>
+      </div>
+      
+      <div class="block">
+        <div class="block-head">
+          <span>اینستاگرام — <code>instagram</code></span>
+          <span>زبان: <strong>fa</strong> (راست‌به‌چپ)</span>
+        </div>
+        <div class="text rtl" dir="rtl" lang="fa">اول ببین امروز چه چیزی نیازمند اقدام است.
+
+صفحهٔ خانهٔ Morvariz به‌جای نمودارهای تزئینی، کارهای نیازمند اقدام را نشان می‌دهد و از همان‌جا مسیر شروع کار را باز می‌کند: پرونده‌ها، پذیرش، تولید و مالی. اگر کاری روی زمین مانده باشد، همان اول دیده می‌شود.
+
+مسیرهای یادگیری هم نقش‌محورند؛ برای کار واقعی با همین نرم‌افزار، نه نمرهٔ ساختگی.
+
+برای شروع، از لینک بایو یک حساب بسازید.</div>
+        <div class="media"><figure class="thumb" style="margin:0"><div class="ph">فایل تصویر پیدا نشد</div><figcaption class="path">پیدا نشد (9173a6c3b262d2d991…)</figcaption></figure></div>
+        <div class="tags"><span>#Morvariz</span><span>#مدیریت_لابراتوار</span><span>#لابراتوار_دندانسازی</span><span>#DentalLab</span></div>
+      </div>
+      <ul class="warnlist"><li>برای مقصد instagram فایل تصویر پیدا نشد؛ متن تأیید می‌شود، تصویر نه.</li></ul>
+      
+      <div class="note">
+        <label for="note-2027-01-07-action-first-fa">یادداشت (اختیاری)</label>
+        <input id="note-2027-01-07-action-first-fa" type="text" maxlength="500" autocomplete="off"
+          placeholder="مثلاً: قبل از انتشار، عدد قیمت را چک کن">
+      </div>
+      <div class="actions">
+        <button class="btn approve" type="button" data-action="approved">تأیید</button>
+        <button class="btn reject" type="button" data-action="rejected">رد</button>
+        <button class="btn snooze" type="button" data-action="snoozed">تعویق ۱ ساعت</button>
+        <span class="status" data-status role="status" aria-live="polite"></span>
+      </div>
+    </article>
 
   <div class="foot">
     <p><strong>تصمیم‌ها کجا می‌روند؟</strong></p>
@@ -157,7 +422,7 @@ a{color:var(--blue)}
   </div>
 </main>
 
-<script id="review-data" type="application/json">{"generatedAt":"2026-11-25T11:23:14.862Z","approver":"owner:review-page","expireHours":72,"snoozeMinutes":60,"posts":[]}</script>
+<script id="review-data" type="application/json">{"generatedAt":"2026-12-27T12:29:36.241Z","approver":"owner:review-page","expireHours":72,"snoozeMinutes":60,"posts":[{"id":"2026-12-29-tooth-truth-fa","payloadHash":"sha256:c2c99a16243bc13f7d8f81ed27962355821b5973ce8538be3b4c9f57b5e6295a","targets":["instagram"],"locale":"fa"},{"id":"2026-12-31-release-decision-fa","payloadHash":"sha256:3eab6a2ab0516df3bff596238602bb3f42b8fc5d470e251e91448f4be7e782d8","targets":["instagram"],"locale":"fa"},{"id":"2027-01-02-whole-lab-fa","payloadHash":"sha256:8a9a9c11cc240a880d34f19eb6788a399d0aa59b3a0ed77085e07232a5db2e94","targets":["instagram"],"locale":"fa"},{"id":"2027-01-03-until-delivered-fa","payloadHash":"sha256:e1cdfef6a4f1555c3ba0bab191d0659b5704379812a7b64c85aba801cfc5ebd8","targets":["instagram"],"locale":"fa"},{"id":"2027-01-05-finance-truth-fa","payloadHash":"sha256:3bdcde7a51a055c560455ed1591cac436064af53b781c2dbe0baa21c48e6693f","targets":["instagram"],"locale":"fa"},{"id":"2027-01-07-action-first-fa","payloadHash":"sha256:3febbbd72819b941751b5c2d7c4ba79dd16a7a35213d4c90db5733dd08eb0ba3","targets":["instagram"],"locale":"fa"}]}</script>
 <script>
 (function () {
   "use strict";

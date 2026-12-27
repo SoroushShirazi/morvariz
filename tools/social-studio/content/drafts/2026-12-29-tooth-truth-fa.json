@@ -1,0 +1,86 @@
+{
+  "id": "2026-12-29-tooth-truth-fa",
+  "briefFa": "نمودار دندان از خود پرونده ساخته می‌شود؛ نه از یک تصویر تزئینی. نمایش کاربرد واقعی اپلیکیشن در بخش بالینی.",
+  "contentType": "product-highlight",
+  "targets": [
+    "instagram"
+  ],
+  "locales": [
+    "fa"
+  ],
+  "localeByPlatform": {
+    "instagram": [
+      "fa"
+    ]
+  },
+  "scheduledAt": "2026-12-29T19:30:00+03:30",
+  "state": "drafted",
+  "assets": [
+    {
+      "id": "asset-2026-12-29-tooth-truth-fa",
+      "type": "image",
+      "filePath": "content/assets/2026-12/d2bcfe17-tooth-truth-fa.png",
+      "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/post-02-tooth-truth.png",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "contentType": "image/png",
+      "durationSeconds": null,
+      "sha256": "d2bcfe170fb5cc783362280f8f99caf88462e980be31529661c0086ca7a7ccfa",
+      "notesFa": "نمودار دندان همان پرونده در اپلیکیشن Morvariz (دادهٔ نمایشی؛ بدون اطلاعات بیمار واقعی)."
+    }
+  ],
+  "texts": {
+    "fa": {
+      "text": "هر پروندهٔ بالینی از دندان شروع می‌شود.\n\nدر Morvariz نمودار دندان از خودِ پرونده ساخته می‌شود؛ از همان اقلام ثبت‌شده، با همان دندان‌ها و همان تاریخچه. می‌توانی دندان‌های دائمی و شیری را ببینی، شماره‌گذاری FDI یا یونیورسال و پالمر را انتخاب کنی و وضعیت هر دندان را از روی اقلام همان پرونده بخوانی.\n\nنمودار همان چیزی را نشان می‌دهد که ثبت شده است؛ معاینه و تصمیم بالینی همچنان کار دندان‌پزشک است.\n\nبرای شروع، از لینک بایو یک حساب بسازید.",
+      "hashtags": [
+        "#Morvariz",
+        "#لابراتوار_دندانسازی",
+        "#پرونده_بالینی",
+        "#DentalLab"
+      ],
+      "altText": "نمودار دندان‌های دائمی در پروندهٔ نمایشی Morvariz با شماره‌گذاری FDI؛ یک دندان انتخاب شده و راهنمای وضعیت اقلام ثبت‌شده دیده می‌شود."
+    },
+    "en": {
+      "text": "A clinical record starts with the tooth.\n\nIn Morvariz the dental chart is built from the case's own recorded lines: the same teeth and the same history. You can view permanent and primary dentition, choose FDI, Universal or Palmer numbering, and read each tooth's state from those recorded lines.\n\nThe chart shows what has been recorded; examination and clinical judgement stay with the dentist.\n\nCreate an account from the link in bio to get started.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#ClinicalRecord",
+        "#DentalChart"
+      ],
+      "altText": "Permanent dentition chart in a demo Morvariz case using FDI numbering, with one tooth selected and a legend for the recorded item states."
+    },
+    "ar": {
+      "text": "الملف السريري يبدأ من السن.\n\nفي Morvariz تُبنى خريطة الأسنان من بنود الملف نفسه: الأسنان ذاتها والتاريخ ذاته. يمكنك عرض الأسنان الدائمة واللبنية، واختيار ترقيم FDI أو يونيفرسال أو بالمر، وقراءة حالة كل سن من البنود المسجلة.\n\nالخريطة تُظهر ما تم تسجيله فقط؛ أما الفحص والقرار السريري فمسؤوليتهما على طبيب الأسنان.\n\nأنشئ حسابًا من الرابط في البايو للبدء.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#الملف_السريري",
+        "#خريطة_الأسنان"
+      ],
+      "altText": "خريطة الأسنان الدائمة في ملف تجريبي على Morvariz بترقيم FDI، مع تحديد سن واحد ودليل لحالات البنود المسجلة."
+    },
+    "de": {
+      "text": "Eine klinische Akte beginnt beim Zahn.\n\nIn Morvariz wird das Zahnschema aus den eigenen Einträgen des Falls aufgebaut: dieselben Zähne, dieselbe Historie. Sie können das bleibende Gebiss und das Milchgebiss ansehen, zwischen FDI-, Universal- und Palmer-Nummerierung wählen und den Zustand jedes Zahns aus den erfassten Einträgen ablesen.\n\nDas Schema zeigt, was erfasst wurde; Untersuchung und klinische Beurteilung bleiben Aufgabe des Zahnarztes.\n\nKonto erstellen über den Link in der Bio und loslegen.",
+      "hashtags": [
+        "#Morvariz",
+        "#DentalLab",
+        "#Fallakte",
+        "#Zahnschema"
+      ],
+      "altText": "Zahnschema des bleibenden Gebisses in einem Demo-Fall in Morvariz mit FDI-Nummerierung, einem ausgewählten Zahn und einer Legende zu erfassten Einträgen."
+    }
+  },
+  "disclaimers": {
+    "fa": "این تصویر از دادهٔ نمایشی و ساختگی تهیه شده و شامل اطلاعات بیمار واقعی نیست.",
+    "en": "This image uses synthetic demo data and contains no real patient information.",
+    "ar": "أُعدّت هذه الصورة من بيانات تجريبية اصطناعية ولا تتضمن أي معلومات مريض حقيقية.",
+    "de": "Dieses Bild nutzt synthetische Demodaten und enthält keine echten Patientendaten."
+  },
+  "createdAt": "2026-12-27T12:27:22.147Z",
+  "updatedAt": "2026-12-27T12:27:22.147Z",
+  "history": [],
+  "approval": null,
+  "payload": null
+}
