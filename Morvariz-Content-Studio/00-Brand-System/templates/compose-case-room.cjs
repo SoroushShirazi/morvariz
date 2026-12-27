@@ -913,7 +913,7 @@ const scenes = [coverSlide, sceneSlide, evidenceSlide, compareSlide, rootSlide, 
           warnings.push(`${ep.slug} slide-${String(i + 1).padStart(2, '0')} overflow ${JSON.stringify(check)}`);
         }
         const outFile = path.join(dir, `${String(i + 1).padStart(2, '0')}.jpg`);
-        await page.screenshot({ path: outFile, type: 'jpeg', quality: 93, animations: 'disabled' });
+        await page.screenshot({ path: outFile, type: 'jpeg', quality: 97, animations: 'disabled' });
         const size = Math.round(fs.statSync(outFile).size / 1024);
         sizeSum += size;
       }
