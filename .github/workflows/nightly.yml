@@ -204,8 +204,10 @@ jobs:
           & $env:E2E_SQLCMD -S $env:E2E_DB_SERVER -E -b -Q "IF DB_ID(N'$env:E2E_DB_NAME') IS NULL CREATE DATABASE [$env:E2E_DB_NAME]; ALTER DATABASE [$env:E2E_DB_NAME] SET COMPATIBILITY_LEVEL = 150;"
           if ($LASTEXITCODE -ne 0) { throw "Could not create $env:E2E_DB_NAME (exit $LASTEXITCODE)." }
 
-      - name: Apply migrations and start API + Vite
+      - name: Apply migrations, start API + Vite, and run Playwright E2E
         shell: pwsh
+        env:
+          PLAYWRIGHT_PROJECT: ${{ inputs.playwright_project }}
         run: |
           $ErrorActionPreference = 'Stop'
           New-Item -ItemType Directory -Force -Path artifacts/e2e-logs | Out-Null
@@ -243,12 +245,9 @@ jobs:
           Wait-Ready 'API' 'http://127.0.0.1:5299/api/v1/info'
           Wait-Ready 'WEB' 'http://127.0.0.1:5290/'
 
-      - name: Run Playwright E2E
-        shell: pwsh
-        env:
-          PLAYWRIGHT_PROJECT: ${{ inputs.playwright_project }}
-        run: |
-          $ErrorActionPreference = 'Stop'
+          # Keep the API, Vite and Playwright run in the SAME step: hosted Windows
+          # runners terminate step-scoped child processes when a step finishes, so
+          # starting servers in one step and testing in the next killed the API.
           $requested = if ($env:PLAYWRIGHT_PROJECT) { $env:PLAYWRIGHT_PROJECT } else { 'desktop-1280' }
           $project = switch ($requested) {
             'desktop-1280' { 'desktop' }
