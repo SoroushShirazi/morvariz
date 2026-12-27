@@ -43,11 +43,13 @@ $webLog = Join-Path $logDir "demo-stack-web-$WebPort-$stamp.log"
 
 $jwtKey = if ($env:Jwt__SigningKey) { $env:Jwt__SigningKey } else { 'dev-only-key-NOT-FOR-PRODUCTION-0123456789abcdef' }
 $otpPepper = if ($env:Otp__NationalCodePepper) { $env:Otp__NationalCodePepper } else { 'dev-only-pepper-NOT-FOR-PRODUCTION-0123456789abcdef' }
+$otpCodePepper = if ($env:Otp__CodePepper) { $env:Otp__CodePepper } else { 'dev-only-otp-pepper-NOT-FOR-PRODUCTION-0123456789abcdef' }
 
 $spawn = @{
     ConnectionStrings__Default = 'Server=localhost;Database=DentalLabOs_Demo;Trusted_Connection=True;Encrypt=True;TrustServerCertificate=True;'
     Jwt__SigningKey = $jwtKey
     Otp__NationalCodePepper = $otpPepper
+    Otp__CodePepper = $otpCodePepper
     ASPNETCORE_ENVIRONMENT = 'Development'
     E2E_API_URL = "http://127.0.0.1:$ApiPort/api/v1"
     E2E_WEB_PORT = "$WebPort"

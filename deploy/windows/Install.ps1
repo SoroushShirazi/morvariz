@@ -131,13 +131,16 @@ $keyBytes = New-Object byte[] 32
 $rng.GetBytes($keyBytes)
 $pepperBytes = New-Object byte[] 32
 $rng.GetBytes($pepperBytes)
+$codePepperBytes = New-Object byte[] 32
+$rng.GetBytes($codePepperBytes)
 $rng.Dispose()
 $jwtKey = [Convert]::ToBase64String($keyBytes)
 $otpPepper = [Convert]::ToBase64String($pepperBytes)
+$otpCodePepper = [Convert]::ToBase64String($codePepperBytes)
 $config = [ordered]@{
   ConnectionStrings = @{ Default = $ConnectionString }
   Jwt               = @{ SigningKey = $jwtKey }
-  Otp               = @{ NationalCodePepper = $otpPepper }
+  Otp               = @{ NationalCodePepper = $otpPepper; CodePepper = $otpCodePepper }
   FileStorage       = @{ RootPath = $filesDir }
   Frontend          = @{ Path = $frontendDir }
   Hosting           = @{ WindowsService = $true }

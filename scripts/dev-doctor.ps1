@@ -543,6 +543,17 @@ if ($configLoaded) {
         Add-Result PASS 'Otp:NationalCodePepper' "configured (length $(([string]$pepper.Value).Length), source: $($pepper.Source))"
     }
 
+    $codePepper = Get-Setting 'Otp:CodePepper'
+    if (-not $codePepper.Found -or [string]::IsNullOrWhiteSpace([string]$codePepper.Value)) {
+        Add-Result FAIL 'Otp:CodePepper' 'missing or empty; the API will refuse to start' 'Add Otp:CodePepper to appsettings.Development.json (at least 16 characters), or set $env:Otp__CodePepper from a local secret store.'
+    } elseif (([string]$codePepper.Value).Length -lt 16) {
+        Add-Result FAIL 'Otp:CodePepper' "length $(([string]$codePepper.Value).Length), minimum is 16" 'Set a 16+ character pepper via Otp__CodePepper.'
+    } elseif (Test-DevSentinel ([string]$codePepper.Value)) {
+        Add-Result WARN 'Otp:CodePepper' "development sentinel (length $(([string]$codePepper.Value).Length)) - API can boot" 'Expected locally. Replace it from a secret store before staging or production. Changing it invalidates pending OTP codes.'
+    } else {
+        Add-Result PASS 'Otp:CodePepper' "configured (length $(([string]$codePepper.Value).Length), source: $($codePepper.Source))"
+    }
+
     $connection = Get-Setting 'ConnectionStrings:Default'
     if (-not $connection.Found -or [string]::IsNullOrWhiteSpace([string]$connection.Value)) {
         Add-Result FAIL 'ConnectionStrings:Default' 'missing or empty' 'Set it in appsettings.Development.json or $env:ConnectionStrings__Default.'

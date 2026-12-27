@@ -120,6 +120,7 @@ jobs:
       ASPNETCORE_ENVIRONMENT: Development
       Jwt__SigningKey: "dev-only-key-NOT-FOR-PRODUCTION-0123456789abcdef"
       Otp__NationalCodePepper: "dev-only-pepper-NOT-FOR-PRODUCTION-0123456789abcdef"
+      Otp__CodePepper: "dev-only-otp-pepper-NOT-FOR-PRODUCTION-0123456789abcdef"
       Saas__Platform__DevEmailDomain: "lab.test"
       Saas__Billing__Provider: "sandbox"
       Saas__Billing__WebhookSecret: "e2e-only-billing-webhook-secret-0123456789abcdef"

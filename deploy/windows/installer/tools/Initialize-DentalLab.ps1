@@ -60,6 +60,7 @@ if (-not (Test-Path $devConfig) -and -not (Test-Path $prodConfig)) {
 
     if (-not $config.Otp) { $config | Add-Member -NotePropertyName Otp -NotePropertyValue ([pscustomobject]@{}) -Force }
     $config.Otp | Add-Member -NotePropertyName NationalCodePepper -NotePropertyValue (New-RandomBase64 32) -Force
+    $config.Otp | Add-Member -NotePropertyName CodePepper -NotePropertyValue (New-RandomBase64 32) -Force
 
     if (-not $config.DeliveryWebhooks) { $config | Add-Member -NotePropertyName DeliveryWebhooks -NotePropertyValue ([pscustomobject]@{}) -Force }
     $config.DeliveryWebhooks | Add-Member -NotePropertyName Secret -NotePropertyValue (New-RandomBase64 32) -Force
@@ -87,6 +88,25 @@ if (-not (Test-Path $devConfig) -and -not (Test-Path $prodConfig)) {
     $envName = 'Production'
 } else {
     $envName = 'Development'
+}
+
+# Upgrade safety: configurations generated before Otp:CodePepper was required must
+# receive a fresh pepper before the new API validates options on startup.
+foreach ($existingConfigPath in @($devConfig, $prodConfig)) {
+    if (-not (Test-Path $existingConfigPath)) { continue }
+    try {
+        $existingCfg = Get-Content $existingConfigPath -Raw | ConvertFrom-Json
+        if ($existingCfg.Otp -and -not [string]::IsNullOrWhiteSpace([string]$existingCfg.Otp.CodePepper)) { continue }
+        if (-not $existingCfg.Otp) {
+            $existingCfg | Add-Member -NotePropertyName Otp -NotePropertyValue ([pscustomobject]@{}) -Force
+        }
+        $existingCfg.Otp | Add-Member -NotePropertyName CodePepper -NotePropertyValue (New-RandomBase64 32) -Force
+        $existingCfg | ConvertTo-Json -Depth 20 | Set-Content $existingConfigPath -Encoding UTF8
+        Write-Host "Updated $existingConfigPath with Otp:CodePepper."
+    }
+    catch {
+        Write-Host "WARNING: could not verify Otp:CodePepper in $existingConfigPath" -ForegroundColor Yellow
+    }
 }
 
 $env:ASPNETCORE_ENVIRONMENT = $envName

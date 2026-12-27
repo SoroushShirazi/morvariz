@@ -124,6 +124,23 @@ Copy-Item (Join-Path $StageDir 'frontend') $InstallDir -Recurse -Force
 
 # --- 4. config (generated once, preserved on upgrade) ------------------------
 if ($existingConfig) {
+  try {
+    $parsedConfig = $existingConfig | ConvertFrom-Json
+    if (-not $parsedConfig.Otp) {
+      $parsedConfig | Add-Member -NotePropertyName Otp -NotePropertyValue ([pscustomobject]@{}) -Force
+    }
+    if ([string]::IsNullOrWhiteSpace([string]$parsedConfig.Otp.CodePepper)) {
+      $migrateRng = New-Object Security.Cryptography.RNGCryptoServiceProvider
+      $migrateCodePepperBytes = New-Object byte[] 32
+      $migrateRng.GetBytes($migrateCodePepperBytes)
+      $migrateRng.Dispose()
+      $parsedConfig.Otp | Add-Member -NotePropertyName CodePepper -NotePropertyValue ([Convert]::ToBase64String($migrateCodePepperBytes)) -Force
+      $existingConfig = $parsedConfig | ConvertTo-Json -Depth 10
+    }
+  }
+  catch {
+    Write-Host '  WARNING: could not parse existing local configuration; preserving as-is.' -ForegroundColor Yellow
+  }
   Set-Content -Path $configPath -Value $existingConfig -Encoding UTF8
   Write-Host '  keeping existing local configuration.' -ForegroundColor DarkGray
 }
@@ -132,13 +149,15 @@ else {
   $rng = New-Object Security.Cryptography.RNGCryptoServiceProvider
   $keyBytes = New-Object byte[] 32
   $pepperBytes = New-Object byte[] 32
+  $codePepperBytes = New-Object byte[] 32
   $rng.GetBytes($keyBytes)
   $rng.GetBytes($pepperBytes)
+  $rng.GetBytes($codePepperBytes)
   $rng.Dispose()
   $config = [ordered]@{
     ConnectionStrings = @{ Default = $ConnectionString }
     Jwt               = @{ SigningKey = [Convert]::ToBase64String($keyBytes) }
-    Otp               = @{ NationalCodePepper = [Convert]::ToBase64String($pepperBytes) }
+    Otp               = @{ NationalCodePepper = [Convert]::ToBase64String($pepperBytes); CodePepper = [Convert]::ToBase64String($codePepperBytes) }
     FileStorage       = @{ RootPath = $filesDir }
     Frontend          = @{ Path = '../frontend' }
     Serilog           = @{
