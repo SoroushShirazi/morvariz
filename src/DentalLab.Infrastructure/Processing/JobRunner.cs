@@ -55,9 +55,33 @@ public sealed class DbJobQueue(OperationsDbContext db, IClock clock, IOptions<Jo
         };
         db.JobQueueItems.Add(row);
         if (request.CommitImmediately)
-            await db.SaveChangesAsync(cancellationToken);
+        {
+            try
+            {
+                await db.SaveChangesAsync(cancellationToken);
+            }
+            catch (DbUpdateException ex) when (IsUniqueIndexViolation(ex))
+            {
+                // Concurrent producer inserted the same (TenantId, IdempotencyKey)
+                // between our read and write. The unique index is the arbiter:
+                // detach the losing row and return the winner's job id.
+                db.Entry(row).State = EntityState.Detached;
+                var raced = await db.JobQueueItems
+                    .IgnoreQueryFilters()
+                    .AsNoTracking()
+                    .Where(j => j.TenantId == request.TenantId && j.IdempotencyKey == request.IdempotencyKey)
+                    .Select(j => (Guid?)j.Id)
+                    .FirstOrDefaultAsync(cancellationToken);
+                if (raced is not null) return Result<Guid>.Ok(raced.Value);
+                return Result<Guid>.Fail(Errors.Conflict("A job with this idempotency key already exists."));
+            }
+        }
         return Result<Guid>.Ok(row.Id);
     }
+
+    private static bool IsUniqueIndexViolation(DbUpdateException ex) =>
+        ex.InnerException is Microsoft.Data.SqlClient.SqlException sql
+        && (sql.Number == 2601 || sql.Number == 2627);
 }
 
 public sealed class JobRunner(
