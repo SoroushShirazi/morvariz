@@ -1,0 +1,11 @@
+The shade photo sits in a technician’s phone gallery, the scan in reception’s private chat and the form on someone else’s laptop. Three files arrive through three channels for one job, none attached to the case. When a new version arrives, nobody can tell which piece belongs to it.
+
+A file not attached to the case disappears when a phone changes or a person leaves, and the team has to hunt for it again. The wrong version also finds its way to production more easily.
+
+In Morvariz photos, scans and forms attach to the exact case version so the person building the job sees the right file.
+
+Swipe through and save the bench card on slide 9.
+
+This carousel uses synthetic demo data and contains no real patient information.
+
+#Morvariz #CaseRoom #DentalLab

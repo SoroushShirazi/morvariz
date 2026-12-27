@@ -1,6 +1,6 @@
 {
   "id": "2026-12-27-case-room-001-version",
-  "briefFa": "اتاق پرونده CR-001: نسخهٔ سوم را کی دید؟ — کاروسل ده‌اسلایدی نسخه‌ها و تحویل کار؛ پروندهٔ نمایشی با ده شاهد تصویری و قاعدهٔ میز کار.",
+  "briefFa": "اتاق پرونده CR-001: نسخهٔ دوم را کی دید؟ — کاروسل ده‌اسلایدی نسخه‌ها و تحویل کار؛ پروندهٔ نمایشی با ده شاهد تصویری و قاعدهٔ میز کار.",
   "contentType": "product-highlight",
   "targets": [
     "instagram"
@@ -19,156 +19,156 @@
     {
       "id": "asset-2026-12-27-case-room-001-version-01",
       "type": "image",
-      "filePath": "content/assets/2026-12/case-room/cr-001-version/19c45a0b845c-cr-001-version-01.jpg",
+      "filePath": "content/assets/2026-12/case-room/cr-001-version/9f45329de158-cr-001-version-01.jpg",
       "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-001-version/01.jpg",
       "aspect": "4:5",
       "width": 1080,
       "height": 1350,
       "contentType": "image/jpeg",
       "durationSeconds": null,
-      "sha256": "19c45a0b845cdcd819dea6978482b8aa93bfbd88af8523b30f9aaa7652e4a131",
-      "altText": "جلد پروندهٔ ۰۰۱: «نسخهٔ سوم را کی دید؟» — دو نسخه در گفت‌وگو، یک نسخه روی میز؛ صف تولید هنوز روی نسخهٔ اول است.",
+      "sha256": "9f45329de158c3c6bb3ba52e0eceda5f8cebca667181ce84a9a25b539abea845",
+      "altText": "جلد پروندهٔ ۰۰۱: «نسخهٔ دوم را کی دید؟» — همان یک تغییر، سه جا پراکنده است؛ صف تولید هنوز نسخهٔ ۱ را می‌سازد.",
       "notesFa": "اتاق پرونده CR-001 — اسلاید 1 از ۱۰؛ دادهٔ نمایشی و ساختگی."
     },
     {
       "id": "asset-2026-12-27-case-room-001-version-02",
       "type": "image",
-      "filePath": "content/assets/2026-12/case-room/cr-001-version/0d509de19e76-cr-001-version-02.jpg",
+      "filePath": "content/assets/2026-12/case-room/cr-001-version/98dc925a5649-cr-001-version-02.jpg",
       "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-001-version/02.jpg",
       "aspect": "4:5",
       "width": 1080,
       "height": 1350,
       "contentType": "image/jpeg",
       "durationSeconds": null,
-      "sha256": "0d509de19e7628ff0cd279e77d76622b86739420fee1a8256d3b8af523001ebf",
-      "altText": "صحنهٔ آغازین ۱۶:۴۲ در کلینیک ← لابراتوار. دکتر زنگ می‌زند تا مطمئن شود تغییر رنگ رسیده. تکنسین می‌گوید آخرین چیزی که دیده نسخهٔ دوشنبه بوده. هیچ‌کس اشتباه نمی‌کند؛ هر کس فقط تکه‌ای از پرونده را در جیب خودش دارد.",
+      "sha256": "98dc925a564939301a0509fd9278b9ea47fbbfc56432718d533a3761e054000e",
+      "altText": "صحنهٔ آغازین ۱۶:۴۲ در کلینیک ← لابراتوار. دکتر زنگ می‌زند تا مطمئن شود تغییر رنگ رسیده. تکنسین می‌گوید آخرین چیزی که دیده نسخهٔ ۱ بوده. هیچ‌کس اشتباه نمی‌کند؛ هر کس فقط تکه‌ای از پرونده را در جیب خودش دارد.",
       "notesFa": "اتاق پرونده CR-001 — اسلاید 2 از ۱۰؛ دادهٔ نمایشی و ساختگی."
     },
     {
       "id": "asset-2026-12-27-case-room-001-version-03",
       "type": "image",
-      "filePath": "content/assets/2026-12/case-room/cr-001-version/870ce7b6232d-cr-001-version-03.jpg",
+      "filePath": "content/assets/2026-12/case-room/cr-001-version/f4b350f5ff6d-cr-001-version-03.jpg",
       "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-001-version/03.jpg",
       "aspect": "4:5",
       "width": 1080,
       "height": 1350,
       "contentType": "image/jpeg",
       "durationSeconds": null,
-      "sha256": "870ce7b6232d306130b0775b09b24c719174e293567a1eee25c46413b0dc929c",
+      "sha256": "f4b350f5ff6d3b73db3bd814c8cbfc57c5fee76b45f22968d07c1462b53b331c",
       "altText": "سند ۱ — تغییر رنگ، بیرون از پرونده: بازسازی گفت‌وگوی نمایشی",
       "notesFa": "اتاق پرونده CR-001 — اسلاید 3 از ۱۰؛ دادهٔ نمایشی و ساختگی."
     },
     {
       "id": "asset-2026-12-27-case-room-001-version-04",
       "type": "image",
-      "filePath": "content/assets/2026-12/case-room/cr-001-version/0b2deb63ef48-cr-001-version-04.jpg",
+      "filePath": "content/assets/2026-12/case-room/cr-001-version/0cbc2a9265d3-cr-001-version-04.jpg",
       "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-001-version/04.jpg",
       "aspect": "4:5",
       "width": 1080,
       "height": 1350,
       "contentType": "image/jpeg",
       "durationSeconds": null,
-      "sha256": "0b2deb63ef484ca5f9a9d51d18909dfe50409c7556cd59075035d337327cbdd4",
+      "sha256": "0cbc2a9265d3ca94237958c055789d7318166f96195a187f5d1e6a7c58d38e87",
       "altText": "مقایسهٔ سند ۲ / دو روایت از یک کار: نسخهٔ روی میز در برابر نسخهٔ در تولید. اختلاف وارد تولید شد",
       "notesFa": "اتاق پرونده CR-001 — اسلاید 4 از ۱۰؛ دادهٔ نمایشی و ساختگی."
     },
     {
       "id": "asset-2026-12-27-case-room-001-version-05",
       "type": "image",
-      "filePath": "content/assets/2026-12/case-room/cr-001-version/c233402d9870-cr-001-version-05.jpg",
+      "filePath": "content/assets/2026-12/case-room/cr-001-version/259c01dc780b-cr-001-version-05.jpg",
       "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-001-version/05.jpg",
       "aspect": "4:5",
       "width": 1080,
       "height": 1350,
       "contentType": "image/jpeg",
       "durationSeconds": null,
-      "sha256": "c233402d9870cd60966dcb4ce077ee771db1d87be4a08b7391426c9dc6d1864f",
+      "sha256": "259c01dc780ba91d078602850fe506c5c399f1d5d0583606e6aaf2730c906ac3",
       "altText": "نقشهٔ علت: تصمیم در حافظهٔ سه نفر پخش شد و هیچ‌کدام مالکش نبود. شکاف بین برگهٔ میز و صف تولید؛ تصمیم وارد پرونده نشد.",
       "notesFa": "اتاق پرونده CR-001 — اسلاید 5 از ۱۰؛ دادهٔ نمایشی و ساختگی."
     },
     {
       "id": "asset-2026-12-27-case-room-001-version-06",
       "type": "image",
-      "filePath": "content/assets/2026-12/case-room/cr-001-version/36ea4564d364-cr-001-version-06.jpg",
+      "filePath": "content/assets/2026-12/case-room/cr-001-version/fc0c54234d4c-cr-001-version-06.jpg",
       "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-001-version/06.jpg",
       "aspect": "4:5",
       "width": 1080,
       "height": 1350,
       "contentType": "image/jpeg",
       "durationSeconds": null,
-      "sha256": "36ea4564d3641c3b04644d79f3e8844722e01076093da72427c897ee9ca935cc",
+      "sha256": "fc0c54234d4cf9f18a1ab97c66d8e79afb582f4d29b8ca07f7ad7bb285394ad6",
       "altText": "پوستر هزینه: دوباره‌کاری. هیچ عددی در گزارش نیامد؛ همین سه چیز کافی است که پرونده را گران کند.",
       "notesFa": "اتاق پرونده CR-001 — اسلاید 6 از ۱۰؛ دادهٔ نمایشی و ساختگی."
     },
     {
       "id": "asset-2026-12-27-case-room-001-version-07",
       "type": "image",
-      "filePath": "content/assets/2026-12/case-room/cr-001-version/4a014453b04c-cr-001-version-07.jpg",
+      "filePath": "content/assets/2026-12/case-room/cr-001-version/d49f5734c792-cr-001-version-07.jpg",
       "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-001-version/07.jpg",
       "aspect": "4:5",
       "width": 1080,
       "height": 1350,
       "contentType": "image/jpeg",
       "durationSeconds": null,
-      "sha256": "4a014453b04c9a892d23f27e7279e9ea444381acb12cbefe08d91103ebef7b05",
+      "sha256": "d49f5734c7922a514112936fb41fd47a7fea926f559e941b7d50b9e05471ad4b",
       "altText": "قاعدهٔ اتاق پرونده: یک پرونده، یک نسخهٔ معتبر.",
       "notesFa": "اتاق پرونده CR-001 — اسلاید 7 از ۱۰؛ دادهٔ نمایشی و ساختگی."
     },
     {
       "id": "asset-2026-12-27-case-room-001-version-08",
       "type": "image",
-      "filePath": "content/assets/2026-12/case-room/cr-001-version/d0d97f3d5a1d-cr-001-version-08.jpg",
+      "filePath": "content/assets/2026-12/case-room/cr-001-version/823e3cf1185c-cr-001-version-08.jpg",
       "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-001-version/08.jpg",
       "aspect": "4:5",
       "width": 1080,
       "height": 1350,
       "contentType": "image/jpeg",
       "durationSeconds": null,
-      "sha256": "d0d97f3d5a1d652378c509fbe8d7a4a261f42528405218bf95f2860645ec7861",
+      "sha256": "823e3cf1185cdf6c15e494d928045ed93a5755d48c1c57c16e3377b04cbce710",
       "altText": "ثبت روی پرونده در Morvariz: تغییر روی همان پرونده می‌نشیند و نسخهٔ فعال را همه از یک جا می‌خوانند.",
       "notesFa": "اتاق پرونده CR-001 — اسلاید 8 از ۱۰؛ دادهٔ نمایشی و ساختگی."
     },
     {
       "id": "asset-2026-12-27-case-room-001-version-09",
       "type": "image",
-      "filePath": "content/assets/2026-12/case-room/cr-001-version/ee7254512614-cr-001-version-09.jpg",
+      "filePath": "content/assets/2026-12/case-room/cr-001-version/61f7e936b13c-cr-001-version-09.jpg",
       "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-001-version/09.jpg",
       "aspect": "4:5",
       "width": 1080,
       "height": 1350,
       "contentType": "image/jpeg",
       "durationSeconds": null,
-      "sha256": "ee7254512614b74343a8f974fbfcb5a9ebb65bb63052e3002624a46a269675ad",
+      "sha256": "61f7e936b13c22d1bcb28399913a514409edc16f05bf59cec4e1f96e2df9c851",
       "altText": "کارت میز: قبل از شروع کار، این چهار خط را چک کن.",
       "notesFa": "اتاق پرونده CR-001 — اسلاید 9 از ۱۰؛ دادهٔ نمایشی و ساختگی."
     },
     {
       "id": "asset-2026-12-27-case-room-001-version-10",
       "type": "image",
-      "filePath": "content/assets/2026-12/case-room/cr-001-version/f3be96156f08-cr-001-version-10.jpg",
+      "filePath": "content/assets/2026-12/case-room/cr-001-version/f5c99c240ce3-cr-001-version-10.jpg",
       "publicUrl": "https://raw.githubusercontent.com/SoroushShirazi/morvariz/main/Morvariz-Content-Studio/03-Processed-Assets/posts/fa/case-room/cr-001-version/10.jpg",
       "aspect": "4:5",
       "width": 1080,
       "height": 1350,
       "contentType": "image/jpeg",
       "durationSeconds": null,
-      "sha256": "f3be96156f088c5f9738f8fe437b373af4311915dbc8e9c07c214a332c437bc4",
+      "sha256": "f5c99c240ce34f4c3e0cfc97114d97261147d6b473338e3f1baebbc574b232c8",
       "altText": "پایان پرونده: حافظهٔ آدم‌ها جای نسخه‌ها نیست. این را برای تیمی بفرست که نسخه‌ها را در گفت‌وگو نگه می‌دارد.",
       "notesFa": "اتاق پرونده CR-001 — اسلاید 10 از ۱۰؛ دادهٔ نمایشی و ساختگی."
     }
   ],
   "texts": {
     "fa": {
-      "text": "سه‌شنبه ساعت ۱۶:۴۲، دکتر زنگ می‌زند: «رنگ را A2 کردم؛ رسید؟» تکنسین می‌گوید آخرین چیزی که دیده نسخهٔ دوشنبه بوده.\n\nهیچ‌کس دروغ نمی‌گوید. نسخهٔ جدید در یک پیام صوتی است، نسخهٔ قبلی روی برگهٔ کنار میز، و صف تولید هنوز روی نسخهٔ اول مانده. تصمیم بین سه حافظه پخش شده و هیچ‌کدام مالکش نیست.\n\nنتیجه‌اش دوباره‌کاری است: نوبت بیمار عقب می‌افتد، تکنسین دوباره روی همان کار وقت می‌گذارد و اعتماد بین کلینیک و لابراتوار ترک می‌خورد.\n\nراه‌حل پیچیده نیست: یک نسخهٔ معتبر، ثبت‌شدن نام تأییدکننده، و نگه‌داشتن نسخهٔ قبلی به‌جای پاک‌کردنش. در Morvariz هر تغییر روی همان پرونده ثبت می‌شود تا همه یک نسخه را ببینند.\n\nاسلایدها را ورق بزن و کارت میز آخر را ذخیره کن. این پرونده را برای کسی بفرست که هنوز نسخه‌ها را در گفت‌وگو نگه می‌دارد.",
+      "text": "سه‌شنبه ساعت ۱۶:۴۲، دکتر زنگ می‌زند: «رنگ را A2 کردم؛ رسید؟» تکنسین می‌گوید آخرین چیزی که دیده نسخهٔ ۱ بوده.\n\nهیچ‌کس دروغ نمی‌گوید. نسخهٔ جدید در یک پیام صوتی است، نسخهٔ قبلی روی برگهٔ کنار میز، و صف تولید هنوز روی نسخهٔ اول مانده. تصمیم بین سه حافظه پخش شده و هیچ‌کدام مالکش نیست.\n\nنتیجه‌اش دوباره‌کاری است: نوبت بیمار عقب می‌افتد، تکنسین دوباره روی همان کار وقت می‌گذارد و اعتماد بین کلینیک و لابراتوار ترک می‌خورد.\n\nراه‌حل پیچیده نیست: یک نسخهٔ معتبر، ثبت‌شدن نام تأییدکننده، و نگه‌داشتن نسخهٔ قبلی به‌جای پاک‌کردنش. در Morvariz هر تغییر روی همان پرونده ثبت می‌شود تا همه یک نسخه را ببینند.\n\nاسلایدها را ورق بزن و کارت میز اسلاید ۹ را ذخیره کن. این پرونده را برای کسی بفرست که هنوز نسخه‌ها را در گفت‌وگو نگه می‌دارد. این پرونده نمایشی است و داده‌هایش ساختگی‌اند.",
       "hashtags": [
         "#Morvariz",
         "#اتاق_پرونده",
         "#لابراتوار_دندانسازی"
       ],
-      "altText": "کاروسل ده‌اسلایدی «اتاق پرونده»، پروندهٔ ۰۰۱: نسخهٔ سوم را کی دید؟. دو نسخه در گفت‌وگو، یک نسخه روی میز؛ صف تولید هنوز روی نسخهٔ اول است."
+      "altText": "کاروسل ده‌اسلایدی «اتاق پرونده»، پروندهٔ ۰۰۱: نسخهٔ دوم را کی دید؟. همان یک تغییر، سه جا پراکنده است؛ صف تولید هنوز نسخهٔ ۱ را می‌سازد."
     },
     "en": {
-      "text": "Tuesday, 16:42. The clinic calls: “I changed the shade to A2; did you get it?” The technician says the last version they saw was Monday’s.\n\nNobody is lying. The new decision lives in a voice note, the old one on a slip by the bench, and production is still on version one. Three memories hold three pieces; nobody owns the whole case.\n\nRework follows: an appointment moves, the technician spends time on the same job again, and trust between the two teams cracks.\n\nThe fix is not complicated: one valid version, the approver recorded, and the previous version kept instead of erased. In Morvariz every change stays on the same case record, so everyone reads the same version.\n\nSwipe through and save the bench card on the last slides. Send this to a team that still keeps versions in chat threads.",
+      "text": "Tuesday, 16:42. The clinic calls: “I changed the shade to A2; did you get it?” The technician says the last version they saw was Monday’s.\n\nNobody is lying. The new decision lives in a voice note, the old one on a slip by the bench, and production is still on version one. Three memories hold three pieces; nobody owns the whole case.\n\nRework follows: an appointment moves, the technician spends time on the same job again, and trust between the two teams cracks.\n\nThe fix is not complicated: one valid version, the approver recorded, and the previous version kept instead of erased. In Morvariz every change stays on the same case record, so everyone reads the same version.\n\nSwipe through and save the bench card on slide 9s. Send this to a team that still keeps versions in chat threads.",
       "hashtags": [
         "#Morvariz",
         "#CaseRoom",
@@ -177,7 +177,7 @@
       "altText": "Ten-slide Case Room dossier (case CR-001) about versions and handoffs; a synthetic demo case told through ten visual exhibits."
     },
     "ar": {
-      "text": "الثلاثاء في ١٦:٤٢. تتصل العيادة: «غيّرت اللون إلى A2؛ هل وصلك؟» يقول الفني إن آخر نسخة رآها كانت نسخة الاثنين.\n\nلا أحد يكذب. القرار الجديد في رسالة صوتية، والقديم على ورقة بجانب الطاولة، والإنتاج ما زال على النسخة الأولى. ثلاث ذاكرات تحمل ثلاث قطع؛ ولا أحد يملك الملف كله.\n\nتأتي إعادة العمل: موعد المريض يتأخر، والفني يعيد الوقت على العمل نفسه، والثقة بين الفريقين تتصدع.\n\nالحل ليس معقدًا: نسخة واحدة معتمدة، اسم من وافق مسجّل، والنسخة السابقة تبقى بدل أن تُمحى. في Morvariz يبقى كل تغيير على الملف نفسه ليقرأ الجميع النسخة ذاتها.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية. أرسل هذا لفريق ما زال يحتفظ بالنسخ داخل المحادثات.",
+      "text": "الثلاثاء في ١٦:٤٢. تتصل العيادة: «غيّرت اللون إلى A2؛ هل وصلك؟» يقول الفني إن آخر نسخة رآها كانت نسخة الاثنين.\n\nلا أحد يكذب. القرار الجديد في رسالة صوتية، والقديم على ورقة بجانب الطاولة، والإنتاج ما زال على النسخة الأولى. ثلاث ذاكرات تحمل ثلاث قطع؛ ولا أحد يملك الملف كله.\n\nتأتي إعادة العمل: موعد المريض يتأخر، والفني يعيد الوقت على العمل نفسه، والثقة بين الفريقين تتصدع.\n\nالحل ليس معقدًا: نسخة واحدة معتمدة، اسم من وافق مسجّل، والنسخة السابقة تبقى بدل أن تُمحى. في Morvariz يبقى كل تغيير على الملف نفسه ليقرأ الجميع النسخة ذاتها.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في الشريحة ٩. أرسل هذا لفريق ما زال يحتفظ بالنسخ داخل المحادثات.",
       "hashtags": [
         "#Morvariz",
         "#DentalLab",
@@ -186,7 +186,7 @@
       "altText": "عرض من عشر شرائح لـ«اتاق پرونده» (CR-001) حول النسخ والتحويل؛ حالة تجريبية بعشرة شواهد بصرية."
     },
     "de": {
-      "text": "Dienstag, 16:42. Die Praxis ruft an: „Ich habe den Farbton auf A2 geändert; ist es angekommen?“ Die Technikerin sagt, die letzte Version, die sie gesehen hat, war die von Montag.\n\nNiemand lügt. Die neue Entscheidung steckt in einer Sprachnachricht, die alte auf einem Zettel neben der Werkbank, und die Produktion hängt noch an Version eins. Drei Erinnerungen halten drei Teile; niemand besitzt den ganzen Fall.\n\nEs folgt Nacharbeit: ein Termin verschiebt sich, die Technikerin steckt noch einmal Zeit in dieselbe Arbeit, und das Vertrauen zwischen den Teams bekommt einen Riss.\n\nDie Lösung ist nicht kompliziert: eine gültige Version, die freigebende Person erfasst und die vorherige Version aufbewahrt statt gelöscht. In Morvariz bleibt jede Änderung an derselben Fallakte, sodass alle dieselbe Version lesen.\n\nWisch durch und speichere die Werkbankkarte am Ende. Schick das an ein Team, das Versionen noch in Chats aufbewahrt.",
+      "text": "Dienstag, 16:42. Die Praxis ruft an: „Ich habe den Farbton auf A2 geändert; ist es angekommen?“ Die Technikerin sagt, die letzte Version, die sie gesehen hat, war die von Montag.\n\nNiemand lügt. Die neue Entscheidung steckt in einer Sprachnachricht, die alte auf einem Zettel neben der Werkbank, und die Produktion hängt noch an Version eins. Drei Erinnerungen halten drei Teile; niemand besitzt den ganzen Fall.\n\nEs folgt Nacharbeit: ein Termin verschiebt sich, die Technikerin steckt noch einmal Zeit in dieselbe Arbeit, und das Vertrauen zwischen den Teams bekommt einen Riss.\n\nDie Lösung ist nicht kompliziert: eine gültige Version, die freigebende Person erfasst und die vorherige Version aufbewahrt statt gelöscht. In Morvariz bleibt jede Änderung an derselben Fallakte, sodass alle dieselbe Version lesen.\n\nWisch durch und speichere die Werkbankkarte auf Slide 9. Schick das an ein Team, das Versionen noch in Chats aufbewahrt.",
       "hashtags": [
         "#Morvariz",
         "#DentalLab",

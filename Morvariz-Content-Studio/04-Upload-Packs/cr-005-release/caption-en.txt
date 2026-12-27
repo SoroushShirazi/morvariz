@@ -1,0 +1,11 @@
+The case has reached release. Most checks are done, but one production warning is still open. Someone suggests hiding the warning to make the screen look clean; the technical lead says no: first write why it is open and who is deciding.
+
+A hidden warning is not gone from reality; it only moves to the next stage. The right move is to record a release with warnings, keep the reason on the case, and name the person who decided.
+
+In Morvariz release readiness is evaluated from live facts on the same case, and an open warning stays on the decision so anyone can see later what was known and who decided.
+
+Swipe through and save the bench card on slide 9 for nights when everyone is rushing delivery.
+
+This carousel uses synthetic demo data and contains no real patient information.
+
+#Morvariz #CaseRoom #QualityControl

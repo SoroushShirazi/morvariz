@@ -1,0 +1,11 @@
+There is an old signature at the bottom of the case sheet, with no name or date. Later a change appears on the job and everyone says “I thought it was approved.” Nobody is lying; but a signature not tied to a version and time is not approval.
+
+When approvals leave no trace, responsibility for the decision dissolves across the team and an unauthorised change reaches production. Approval means it is clear who approved which version, and when.
+
+In Morvariz each approval stays tied to that version and time, and any later change needs a fresh approval.
+
+Swipe through and save the bench card on slide 9.
+
+This carousel uses synthetic demo data and contains no real patient information.
+
+#Morvariz #CaseRoom #DentalLab

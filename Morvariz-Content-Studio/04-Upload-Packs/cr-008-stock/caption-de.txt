@@ -1,0 +1,11 @@
+Ein Eilauftrag liegt auf dem Tisch und die Technikerin sucht einen Zirkonblock. Im Regal liegt einer, aber das Lager sagt, er sei für einen anderen Auftrag zurückgelegt. Nirgends steht, für welchen Fall, welches Lot oder bis wann.
+
+Wenn Bestand nur das ist, was das Auge im Regal sieht, streiten zwei Aufträge um einen Artikel; entweder wartet der Eilauftrag oder ein zweiter Block wird grundlos geöffnet, und Losverfolgung wie Kosten werden schwieriger.
+
+Jeder Artikel braucht ein Zuhause an einem Fall: Losnummer beim Eingang erfassen, Reservierung am Fall vermerken und Ausgabe mit Verantwortung und Zeit buchen. In Morvariz bleiben Bestand, Reservierung und Verbrauch mit Fall und Los verbunden.
+
+Wisch durch und speichere die Werkbankkarte auf Slide 9; diese acht Dossiers waren ein voller Tag im Case Room.
+
+Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten.
+
+#Morvariz #DentalLab #Materialverfolgung

@@ -12,17 +12,17 @@ module.exports = [
     motif: 'version',
     accent: '#FF5B2E',
     genre: { fa: 'نسخه‌ها و تحویل کار', en: 'versions and handoffs', ar: 'النسخ والتحويل', de: 'Versionen und Übergaben' },
-    coverTitle: 'نسخهٔ سوم را کی دید؟',
-    coverHook: 'دو نسخه در گفت‌وگو، یک نسخه روی میز؛ صف تولید هنوز روی نسخهٔ اول است.',
+    coverTitle: 'نسخهٔ دوم را کی دید؟',
+    coverHook: 'همان یک تغییر، سه جا پراکنده است؛ صف تولید هنوز نسخهٔ ۱ را می‌سازد.',
     coverStamp: 'پروندهٔ ۰۰۱ · اتاق پرونده',
     scene: {
       kicker: 'شروع پرونده · سه‌شنبه',
       time: '۱۶:۴۲',
       place: 'کلینیک ← لابراتوار',
-      lead: 'دکتر زنگ می‌زند تا مطمئن شود تغییر رنگ رسیده. تکنسین می‌گوید آخرین چیزی که دیده نسخهٔ دوشنبه بوده. هیچ‌کس اشتباه نمی‌کند؛ هر کس فقط تکه‌ای از پرونده را در جیب خودش دارد.',
+      lead: 'دکتر زنگ می‌زند تا مطمئن شود تغییر رنگ رسیده. تکنسین می‌گوید آخرین چیزی که دیده نسخهٔ ۱ بوده. هیچ‌کس اشتباه نمی‌کند؛ هر کس فقط تکه‌ای از پرونده را در جیب خودش دارد.',
       lines: [
         { who: 'دکتر', text: 'رنگ را A2 کردم، فرم لبه هم عوض شد.' },
-        { who: 'تکنسین', text: 'ما نسخهٔ دوشنبه را داشتیم.' },
+        { who: 'تکنسین', text: 'ما نسخهٔ ۱ را داشتیم.' },
         { who: 'پذیرش', text: 'فکر کردم پیام تلفنی کافی است.' },
       ],
     },
@@ -31,7 +31,7 @@ module.exports = [
       stamp: 'ثبت‌نشده',
       title: 'تغییر رنگ، بیرون از پرونده',
       subtitle: 'بازسازی گفت‌وگوی نمایشی',
-      visual: 'chat',
+      visual: 'none',
       rows: [
         { k: 'کانال تغییر', v: 'پیام صوتی + تماس تلفنی' },
         { k: 'ثبت روی پرونده', v: 'هیچ‌کدام از تغییرها' },
@@ -51,17 +51,17 @@ module.exports = [
       rows: [
         { label: 'رنگ', a: 'A2', b: 'A1', bad: true },
         { label: 'فرم لبه', a: 'تیزتر', b: 'گرد', bad: true },
-        { label: 'آخرین ثبت', a: 'برگهٔ دستی', b: 'نسخهٔ دوشنبه', bad: false },
+        { label: 'آخرین ثبت', a: 'برگهٔ دستی', b: 'نسخهٔ ۱', bad: false },
       ],
       verdict: 'اختلاف وارد تولید شد',
-      note: 'نسخهٔ سوم نه در گفت‌وگو ماند، نه روی میز؛ اصلاً وارد پرونده نشد.',
+      note: 'نسخهٔ دوم نه روی پرونده ثبت شد، نه به صف تولید رسید؛ فقط در پیام و برگه ماند.',
     },
     root: {
       kicker: 'نقشهٔ علت',
       statement: 'تصمیم در حافظهٔ سه نفر پخش شد و هیچ‌کدام مالکش نبود.',
       nodes: [
         { n: '۰۱', label: 'کلینیک', sub: 'پیام صوتی و شفاهی' },
-        { n: '۰۲', label: 'پذیرش', sub: 'تماس تلفنی، بدون ثبت' },
+        { n: '۰۲', label: 'پذیرش', sub: 'تماس بدون ثبت' },
         { n: '۰۳', label: 'تکنسین', sub: 'برگهٔ کنار میز' },
         { n: '۰۴', label: 'تولید', sub: 'هنوز روی نسخهٔ ۱', broken: true },
       ],
@@ -113,10 +113,10 @@ module.exports = [
       foot: 'CASE ROOM / اتاق پرونده · ۰۰۱',
     },
     caption: {
-      fa: 'سه‌شنبه ساعت ۱۶:۴۲، دکتر زنگ می‌زند: «رنگ را A2 کردم؛ رسید؟» تکنسین می‌گوید آخرین چیزی که دیده نسخهٔ دوشنبه بوده.\n\nهیچ‌کس دروغ نمی‌گوید. نسخهٔ جدید در یک پیام صوتی است، نسخهٔ قبلی روی برگهٔ کنار میز، و صف تولید هنوز روی نسخهٔ اول مانده. تصمیم بین سه حافظه پخش شده و هیچ‌کدام مالکش نیست.\n\nنتیجه‌اش دوباره‌کاری است: نوبت بیمار عقب می‌افتد، تکنسین دوباره روی همان کار وقت می‌گذارد و اعتماد بین کلینیک و لابراتوار ترک می‌خورد.\n\nراه‌حل پیچیده نیست: یک نسخهٔ معتبر، ثبت‌شدن نام تأییدکننده، و نگه‌داشتن نسخهٔ قبلی به‌جای پاک‌کردنش. در Morvariz هر تغییر روی همان پرونده ثبت می‌شود تا همه یک نسخه را ببینند.\n\nاسلایدها را ورق بزن و کارت میز آخر را ذخیره کن. این پرونده را برای کسی بفرست که هنوز نسخه‌ها را در گفت‌وگو نگه می‌دارد.',
-      en: 'Tuesday, 16:42. The clinic calls: “I changed the shade to A2; did you get it?” The technician says the last version they saw was Monday’s.\n\nNobody is lying. The new decision lives in a voice note, the old one on a slip by the bench, and production is still on version one. Three memories hold three pieces; nobody owns the whole case.\n\nRework follows: an appointment moves, the technician spends time on the same job again, and trust between the two teams cracks.\n\nThe fix is not complicated: one valid version, the approver recorded, and the previous version kept instead of erased. In Morvariz every change stays on the same case record, so everyone reads the same version.\n\nSwipe through and save the bench card on the last slides. Send this to a team that still keeps versions in chat threads.',
-      ar: 'الثلاثاء في ١٦:٤٢. تتصل العيادة: «غيّرت اللون إلى A2؛ هل وصلك؟» يقول الفني إن آخر نسخة رآها كانت نسخة الاثنين.\n\nلا أحد يكذب. القرار الجديد في رسالة صوتية، والقديم على ورقة بجانب الطاولة، والإنتاج ما زال على النسخة الأولى. ثلاث ذاكرات تحمل ثلاث قطع؛ ولا أحد يملك الملف كله.\n\nتأتي إعادة العمل: موعد المريض يتأخر، والفني يعيد الوقت على العمل نفسه، والثقة بين الفريقين تتصدع.\n\nالحل ليس معقدًا: نسخة واحدة معتمدة، اسم من وافق مسجّل، والنسخة السابقة تبقى بدل أن تُمحى. في Morvariz يبقى كل تغيير على الملف نفسه ليقرأ الجميع النسخة ذاتها.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية. أرسل هذا لفريق ما زال يحتفظ بالنسخ داخل المحادثات.',
-      de: 'Dienstag, 16:42. Die Praxis ruft an: „Ich habe den Farbton auf A2 geändert; ist es angekommen?“ Die Technikerin sagt, die letzte Version, die sie gesehen hat, war die von Montag.\n\nNiemand lügt. Die neue Entscheidung steckt in einer Sprachnachricht, die alte auf einem Zettel neben der Werkbank, und die Produktion hängt noch an Version eins. Drei Erinnerungen halten drei Teile; niemand besitzt den ganzen Fall.\n\nEs folgt Nacharbeit: ein Termin verschiebt sich, die Technikerin steckt noch einmal Zeit in dieselbe Arbeit, und das Vertrauen zwischen den Teams bekommt einen Riss.\n\nDie Lösung ist nicht kompliziert: eine gültige Version, die freigebende Person erfasst und die vorherige Version aufbewahrt statt gelöscht. In Morvariz bleibt jede Änderung an derselben Fallakte, sodass alle dieselbe Version lesen.\n\nWisch durch und speichere die Werkbankkarte am Ende. Schick das an ein Team, das Versionen noch in Chats aufbewahrt.',
+      fa: 'سه‌شنبه ساعت ۱۶:۴۲، دکتر زنگ می‌زند: «رنگ را A2 کردم؛ رسید؟» تکنسین می‌گوید آخرین چیزی که دیده نسخهٔ ۱ بوده.\n\nهیچ‌کس دروغ نمی‌گوید. نسخهٔ جدید در یک پیام صوتی است، نسخهٔ قبلی روی برگهٔ کنار میز، و صف تولید هنوز روی نسخهٔ اول مانده. تصمیم بین سه حافظه پخش شده و هیچ‌کدام مالکش نیست.\n\nنتیجه‌اش دوباره‌کاری است: نوبت بیمار عقب می‌افتد، تکنسین دوباره روی همان کار وقت می‌گذارد و اعتماد بین کلینیک و لابراتوار ترک می‌خورد.\n\nراه‌حل پیچیده نیست: یک نسخهٔ معتبر، ثبت‌شدن نام تأییدکننده، و نگه‌داشتن نسخهٔ قبلی به‌جای پاک‌کردنش. در Morvariz هر تغییر روی همان پرونده ثبت می‌شود تا همه یک نسخه را ببینند.\n\nاسلایدها را ورق بزن و کارت میز اسلاید ۹ را ذخیره کن. این پرونده را برای کسی بفرست که هنوز نسخه‌ها را در گفت‌وگو نگه می‌دارد. این پرونده نمایشی است و داده‌هایش ساختگی‌اند.',
+      en: 'Tuesday, 16:42. The clinic calls: “I changed the shade to A2; did you get it?” The technician says the last version they saw was Monday’s.\n\nNobody is lying. The new decision lives in a voice note, the old one on a slip by the bench, and production is still on version one. Three memories hold three pieces; nobody owns the whole case.\n\nRework follows: an appointment moves, the technician spends time on the same job again, and trust between the two teams cracks.\n\nThe fix is not complicated: one valid version, the approver recorded, and the previous version kept instead of erased. In Morvariz every change stays on the same case record, so everyone reads the same version.\n\nSwipe through and save the bench card on slide 9s. Send this to a team that still keeps versions in chat threads.',
+      ar: 'الثلاثاء في ١٦:٤٢. تتصل العيادة: «غيّرت اللون إلى A2؛ هل وصلك؟» يقول الفني إن آخر نسخة رآها كانت نسخة الاثنين.\n\nلا أحد يكذب. القرار الجديد في رسالة صوتية، والقديم على ورقة بجانب الطاولة، والإنتاج ما زال على النسخة الأولى. ثلاث ذاكرات تحمل ثلاث قطع؛ ولا أحد يملك الملف كله.\n\nتأتي إعادة العمل: موعد المريض يتأخر، والفني يعيد الوقت على العمل نفسه، والثقة بين الفريقين تتصدع.\n\nالحل ليس معقدًا: نسخة واحدة معتمدة، اسم من وافق مسجّل، والنسخة السابقة تبقى بدل أن تُمحى. في Morvariz يبقى كل تغيير على الملف نفسه ليقرأ الجميع النسخة ذاتها.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في الشريحة ٩. أرسل هذا لفريق ما زال يحتفظ بالنسخ داخل المحادثات.',
+      de: 'Dienstag, 16:42. Die Praxis ruft an: „Ich habe den Farbton auf A2 geändert; ist es angekommen?“ Die Technikerin sagt, die letzte Version, die sie gesehen hat, war die von Montag.\n\nNiemand lügt. Die neue Entscheidung steckt in einer Sprachnachricht, die alte auf einem Zettel neben der Werkbank, und die Produktion hängt noch an Version eins. Drei Erinnerungen halten drei Teile; niemand besitzt den ganzen Fall.\n\nEs folgt Nacharbeit: ein Termin verschiebt sich, die Technikerin steckt noch einmal Zeit in dieselbe Arbeit, und das Vertrauen zwischen den Teams bekommt einen Riss.\n\nDie Lösung ist nicht kompliziert: eine gültige Version, die freigebende Person erfasst und die vorherige Version aufbewahrt statt gelöscht. In Morvariz bleibt jede Änderung an derselben Fallakte, sodass alle dieselbe Version lesen.\n\nWisch durch und speichere die Werkbankkarte auf Slide 9. Schick das an ein Team, das Versionen noch in Chats aufbewahrt.',
     },
     hashtags: {
       fa: ['#Morvariz', '#اتاق_پرونده', '#لابراتوار_دندانسازی'],
@@ -237,10 +237,10 @@ module.exports = [
       foot: 'CASE ROOM / اتاق پرونده · ۰۰۲',
     },
     caption: {
-      fa: 'فایل اسکن رسیده و در صف تولید است. مسئول اسکن متوجه می‌شود یک گوشهٔ قوس پوشش ندارد. پذیرش می‌گوید دکتر عجله دارد؛ اما عجله با حدس حل نمی‌شود.\n\nاگر کار همین امروز شروع شود، نقص بعد از ساخت کشف می‌شود: زمان تکنسین رفته، فایل اصلاح‌شده دیرتر می‌رسد و کار دوباره از اول شروع می‌شود. اگر سؤال قبل از شروع ثبت شود، شاید همان روز جواب برسد و کار درست جلو برود.\n\nمسیر دوم به یک عادت ساده نیاز دارد: سؤال را روی پرونده بنویس، مسئول پیگیری را مشخص کن و تا رسیدن پاسخ، وضعیت کار را «در انتظار» نگه دار. پاسخ و فایل اصلاحی هم کنار همان سؤال می‌ماند.\n\nدر Morvariz سؤال و پاسخ روی همان پرونده ثبت می‌شوند تا تولید بی‌دلیل شروع نشود. اسلایدها را ببین و کارت میز آخر را ذخیره کن.',
-      en: 'A scan has arrived and sits in the production queue. The scan technician notices one corner of the arch has no coverage. Reception says the dentist is in a hurry; hurry does not replace an answer.\n\nIf work starts today, the gap surfaces after fabrication: the technician’s time is spent, the corrected file arrives later, and the job starts over. If the question is logged before work starts, the answer may arrive the same day.\n\nThat path needs one habit: write the question on the case, name who follows up, and keep the status as waiting until the answer arrives. The reply and the corrected file stay beside the original question.\n\nIn Morvariz questions and answers stay on the same case record, so production does not start on a guess. Swipe through and save the bench card at the end.',
-      ar: 'وصل الاسكان وهو في طابور الإنتاج. يلاحظ مسؤول الاسكان أن إحدى زوايا القوس بلا تغطية. تقول الاستقبال إن الطبيب مستعجل؛ لكن العجلة لا تعوض جوابًا ناقصًا.\n\nإذا بدأ العمل اليوم، يظهر النقص بعد التصنيع: وقت الفني يضيع، والملف المصحح يصل متأخرًا، والعمل يبدأ من جديد. وإذا سُجّل السؤال قبل البدء، قد يصل الجواب في اليوم نفسه.\n\nالمسار الثاني يحتاج عادة واحدة: اكتب السؤال على الملف، وحدّد من يتابع، وأبقِ الحالة «بانتظار الرد» حتى يصل الجواب. ويبقى الرد والملف المصحح بجانب السؤال الأصلي.\n\nفي Morvariz يبقى السؤال والجواب على الملف نفسه، فلا يبدأ الإنتاج على تخمين. تنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.',
-      de: 'Der Scan ist da und liegt in der Produktionsliste. Die Scan-Fachkraft sieht, dass eine Ecke des Bogens nicht abgedeckt ist. Die Annahme sagt, die Praxis habe es eilig; Eile ersetzt keine Antwort.\n\nStartet die Arbeit heute, fällt die Lücke nach der Fertigung auf: Zeit ist verbraucht, die korrigierte Datei kommt später, der Auftrag beginnt von vorn. Wird die Frage vor dem Start erfasst, kann die Antwort noch am selben Tag kommen.\n\nDer zweite Weg braucht eine Gewohnheit: Frage an die Fallakte schreiben, Zuständigkeit für die Nachfrage nennen und den Status bis zur Antwort auf „wartend“ halten. Antwort und korrigierte Datei bleiben neben der ursprünglichen Frage.\n\nIn Morvariz bleiben Fragen und Antworten an derselben Fallakte, damit die Produktion nicht auf Vermutungen startet. Wisch durch und speichere die Werkbankkarte am Ende.',
+      fa: 'فایل اسکن رسیده و در صف تولید است. مسئول اسکن متوجه می‌شود یک گوشهٔ قوس پوشش ندارد. پذیرش می‌گوید دکتر عجله دارد. اما عجله با حدس حل نمی‌شود.\n\nاگر کار همین امروز شروع شود، نقص بعد از ساخت کشف می‌شود: زمان تکنسین رفته، فایل اصلاح‌شده دیرتر می‌رسد و کار دوباره از اول شروع می‌شود. اگر سؤال قبل از شروع ثبت شود، شاید همان روز جواب برسد و کار درست جلو برود.\n\nمسیر دوم به یک عادت ساده نیاز دارد: سؤال را روی پرونده بنویس، مسئول پیگیری را مشخص کن و تا رسیدن پاسخ، وضعیت کار را «در انتظار» نگه دار. پاسخ و فایل اصلاحی هم کنار همان سؤال می‌ماند.\n\nدر Morvariz سؤال و پاسخ روی همان پرونده ثبت می‌شوند تا تولید بی‌دلیل شروع نشود. اسلایدها را ببین و کارت میز اسلاید ۹ را ذخیره کن. این پرونده نمایشی است و داده‌هایش ساختگی‌اند.',
+      en: 'A scan has arrived and sits in the production queue. The scan technician notices one corner of the arch has no coverage. Reception says the dentist is in a hurry; hurry does not replace an answer.\n\nIf work starts today, the gap surfaces after fabrication: the technician’s time is spent, the corrected file arrives later, and the job starts over. If the question is logged before work starts, the answer may arrive the same day.\n\nThat path needs one habit: write the question on the case, name who follows up, and keep the status as waiting until the answer arrives. The reply and the corrected file stay beside the original question.\n\nIn Morvariz questions and answers stay on the same case record, so production does not start on a guess. Swipe through and save the bench card on slide 9.',
+      ar: 'وصل الاسكان وهو في طابور الإنتاج. يلاحظ مسؤول الاسكان أن إحدى زوايا القوس بلا تغطية. تقول الاستقبال إن الطبيب مستعجل؛ لكن العجلة لا تعوض جوابًا ناقصًا.\n\nإذا بدأ العمل اليوم، يظهر النقص بعد التصنيع: وقت الفني يضيع، والملف المصحح يصل متأخرًا، والعمل يبدأ من جديد. وإذا سُجّل السؤال قبل البدء، قد يصل الجواب في اليوم نفسه.\n\nالمسار الثاني يحتاج عادة واحدة: اكتب السؤال على الملف، وحدّد من يتابع، وأبقِ الحالة «بانتظار الرد» حتى يصل الجواب. ويبقى الرد والملف المصحح بجانب السؤال الأصلي.\n\nفي Morvariz يبقى السؤال والجواب على الملف نفسه، فلا يبدأ الإنتاج على تخمين. تنقّل بين الشرائح واحفظ بطاقة الطاولة في الشريحة ٩.',
+      de: 'Der Scan ist da und liegt in der Produktionsliste. Die Scan-Fachkraft sieht, dass eine Ecke des Bogens nicht abgedeckt ist. Die Annahme sagt, die Praxis habe es eilig; Eile ersetzt keine Antwort.\n\nStartet die Arbeit heute, fällt die Lücke nach der Fertigung auf: Zeit ist verbraucht, die korrigierte Datei kommt später, der Auftrag beginnt von vorn. Wird die Frage vor dem Start erfasst, kann die Antwort noch am selben Tag kommen.\n\nDer zweite Weg braucht eine Gewohnheit: Frage an die Fallakte schreiben, Zuständigkeit für die Nachfrage nennen und den Status bis zur Antwort auf „wartend“ halten. Antwort und korrigierte Datei bleiben neben der ursprünglichen Frage.\n\nIn Morvariz bleiben Fragen und Antworten an derselben Fallakte, damit die Produktion nicht auf Vermutungen startet. Wisch durch und speichere die Werkbankkarte auf Slide 9.',
     },
     hashtags: {
       fa: ['#Morvariz', '#اتاق_پرونده', '#لابراتوار_دندانسازی'],
@@ -276,14 +276,14 @@ module.exports = [
     evidence: {
       tag: 'سند ۱ / فرم سفارش',
       stamp: 'ناقص',
-      title: 'سفارش فوری، اطلاعات نصفه',
+      title: 'سفارش فوری، اطلاعات ناقص',
       subtitle: 'فرم نمایشی — بدون اطلاعات بیمار',
-      visual: 'order',
+      visual: 'none',
       rows: [
-        { k: 'بازهٔ درخواستی', v: 'امروز / فوری' },
-        { k: 'نسخهٔ تأییدشده', v: 'هنوز نه' },
+        { k: 'سؤال‌های فایل', v: 'بی‌جواب' },
+        { k: 'نسخهٔ تأییدشده', v: 'ندارد' },
         { k: 'رنگ و فرم', v: '«همان قبلی»' },
-        { k: 'تحویل‌گیرنده', v: '«یک نفر می‌آید»' },
+        { k: 'مسئول تحویل', v: '«یک نفر می‌آید»' },
       ],
       notes: [
         { text: 'فوریت جای نسخهٔ نهایی را نمی‌گیرد', cls: 'n1' },
@@ -299,14 +299,15 @@ module.exports = [
       rows: [
         { label: 'نسخه', a: 'معلوم نیست', b: 'تأییدشده', bad: true },
         { label: 'رنگ و فرم', a: 'ارجاع شفاهی', b: 'کد + عکس مرجع', bad: true },
-        { label: 'تحویل', a: '«یک نفر»', b: 'مسئول + روش + زمان', bad: true },
+        { label: 'تحویل', a: '«یک نفر»', b: 'مسئول + روش + ساعت', bad: true },
+        { label: 'سؤال‌های فایل', a: 'بی‌جواب', b: 'جواب روی پرونده', bad: true },
       ],
-      verdict: 'فوریت با اطلاعات کامل شروع می‌شود',
+      verdict: 'سفارش فوری با اطلاعات کامل شروع می‌شود',
       note: 'اگر یکی از این جواب‌ها خالی است، سفارش هنوز فوری نیست؛ ناقص است.',
     },
     root: {
       kicker: 'نقشهٔ علت',
-      statement: 'عجله باعث شد چهار جای خالی با حدس پر شود و همان حدس‌ها وسط کار برگردند.',
+      statement: 'چهار جای خالی با حدس پر شد؛ همان حدس‌ها وسط کار برگشتند.',
       nodes: [
         { n: '۰۱', label: 'درخواست فوری', sub: 'بدون نسخهٔ نهایی' },
         { n: '۰۲', label: 'شروع با حدس', sub: 'رنگ و فرم شفاهی', broken: true },
@@ -314,7 +315,7 @@ module.exports = [
         { n: '۰۴', label: 'تحویل دیر', sub: 'هر دو تیم تحت فشار' },
       ],
       breakNote: 'بین درخواست و شروع، اطلاعات کامل ثبت نشد.',
-      verdict: 'فوری یعنی واضح، نه ناقص.',
+      verdict: 'هر حدس، وسط کار برمی‌گردد.',
     },
     cost: {
       kicker: 'هزینهٔ واقعی',
@@ -325,7 +326,7 @@ module.exports = [
     },
     rule: {
       label: 'قاعدهٔ اتاق پرونده · ۰۰۳',
-      statement: 'فوری یعنی واضح، نه ناقص.',
+      statement: 'هر حدس، وسط کار برمی‌گردد.',
       points: [
         { title: 'نسخه', text: 'نسخهٔ نهایی و نام تأییدکننده روی پرونده ثبت شود.' },
         { title: 'مرجع', text: 'رنگ و فرم با کد و عکس مرجع مشخص شود، نه با «همان قبلی».' },
@@ -362,8 +363,8 @@ module.exports = [
       foot: 'CASE ROOM / اتاق پرونده · ۰۰۳',
     },
     caption: {
-      fa: 'ساعت ۱۷:۵۰، کلینیک تماس می‌گیرد: «تا امشب لازم داریم.» سفارش ثبت می‌شود، ولی چهار چیز خالی است: نسخهٔ نهایی تأیید نشده، رنگ و فرم با «همان قبلی» توضیح داده شده، سؤال‌های فایل بی‌جواب‌اند و تحویل‌گیرنده فقط «یک نفر» است.\n\nوقتی کار با حدس شروع شود، همان حدس‌ها وسط تولید برمی‌گردند: تغییر رنگ می‌رسد، مسئول تحویل عوض می‌شود و دوباره‌کاری از راه می‌رسد. عجله فقط تاریخ را جلو انداخت؛ وضوح بود که کار را جلو برد.\n\nقبل از قبول سفارش فوری چهار جواب را بگیر: نسخهٔ نهایی و تأییدکننده، کد رنگ و عکس مرجع، جواب ابهام‌های فایل، و مسئول و روش و زمان تحویل. این‌ها را روی همان پرونده بنویس.\n\nدر Morvariz اولویت فوری فقط وقتی آزاد می‌شود که ورودی کامل باشد. کارت میز اسلاید آخر را ذخیره کن تا وقت سفارش فوری دنبالش نگردی.',
-      en: 'At 17:50 the clinic calls: “We need it tonight.” The order gets logged, but four things are blank: no final version is approved, shade and form are described as “the same as before”, file questions are unanswered, and the recipient is just “someone”.\n\nWhen work starts on guesses, those guesses come back mid-production: the shade changes, the delivery contact changes, and rework arrives. Hurry only moved the deadline; clarity is what moved the job.\n\nBefore accepting an urgent order, get four answers: final version and approver, shade code and reference photo, answers to the file questions, and who receives the delivery, how and when. Record them on the same case.\n\nIn Morvariz urgent priority only opens when the intake is complete. Save the bench card on the last slide so you are not searching for it when the next urgent order lands.',
+      fa: 'ساعت ۱۷:۵۰، کلینیک تماس می‌گیرد: «تا امشب لازم داریم.» سفارش ثبت می‌شود، ولی چهار چیز خالی است: نسخهٔ نهایی تأیید نشده، رنگ و فرم با «همان قبلی» توضیح داده شده، سؤال‌های فایل بی‌جواب‌اند و تحویل‌گیرنده فقط «یک نفر» است.\n\nوقتی کار با حدس شروع شود، همان حدس‌ها وسط تولید برمی‌گردند: تغییر رنگ می‌رسد، مسئول تحویل عوض می‌شود و دوباره‌کاری از راه می‌رسد. عجله فقط تاریخ را جلو انداخت؛ وضوح بود که کار را جلو برد.\n\nقبل از قبول سفارش فوری چهار جواب را بگیر: نسخهٔ نهایی و تأییدکننده، کد رنگ و عکس مرجع، جواب ابهام‌های فایل، و مسئول و روش و زمان تحویل. این‌ها را روی همان پرونده بنویس.\n\nدر Morvariz اولویت فوری فقط وقتی آزاد می‌شود که ورودی کامل باشد. کارت میز اسلاید ۹ را ذخیره کن تا وقت سفارش فوری دنبالش نگردی. این پرونده نمایشی است و داده‌هایش ساختگی‌اند.',
+      en: 'At 17:50 the clinic calls: “We need it tonight.” The order gets logged, but four things are blank: no final version is approved, shade and form are described as “the same as before”, file questions are unanswered, and the recipient is just “someone”.\n\nWhen work starts on guesses, those guesses come back mid-production: the shade changes, the delivery contact changes, and rework arrives. Hurry only moved the deadline; clarity is what moved the job.\n\nBefore accepting an urgent order, get four answers: final version and approver, shade code and reference photo, answers to the file questions, and who receives the delivery, how and when. Record them on the same case.\n\nIn Morvariz urgent priority only opens when the intake is complete. Save the bench card on slide 9 so you are not searching for it when the next urgent order lands.',
       ar: 'في الساعة ١٧:٥٠ تتصل العيادة: «نحتاجه الليلة». يُسجَّل الطلب، لكن أربعة أمور فارغة: لا نسخة نهائية معتمدة، واللون والشكل موصوفان بـ«نفس السابق»، وأسئلة الملف بلا جواب، والمستلم مجرد «شخص».\n\nعندما يبدأ العمل على التخمين، تعود التخمينات في منتصف الإنتاج: يتغير اللون، ويتغير مسؤول التسليم، وتأتي إعادة العمل. العجلة حرّكت التاريخ فقط؛ الوضوح هو ما حرّك العمل.\n\nقبل قبول طلب مستعجل خذ أربعة أجوبة: النسخة النهائية ومن وافق، كود اللون والصورة المرجعية، أجوبة أسئلة الملف، ومن يستلم وبأي طريقة ومتى. وسجّلها على الملف نفسه.\n\nفي Morvariz لا تُفتح الأولوية المستعجلة إلا باكتمال المدخلات. احفظ بطاقة الطاولة في الشريحة الأخيرة حتى لا تبحث عنها عند الطلب المستعجل القادم.',
       de: 'Um 17:50 ruft die Praxis an: „Wir brauchen es heute Abend.“ Der Auftrag wird erfasst, aber vier Dinge sind leer: keine finale Version freigegeben, Farbe und Form als „wie vorher“ beschrieben, Dateifragen offen, und die Übergabe geht an „jemanden“.\n\nStartet die Arbeit auf Vermutungen, kommen sie mitten in der Produktion zurück: Der Farbton ändert sich, die Übergabeperson ändert sich, Nacharbeit entsteht. Eile hat nur das Datum verschoben; Klarheit hat den Auftrag bewegt.\n\nBevor Sie einen Eilauftrag annehmen, holen Sie vier Antworten: finale Version und Freigabe, Farbcode und Referenzfoto, Antworten zu den Dateifragen sowie Person, Methode und Zeit der Lieferung. Alles an dieselbe Fallakte.\n\nIn Morvariz öffnet sich Eilpriorität erst bei vollständiger Annahme. Speichern Sie die Werkbankkarte der letzten Slide, damit Sie sie beim nächsten Eilauftrag nicht suchen müssen.',
     },
@@ -385,7 +386,7 @@ module.exports = [
     accent: '#FF5B2E',
     genre: { fa: 'رنگ و مرجع تصویری', en: 'shade and visual reference', ar: 'اللون والمرجع البصري', de: 'Farbe und Bildreferenz' },
     coverTitle: 'رنگ A2 که A1 شد',
-    coverHook: 'کد رنگ در یک پیام بود؛ عکس مرجع در گالری گوشی دیگری. هیچ‌کدام روی پرونده نبود.',
+    coverHook: 'کد رنگ در یک پیام بود؛ عکس مرجع در گوشی دکتر ماند. هیچ‌کدام روی پرونده نبود.',
     coverStamp: 'پروندهٔ ۰۰۴ · اتاق پرونده',
     scene: {
       kicker: 'شروع پرونده · ظهر',
@@ -427,7 +428,7 @@ module.exports = [
         { label: 'نور و شرایط', a: 'نامعلوم', b: 'توضیح داده شده', bad: true },
         { label: 'تأیید نهایی', a: 'شفاهی', b: 'ثبت‌شده روی نسخه', bad: true },
       ],
-      verdict: 'رنگ بدون مرجع، سلیقه‌ای می‌شود',
+      verdict: 'وقتی مرجع نباشد، رنگ سلیقه‌ای می‌شود',
       note: 'دو نفر که یک کد را دیده‌اند، لزوماً یک تصویر در ذهن ندارند.',
     },
     root: {
@@ -440,7 +441,7 @@ module.exports = [
         { n: '۰۴', label: 'اختلاف در تحویل', sub: 'رنگ A1 دیده شد' },
       ],
       breakNote: 'بین انتخاب رنگ و میز ساخت، تصویر مرجع پیوست نشد.',
-      verdict: 'رنگ را با کد و تصویر مرجع ببند.',
+      verdict: 'عکس مرجع نرسید؛ کار بی‌مرجع ساخته شد.',
     },
     cost: {
       kicker: 'هزینهٔ واقعی',
@@ -461,7 +462,7 @@ module.exports = [
     },
     morvariz: {
       label: 'در Morvariz',
-      statement: 'کد رنگ، عکس مرجع و تأیید نهایی کنار هم روی همان پرونده می‌مانند.',
+      statement: 'اگر روی پرونده بود، کد رنگ، عکس مرجع و تأیید نهایی کنار هم می‌ماندند.',
       rows: [
         { time: '۱۰:۴۰', who: 'کلینیک', text: 'کد A2 ثبت شد', tag: 'رنگ' },
         { time: '۱۰:۴۱', who: 'کلینیک', text: 'عکس مرجع پیوست شد', tag: 'فایل' },
@@ -488,10 +489,10 @@ module.exports = [
       foot: 'CASE ROOM / اتاق پرونده · ۰۰۴',
     },
     caption: {
-      fa: 'کار ساخته شده، اما رنگش با آنچه دکتر در ذهن داشته یکی نیست. کد A2 روی برگه هست؛ عکس مرجعی که دکتر می‌گوید در گالری گوشی خودش است و تکنسین آن را ندیده است.\n\nوقتی کد رنگ بدون تصویر مرجع و شرایط نورش ثبت شود، هر نفر یک تصویر متفاوت در ذهن دارد. نتیجه می‌شود اختلاف رنگ، پرداخت دوباره و بحث «من گفتم، تو گفتی».\n\nمرجع رنگ را کامل ببند: کد را روی نسخهٔ معتبر پرونده بنویس، عکس مرجع را به همان پرونده پیوست کن، اگر نور یا شرایط عکس مهم است توضیح بده و تأیید نهایی را ثبت کن. در Morvariz این سه کنار هم روی یک پرونده می‌مانند.\n\nاسلایدها را ببین و کارت میز آخر را ذخیره کن تا قبل از سفارش بعدی دم دستت باشد.',
-      en: 'The restoration is finished, but the shade does not match what the dentist had in mind. The code A2 is on the slip; the reference photo the dentist mentions is in a personal phone gallery the technician has not seen.\n\nWhen a shade code is recorded without its reference image and lighting context, each person carries a different picture in their head. The result is a shade dispute, a second finish and a “you said, I said” argument.\n\nClose the reference properly: put the code on the valid case version, attach the reference photo to the same case, describe lighting conditions when they matter, and record final approval. In Morvariz those stay together on one case record.\n\nSwipe through and save the bench card at the end so it is on hand before the next order.',
-      ar: 'انتهى العمل، لكن اللون لا يطابق ما كان في ذهن الطبيب. الكود A2 على الورقة؛ أما الصورة المرجعية التي يتحدث عنها الطبيب فهي في معرض هاتفه الشخصي ولم يرها الفني قط.\n\nعندما يُسجَّل كود اللون بلا صورة مرجعية ولا وصف للإضاءة، يحمل كل شخص صورة مختلفة في ذهنه. والنتيجة خلاف في اللون، وإعادة تشطيب، وجدال «أنت قلت وأنا قلت».\n\nأغلق المرجع كاملًا: ضع الكود على النسخة المعتمدة من الملف، وأرفق الصورة المرجعية بالملف نفسه، واشرح الإضاءة إن كانت مؤثرة، وسجّل الموافقة النهائية. في Morvariz تبقى هذه العناصر معًا على ملف واحد.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية لتكون جاهزة قبل الطلب القادم.',
-      de: 'Die Arbeit ist fertig, aber der Farbton trifft nicht, was die Praxis im Kopf hatte. Der Code A2 steht auf dem Zettel; das Referenzfoto, das die Praxis nennt, liegt in einer privaten Handygalerie, die die Technikerin nie gesehen hat.\n\nWird ein Farbcode ohne Referenzbild und Lichtkontext erfasst, trägt jede Person ein anderes Bild im Kopf. Das Ergebnis: Farbstreit, zweite Nachbearbeitung und „Sie haben gesagt, ich habe gesagt“.\n\nSchließen Sie die Referenz sauber: Code an die gültige Fallversion, Referenzfoto an dieselbe Fallakte, Lichtverhältnisse beschreiben, wenn sie zählen, und die Endfreigabe erfassen. In Morvariz bleiben diese Dinge an einer Fallakte.\n\nWisch durch und speichere die Werkbankkarte am Ende, damit sie vor dem nächsten Auftrag griffbereit ist.',
+      fa: 'کار ساخته شده، اما رنگش با آنچه دکتر در ذهن داشته یکی نیست. کد A2 روی برگه هست؛ عکس مرجعی که دکتر می‌گوید در گالری گوشی خودش است و تکنسین آن را ندیده است.\n\nوقتی کد رنگ بدون تصویر مرجع و شرایط نورش ثبت شود، هر نفر یک تصویر متفاوت در ذهن دارد. نتیجه می‌شود اختلاف رنگ، پرداخت دوباره و بحث «من گفتم، تو گفتی».\n\nمرجع رنگ را کامل ببند: کد را روی نسخهٔ معتبر پرونده بنویس، عکس مرجع را به همان پرونده پیوست کن، اگر نور یا شرایط عکس مهم است توضیح بده و تأیید نهایی را ثبت کن. در Morvariz این سه کنار هم روی یک پرونده می‌مانند.\n\nاسلایدها را ببین و کارت میز اسلاید ۹ را ذخیره کن تا قبل از سفارش بعدی دم دستت باشد. این پرونده نمایشی است و داده‌هایش ساختگی‌اند.',
+      en: 'The restoration is finished, but the shade does not match what the dentist had in mind. The code A2 is on the slip; the reference photo the dentist mentions is in a personal phone gallery the technician has not seen.\n\nWhen a shade code is recorded without its reference image and lighting context, each person carries a different picture in their head. The result is a shade dispute, a second finish and a “you said, I said” argument.\n\nClose the reference properly: put the code on the valid case version, attach the reference photo to the same case, describe lighting conditions when they matter, and record final approval. In Morvariz those stay together on one case record.\n\nSwipe through and save the bench card on slide 9 so it is on hand before the next order.',
+      ar: 'انتهى العمل، لكن اللون لا يطابق ما كان في ذهن الطبيب. الكود A2 على الورقة؛ أما الصورة المرجعية التي يتحدث عنها الطبيب فهي في معرض هاتفه الشخصي ولم يرها الفني قط.\n\nعندما يُسجَّل كود اللون بلا صورة مرجعية ولا وصف للإضاءة، يحمل كل شخص صورة مختلفة في ذهنه. والنتيجة خلاف في اللون، وإعادة تشطيب، وجدال «أنت قلت وأنا قلت».\n\nأغلق المرجع كاملًا: ضع الكود على النسخة المعتمدة من الملف، وأرفق الصورة المرجعية بالملف نفسه، واشرح الإضاءة إن كانت مؤثرة، وسجّل الموافقة النهائية. في Morvariz تبقى هذه العناصر معًا على ملف واحد.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في الشريحة ٩ لتكون جاهزة قبل الطلب القادم.',
+      de: 'Die Arbeit ist fertig, aber der Farbton trifft nicht, was die Praxis im Kopf hatte. Der Code A2 steht auf dem Zettel; das Referenzfoto, das die Praxis nennt, liegt in einer privaten Handygalerie, die die Technikerin nie gesehen hat.\n\nWird ein Farbcode ohne Referenzbild und Lichtkontext erfasst, trägt jede Person ein anderes Bild im Kopf. Das Ergebnis: Farbstreit, zweite Nachbearbeitung und „Sie haben gesagt, ich habe gesagt“.\n\nSchließen Sie die Referenz sauber: Code an die gültige Fallversion, Referenzfoto an dieselbe Fallakte, Lichtverhältnisse beschreiben, wenn sie zählen, und die Endfreigabe erfassen. In Morvariz bleiben diese Dinge an einer Fallakte.\n\nWisch durch und speichere die Werkbankkarte auf Slide 9, damit sie vor dem nächsten Auftrag griffbereit ist.',
     },
     hashtags: {
       fa: ['#Morvariz', '#اتاق_پرونده', '#کیفیت_ساخت'],
@@ -511,7 +512,7 @@ module.exports = [
     accent: '#7FE0D4',
     genre: { fa: 'کنترل کیفیت و ترخیص', en: 'quality control and release', ar: 'مراقبة الجودة والإفراج', de: 'Qualitätskontrolle und Freigabe' },
     coverTitle: 'ترخیص با یک هشدار',
-    coverHook: 'هفت بررسی از هشت آماده بود؛ یک هشدار تولید هنوز باز بود. کسی نمی‌خواست دیده‌اش.',
+    coverHook: 'هفت بررسی از هشت آماده بود؛ یک هشدار تولید هنوز باز بود. کسی نمی‌خواست دیده شود.',
     coverStamp: 'پروندهٔ ۰۰۵ · اتاق پرونده',
     scene: {
       kicker: 'شروع پرونده · شب',
@@ -527,18 +528,18 @@ module.exports = [
     evidence: {
       tag: 'سند ۱ / کارت آمادگی ترخیص',
       stamp: 'آماده با هشدار',
-      title: 'بررسی‌ها کامل، یک هشدار باز',
+      title: 'هفت بررسی تأیید شده، یک هشدار باز',
       subtitle: 'کارت نمایشی — بدون اطلاعات بیمار',
       visual: 'gauge',
       rows: [
         { k: 'بررسی‌شده', v: 'هفت از هشت' },
         { k: 'هشدار باز', v: 'یک مورد تولید' },
         { k: 'تأیید نهایی', v: 'در انتظار تصمیم' },
-        { k: 'تصمیم ثبت‌شده', v: 'آماده با هشدار' },
+        { k: 'تصمیم ثبت‌شده', v: 'ثبت نشده — در انتظار تصمیم' },
       ],
       notes: [
         { text: 'هشدار باقی‌مانده روی تصمیم می‌ماند', cls: 'n1' },
-        { text: 'پنهان‌کردن هشدار برای زیبایی صفحه ممنوع', cls: 'n2' },
+        { text: 'هشدار را برای تمیزیِ صفحه پنهان نکن', cls: 'n2' },
       ],
     },
     compare: {
@@ -553,7 +554,7 @@ module.exports = [
         { label: 'تصمیم‌گیرنده', a: 'نامعلوم', b: 'مشخص و ثبت‌شده', bad: true },
       ],
       verdict: 'هشدار پنهان، ریسک را به مرحلهٔ بعد منتقل می‌کند',
-      note: 'ترخیص یعنی پذیرش آگاهانهٔ وضعیت، نه تیک خاموش کردن همه‌چیز.',
+      note: 'همه‌چیز را تیک بزنی ترخیص نشده‌ای؛ وضعیت را معلوم کن، بعد تصمیم بگیر.',
     },
     root: {
       kicker: 'نقشهٔ علت',
@@ -565,13 +566,13 @@ module.exports = [
         { n: '۰۴', label: 'تحویل', sub: 'ریسک منتقل شد' },
       ],
       breakNote: 'بین هشدار و تصمیم، ثبت دلیل و مسئولیت جا افتاد.',
-      verdict: 'هشدار را پاک نکن؛ تصمیم را ثبت کن.',
+      verdict: 'هشدارِ باز را با دلیل ثبت کن، بعد ترخیص کن.',
     },
     cost: {
       kicker: 'هزینهٔ واقعی',
       word: 'ریسک پنهان',
       lead: 'هشداری که از صفحه پاک شود، از واقعیت پاک نمی‌شود؛ فقط دیرتر پیدا می‌شود.',
-      impacts: ['تصمیم از پشتوانهٔ روشن محروم شد', 'مسئولیت بین تیم‌ها گم شد', 'بازگشت کار بعد از تحویل گران‌تر شد'],
+      impacts: ['دلیلِ ترخیص روشن نیست که چه کسی تصمیم گرفت', 'مسئولیت بین تیم‌ها گم شد', 'بازگشت کار بعد از تحویل گران‌تر شد'],
       note: 'شفافیت = تصمیم قابل دفاع',
     },
     rule: {
@@ -612,10 +613,10 @@ module.exports = [
       foot: 'CASE ROOM / اتاق پرونده · ۰۰۵',
     },
     caption: {
-      fa: 'کار به مرحلهٔ ترخیص رسیده است. بررسی‌ها تقریباً کامل‌اند، اما یک هشدار تولید هنوز باز است. کسی پیشنهاد می‌دهد هشدار را برداریم تا صفحه تمیز شود؛ مدیر فنی مخالفت می‌کند: اول بنویس چرا باقی است و چه کسی تصمیم می‌گیرد.\n\nهشدار پنهان از واقعیت پاک نمی‌شود؛ فقط به مرحلهٔ بعد منتقل می‌شود. تصمیم درست این است که ترخیص با هشدار ثبت شود، دلیلش روی پرونده بماند و نام تصمیم‌گیرنده معلوم باشد.\n\nدر Morvariz آمادگی ترخیص از واقعیت‌های همان پرونده ارزیابی می‌شود و هشدار باز روی تصمیم می‌ماند تا بعداً هر کس بتواند ببیند چه چیزی دیده شد و چه تصمیمی گرفته شد.\n\nاسلایدها را ورق بزن و کارت میز آخر را ذخیره کن؛ مخصوص شب‌هایی که همه عجلهٔ تحویل دارند.',
-      en: 'The case has reached release. Most checks are done, but one production warning is still open. Someone suggests hiding the warning to make the screen look clean; the technical lead says no: first write why it is open and who is deciding.\n\nA hidden warning is not gone from reality; it only moves to the next stage. The right move is to record a release with warnings, keep the reason on the case, and name the person who decided.\n\nIn Morvariz release readiness is evaluated from live facts on the same case, and an open warning stays on the decision so anyone can see later what was known and who decided.\n\nSwipe through and save the bench card at the end for nights when everyone is rushing delivery.',
-      ar: 'وصل الملف إلى مرحلة الإفراج. معظم الفحوص جاهزة، لكن تحذير إنتاج واحد ما زال مفتوحًا. يقترح أحدهم إخفاء التحذير لتبدو الشاشة نظيفة؛ يرفض المدير الفني: اكتب أولًا لماذا بقي ومن يتخذ القرار.\n\nالتحذير المخفي لا يختفي من الواقع؛ ينتقل فقط إلى المرحلة التالية. القرار الصحيح هو تسجيل الإفراج مع التحذير، وإبقاء السبب على الملف، وتحديد من اتخذ القرار.\n\nفي Morvariz تُقيَّم جاهزية الإفراج من وقائع الملف نفسه، ويبقى التحذير المفتوح على القرار ليرى الجميع لاحقًا ما الذي كان معلومًا ومن قرر.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية لليالي التي يستعجل فيها الجميع التسليم.',
-      de: 'Der Fall ist bei der Freigabe angekommen. Die meisten Prüfungen sind fertig, aber eine Produktionswarnung ist noch offen. Jemand schlägt vor, die Warnung auszublenden, damit der Bildschirm sauber aussieht; die technische Leitung sagt nein: erst notieren, warum sie offen ist und wer entscheidet.\n\nEine versteckte Warnung ist nicht aus der Realität verschwunden; sie wandert nur in die nächste Stufe. Richtig ist eine Freigabe mit Warnung, mit Begründung an der Fallakte und genanntem Entscheider.\n\nIn Morvariz wird die Freigabebereitschaft aus den lebenden Fakten desselben Falls bewertet, und eine offene Warnung bleibt an der Entscheidung sichtbar – damit später klar ist, was bekannt war und wer entschieden hat.\n\nWisch durch und speichere die Werkbankkarte am Ende für Nächte, in denen alle die Lieferung beeilen.',
+      fa: 'کار به مرحلهٔ ترخیص رسیده است. بررسی‌ها تقریباً کامل‌اند، اما یک هشدار تولید هنوز باز است. کسی پیشنهاد می‌دهد هشدار را برداریم تا صفحه تمیز شود؛ مدیر فنی مخالفت می‌کند: اول بنویس چرا باقی است و چه کسی تصمیم می‌گیرد.\n\nهشدار پنهان از واقعیت پاک نمی‌شود؛ فقط به مرحلهٔ بعد منتقل می‌شود. تصمیم درست این است که ترخیص با هشدار ثبت شود، دلیلش روی پرونده بماند و نام تصمیم‌گیرنده معلوم باشد.\n\nدر Morvariz آمادگی ترخیص از واقعیت‌های همان پرونده ارزیابی می‌شود و هشدار باز روی تصمیم می‌ماند تا بعداً هر کس بتواند ببیند چه چیزی دیده شد و چه تصمیمی گرفته شد.\n\nاسلایدها را ورق بزن و کارت میز اسلاید ۹ را ذخیره کن؛ مخصوص شب‌هایی که همه عجلهٔ تحویل دارند. این پرونده نمایشی است و داده‌هایش ساختگی‌اند.',
+      en: 'The case has reached release. Most checks are done, but one production warning is still open. Someone suggests hiding the warning to make the screen look clean; the technical lead says no: first write why it is open and who is deciding.\n\nA hidden warning is not gone from reality; it only moves to the next stage. The right move is to record a release with warnings, keep the reason on the case, and name the person who decided.\n\nIn Morvariz release readiness is evaluated from live facts on the same case, and an open warning stays on the decision so anyone can see later what was known and who decided.\n\nSwipe through and save the bench card on slide 9 for nights when everyone is rushing delivery.',
+      ar: 'وصل الملف إلى مرحلة الإفراج. معظم الفحوص جاهزة، لكن تحذير إنتاج واحد ما زال مفتوحًا. يقترح أحدهم إخفاء التحذير لتبدو الشاشة نظيفة؛ يرفض المدير الفني: اكتب أولًا لماذا بقي ومن يتخذ القرار.\n\nالتحذير المخفي لا يختفي من الواقع؛ ينتقل فقط إلى المرحلة التالية. القرار الصحيح هو تسجيل الإفراج مع التحذير، وإبقاء السبب على الملف، وتحديد من اتخذ القرار.\n\nفي Morvariz تُقيَّم جاهزية الإفراج من وقائع الملف نفسه، ويبقى التحذير المفتوح على القرار ليرى الجميع لاحقًا ما الذي كان معلومًا ومن قرر.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في الشريحة ٩ لليالي التي يستعجل فيها الجميع التسليم.',
+      de: 'Der Fall ist bei der Freigabe angekommen. Die meisten Prüfungen sind fertig, aber eine Produktionswarnung ist noch offen. Jemand schlägt vor, die Warnung auszublenden, damit der Bildschirm sauber aussieht; die technische Leitung sagt nein: erst notieren, warum sie offen ist und wer entscheidet.\n\nEine versteckte Warnung ist nicht aus der Realität verschwunden; sie wandert nur in die nächste Stufe. Richtig ist eine Freigabe mit Warnung, mit Begründung an der Fallakte und genanntem Entscheider.\n\nIn Morvariz wird die Freigabebereitschaft aus den lebenden Fakten desselben Falls bewertet, und eine offene Warnung bleibt an der Entscheidung sichtbar – damit später klar ist, was bekannt war und wer entschieden hat.\n\nWisch durch und speichere die Werkbankkarte auf Slide 9 für Nächte, in denen alle die Lieferung beeilen.',
     },
     hashtags: {
       fa: ['#Morvariz', '#اتاق_پرونده', '#کنترل_کیفیت'],
@@ -690,7 +691,7 @@ module.exports = [
         { n: '۰۴', label: 'اختلاف دریافت', sub: 'کلینیک و لابراتوار' },
       ],
       breakNote: 'بین خروج از لابراتوار و تحویل، هیچ ردی روی پرونده ثبت نشد.',
-      verdict: 'تحویل تا ثبت نشود، تمام نشده است.',
+      verdict: 'ثبت‌نشده یعنی تمام‌نشده.',
     },
     cost: {
       kicker: 'هزینهٔ واقعی',
@@ -738,10 +739,10 @@ module.exports = [
       foot: 'CASE ROOM / اتاق پرونده · ۰۰۶',
     },
     caption: {
-      fa: 'کلینیک می‌گوید بسته نرسیده؛ لابراتوار می‌گوید تحویل داده. هیچ‌کدام دروغ نمی‌گویند. مشکل این است که از آن بسته فقط یک جمله مانده: «فرستادیم.» روش ارسال، کد رهگیری، نام تحویل‌گیرنده و زمان دریافت هیچ‌کدام روی پرونده نیست.\n\nتحویل یک چرخه است: پیش‌نویس، آماده، در مسیر، تحویل‌شده؛ به‌اضافهٔ ثبت برگشت یا تحویل ناموفق. هر مرحله باید مسئول و زمان داشته باشد تا وقتی اختلافی پیش آمد، از روی پرونده بفهمی کجای مسیر خراب شده.\n\nدر Morvariz ارسال و تحویل روی همان پرونده‌ای می‌مانند که کار در آن ساخته شده؛ پس پیگیری به حافظهٔ پذیرش وابسته نیست.\n\nاسلایدها را ورق بزن و کارت میز آخر را ذخیره کن.',
-      en: 'The clinic says the parcel did not arrive; the lab says it was delivered. Neither is lying. The problem is that only one sentence remains on the case: “we sent it.” Shipping method, tracking reference, recipient name and arrival time are all missing.\n\nDelivery is a lifecycle: draft, ready, in transit, delivered, plus returned or failed events. Every stage needs an owner and a time, so a dispute can be traced to the exact point in the route.\n\nIn Morvariz dispatch and delivery stay on the same case record that produced the work, so follow-up does not depend on reception’s memory.\n\nSwipe through and save the bench card at the end.',
-      ar: 'تقول العيادة إن الشحنة لم تصل؛ ويقول المختبر إنها سُلّمت. لا أحد يكذب. المشكلة أن شيئًا واحدًا بقي على الملف: «أرسلناها». طريقة الشحن ورقم التتبع واسم المستلم ووقت الوصول كلها غائبة.\n\nالتسليم دورة: مسودة، جاهز، في الطريق، مُسلَّم، مع تسجيل الإرجاع أو الفشل. كل مرحلة تحتاج مسؤولًا ووقتًا، حتى يمكن عند الخلاف معرفة أين تعطل المسار.\n\nفي Morvariz يبقى الشحن والتسليم على الملف نفسه الذي أُنتج فيه العمل، فلا تعتمد المتابعة على ذاكرة الاستقبال.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.',
-      de: 'Die Praxis sagt, das Paket sei nie angekommen; das Labor sagt, es sei geliefert worden. Niemand lügt. Das Problem: Auf der Fallakte steht nur ein Satz: „Wir haben es geschickt.“ Versandart, Sendungsreferenz, Empfängername und Ankunftszeit fehlen.\n\nLieferung ist ein Ablauf: Entwurf, bereit, unterwegs, geliefert, dazu Rücksendung oder Fehlschlag. Jede Stufe braucht Verantwortung und Zeit, damit ein Streit bis zum genauen Punkt der Route zurückverfolgt werden kann.\n\nIn Morvariz bleiben Versand und Lieferung an derselben Fallakte, in der die Arbeit entstanden ist; die Nachverfolgung hängt nicht am Gedächtnis der Annahme.\n\nWisch durch und speichere die Werkbankkarte am Ende.',
+      fa: 'کلینیک می‌گوید بسته نرسیده؛ لابراتوار می‌گوید تحویل داده. هیچ‌کدام دروغ نمی‌گویند. مشکل این است که از آن بسته فقط یک جمله مانده: «فرستادیم.» روش ارسال، کد رهگیری، نام تحویل‌گیرنده و زمان دریافت هیچ‌کدام روی پرونده نیست.\n\nتحویل یک چرخه است: پیش‌نویس، آماده، در مسیر، تحویل‌شده؛ به‌اضافهٔ ثبت برگشت یا تحویل ناموفق. هر مرحله باید مسئول و زمان داشته باشد تا وقتی اختلافی پیش آمد، از روی پرونده بفهمی کجای مسیر خراب شده.\n\nدر Morvariz ارسال و تحویل روی همان پرونده‌ای می‌مانند که کار در آن ساخته شده؛ پس پیگیری به حافظهٔ پذیرش وابسته نیست.\n\nاسلایدها را ورق بزن و کارت میز اسلاید ۹ را ذخیره کن. این پرونده نمایشی است و داده‌هایش ساختگی‌اند.',
+      en: 'The clinic says the parcel did not arrive; the lab says it was delivered. Neither is lying. The problem is that only one sentence remains on the case: “we sent it.” Shipping method, tracking reference, recipient name and arrival time are all missing.\n\nDelivery is a lifecycle: draft, ready, in transit, delivered, plus returned or failed events. Every stage needs an owner and a time, so a dispute can be traced to the exact point in the route.\n\nIn Morvariz dispatch and delivery stay on the same case record that produced the work, so follow-up does not depend on reception’s memory.\n\nSwipe through and save the bench card on slide 9.',
+      ar: 'تقول العيادة إن الشحنة لم تصل؛ ويقول المختبر إنها سُلّمت. لا أحد يكذب. المشكلة أن شيئًا واحدًا بقي على الملف: «أرسلناها». طريقة الشحن ورقم التتبع واسم المستلم ووقت الوصول كلها غائبة.\n\nالتسليم دورة: مسودة، جاهز، في الطريق، مُسلَّم، مع تسجيل الإرجاع أو الفشل. كل مرحلة تحتاج مسؤولًا ووقتًا، حتى يمكن عند الخلاف معرفة أين تعطل المسار.\n\nفي Morvariz يبقى الشحن والتسليم على الملف نفسه الذي أُنتج فيه العمل، فلا تعتمد المتابعة على ذاكرة الاستقبال.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في الشريحة ٩.',
+      de: 'Die Praxis sagt, das Paket sei nie angekommen; das Labor sagt, es sei geliefert worden. Niemand lügt. Das Problem: Auf der Fallakte steht nur ein Satz: „Wir haben es geschickt.“ Versandart, Sendungsreferenz, Empfängername und Ankunftszeit fehlen.\n\nLieferung ist ein Ablauf: Entwurf, bereit, unterwegs, geliefert, dazu Rücksendung oder Fehlschlag. Jede Stufe braucht Verantwortung und Zeit, damit ein Streit bis zum genauen Punkt der Route zurückverfolgt werden kann.\n\nIn Morvariz bleiben Versand und Lieferung an derselben Fallakte, in der die Arbeit entstanden ist; die Nachverfolgung hängt nicht am Gedächtnis der Annahme.\n\nWisch durch und speichere die Werkbankkarte auf Slide 9.',
     },
     hashtags: {
       fa: ['#Morvariz', '#اتاق_پرونده', '#ارسال_و_تحویل'],
@@ -769,7 +770,7 @@ module.exports = [
       place: 'اتاق مالی',
       lead: 'در نگاه اول همه‌چیز درست است. اما مبلغی که به‌عنوان مانده در جدول شخصی نوشته شده، با صورت‌حساب‌های صادرشده نمی‌خواند. پیش‌بینی نقد هم برآورد است؛ وقتی این مرز پنهان بماند، تصمیم روی عدد لرزان گرفته می‌شود.',
       lines: [
-        { who: 'مالی', text: 'در جدول من مانده کمتر است.' },
+        { who: 'مالی', text: 'در جدول من مانده بیشتر است.' },
         { who: 'مدیر', text: 'صورت‌حساب صادرشده چه می‌گوید؟' },
         { who: 'مالی', text: 'صورت‌حساب یک پرداخت نیمه را نشان می‌دهد.' },
       ],
@@ -815,7 +816,7 @@ module.exports = [
         { n: '۰۴', label: 'تصمیم مالی', sub: 'روی عدد ناهمخوان' },
       ],
       breakNote: 'بین صورت‌حساب و تصمیم مالی، یک منبع موازی و بی‌سند ساخته شد.',
-      verdict: 'مالی را از صورت‌حساب بخوان، نه از حافظه.',
+      verdict: 'تصمیم مالی خانهٔ دیگری پیدا کرد: جدول شخصی.',
     },
     cost: {
       kicker: 'هزینهٔ واقعی',
@@ -862,10 +863,10 @@ module.exports = [
       foot: 'CASE ROOM / اتاق پرونده · ۰۰۷',
     },
     caption: {
-      fa: 'در نگاه اول همه‌چیز درست است: جدولی شخصی که مانده را نشان می‌دهد و صورت‌حساب‌هایی که در سامانه هستند. اما عدد جدول با صورت‌حساب صادرشده نمی‌خواند، چون پرداخت نیمه روی جدول ثبت نشده و پیش‌بینی نقد هم با ماندهٔ قطعی قاطی شده است.\n\nوقتی وقایع مالی از پرونده جدا شوند، پیگیری پرداخت روی عدد اشتباه می‌رود و تصمیم‌ها روی برآوردی گرفته می‌شود که مرزش معلوم نیست. پیش‌بینی نقد می‌تواند مفید باشد، به شرطی که صریح بگوید برآورد است و از ماندهٔ قطعی جدا بماند.\n\nدر Morvariz صورت‌حساب، پرداخت و مانده کنار همان پرونده می‌مانند و مرز برآورد و ماندهٔ قطعی روی گزارش معلوم است.\n\nاسلایدها را ورق بزن و کارت میز آخر را ذخیره کن.',
-      en: 'At first glance everything looks right: a personal sheet showing a balance and invoices sitting in the system. But the sheet does not match the issued invoice because a partial payment was not recorded there, and the cash forecast has been mixed with the definite balance.\n\nWhen financial events live away from the case, collection follows the wrong number and decisions rest on an estimate with no visible boundary. A cash forecast can help, as long as it says clearly that it is an estimate and stays separate from the definite balance.\n\nIn Morvariz invoices, payments and balances stay with the same case, and the report shows where the estimate ends and the definite balance begins.\n\nSwipe through and save the bench card at the end.',
-      ar: 'للوهلة الأولى يبدو كل شيء صحيحًا: جدول شخصي يعرض الرصيد وفواتير في النظام. لكن رقم الجدول لا يطابق الفاتورة الصادرة، لأن دفعة جزئية لم تُسجَّل عليه، وتوقعات النقد اختلطت بالرصيد النهائي.\n\nعندما تنفصل الوقائع المالية عن الملف، تتبع التحصيل الرقم الخطأ، وتُبنى القرارات على تقدير بلا حدود واضحة. توقعات النقد مفيدة بشرط أن تعلن بوضوح أنها تقدير وأن تبقى منفصلة عن الرصيد النهائي.\n\nفي Morvariz تبقى الفواتير والمدفوعات والأرصدة مع الملف نفسه، ويوضح التقرير أين ينتهي التقدير ويبدأ الرصيد النهائي.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.',
-      de: 'Auf den ersten Blick stimmt alles: eine persönliche Tabelle mit einem Saldo und Rechnungen im System. Doch die Tabelle passt nicht zur ausgestellten Rechnung, weil eine Teilzahlung dort nie erfasst wurde und die Liquiditätsprognose mit dem endgültigen Saldo vermischt ist.\n\nWenn Finanzereignisse getrennt von der Fallakte leben, folgt der Zahlungseingang der falschen Zahl und Entscheidungen stehen auf einer Schätzung ohne sichtbare Grenze. Eine Liquiditätsprognose darf helfen, solange sie klar als Schätzung benannt und vom endgültigen Saldo getrennt bleibt.\n\nIn Morvariz bleiben Rechnungen, Zahlungen und Salden an derselben Fallakte, und der Bericht zeigt, wo die Schätzung endet und der endgültige Saldo beginnt.\n\nWisch durch und speichere die Werkbankkarte am Ende.',
+      fa: 'در نگاه اول همه‌چیز درست است: جدولی شخصی که مانده را نشان می‌دهد و صورت‌حساب‌هایی که در سامانه هستند. اما عدد جدول با صورت‌حساب صادرشده نمی‌خواند، چون پرداخت نیمه روی جدول ثبت نشده و پیش‌بینی نقد هم با ماندهٔ قطعی قاطی شده است.\n\nوقتی وقایع مالی از پرونده جدا شوند، پیگیری پرداخت روی عدد اشتباه می‌رود و تصمیم‌ها روی برآوردی گرفته می‌شود که مرزش معلوم نیست. پیش‌بینی نقد می‌تواند مفید باشد، به شرطی که صریح بگوید برآورد است و از ماندهٔ قطعی جدا بماند.\n\nدر Morvariz صورت‌حساب، پرداخت و مانده کنار همان پرونده می‌مانند و مرز برآورد و ماندهٔ قطعی روی گزارش معلوم است.\n\nاسلایدها را ورق بزن و کارت میز اسلاید ۹ را ذخیره کن. این پرونده نمایشی است و داده‌هایش ساختگی‌اند.',
+      en: 'At first glance everything looks right: a personal sheet showing a balance and invoices sitting in the system. But the sheet does not match the issued invoice because a partial payment was not recorded there, and the cash forecast has been mixed with the definite balance.\n\nWhen financial events live away from the case, collection follows the wrong number and decisions rest on an estimate with no visible boundary. A cash forecast can help, as long as it says clearly that it is an estimate and stays separate from the definite balance.\n\nIn Morvariz invoices, payments and balances stay with the same case, and the report shows where the estimate ends and the definite balance begins.\n\nSwipe through and save the bench card on slide 9.',
+      ar: 'للوهلة الأولى يبدو كل شيء صحيحًا: جدول شخصي يعرض الرصيد وفواتير في النظام. لكن رقم الجدول لا يطابق الفاتورة الصادرة، لأن دفعة جزئية لم تُسجَّل عليه، وتوقعات النقد اختلطت بالرصيد النهائي.\n\nعندما تنفصل الوقائع المالية عن الملف، تتبع التحصيل الرقم الخطأ، وتُبنى القرارات على تقدير بلا حدود واضحة. توقعات النقد مفيدة بشرط أن تعلن بوضوح أنها تقدير وأن تبقى منفصلة عن الرصيد النهائي.\n\nفي Morvariz تبقى الفواتير والمدفوعات والأرصدة مع الملف نفسه، ويوضح التقرير أين ينتهي التقدير ويبدأ الرصيد النهائي.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في الشريحة ٩.',
+      de: 'Auf den ersten Blick stimmt alles: eine persönliche Tabelle mit einem Saldo und Rechnungen im System. Doch die Tabelle passt nicht zur ausgestellten Rechnung, weil eine Teilzahlung dort nie erfasst wurde und die Liquiditätsprognose mit dem endgültigen Saldo vermischt ist.\n\nWenn Finanzereignisse getrennt von der Fallakte leben, folgt der Zahlungseingang der falschen Zahl und Entscheidungen stehen auf einer Schätzung ohne sichtbare Grenze. Eine Liquiditätsprognose darf helfen, solange sie klar als Schätzung benannt und vom endgültigen Saldo getrennt bleibt.\n\nIn Morvariz bleiben Rechnungen, Zahlungen und Salden an derselben Fallakte, und der Bericht zeigt, wo die Schätzung endet und der endgültige Saldo beginnt.\n\nWisch durch und speichere die Werkbankkarte auf Slide 9.',
     },
     hashtags: {
       fa: ['#Morvariz', '#اتاق_پرونده', '#مدیریت_مالی'],
@@ -926,7 +927,7 @@ module.exports = [
         { label: 'رزرو', a: 'در ذهن انباردار', b: 'ثبت برای پرونده', bad: true },
         { label: 'خروج قلم', a: 'بدون ثبت', b: 'با مسئول و زمان', bad: true },
       ],
-      verdict: 'موجودی بدون رزرو، موجودی نیست',
+      verdict: 'موجودیِ بدون رزرو، قابل واگذاری نیست',
       note: 'هر قلم باید معلوم کند برای کدام پرونده کنار گذاشته شده است.',
     },
     root: {
@@ -939,7 +940,7 @@ module.exports = [
         { n: '۰۴', label: 'توقف یا دورریز', sub: 'بلوک دوم بی‌دلیل باز شد' },
       ],
       breakNote: 'بین قفسه و سفارش، رزرو و مصرف به پرونده وصل نشد.',
-      verdict: 'هر قلم روی قفسه باید خانه‌ای روی پرونده داشته باشد.',
+      verdict: '',
     },
     cost: {
       kicker: 'هزینهٔ واقعی',
@@ -986,10 +987,10 @@ module.exports = [
       foot: 'CASE ROOM / اتاق پرونده · ۰۰۸',
     },
     caption: {
-      fa: 'سفارش فوری روی میز است و تکنسین دنبال بلوک زیرکونیا می‌گردد. قفسه یکی دارد، اما انبار می‌گوید آن را برای کار دیگری کنار گذاشته‌اند. هیچ‌جا نوشته نشده برای کدام پرونده، از کدام لات و تا چه زمانی.\n\nوقتی موجودی فقط روی قفسه دیده شود، دو سفارش سر یک قلم دعوا می‌کنند؛ یا کار فوری می‌خوابد یا بلوک دیگری بی‌دلیل باز می‌شود و ردیابی لات و هزینه سخت می‌شود.\n\nهر قلم باید خانه‌ای روی پرونده داشته باشد: شمارهٔ لات از لحظهٔ دریافت ثبت شود، رزرو برای پرونده روی همان پرونده بنشیند و خروج مواد با مسئول و زمان ثبت شود. در Morvariz موجودی، رزرو و مصرف به پرونده و لات وصل می‌مانند.\n\nاسلایدها را ببین و کارت میز آخر را ذخیره کن؛ این هشت پرونده یک روز کامل اتاق پرونده بود.',
-      en: 'An urgent order is on the bench and the technician is looking for a zirconia block. The shelf has one, but stores says it was set aside for another job. Nowhere does it say which case, which lot, or until when.\n\nWhen inventory exists only as what the eye sees on a shelf, two orders fight over one item; either the urgent job waits or a second block is opened for no good reason, and lot traceability and costing get harder.\n\nEvery item needs a home on a case: record the lot from receipt, log the reservation against the case, and record issue with owner and time. In Morvariz stock, reservations and consumption stay linked to the case and lot.\n\nSwipe through and save the bench card at the end; these eight dossiers were one full day of the Case Room.',
-      ar: 'طلب مستعجل على الطاولة، والفني يبحث عن بلوك زركونيا. القفسة فيه واحد، لكن المخزن يقول إنه محجوز لعمل آخر. لا مكان مكتوب فيه لأي ملف، ولا أي لوت، ولا إلى متى.\n\nعندما يوجد المخزون فقط كشيء مرئي على القفسة، يتخاصم طلبان على قلم واحد؛ إما يتوقف الطلب المستعجل أو يُفتح بلوك آخر بلا سبب، ويصبح تتبع اللوت والتكلفة أصعب.\n\nكل قلم يحتاج بيتًا على الملف: يُسجَّل رقم اللوت من الاستلام، ويُسجَّل الحجز للملف على الملف نفسه، ويُسجَّل الخروج بالمسؤول والوقت. في Morvariz يبقى المخزون والحجز والاستهلاك مرتبطين بالملف واللوت.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية؛ هذه الملفات الثمانية كانت يومًا كاملًا في غرفة الملفات.',
-      de: 'Ein Eilauftrag liegt auf dem Tisch und die Technikerin sucht einen Zirkonblock. Im Regal liegt einer, aber das Lager sagt, er sei für einen anderen Auftrag zurückgelegt. Nirgends steht, für welchen Fall, welches Lot oder bis wann.\n\nWenn Bestand nur das ist, was das Auge im Regal sieht, streiten zwei Aufträge um einen Artikel; entweder wartet der Eilauftrag oder ein zweiter Block wird grundlos geöffnet, und Losverfolgung wie Kosten werden schwieriger.\n\nJeder Artikel braucht ein Zuhause an einem Fall: Losnummer beim Eingang erfassen, Reservierung am Fall vermerken und Ausgabe mit Verantwortung und Zeit buchen. In Morvariz bleiben Bestand, Reservierung und Verbrauch mit Fall und Los verbunden.\n\nWisch durch und speichere die Werkbankkarte am Ende; diese acht Dossiers waren ein voller Tag im Case Room.',
+      fa: 'سفارش فوری روی میز است و تکنسین دنبال بلوک زیرکونیا می‌گردد. قفسه یکی دارد، اما انبار می‌گوید آن را برای کار دیگری کنار گذاشته‌اند. هیچ‌جا نوشته نشده برای کدام پرونده، از کدام لات و تا چه زمانی.\n\nوقتی موجودی فقط روی قفسه دیده شود، دو سفارش سر یک قلم دعوا می‌کنند؛ یا کار فوری می‌خوابد یا بلوک دیگری بی‌دلیل باز می‌شود و ردیابی لات و هزینه سخت می‌شود.\n\nهر قلم باید خانه‌ای روی پرونده داشته باشد: شمارهٔ لات از لحظهٔ دریافت ثبت شود، رزرو برای پرونده روی همان پرونده بنشیند و خروج مواد با مسئول و زمان ثبت شود. در Morvariz موجودی، رزرو و مصرف به پرونده و لات وصل می‌مانند.\n\nاسلایدها را ببین و کارت میز اسلاید ۹ را ذخیره کن؛ این هشت پرونده یک روز کامل اتاق پرونده بود. این پرونده نمایشی است و داده‌هایش ساختگی‌اند.',
+      en: 'An urgent order is on the bench and the technician is looking for a zirconia block. The shelf has one, but stores says it was set aside for another job. Nowhere does it say which case, which lot, or until when.\n\nWhen inventory exists only as what the eye sees on a shelf, two orders fight over one item; either the urgent job waits or a second block is opened for no good reason, and lot traceability and costing get harder.\n\nEvery item needs a home on a case: record the lot from receipt, log the reservation against the case, and record issue with owner and time. In Morvariz stock, reservations and consumption stay linked to the case and lot.\n\nSwipe through and save the bench card on slide 9; these eight dossiers were one full day of the Case Room.',
+      ar: 'طلب مستعجل على الطاولة، والفني يبحث عن بلوك زركونيا. القفسة فيه واحد، لكن المخزن يقول إنه محجوز لعمل آخر. لا مكان مكتوب فيه لأي ملف، ولا أي لوت، ولا إلى متى.\n\nعندما يوجد المخزون فقط كشيء مرئي على القفسة، يتخاصم طلبان على قلم واحد؛ إما يتوقف الطلب المستعجل أو يُفتح بلوك آخر بلا سبب، ويصبح تتبع اللوت والتكلفة أصعب.\n\nكل قلم يحتاج بيتًا على الملف: يُسجَّل رقم اللوت من الاستلام، ويُسجَّل الحجز للملف على الملف نفسه، ويُسجَّل الخروج بالمسؤول والوقت. في Morvariz يبقى المخزون والحجز والاستهلاك مرتبطين بالملف واللوت.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في الشريحة ٩؛ هذه الملفات الثمانية كانت يومًا كاملًا في غرفة الملفات.',
+      de: 'Ein Eilauftrag liegt auf dem Tisch und die Technikerin sucht einen Zirkonblock. Im Regal liegt einer, aber das Lager sagt, er sei für einen anderen Auftrag zurückgelegt. Nirgends steht, für welchen Fall, welches Lot oder bis wann.\n\nWenn Bestand nur das ist, was das Auge im Regal sieht, streiten zwei Aufträge um einen Artikel; entweder wartet der Eilauftrag oder ein zweiter Block wird grundlos geöffnet, und Losverfolgung wie Kosten werden schwieriger.\n\nJeder Artikel braucht ein Zuhause an einem Fall: Losnummer beim Eingang erfassen, Reservierung am Fall vermerken und Ausgabe mit Verantwortung und Zeit buchen. In Morvariz bleiben Bestand, Reservierung und Verbrauch mit Fall und Los verbunden.\n\nWisch durch und speichere die Werkbankkarte auf Slide 9; diese acht Dossiers waren ein voller Tag im Case Room.',
     },
     hashtags: {
       fa: ['#Morvariz', '#اتاق_پرونده', '#انبار_و_مواد'],

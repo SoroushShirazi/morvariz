@@ -122,6 +122,11 @@ function auditText(text, locale, field, findings) {
   }
 
   const sentences = splitSentences(value);
+  if (locale === 'fa') {
+    for (const m of value.matchAll(/؛[^.!؟\n]{0,60}(?:اما|ولی|در حالی که)/gu)) {
+      push('warn', 'ANTITHESIS_SEMICOLON', 'تقابل نقطه‌ویرگولی (الگوی staged contrast فارسی)', m[0].slice(0, 60));
+    }
+  }
   let sameStart = 0;
   for (let i = 1; i < sentences.length; i += 1) {
     const a = sentences[i - 1].split(/\s+/)[0] ?? '';

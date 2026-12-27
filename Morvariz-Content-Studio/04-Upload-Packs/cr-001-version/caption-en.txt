@@ -1,0 +1,13 @@
+Tuesday, 16:42. The clinic calls: “I changed the shade to A2; did you get it?” The technician says the last version they saw was Monday’s.
+
+Nobody is lying. The new decision lives in a voice note, the old one on a slip by the bench, and production is still on version one. Three memories hold three pieces; nobody owns the whole case.
+
+Rework follows: an appointment moves, the technician spends time on the same job again, and trust between the two teams cracks.
+
+The fix is not complicated: one valid version, the approver recorded, and the previous version kept instead of erased. In Morvariz every change stays on the same case record, so everyone reads the same version.
+
+Swipe through and save the bench card on slide 9s. Send this to a team that still keeps versions in chat threads.
+
+This carousel uses synthetic demo data and contains no real patient information.
+
+#Morvariz #CaseRoom #DentalLab

@@ -1,0 +1,11 @@
+At 14:55 the day shift leaves. Three cases sit half-finished and one waits for approval. The day technician is tired and only says “this one stays for tomorrow, I think.” The night shift starts with three question marks and no idea which job is urgent.
+
+Shift handoff means handing over unfinished work, not saying goodbye. If each case lacks a queue status, next owner and next step, jobs disappear when people change and an approval waits too long.
+
+In Morvariz the queue and each case status are shared; shifts change, the picture of the work stays.
+
+Swipe through and save the bench card on slide 9.
+
+This carousel uses synthetic demo data and contains no real patient information.
+
+#Morvariz #CaseRoom #LabManagement

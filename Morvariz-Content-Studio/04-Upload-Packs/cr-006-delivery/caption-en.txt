@@ -1,0 +1,11 @@
+The clinic says the parcel did not arrive; the lab says it was delivered. Neither is lying. The problem is that only one sentence remains on the case: “we sent it.” Shipping method, tracking reference, recipient name and arrival time are all missing.
+
+Delivery is a lifecycle: draft, ready, in transit, delivered, plus returned or failed events. Every stage needs an owner and a time, so a dispute can be traced to the exact point in the route.
+
+In Morvariz dispatch and delivery stay on the same case record that produced the work, so follow-up does not depend on reception’s memory.
+
+Swipe through and save the bench card on slide 9.
+
+This carousel uses synthetic demo data and contains no real patient information.
+
+#Morvariz #CaseRoom #DeliveryTracking

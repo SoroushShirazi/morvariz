@@ -309,6 +309,12 @@ html,body{width:1080px;height:1350px;background:#07121E;color:#EFE5D4;font-famil
 
 /* ------------------------------ motifs ------------------------------ */
 
+function parseSceneTime(ep) {
+  const raw = String(ep?.scene?.time ?? '۰۹:۰۰').replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+  const [h = 0, m = 0] = raw.split(':').map((v) => Number(v) || 0);
+  return { h, m, minuteRot: m * 6, hourRot: ((h % 12) * 30 + m * 0.5) % 360 };
+}
+
 const motif = {
   version: () => `
     <g stroke-linecap="round" stroke-linejoin="round">
@@ -318,7 +324,7 @@ const motif = {
         <rect x="118" y="172" width="340" height="292" fill="var(--bg)" stroke="currentColor" stroke-width="5"/>
         <path d="M152 230 H406 M152 270 H386 M152 310 H352 M152 350 H372" stroke="currentColor" stroke-width="4" opacity=".55"/>
         <rect x="300" y="386" width="112" height="50" fill="var(--acc)"/>
-        <text x="356" y="421" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="25" fill="var(--bg)">V3</text>
+        <text x="356" y="421" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="25" fill="var(--bg)">V2</text>
       </g>
       <path d="M470 110 Q530 160 484 230 Q446 292 412 250" fill="none" stroke="var(--acc)" stroke-width="6" stroke-dasharray="2 14"/>
       <path d="M508 92 L458 122 L488 154 Z" fill="var(--acc)"/>
@@ -337,13 +343,13 @@ const motif = {
       <path d="M104 300 L102 360 M78 332 L132 330" stroke="currentColor" stroke-width="3" opacity=".5"/>
       <g opacity=".55" fill="currentColor"><circle cx="440" cy="112" r="3"/><circle cx="462" cy="112" r="3"/><circle cx="484" cy="112" r="3"/><circle cx="440" cy="134" r="3"/><circle cx="462" cy="134" r="3"/><circle cx="484" cy="134" r="3"/></g>
     </g>`,
-  clock: () => `
+  clock: (ep) => { const t = parseSceneTime(ep); return `
     <g stroke-linecap="round" stroke-linejoin="round">
       <circle cx="300" cy="300" r="196" fill="none" stroke="currentColor" stroke-width="5"/>
       <circle cx="300" cy="300" r="168" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2 15" opacity=".7"/>
       ${Array.from({ length: 12 }, (_, i) => { const a = i * 30 * Math.PI / 180; const x1 = 300 + Math.sin(a) * 180, y1 = 300 - Math.cos(a) * 180, x2 = 300 + Math.sin(a) * 194, y2 = 300 - Math.cos(a) * 194; return `<path d="M${x1.toFixed(0)} ${y1.toFixed(0)} L${x2.toFixed(0)} ${y2.toFixed(0)}" stroke="currentColor" stroke-width="${i % 3 === 0 ? 6 : 3}"/>`; }).join('')}
-      <path d="M300 300 L300 160" stroke="var(--acc)" stroke-width="9"/>
-      <path d="M300 300 L428 376" stroke="currentColor" stroke-width="7"/>
+      <g transform="rotate(${t.hourRot} 300 300)"><path d="M300 300 L300 160" stroke="var(--acc)" stroke-width="9"/></g>
+      <g transform="rotate(${t.minuteRot} 300 300)"><path d="M300 300 L300 150" stroke="currentColor" stroke-width="7"/></g>
       <circle cx="300" cy="300" r="15" fill="var(--acc)"/>
       <path d="M238 82 Q300 40 362 82" fill="none" stroke="currentColor" stroke-width="6"/>
       <rect x="406" y="80" width="116" height="44" fill="var(--acc)"/>
@@ -352,7 +358,7 @@ const motif = {
         ${[0, 1, 2, 3].map((i) => `<rect x="${i * 118}" y="0" width="34" height="34" fill="none" stroke="${i === 1 ? 'var(--acc)' : 'currentColor'}" stroke-width="4"/><path d="M${i * 118 + 44} 22 H${i * 118 + 104}" stroke="currentColor" stroke-width="4" opacity=".6"/>`).join('')}
       </g>
       <path d="M64 102 L152 156 M152 102 L64 156" stroke="var(--acc)" stroke-width="5" opacity=".75"/>
-    </g>`,
+    </g>`; },
   shades: () => `
     <g stroke-linecap="round" stroke-linejoin="round">
       ${[{ x: 64, y: 336, r: -17, c: '#F3E6CF', l: 'A1' }, { x: 150, y: 268, r: -9, c: '#EFD8B2', l: 'A2' }, { x: 250, y: 234, r: 0, c: '#E7C796', l: 'A3' }, { x: 352, y: 246, r: 9, c: '#D9B27E', l: 'B1' }, { x: 438, y: 302, r: 16, c: '#C99B66', l: 'B2' }].map((t) => `
@@ -503,12 +509,12 @@ const motif = {
       <path d="M104 486 Q190 548 300 518" fill="none" stroke="var(--acc)" stroke-width="5" stroke-dasharray="2 12"/>
       <g opacity=".5" fill="currentColor"><circle cx="112" cy="112" r="4"/><circle cx="136" cy="112" r="4"/><circle cx="160" cy="112" r="4"/><circle cx="112" cy="136" r="4"/><circle cx="136" cy="136" r="4"/><circle cx="160" cy="136" r="4"/></g>
     </g>`,
-  shift: () => `
+  shift: (ep) => { const t = parseSceneTime(ep); return `
     <g stroke-linecap="round" stroke-linejoin="round">
       <circle cx="300" cy="300" r="176" fill="none" stroke="currentColor" stroke-width="6"/>
       <circle cx="300" cy="300" r="140" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3 14" opacity=".6"/>
-      <path d="M300 300 L300 190" stroke="var(--acc)" stroke-width="9"/>
-      <path d="M300 300 L400 352" stroke="currentColor" stroke-width="7"/>
+      <g transform="rotate(${t.hourRot} 300 300)"><path d="M300 300 L300 190" stroke="var(--acc)" stroke-width="9"/></g>
+      <g transform="rotate(${t.minuteRot} 300 300)"><path d="M300 300 L300 200" stroke="currentColor" stroke-width="7"/></g>
       <circle cx="300" cy="300" r="13" fill="var(--acc)"/>
       <path d="M116 172 Q76 254 116 342" fill="none" stroke="var(--acc)" stroke-width="6"/>
       <path d="M98 324 L116 346 L136 322" fill="none" stroke="var(--acc)" stroke-width="6"/>
@@ -516,7 +522,7 @@ const motif = {
       <path d="M506 300 L488 278 L468 302" fill="none" stroke="var(--acc)" stroke-width="6"/>
       <g transform="rotate(-8 116 478)"><path d="M48 448 L188 438 L196 512 L56 522 Z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M74 472 H164 M74 494 H142" stroke="currentColor" stroke-width="4" opacity=".6"/></g>
       <g transform="rotate(7 478 122)"><path d="M410 86 L544 96 L538 168 L404 158 Z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M432 112 H510 M432 134 H490" stroke="currentColor" stroke-width="4" opacity=".6"/></g>
-    </g>`,
+    </g>`; },
   sign: () => `
     <g stroke-linecap="round" stroke-linejoin="round">
       <g transform="rotate(-4 300 290)">
@@ -571,8 +577,8 @@ const Z_CLASS = ['z-paper', 'z-scene', 'z-paper', 'z-paper', 'z-paper', 'z-cost'
 const Z_PAGE = ['z-cover', 'z-scene', 'z-ev', 'z-cmp', 'z-root', 'z-cost', 'z-rule', 'z-mv', 'z-bench', 'z-close'];
 
 function frame(ep, page, _theme, body, _opts = {}) {
-  const vol = ep._vol ?? { name: 'اول', color: ep.accent ?? '#E4491F', fg: '#FBF3E4' };
-  return `<div class="slide ${Z_CLASS[page - 1]} ${Z_PAGE[page - 1]}" style="--acc:${vol.color};--acc-fg:${vol.fg}">
+  const vol = ep._vol ?? { name: 'اول', color: ep.accent ?? '#E4491F', fg: '#FBF3E4', text: '#A62B0C', onDark: '#E4491F' };
+  return `<div class="slide ${Z_CLASS[page - 1]} ${Z_PAGE[page - 1]}" style="--acc:${vol.color};--acc-fg:${vol.fg};--acc-text:${vol.text};--acc-on-dark:${vol.onDark}">
     <div class="rail-top">
       <div class="mast"><img src="${ICON}" alt=""><span>MORVARIZ</span><span class="sep">×</span><span>CASE ROOM</span><span class="fa">اتاق پرونده</span></div>
       <div class="case-tag">دفتر ${vol.name} <b>●</b> پروندهٔ ${ep.caseNo}</div>
@@ -593,17 +599,10 @@ function evidenceVisual(e) {
     return e.rows.map((r) => `<div class="chatline"><span class="t">${r.k}</span><span class="b">${r.v}</span></div>`).join('');
   }
   if (visual === 'quote') {
-    return `<div class="mini-order">
-      <div class="order-cell"><span>قیمت پایه</span><b>قرارداد / کاتالوگ</b></div>
-      <div class="order-cell empty"><span>تغییر متریال</span><b>بدون تأیید</b></div>
-      <div class="order-cell empty"><span>تحویل فوری</span><b>شفاهی</b></div>
-      <div class="order-cell empty"><span>فاکتور نهایی</span><b>سؤال‌دار</b></div>
-    </div>`;
+    return `<div class="mini-order">${e.rows.map((r) => `<div class="order-cell${/شفاهی|نامعلوم/.test(r.v) ? ' empty' : ''}"><span>${r.k}</span><b>${r.v}</b></div>`).join('')}</div>`;
   }
   if (visual === 'chat') {
-    return `<div class="chatline"><span class="t">16:05</span><span class="b">نسخهٔ ۱ ثبت شد — A1 / لبهٔ گرد</span></div>
-      <div class="chatline"><span class="t">16:38</span><span class="b">دکتر: «رنگ A2 شود؛ لبه کمی تیزتر»</span></div>
-      <div class="chatline hot"><span class="t">16:40</span><span class="b">تکنسین: «باشه، روی برگه نوشتم» — جایی ثبت نشد</span></div>`;
+    return e.rows.map((r, i, arr) => `<div class="chatline${i === arr.length - 1 ? ' hot' : ''}"><span class="t">${r.k}</span><span class="b">${r.v}</span></div>`).join('');
   }
   if (visual === 'scan') {
     return `<div class="mini-scan">
@@ -677,7 +676,7 @@ function coverSlide(ep) {
       <div class="cover-bottom content-z">
         <div class="cover-art">
           <div class="art-index">${ep.caseEn} / 10 EXHIBITS</div>
-          ${svgWrap(motif[ep.motif]())}
+          ${svgWrap(motif[ep.motif](ep))}
           <div class="art-cap">سند مصور · دادهٔ نمایشی</div>
         </div>
         <div class="cover-facts">
@@ -696,6 +695,7 @@ function coverSlide(ep) {
 
 function sceneSlide(ep) {
   const s = ep.scene;
+  const t = parseSceneTime(ep);
   return frame(ep, 2, 'teal', `
     <div class="scene">
       <div class="scene-top">
@@ -704,7 +704,7 @@ function sceneSlide(ep) {
           <div class="scene-time">${s.time}</div>
           <div class="scene-place">${s.place}</div>
         </div>
-        <div class="scene-clock"><i></i><i></i><b></b></div>
+        <div class="scene-clock"><i style="transform:translate(-50%,-100%) rotate(${t.minuteRot}deg)"></i><i style="transform:translate(-50%,-100%) rotate(${t.hourRot}deg)"></i><b></b></div>
       </div>
       <p class="scene-lead">${s.lead}</p>
       <div class="scene-lines">
@@ -722,15 +722,15 @@ function evidenceSlide(ep) {
         <div class="stamp">${e.stamp}</div>
       </div>
       <div class="ev-wrap">
-        <div class="tape" style="right:110px;top:52px;transform:rotate(-3deg)"></div>
-        <div class="tape" style="left:90px;top:66px;transform:rotate(4deg)"></div>
         <div class="sheet ev-sheet">
+          <div class="tape" style="right:64px;top:-16px;transform:rotate(-3deg)"></div>
+          <div class="tape" style="left:64px;top:-14px;transform:rotate(4deg)"></div>
           <div class="shead">
             <div><div class="etitle">${e.title}</div><div class="esub">${e.subtitle}</div></div>
             <div class="code">${ep.caseEn} · EX-01</div>
           </div>
           <div class="ev-visual">${evidenceVisual(e)}</div>
-          ${e.visual === 'chatrows' ? '' : `<div class="ev-rows">
+          ${['chatrows', 'quote', 'chat'].includes(e.visual) ? '' : `<div class="ev-rows">
             ${e.rows.map((r) => `<div class="r"><b>${r.k}</b><span>${r.v}</span></div>`).join('')}
           </div>`}
         </div>
@@ -749,13 +749,13 @@ function compareSlide(ep) {
         <div class="cmp-col left">
           <div class="cmp-ghost">${c.leftTag}</div>
           <div class="cmp-head"><span class="tag">${c.leftTag}</span><h3>${c.leftTitle}</h3></div>
-          ${rows.map((r) => `<div class="cmp-row"><span class="k">${r.label}</span><span class="v">${r.a}</span></div>`).join('')}
+          ${rows.map((r) => `<div class="cmp-row ${r.bad ? 'bad' : ''}"><span class="k">${r.label}</span><span class="v">${r.a}</span></div>`).join('')}
         </div>
         <div class="cmp-mid"><div class="thread"></div><div class="neq">≠</div></div>
         <div class="cmp-col right">
           <div class="cmp-ghost">${c.rightTag}</div>
           <div class="cmp-head"><span class="tag">${c.rightTag}</span><h3>${c.rightTitle}</h3></div>
-          ${rows.map((r) => `<div class="cmp-row ${r.bad ? 'bad' : ''}"><span class="k">${r.label}</span><span class="v">${r.b}</span></div>`).join('')}
+          ${rows.map((r) => `<div class="cmp-row"><span class="k">${r.label}</span><span class="v">${r.b}</span></div>`).join('')}
         </div>
       </div>
       <div class="cmp-bot">
@@ -876,9 +876,9 @@ const scenes = [coverSlide, sceneSlide, evidenceSlide, compareSlide, rootSlide, 
   const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
   const warnings = [];
   const VOLUMES = [
-    { name: 'اول', color: '#E4491F', fg: '#FBF3E4' },
-    { name: 'دوم', color: '#0E6B63', fg: '#FBF3E4' },
-    { name: 'سوم', color: '#C8891B', fg: '#1B1712' },
+    { name: 'اول', color: '#E4491F', fg: '#FBF3E4', text: '#A62B0C', onDark: '#E4491F' },
+    { name: 'دوم', color: '#0E6B63', fg: '#FBF3E4', text: '#0B4F48', onDark: '#2FA89B' },
+    { name: 'سوم', color: '#C8891B', fg: '#1B1712', text: '#7A4D0B', onDark: '#C8891B' },
   ];
   try {
     for (let epIndex = 0; epIndex < episodes.length; epIndex += 1) {

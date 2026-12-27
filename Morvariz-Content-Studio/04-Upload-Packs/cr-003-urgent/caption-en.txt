@@ -1,0 +1,11 @@
+At 17:50 the clinic calls: “We need it tonight.” The order gets logged, but four things are blank: no final version is approved, shade and form are described as “the same as before”, file questions are unanswered, and the recipient is just “someone”.
+
+When work starts on guesses, those guesses come back mid-production: the shade changes, the delivery contact changes, and rework arrives. Hurry only moved the deadline; clarity is what moved the job.
+
+Before accepting an urgent order, get four answers: final version and approver, shade code and reference photo, answers to the file questions, and who receives the delivery, how and when. Record them on the same case.
+
+In Morvariz urgent priority only opens when the intake is complete. Save the bench card on slide 9 so you are not searching for it when the next urgent order lands.
+
+This carousel uses synthetic demo data and contains no real patient information.
+
+#Morvariz #CaseRoom #LabManagement

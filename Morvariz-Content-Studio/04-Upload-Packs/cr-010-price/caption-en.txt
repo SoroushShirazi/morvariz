@@ -1,0 +1,11 @@
+The job is delivered and the invoice arrives with two extra lines: a material change and a rush fee. The dentist says those were not approved, the lab says it was agreed by phone, and reception cannot say where the base price was recorded.
+
+When price and scope live outside the case, every invoice line turns into a negotiation. The base price belongs in the catalogue or contract, material and rush changes need approval before work starts, and the final invoice should only mirror those lines.
+
+In Morvariz contract, price and approved changes stay on the same case so the invoice can be matched to them.
+
+Swipe through and save the bench card on slide 9.
+
+This carousel uses synthetic demo data and contains no real patient information.
+
+#Morvariz #CaseRoom #DentalLab

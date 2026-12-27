@@ -1,0 +1,11 @@
+The mill will not start in the morning. It throws a calibration error and goes dark. Production asks when it was last serviced and which orders are waiting on this machine; the service date is on a label in the room and the dependent jobs live in reception’s head.
+
+When a machine goes down, more than one device stops: the queue behind it stops too. If equipment status, calibration date and dependent jobs are not visible together, the outage turns into a phone-call crisis.
+
+In Morvariz equipment status and dependent workcells are visible together, so it is clear what stopped and who owns the return to production.
+
+Swipe through and save the bench card on slide 9.
+
+This carousel uses synthetic demo data and contains no real patient information.
+
+#Morvariz #CaseRoom #DentalLab

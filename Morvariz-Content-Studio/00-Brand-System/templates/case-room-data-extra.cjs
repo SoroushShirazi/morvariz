@@ -56,7 +56,7 @@ module.exports = [
         { label: 'کارهای وابسته', a: 'با تماس پیدا می‌شوند', b: 'از صف قابل دیدن', bad: true },
         { label: 'مسئول بازگشت', a: 'نامعلوم', b: 'مشخص', bad: false },
       ],
-      verdict: 'دستگاه خواب، کارهای پشتش را هم می‌خواباند',
+      verdict: 'دستگاه که می‌خوابد، کارهای پشتش هم می‌خوابند',
       note: 'توقف یک دستگاه وقتی گران می‌شود که ندانی کدام کارها منتظرش هستند.',
     },
     root: {
@@ -69,7 +69,7 @@ module.exports = [
         { n: '۰۴', label: 'صف متوقف', sub: 'کارها روی زمین' },
       ],
       breakNote: 'بین سرویس عقب‌افتاده و خاموشی، هیچ هشداری روی پرونده نبود.',
-      verdict: 'دستگاه و کارِ وابسته باید در یک تصویر دیده شوند.',
+      verdict: 'دستگاه و کارهای وابسته باید در یک نگاه دیده شوند.',
     },
     cost: {
       kicker: 'هزینهٔ واقعی',
@@ -90,7 +90,7 @@ module.exports = [
     },
     morvariz: {
       label: 'در Morvariz',
-      statement: 'وضعیت دستگاه، کالیبراسیون و کارگاه‌های وابسته کنار هم می‌مانند تا توقف قابل پیگیری باشد.',
+      statement: 'وضعیت دستگاه، کالیبراسیون و کارهای وابسته کنار هم می‌مانند تا توقف قابل پیگیری باشد.',
       rows: [
         { time: '۰۸:۱۰', who: 'تکنسین', text: 'خطای کالیبراسیون ثبت شد', tag: 'هشدار' },
         { time: '۰۸:۱۲', who: 'مسئول تولید', text: 'دستگاه خارج از سرویس شد', tag: 'وضعیت' },
@@ -117,10 +117,10 @@ module.exports = [
       foot: 'CASE ROOM / اتاق پرونده · ۰۰۹',
     },
     caption: {
-      fa: 'میلینگ صبح روشن نمی‌شود. خطای کالیبراسیون می‌دهد و خاموش می‌شود. مسئول تولید می‌پرسد آخرین سرویس کِی بوده و کدام سفارش‌ها منتظر همین دستگاه‌اند؛ اما تاریخ سرویس روی برچسبی در اتاق است و کارهای وابسته در ذهن پذیرش.\n\nوقتی یک دستگاه می‌خوابد، فقط یک ماشین از کار نمی‌افتد؛ صف کارهای پشت آن هم روی زمین می‌ماند. اگر وضعیت دستگاه، تاریخ کالیبراسیون و کارهای وابسته روی یک تصویر ثبت نشده باشند، توقف به یک بحران تلفنی تبدیل می‌شود.\n\nدر Morvariz وضعیت دستگاه و کارگاه‌های وابسته کنار هم دیده می‌شوند تا معلوم باشد چه چیزی متوقف شده و مسئول بازگشت به خط کیست.\n\nاسلایدها را ورق بزن و کارت میز آخر را ذخیره کن.',
-      en: 'The mill will not start in the morning. It throws a calibration error and goes dark. Production asks when it was last serviced and which orders are waiting on this machine; the service date is on a label in the room and the dependent jobs live in reception’s head.\n\nWhen a machine goes down, more than one device stops: the queue behind it stops too. If equipment status, calibration date and dependent jobs are not visible together, the outage turns into a phone-call crisis.\n\nIn Morvariz equipment status and dependent workcells are visible together, so it is clear what stopped and who owns the return to production.\n\nSwipe through and save the bench card at the end.',
-      ar: 'لا تبدأ الماكنة في الصباح. تعطي خطأ معايرة وتتوقف. يسأل مسؤول الإنتاج متى كانت آخر صيانة وأي الطلبات تنتظر هذه الماكنة؛ لكن تاريخ الصيانة على ملصق في الغرفة والأعمال المرتبطة في ذاكرة الاستقبال.\n\nعندما تتوقف ماكنة، لا يتوقف جهاز واحد فقط؛ بل يتوقف الصف الذي ينتظرها أيضًا. وإذا لم تكن حالة الجهاز وتاريخ المعايرة والأعمال المرتبطة ظاهرة معًا، يتحول التوقف إلى أزمة اتصالات.\n\nفي Morvariz تظهر حالة الجهاز وخلايا العمل المرتبطة معًا، فيكون واضحًا ما الذي توقف ومن يعيده إلى الخط.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.',
-      de: 'Die Fräsmaschine startet morgens nicht. Sie meldet einen Kalibrierfehler und geht aus. Die Produktion fragt nach der letzten Wartung und nach den Aufträgen, die auf diese Maschine warten; das Datum klebt auf einem Etikett im Raum, die abhängigen Fälle liegen im Kopf der Annahme.\n\nFällt eine Maschine aus, steht nicht nur ein Gerät: Die Warteschlange dahinter steht mit. Sind Gerätestatus, Kalibrierdatum und abhängige Aufträge nicht gemeinsam sichtbar, wird der Ausfall zur Telefonkrise.\n\nIn Morvariz sind Gerätestatus und abhängige Arbeitszellen gemeinsam sichtbar, damit klar ist, was steht und wer die Rückkehr in die Produktion verantwortet.\n\nWisch durch und speichere die Werkbankkarte am Ende.',
+      fa: 'میلینگ صبح روشن نمی‌شود. خطای کالیبراسیون می‌دهد و خاموش می‌شود. مسئول تولید می‌پرسد آخرین سرویس کِی بوده و کدام سفارش‌ها منتظر همین دستگاه‌اند. اما تاریخ سرویس روی برچسبی در اتاق است و کارهای وابسته در ذهن پذیرش.\n\nوقتی یک دستگاه می‌خوابد، فقط یک ماشین از کار نمی‌افتد؛ صف کارهای پشت آن هم روی زمین می‌ماند. اگر وضعیت دستگاه، تاریخ کالیبراسیون و کارهای وابسته روی یک تصویر ثبت نشده باشند، توقف به یک بحران تلفنی تبدیل می‌شود.\n\nدر Morvariz وضعیت دستگاه و کارهای وابسته کنار هم دیده می‌شوند تا معلوم باشد چه چیزی متوقف شده و مسئول بازگشت به خط کیست.\n\nاسلایدها را ورق بزن و کارت میز اسلاید ۹ را ذخیره کن. این پرونده نمایشی است و داده‌هایش ساختگی‌اند.',
+      en: 'The mill will not start in the morning. It throws a calibration error and goes dark. Production asks when it was last serviced and which orders are waiting on this machine; the service date is on a label in the room and the dependent jobs live in reception’s head.\n\nWhen a machine goes down, more than one device stops: the queue behind it stops too. If equipment status, calibration date and dependent jobs are not visible together, the outage turns into a phone-call crisis.\n\nIn Morvariz equipment status and dependent workcells are visible together, so it is clear what stopped and who owns the return to production.\n\nSwipe through and save the bench card on slide 9.',
+      ar: 'لا تبدأ الماكنة في الصباح. تعطي خطأ معايرة وتتوقف. يسأل مسؤول الإنتاج متى كانت آخر صيانة وأي الطلبات تنتظر هذه الماكنة؛ لكن تاريخ الصيانة على ملصق في الغرفة والأعمال المرتبطة في ذاكرة الاستقبال.\n\nعندما تتوقف ماكنة، لا يتوقف جهاز واحد فقط؛ بل يتوقف الصف الذي ينتظرها أيضًا. وإذا لم تكن حالة الجهاز وتاريخ المعايرة والأعمال المرتبطة ظاهرة معًا، يتحول التوقف إلى أزمة اتصالات.\n\nفي Morvariz تظهر حالة الجهاز وخلايا العمل المرتبطة معًا، فيكون واضحًا ما الذي توقف ومن يعيده إلى الخط.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في الشريحة ٩.',
+      de: 'Die Fräsmaschine startet morgens nicht. Sie meldet einen Kalibrierfehler und geht aus. Die Produktion fragt nach der letzten Wartung und nach den Aufträgen, die auf diese Maschine warten; das Datum klebt auf einem Etikett im Raum, die abhängigen Fälle liegen im Kopf der Annahme.\n\nFällt eine Maschine aus, steht nicht nur ein Gerät: Die Warteschlange dahinter steht mit. Sind Gerätestatus, Kalibrierdatum und abhängige Aufträge nicht gemeinsam sichtbar, wird der Ausfall zur Telefonkrise.\n\nIn Morvariz sind Gerätestatus und abhängige Arbeitszellen gemeinsam sichtbar, damit klar ist, was steht und wer die Rückkehr in die Produktion verantwortet.\n\nWisch durch und speichere die Werkbankkarte auf Slide 9.',
     },
     hashtags: {
       fa: ['#Morvariz', '#اتاق_پرونده', '#تجهیزات_لابراتوار'],
@@ -199,7 +199,7 @@ module.exports = [
     },
     cost: {
       kicker: 'هزینهٔ واقعی',
-      word: 'صورتحساب سؤال‌دار',
+      word: 'فاکتور سؤال‌دار',
       lead: 'وقتی قیمت روی پرونده نیست، هر ردیف فاکتور به یک مذاکره تبدیل می‌شود.',
       impacts: ['پرداخت فاکتور معلق ماند', 'اعتماد کلینیک به عددها کم شد', 'وقت مالی و پذیرش صرف دفاع شد'],
       note: 'قیمت بدون سند = دعوای بعدی',
@@ -242,10 +242,10 @@ module.exports = [
       foot: 'CASE ROOM / اتاق پرونده · ۰۱۰',
     },
     caption: {
-      fa: 'کار تحویل شده و فاکتور آمده؛ دو ردیف بیشتر از حد معمول: تغییر متریال و تحویل فوری. دکتر می‌گوید قبول نکرده، لابراتوار می‌گوید شفاهی هماهنگ شده و پذیرش هم نمی‌داند قیمت پایه کجا ثبت شده بود.\n\nوقتی قیمت و دامنهٔ کار روی پرونده نباشد، هر ردیف فاکتور به یک مذاکره تبدیل می‌شود. قیمت پایه باید از کاتالوگ یا قرارداد بیاید، تغییر متریال و فوریت قبل از شروع تأیید شود و فاکتور فقط همان ردیف‌ها را نشان دهد.\n\nدر Morvariz قرارداد، قیمت و تغییرهای تأییدشده کنار همان پرونده می‌مانند تا فاکتور قابل تطبیق باشد.\n\nاسلایدها را ببین و کارت میز آخر را ذخیره کن.',
-      en: 'The job is delivered and the invoice arrives with two extra lines: a material change and a rush fee. The dentist says those were not approved, the lab says it was agreed by phone, and reception cannot say where the base price was recorded.\n\nWhen price and scope live outside the case, every invoice line turns into a negotiation. The base price belongs in the catalogue or contract, material and rush changes need approval before work starts, and the final invoice should only mirror those lines.\n\nIn Morvariz contract, price and approved changes stay on the same case so the invoice can be matched to them.\n\nSwipe through and save the bench card at the end.',
-      ar: 'سُلِّم العمل ووصلت الفاتورة بردي‌فين إضافيين: تغيير المادة واستعجال. يقول الطبيب إنه لم يوافق عليهما، ويقول المختبر إنهما اتُّفق عليهما هاتفيًا، ولا تعرف الاستقبال أين سُجّل السعر الأساسي.\n\nعندما يبقى السعر ونطاق العمل خارج الملف، يتحول كل ردي‌ف في الفاتورة إلى مفاوضة. السعر الأساسي يأتي من الكاتالوج أو العقد، وتغيير المادة والاستعجال يُعتمدان قبل البدء، والفاتورة النهائية تعكس هذه البنود فقط.\n\nفي Morvariz يبقى العقد والسعر والتغييرات المعتمدة على الملف نفسه ليكون من الممكن مطابقة الفاتورة بها.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.',
-      de: 'Die Arbeit ist geliefert, die Rechnung kommt mit zwei Zusatzposten: Materialwechsel und Eilzuschlag. Die Praxis sagt, beides sei nicht freigegeben; das Labor sagt, es sei telefonisch vereinbart; die Annahme weiß nicht, wo der Grundpreis erfasst war.\n\nLiegen Preis und Leistungsumfang außerhalb des Falls, wird jede Rechnungszeile zur Verhandlung. Der Grundpreis gehört in Katalog oder Vertrag, Material- und Eiländerungen brauchen vor Produktionsbeginn eine Freigabe, und die Rechnung spiegelt nur diese Zeilen.\n\nIn Morvariz bleiben Vertrag, Preis und freigegebene Änderungen an derselben Fallakte, sodass die Rechnung abgleichbar ist.\n\nWisch durch und speichere die Werkbankkarte am Ende.',
+      fa: 'کار تحویل شده و فاکتور آمده؛ دو ردیف بیشتر از حد معمول: تغییر متریال و تحویل فوری. دکتر می‌گوید قبول نکرده، لابراتوار می‌گوید شفاهی هماهنگ شده و پذیرش هم نمی‌داند قیمت پایه کجا ثبت شده بود.\n\nوقتی قیمت و دامنهٔ کار روی پرونده نباشد، هر ردیف فاکتور به یک مذاکره تبدیل می‌شود. قیمت پایه باید از کاتالوگ یا قرارداد بیاید، تغییر متریال و فوریت قبل از شروع تأیید شود و فاکتور فقط همان ردیف‌ها را نشان دهد.\n\nدر Morvariz قرارداد، قیمت و تغییرهای تأییدشده کنار همان پرونده می‌مانند تا فاکتور قابل تطبیق باشد.\n\nاسلایدها را ببین و کارت میز اسلاید ۹ را ذخیره کن. این پرونده نمایشی است و داده‌هایش ساختگی‌اند.',
+      en: 'The job is delivered and the invoice arrives with two extra lines: a material change and a rush fee. The dentist says those were not approved, the lab says it was agreed by phone, and reception cannot say where the base price was recorded.\n\nWhen price and scope live outside the case, every invoice line turns into a negotiation. The base price belongs in the catalogue or contract, material and rush changes need approval before work starts, and the final invoice should only mirror those lines.\n\nIn Morvariz contract, price and approved changes stay on the same case so the invoice can be matched to them.\n\nSwipe through and save the bench card on slide 9.',
+      ar: 'سُلِّم العمل ووصلت الفاتورة بردي‌فين إضافيين: تغيير المادة واستعجال. يقول الطبيب إنه لم يوافق عليهما، ويقول المختبر إنهما اتُّفق عليهما هاتفيًا، ولا تعرف الاستقبال أين سُجّل السعر الأساسي.\n\nعندما يبقى السعر ونطاق العمل خارج الملف، يتحول كل ردي‌ف في الفاتورة إلى مفاوضة. السعر الأساسي يأتي من الكاتالوج أو العقد، وتغيير المادة والاستعجال يُعتمدان قبل البدء، والفاتورة النهائية تعكس هذه البنود فقط.\n\nفي Morvariz يبقى العقد والسعر والتغييرات المعتمدة على الملف نفسه ليكون من الممكن مطابقة الفاتورة بها.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في الشريحة ٩.',
+      de: 'Die Arbeit ist geliefert, die Rechnung kommt mit zwei Zusatzposten: Materialwechsel und Eilzuschlag. Die Praxis sagt, beides sei nicht freigegeben; das Labor sagt, es sei telefonisch vereinbart; die Annahme weiß nicht, wo der Grundpreis erfasst war.\n\nLiegen Preis und Leistungsumfang außerhalb des Falls, wird jede Rechnungszeile zur Verhandlung. Der Grundpreis gehört in Katalog oder Vertrag, Material- und Eiländerungen brauchen vor Produktionsbeginn eine Freigabe, und die Rechnung spiegelt nur diese Zeilen.\n\nIn Morvariz bleiben Vertrag, Preis und freigegebene Änderungen an derselben Fallakte, sodass die Rechnung abgleichbar ist.\n\nWisch durch und speichere die Werkbankkarte auf Slide 9.',
     },
     hashtags: {
       fa: ['#Morvariz', '#اتاق_پرونده', '#مدیریت_مالی'],
@@ -307,7 +307,7 @@ module.exports = [
         { label: 'مواد', a: 'نامعلوم', b: 'از موجودی کم شده', bad: true },
         { label: 'هزینهٔ نهایی', a: 'دیده نمی‌شود', b: 'روی پرونده و گزارش', bad: false },
       ],
-      verdict: 'دوباره‌کاری بی‌ثبت، سود واقعی را پنهان می‌کند',
+      verdict: 'دوباره‌کاری ثبت‌نشده سود واقعی را پنهان می‌کند',
       note: 'تا وقتی علت، زمان و متریال ثبت نشوند، نمی‌دانی کدام اشتباه واقعاً گران است.',
     },
     root: {
@@ -320,7 +320,7 @@ module.exports = [
         { n: '۰۴', label: 'سود پنهان', sub: 'گزارش ناقص' },
       ],
       breakNote: 'بین بازسازی و گزارش، ثبت علت و هزینه جا افتاد.',
-      verdict: 'هر دوباره‌کاری یک ردیف هزینه دارد.',
+      verdict: 'هزینه در حاشیه ماند، در پرونده نیامد.',
     },
     cost: {
       kicker: 'هزینهٔ واقعی',
@@ -367,10 +367,10 @@ module.exports = [
       foot: 'CASE ROOM / اتاق پرونده · ۰۱۱',
     },
     caption: {
-      fa: 'سه کار مشابه پشت سر هم دوباره ساخته شده‌اند. مدیر می‌پرسد چرا و مالی می‌پرسد هزینه‌شان کجا ثبت شده؛ اما جوابی نیست. یکی در حاشیهٔ برگه نوشته «تغییر»، یکی «فایل ناقص» و سومی اصلاً علتی ندارد.\n\nدوباره‌کاری اگر با علت، زمان و مواد ثبت نشود، از گزارش حذف می‌شود اما از جیب لابراتوار و وقت تکنسین می‌رود. آن‌وقت نمی‌فهمی کدام اشتباه واقعاً گران است و همان اشتباه تکرار می‌شود.\n\nدر Morvariz هر دوباره‌کاری روی همان پرونده با علت، زمان اضافه و متریال مصرفی ثبت می‌شود تا هزینهٔ واقعی کار دیده شود.\n\nاسلایدها را ببین و کارت میز آخر را ذخیره کن.',
-      en: 'Three similar jobs were remade back to back. The manager asks why, finance asks where the cost was recorded, and nobody has an answer. One slip says “change”, one says “bad file”, and the third has no reason at all.\n\nWhen rework is not recorded with cause, time and material, it leaves the report but still leaves the lab’s pocket and the technician’s hours. You cannot tell which mistake is actually expensive, so it repeats.\n\nIn Morvariz each rework is logged on the same case with cause, extra time and material used, so the true job cost is visible.\n\nSwipe through and save the bench card at the end.',
-      ar: 'أُعيد تصنيع ثلاثة أعمال متشابهة وراء بعضها. يسأل المدير عن السبب وتسأل المالية أين سُجّلت التكلفة، ولا جواب. ورقة تقول «تغيير»، وأخرى تقول «ملف ناقص»، والثالثة بلا سبب أصلًا.\n\nعندما لا تُسجَّل إعادة العمل بسبب ووقت ومادة، تختفي من التقرير لكنها تخرج من جيب المختبر ووقت الفني. لن تعرف أي خطأ هو الأغلى فعلًا، فيتكرر.\n\nفي Morvariz تُسجَّل كل إعادة عمل على الملف نفسه مع السبب والوقت الإضافي والمادة المستهلكة، لتظهر تكلفة العمل الحقيقية.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.',
-      de: 'Drei ähnliche Aufträge wurden direkt nacheinander neu gefertigt. Die Leitung fragt warum, die Finanzabteilung fragt nach den Kosten, und niemand hat eine Antwort. Ein Zettel sagt „Änderung“, einer „schlechte Datei“, der dritte nennt gar keinen Grund.\n\nWird Nacharbeit nicht mit Ursache, Zeit und Material erfasst, verschwindet sie aus dem Bericht, aber nicht aus der Kasse des Labors und der Arbeitszeit der Technikerin. Man erkennt nicht, welcher Fehler wirklich teuer ist, also wiederholt er sich.\n\nIn Morvariz wird jede Nacharbeit an derselben Fallakte mit Ursache, Zusatzzeit und Materialverbrauch erfasst, damit die echten Auftragskosten sichtbar bleiben.\n\nWisch durch und speichere die Werkbankkarte am Ende.',
+      fa: 'سه کار مشابه پشت سر هم دوباره ساخته شده‌اند. مدیر می‌پرسد چرا و مالی می‌پرسد هزینه‌شان کجا ثبت شده. اما جوابی نیست. یکی در حاشیهٔ برگه نوشته «تغییر»، یکی «فایل ناقص» و سومی اصلاً علتی ندارد.\n\nدوباره‌کاری اگر با علت، زمان و مواد ثبت نشود، از گزارش حذف می‌شود اما از جیب لابراتوار و وقت تکنسین می‌رود. آن‌وقت نمی‌فهمی کدام اشتباه واقعاً گران است و همان اشتباه تکرار می‌شود.\n\nدر Morvariz هر دوباره‌کاری روی همان پرونده با علت، زمان اضافه و متریال مصرفی ثبت می‌شود تا هزینهٔ واقعی کار دیده شود.\n\nاسلایدها را ببین و کارت میز اسلاید ۹ را ذخیره کن. این پرونده نمایشی است و داده‌هایش ساختگی‌اند.',
+      en: 'Three similar jobs were remade back to back. The manager asks why, finance asks where the cost was recorded, and nobody has an answer. One slip says “change”, one says “bad file”, and the third has no reason at all.\n\nWhen rework is not recorded with cause, time and material, it leaves the report but still leaves the lab’s pocket and the technician’s hours. You cannot tell which mistake is actually expensive, so it repeats.\n\nIn Morvariz each rework is logged on the same case with cause, extra time and material used, so the true job cost is visible.\n\nSwipe through and save the bench card on slide 9.',
+      ar: 'أُعيد تصنيع ثلاثة أعمال متشابهة وراء بعضها. يسأل المدير عن السبب وتسأل المالية أين سُجّلت التكلفة، ولا جواب. ورقة تقول «تغيير»، وأخرى تقول «ملف ناقص»، والثالثة بلا سبب أصلًا.\n\nعندما لا تُسجَّل إعادة العمل بسبب ووقت ومادة، تختفي من التقرير لكنها تخرج من جيب المختبر ووقت الفني. لن تعرف أي خطأ هو الأغلى فعلًا، فيتكرر.\n\nفي Morvariz تُسجَّل كل إعادة عمل على الملف نفسه مع السبب والوقت الإضافي والمادة المستهلكة، لتظهر تكلفة العمل الحقيقية.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في الشريحة ٩.',
+      de: 'Drei ähnliche Aufträge wurden direkt nacheinander neu gefertigt. Die Leitung fragt warum, die Finanzabteilung fragt nach den Kosten, und niemand hat eine Antwort. Ein Zettel sagt „Änderung“, einer „schlechte Datei“, der dritte nennt gar keinen Grund.\n\nWird Nacharbeit nicht mit Ursache, Zeit und Material erfasst, verschwindet sie aus dem Bericht, aber nicht aus der Kasse des Labors und der Arbeitszeit der Technikerin. Man erkennt nicht, welcher Fehler wirklich teuer ist, also wiederholt er sich.\n\nIn Morvariz wird jede Nacharbeit an derselben Fallakte mit Ursache, Zusatzzeit und Materialverbrauch erfasst, damit die echten Auftragskosten sichtbar bleiben.\n\nWisch durch und speichere die Werkbankkarte auf Slide 9.',
     },
     hashtags: {
       fa: ['#Morvariz', '#اتاق_پرونده', '#هزینه_تولید'],
@@ -389,7 +389,7 @@ module.exports = [
     motif: 'tally',
     accent: '#0E6B63',
     genre: { fa: 'شمارش و تطبیق انبار', en: 'stock count and reconciliation', ar: 'الجرد ومطابقة المخزون', de: 'Inventur und Abgleich' },
-    coverTitle: 'انبار گردی آخر ماه',
+    coverTitle: 'انبارگردی آخر ماه',
     coverHook: 'قفسه با شمارش جور درآمد؛ ولی هیچ‌کس نمی‌دانست کدام قلم برای کدام پرونده رفته.',
     coverStamp: 'پروندهٔ ۰۱۲ · دفتر دوم',
     scene: {
@@ -412,11 +412,11 @@ module.exports = [
       rows: [
         { k: 'موجودی فیزیکی', v: 'با سیستم می‌خواند' },
         { k: 'خروج ثبت‌شده', v: 'بدون اتصال به پرونده' },
-        { k: 'لوت', v: 'ردیابی کامل نیست' },
+        { k: 'لات', v: 'ردیابی کامل نیست' },
         { k: 'اختلاف واقعی', v: 'فقط بعد از ماه پیدا می‌شود' },
       ],
       notes: [
-        { text: 'شمارش عددی بدون ردیابی لات، نصف کار است', cls: 'n1' },
+        { text: 'شمارش عددی بدون ردیابی لات یعنی نصف کار', cls: 'n1' },
         { text: 'مصرف باید به پرونده وصل باشد', cls: 'n2' },
       ],
     },
@@ -432,7 +432,7 @@ module.exports = [
         { label: 'اختلاف', a: 'آخر ماه کشف می‌شود', b: 'همان لحظه معلوم است', bad: true },
         { label: 'هزینهٔ قلم', a: 'از گزارش بیرون است', b: 'روی کار پخش می‌شود', bad: false },
       ],
-      verdict: 'شمارش بدون ردیابی، فقط عدد است',
+      verdict: 'شمارش عددی به‌تنهایی اختلاف را توضیح نمی‌دهد',
       note: 'موجودی وقتی معنا دارد که بدانی کدام قلم، از کدام لات، برای کدام کار رفته است.',
     },
     root: {
@@ -442,10 +442,10 @@ module.exports = [
         { n: '۰۱', label: 'دریافت', sub: 'لات روی برچسب' },
         { n: '۰۲', label: 'مصرف', sub: 'بدون اتصال به پرونده', broken: true },
         { n: '۰۳', label: 'شمارش ماه', sub: 'عدد درست' },
-        { n: '۰۴', label: 'سؤال بی‌جواب', sub: 'کدام لات? چرا؟' },
+        { n: '۰۴', label: 'سؤال بی‌جواب', sub: 'کدام لات؟ چرا؟' },
       ],
       breakNote: 'بین مصرف روزانه و پرونده، هیچ ربطی ثبت نشده بود.',
-      verdict: 'شمارش بدون ردیابی لات، فقط عدد است.',
+      verdict: 'مسیر قلم تا پرونده گم شده بود.',
     },
     cost: {
       kicker: 'هزینهٔ واقعی',
@@ -456,7 +456,7 @@ module.exports = [
     },
     rule: {
       label: 'قاعدهٔ اتاق پرونده · ۰۱۲',
-      statement: 'شمارش بدون ردیابی لات، فقط عدد است.',
+      statement: 'مسیر قلم تا پرونده گم شده بود.',
       points: [
         { title: 'لات', text: 'هویت و لات هر قلم از لحظهٔ دریافت ثبت شود.' },
         { title: 'مصرف', text: 'هر خروج با پرونده، مسئول و زمان ثبت شود.' },
@@ -470,7 +470,7 @@ module.exports = [
         { time: '۰۸:۰۰', who: 'انبار', text: 'دریافت قلم و لات ثبت شد', tag: 'دریافت' },
         { time: '۱۱:۳۰', who: 'تکنسین', text: 'رزرو برای پروندهٔ مشخص', tag: 'رزرو' },
         { time: '۱۴:۱۵', who: 'انبار', text: 'مصرف با مسئول و زمان ثبت شد', tag: 'مصرف' },
-        { time: '۱۶:۳۰', who: 'شمارش', text: 'موجودی با سیستم تطبیق داده شد', tag: 'تطبیق' },
+        { time: '۱۶:۳۰', who: 'انباردار', text: 'موجودی با سیستم تطبیق داده شد', tag: 'تطبیق' },
       ],
       footer: 'اختلاف انبار وقتی کوچک می‌شود که هر خروج از روز اول صاحب داشته باشد.',
     },
@@ -481,7 +481,7 @@ module.exports = [
         'موجودی فیزیکی با سیستم تطبیق داده شد',
         'مصرف‌های بدون پرونده پیدا و اصلاح شدند',
         'لات‌های ناقص یا بدون برچسب مشخص شدند',
-        'اختلاف‌ها علت‌دار ثبت شده‌اند، نه فقط عدد',
+        'اختلاف‌ها با علت ثبت شده‌اند',
       ],
       footer: 'اتاق پرونده · پروندهٔ ۰۱۲',
     },
@@ -492,10 +492,10 @@ module.exports = [
       foot: 'CASE ROOM / اتاق پرونده · ۰۱۲',
     },
     caption: {
-      fa: 'آخر ماه انبار را می‌شماریم و عددها با سیستم می‌خوانند. اما مدیر می‌پرسد چرا این لات زودتر تمام شد و کسی جواب ندارد؛ چون خروج روزانه مواد به پرونده‌ها وصل نشده و فقط در حافظهٔ تکنسین‌ها مانده.\n\nاختلاف انبار لزوماً نشانهٔ گم‌شدن نیست؛ خیلی وقت‌ها مصرفی است که ثبت نشده. بدون اتصال لات به پرونده، نه هزینهٔ واقعی کار معلوم است و نه می‌فهمی کدام خرید اضافه لازم بوده.\n\nدر Morvariz دریافت، رزرو، مصرف و لات یک زنجیرهٔ قابل ردیابی می‌سازند و انبارگردی همان زنجیره را تأیید می‌کند.\n\nاسلایدها را ببین و کارت میز آخر را ذخیره کن.',
-      en: 'At month end we count stock and the numbers match the system. Then the manager asks why one lot ran out earlier and nobody can say; daily material issues were not linked to cases and stayed in technicians’ memory.\n\nA stock variance is not necessarily a loss; often it is consumption that was not recorded. Without lot-to-case traceability, you cannot see true job cost or tell whether an extra purchase was needed.\n\nIn Morvariz receipt, reservation, consumption and lot form one traceable chain, and the stock count checks that chain.\n\nSwipe through and save the bench card at the end.',
-      ar: 'في آخر الشهر نجرد المخزون وتطابق الأرقام النظام. ثم يسأل المدير لماذا نفد هذا اللوت أبكر، ولا أحد يعرف؛ لأن صرف المواد اليومي لم يُربط بالملفات وبقي في ذاكرة الفنيين.\n\nفرق المخزون ليس دائمًا فقدانًا؛ كثيرًا ما يكون استهلاكًا لم يُسجَّل. وبدون ربط اللوت بالملف لا تظهر تكلفة العمل الحقيقية ولا تعرف إن كانت عملية الشراء الإضافية ضرورية.\n\nفي Morvariz يشكّل الاستلام والحجز والاستهلاك واللوت سلسلة قابلة للتتبع، والجرد يؤكد هذه السلسلة.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.',
-      de: 'Zum Monatsende zählen wir den Bestand und die Zahlen passen zum System. Dann fragt die Leitung, warum ein Los früher leer war, und niemand weiß es; der tägliche Materialverbrauch war nie an Fälle gekoppelt und blieb im Kopf der Techniker.\n\nEine Bestandsabweichung ist nicht automatisch Verlust; oft ist es Verbrauch, der nie erfasst wurde. Ohne Los-zu-Fall-Rückverfolgung siehst du weder echte Auftragskosten noch, ob ein Zusatzeinkauf nötig war.\n\nIn Morvariz bilden Eingang, Reservierung, Verbrauch und Los eine nachvollziehbare Kette, und die Inventur prüft diese Kette.\n\nWisch durch und speichere die Werkbankkarte am Ende.',
+      fa: 'آخر ماه انبار را می‌شماریم و عددها با سیستم می‌خوانند. اما مدیر می‌پرسد چرا این لات زودتر تمام شد و کسی جواب ندارد؛ چون خروج روزانه مواد به پرونده‌ها وصل نشده و فقط در حافظهٔ تکنسین‌ها مانده.\n\nاختلاف انبار لزوماً نشانهٔ گم‌شدن نیست؛ خیلی وقت‌ها مصرفی است که ثبت نشده. بدون اتصال لات به پرونده، نه هزینهٔ واقعی کار معلوم است و نه می‌فهمی کدام خرید اضافه لازم بوده.\n\nدر Morvariz دریافت، رزرو، مصرف و لات یک زنجیرهٔ قابل ردیابی می‌سازند و انبارگردی همان زنجیره را تأیید می‌کند.\n\nاسلایدها را ببین و کارت میز اسلاید ۹ را ذخیره کن. این پرونده نمایشی است و داده‌هایش ساختگی‌اند.',
+      en: 'At month end we count stock and the numbers match the system. Then the manager asks why one lot ran out earlier and nobody can say; daily material issues were not linked to cases and stayed in technicians’ memory.\n\nA stock variance is not necessarily a loss; often it is consumption that was not recorded. Without lot-to-case traceability, you cannot see true job cost or tell whether an extra purchase was needed.\n\nIn Morvariz receipt, reservation, consumption and lot form one traceable chain, and the stock count checks that chain.\n\nSwipe through and save the bench card on slide 9.',
+      ar: 'في آخر الشهر نجرد المخزون وتطابق الأرقام النظام. ثم يسأل المدير لماذا نفد هذا اللات أبكر، ولا أحد يعرف؛ لأن صرف المواد اليومي لم يُربط بالملفات وبقي في ذاكرة الفنيين.\n\nفرق المخزون ليس دائمًا فقدانًا؛ كثيرًا ما يكون استهلاكًا لم يُسجَّل. وبدون ربط اللات بالملف لا تظهر تكلفة العمل الحقيقية ولا تعرف إن كانت عملية الشراء الإضافية ضرورية.\n\nفي Morvariz يشكّل الاستلام والحجز والاستهلاك واللات سلسلة قابلة للتتبع، والجرد يؤكد هذه السلسلة.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في الشريحة ٩.',
+      de: 'Zum Monatsende zählen wir den Bestand und die Zahlen passen zum System. Dann fragt die Leitung, warum ein Los früher leer war, und niemand weiß es; der tägliche Materialverbrauch war nie an Fälle gekoppelt und blieb im Kopf der Techniker.\n\nEine Bestandsabweichung ist nicht automatisch Verlust; oft ist es Verbrauch, der nie erfasst wurde. Ohne Los-zu-Fall-Rückverfolgung siehst du weder echte Auftragskosten noch, ob ein Zusatzeinkauf nötig war.\n\nIn Morvariz bilden Eingang, Reservierung, Verbrauch und Los eine nachvollziehbare Kette, und die Inventur prüft diese Kette.\n\nWisch durch und speichere die Werkbankkarte auf Slide 9.',
     },
     hashtags: {
       fa: ['#Morvariz', '#اتاق_پرونده', '#انبار_و_مواد'],
@@ -521,10 +521,10 @@ module.exports = [
       kicker: 'شروع پرونده · صبح',
       time: '۰۹:۰۰',
       place: 'میز کار جدید',
-      lead: 'نفر قبلی رفته و پرونده‌ای نیمه‌کاره روی میز مانده. تکنسین جدید تاریخچه، تصمیم‌ها و تماس‌های قبلی را ندارد؛ مجبور است از پذیرش و دکتر سؤال بپرسد و همان اشتباه قبلی را دوباره کشف کند.',
+      lead: 'نفر قبلی رفته و پرونده‌ای نیمه‌کاره روی میز مانده. تکنسین جدید تاریخچه، تصمیم‌ها و تماس‌های قبلی را ندارد؛ مجبور است از پذیرش و دکتر بپرسد کار تا کجا رسیده بود.',
       lines: [
         { who: 'تکنسین جدید', text: 'این کار تا کجا رفته بود؟' },
-        { who: 'پذیرش', text: 'من فقط می‌دانم دکترش عوض کرده.' },
+        { who: 'پذیرش', text: 'من فقط می‌دانم دکتر این پرونده عوض شده است.' },
         { who: 'دکتر', text: 'مگر نفر قبلی توضیح نداده بود؟' },
       ],
     },
@@ -617,13 +617,13 @@ module.exports = [
       foot: 'CASE ROOM / اتاق پرونده · ۰۱۳',
     },
     caption: {
-      fa: 'تکنسین قبلی رفته و یک پروندهٔ نیمه‌کاره روی میز مانده. نفر جدید نه تاریخچه را می‌داند، نه تصمیم‌های قبلی را؛ پس دوباره از پذیرش و دکتر سؤال می‌پرسد و همان مسیر را از اول کشف می‌کند.\n\nوقتی تصمیم‌ها و فایل‌ها روی پرونده نباشند، دانش لابراتوار به حافظهٔ آدم‌ها گره می‌خورد؛ با رفتن یا جابه‌جا شدن یک نفر، کار می‌ایستد یا اشتباه قبلی تکرار می‌شود.\n\nدر Morvariz تاریخچه، فایل‌ها و تصمیم‌ها روی همان پرونده می‌مانند تا هر تکنسین جدیدی از خود پرونده ادامه دهد.\n\nاسلایدها را ورق بزن و کارت میز آخر را ذخیره کن.',
-      en: 'The previous technician left and a half-finished case sits on the bench. The new person knows neither the history nor the decisions, so they ask reception and the dentist again and rediscover the same path from scratch.\n\nWhen decisions and files do not live on the case, lab knowledge is tied to people’s memory. One person moves on and the work stalls or the same mistake repeats.\n\nIn Morvariz history, files and decisions stay on the same case so the next technician can continue from the record itself.\n\nSwipe through and save the bench card at the end.',
-      ar: 'ذهب الفني السابق وبقي ملف نصف مكتمل على الطاولة. لا يعرف الشخص الجديد التاريخ ولا القرارات، فيسأل الاستقبال والطبيب من جديد ويكتشف المسار نفسه من الصفر.\n\nعندما لا تكون القرارات والملفات على الملف نفسه، ترتبط معرفة المختبر بذاكرة الأشخاص. برحيل شخص واحد يتوقف العمل أو يتكرر الخطأ نفسه.\n\nفي Morvariz يبقى التاريخ والملفات والقرارات على الملف نفسه ليبدأ الفني التالي من السجل مباشرة.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.',
-      de: 'Die vorherige Technikerin ist weg, und ein halbfertiger Fall liegt auf der Werkbank. Die neue Person kennt weder Historie noch Entscheidungen, fragt Annahme und Praxis erneut und entdeckt denselben Weg von vorn.\n\nLiegen Entscheidungen und Dateien nicht am Fall, hängt das Wissen des Labors an Erinnerungen von Menschen. Geht eine Person, steht die Arbeit oder derselbe Fehler wiederholt sich.\n\nIn Morvariz bleiben Historie, Dateien und Entscheidungen an derselben Fallakte, sodass die nächste Technikerin direkt aus dem Fall weiterarbeitet.\n\nWisch durch und speichere die Werkbankkarte am Ende.',
+      fa: 'تکنسین قبلی رفته و یک پروندهٔ نیمه‌کاره روی میز مانده. نفر جدید نه تاریخچه را می‌داند، نه تصمیم‌های قبلی را؛ پس دوباره از پذیرش و دکتر سؤال می‌پرسد و همان مسیر را از اول کشف می‌کند.\n\nوقتی تصمیم‌ها و فایل‌ها روی پرونده نباشند، دانش لابراتوار به حافظهٔ آدم‌ها گره می‌خورد؛ با رفتن یا جابه‌جا شدن یک نفر، کار می‌ایستد یا اشتباه قبلی تکرار می‌شود.\n\nدر Morvariz تاریخچه، فایل‌ها و تصمیم‌ها روی همان پرونده می‌مانند تا هر تکنسین جدیدی از خود پرونده ادامه دهد.\n\nاسلایدها را ورق بزن و کارت میز اسلاید ۹ را ذخیره کن. این پرونده نمایشی است و داده‌هایش ساختگی‌اند.',
+      en: 'The previous technician left and a half-finished case sits on the bench. The new person knows neither the history nor the decisions, so they ask reception and the dentist again and rediscover the same path from scratch.\n\nWhen decisions and files do not live on the case, lab knowledge is tied to people’s memory. One person moves on and the work stalls or the same mistake repeats.\n\nIn Morvariz history, files and decisions stay on the same case so the next technician can continue from the record itself.\n\nSwipe through and save the bench card on slide 9.',
+      ar: 'ذهب الفني السابق وبقي ملف نصف مكتمل على الطاولة. لا يعرف الشخص الجديد التاريخ ولا القرارات، فيسأل الاستقبال والطبيب من جديد ويكتشف المسار نفسه من الصفر.\n\nعندما لا تكون القرارات والملفات على الملف نفسه، ترتبط معرفة المختبر بذاكرة الأشخاص. برحيل شخص واحد يتوقف العمل أو يتكرر الخطأ نفسه.\n\nفي Morvariz يبقى التاريخ والملفات والقرارات على الملف نفسه ليبدأ الفني التالي من السجل مباشرة.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في الشريحة ٩.',
+      de: 'Die vorherige Technikerin ist weg, und ein halbfertiger Fall liegt auf der Werkbank. Die neue Person kennt weder Historie noch Entscheidungen, fragt Annahme und Praxis erneut und entdeckt denselben Weg von vorn.\n\nLiegen Entscheidungen und Dateien nicht am Fall, hängt das Wissen des Labors an Erinnerungen von Menschen. Geht eine Person, steht die Arbeit oder derselbe Fehler wiederholt sich.\n\nIn Morvariz bleiben Historie, Dateien und Entscheidungen an derselben Fallakte, sodass die nächste Technikerin direkt aus dem Fall weiterarbeitet.\n\nWisch durch und speichere die Werkbankkarte auf Slide 9.',
     },
     hashtags: {
-      fa: ['#Morvariz', '#اتاق_پرونده', '#مدیریت_دانش'],
+      fa: ['#Morvariz', '#اتاق_پرونده', '#تاریخچه_پرونده'],
       en: ['#Morvariz', '#CaseRoom', '#DentalLab'],
       ar: ['#Morvariz', '#DentalLab', '#إدارة_المعرفة'],
       de: ['#Morvariz', '#DentalLab', '#Wissensmanagement'],
@@ -696,7 +696,7 @@ module.exports = [
         { n: '۰۴', label: 'جست‌وجوی تلفنی', sub: 'پذیرش درگیر' },
       ],
       breakNote: 'بین پیشرفت کار و کلینیک، هیچ وضعیت قابل خواندنی وجود نداشت.',
-      verdict: 'وضعیت را جایی بنویس که کلینیک بخواند، نه فقط لابراتوار.',
+      verdict: 'وضعیت در حافظهٔ سه نفر بود، نه روی پرونده.',
     },
     cost: {
       kicker: 'هزینهٔ واقعی',
@@ -743,10 +743,10 @@ module.exports = [
       foot: 'CASE ROOM / اتاق پرونده · ۰۱۴',
     },
     caption: {
-      fa: 'کلینیک زنگ می‌زند: «کارم کجاست؟» پذیرش باید از تکنسین و تولید بپرسد و بعد جواب بدهد. امروز هم همین اتفاق افتاد و دکتر گفت دیروز هم همین را شنیده. مشکل بی‌ادبی نیست؛ وضعیت کار در یک جای قابل خواندن نبوده.\n\nوقتی مرحله، قدم بعدی و زمان تخمینی روی پرونده ثبت نشوند، هر پرسش به یک تماس تلفنی تبدیل می‌شود و پذیرش به مرکز تلفن. کلینیک هم حس می‌کند در تاریکی مانده.\n\nدر Morvariz وضعیت و تغییرهای پرونده کنار هم می‌مانند تا پاسخ دادن به کلینیک از خود پرونده خوانده شود، نه از حافظهٔ سه نفر.\n\nاسلایدها را ببین و کارت میز آخر را ذخیره کن.',
-      en: 'The clinic calls: “Where is my case?” Reception has to ask the technician and production before answering. Today it happened again and the dentist says they heard the same thing yesterday. It is not rudeness; the status has no readable home.\n\nWhen stage, next step and estimate are not kept on the case, every question becomes a call and reception becomes a switchboard. The clinic feels left in the dark.\n\nIn Morvariz case status and changes stay together so the answer comes from the record, not from three people’s memory.\n\nSwipe through and save the bench card at the end.',
-      ar: 'تتصل العيادة: «أين ملفي؟» تضطر الاستقبال أن تسأل الفني والإنتاج قبل الجواب. تكرر الأمر اليوم وقال الطبيب إنه سمع الجواب نفسه أمس. المشكلة ليست سوء أدب؛ الحالة ليس لها مكان قابل للقراءة.\n\nعندما لا تُسجَّل المرحلة والخطوة التالية والتقدير على الملف، يتحول كل سؤال إلى مكالمة وتتحول الاستقبال إلى مقسم هاتفي. وتشعر العيادة أنها في الظلام.\n\nفي Morvariz تبقى الحالة والتغييرات معًا على الملف، فيأتي الجواب منه لا من ذاكرة ثلاثة أشخاص.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.',
-      de: 'Die Praxis ruft an: „Wo ist unser Fall?“ Die Annahme muss erst Technik und Produktion fragen. Heute passierte es wieder, und die Praxis sagt, sie habe dasselbe gestern gehört. Es ist keine Unhöflichkeit; der Status hat keinen lesbaren Ort.\n\nSind Phase, nächster Schritt und Schätzung nicht an der Fallakte, wird jede Frage zum Anruf und die Annahme zum Telefonzentrale. Die Praxis fühlt sich im Dunkeln.\n\nIn Morvariz bleiben Status und Änderungen am selben Fall, sodass die Antwort aus der Akte kommt und nicht aus dem Gedächtnis von drei Personen.\n\nWisch durch und speichere die Werkbankkarte am Ende.',
+      fa: 'کلینیک زنگ می‌زند: «کارم کجاست؟» پذیرش باید از تکنسین و تولید بپرسد و بعد جواب بدهد. امروز هم همین اتفاق افتاد و دکتر گفت دیروز هم همین را شنیده. وضعیت کار در یک جای قابل خواندن نبوده است.\n\nوقتی مرحله، قدم بعدی و زمان تخمینی روی پرونده ثبت نشوند، هر پرسش به یک تماس تلفنی تبدیل می‌شود و پذیرش به مرکز تلفن. کلینیک هم حس می‌کند در تاریکی مانده.\n\nدر Morvariz وضعیت و تغییرهای پرونده کنار هم می‌مانند تا پاسخ دادن به کلینیک از خود پرونده خوانده شود، نه از حافظهٔ سه نفر.\n\nاسلایدها را ببین و کارت میز اسلاید ۹ را ذخیره کن. این پرونده نمایشی است و داده‌هایش ساختگی‌اند.',
+      en: 'The clinic calls: “Where is my case?” Reception has to ask the technician and production before answering. Today it happened again and the dentist says they heard the same thing yesterday. It is not rudeness; the status has no readable home.\n\nWhen stage, next step and estimate are not kept on the case, every question becomes a call and reception becomes a switchboard. The clinic feels left in the dark.\n\nIn Morvariz case status and changes stay together so the answer comes from the record, not from three people’s memory.\n\nSwipe through and save the bench card on slide 9.',
+      ar: 'تتصل العيادة: «أين ملفي؟» تضطر الاستقبال أن تسأل الفني والإنتاج قبل الجواب. تكرر الأمر اليوم وقال الطبيب إنه سمع الجواب نفسه أمس. المشكلة ليست سوء أدب؛ الحالة ليس لها مكان قابل للقراءة.\n\nعندما لا تُسجَّل المرحلة والخطوة التالية والتقدير على الملف، يتحول كل سؤال إلى مكالمة وتتحول الاستقبال إلى مقسم هاتفي. وتشعر العيادة أنها في الظلام.\n\nفي Morvariz تبقى الحالة والتغييرات معًا على الملف، فيأتي الجواب منه لا من ذاكرة ثلاثة أشخاص.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في الشريحة ٩.',
+      de: 'Die Praxis ruft an: „Wo ist unser Fall?“ Die Annahme muss erst Technik und Produktion fragen. Heute passierte es wieder, und die Praxis sagt, sie habe dasselbe gestern gehört. Es ist keine Unhöflichkeit; der Status hat keinen lesbaren Ort.\n\nSind Phase, nächster Schritt und Schätzung nicht an der Fallakte, wird jede Frage zum Anruf und die Annahme zum Telefonzentrale. Die Praxis fühlt sich im Dunkeln.\n\nIn Morvariz bleiben Status und Änderungen am selben Fall, sodass die Antwort aus der Akte kommt und nicht aus dem Gedächtnis von drei Personen.\n\nWisch durch und speichere die Werkbankkarte auf Slide 9.',
     },
     hashtags: {
       fa: ['#Morvariz', '#اتاق_پرونده', '#ارتباط_با_کلینیک'],
@@ -772,7 +772,7 @@ module.exports = [
       kicker: 'شروع پرونده · پایان شیفت',
       time: '۱۴:۵۵',
       place: 'خط تولید',
-      lead: 'تکنسین شیفت روز می‌رود. سه کار روی میز نیمه‌کاره است و یک کار منتظر تأیید. در شلوغی تحویل، فقط یکی شفاهی گفته می‌شود؛ شیفت بعد صبح با سه علامت سؤال شروع می‌کند.',
+      lead: 'تکنسین شیفت روز می‌رود. سه کار روی میز نیمه‌تمام است و یکی از همان سه‌تا منتظر تأیید است. در شلوغی تحویل، فقط یکی شفاهی گفته می‌شود؛ تکنسین شب با سه علامت سؤال شروع می‌کند.',
       lines: [
         { who: 'تکنسین روز', text: 'این یکی مانده برای فردا، فکر کنم.' },
         { who: 'تکنسین شب', text: 'کدام‌ها منتظر تأیید بودند؟' },
@@ -809,7 +809,7 @@ module.exports = [
         { label: 'مهلت', a: 'شفاهی', b: 'تاریخ روی کار', bad: false },
       ],
       verdict: 'شیفت عوض می‌شود، کار نباید گم شود',
-      note: 'تحویل شیفت یعنی تحویل کارهای ناتمام، نه خداحافظی.',
+      note: 'در تحویل شیفت، کارهای نیمه‌تمام با وضعیت و مسئول بعدی به شیفت بعد سپرده می‌شوند.',
     },
     root: {
       kicker: 'نقشهٔ علت',
@@ -821,13 +821,13 @@ module.exports = [
         { n: '۰۴', label: 'تأخیر و دوباره‌کاری', sub: 'کشف دیرهنگام' },
       ],
       breakNote: 'بین کار نیمه‌تمام و شیفت بعدی، هیچ وضعیتی ثبت نشد.',
-      verdict: 'هر شیفت، کارها را با وضعیت و مسئول بعدی تحویل می‌دهد.',
+      verdict: 'بین دو شیفت، هیچ‌کس صاحب کار نیمه‌تمام نبود.',
     },
     cost: {
       kicker: 'هزینهٔ واقعی',
       word: 'صبح گم‌شده',
-      lead: 'شیفت بعدی صبح با کارهایی شروع می‌کند که نمی‌داند کدام‌شان فوری است و کدام‌شان منتظر کسی.',
-      impacts: ['اولویت‌ها جابه‌جا شد', 'کار منتظر تأیید سرد شد', 'تکنسین جدید دوباره همه‌چیز را چک کرد'],
+      lead: 'شیفت شب با کارهایی شروع می‌کند که معلوم نیست کدام فوری است و کدام منتظر تأیید مانده است.',
+      impacts: ['اولویت‌ها جابه‌جا شد', 'کار منتظر تأیید سرد شد', 'تکنسین شب همه‌چیز را از اول چک کرد'],
       note: 'تحویل ناقص = صبح تلف‌شده',
     },
     rule: {
@@ -841,14 +841,14 @@ module.exports = [
     },
     morvariz: {
       label: 'در Morvariz',
-      statement: 'صف کار و وضعیت هر مرحله مشترک است؛ شیفت عوض می‌شود ولی تصویر کار این‌جا نمی‌ماند.',
+      statement: 'صف کار و وضعیت هر مرحله مشترک است؛ شیفت عوض می‌شود ولی تصویر کار این‌جا می‌ماند.',
       rows: [
         { time: '۱۴:۳۰', who: 'تکنسین روز', text: 'کار متوقف ثبت شد؛ علت: منتظر فایل', tag: 'متوقف' },
         { time: '۱۴:۴۵', who: 'تکنسین روز', text: 'کار دوم به «منتظر تأیید» رفت', tag: 'وضعیت' },
         { time: '۱۴:۵۵', who: 'شیفت شب', text: 'صف کار و مسئول‌ها را دید', tag: 'تحویل' },
         { time: '۱۵:۰۵', who: 'شیفت شب', text: 'قدم بعدی هر کار را شروع کرد', tag: 'ادامه' },
       ],
-      footer: 'تحویل شیفت از روی صف انجام می‌شود، نه از روی حافظه.',
+      footer: 'صف مشترک است؛ حافظهٔ نفر قبلی لازم نیست.',
     },
     bench: {
       label: 'کارت میز · ببر و بچسبان',
@@ -868,10 +868,10 @@ module.exports = [
       foot: 'CASE ROOM / اتاق پرونده · ۰۱۵',
     },
     caption: {
-      fa: 'ساعت ۱۴:۵۵، شیفت روز می‌رود. سه کار نیمه‌کاره روی میز است و یکی هم منتظر تأیید. تکنسین روز خسته است و فقط می‌گوید «این یکی مانده برای فردا، فکر کنم». شیفت شب صبح با سه علامت سؤال شروع می‌کند و نمی‌داند کدام کار فوری است.\n\nتحویل شیفت یعنی تحویل کارهای ناتمام، نه خداحافظی. اگر هر کار روی صف واحد وضعیت، مسئول بعدی و قدم بعدی نداشته باشد، کارها با عوض شدن آدم‌ها گم می‌شوند و کار منتظر تأیید سرد می‌شود.\n\nدر Morvariz صف و وضعیت کارها مشترک است؛ شیفت عوض می‌شود اما تصویر کار سر جایش می‌ماند.\n\nاسلایدها را ببین و کارت میز آخر را ذخیره کن.',
-      en: 'At 14:55 the day shift leaves. Three cases sit half-finished and one waits for approval. The day technician is tired and only says “this one stays for tomorrow, I think.” The night shift starts with three question marks and no idea which job is urgent.\n\nShift handoff means handing over unfinished work, not saying goodbye. If each case lacks a queue status, next owner and next step, jobs disappear when people change and an approval waits too long.\n\nIn Morvariz the queue and each case status are shared; shifts change, the picture of the work stays.\n\nSwipe through and save the bench card at the end.',
-      ar: 'في ١٤:٥٥ يغادر ورد النهار. ثلاثة أعمال نصف مكتملة على الطاولة وواحد ينتظر الموافقة. فني النهار متعب ويقول فقط «هذا يبقى للغد، على ما أظن». يبدأ ورد الليل بثلاث علامات استفهام ولا يعرف أي عمل مستعجل.\n\nتسليم الوردية يعني تسليم الأعمال غير المكتملة، لا الوداع. إذا لم يكن لكل عمل في الصف حالة ومسؤول تالٍ وخطوة تالية، تختفي الأعمال مع تغيّر الأشخاص وينتظر عمل الموافقة طويلًا.\n\nفي Morvariz الصف وحالة كل عمل مشتركان؛ تتغير الوردية وتبقى صورة العمل في مكانها.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.',
-      de: 'Um 14:55 geht die Tagesschicht. Drei Fälle liegen halbfertig, einer wartet auf Freigabe. Die Technikerin ist müde und sagt nur „der bleibt wohl für morgen“. Die Nachtschicht startet mit drei Fragezeichen und weiß nicht, welcher Auftrag eilig ist.\n\nSchichtübergabe heißt unfertige Arbeit übergeben, nicht Abschied nehmen. Fehlen Warteschlangenstatus, nächste Zuständigkeit und nächster Schritt je Fall, verschwinden Aufträge beim Personalwechsel und eine Freigabe wartet zu lange.\n\nIn Morvariz sind Warteschlange und Fallstatus gemeinsam sichtbar; die Schicht wechselt, das Bild der Arbeit bleibt.\n\nWisch durch und speichere die Werkbankkarte am Ende.',
+      fa: 'ساعت ۱۴:۵۵، شیفت روز می‌رود. سه کار نیمه‌کاره روی میز است و یکی هم منتظر تأیید. تکنسین روز خسته است و فقط می‌گوید «این یکی مانده برای فردا، فکر کنم». شیفت شب صبح با سه علامت سؤال شروع می‌کند و نمی‌داند کدام کار فوری است.\n\nدر تحویل شیفت، کارهای نیمه‌تمام با وضعیت و مسئول بعدی به شیفت بعد سپرده می‌شوند. اگر هر کار روی صف واحد وضعیت، مسئول بعدی و قدم بعدی نداشته باشد، کارها با عوض شدن آدم‌ها گم می‌شوند و کار منتظر تأیید سرد می‌شود.\n\nدر Morvariz صف و وضعیت کارها مشترک است. شیفت عوض می‌شود و تصویر کار سر جایش می‌ماند.\n\nاسلایدها را ببین و کارت میز اسلاید ۹ را ذخیره کن. این پرونده نمایشی است و داده‌هایش ساختگی‌اند.',
+      en: 'At 14:55 the day shift leaves. Three cases sit half-finished and one waits for approval. The day technician is tired and only says “this one stays for tomorrow, I think.” The night shift starts with three question marks and no idea which job is urgent.\n\nShift handoff means handing over unfinished work, not saying goodbye. If each case lacks a queue status, next owner and next step, jobs disappear when people change and an approval waits too long.\n\nIn Morvariz the queue and each case status are shared; shifts change, the picture of the work stays.\n\nSwipe through and save the bench card on slide 9.',
+      ar: 'في ١٤:٥٥ يغادر ورد النهار. ثلاثة أعمال نصف مكتملة على الطاولة وواحد ينتظر الموافقة. فني النهار متعب ويقول فقط «هذا يبقى للغد، على ما أظن». يبدأ ورد الليل بثلاث علامات استفهام ولا يعرف أي عمل مستعجل.\n\nتسليم الوردية يعني تسليم الأعمال غير المكتملة، لا الوداع. إذا لم يكن لكل عمل في الصف حالة ومسؤول تالٍ وخطوة تالية، تختفي الأعمال مع تغيّر الأشخاص وينتظر عمل الموافقة طويلًا.\n\nفي Morvariz الصف وحالة كل عمل مشتركان؛ تتغير الوردية وتبقى صورة العمل في مكانها.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في الشريحة ٩.',
+      de: 'Um 14:55 geht die Tagesschicht. Drei Fälle liegen halbfertig, einer wartet auf Freigabe. Die Technikerin ist müde und sagt nur „der bleibt wohl für morgen“. Die Nachtschicht startet mit drei Fragezeichen und weiß nicht, welcher Auftrag eilig ist.\n\nSchichtübergabe heißt unfertige Arbeit übergeben, nicht Abschied nehmen. Fehlen Warteschlangenstatus, nächste Zuständigkeit und nächster Schritt je Fall, verschwinden Aufträge beim Personalwechsel und eine Freigabe wartet zu lange.\n\nIn Morvariz sind Warteschlange und Fallstatus gemeinsam sichtbar; die Schicht wechselt, das Bild der Arbeit bleibt.\n\nWisch durch und speichere die Werkbankkarte auf Slide 9.',
     },
     hashtags: {
       fa: ['#Morvariz', '#اتاق_پرونده', '#مدیریت_تولید'],
@@ -900,7 +900,7 @@ module.exports = [
       lead: 'روی برگهٔ پرونده یک امضای قدیمی هست، بدون نام و تاریخ. بعداً معلوم می‌شود تغییری بی‌اجازه روی کار آمده و همه می‌گویند «فکر کردم تأیید شده». تصمیم بی‌نام و بی‌تاریخ قابل دفاع نیست.',
       lines: [
         { who: 'مدیر', text: 'این تغییر را چه کسی تأیید کرد؟' },
-        { who: 'پذیرش', text: 'امضای پایین فرم هست...' },
+        { who: 'پذیرش', text: 'امضای پایین فرم هست.' },
         { who: 'تکنسین', text: 'ولی معلوم نیست مال کدام نسخه است.' },
       ],
     },
@@ -941,12 +941,12 @@ module.exports = [
       statement: 'امضا از نسخه و زمان جدا بود، پس بعداً هیچ‌کس نمی‌دانست چه چیزی تأیید شده.',
       nodes: [
         { n: '۰۱', label: 'فرم کاغذی', sub: 'امضای قدیمی' },
-        { n: '۰۲', label: 'نسخهٔ فعال', sub: 'در پیام و برگه' },
+        { n: '۰۲', label: 'نسخهٔ فعال', sub: 'در پیام و روی کاغذِ جدا' },
         { n: '۰۳', label: 'تغییر بی‌اجازه', sub: 'بدون تأیید تازه', broken: true },
         { n: '۰۴', label: 'اختلاف', sub: '«فکر کردم تأیید شد»' },
       ],
       breakNote: 'بین امضای کاغذی و نسخهٔ در حال ساخت، هیچ پیوندی ثبت نشده بود.',
-      verdict: 'تأیید یعنی نام، زمان و نسخه‌ای که تأیید شده.',
+      verdict: 'نام، زمان و نسخه؛ هر سه با هم.',
     },
     cost: {
       kicker: 'هزینهٔ واقعی',
@@ -993,10 +993,10 @@ module.exports = [
       foot: 'CASE ROOM / اتاق پرونده · ۰۱۶',
     },
     caption: {
-      fa: 'روی برگهٔ پرونده یک امضای قدیمی هست، بدون نام و تاریخ. بعداً معلوم می‌شود تغییری روی کار آمده و همه می‌گویند «فکر کردم تأیید شده». هیچ‌کس دروغ نمی‌گوید؛ ولی امضایی که به نسخه و زمان وصل نیست، تأیید نیست.\n\nوقتی تأیید ردپا نداشته باشد، مسئولیت تصمیم بین تیم‌ها گم می‌شود و تغییر بی‌اجازه وارد تولید می‌شود. تأیید یعنی معلوم باشد چه کسی، چه زمانی و کدام نسخه را تأیید کرده است.\n\nدر Morvariz هر تأیید به همان نسخه و زمان وصل می‌ماند و هر تغییر بعدی باید تأیید تازه بگیرد.\n\nاسلایدها را ببین و کارت میز آخر را ذخیره کن.',
-      en: 'There is an old signature at the bottom of the case sheet, with no name or date. Later a change appears on the job and everyone says “I thought it was approved.” Nobody is lying; but a signature not tied to a version and time is not approval.\n\nWhen approvals leave no trace, responsibility for the decision dissolves across the team and an unauthorised change reaches production. Approval means it is clear who approved which version, and when.\n\nIn Morvariz each approval stays tied to that version and time, and any later change needs a fresh approval.\n\nSwipe through and save the bench card at the end.',
-      ar: 'على ورقة الملف توقيع قديم بلا اسم ولا تاريخ. لاحقًا يظهر تغيير على العمل ويقول الجميع «ظننته معتمدًا». لا أحد يكذب؛ لكن توقيعًا غير مرتبط بنسخة ووقت ليس موافقة.\n\nعندما لا تترك الموافقات أثرًا، تضيع مسؤولية القرار بين الفريق ويصل تغيير غير مصرح به إلى الإنتاج. الموافقة تعني أن يكون واضحًا من وافق على أي نسخة ومتى.\n\nفي Morvariz تبقى كل موافقة مرتبطة بالنسخة والوقت، وأي تغيير لاحق يحتاج موافقة جديدة.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.',
-      de: 'Auf dem Fallblatt steht eine alte Unterschrift ohne Namen und Datum. Später erscheint eine Änderung am Auftrag und alle sagen „ich dachte, das sei freigegeben“. Niemand lügt; doch eine Unterschrift ohne Version und Zeit ist keine Freigabe.\n\nHinterlassen Freigaben keine Spur, löst sich Verantwortung im Team auf und eine unerlaubte Änderung erreicht die Produktion. Freigabe heißt: klar ist, wer welche Version wann freigegeben hat.\n\nIn Morvariz bleibt jede Freigabe an Version und Zeit gebunden, und jede spätere Änderung braucht eine neue Freigabe.\n\nWisch durch und speichere die Werkbankkarte am Ende.',
+      fa: 'روی برگهٔ پرونده یک امضای قدیمی هست، بدون نام و تاریخ. بعداً معلوم می‌شود تغییری روی کار آمده و همه می‌گویند «فکر کردم تأیید شده». هیچ‌کس دروغ نمی‌گوید. ولی امضایی که به نسخه و زمان وصل نیست، تأیید نیست.\n\nوقتی تأیید ردپا نداشته باشد، مسئولیت تصمیم بین تیم‌ها گم می‌شود و تغییر بی‌اجازه وارد تولید می‌شود. تأیید یعنی معلوم باشد چه کسی، چه زمانی و کدام نسخه را تأیید کرده است.\n\nدر Morvariz هر تأیید به همان نسخه و زمان وصل می‌ماند و هر تغییر بعدی باید تأیید تازه بگیرد.\n\nاسلایدها را ببین و کارت میز اسلاید ۹ را ذخیره کن. این پرونده نمایشی است و داده‌هایش ساختگی‌اند.',
+      en: 'There is an old signature at the bottom of the case sheet, with no name or date. Later a change appears on the job and everyone says “I thought it was approved.” Nobody is lying; but a signature not tied to a version and time is not approval.\n\nWhen approvals leave no trace, responsibility for the decision dissolves across the team and an unauthorised change reaches production. Approval means it is clear who approved which version, and when.\n\nIn Morvariz each approval stays tied to that version and time, and any later change needs a fresh approval.\n\nSwipe through and save the bench card on slide 9.',
+      ar: 'على ورقة الملف توقيع قديم بلا اسم ولا تاريخ. لاحقًا يظهر تغيير على العمل ويقول الجميع «ظننته معتمدًا». لا أحد يكذب؛ لكن توقيعًا غير مرتبط بنسخة ووقت ليس موافقة.\n\nعندما لا تترك الموافقات أثرًا، تضيع مسؤولية القرار بين الفريق ويصل تغيير غير مصرح به إلى الإنتاج. الموافقة تعني أن يكون واضحًا من وافق على أي نسخة ومتى.\n\nفي Morvariz تبقى كل موافقة مرتبطة بالنسخة والوقت، وأي تغيير لاحق يحتاج موافقة جديدة.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في الشريحة ٩.',
+      de: 'Auf dem Fallblatt steht eine alte Unterschrift ohne Namen und Datum. Später erscheint eine Änderung am Auftrag und alle sagen „ich dachte, das sei freigegeben“. Niemand lügt; doch eine Unterschrift ohne Version und Zeit ist keine Freigabe.\n\nHinterlassen Freigaben keine Spur, löst sich Verantwortung im Team auf und eine unerlaubte Änderung erreicht die Produktion. Freigabe heißt: klar ist, wer welche Version wann freigegeben hat.\n\nIn Morvariz bleibt jede Freigabe an Version und Zeit gebunden, und jede spätere Änderung braucht eine neue Freigabe.\n\nWisch durch und speichere die Werkbankkarte auf Slide 9.',
     },
     hashtags: {
       fa: ['#Morvariz', '#اتاق_پرونده', '#ردپای_تصمیم'],
@@ -1039,11 +1039,11 @@ module.exports = [
         { k: '۱۷:۰۲', v: 'اسکن: پیام شخصی' },
         { k: '۱۷:۰۴', v: 'عکس رنگ: گالری گوشی' },
         { k: '۱۷:۰۶', v: 'فرم: لپ‌تاپ پذیرش' },
-        { k: 'نسخهٔ مرجع', v: 'قابل تشخیص نیست' },
+        { k: 'نسخهٔ درست', v: 'معلوم نیست' },
       ],
       notes: [
-        { text: 'فایلی که به پرونده پیوست نشده، بخشی از کار نیست', cls: 'n1' },
-        { text: 'پیام شخصی با رفتن گوشی از بین می‌رود', cls: 'n2' },
+        { text: 'پیام شخصی، جای پرونده نیست', cls: 'n1' },
+        { text: 'با عوض‌شدن گوشی، اسکن هم از بین می‌رود', cls: 'n2' },
       ],
     },
     compare: {
@@ -1056,7 +1056,7 @@ module.exports = [
         { label: 'عکس رنگ', a: 'گالری شخصی', b: 'پیوست نسخهٔ فعال', bad: true },
         { label: 'اسکن', a: 'پیام شخصی', b: 'روی همان پرونده', bad: true },
         { label: 'فرم', a: 'لپ‌تاپ یک نفر', b: 'قابل دیدن برای تیم', bad: true },
-        { label: 'نسخهٔ مرجع', a: 'مبهم', b: 'مشخص و قابل برگشت', bad: false },
+        { label: 'نسخهٔ درست', a: 'مبهم', b: 'مشخص و قابل برگشت', bad: false },
       ],
       verdict: 'فایل روی گوشی، پیوست پرونده نیست',
       note: 'هر فایل تا وقتی به نسخهٔ درست پرونده وصل نشود، فقط یک تکه است.',
@@ -1071,7 +1071,7 @@ module.exports = [
         { n: '۰۴', label: 'توقف و دوباره‌کاری', sub: 'جست‌وجوی فایل درست' },
       ],
       breakNote: 'بین فایل‌های رسیده و نسخهٔ پرونده، پیوندی ثبت نشده بود.',
-      verdict: 'هر فایل تا به پرونده پیوست نشود، بخشی از کار نیست.',
+      verdict: 'هیچ‌کدام از فایل‌ها به یک نسخهٔ مشخص وصل نبودند.',
     },
     cost: {
       kicker: 'هزینهٔ واقعی',
@@ -1118,10 +1118,10 @@ module.exports = [
       foot: 'CASE ROOM / اتاق پرونده · ۰۱۷',
     },
     caption: {
-      fa: 'عکس رنگ در گالری گوشی تکنسین است، اسکن در پیام شخصی پذیرش و فرم در لپ‌تاپ یک نفر دیگر. برای ساختن یک کار سه فایل از سه کانال رسیده، اما هیچ‌کدام به خود پرونده وصل نیست. وقتی نسخهٔ جدید می‌رسد، معلوم نیست کدام تکه مال کدام نسخه است.\n\nفایلی که به پرونده پیوست نشود، با عوض شدن گوشی یا رفتن یک نفر از بین می‌رود و بقیه مجبورند دوباره دنبالش بگردند. نسخهٔ اشتباه هم راحت‌تر وارد تولید می‌شود.\n\nدر Morvariz عکس‌ها، اسکن‌ها و فرم‌ها به همان نسخهٔ پرونده پیوست می‌شوند تا کسی که کار را می‌سازد همان نسخهٔ درست را ببیند.\n\nاسلایدها را ببین و کارت میز آخر را ذخیره کن.',
-      en: 'The shade photo sits in a technician’s phone gallery, the scan in reception’s private chat and the form on someone else’s laptop. Three files arrive through three channels for one job, none attached to the case. When a new version arrives, nobody can tell which piece belongs to it.\n\nA file not attached to the case disappears when a phone changes or a person leaves, and the team has to hunt for it again. The wrong version also finds its way to production more easily.\n\nIn Morvariz photos, scans and forms attach to the exact case version so the person building the job sees the right file.\n\nSwipe through and save the bench card at the end.',
-      ar: 'صورة اللون في معرض هاتف الفني، والاسكان في محادثة الاستقبال الخاصة، والاستمارة على حاسوب شخص آخر. تصل ثلاثة ملفات عبر ثلاث قنوات لعمل واحد، ولا شيء منها مرتبط بالملف. وعند وصول نسخة جديدة لا يُعرف أي جزء يخصها.\n\nالملف غير المرفق بالملف يضيع عند تغيّر الهاتف أو رحيل شخص، ويضطر الفريق للبحث عنه من جديد. كما تصل النسخة الخاطئة إلى الإنتاج بسهولة أكبر.\n\nفي Morvariz تُرفق الصور والاسكانات والاستمارات بالنسخة نفسها من الملف ليرى صانع العمل الملف الصحيح.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في النهاية.',
-      de: 'Das Farbfoto liegt in der Galerie eines Technikerhandys, der Scan im privaten Chat der Annahme und das Formular auf dem Laptop einer anderen Person. Drei Dateien kommen über drei Kanäle für einen Auftrag, keine hängt am Fall. Kommt eine neue Version, weiß niemand, welches Stück dazugehört.\n\nEine Datei ohne Anhang am Fall verschwindet mit einem Handywechsel oder dem Weggang einer Person, und das Team sucht erneut. Auch die falsche Version findet leichter in die Produktion.\n\nIn Morvariz hängen Fotos, Scans und Formulare an der genauen Fallversion, sodass die fertigende Person die richtige Datei sieht.\n\nWisch durch und speichere die Werkbankkarte am Ende.',
+      fa: 'عکس رنگ در گالری گوشی تکنسین است، اسکن در پیام شخصی پذیرش و فرم در لپ‌تاپ یک نفر دیگر. برای ساختن یک کار سه فایل از سه کانال رسیده، اما هیچ‌کدام به خود پرونده وصل نیست. وقتی نسخهٔ جدید می‌رسد، معلوم نیست کدام تکه مال کدام نسخه است.\n\nفایلی که به پرونده پیوست نشود، با عوض شدن گوشی یا رفتن یک نفر از بین می‌رود و بقیه مجبورند دوباره دنبالش بگردند. نسخهٔ اشتباه هم راحت‌تر وارد تولید می‌شود.\n\nدر Morvariz عکس‌ها، اسکن‌ها و فرم‌ها به همان نسخهٔ پرونده پیوست می‌شوند تا کسی که کار را می‌سازد همان نسخهٔ درست را ببیند.\n\nاسلایدها را ببین و کارت میز اسلاید ۹ را ذخیره کن. این پرونده نمایشی است و داده‌هایش ساختگی‌اند.',
+      en: 'The shade photo sits in a technician’s phone gallery, the scan in reception’s private chat and the form on someone else’s laptop. Three files arrive through three channels for one job, none attached to the case. When a new version arrives, nobody can tell which piece belongs to it.\n\nA file not attached to the case disappears when a phone changes or a person leaves, and the team has to hunt for it again. The wrong version also finds its way to production more easily.\n\nIn Morvariz photos, scans and forms attach to the exact case version so the person building the job sees the right file.\n\nSwipe through and save the bench card on slide 9.',
+      ar: 'صورة اللون في معرض هاتف الفني، والاسكان في محادثة الاستقبال الخاصة، والاستمارة على حاسوب شخص آخر. تصل ثلاثة ملفات عبر ثلاث قنوات لعمل واحد، ولا شيء منها مرتبط بالملف. وعند وصول نسخة جديدة لا يُعرف أي جزء يخصها.\n\nالملف غير المرفق بالملف يضيع عند تغيّر الهاتف أو رحيل شخص، ويضطر الفريق للبحث عنه من جديد. كما تصل النسخة الخاطئة إلى الإنتاج بسهولة أكبر.\n\nفي Morvariz تُرفق الصور والاسكانات والاستمارات بالنسخة نفسها من الملف ليرى صانع العمل الملف الصحيح.\n\nتنقّل بين الشرائح واحفظ بطاقة الطاولة في الشريحة ٩.',
+      de: 'Das Farbfoto liegt in der Galerie eines Technikerhandys, der Scan im privaten Chat der Annahme und das Formular auf dem Laptop einer anderen Person. Drei Dateien kommen über drei Kanäle für einen Auftrag, keine hängt am Fall. Kommt eine neue Version, weiß niemand, welches Stück dazugehört.\n\nEine Datei ohne Anhang am Fall verschwindet mit einem Handywechsel oder dem Weggang einer Person, und das Team sucht erneut. Auch die falsche Version findet leichter in die Produktion.\n\nIn Morvariz hängen Fotos, Scans und Formulare an der genauen Fallversion, sodass die fertigende Person die richtige Datei sieht.\n\nWisch durch und speichere die Werkbankkarte auf Slide 9.',
     },
     hashtags: {
       fa: ['#Morvariz', '#اتاق_پرونده', '#پیوست_پرونده'],
@@ -1159,12 +1159,14 @@ module.exports = [
       stamp: 'جای معلوم ندارد',
       title: 'یک کار، شش جای مختلف',
       subtitle: 'نقشهٔ نمایشی — بدون داده واقعی',
-      visual: 'steps',
+      visual: 'none',
       steps: ['پذیرش', 'طراحی', 'تولید', 'کیفیت'],
       rows: [
         { k: 'پذیرش', v: 'دفتر کاغذی' },
+        { k: 'طراحی', v: 'فایل جدا از پرونده' },
         { k: 'تولید', v: 'پیام و فایل شخصی' },
         { k: 'کیفیت', v: 'فرم جدا' },
+        { k: 'تحویل', v: 'رسید شفاهی در پیام' },
         { k: 'مالی', v: 'جدول دستی' },
       ],
       notes: [
@@ -1197,7 +1199,7 @@ module.exports = [
         { n: '۰۴', label: 'پرونده می‌ایستد', sub: 'کار از صفر' },
       ],
       breakNote: 'بین حلقه‌ها، یک پروندهٔ واحد وجود نداشت که همه از آن بخوانند.',
-      verdict: 'یک پرونده، از پذیرش تا تحویل؛ فقط همین.',
+      verdict: 'تا پرونده یکی نشود، کار به یک نفر بند است.',
     },
     cost: {
       kicker: 'هزینهٔ واقعی',
@@ -1245,10 +1247,10 @@ module.exports = [
       foot: 'CASE ROOM / اتاق پرونده · ۰۱۸',
     },
     caption: {
-      fa: 'از پذیرش تا طراحی، تولید، کیفیت، تحویل و مالی، هر تصمیم جایی متفاوت ثبت می‌شد: بخشی در دفتر، بخشی در پیام، بخشی در فرم جدا و بخشی در حافظهٔ آدم‌ها. تا وقتی همه سر جایشان بودند کار جلو می‌رفت؛ روزی که یکی نبود، پرونده ایستاد.\n\nپرونده‌ای که مال هیچ‌کس نیست، با یک جابه‌جایی ساده از حرکت می‌ایستد. یک پروندهٔ واحد از پذیرش تا تحویل یعنی همهٔ تصمیم‌ها، فایل‌ها، وضعیت‌ها و تأییدها روی همان کار می‌مانند و هر نفر از خود پرونده می‌خواند.\n\nدر Morvariz این ده پرونده یک مجموعهٔ کامل از همان ایده بود: یک پرونده، همهٔ مسیر، تا فردا هم رویش بتوان حساب کرد.\n\nاین مجموعه را ذخیره کن و برای تیمت بفرست؛ دفتر بعدی از پرونده‌های تازه می‌آید.',
-      en: 'From intake to design, production, quality, delivery and finance, every decision was stored somewhere else: part in a notebook, part in chat, part on a separate form, part in memory. While everyone stayed, the work moved. The day one person was absent, the case stopped.\n\nA case nobody owns stops at the first small change. One case record from intake to delivery means every decision, file, status and approval stays on the same job, and the next person reads from the record itself.\n\nIn Morvariz these ten dossiers carried one idea: one case, the whole route, still there tomorrow.\n\nSave the series and send it to your team; the next volume brings new case files.',
-      ar: 'من الاستقبال إلى التصميم والإنتاج والجودة والتسليم والمالية، كان كل قرار يُسجَّل في مكان مختلف: بعضه في دفتر، وبعضه في محادثة، وبعضه في استمارة منفصلة، وبعضه في ذاكرة الناس. ما دام الجميع موجودين كان العمل يمشي؛ وفي اليوم الذي غاب فيه أحدهم توقف الملف.\n\nالملف الذي لا يملكه أحد يتوقف عند أول تغيير صغير. الملف الواحد من الاستقبال إلى التسليم يعني أن كل القرارات والملفات والحالات والموافقات تبقى على العمل نفسه، والشخص التالي يقرأ من السجل مباشرة.\n\nفي Morvariz حملت هذه الملفات العشرة فكرة واحدة: ملف واحد، المسار كله، يبقى غدًا أيضًا.\n\nاحفظ السلسلة وأرسلها لفريقك؛ والدفتر القادم يجلب ملفات جديدة.',
-      de: 'Von der Annahme über Design, Produktion, Qualität, Lieferung bis Finanzen wurde jede Entscheidung woanders abgelegt: teils im Heft, teils im Chat, teils in einem getrennten Formular, teils im Kopf. Solange alle da waren, lief die Arbeit. Am Tag, an dem eine Person fehlte, stand der Fall.\n\nEin Fall, der niemandem gehört, steht beim ersten kleinen Wechsel. Eine Fallakte von Annahme bis Lieferung heißt: alle Entscheidungen, Dateien, Status und Freigaben bleiben am selben Auftrag, und die nächste Person liest direkt aus der Akte.\n\nIn Morvariz trugen diese zehn Dossiers eine Idee: eine Akte, der ganze Weg, auch morgen noch da.\n\nSpeichere die Serie und schick sie deinem Team; der nächste Band bringt neue Fallakten.',
+      fa: 'از پذیرش تا طراحی، تولید، کیفیت، تحویل و مالی، هر تصمیم جایی متفاوت ثبت می‌شد: بخشی در دفتر، بخشی در پیام، بخشی در فرم جدا و بخشی در حافظهٔ آدم‌ها. تا وقتی همه سر جایشان بودند کار جلو می‌رفت؛ روزی که یکی نبود، پرونده ایستاد.\n\nپرونده‌ای که مال هیچ‌کس نیست، با یک جابه‌جایی ساده از حرکت می‌ایستد. یک پروندهٔ واحد از پذیرش تا تحویل یعنی همهٔ تصمیم‌ها، فایل‌ها، وضعیت‌ها و تأییدها روی همان کار می‌مانند و هر نفر از خود پرونده می‌خواند.\n\nدر Morvariz این هجده پرونده یک مجموعهٔ کامل از همان ایده بود: یک پرونده، همهٔ مسیر، تا فردا هم رویش بتوان حساب کرد.\n\nاین مجموعه را ذخیره کن و برای تیمت بفرست؛ دفتر بعدی از پرونده‌های تازه می‌آید. این پرونده نمایشی است و داده‌هایش ساختگی‌اند.',
+      en: 'From intake to design, production, quality, delivery and finance, every decision was stored somewhere else: part in a notebook, part in chat, part on a separate form, part in memory. While everyone stayed, the work moved. The day one person was absent, the case stopped.\n\nA case nobody owns stops at the first small change. One case record from intake to delivery means every decision, file, status and approval stays on the same job, and the next person reads from the record itself.\n\nIn Morvariz these eighteen dossiers carried one idea: one case, the whole route, still there tomorrow.\n\nSave the series and send it to your team; the next volume brings new case files.',
+      ar: 'من الاستقبال إلى التصميم والإنتاج والجودة والتسليم والمالية، كان كل قرار يُسجَّل في مكان مختلف: بعضه في دفتر، وبعضه في محادثة، وبعضه في استمارة منفصلة، وبعضه في ذاكرة الناس. ما دام الجميع موجودين كان العمل يمشي؛ وفي اليوم الذي غاب فيه أحدهم توقف الملف.\n\nالملف الذي لا يملكه أحد يتوقف عند أول تغيير صغير. الملف الواحد من الاستقبال إلى التسليم يعني أن كل القرارات والملفات والحالات والموافقات تبقى على العمل نفسه، والشخص التالي يقرأ من السجل مباشرة.\n\nفي Morvariz حملت هذه الملفات الثمانية عشر فكرة واحدة: ملف واحد، المسار كله، يبقى غدًا أيضًا.\n\nاحفظ السلسلة وأرسلها لفريقك؛ والدفتر القادم يجلب ملفات جديدة.',
+      de: 'Von der Annahme über Design, Produktion, Qualität, Lieferung bis Finanzen wurde jede Entscheidung woanders abgelegt: teils im Heft, teils im Chat, teils in einem getrennten Formular, teils im Kopf. Solange alle da waren, lief die Arbeit. Am Tag, an dem eine Person fehlte, stand der Fall.\n\nEin Fall, der niemandem gehört, steht beim ersten kleinen Wechsel. Eine Fallakte von Annahme bis Lieferung heißt: alle Entscheidungen, Dateien, Status und Freigaben bleiben am selben Auftrag, und die nächste Person liest direkt aus der Akte.\n\nIn Morvariz trugen diese achtzehn Dossiers eine Idee: eine Akte, der ganze Weg, auch morgen noch da.\n\nSpeichere die Serie und schick sie deinem Team; der nächste Band bringt neue Fallakten.',
     },
     hashtags: {
       fa: ['#Morvariz', '#اتاق_پرونده', '#یک_پرونده'],

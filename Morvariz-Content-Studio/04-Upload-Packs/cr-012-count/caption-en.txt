@@ -1,0 +1,11 @@
+At month end we count stock and the numbers match the system. Then the manager asks why one lot ran out earlier and nobody can say; daily material issues were not linked to cases and stayed in technicians’ memory.
+
+A stock variance is not necessarily a loss; often it is consumption that was not recorded. Without lot-to-case traceability, you cannot see true job cost or tell whether an extra purchase was needed.
+
+In Morvariz receipt, reservation, consumption and lot form one traceable chain, and the stock count checks that chain.
+
+Swipe through and save the bench card on slide 9.
+
+This carousel uses synthetic demo data and contains no real patient information.
+
+#Morvariz #CaseRoom #InventoryTracking

@@ -1,0 +1,11 @@
+Three similar jobs were remade back to back. The manager asks why, finance asks where the cost was recorded, and nobody has an answer. One slip says “change”, one says “bad file”, and the third has no reason at all.
+
+When rework is not recorded with cause, time and material, it leaves the report but still leaves the lab’s pocket and the technician’s hours. You cannot tell which mistake is actually expensive, so it repeats.
+
+In Morvariz each rework is logged on the same case with cause, extra time and material used, so the true job cost is visible.
+
+Swipe through and save the bench card on slide 9.
+
+This carousel uses synthetic demo data and contains no real patient information.
+
+#Morvariz #CaseRoom #LabManagement

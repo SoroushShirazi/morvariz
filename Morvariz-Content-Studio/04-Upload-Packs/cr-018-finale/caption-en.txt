@@ -1,0 +1,11 @@
+From intake to design, production, quality, delivery and finance, every decision was stored somewhere else: part in a notebook, part in chat, part on a separate form, part in memory. While everyone stayed, the work moved. The day one person was absent, the case stopped.
+
+A case nobody owns stops at the first small change. One case record from intake to delivery means every decision, file, status and approval stays on the same job, and the next person reads from the record itself.
+
+In Morvariz these eighteen dossiers carried one idea: one case, the whole route, still there tomorrow.
+
+Save the series and send it to your team; the next volume brings new case files.
+
+This carousel uses synthetic demo data and contains no real patient information.
+
+#Morvariz #CaseRoom #DentalLab

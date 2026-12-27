@@ -1,0 +1,11 @@
+An urgent order is on the bench and the technician is looking for a zirconia block. The shelf has one, but stores says it was set aside for another job. Nowhere does it say which case, which lot, or until when.
+
+When inventory exists only as what the eye sees on a shelf, two orders fight over one item; either the urgent job waits or a second block is opened for no good reason, and lot traceability and costing get harder.
+
+Every item needs a home on a case: record the lot from receipt, log the reservation against the case, and record issue with owner and time. In Morvariz stock, reservations and consumption stay linked to the case and lot.
+
+Swipe through and save the bench card on slide 9; these eight dossiers were one full day of the Case Room.
+
+This carousel uses synthetic demo data and contains no real patient information.
+
+#Morvariz #CaseRoom #InventoryTracking

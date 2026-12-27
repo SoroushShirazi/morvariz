@@ -1,0 +1,11 @@
+Auf den ersten Blick stimmt alles: eine persönliche Tabelle mit einem Saldo und Rechnungen im System. Doch die Tabelle passt nicht zur ausgestellten Rechnung, weil eine Teilzahlung dort nie erfasst wurde und die Liquiditätsprognose mit dem endgültigen Saldo vermischt ist.
+
+Wenn Finanzereignisse getrennt von der Fallakte leben, folgt der Zahlungseingang der falschen Zahl und Entscheidungen stehen auf einer Schätzung ohne sichtbare Grenze. Eine Liquiditätsprognose darf helfen, solange sie klar als Schätzung benannt und vom endgültigen Saldo getrennt bleibt.
+
+In Morvariz bleiben Rechnungen, Zahlungen und Salden an derselben Fallakte, und der Bericht zeigt, wo die Schätzung endet und der endgültige Saldo beginnt.
+
+Wisch durch und speichere die Werkbankkarte auf Slide 9.
+
+Dieses Karussell nutzt synthetische Demodaten und enthält keine echten Patientendaten.
+
+#Morvariz #DentalLab #Finanzverwaltung

@@ -1,0 +1,11 @@
+At first glance everything looks right: a personal sheet showing a balance and invoices sitting in the system. But the sheet does not match the issued invoice because a partial payment was not recorded there, and the cash forecast has been mixed with the definite balance.
+
+When financial events live away from the case, collection follows the wrong number and decisions rest on an estimate with no visible boundary. A cash forecast can help, as long as it says clearly that it is an estimate and stays separate from the definite balance.
+
+In Morvariz invoices, payments and balances stay with the same case, and the report shows where the estimate ends and the definite balance begins.
+
+Swipe through and save the bench card on slide 9.
+
+This carousel uses synthetic demo data and contains no real patient information.
+
+#Morvariz #CaseRoom #FinanceManagement
