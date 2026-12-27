@@ -8,6 +8,12 @@ import type { Page } from '@playwright/test';
 
 const WIDTHS = [1440, 1024, 768, 390, 320];
 
+// Landing exercises cinematic intro, software WebGL and full-page captures.
+// CI software rendering can exceed the 60s default even when behavior is correct.
+test.beforeEach(async () => {
+  test.setTimeout(180_000);
+});
+
 // The cinematic opening curtain covers the viewport for ~2.4s after mount
 // (longer on cold dev chunk loads) and swallows pointer events — including
 // the very click that would dismiss it, so Playwright's actionability check
